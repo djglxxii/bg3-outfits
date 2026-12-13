@@ -1,0 +1,1642 @@
+{
+ "about": "Tangerine Tide tee, outer layer, sewn and draped in Marvelous Designer 2025.2 (CPU). Accepted drape: v5i (drape-v5i-1200.obj, tangerine-tee-v5i.zprj): the v5 bra form (avatar-v5.obj, tools/tangerine_tide_tee_form.py), DoubleKnit Interlock. Measured on the TRUE body (true-body.obj, the reference) and on the form. Tools: tools/tangerine_tide_md_tee.py (pieces, drape; form=v5), tools/render_tangerine_tide_md_tee.py (measure, renders, sheets; form=v5), tools/tangerine_tide_tee_form.py (the form). Files under reference/game/tangerine-tide/md/tee/.",
+ "true_body_note": "reference/game/tangerine-tide/md/tee/true-body.obj is the reference true body: the workbench's HUM_F_NKD_Body_A_Mesh in the rest pose, exported unchanged (MD frame). tee-avatar-body.obj (written by tools/tangerine_tide_tee_pattern.py measure) is NOT the true body: 248 vertices differ, its bust points smoothed up to 5.6 mm INTO the body, which let the true body's points through the cloth in drapes v1-v4 (103 face pairs).",
+ "fabric": {
+  "preset": "V2_Cut_Sew_Knit_DoubleKnit_Interlock_1 (v5i, kept); v5 used V2_Cut_Sew_Knit_Jersey_1",
+  "why": "interlock is a cotton double knit used for fitted tees; on the same pattern and form it left smaller folds in the stripe zone (back 3.6 against 4.9 mm, sides 5.6 against 7.5) and the same fit elsewhere; MD's API sets presets only, so the stretch could not be dialled to 40-50 %",
+  "particle_distance_mm": 7,
+  "simulation": "CPU, quality (0,0), steps 100/300/600/900/1200; shrinkage back to the cut size"
+ },
+ "sewing": "16 seam pairs, all sewn 98-100 %; side seams line to line (front's 10 mm above the 134 notch eased into the back's 73 mm); sleeve_R is MD's symmetric copy of sleeve_L",
+ "dialogs_closed": [],
+ "pattern_numbers_changed": [
+  {
+   "name": "V_LEN_ALLOW",
+   "old": 0.0,
+   "new": -0.015,
+   "why": "v1's painted band point landed at 143.9 cm (target 143.5); flat V point 332.1 -> 328.4 mm, band point 295.2 -> 290.8 mm; v4 band point 143.61, kept"
+  },
+  {
+   "name": "FBA_LEN",
+   "old": 10,
+   "new": 10,
+   "tried": 0,
+   "why": "v2 test: the side-seam lift was not caused by the eased 10 mm; reverted"
+  },
+  {
+   "name": "BACK_NECK_DEPTH",
+   "old": 20,
+   "new": 20,
+   "tried": 30,
+   "why": "v2 test: the CB edge dropped 9 mm but the back's rows stayed 10 mm low; reverted"
+  },
+  {
+   "name": "FB_DIFF",
+   "old": 16,
+   "new": 16,
+   "tried": 32,
+   "why": "v3 test: the front still took 20.6 % across the bust, rows unchanged; reverted"
+  },
+  {
+   "name": "FB_SPLIT (new switch in the draft)",
+   "old": "constant",
+   "new": "constant",
+   "tried": "form",
+   "why": "height-varying split from the form's half arcs made the front side seam 11 mm longer than the back's below 134; not draped"
+  },
+  {
+   "name": "BICEP_GAP",
+   "old": 6.5,
+   "new": 6.5,
+   "tried": 3.0,
+   "why": "v5c: raises the cap 66.7 -> 86.9 mm at the same cap length (the cap height follows the bicep width: 0.0 gives 100.7). Folds under the arm stayed (sides 6.6 against 7.5 mm, same place), the sleeve came out tighter (+9.9 % across against +6.5) and 8 mm shorter at its top; no winging either way. Reverted: the folds come from the side body (the dartless bust's length at the side, the arm at 45 deg), not the cap"
+  },
+  {
+   "name": "SWAY_CB",
+   "old": 0.0,
+   "new": 7.0,
+   "why": "swayback wedge to z 128 for v5i's 3.6 mm fold at the small of the back; with the hem held, the fold 3.62 -> 0.87 by v6c"
+  },
+  {
+   "name": "V_LEN_ALLOW",
+   "old": -0.015,
+   "new": -0.034,
+   "why": "band point to 143.5; v6c still 143.16 (the held hem and the shorter side pull the front down); about -0.045 would be next"
+  },
+  {
+   "name": "FBA_LEN",
+   "old": 10.0,
+   "new": 0.0,
+   "why": "step (a); no effect on the side folds but kept: it removes ease the side does not use and raised the V 3.5 mm"
+  },
+  {
+   "name": "SIDE_TAKE (new)",
+   "old": 0.0,
+   "new": 8.0,
+   "why": "step (b); under-arm folds 6.5/5.8 -> 5.1/5.5 mm; the cap rose 66.7 -> 83.6 with the deeper armhole"
+  }
+ ],
+ "history": [
+  {
+   "tag": "v1",
+   "pattern": "as approved",
+   "result": {
+    "stripe_spread_mm": {
+     "stripe1": 27.8,
+     "stripe2": 31.5,
+     "stripe3": 21.2,
+     "stripe4": 13.1,
+     "band_top": 12.9,
+     "tuck": 13.0
+    },
+    "hem_spread_mm": 11.9,
+    "v_band_point_cm": 143.9,
+    "v_point_cm": 146.82,
+    "cleavage_hull_depth_mm": 9.9,
+    "front_bust_across_stretch_pct": 21.5
+   },
+   "seen": "rows high at the side seams (+12..+16 mm at stripes 1-2), low at the CB (-7..-12), CF +2..+6; horizontal folds under the arm at the side; hem 6-8 mm high at the side seams with small flicks; V band point 143.9; nipples of the true body through the cloth"
+  },
+  {
+   "tag": "v2",
+   "pattern": "FBA_LEN 0, BACK_NECK_DEPTH 30",
+   "result": {
+    "stripe_spread_mm": {
+     "stripe1": 27.2,
+     "stripe2": 32.1,
+     "stripe3": 22.4,
+     "stripe4": 13.8,
+     "band_top": 13.8,
+     "tuck": 13.7
+    },
+    "hem_spread_mm": 12.1,
+    "v_band_point_cm": 144.3,
+    "v_point_cm": 147.13,
+    "cleavage_hull_depth_mm": 10.8,
+    "front_bust_across_stretch_pct": 23.2
+   },
+   "seen": "rows unchanged (+13..+17 at the seams, -10 CB), CF 3 mm higher, V band 144.3"
+  },
+  {
+   "tag": "v3",
+   "pattern": "FB_DIFF 32, V_LEN_ALLOW -0.015",
+   "result": {
+    "stripe_spread_mm": {
+     "stripe1": 26.0,
+     "stripe2": 30.9,
+     "stripe3": 22.8,
+     "stripe4": 12.0,
+     "band_top": 12.2,
+     "tuck": 12.5
+    },
+    "hem_spread_mm": 11.1,
+    "v_band_point_cm": 143.69,
+    "v_point_cm": 146.66,
+    "cleavage_hull_depth_mm": 10.4,
+    "front_bust_across_stretch_pct": 20.6
+   },
+   "seen": "rows unchanged; V band 143.69"
+  },
+  {
+   "tag": "v4",
+   "pattern": "as approved + V_LEN_ALLOW -0.015",
+   "result": {
+    "stripe_spread_mm": {
+     "stripe1": 28.1,
+     "stripe2": 31.1,
+     "stripe3": 20.2,
+     "stripe4": 12.3,
+     "band_top": 11.8,
+     "tuck": 12.3
+    },
+    "hem_spread_mm": 11.3,
+    "v_band_point_cm": 143.61,
+    "v_point_cm": 146.58,
+    "cleavage_hull_depth_mm": 10.1,
+    "front_bust_across_stretch_pct": 21.4
+   },
+   "seen": "accepted: same as v1 but the V"
+  },
+  {
+   "tag": "v5",
+   "pattern": "v4's (approved + V_LEN_ALLOW -0.015)",
+   "form": "avatar-v5.obj (bra cups, bridge, neck rim hidden)",
+   "fabric": "jersey",
+   "result": {
+    "stripe_zone_folds_max_mm": {
+     "front +-60": 1.53,
+     "back 120-240": 4.92,
+     "sides": 7.48
+    },
+    "v_point_cm": 145.94,
+    "band_point_cm": 143.24,
+    "true_body_crossings": 0,
+    "vertices_inside_true_body": 0,
+    "cleavage_hull_depth_true_mm": -1.2,
+    "hem_flick_mm": {
+     "her left": 6.4,
+     "her right": 5.4
+    },
+    "sleeve_s_top_under_mm": [
+     131.3,
+     111.0
+    ]
+   },
+   "seen": "points covered, no nubs; cleavage spanned on the tape line; upper-back dimple row gone; true-body crossings 0; folds under the arm and a soft horizontal fold at the small of the back remain"
+  },
+  {
+   "tag": "v5c",
+   "pattern": "v5 + BICEP_GAP 3.0 (cap 86.9 mm)",
+   "fabric": "jersey",
+   "result": {
+    "stripe_zone_folds_max_mm": {
+     "front +-60": 1.43,
+     "back 120-240": 5.13,
+     "sides": 6.56
+    },
+    "v_point_cm": 145.97,
+    "band_point_cm": 143.26,
+    "true_body_crossings": 0,
+    "vertices_inside_true_body": 0,
+    "cleavage_hull_depth_true_mm": -1.3,
+    "hem_flick_mm": {
+     "her left": 6.7,
+     "her right": 6.3
+    },
+    "sleeve_s_top_under_mm": [
+     123.9,
+     101.3
+    ]
+   },
+   "seen": "underarm folds unchanged; sleeve tighter and shorter; reverted"
+  },
+  {
+   "tag": "v5i",
+   "pattern": "v5's",
+   "fabric": "interlock",
+   "result": {
+    "stripe_zone_folds_max_mm": {
+     "front +-60": 1.44,
+     "back 120-240": 3.62,
+     "sides": 5.62
+    },
+    "v_point_cm": 145.81,
+    "band_point_cm": 143.18,
+    "true_body_crossings": 0,
+    "vertices_inside_true_body": 0,
+    "cleavage_hull_depth_true_mm": -1.1,
+    "hem_flick_mm": {
+     "her left": 6.5,
+     "her right": 6.6
+    },
+    "sleeve_s_top_under_mm": [
+     133.5,
+     114.2
+    ]
+   },
+   "seen": "as v5 with smaller folds; kept"
+  },
+  {
+   "tag": "v5i (re-measured)",
+   "result": {
+    "folds_max_p95_mm": {
+     "front +-60": [
+      1.7,
+      0.5,
+      134.7
+     ],
+     "back 120-240": [
+      3.62,
+      1.62,
+      126.7
+     ],
+     "sides": [
+      6.16,
+      2.93,
+      133.3
+     ],
+     "under the arm, her left": [
+      6.16,
+      3.96,
+      133.3
+     ],
+     "under the arm, her right": [
+      6.55,
+      3.83,
+      135.9
+     ]
+    },
+    "hem": {
+     "mean_cm": 116.21,
+     "spread_mm": 9.7,
+     "flick_mm": {
+      "her left": 6.5,
+      "her right": 6.6
+     }
+    },
+    "v_point_cm": 145.61,
+    "band_point_cm": 142.96,
+    "true_body_crossings": 0,
+    "vertices_inside_true_body": 0,
+    "self_crossings": 0,
+    "left_right_p95_mm": 1.2,
+    "stretch_area_pct": {
+     "front, underbust to underarm": 23.6,
+     "back, underbust to underarm": 3.9,
+     "front, stripe zone": 9.9,
+     "back, stripe zone": 3.1,
+     "front, tuck to waist": 7.7,
+     "back, tuck to waist": 7.4,
+     "sleeve L, all": 4.3,
+     "sleeve R, all": 4.5
+    }
+   }
+  },
+  {
+   "tag": "v6a",
+   "pattern": "v5i + swayback 7 mm at the CB (SWAY_CB 7, to z 128) + V_LEN_ALLOW -0.026",
+   "hem": "held at 115.9",
+   "result": {
+    "folds_max_p95_mm": {
+     "front +-60": [
+      1.3,
+      0.45,
+      134.1
+     ],
+     "back 120-240": [
+      2.84,
+      1.32,
+      127.4
+     ],
+     "sides": [
+      5.91,
+      2.5,
+      133.1
+     ],
+     "under the arm, her left": [
+      5.54,
+      3.83,
+      135.4
+     ],
+     "under the arm, her right": [
+      5.91,
+      3.52,
+      133.1
+     ]
+    },
+    "hem": {
+     "mean_cm": 115.91,
+     "spread_mm": 1.9,
+     "flick_mm": {
+      "her left": 0.5,
+      "her right": 1.1
+     }
+    },
+    "v_point_cm": 145.61,
+    "band_point_cm": 142.95,
+    "true_body_crossings": 0,
+    "vertices_inside_true_body": 0,
+    "self_crossings": 0,
+    "left_right_p95_mm": 1.33,
+    "stretch_area_pct": {
+     "front, underbust to underarm": 24.0,
+     "back, underbust to underarm": 4.0,
+     "front, stripe zone": 10.0,
+     "back, stripe zone": 3.2,
+     "front, tuck to waist": 10.0,
+     "back, tuck to waist": 11.2,
+     "sleeve L, all": 4.3,
+     "sleeve R, all": 4.4
+    }
+   },
+   "seen": "hem level (1.9 mm spread, 115.91), flick gone (0.5/1.1 mm); back fold 3.62 -> 2.84; under the arm 6.16/6.55 -> 5.54/5.91: the hold alone took about 0.6 mm off. V unchanged (142.95): the hem now 3 mm lower pulls the front down as much as the V was raised. A first v6a run had the back placed wrongly (rows at the curved hem measured from the hem, faces squeezed to 2 %, MD traced the back 51 % big): fixed in the placement and re-draped; that run is not used."
+  },
+  {
+   "tag": "v6b",
+   "pattern": "v6a + FBA_LEN 10 -> 0 (step a)",
+   "hem": "held at 115.9",
+   "result": {
+    "folds_max_p95_mm": {
+     "front +-60": [
+      1.17,
+      0.36,
+      134.4
+     ],
+     "back 120-240": [
+      2.12,
+      0.84,
+      126.9
+     ],
+     "sides": [
+      6.53,
+      2.69,
+      133.4
+     ],
+     "under the arm, her left": [
+      6.53,
+      3.89,
+      133.4
+     ],
+     "under the arm, her right": [
+      5.8,
+      3.39,
+      133.1
+     ]
+    },
+    "hem": {
+     "mean_cm": 115.91,
+     "spread_mm": 1.9,
+     "flick_mm": {
+      "her left": 0.4,
+      "her right": 0.9
+     }
+    },
+    "v_point_cm": 145.87,
+    "band_point_cm": 143.3,
+    "true_body_crossings": 0,
+    "vertices_inside_true_body": 0,
+    "self_crossings": 0,
+    "left_right_p95_mm": 1.05,
+    "stretch_area_pct": {
+     "front, underbust to underarm": 26.7,
+     "back, underbust to underarm": 3.8,
+     "front, stripe zone": 12.7,
+     "back, stripe zone": 3.3,
+     "front, tuck to waist": 11.8,
+     "back, tuck to waist": 11.6,
+     "sleeve L, all": 4.5,
+     "sleeve R, all": 4.7
+    }
+   },
+   "seen": "under the arm 6.53/5.80: no gain (her left worse, her right 0.1 better); back fold 2.12; V up 3.5 mm to 143.30"
+  },
+  {
+   "tag": "v6c",
+   "pattern": "v6b + SIDE_TAKE 8 mm (step b: both side seams 8 mm shorter between the waist and the underarm, armhole deepened to match, cap solved to it: 66.7 -> 83.6 mm) + V_LEN_ALLOW -0.034",
+   "hem": "held at 115.9",
+   "result": {
+    "folds_max_p95_mm": {
+     "front +-60": [
+      1.24,
+      0.36,
+      134.3
+     ],
+     "back 120-240": [
+      0.87,
+      0.46,
+      130.3
+     ],
+     "sides": [
+      5.47,
+      2.32,
+      132.9
+     ],
+     "under the arm, her left": [
+      5.11,
+      2.94,
+      132.7
+     ],
+     "under the arm, her right": [
+      5.47,
+      3.59,
+      132.9
+     ]
+    },
+    "hem": {
+     "mean_cm": 115.91,
+     "spread_mm": 1.9,
+     "flick_mm": {
+      "her left": 0.3,
+      "her right": 0.9
+     }
+    },
+    "v_point_cm": 145.74,
+    "band_point_cm": 143.16,
+    "true_body_crossings": 0,
+    "vertices_inside_true_body": 0,
+    "self_crossings": 0,
+    "left_right_p95_mm": 0.82,
+    "stretch_area_pct": {
+     "front, underbust to underarm": 27.1,
+     "back, underbust to underarm": 4.1,
+     "front, stripe zone": 12.6,
+     "back, stripe zone": 3.3,
+     "front, tuck to waist": 12.3,
+     "back, tuck to waist": 12.5,
+     "sleeve L, all": 5.9,
+     "sleeve R, all": 6.0
+    }
+   },
+   "seen": "kept. Under the arm 5.11/5.47 max, p95 2.94/3.59 (two soft folds left each side, shorter and shallower than v5i's stack); back fold 0.87 (gone); V band point 143.16 (lower, not higher: the shorter side pulls the front down)",
+   "sleeve_end_s_top_under_mm": {
+    "L": [
+     129.2,
+     109.6
+    ],
+    "R": [
+     129.5,
+     106.2
+    ],
+    "v5i_L": [
+     133.5,
+     114.2
+    ]
+   }
+  }
+ ],
+ "faults_open": [
+  "Folds under the arm: 5.1 (her left) and 5.5 (her right) mm deep at their deepest, z 132.7-132.9, against 2-3 mm asked; p95 2.9/3.6 mm. Three v6 drapes: hold the hem (-0.6 mm), remove the front's eased 10 mm (0), shorten the side 8 mm (-0.9 mm). What is left is the front's bust length running out to the side seam: a dartless front must take it there. Next: a small side bust dart (10-12 mm, at z 134), or step (c), the underarm raised 5 mm, on the user's word.",
+  "V band point 143.16 (target 143.5).",
+  "The sleeve cap is now 83.6 mm high (was 66.7), following the deeper armhole: sleeve area stretch 4.5 -> 5.9 %; no winging seen."
+ ],
+ "form_v5": {
+  "file": "reference/game/tangerine-tide/md/tee/avatar-v5.obj",
+  "body_part": "reference/game/tangerine-tide/md/tee/form-v5-body.obj",
+  "report": "reference/game/tangerine-tide/md/tee/form-v5-report.json",
+  "how": "the true body, every change outward: bust subdivided flat (cuts=2), each cup a smooth dome along the apex normal (quadratic fitted to the breast 12-35 mm round the point + paraboloid dilation of the residual, radius 60 mm, +1.8 mm over the point, full to 25 mm, gone at 50 mm); a bridge between the cups moving the front-visible skin forward (+y) to 1.5 mm behind each row's tape line, z 134.5-143 full (131.5-147 blended); the neck tube's points over the skin below the body's neck top moved 1.5 mm inside it (no open rim on the back)",
+  "against_true_body_mm": {
+   "min": 0.0,
+   "max": 33.63,
+   "max_where": "bridge at the cleavage, x 0, z 138.8 (the cleavage filled to the tape line)",
+   "cups_max": 6.69,
+   "cups_max_where": "13 mm above the point (z 140.3, x +-87.5)",
+   "over_the_points": 1.8,
+   "true_body_torso_vertices_outside_form": 0
+  },
+  "dome_tightest_peak_radius_mm": {
+   "within_20mm_of_point": "about 11-13 (true body's nipple 2.7-4)",
+   "note": "no nub"
+  },
+  "cleavage_true_tape_minus_form_mm_z136_142": [
+   1.42,
+   0.55,
+   -1.26,
+   -2.54,
+   -3.88,
+   -3.89,
+   -2.46
+  ],
+  "neck": {
+   "body_open_neck_edge_z_cm": [
+    145.7,
+    158.0
+   ],
+   "tube_points_moved_inside": 2095,
+   "tube_over_skin_below_body_neck_top_mm": {
+    "max": -1.35,
+    "min": -1.5,
+    "n": 2095
+   }
+  },
+  "dropped_try": "a front height-field shell, paraboloid-dilated in y: stood 10 mm off every steep slope (upper chest, underbust)"
+ },
+ "v5i": {
+  "standoff_mm": {
+   "bust 139.6": {
+    "front": {
+     "cloth_off_skin": 46.4,
+     "tape_off_skin": 40.6,
+     "cloth_off_tape": 5.7
+    },
+    "front 20 L": {
+     "cloth_off_skin": 11.3,
+     "tape_off_skin": 4.6,
+     "cloth_off_tape": 6.8
+    },
+    "side L": {
+     "cloth_off_skin": 14.4,
+     "tape_off_skin": 3.4,
+     "cloth_off_tape": 11.0
+    },
+    "back": {
+     "cloth_off_skin": 20.9,
+     "tape_off_skin": 20.9,
+     "cloth_off_tape": -0.0
+    },
+    "side R": {
+     "cloth_off_skin": 16.6,
+     "tape_off_skin": 3.4,
+     "cloth_off_tape": 13.2
+    },
+    "front 20 R": {
+     "cloth_off_skin": 11.3,
+     "tape_off_skin": 4.5,
+     "cloth_off_tape": 6.8
+    }
+   },
+   "underbust 132.0": {
+    "front": {
+     "cloth_off_skin": 17.3,
+     "tape_off_skin": 3.5,
+     "cloth_off_tape": 13.8
+    },
+    "front 20 L": {
+     "cloth_off_skin": 13.8,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 13.8
+    },
+    "side L": {
+     "cloth_off_skin": 4.8,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.7
+    },
+    "back": {
+     "cloth_off_skin": 19.6,
+     "tape_off_skin": 12.6,
+     "cloth_off_tape": 7.1
+    },
+    "side R": {
+     "cloth_off_skin": 4.8,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.8
+    },
+    "front 20 R": {
+     "cloth_off_skin": 14.2,
+     "tape_off_skin": -0.0,
+     "cloth_off_tape": 14.2
+    }
+   },
+   "waist 123.0": {
+    "front": {
+     "cloth_off_skin": 6.7,
+     "tape_off_skin": 2.1,
+     "cloth_off_tape": 4.7
+    },
+    "front 20 L": {
+     "cloth_off_skin": 4.6,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.6
+    },
+    "side L": {
+     "cloth_off_skin": 5.0,
+     "tape_off_skin": -0.0,
+     "cloth_off_tape": 5.0
+    },
+    "back": {
+     "cloth_off_skin": 10.3,
+     "tape_off_skin": 7.1,
+     "cloth_off_tape": 3.2
+    },
+    "side R": {
+     "cloth_off_skin": 5.1,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 5.1
+    },
+    "front 20 R": {
+     "cloth_off_skin": 4.6,
+     "tape_off_skin": -0.0,
+     "cloth_off_tape": 4.6
+    }
+   },
+   "band top 120.0": {
+    "front": {
+     "cloth_off_skin": 5.9,
+     "tape_off_skin": 1.4,
+     "cloth_off_tape": 4.6
+    },
+    "front 20 L": {
+     "cloth_off_skin": 4.5,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.5
+    },
+    "side L": {
+     "cloth_off_skin": 5.7,
+     "tape_off_skin": -0.0,
+     "cloth_off_tape": 5.7
+    },
+    "back": {
+     "cloth_off_skin": 7.9,
+     "tape_off_skin": 3.5,
+     "cloth_off_tape": 4.3
+    },
+    "side R": {
+     "cloth_off_skin": 5.8,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 5.8
+    },
+    "front 20 R": {
+     "cloth_off_skin": 4.5,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.5
+    }
+   },
+   "tuck 117.9": {
+    "front": {
+     "cloth_off_skin": 4.8,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.7
+    },
+    "front 20 L": {
+     "cloth_off_skin": 4.5,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.5
+    },
+    "side L": {
+     "cloth_off_skin": 5.4,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 5.4
+    },
+    "back": {
+     "cloth_off_skin": 6.3,
+     "tape_off_skin": 1.2,
+     "cloth_off_tape": 5.1
+    },
+    "side R": {
+     "cloth_off_skin": 5.4,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 5.4
+    },
+    "front 20 R": {
+     "cloth_off_skin": 4.5,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.5
+    }
+   },
+   "hem +0.2 (116.1)": {
+    "front": {
+     "cloth_off_skin": 5.3,
+     "tape_off_skin": 0.9,
+     "cloth_off_tape": 4.4
+    },
+    "front 20 L": {
+     "cloth_off_skin": 4.5,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.4
+    },
+    "side L": {
+     "cloth_off_skin": null,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": null
+    },
+    "back": {
+     "cloth_off_skin": 5.2,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 5.2
+    },
+    "side R": {
+     "cloth_off_skin": null,
+     "tape_off_skin": -0.0,
+     "cloth_off_tape": null
+    },
+    "front 20 R": {
+     "cloth_off_skin": 4.4,
+     "tape_off_skin": 0.0,
+     "cloth_off_tape": 4.4
+    }
+   }
+  },
+  "hull_depth_mm": [
+   {
+    "region": "cleavage: front, |x| < 30 mm, z 135-144",
+    "points": 227,
+    "max_mm": -1.1,
+    "p95_mm": -2.4,
+    "where_z_cm": 135.2,
+    "where_x_mm": 28.1
+   },
+   {
+    "region": "cleavage, against the avatar's (bra-smoothed) hull",
+    "points": 227,
+    "max_mm": 3.0,
+    "p95_mm": 1.2,
+    "where_z_cm": 141.2,
+    "where_x_mm": -7.1
+   },
+   {
+    "region": "under the bust, against the avatar's hull",
+    "points": 702,
+    "max_mm": -0.8,
+    "p95_mm": -2.1,
+    "where_z_cm": 133.7,
+    "where_x_mm": -86.5
+   },
+   {
+    "region": "under the bust: front, |x| 30-110 mm, z 128-136",
+    "points": 702,
+    "max_mm": -0.8,
+    "p95_mm": -2.2,
+    "where_z_cm": 133.7,
+    "where_x_mm": -86.5
+   },
+   {
+    "region": "small of the back: back, |x| < 50 mm, z 117-128",
+    "points": 503,
+    "max_mm": -1.7,
+    "p95_mm": -2.3,
+    "where_z_cm": 117.6,
+    "where_x_mm": -13.8
+   },
+   {
+    "region": "front, anywhere",
+    "points": 6794,
+    "max_mm": 9.6,
+    "p95_mm": 0.1,
+    "where_z_cm": 153.7,
+    "where_x_mm": 141.1
+   },
+   {
+    "region": "back, anywhere",
+    "points": 6627,
+    "max_mm": 7.4,
+    "p95_mm": 0.1,
+    "where_z_cm": 153.6,
+    "where_x_mm": 144.2
+   }
+  ],
+  "guides": {
+   "stripe1": {
+    "z_by_angle_cm": {
+     "0": 133.8,
+     "15": 133.68,
+     "30": 133.36,
+     "45": 133.44,
+     "60": 133.83,
+     "75": 134.46,
+     "90": 133.96,
+     "105": 132.75,
+     "120": 132.16,
+     "135": 132.15,
+     "150": 132.21,
+     "165": 132.22,
+     "180": 132.22,
+     "195": 132.21,
+     "210": 132.18,
+     "225": 132.11,
+     "240": 132.11,
+     "255": 132.69,
+     "270": 133.95,
+     "285": 134.43,
+     "300": 133.84,
+     "315": 133.48,
+     "330": 133.39,
+     "345": 133.7
+    },
+    "target_cm": 133.3,
+    "mean_cm": 133.26,
+    "spread_mm": 26.5,
+    "min_cm": 132.06,
+    "max_cm": 134.7,
+    "front_mean_spread": [
+     133.75,
+     14.2
+    ],
+    "back_mean_spread": [
+     132.75,
+     26.5
+    ]
+   },
+   "stripe2": {
+    "z_by_angle_cm": {
+     "0": 130.43,
+     "15": 130.36,
+     "30": 130.29,
+     "45": 130.34,
+     "60": 130.7,
+     "75": 131.45,
+     "90": 130.25,
+     "105": 129.42,
+     "120": 129.12,
+     "135": 129.02,
+     "150": 128.98,
+     "165": 128.96,
+     "180": 128.95,
+     "195": 128.95,
+     "210": 128.97,
+     "225": 128.99,
+     "240": 129.06,
+     "255": 129.37,
+     "270": 130.23,
+     "285": 131.43,
+     "300": 130.7,
+     "315": 130.37,
+     "330": 130.31,
+     "345": 130.37
+    },
+    "target_cm": 130.1,
+    "mean_cm": 130.08,
+    "spread_mm": 29.4,
+    "min_cm": 128.95,
+    "max_cm": 131.88,
+    "front_mean_spread": [
+     130.55,
+     16.0
+    ],
+    "back_mean_spread": [
+     129.58,
+     29.4
+    ]
+   },
+   "stripe3": {
+    "z_by_angle_cm": {
+     "0": 126.95,
+     "15": 126.86,
+     "30": 126.88,
+     "45": 127.02,
+     "60": 127.3,
+     "75": 127.63,
+     "90": 126.76,
+     "105": 126.25,
+     "120": 126.11,
+     "135": 126.02,
+     "150": 125.98,
+     "165": 125.94,
+     "180": 125.91,
+     "195": 125.91,
+     "210": 125.95,
+     "225": 125.99,
+     "240": 126.06,
+     "255": 126.13,
+     "270": 126.68,
+     "285": 127.6,
+     "300": 127.29,
+     "315": 127.03,
+     "330": 126.9,
+     "345": 126.88
+    },
+    "target_cm": 126.8,
+    "mean_cm": 126.73,
+    "spread_mm": 20.5,
+    "min_cm": 125.91,
+    "max_cm": 127.95,
+    "front_mean_spread": [
+     127.06,
+     11.2
+    ],
+    "back_mean_spread": [
+     126.37,
+     20.5
+    ]
+   },
+   "stripe4": {
+    "z_by_angle_cm": {
+     "0": 123.62,
+     "15": 123.57,
+     "30": 123.66,
+     "45": 123.82,
+     "60": 123.98,
+     "75": 123.9,
+     "90": 123.52,
+     "105": 123.2,
+     "120": 122.95,
+     "135": 122.81,
+     "150": 122.77,
+     "165": 122.74,
+     "180": 122.73,
+     "195": 122.74,
+     "210": 122.75,
+     "225": 122.8,
+     "240": 122.95,
+     "255": 123.17,
+     "270": 123.48,
+     "285": 123.88,
+     "300": 123.96,
+     "315": 123.82,
+     "330": 123.68,
+     "345": 123.58
+    },
+    "target_cm": 123.5,
+    "mean_cm": 123.47,
+    "spread_mm": 13.2,
+    "min_cm": 122.73,
+    "max_cm": 124.06,
+    "front_mean_spread": [
+     123.74,
+     5.1
+    ],
+    "back_mean_spread": [
+     123.18,
+     13.2
+    ]
+   },
+   "waist": {
+    "z_by_angle_cm": {
+     "0": 123.12,
+     "15": 123.08,
+     "30": 123.18,
+     "45": 123.34,
+     "60": 123.49,
+     "75": 123.37,
+     "90": 123.06,
+     "105": 122.77,
+     "120": 122.49,
+     "135": 122.33,
+     "150": 122.28,
+     "165": 122.25,
+     "180": 122.24,
+     "195": 122.25,
+     "210": 122.27,
+     "225": 122.33,
+     "240": 122.46,
+     "255": 122.71,
+     "270": 123.01,
+     "285": 123.37,
+     "300": 123.47,
+     "315": 123.34,
+     "330": 123.18,
+     "345": 123.09
+    },
+    "target_cm": 123.0,
+    "mean_cm": 123.0,
+    "spread_mm": 12.6,
+    "min_cm": 122.24,
+    "max_cm": 123.51,
+    "front_mean_spread": [
+     123.27,
+     4.5
+    ],
+    "back_mean_spread": [
+     122.72,
+     12.2
+    ]
+   },
+   "band_top": {
+    "z_by_angle_cm": {
+     "0": 120.12,
+     "15": 120.11,
+     "30": 120.23,
+     "45": 120.45,
+     "60": 120.63,
+     "75": 120.4,
+     "90": 120.52,
+     "105": 120.17,
+     "120": 119.78,
+     "135": 119.51,
+     "150": 119.38,
+     "165": 119.33,
+     "180": 119.32,
+     "195": 119.33,
+     "210": 119.38,
+     "225": 119.51,
+     "240": 119.76,
+     "255": 120.18,
+     "270": 120.47,
+     "285": 120.39,
+     "300": 120.62,
+     "315": 120.44,
+     "330": 120.24,
+     "345": 120.13
+    },
+    "target_cm": 120.0,
+    "mean_cm": 120.15,
+    "spread_mm": 13.4,
+    "min_cm": 119.31,
+    "max_cm": 120.65,
+    "front_mean_spread": [
+     120.33,
+     5.5
+    ],
+    "back_mean_spread": [
+     119.95,
+     12.5
+    ]
+   },
+   "tuck": {
+    "z_by_angle_cm": {
+     "0": 117.99,
+     "15": 117.99,
+     "30": 118.11,
+     "45": 118.39,
+     "60": 118.67,
+     "75": 118.36,
+     "90": 118.66,
+     "105": 118.41,
+     "120": 117.9,
+     "135": 117.54,
+     "150": 117.42,
+     "165": 117.36,
+     "180": 117.33,
+     "195": 117.35,
+     "210": 117.41,
+     "225": 117.56,
+     "240": 117.93,
+     "255": 118.4,
+     "270": 118.61,
+     "285": 118.32,
+     "300": 118.65,
+     "315": 118.38,
+     "330": 118.12,
+     "345": 118.0
+    },
+    "target_cm": 117.9,
+    "mean_cm": 118.17,
+    "spread_mm": 13.7,
+    "min_cm": 117.33,
+    "max_cm": 118.71,
+    "front_mean_spread": [
+     118.28,
+     7.3
+    ],
+    "back_mean_spread": [
+     118.04,
+     13.7
+    ]
+   },
+   "underbust": {
+    "z_by_angle_cm": {
+     "0": 132.42,
+     "15": 132.34,
+     "30": 132.17,
+     "45": 132.22,
+     "60": 132.63,
+     "75": 133.31,
+     "90": 132.49,
+     "105": 131.29,
+     "120": 130.9,
+     "135": 130.87,
+     "150": 130.9,
+     "165": 130.9,
+     "180": 130.9,
+     "195": 130.89,
+     "210": 130.88,
+     "225": 130.84,
+     "240": 130.86,
+     "255": 131.31,
+     "270": 132.56,
+     "285": 133.29,
+     "300": 132.64,
+     "315": 132.23,
+     "330": 132.19,
+     "345": 132.35
+    },
+    "target_cm": 132.0,
+    "mean_cm": 132.0,
+    "spread_mm": 26.8,
+    "min_cm": 130.82,
+    "max_cm": 133.5,
+    "front_mean_spread": [
+     132.46,
+     13.5
+    ],
+    "back_mean_spread": [
+     131.5,
+     26.8
+    ]
+   },
+   "bust": {
+    "z_by_angle_cm": {
+     "0": 141.13,
+     "15": 141.18,
+     "30": 141.25,
+     "45": 140.68,
+     "60": 140.23,
+     "75": 140.29,
+     "90": 140.05,
+     "105": 139.31,
+     "120": 138.54,
+     "135": 138.39,
+     "150": 138.61,
+     "165": 138.76,
+     "180": 138.77,
+     "195": 138.74,
+     "210": 138.58,
+     "225": 138.34,
+     "240": 138.54,
+     "255": 139.37,
+     "270": 139.99,
+     "285": 140.21,
+     "300": 140.24,
+     "315": 140.63,
+     "330": 141.23,
+     "345": 141.2
+    },
+    "target_cm": 139.63,
+    "mean_cm": 139.81,
+    "spread_mm": 31.1,
+    "min_cm": 138.29,
+    "max_cm": 141.4,
+    "front_mean_spread": [
+     140.69,
+     14.4
+    ],
+    "back_mean_spread": [
+     138.82,
+     17.4
+    ]
+   },
+   "underarm": {
+    "z_by_angle_cm": {
+     "0": 141.92,
+     "15": 141.97,
+     "30": 142.11,
+     "45": 141.73,
+     "60": 140.93,
+     "75": 140.46,
+     "90": 140.72,
+     "105": 140.22,
+     "120": 139.51,
+     "135": 139.41,
+     "150": 139.65,
+     "165": 139.78,
+     "180": 139.8,
+     "195": 139.75,
+     "210": 139.6,
+     "225": 139.36,
+     "240": 139.51,
+     "255": 140.26,
+     "270": 140.77,
+     "285": 140.54,
+     "300": 140.94,
+     "315": 141.7,
+     "330": 142.1,
+     "345": 141.98
+    },
+    "target_cm": 140.65,
+    "mean_cm": 140.63,
+    "spread_mm": 28.7,
+    "min_cm": 139.3,
+    "max_cm": 142.18,
+    "front_mean_spread": [
+     141.45,
+     17.7
+    ],
+    "back_mean_spread": [
+     139.74,
+     16.3
+    ]
+   }
+  },
+  "v_neck": {
+   "v_point_cm": 145.81,
+   "v_point_target_cm": 145.97,
+   "v_point_off_skin_mm": 12.9,
+   "band_point_cm": 143.18,
+   "band_point_target_cm": 143.5,
+   "band_point_off_skin_mm": 22.8
+  },
+  "neck_edge_off_skin_mm": {
+   "front": {
+    "points": 51,
+    "max_mm": 12.9,
+    "at_flat_x_mm": 0.0,
+    "at_z_cm": 145.8,
+    "at_x_mm": 0.2,
+    "p50_mm": 4.6,
+    "min_mm": 4.5,
+    "profile_every_10": [
+     [
+      -81.0,
+      4.5,
+      156.0
+     ],
+     [
+      -65.0,
+      4.6,
+      154.4
+     ],
+     [
+      -49.0,
+      4.5,
+      152.4
+     ],
+     [
+      -33.0,
+      6.5,
+      150.1
+     ],
+     [
+      -16.0,
+      7.8,
+      147.8
+     ],
+     [
+      0.0,
+      12.9,
+      145.8
+     ],
+     [
+      16.0,
+      7.9,
+      147.8
+     ],
+     [
+      33.0,
+      6.5,
+      150.1
+     ],
+     [
+      49.0,
+      4.5,
+      152.4
+     ],
+     [
+      65.0,
+      4.6,
+      154.4
+     ],
+     [
+      81.0,
+      4.5,
+      156.1
+     ]
+    ]
+   },
+   "back": {
+    "points": 29,
+    "max_mm": 5.5,
+    "at_flat_x_mm": 0.0,
+    "at_z_cm": 156.0,
+    "at_x_mm": -0.2,
+    "p50_mm": 4.5,
+    "min_mm": 4.4,
+    "profile_every_10": [
+     [
+      -81.0,
+      4.5,
+      156.0
+     ],
+     [
+      -72.0,
+      4.5,
+      156.2
+     ],
+     [
+      -61.0,
+      4.4,
+      156.3
+     ],
+     [
+      -49.0,
+      4.7,
+      156.3
+     ],
+     [
+      -37.0,
+      4.4,
+      156.2
+     ],
+     [
+      -24.0,
+      4.5,
+      156.1
+     ],
+     [
+      -12.0,
+      4.9,
+      156.0
+     ],
+     [
+      0.0,
+      5.5,
+      156.0
+     ],
+     [
+      12.0,
+      4.9,
+      156.0
+     ],
+     [
+      24.0,
+      4.5,
+      156.1
+     ],
+     [
+      37.0,
+      4.4,
+      156.2
+     ],
+     [
+      49.0,
+      4.5,
+      156.3
+     ],
+     [
+      61.0,
+      4.4,
+      156.3
+     ],
+     [
+      72.0,
+      4.5,
+      156.2
+     ],
+     [
+      81.0,
+      4.5,
+      156.1
+     ]
+    ]
+   }
+  },
+  "sleeves": {
+   "sleeve_L": {
+    "points": 40,
+    "s_top_mm": 133.5,
+    "s_under_mm": 114.2,
+    "s_mean_mm": 126.3,
+    "off_skin_min": 4.4,
+    "off_skin_p50": 4.7,
+    "off_skin_max": 28.2,
+    "target_s_top_under_mm": [
+     100,
+     112
+    ],
+    "cap_top_z_cm": 153.1,
+    "cap_top_off_skin_mm": 7.2
+   },
+   "sleeve_R": {
+    "points": 40,
+    "s_top_mm": 133.8,
+    "s_under_mm": 115.2,
+    "s_mean_mm": 126.3,
+    "off_skin_min": 4.4,
+    "off_skin_p50": 4.6,
+    "off_skin_max": 29.3,
+    "target_s_top_under_mm": [
+     100,
+     112
+    ],
+    "cap_top_z_cm": 153.1,
+    "cap_top_off_skin_mm": 7.2
+   }
+  },
+  "hem": {
+   "front": {
+    "points": 45,
+    "mean_cm": 116.14,
+    "min_cm": 115.78,
+    "max_cm": 116.62
+   },
+   "back": {
+    "points": 40,
+    "mean_cm": 116.14,
+    "min_cm": 115.43,
+    "max_cm": 116.75
+   },
+   "z_by_angle_cm": {
+    "0": 115.79,
+    "15": 115.78,
+    "30": 115.91,
+    "45": 116.26,
+    "60": 116.56,
+    "75": 116.35,
+    "90": 116.61,
+    "105": 116.56,
+    "120": 116.16,
+    "135": 115.71,
+    "150": 115.5,
+    "165": 115.43,
+    "180": 115.43,
+    "195": 115.43,
+    "210": 115.48,
+    "225": 115.68,
+    "240": 116.14,
+    "255": 116.51,
+    "270": 116.55,
+    "285": 116.28,
+    "300": 116.56,
+    "315": 116.26,
+    "330": 115.94,
+    "345": 115.8
+   },
+   "all": {
+    "spread_mm": 13.3,
+    "target_cm": 115.9,
+    "mean_cm": 116.14,
+    "side_L_cm": 116.5,
+    "side_R_cm": 116.47
+   },
+   "off_skin_z_115.9_to_118.5_mid_surface_mm": {
+    "all": {
+     "p50": 4.5,
+     "p95": 6.3,
+     "max": 11.1,
+     "min": 4.2
+    },
+    "front +-45": {
+     "p50": 4.5,
+     "p95": 4.9,
+     "max": 5.3,
+     "min": 4.4
+    },
+    "sides": {
+     "p50": 4.5,
+     "p95": 8.0,
+     "max": 11.1,
+     "min": 4.2
+    },
+    "back +-45": {
+     "p50": 4.6,
+     "p95": 5.3,
+     "max": 5.8,
+     "min": 4.4
+    }
+   },
+   "side_seam_flick": {
+    "her left": {
+     "seam_angle_deg": 78.2,
+     "hem_edge_out_vs_neighbours_mm": 2.8,
+     "band_off_skin_at_seam_max_mm": 11.0,
+     "band_off_skin_8_to_20deg_away_median_mm": 4.5,
+     "flick_mm": 6.5
+    },
+    "her right": {
+     "seam_angle_deg": 281.3,
+     "hem_edge_out_vs_neighbours_mm": 2.6,
+     "band_off_skin_at_seam_max_mm": 11.1,
+     "band_off_skin_8_to_20deg_away_median_mm": 4.5,
+     "flick_mm": 6.6
+    }
+   }
+  },
+  "stripe_zone_folds_mm": {
+   "front +-60": {
+    "vertices": 1854,
+    "max_abs_mm": 1.44,
+    "p95_abs_mm": 0.48,
+    "ridge_max_mm": 1.44,
+    "trough_min_mm": -0.82,
+    "at_z_cm": 133.9,
+    "at_angle_deg": 32.0
+   },
+   "back 120-240": {
+    "vertices": 1015,
+    "max_abs_mm": 3.62,
+    "p95_abs_mm": 1.62,
+    "ridge_max_mm": 3.62,
+    "trough_min_mm": -2.66,
+    "at_z_cm": 126.7,
+    "at_angle_deg": 238.0
+   },
+   "sides": {
+    "vertices": 1650,
+    "max_abs_mm": 5.62,
+    "p95_abs_mm": 2.54,
+    "ridge_max_mm": 4.71,
+    "trough_min_mm": -5.62,
+    "at_z_cm": 133.3,
+    "at_angle_deg": 83.0
+   },
+   "about": "cloth radius minus a local quadratic over 25 mm round each vertex, z 121-135; + ridge, - trough; angle 0 front, 90 her left"
+  },
+  "stretch": [
+   {
+    "region": "front, underbust to underarm",
+    "triangles": 3987,
+    "area_pct": 23.6,
+    "area_p5_p95_pct": [
+     4.1,
+     56.7
+    ],
+    "across_p50_pct": 22.5,
+    "along_p50_pct": 1.1
+   },
+   {
+    "region": "back, underbust to underarm",
+    "triangles": 3328,
+    "area_pct": 3.9,
+    "area_p5_p95_pct": [
+     1.1,
+     8.0
+    ],
+    "across_p50_pct": 2.3,
+    "along_p50_pct": 1.9
+   },
+   {
+    "region": "front, stripe zone",
+    "triangles": 3491,
+    "area_pct": 9.9,
+    "area_p5_p95_pct": [
+     4.2,
+     18.7
+    ],
+    "across_p50_pct": 8.2,
+    "along_p50_pct": 2.0
+   },
+   {
+    "region": "back, stripe zone",
+    "triangles": 3255,
+    "area_pct": 3.1,
+    "area_p5_p95_pct": [
+     -0.2,
+     12.2
+    ],
+    "across_p50_pct": 3.5,
+    "along_p50_pct": -0.7
+   },
+   {
+    "region": "front, tuck to waist",
+    "triangles": 1660,
+    "area_pct": 7.7,
+    "area_p5_p95_pct": [
+     5.5,
+     15.3
+    ],
+    "across_p50_pct": 8.1,
+    "along_p50_pct": -1.2
+   },
+   {
+    "region": "back, tuck to waist",
+    "triangles": 1469,
+    "area_pct": 7.4,
+    "area_p5_p95_pct": [
+     2.2,
+     15.0
+    ],
+    "across_p50_pct": 12.4,
+    "along_p50_pct": -3.8
+   },
+   {
+    "region": "sleeve L, all",
+    "triangles": 3766,
+    "area_pct": 4.3,
+    "area_p5_p95_pct": [
+     -0.8,
+     11.1
+    ],
+    "across_p50_pct": 5.2,
+    "along_p50_pct": -0.5
+   },
+   {
+    "region": "sleeve R, all",
+    "triangles": 3784,
+    "area_pct": 4.5,
+    "area_p5_p95_pct": [
+     -0.8,
+     11.1
+    ],
+    "across_p50_pct": 5.5,
+    "along_p50_pct": -0.5
+   }
+  ],
+  "left_right_mm": {
+   "p50": 0.11,
+   "p95": 1.2,
+   "max": 13.2,
+   "where_max_z_cm": 140.1,
+   "where_max_x_mm": -249.7
+  },
+  "gap_to_true_body_mm": {
+   "p5": 4.4,
+   "p50": 4.6,
+   "min": 3.8,
+   "where_min_z_cm": 155.1,
+   "where_min_x_mm": 89.7
+  },
+  "self_crossing_face_pairs": 0,
+  "true_body_crossing_face_pairs": 0,
+  "vertices_inside_true_body": 0,
+  "avatar_crossing_face_pairs": 0,
+  "vertices_inside_avatar_confirmed_by_ray_parity": 0,
+  "uv_fit_mean_max_mm": {
+   "front": [
+    0.02,
+    0.8
+   ],
+   "back": [
+    0.02,
+    0.79
+   ],
+   "sleeve_L": [
+    0.02,
+    0.78
+   ],
+   "sleeve_R": [
+    0.02,
+    0.78
+   ]
+  },
+  "stripe_rows_note": "the stripes and bands are painted level by height (coordinator 2026-12-12): the pattern rows' spread is no longer a fault; guides view draws them by height"
+ },
+ "about_v6": "Drape v6 (2026-12-12), after the user's review of v5i: too much bunching at each side under the arm; the hem, tucked into the skirt's waistband in the outfit, should be pulled down as a wearer tugs a shirt straight. The hem is held at z 115.9, 4.5 mm off the skin, by two temporary 10 mm strips (front, back) sewn to the hem and frozen in MD (shrinkage 100 %): the MD Python API has no call that creates a pin (only GetPinListSize, RemovePin, RemoveAllPins, AttachPatternToAvatarMeasure). The strips are simulation aids only; the render and measures leave them out. The fold measure was also corrected: it now reads only the front and back (a sleeve's underarm beside the side seam had been read as a 56 mm fold), so v5i is re-measured here: under the arm 6.16 (her left) and 6.55 (her right) mm, where the v5 report said 5.62 for the sides.",
+ "kept": "v6c"
+}

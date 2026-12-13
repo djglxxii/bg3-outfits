@@ -1,0 +1,295 @@
+{
+ "about": "Tangerine Tide tee, Body Type 1 (HUM_F), rest pose, the bust points smoothed to a bra-cup form (the avatar the tee is draped on). Measured on the workbench body by tools/tangerine_tide_tee_pattern.py (sections: tee-body-sections.json). Girths: the tape (convex hull of the section, arms dropped, clipped at the armhole and shoulder seams above the underarm). 'form': the dress form the pattern is taken off (the tape, with the hollow under the bust bridged down the front). Heights cm above the sole; lengths and girths mm. Seam lines from the TT_Tee clay [TT], projected to the skin; the side seam and the V are design lines (tee-construction.md). Every number here is measured unless it says otherwise.",
+ "sole_world_z_m": -0.00676,
+ "polar_axis_mm": [
+  0.0,
+  -10.0
+ ],
+ "bra_cups (the avatar)": {
+  "L": {
+   "apex": [
+    0.0885,
+    0.1579,
+    1.3895
+   ],
+   "apex_index": 7401,
+   "normal": [
+    0.278,
+    0.836,
+    0.473
+   ],
+   "apex_moved_mm": -5.59,
+   "largest_change_mm": 5.59,
+   "inward_most_mm": -5.59,
+   "outward_most_mm": 0.09,
+   "vertices_moved": 129,
+   "farthest_moved_from_apex_mm": 17.7,
+   "fit_ring_points": 59,
+   "fit_rms_mm": 0.39
+  },
+  "R": {
+   "apex": [
+    -0.0883,
+    0.1579,
+    1.3895
+   ],
+   "apex_index": 7367,
+   "normal": [
+    -0.278,
+    0.836,
+    0.473
+   ],
+   "apex_moved_mm": -5.59,
+   "largest_change_mm": 5.59,
+   "inward_most_mm": -5.59,
+   "outward_most_mm": 0.09,
+   "vertices_moved": 129,
+   "farthest_moved_from_apex_mm": 17.7,
+   "fit_ring_points": 59,
+   "fit_rms_mm": 0.39
+  },
+  "outside_the_patches_moved_mm": 0.0,
+  "patch_radius_mm": 18.0
+ },
+ "heights_cm": {
+  "hem (the tee's fold)": {
+   "z": 115.9,
+   "source": "brief"
+  },
+  "waistband top (the visible tee ends)": {
+   "z": 117.9,
+   "source": "brief"
+  },
+  "painted hem band top": {
+   "z": 120.0,
+   "source": "brief"
+  },
+  "natural waist (narrowest tape, 118-130)": {
+   "z": 123.0,
+   "source": "measured"
+  },
+  "underbust (the tape's deepest bridge under the apex)": {
+   "z": 132.0,
+   "source": "measured"
+  },
+  "bust apex (smoothed)": {
+   "z": 139.63,
+   "source": "measured"
+  },
+  "underarm (the armhole's lowest point)": {
+   "z": 140.65,
+   "source": "measured: TT armhole on the skin"
+  },
+  "shoulder point (armhole top)": {
+   "z": 153.23,
+   "source": "measured: TT shoulder seam on the skin"
+  },
+  "shoulder neck point": {
+   "z": 155.32,
+   "source": "measured: TT shoulder seam on the skin"
+  },
+  "back neck at the centre back": {
+   "z": 153.49,
+   "source": "measured: TT back neck edge on the skin"
+  },
+  "V point": {
+   "z": 145.97,
+   "source": "design: the painted band's point at 143.5"
+  },
+  "V band point": {
+   "z": 143.5,
+   "source": "brief"
+  }
+ },
+ "girths_mm": {
+  "hem": {
+   "z": 115.9,
+   "tape": 734.9,
+   "form": 734.1
+  },
+  "tuck": {
+   "z": 117.9,
+   "tape": 690.8,
+   "form": 690.4
+  },
+  "band_top": {
+   "z": 120.0,
+   "tape": 648.1,
+   "form": 647.6
+  },
+  "waist": {
+   "z": 123.0,
+   "tape": 613.6,
+   "form": 614.5
+  },
+  "stripe4": {
+   "z": 123.5,
+   "tape": 613.9,
+   "form": 617.7
+  },
+  "stripe3": {
+   "z": 126.8,
+   "tape": 645.8,
+   "form": 664.4
+  },
+  "stripe2": {
+   "z": 130.1,
+   "tape": 697.9,
+   "form": 730.1
+  },
+  "stripe1": {
+   "z": 133.3,
+   "tape": 775.6,
+   "form": 809.0
+  },
+  "underbust": {
+   "z": 132.0,
+   "tape": 728.7,
+   "form": 776.0
+  },
+  "bust": {
+   "z": 139.63,
+   "tape": 936.3,
+   "form": 939.0
+  },
+  "underarm": {
+   "z": 140.65,
+   "tape": 934.3,
+   "form": 937.5
+  }
+ },
+ "girth_high_hip_z114_mm": 769.7,
+ "half_arcs_mm (on the form, split at the side seam)": {
+  "hem": {
+   "z": 115.9,
+   "front_cf_to_side_seam": 181.9,
+   "back_cb_to_side_seam": 185.1
+  },
+  "tuck": {
+   "z": 117.9,
+   "front_cf_to_side_seam": 173.6,
+   "back_cb_to_side_seam": 171.5
+  },
+  "waist": {
+   "z": 123.0,
+   "front_cf_to_side_seam": 160.5,
+   "back_cb_to_side_seam": 146.8
+  },
+  "stripe2": {
+   "z": 130.1,
+   "front_cf_to_side_seam": 200.4,
+   "back_cb_to_side_seam": 164.7
+  },
+  "underbust": {
+   "z": 132.0,
+   "front_cf_to_side_seam": 215.7,
+   "back_cb_to_side_seam": 172.3
+  },
+  "bust": {
+   "z": 139.63,
+   "front_cf_to_side_seam": 274.2,
+   "back_cb_to_side_seam": 195.3
+  },
+  "underarm": {
+   "z": 140.65,
+   "front_cf_to_side_seam": 275.6,
+   "back_cb_to_side_seam": 193.2
+  }
+ },
+ "side_seam": {
+  "share_of_half_girth_from_cf": {
+   "hem": 0.496,
+   "underarm": 0.588
+  },
+  "length_hem_to_underarm": 271.9,
+  "source": "design [mine]: from the underarm point [TT] to the hip's widest point at the hem"
+ },
+ "shoulder": {
+  "neck_point_mm": [
+   83.6,
+   -34.4,
+   155.3
+  ],
+  "shoulder_point_mm": [
+   141.5,
+   -34.2,
+   153.2
+  ],
+  "length_on_skin": 63.7,
+  "drop": 20.9,
+  "run": 57.9,
+  "slope_deg": 19.9,
+  "source": "TT shoulder seam on the skin (a vertical plane 34 mm behind the body's axis)"
+ },
+ "neck_base_girth_approx": {
+  "girth": 869.9,
+  "note": "the body mesh's open top edge (where the head joins): its lowest point per 5 deg round the neck; the mesh's top edge is split at its seams, so approximate"
+ },
+ "across_front": {
+  "z": 146.94,
+  "arc": 324.8,
+  "note": "between the armhole seams, half way up the armhole"
+ },
+ "across_back": {
+  "z": 146.94,
+  "arc": 292.4
+ },
+ "armhole": {
+  "depth_shoulder_point_to_underarm_vertical": 125.8,
+  "girth_on_skin": 399.0,
+  "girth_TT_cloth": 412.0,
+  "on_the_form": {
+   "front": 194.7,
+   "back": 198.8
+  }
+ },
+ "upper_arm": {
+  "axis": "shoulder joint to elbow joint (_L)",
+  "shoulder_to_elbow": 272.8,
+  "angle_below_horizontal_deg": 33.7,
+  "girth_by_s_mm": {
+   "0": 156.3,
+   "20": 274.5,
+   "40": 314.6,
+   "60": 294.7,
+   "80": 283.3,
+   "100": 273.1,
+   "120": 262.8,
+   "140": 253.8,
+   "160": 246.2,
+   "180": 239.2
+  },
+  "at_the_sleeve_hem": {
+   "s": 106.0,
+   "girth": 270.2
+  },
+  "at_the_underarm_line_largest_s40_60": 314.6
+ },
+ "lengths_mm (on the form)": {
+  "neck_point_to_hem_front_over_the_bust": {
+   "length": 533.9,
+   "grid_column": 8
+  },
+  "neck_point_to_hem_back_over_the_blade": {
+   "length": 479.2,
+   "grid_column": 11
+  },
+  "cf_hem_to_v_point": 328.1,
+  "cb_hem_to_back_neck": 392.7,
+  "side_hem_to_underarm": 271.9,
+  "sleeve_top_line_shoulder_point_to_s100": 160.8,
+  "underarm_to_the_arms_underside_s112": 99.5
+ },
+ "tt_reference": {
+  "sleeve_end_cloth_z_cm": [
+   138.02,
+   146.24
+  ],
+  "neck_point_cloth_mm": [
+   84.8,
+   -34.0,
+   155.6
+  ],
+  "back_neck_cloth_z_cm": 153.61
+ }
+}

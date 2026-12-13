@@ -1,0 +1,392 @@
+{
+ "about": "Tangerine Tide skirt, clay stage: the hands against the real skirt, band, loops and rings in the game's loops, as the\nblock-out's hand check did (tools/check_tangerine_tide_blockout.py, parts=hands). Never saves.",
+ "step_s": 0.0667,
+ "rigs": [
+  "ELF_F",
+  "HUM_F"
+ ],
+ "weights": "throwaway, in memory only, never saved (see the docstring)",
+ "loops": {
+  "idle": {
+   "frames": 173,
+   "hand_skirt_min_mm": {
+    "L": 40.9,
+    "R": 18.1
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 111.5,
+    "TT_SkirtRing_L2": 45.3,
+    "TT_SkirtRing_R1": 97.1,
+    "TT_SkirtRing_R2": 40.3
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "walk": {
+   "frames": 30,
+   "hand_skirt_min_mm": {
+    "L": 0.0,
+    "R": 0.0
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 87.5,
+    "TT_SkirtRing_L2": 13.4,
+    "TT_SkirtRing_R1": 69.5,
+    "TT_SkirtRing_R2": 4.0
+   },
+   "skirt_pen": {
+    "hem_corner_behind_slit": {
+     "frames": 3,
+     "mm": 24.9,
+     "at": [
+      "walk@0.47s L 24.9 mm (skirt at +63 deg, z 86.0 cm)",
+      "walk@1.47s L 3.0 mm (skirt at +61 deg, z 86.3 cm)",
+      "walk@1.93s R 5.5 mm (skirt at -73 deg, z 86.3 cm)"
+     ]
+    },
+    "side": {
+     "frames": 1,
+     "mm": 3.6,
+     "at": [
+      "walk@1.00s R 3.6 mm (skirt at -92 deg, z 90.9 cm)"
+     ]
+    }
+   },
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "run": {
+   "frames": 21,
+   "hand_skirt_min_mm": {
+    "L": 33.6,
+    "R": 22.0
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 39.7,
+    "TT_SkirtRing_L2": 30.2,
+    "TT_SkirtRing_R1": 16.0,
+    "TT_SkirtRing_R2": 38.4
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "sprint": {
+   "frames": 19,
+   "hand_skirt_min_mm": {
+    "L": 66.4,
+    "R": 45.6
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 100.8,
+    "TT_SkirtRing_L2": 92.3,
+    "TT_SkirtRing_R1": 63.9,
+    "TT_SkirtRing_R2": 47.6
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "ELF_F:idle": {
+   "frames": 60,
+   "hand_skirt_min_mm": {
+    "L": 2.1,
+    "R": 33.2
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 82.6,
+    "TT_SkirtRing_L2": 40.6,
+    "TT_SkirtRing_R1": 105.3,
+    "TT_SkirtRing_R2": 50.9
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "ELF_F:walk": {
+   "frames": 30,
+   "hand_skirt_min_mm": {
+    "L": 29.1,
+    "R": 0.2
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 82.9,
+    "TT_SkirtRing_L2": 26.8,
+    "TT_SkirtRing_R1": 68.6,
+    "TT_SkirtRing_R2": 11.6
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "ELF_F:run": {
+   "frames": 23,
+   "hand_skirt_min_mm": {
+    "L": 44.5,
+    "R": 42.7
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 59.7,
+    "TT_SkirtRing_L2": 45.6,
+    "TT_SkirtRing_R1": 51.7,
+    "TT_SkirtRing_R2": 60.6
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "ELF_F:sprint": {
+   "frames": 19,
+   "hand_skirt_min_mm": {
+    "L": ">300",
+    "R": 226.7
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": ">300",
+    "TT_SkirtRing_L2": ">300",
+    "TT_SkirtRing_R1": 230.0,
+    "TT_SkirtRing_R2": ">300"
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "sneak": {
+   "frames": 134,
+   "hand_skirt_min_mm": {
+    "L": 222.8,
+    "R": 127.8
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": 273.9,
+    "TT_SkirtRing_L2": 260.9,
+    "TT_SkirtRing_R1": 139.9,
+    "TT_SkirtRing_R2": 136.0
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  },
+  "sneak_idle": {
+   "frames": 176,
+   "hand_skirt_min_mm": {
+    "L": ">300",
+    "R": 180.9
+   },
+   "hand_ring_min_mm": {
+    "TT_SkirtRing_L1": ">300",
+    "TT_SkirtRing_L2": ">300",
+    "TT_SkirtRing_R1": 191.6,
+    "TT_SkirtRing_R2": 189.0
+   },
+   "skirt_pen": {},
+   "ring_pen": {},
+   "loop_cross_frames": 0,
+   "band_pen_frames": 0
+  }
+ },
+ "worst": {
+  "hand_L_skirt_min_mm": {
+   "v": 0.0,
+   "at": "walk@0.47s"
+  },
+  "hand_R_skirt_min_mm": {
+   "v": 0.0,
+   "at": "walk@1.93s"
+  },
+  "skirt_pen_hem_corner_behind_slit": {
+   "v": 24.9,
+   "at": "walk@0.47s L hand"
+  },
+  "skirt_pen_side": {
+   "v": 3.6,
+   "at": "walk@1.00s R hand"
+  }
+ },
+ "compare": {
+  "blockout_pass2": {
+   "note": "blockout.json measured_loops (pass 2: side stand-off 6 mm, flat rings 30 mm forward of the side line) and pass2_sweeps.flat_ring_arc_sweep[0] (flat rings ON the side line, as built now)",
+   "skirt_pen": {
+    "walk": {
+     "frames": 2,
+     "mm": 12.5,
+     "at": [
+      "walk@0.47s L 12.5 mm (skirt at +65 deg from the front, z 85.8 cm)",
+      "walk@1.00s R 3.4 mm (skirt at -91 deg from the front, z 90.8 cm)"
+     ]
+    }
+   },
+   "ring_pen_rings_30mm_forward": {
+    "walk": {
+     "frames": 1,
+     "mm": 0.8
+    }
+   },
+   "ring_pen_rings_on_side_line": {
+    "walk": {
+     "frames": 3,
+     "mm": 1.0
+    },
+    "ELF_F:walk": {
+     "frames": 3,
+     "mm": 1.0
+    }
+   },
+   "hand_skirt_min_mm": {
+    "idle": {
+     "L": 46.9,
+     "R": 22.5
+    },
+    "walk": {
+     "L": 0.2,
+     "R": 0.0
+    },
+    "run": {
+     "L": 32.6,
+     "R": 21.6
+    },
+    "sprint": {
+     "L": 74.0,
+     "R": 47.5
+    },
+    "ELF_F:idle": {
+     "L": 10.1,
+     "R": 42.4
+    },
+    "ELF_F:walk": {
+     "L": 28.1,
+     "R": 0.3
+    },
+    "ELF_F:run": {
+     "L": 44.3,
+     "R": 47.2
+    },
+    "ELF_F:sprint": {
+     "L": ">300",
+     "R": 226.8
+    }
+   }
+  },
+  "now": {
+   "idle": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 40.9,
+     "R": 18.1
+    }
+   },
+   "walk": {
+    "skirt_pen": {
+     "hem_corner_behind_slit": {
+      "frames": 3,
+      "mm": 24.9
+     },
+     "side": {
+      "frames": 1,
+      "mm": 3.6
+     }
+    },
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 0.0,
+     "R": 0.0
+    }
+   },
+   "run": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 33.6,
+     "R": 22.0
+    }
+   },
+   "sprint": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 66.4,
+     "R": 45.6
+    }
+   },
+   "ELF_F:idle": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 2.1,
+     "R": 33.2
+    }
+   },
+   "ELF_F:walk": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 29.1,
+     "R": 0.2
+    }
+   },
+   "ELF_F:run": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 44.5,
+     "R": 42.7
+    }
+   },
+   "ELF_F:sprint": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": ">300",
+     "R": 226.7
+    }
+   },
+   "sneak": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": 222.8,
+     "R": 127.8
+    }
+   },
+   "sneak_idle": {
+    "skirt_pen": {},
+    "ring_pen": {},
+    "loop_cross_frames": 0,
+    "band_cross_frames": 0,
+    "hand_skirt_min_mm": {
+     "L": ">300",
+     "R": 180.9
+    }
+   }
+  }
+ }
+}

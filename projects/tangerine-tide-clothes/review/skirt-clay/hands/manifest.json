@@ -1,0 +1,26 @@
+[
+ {
+  "file": "00_skirt_pen_hem_corner_behind_slit_side.png",
+  "label": "skirt_pen_hem_corner_behind_slit = 24.9: walk@0.47s L hand (side)"
+ },
+ {
+  "file": "00_skirt_pen_hem_corner_behind_slit_front.png",
+  "label": "skirt_pen_hem_corner_behind_slit = 24.9: walk@0.47s L hand (front)"
+ },
+ {
+  "file": "00_skirt_pen_hem_corner_behind_slit_below.png",
+  "label": "skirt_pen_hem_corner_behind_slit = 24.9: walk@0.47s L hand (below)"
+ },
+ {
+  "file": "01_skirt_pen_side_side.png",
+  "label": "skirt_pen_side = 3.6: walk@1.00s R hand (side)"
+ },
+ {
+  "file": "01_skirt_pen_side_front.png",
+  "label": "skirt_pen_side = 3.6: walk@1.00s R hand (front)"
+ },
+ {
+  "file": "01_skirt_pen_side_below.png",
+  "label": "skirt_pen_side = 3.6: walk@1.00s R hand (below)"
+ }
+]

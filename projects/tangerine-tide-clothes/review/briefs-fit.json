@@ -1,0 +1,201 @@
+{
+  "attempt": 2,
+  "source": "HUM_F_CLT_Humans_Underwear_A",
+  "fit_body": "HUM_F_NKD_Body_A_Mesh",
+  "rest_pose": true,
+  "object": "TT_Briefs",
+  "thickness": "single shell as the donor",
+  "front_panel": {
+    "new_vertices": 306,
+    "columns": 10,
+    "rows": 35,
+    "faces": 408,
+    "cut_edge_uv_spread_max": 0.0,
+    "corner_rows_t": [
+      0.0,
+      0.909,
+      0.9209,
+      0.9865,
+      1.0
+    ],
+    "cut_vertices_added": 71,
+    "fly_vertices_removed": 372,
+    "fly_cut_m": {
+      "abs_x_below": 0.026,
+      "z_above": 1.045
+    },
+    "uv": "Coons-interpolated from the cut edge's own UVs (left and right edges keep theirs)",
+    "weights": "inverse distance from the 6 nearest cut-edge vertices, mirrored across x = 0"
+  },
+  "waist": {
+    "cut_z": 1.11514,
+    "edge_vertices": 136,
+    "removed_vertices": 318,
+    "donor_top_z_m": [
+      1.2065,
+      1.2124
+    ],
+    "drop_mm": [
+      82.2,
+      88.2
+    ],
+    "edge_body_girth_change_mm": [
+      -3.8,
+      42.9
+    ],
+    "edge_matched_to_cut_mm": [
+      -2.1,
+      14.6
+    ],
+    "sewn_row_faces": 135,
+    "cap_width_donor_mm": [
+      0.53,
+      3.86
+    ],
+    "clearance_edge_to_cloth_before_cut_mm": 2.7,
+    "target_top_z_m": 1.1242,
+    "target_above_sole_cm": 113.1,
+    "method": "level cut; the donor's top 8.5 mm (turned cap + row under it) lowered and sewn on"
+  },
+  "donor_vertices": 902,
+  "cap": {
+    "vertices": 176,
+    "narrowed_for_the_skin": 42,
+    "width_mm": {
+      "min": 0.264,
+      "median": 1.491,
+      "max": 6.602
+    },
+    "faces_short_before_lifting": 29,
+    "faces_cleared_off_skin_and_skirt": 43,
+    "faces_still_short": 0
+  },
+  "roughness": {
+    "donor_as_imported": {
+      "median_deg": 7.22,
+      "p95_deg": 66.73,
+      "p99_deg": 112.47,
+      "max_deg": 134.57,
+      "edges_over_30_deg": 297
+    },
+    "after_rebuild_and_subdivision": {
+      "median_deg": 0.16,
+      "p95_deg": 25.04,
+      "p99_deg": 97.52,
+      "max_deg": 134.57,
+      "edges_over_30_deg": 338
+    },
+    "fit_step_move_mm": {
+      "min": 0.01,
+      "p05": 0.079,
+      "median": 1.209,
+      "p95": 4.241,
+      "max": 10.553
+    },
+    "added_by_the_fit": {
+      "edges_sharper_by_over_20_deg": 216,
+      "edges_sharper_by_over_45_deg": 66,
+      "of_edges": 8358,
+      "where_z_m_over_20": [
+        0.941,
+        1.116,
+        1.125
+      ]
+    }
+  },
+  "briefs": {
+    "triangles": 5644,
+    "vertices": 2929,
+    "new_vertices": 695,
+    "top_edge_z_m": {
+      "min": 1.1242,
+      "max": 1.1242,
+      "above_sole_cm": [
+        113.1,
+        113.1
+      ]
+    },
+    "top_edge_nearest_band_mm": 11.1,
+    "open_edges": [
+      {
+        "vertices": 88,
+        "mean_z_m": 1.1242,
+        "x_m": [
+          -0.145,
+          0.145
+        ]
+      },
+      {
+        "vertices": 64,
+        "mean_z_m": 1.0166,
+        "x_m": [
+          0.007,
+          0.158
+        ]
+      },
+      {
+        "vertices": 64,
+        "mean_z_m": 1.0164,
+        "x_m": [
+          -0.158,
+          -0.007
+        ]
+      }
+    ],
+    "crossing_pairs": {
+      "body": 0,
+      "skirt": 0,
+      "band": 0,
+      "tee": 0
+    },
+    "skin_gap_mm": {
+      "min": 0.288,
+      "median": 3.362
+    },
+    "skirt_inner_face_gap_mm": {
+      "min": 0.534,
+      "where_m": [
+        0.1464,
+        0.005,
+        1.1208
+      ],
+      "p05": 0.915
+    },
+    "uv_layers": [
+      "UVMap"
+    ],
+    "vertex_groups_count": 5,
+    "vertex_groups": [
+      "Hip_L_Twist_01",
+      "Hip_R_Twist_01",
+      "Root_M",
+      "Spine1_M",
+      "Spine2_M"
+    ],
+    "left_right_difference_mm": {
+      "min": 0.0,
+      "p05": 0.003,
+      "median": 0.175,
+      "p95": 0.966,
+      "max": 3.348
+    },
+    "left_right_difference_front_panel_mm": {
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.015,
+      "p95": 0.153,
+      "max": 0.239
+    },
+    "roughness_fitted": {
+      "median_deg": 2.08,
+      "p95_deg": 31.75,
+      "p99_deg": 118.79,
+      "max_deg": 171.17,
+      "edges_over_30_deg": 442
+    }
+  },
+  "weights": {
+    "maximum_influences": 4,
+    "maximum_sum_error": 4.936009645462036e-08
+  }
+}

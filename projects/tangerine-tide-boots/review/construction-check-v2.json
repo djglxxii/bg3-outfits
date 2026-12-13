@@ -1,0 +1,264 @@
+{
+  "garment": "construction: TT_BootUpper, TT_BootLining, TT_BootSole, TT_BootHeel, TT_BootTopStrap, TT_BootAnkleStrap, TT_BootKeepers, TT_BootBuckles, TT_BootProngs, TT_BootRing, TT_BootRingTab, TT_BootStrapLoops",
+  "checks": [
+    {
+      "status": "warn",
+      "check": "TT_BootUpper: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootUpper: edges closed",
+      "detail": "no raw edges; 1981 mm of edge lies on TT_BootLining (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "TT_BootLining: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootLining: edges closed",
+      "detail": "no raw edges; 1981 mm of edge lies on TT_BootUpper (a seam: say which is on top)"
+    },
+    {
+      "status": "warn",
+      "check": "TT_BootSole: thickness",
+      "detail": "4% of the piece has a back layer, median 3.3 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootSole: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "TT_BootHeel: thickness",
+      "detail": "1% of the piece has a back layer, median 5.3 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootHeel: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootTopStrap: thickness",
+      "detail": "93% of the piece has a back layer, median 2.6 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootTopStrap: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "TT_BootTopStrap: cord ends",
+      "detail": "2 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +153 y -74 z 209 mm; x -152 y -74 z 208 mm"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootAnkleStrap: thickness",
+      "detail": "93% of the piece has a back layer, median 2.7 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootAnkleStrap: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "TT_BootAnkleStrap: cord ends",
+      "detail": "2 end(s) reach nothing within 4 mm: each needs a knot, an eyelet, a bow, a tassel or an aglet as its own part, or to run into the piece it ties (a finished end modelled in one piece with the cord also lands here; name it in the review). At x +152 y -60 z 149 mm; x -152 y -60 z 148 mm"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootKeepers: thickness",
+      "detail": "89% of the piece has a back layer, median 1.1 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootKeepers: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootBuckles: thickness",
+      "detail": "100% of the piece has a back layer, median 2.0 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootBuckles: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootProngs: thickness",
+      "detail": "100% of the piece has a back layer, median 0.9 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootProngs: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootRing: thickness",
+      "detail": "100% of the piece has a back layer, median 3.8 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootRing: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootRingTab: thickness",
+      "detail": "91% of the piece has a back layer, median 1.0 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootRingTab: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootStrapLoops: thickness",
+      "detail": "86% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootStrapLoops: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "TT_BootStrapLoops: cord ends",
+      "detail": "every end meets another part or piece"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "TT_BootUpper": {
+      "vertices": 10584,
+      "triangles": 20832,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "TT_BootLining": 1980.8
+      }
+    },
+    "TT_BootLining": {
+      "vertices": 5124,
+      "triangles": 9912,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {
+        "TT_BootUpper": 1980.8
+      }
+    },
+    "TT_BootSole": {
+      "vertices": 2520,
+      "triangles": 5032,
+      "back_layer_percent": 3.6,
+      "thickness_mm_median": 3.3,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "TT_BootHeel": {
+      "vertices": 760,
+      "triangles": 1512,
+      "back_layer_percent": 0.8,
+      "thickness_mm_median": 5.3,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "TT_BootTopStrap": {
+      "vertices": 3216,
+      "triangles": 6440,
+      "back_layer_percent": 93.3,
+      "thickness_mm_median": 2.64,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 2
+    },
+    "TT_BootAnkleStrap": {
+      "vertices": 4488,
+      "triangles": 8984,
+      "back_layer_percent": 93.1,
+      "thickness_mm_median": 2.7,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 2
+    },
+    "TT_BootKeepers": {
+      "vertices": 1152,
+      "triangles": 2304,
+      "back_layer_percent": 88.6,
+      "thickness_mm_median": 1.1,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "TT_BootBuckles": {
+      "vertices": 1152,
+      "triangles": 2304,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 1.97,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "TT_BootProngs": {
+      "vertices": 776,
+      "triangles": 1536,
+      "back_layer_percent": 99.6,
+      "thickness_mm_median": 0.94,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "TT_BootRing": {
+      "vertices": 768,
+      "triangles": 1536,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 3.77,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "TT_BootRingTab": {
+      "vertices": 720,
+      "triangles": 1432,
+      "back_layer_percent": 91.5,
+      "thickness_mm_median": 1.01,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "TT_BootStrapLoops": {
+      "vertices": 1104,
+      "triangles": 2176,
+      "back_layer_percent": 85.6,
+      "thickness_mm_median": 1.4,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {},
+      "cord_ends_free": 0
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 6,
+    "ok": 21
+  }
+}

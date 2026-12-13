@@ -1,0 +1,787 @@
+{
+ "hidden_region": {
+  "name": "feet",
+  "codes": "150-152",
+  "top_cm": 10.6,
+  "note": "the boot masks only `feet`: the shins region runs to 37.8 cm, above the 29.5 cm shaft top"
+ },
+ "let_out_for_the_leg_mm": {
+  "most": 0.0,
+  "rings": 0,
+  "where": {
+   "h_cm": 3.0,
+   "deg_from_front_toward_outer": 0
+  },
+  "rows_h_cm": []
+ },
+ "sole_cm": {
+  "length": 24.6,
+  "width": 11.7,
+  "thickness_forefoot": 3.0,
+  "lugs": 0.8,
+  "top_at_ball": 3.0,
+  "top_at_heel": 6.0
+ },
+ "heel_cm": {
+  "block_height": 3.79,
+  "breast_y_top": -3.8,
+  "breast_y_ground": -3.8,
+  "back_y": -11.8
+ },
+ "zip_strip": {
+  "width_mm": 15.0,
+  "thick_mm": 2.0,
+  "from_cm": 8.0,
+  "to_cm": 29.5,
+  "lapped_over_the_top_and_down_inside_mm": 5.0,
+  "under_both_straps": true
+ },
+ "straps": {
+  "shaft_loops_world": [
+   [
+    0.09975430369377136,
+    -0.11779634654521942,
+    0.23316127061843872
+   ],
+   [
+    0.055143240839242935,
+    -0.08794967830181122,
+    0.23305249214172363
+   ],
+   [
+    0.11238935589790344,
+    -0.10356428474187851,
+    0.1529339998960495
+   ]
+  ],
+  "top": {
+   "height_cm": 24.0,
+   "round_boot_mm": 339.8,
+   "strap_length_mm": 407.6,
+   "zip_at_mm": 185.7,
+   "buckle_world": [
+    0.1502906233072281,
+    -0.044984426349401474,
+    0.2323632389307022
+   ],
+   "frame_mid_world": [
+    0.14693771302700043,
+    -0.03243498504161835,
+    0.23243282735347748
+   ],
+   "out_world": [
+    0.9541403651237488,
+    0.1561421900987625,
+    -0.25541284680366516
+   ],
+   "zip_world": [
+    0.05034057796001434,
+    -0.05874011293053627,
+    0.23304295539855957
+   ]
+  },
+  "ring": {
+   "x_from_buckle_mm": 105.8,
+   "mm_ahead_of_zip": -42.5,
+   "faces_deg_from_front_toward_outer": -136.0,
+   "outer_mm": 46.0,
+   "inner_mm": 36.0,
+   "rim_width_mm": 5.0,
+   "rim_thick_mm": 2.5,
+   "tilt_mm_per_mm": 0.10702431072575562,
+   "strap_lift_over_back_rim_mm": 3.67
+  },
+  "ring_centre_world": [
+   0.07012000679969788,
+   -0.1000438779592514,
+   0.1520354300737381
+  ],
+  "tab_world": [
+   0.0743894875049591,
+   -0.09800425171852112,
+   0.12187022715806961
+  ],
+  "ankle": {
+   "height_cm": {
+    "front": 15.0,
+    "back": 16.0,
+    "inner": 15.5
+   },
+   "round_boot_mm": 288.2,
+   "strap_length_mm": 356.0,
+   "zip_at_mm": 148.3,
+   "buckle_world": [
+    0.1376623958349228,
+    -0.04867169260978699,
+    0.14665405452251434
+   ],
+   "frame_mid_world": [
+    0.13593338429927826,
+    -0.03592561185359955,
+    0.14544647932052612
+   ],
+   "out_world": [
+    0.9946881532669067,
+    0.06297764182090759,
+    -0.08142083138227463
+   ],
+   "zip_world": [
+    0.05848408117890358,
+    -0.058755699545145035,
+    0.14818765223026276
+   ]
+  }
+ },
+ "paint_guides": [
+  {
+   "name": "side panel U seam",
+   "quarter": "front-outer",
+   "points_left_boot": [
+    [
+     0.11924,
+     -0.00717,
+     0.12666
+    ],
+    [
+     0.12023,
+     -0.00306,
+     0.12131
+    ],
+    [
+     0.12188,
+     0.00224,
+     0.11596
+    ],
+    [
+     0.12383,
+     0.00796,
+     0.11061
+    ],
+    [
+     0.12599,
+     0.01421,
+     0.10526
+    ],
+    [
+     0.12832,
+     0.02118,
+     0.0999
+    ],
+    [
+     0.13068,
+     0.02863,
+     0.09455
+    ],
+    [
+     0.13283,
+     0.03621,
+     0.0892
+    ],
+    [
+     0.13486,
+     0.04147,
+     0.08506
+    ],
+    [
+     0.13749,
+     0.04438,
+     0.0812
+    ],
+    [
+     0.14035,
+     0.0447,
+     0.07789
+    ],
+    [
+     0.143,
+     0.04263,
+     0.07534
+    ],
+    [
+     0.14515,
+     0.03861,
+     0.07375
+    ],
+    [
+     0.14677,
+     0.03327,
+     0.0732
+    ],
+    [
+     0.14781,
+     0.02704,
+     0.07375
+    ],
+    [
+     0.14819,
+     0.02027,
+     0.07534
+    ],
+    [
+     0.14799,
+     0.01345,
+     0.07789
+    ],
+    [
+     0.14724,
+     0.00692,
+     0.0812
+    ],
+    [
+     0.14598,
+     0.00094,
+     0.08506
+    ],
+    [
+     0.14434,
+     -0.00416,
+     0.0892
+    ],
+    [
+     0.14209,
+     -0.00955,
+     0.09455
+    ],
+    [
+     0.13988,
+     -0.01437,
+     0.0999
+    ],
+    [
+     0.13744,
+     -0.01867,
+     0.10526
+    ],
+    [
+     0.13548,
+     -0.02219,
+     0.11061
+    ],
+    [
+     0.13393,
+     -0.02526,
+     0.11596
+    ],
+    [
+     0.13281,
+     -0.02815,
+     0.12131
+    ],
+    [
+     0.13209,
+     -0.03084,
+     0.12666
+    ]
+   ]
+  },
+  {
+   "name": "side panel U seam",
+   "quarter": "front-inner",
+   "points_left_boot": [
+    [
+     0.06105,
+     -0.03079,
+     0.12666
+    ],
+    [
+     0.06047,
+     -0.02813,
+     0.12131
+    ],
+    [
+     0.05964,
+     -0.02532,
+     0.11596
+    ],
+    [
+     0.05866,
+     -0.02239,
+     0.11061
+    ],
+    [
+     0.05742,
+     -0.01903,
+     0.10526
+    ],
+    [
+     0.05616,
+     -0.01502,
+     0.0999
+    ],
+    [
+     0.05512,
+     -0.01032,
+     0.09455
+    ],
+    [
+     0.05424,
+     -0.00514,
+     0.0892
+    ],
+    [
+     0.05371,
+     -0.00021,
+     0.08506
+    ],
+    [
+     0.05332,
+     0.00574,
+     0.0812
+    ],
+    [
+     0.05313,
+     0.01242,
+     0.07789
+    ],
+    [
+     0.05324,
+     0.01947,
+     0.07534
+    ],
+    [
+     0.05369,
+     0.02647,
+     0.07375
+    ],
+    [
+     0.05456,
+     0.03294,
+     0.0732
+    ],
+    [
+     0.05584,
+     0.03843,
+     0.07375
+    ],
+    [
+     0.05742,
+     0.04252,
+     0.07534
+    ],
+    [
+     0.05924,
+     0.04462,
+     0.07789
+    ],
+    [
+     0.06108,
+     0.04431,
+     0.0812
+    ],
+    [
+     0.06276,
+     0.04138,
+     0.08506
+    ],
+    [
+     0.06398,
+     0.03607,
+     0.0892
+    ],
+    [
+     0.06517,
+     0.02845,
+     0.09455
+    ],
+    [
+     0.06661,
+     0.02097,
+     0.0999
+    ],
+    [
+     0.06832,
+     0.01401,
+     0.10526
+    ],
+    [
+     0.0702,
+     0.00747,
+     0.11061
+    ],
+    [
+     0.07174,
+     0.00197,
+     0.11596
+    ],
+    [
+     0.07281,
+     -0.0025,
+     0.12131
+    ],
+    [
+     0.07369,
+     -0.00657,
+     0.12666
+    ]
+   ]
+  }
+ ],
+ "tris": {
+  "TT_BootFoot": 9216,
+  "TT_BootShaft": 18048,
+  "TT_BootSole": 5180,
+  "TT_BootHeel": 1800,
+  "TT_BootTopStrap": 7440,
+  "TT_BootAnkleStrap": 6920,
+  "TT_BootBuckles": 5376,
+  "TT_BootRing": 2880,
+  "TT_BootRingTab": 3576,
+  "TT_BootZipStrip": 4232,
+  "TT_BootStrapLoops": 1224
+ },
+ "tris_total": 65892,
+ "mosh_pit_tris_total": 55058,
+ "self_crossings": {},
+ "crossing_pairs": {},
+ "crossings_with_visible_body": {
+  "TT_BootFoot": 0,
+  "TT_BootShaft": 0,
+  "TT_BootSole": 0,
+  "TT_BootHeel": 0,
+  "TT_BootTopStrap": 0,
+  "TT_BootAnkleStrap": 0,
+  "TT_BootBuckles": 0,
+  "TT_BootRing": 0,
+  "TT_BootRingTab": 0,
+  "TT_BootZipStrip": 0,
+  "TT_BootStrapLoops": 0
+ },
+ "crossings_with_hidden_feet_info": {
+  "TT_BootFoot": 22,
+  "TT_BootShaft": 0,
+  "TT_BootSole": 1354,
+  "TT_BootHeel": 432,
+  "TT_BootTopStrap": 0,
+  "TT_BootAnkleStrap": 0,
+  "TT_BootBuckles": 0,
+  "TT_BootRing": 0,
+  "TT_BootRingTab": 0,
+  "TT_BootZipStrip": 0,
+  "TT_BootStrapLoops": 0
+ },
+ "open_edges": {
+  "TT_BootFoot": {
+   "open_edges": 384,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootShaft": {
+   "open_edges": 384,
+   "sewn_to_its_own_shell": 186,
+   "not_against_anything": 0
+  },
+  "TT_BootSole": {
+   "open_edges": 576,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootHeel": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootTopStrap": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootAnkleStrap": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootBuckles": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootRing": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootRingTab": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootZipStrip": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  },
+  "TT_BootStrapLoops": {
+   "open_edges": 0,
+   "sewn_to_its_own_shell": 0,
+   "not_against_anything": 0
+  }
+ },
+ "shaft_top": {
+  "height_cm": 29.5,
+  "inner_gap_to_leg_mm": [
+   7.7,
+   20.0
+  ],
+  "by_side_mm": {
+   "front": [
+    9.1,
+    16.9
+   ],
+   "outer": [
+    9.9,
+    14.7
+   ],
+   "back": [
+    11.3,
+    17.0
+   ],
+   "inner": [
+    8.2,
+    18.2
+   ]
+  },
+  "opening_cm": {
+   "across": 12.2,
+   "front_to_back": 13.8
+  }
+ },
+ "upper_nearest_visible_skin_mm": 6.5,
+ "heel_as_built_cm": {
+  "sole_top_at_heel": 5.99,
+  "sole_top_at_ball": 2.99,
+  "sole_slab_mm": 22.0,
+  "lugs_mm": 8.0,
+  "block_with_lugs_mm": 38.0,
+  "lowest_z_above_ground_mm": -0.0
+ },
+ "strap_to_shaft_mm_min_median": {
+  "TT_BootTopStrap": [
+   0.35,
+   3.35
+  ],
+  "TT_BootAnkleStrap": [
+   0.32,
+   3.52
+  ],
+  "TT_BootZipStrip": [
+   0.27,
+   1.82
+  ],
+  "TT_BootRingTab": [
+   0.28,
+   1.88
+  ]
+ },
+ "hardware_mm": {
+  "ring_outer_measured": 49.3,
+  "ring_stands_off_boot_max": 7.15,
+  "ankle_strap_near_ring_off_boot_max": 7.05,
+  "strap_top_off_boot_where_flat": 3.3,
+  "buckle": {
+   "frame_across": 38.0,
+   "frame_along": 27.0,
+   "wire_d": 2.2,
+   "roller_d": 3.2,
+   "start_skived_to": 1.2
+  },
+  "buckle_stack_off_boot": {
+   "top": 9.98,
+   "ankle": 9.92
+  },
+  "strap": {
+   "width": 30.0,
+   "thick": 3.0,
+   "keeper_w": 8.0,
+   "keeper_t": 1.5,
+   "tip_past_keeper": 20.0
+  },
+  "tab": {
+   "width": 10.0,
+   "thick": 1.2
+  },
+  "zip_strip": {
+   "width": 15.0,
+   "thick": 2.0
+  }
+ },
+ "mirror_diff_mm_left_right_counts": {
+  "TT_BootFoot": [
+   0.0,
+   2400,
+   2400
+  ],
+  "TT_BootShaft": [
+   0.0,
+   4608,
+   4608
+  ],
+  "TT_BootSole": [
+   0.0,
+   1440,
+   1440
+  ],
+  "TT_BootHeel": [
+   0.0,
+   452,
+   452
+  ],
+  "TT_BootTopStrap": [
+   0.0,
+   1864,
+   1864
+  ],
+  "TT_BootAnkleStrap": [
+   0.0,
+   1734,
+   1734
+  ],
+  "TT_BootBuckles": [
+   0.0,
+   1348,
+   1348
+  ],
+  "TT_BootRing": [
+   0.0,
+   720,
+   720
+  ],
+  "TT_BootRingTab": [
+   0.0,
+   896,
+   896
+  ],
+  "TT_BootZipStrip": [
+   0.0,
+   1060,
+   1060
+  ],
+  "TT_BootStrapLoops": [
+   0.0,
+   312,
+   312
+  ]
+ },
+ "source_proportions": {
+  "shaft_across_top_cm": {
+   "source": 11.6,
+   "how": "rim 1.24 x the leg in the frontal view",
+   "pack_depth": 12.2,
+   "pass1": 11.4,
+   "pass2": 12.6,
+   "pass3": 12.0
+  },
+  "shaft_across_ankle_cm": {
+   "source": "narrower than the top (lasted)",
+   "pack_depth": 11.9,
+   "pass1": 9.0,
+   "pass2": 11.2,
+   "pass3": "7.5 across x 10.2 deep at 15 cm"
+  },
+  "air_inside_top_mm": {
+   "source": "about 10 at the sides and back",
+   "coordinator": "pass 3: 8-12, a little more at the back",
+   "pass1": [
+    3.6,
+    16.7
+   ],
+   "pass2": [
+    10.5,
+    21.9
+   ],
+   "pass3": "see shaft_top"
+  },
+  "strap_width_mm": {
+   "source": [
+    29,
+    38
+   ],
+   "pack": [
+    26,
+    29
+   ],
+   "coordinator": 30,
+   "pass1": 25,
+   "pass2": 35,
+   "pass3": 30.0
+  },
+  "sole_at_ball_mm": {
+   "source": [
+    29,
+    33
+   ],
+   "pack": 31,
+   "pass1": 20,
+   "pass2": 30,
+   "pass3": 30.0
+  },
+  "heel_ground_to_sole_top_mm": {
+   "source": "not readable: her heel is lifted mid-stride",
+   "pack": 58,
+   "pieces": 55,
+   "pass1": 55,
+   "pass2": 60,
+   "pass3": 60.0
+  },
+  "sole_length_cm": {
+   "pack": 24.3,
+   "pass1": 27.8,
+   "pass2": 25.9,
+   "pass3": 24.6
+  },
+  "foot_ahead_of_shaft_front_cm": {
+   "pack": 12.3,
+   "pass1": 15.5,
+   "pass2": 12.9,
+   "pass3": 13.4
+  },
+  "toe_box_height_cm_3cm_behind_tip": {
+   "pack": 6.0,
+   "coordinator": "pass 3: a tall blunt engineer box",
+   "pass1": 7.4,
+   "pass2": 6.1,
+   "pass3": 7.6
+  },
+  "top_strap_centre_cm": {
+   "source": [
+    23.5,
+    25.5
+   ],
+   "pack": 27.2,
+   "pieces": 25.2,
+   "pass1": 25.2,
+   "pass2": 24.0,
+   "pass3": 24.0
+  },
+  "ankle_strap_centre_cm": {
+   "source": [
+    14.6,
+    17.1
+   ],
+   "pack": 17.3,
+   "pieces": 12.0,
+   "pass1": 12.0,
+   "pass2": {
+    "front": 15.0,
+    "back": 16.0
+   },
+   "pass3": {
+    "front": 15.0,
+    "back": 16.0
+   }
+  },
+  "buckle_mm": {
+   "source": "about 42-45 tall, one opening",
+   "pass1": "34 square, centre bar",
+   "pass2": "44 x 32 wire roller",
+   "pass3": "38 x 27 wire roller"
+  },
+  "ring": {
+   "source": "about 1.5 strap widths across, front-inner quarter",
+   "pieces": "inner ankle, tab 20 mm behind the zip's line",
+   "pass1": "40 outside, inner side",
+   "pass2": "54 outside, front-inner",
+   "pass3": "46 outside, inner side behind the zip (the instep bulges 9 mm under a front-inner ring)"
+  }
+ },
+ "seconds": 1.9
+}

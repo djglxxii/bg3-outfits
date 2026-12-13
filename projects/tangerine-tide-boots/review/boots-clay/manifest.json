@@ -1,0 +1,58 @@
+{
+ "worn_front": "worn, front",
+ "worn_back": "worn, back",
+ "worn_outer": "worn, her left boot's outer side",
+ "worn_inner": "worn, her left boot's inner side (right leg and boot cut away)",
+ "worn_34": "worn, three-quarter front (her left)",
+ "alone_both": "both boots alone, front three-quarter",
+ "above": "her left boot from above, into the shaft (the leg hidden)",
+ "below": "the soles from below",
+ "close_buckle_top": "the top strap's buckle, its folded start, tongue and keeper (her left, outer side)",
+ "close_buckle_top_side": "the top strap's buckle, side-on along the strap (layers)",
+ "close_buckle_ankle": "the ankle strap's buckle, its folded start, tongue and keeper (her left, outer side)",
+ "close_buckle_ankle_side": "the ankle strap's buckle, side-on along the strap (layers)",
+ "close_ring": "the harness ring at her left inner ankle, its tab and the strap through it",
+ "close_ring_edge": "the harness ring edge-on from the front: the strap under its front rim, over its back rim",
+ "close_ring_below": "the ring's tab from below, folded round the lower rim",
+ "close_zip": "the zip strip on her left inner side, from the shaft's top to the ankle strap (the zip is painted later)",
+ "close_zip_top": "the strip's top and the top strap crossing it",
+ "close_top_edge": "the shaft's top edge, turned in, and the calf in it",
+ "close_toe": "the toe",
+ "close_heel": "the heel block and its join to the sole (outer side)",
+ "close_heel_back": "the heel from behind",
+ "cut_top": "cut level at 28 cm: the two layers (shell and lining, 4 mm) and the calf inside",
+ "cut_ankle": "cut level at 18 cm: the shaft's wall and the leg inside",
+ "cut_side": "cut through her left boot's middle (x = 10 cm): the footbed, sole, heel; the hidden foot left out",
+ "tail_top": "the top strap's tail past its keeper, from the outer back",
+ "fold_top": "section through the top buckle along the strap's middle, from above: the start folded round the hinge bar and sewn down, the tongue over it, the prong through the tongue to the roller, the keeper",
+ "tail_ankle": "the ankle strap's tail past its keeper, from the outer back",
+ "fold_ankle": "section through the ankle buckle along the strap's middle, from above: the start folded round the hinge bar and sewn down, the tongue over it, the prong through the tongue to the roller, the keeper",
+ "cut_heel_seat": "section through the heel seat (x = 10 cm): the upper's edge on the welt, the slab, the heel block",
+ "cut_wall_back": "section of the shaft's back wall below the top (x = 10 cm): shell, lining turned in 40 mm, the calf (labelled)",
+ "_build": "clay pass 3",
+ "_labels": {
+  "cut_wall_back": [
+   [
+    "outer shell",
+    0.6999973654747009,
+    0.60000279545784
+   ],
+   [
+    "lining (turned in)",
+    0.6200071573257446,
+    0.60000279545784
+   ],
+   [
+    "calf",
+    0.38515356183052063,
+    0.60000279545784
+   ],
+   [
+    "top edge, turned in",
+    0.6599974632263184,
+    0.10000330209732056
+   ]
+  ]
+ },
+ "_stamped": "clay pass 3"
+}

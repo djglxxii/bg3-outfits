@@ -1,0 +1,180 @@
+{
+ "seams": [
+  {
+   "seam": "1 front seam L",
+   "a": 167.4,
+   "b": 167.4,
+   "diff": -0.0
+  },
+  {
+   "seam": "2 front seam R",
+   "a": 167.4,
+   "b": 167.4,
+   "diff": -0.0
+  },
+  {
+   "seam": "3 side-back seam L",
+   "a": 299.2,
+   "b": 299.2,
+   "diff": 0.0
+  },
+  {
+   "seam": "4 side-back seam R",
+   "a": 299.2,
+   "b": 299.2,
+   "diff": 0.0
+  },
+  {
+   "seam": "5 centre back below the zip",
+   "a": 158.1,
+   "b": 158.1,
+   "diff": -0.0
+  },
+  {
+   "seam": "6 centre back zip (closed as worn)",
+   "a": 143.0,
+   "b": 143.0,
+   "diff": 0.0
+  },
+  {
+   "seam": "7 dart L",
+   "a": 99.8,
+   "b": 99.8,
+   "diff": 0.0
+  },
+  {
+   "seam": "8 dart R",
+   "a": 99.8,
+   "b": 99.8,
+   "diff": 0.0
+  },
+  {
+   "seam": "9 waist seam back_L.waist_cb, skirt eased",
+   "a": 69.9,
+   "b": 70.0,
+   "diff": -0.1
+  },
+  {
+   "seam": "10 waist seam back_L.waist_side, skirt eased",
+   "a": 44.5,
+   "b": 44.5,
+   "diff": -0.0
+  },
+  {
+   "seam": "11 waist seam side_L.waist, skirt eased",
+   "a": 140.3,
+   "b": 140.4,
+   "diff": -0.1
+  },
+  {
+   "seam": "12 waist seam centre_front.waist, skirt eased",
+   "a": 275.8,
+   "b": 276.1,
+   "diff": -0.2
+  },
+  {
+   "seam": "13 waist seam side_R.waist, skirt eased",
+   "a": 140.3,
+   "b": 140.4,
+   "diff": -0.1
+  },
+  {
+   "seam": "14 waist seam back_R.waist_side, skirt eased",
+   "a": 44.5,
+   "b": 44.5,
+   "diff": -0.0
+  },
+  {
+   "seam": "15 waist seam back_R.waist_cb, skirt eased",
+   "a": 69.9,
+   "b": 70.0,
+   "diff": -0.1
+  }
+ ],
+ "waistband": {
+  "skirt_waist_edges": 785.9,
+  "eased_in": 0.6,
+  "lower_edge": 785.2,
+  "body_girth_at_lower": 766.4,
+  "lower_ease": 18.8,
+  "upper_edge": 741.1,
+  "body_girth_at_upper": 690.8,
+  "upper_ease": 50.3,
+  "contour_radius_inner": 620.9,
+  "contour_angle_deg": 68.4,
+  "straight_band_cut_to_lower_edge_gap_at_top_mm": 7.0,
+  "straight_band_cut_to_upper_edge_short_at_lower_mm": 44.2
+ },
+ "hem": {
+  "per_panel": {
+   "centre_front": 344.8,
+   "side_L": 176.3,
+   "side_R": 176.3,
+   "back_L": 179.2,
+   "back_R": 179.2
+  },
+  "total": 1055.8,
+  "hip_girth": 996.0,
+  "hem_over_hip": 59.8,
+  "body_girth_at_hem": 934.3,
+  "form_girth_at_hem": 1015.8
+ },
+ "side_panel_width": {
+  "z114.2": 140.0,
+  "z97.0": 181.1,
+  "z97.7": 180.7,
+  "z85.7": 176.3
+ },
+ "centre_front_width": {
+  "z114.2": 276.1,
+  "z97.0": 320.2,
+  "z85.7": 344.8
+ },
+ "back_width": {
+  "z114.2": 138.7,
+  "z85.7": 179.2
+ },
+ "ring_clearance_mm": {
+  "z111.3": {
+   "to_front_seam": 35.6,
+   "to_sideback_seam": 63.7
+  },
+  "z108.8": {
+   "to_front_seam": 38.8,
+   "to_sideback_seam": 69.1
+  },
+  "z106.3": {
+   "to_front_seam": 41.4,
+   "to_sideback_seam": 73.9
+  },
+  "z99.4": {
+   "to_front_seam": 47.1,
+   "to_sideback_seam": 82.3
+  },
+  "z96.9": {
+   "to_front_seam": 48.0,
+   "to_sideback_seam": 83.1
+  },
+  "z94.4": {
+   "to_front_seam": 48.3,
+   "to_sideback_seam": 82.8
+  }
+ },
+ "dart": {
+  "width": 25,
+  "back_panel_reduction_seat_to_waist": 62.9,
+  "tip_z_cm": 105.7
+ },
+ "hem_squared_rise_mm": {
+  "used": false,
+  "centre_front": 11.4,
+  "back": 2.8
+ },
+ "waist_trued_mm": {
+  "centre_front": 0.35,
+  "side": 0.83,
+  "back_cb_of_dart": 0.09,
+  "back_side_of_dart": 5.53
+ },
+ "problems": []
+}

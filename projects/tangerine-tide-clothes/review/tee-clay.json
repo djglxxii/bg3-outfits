@@ -1,0 +1,983 @@
+{
+ "about": "Tangerine Tide tee, clay stage (MD pass 1): measure TT_Tee (tools/import_tangerine_tide_md_tee.py) against the\naccepted drape (drape-v6c-1200.obj, projects/tangerine-tide/pattern/tee-drape-v1.json), the true body and the skirt.\nReads the tee's workbench copy; saves nothing.",
+ "object": "TT_Tee",
+ "date": "2026-12-12",
+ "pass": "MD pass 2",
+ "triangles": {
+  "total": 26016,
+  "outer": 11536,
+  "inner": 11536,
+  "turned_edges": 2944,
+  "vertices": 13004
+ },
+ "layer_share_pct_of_triangles": {
+  "outer": 44.3,
+  "inner_back_layer": 44.3,
+  "turned_edge": 11.3
+ },
+ "thickness_mm": {
+  "min": 1.663,
+  "p5": 1.82,
+  "p50": 1.999,
+  "max": 2.0,
+  "target": 2.0,
+  "outer_face_backed_pct": 100.0,
+  "note": "each outer vertex to the inner face (the seam grooves take up to 0.18 off the outer face only; nowhere thinned below 1.5 mm)",
+  "under_1_6_mm": {
+   "vertices": 0,
+   "z_cm": []
+  }
+ },
+ "raw_edges": 0,
+ "crossings_rest_pose": {
+  "self": 0,
+  "TT_Tee+TT_SkirtBand": 0,
+  "TT_Tee+TT_Skirt": 0,
+  "TT_Tee+true_body": 0,
+  "note": "the whole true body, arms included (rest pose)"
+ },
+ "clearance_from_true_body_mm": {
+  "inner_face": {
+   "min": 0.793,
+   "p5": 2.198,
+   "p50": 2.66,
+   "max": 40.817,
+   "min_at": {
+    "z_cm": 116.91,
+    "angle_deg": -18.7,
+    "x_mm": -41.8
+   },
+   "max_at": {
+    "z_cm": 141.88,
+    "angle_deg": -70.5,
+    "x_mm": -167.8
+   },
+   "under_0_7": 0,
+   "nearest_400_where_z_cm": [
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    130,
+    132,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156
+   ]
+  },
+  "outer_face": {
+   "min": 2.775,
+   "p5": 4.153,
+   "p50": 4.627,
+   "max": 42.767
+  }
+ },
+ "relaxation_mm": {
+  "junctions": {
+   "p50": 0.161,
+   "p99": 1.113,
+   "max": 1.237,
+   "vertices_moved_over_0_05": 81
+  },
+  "seams": {
+   "p50": 0.053,
+   "p99": 0.576,
+   "max": 1.218,
+   "vertices_moved_over_0_05": 662
+  },
+  "back_belly": {
+   "p50": 0.05,
+   "p99": 0.364,
+   "max": 0.479,
+   "vertices_moved_over_0_05": 414
+  },
+  "remesh_creases": {
+   "p50": 0.0,
+   "p99": 0.0,
+   "max": 0.0,
+   "vertices_moved_over_0_05": 0
+  }
+ },
+ "moved_from_drape_mm": {
+  "drape_to_outer_face": {
+   "rest": {
+    "p50": 0.065,
+    "p99": 0.386,
+    "max": 0.76,
+    "points": 13246
+   },
+   "relaxed": {
+    "p50": 0.155,
+    "p99": 0.986,
+    "max": 2.55,
+    "points": 1693
+   },
+   "seam": {
+    "p50": 0.146,
+    "p99": 0.226,
+    "max": 0.295,
+    "points": 80
+   },
+   "edge": {
+    "p50": 0.062,
+    "p99": 0.522,
+    "max": 0.733,
+    "points": 507
+   },
+   "press": {
+    "p50": 0.223,
+    "p99": 3.635,
+    "max": 6.672,
+    "points": 891
+   }
+  },
+  "cut_off_points": 376,
+  "outer_face_to_drape": {
+   "p50": 0.0,
+   "p99": 1.3,
+   "max": 5.326
+  },
+  "worst_rest_at": [
+   {
+    "z_cm": 135.57,
+    "angle_deg": -80.2,
+    "x_mm": -132.1,
+    "mm": 0.76
+   },
+   {
+    "z_cm": 141.2,
+    "angle_deg": -72.9,
+    "x_mm": -180.7,
+    "mm": 0.7
+   },
+   {
+    "z_cm": 141.01,
+    "angle_deg": -76.1,
+    "x_mm": -172.5,
+    "mm": 0.69
+   },
+   {
+    "z_cm": 136.96,
+    "angle_deg": -102.1,
+    "x_mm": -139.2,
+    "mm": 0.68
+   },
+   {
+    "z_cm": 136.39,
+    "angle_deg": 95.1,
+    "x_mm": 142.1,
+    "mm": 0.61
+   },
+   {
+    "z_cm": 136.77,
+    "angle_deg": 97.0,
+    "x_mm": 141.1,
+    "mm": 0.6
+   }
+  ],
+  "note": "rest = away from the open edges (8 mm), the relaxed places, the seam strips (2 mm) and the waistband press: only the reduction to game density; relaxed = the local relaxations (seams, junctions, lower back and belly); seam = the 0.18 mm groove; edge = the hems' and neck's last 8 mm (the drape's curled edges, flattened by the turned edge); press = under and just above the waistband (z <= press top)"
+ },
+ "edges": {
+  "v_point": {
+   "z_cm": 145.74,
+   "angle_deg": 0.0,
+   "x_mm": 0.0,
+   "target_cm": 145.97,
+   "angle_between_edges_15mm_deg": 92.7,
+   "x_off_centre_mm": 0.02
+  },
+  "painted_band_point": {
+   "z_cm": 143.16,
+   "angle_deg": 0.0,
+   "x_mm": 0.1,
+   "target_cm": 143.5,
+   "note": "tee.json front flat (0, 285.2 mm) through the pattern UV"
+  },
+  "back_neck_centre": {
+   "z_cm": 156.07,
+   "angle_deg": -179.8,
+   "x_mm": -0.2
+  },
+  "hem": {
+   "z_cm_min_max": [
+    116.89,
+    117.11
+   ],
+   "target_cm": 115.9
+  },
+  "sleeve_hem_R": {
+   "z_cm_min_max": [
+    137.22,
+    143.42
+   ],
+   "outer_x_mm": -273.9
+  },
+  "sleeve_hem_L": {
+   "z_cm_min_max": [
+    137.31,
+    143.45
+   ],
+   "outer_x_mm": 273.8
+  },
+  "loop_vertices": {
+   "neck": 106,
+   "hem": 138,
+   "sleeve_R": 62,
+   "sleeve_L": 62
+  }
+ },
+ "neck_edge_off_skin_mm": {
+  "min": 3.8,
+  "p50": 4.547,
+  "max": 13.125,
+  "min_at": {
+   "z_cm": 156.06,
+   "angle_deg": -108.1,
+   "x_mm": -77.5
+  },
+  "max_at": {
+   "z_cm": 145.74,
+   "angle_deg": 0.0,
+   "x_mm": 0.0
+  },
+  "stations": [
+   {
+    "z_cm": 145.98,
+    "angle_deg": -2.3,
+    "x_mm": -4.3,
+    "off_skin_mm": 12.3
+   },
+   {
+    "z_cm": 148.23,
+    "angle_deg": 17.4,
+    "x_mm": 26.5,
+    "off_skin_mm": 7.5
+   },
+   {
+    "z_cm": 151.53,
+    "angle_deg": 41.2,
+    "x_mm": 47.8,
+    "off_skin_mm": 4.6
+   },
+   {
+    "z_cm": 154.05,
+    "angle_deg": 71.0,
+    "x_mm": 63.7,
+    "off_skin_mm": 4.6
+   },
+   {
+    "z_cm": 156.0,
+    "angle_deg": 105.1,
+    "x_mm": 78.2,
+    "off_skin_mm": 4.4
+   },
+   {
+    "z_cm": 156.34,
+    "angle_deg": 139.1,
+    "x_mm": 51.4,
+    "off_skin_mm": 4.5
+   },
+   {
+    "z_cm": 156.07,
+    "angle_deg": 175.7,
+    "x_mm": 5.1,
+    "off_skin_mm": 5.0
+   },
+   {
+    "z_cm": 156.37,
+    "angle_deg": -146.2,
+    "x_mm": -42.5,
+    "off_skin_mm": 4.3
+   },
+   {
+    "z_cm": 156.16,
+    "angle_deg": -111.8,
+    "x_mm": -75.8,
+    "off_skin_mm": 4.5
+   },
+   {
+    "z_cm": 154.51,
+    "angle_deg": -78.7,
+    "x_mm": -67.6,
+    "off_skin_mm": 4.5
+   },
+   {
+    "z_cm": 152.19,
+    "angle_deg": -47.8,
+    "x_mm": -52.5,
+    "off_skin_mm": 4.5
+   },
+   {
+    "z_cm": 148.92,
+    "angle_deg": -22.1,
+    "x_mm": -31.8,
+    "off_skin_mm": 7.2
+   }
+  ]
+ },
+ "neck_band_guide": {
+  "width_mm": 20.0,
+  "attribute": "TT_NeckDist (mm from the neck edge, straight 3D distance to the edge line, on every vertex)",
+  "lower_point_centre_front": {
+   "z_cm": 144.39,
+   "angle_deg": 0.0,
+   "x_mm": 0.0,
+   "target_cm": 143.5,
+   "off_target_mm": 8.9
+  },
+  "centre_back": {
+   "z_cm": 154.28,
+   "angle_deg": -180.0,
+   "x_mm": -0.0
+  },
+  "v_edges_bow": {
+   "v_edge_her_right": {
+    "length_mm": 182.4,
+    "bow_3d_max_mm": 15.7,
+    "bow_front_view_max_mm": 6.1,
+    "from_": {
+     "z_cm": 145.74,
+     "angle_deg": 0.0,
+     "x_mm": 0.0
+    },
+    "to": {
+     "z_cm": 155.94,
+     "angle_deg": -104.5,
+     "x_mm": -78.5
+    }
+   },
+   "v_edge_her_left": {
+    "length_mm": 183.3,
+    "bow_3d_max_mm": 15.8,
+    "bow_front_view_max_mm": 6.0,
+    "from_": {
+     "z_cm": 145.74,
+     "angle_deg": 0.0,
+     "x_mm": 0.0
+    },
+    "to": {
+     "z_cm": 156.0,
+     "angle_deg": 105.1,
+     "x_mm": 78.2
+    }
+   }
+  },
+  "note": "bow: the worn V edge's furthest point from the straight line between the V's point and the shoulder seam (3D; and in the front view, x-z)"
+ },
+ "tape_line": {
+  "cleavage": {
+   "level_z_cm": 136.75,
+   "bust_points_x_mm": [
+    -72.5,
+    72.3
+   ],
+   "depth_inside_tape_between_bust_points_mm": {
+    "max": 1.24,
+    "at_x_mm": -15.6,
+    "median": 1.08
+   },
+   "note": "the level cut through the tee's most forward point; the tape line is the cut's convex envelope on the front; the drape spans the gap between the bust points"
+  },
+  "centre_back": {
+   "depth_inside_tape_max_mm": 20.36,
+   "at_z_cm": 125.1,
+   "note": "the cut at x = 0 from z 118 to 150; the tape is its convex envelope on the back"
+  }
+ },
+ "outer_triangle_shape": {
+  "min_angle_deg": {
+   "min": 4.655,
+   "p5": 13.899,
+   "p50": 40.857
+  },
+  "under_15_deg": 908,
+  "away_from_seams": {
+   "min_angle_deg": {
+    "min": 4.655,
+    "p5": 22.566,
+    "p50": 45.977
+   },
+   "under_15_deg": 48,
+   "worst_at": [
+    {
+     "z_cm": 140.33,
+     "angle_deg": -111.1,
+     "x_mm": -197.0
+    },
+    {
+     "z_cm": 140.41,
+     "angle_deg": 111.2,
+     "x_mm": 196.4
+    },
+    {
+     "z_cm": 140.76,
+     "angle_deg": -111.7,
+     "x_mm": -199.8
+    },
+    {
+     "z_cm": 140.85,
+     "angle_deg": 111.8,
+     "x_mm": 199.3
+    },
+    {
+     "z_cm": 120.06,
+     "angle_deg": -122.1,
+     "x_mm": -61.6
+    }
+   ]
+  },
+  "note": "the seams' groove strips (1.2 mm rows beside each seam, 5 mm samples) are long thin triangles by design"
+ },
+ "seam_junctions": [
+  {
+   "z_cm": 140.26,
+   "x_mm": -148.6,
+   "seams": [
+    "armhole_back R",
+    "armhole_front R",
+    "side R",
+    "sleeve R"
+   ]
+  },
+  {
+   "z_cm": 153.01,
+   "x_mm": -166.0,
+   "seams": [
+    "armhole_back R",
+    "armhole_front R",
+    "shoulder R"
+   ]
+  },
+  {
+   "z_cm": 140.3,
+   "x_mm": 148.7,
+   "seams": [
+    "armhole_back L",
+    "armhole_front L",
+    "side L",
+    "sleeve L"
+   ]
+  },
+  {
+   "z_cm": 153.0,
+   "x_mm": 166.1,
+   "seams": [
+    "armhole_back L",
+    "armhole_front L",
+    "shoulder L"
+   ]
+  }
+ ],
+ "waistband_fit": {
+  "ray_gap_mm": {
+   "min": 0.503,
+   "p5": 0.558,
+   "p50": 0.866,
+   "max": 4.38,
+   "rays": 3249,
+   "crossing": 0,
+   "tightest": [
+    {
+     "gap_mm": 0.5,
+     "z_cm": 116.95,
+     "angle_deg": 32.0
+    },
+    {
+     "gap_mm": 0.51,
+     "z_cm": 116.95,
+     "angle_deg": 31.0
+    },
+    {
+     "gap_mm": 0.51,
+     "z_cm": 116.95,
+     "angle_deg": 29.0
+    },
+    {
+     "gap_mm": 0.51,
+     "z_cm": 116.95,
+     "angle_deg": 120.0
+    },
+    {
+     "gap_mm": 0.51,
+     "z_cm": 116.95,
+     "angle_deg": -19.0
+    },
+    {
+     "gap_mm": 0.51,
+     "z_cm": 116.95,
+     "angle_deg": 30.0
+    }
+   ]
+  },
+  "nearest_tee_vertex_to_band_mm": {
+   "min": 0.33,
+   "p50": 0.512,
+   "min_at": {
+    "z_cm": 116.93,
+    "angle_deg": 124.3,
+    "x_mm": 69.0
+   }
+  },
+  "nearest_band_vertex_to_tee_mm": {
+   "min": 0.343,
+   "p50": 2.528,
+   "min_at": {
+    "z_cm": 116.96,
+    "angle_deg": 126.9,
+    "x_mm": 63.7
+   }
+  },
+  "limit_mm": 0.3,
+  "note": "rays from the torso's axis every 1 degree and 1 mm from z 116.95 to 117.85: the band's first surface (inner face, then its top edge's turn) minus the tee's outer face (its last surface)",
+  "min_gap_mm": 0.33,
+  "median_gap_mm": 0.87,
+  "tightest_at": {
+   "z_cm": 116.93,
+   "angle_deg": 124.3,
+   "x_mm": 69.0
+  }
+ },
+ "waistband_press": {
+  "vertices": 315,
+  "move_mm_max": 8.54,
+  "move_mm_p95": 2.39,
+  "move_mm_median": 0.36,
+  "max_at": {
+   "z_cm": 116.9,
+   "angle_deg": -100.3
+  },
+  "z_range_cm": [
+   116.89,
+   119.69
+  ],
+  "vertex_gap_after_min_mm": -0.12
+ },
+ "waistband_room": {
+  "cells": 0,
+  "least_room_mm": null,
+  "where": []
+ },
+ "hull_depth_mm": {
+  "cleavage": {
+   "max": 2.5,
+   "p95": 1.8,
+   "deepest": {
+    "z_cm": 142.57,
+    "angle_deg": 8.1,
+    "x_mm": 20.7
+   },
+   "points": 46
+  },
+  "under_the_bust": {
+   "max": 3.2,
+   "p95": 2.1,
+   "deepest": {
+    "z_cm": 132.77,
+    "angle_deg": -30.7,
+    "x_mm": -85.0
+   },
+   "points": 90
+  },
+  "small_of_the_back": {
+   "max": -0.9,
+   "p95": -1.1,
+   "deepest": {
+    "z_cm": 126.02,
+    "angle_deg": -179.9,
+    "x_mm": -0.1
+   },
+   "points": 30
+  },
+  "torso_119_5_to_140": {
+   "max": 3.2,
+   "deepest": {
+    "z_cm": 132.77,
+    "angle_deg": -30.7,
+    "x_mm": -85.0
+   }
+  },
+  "limit": 5.0,
+  "note": "positive = inside the tape-measure line (convex hull of the body without arms, 10 mm slabs)"
+ },
+ "left_right_mm": {
+  "outer_face": {
+   "p50": 0.128,
+   "p95": 1.1,
+   "max": 3.284,
+   "max_at": {
+    "z_cm": 139.3,
+    "angle_deg": 65.8,
+    "x_mm": 134.6
+   }
+  },
+  "above_the_press": {
+   "p50": 0.127,
+   "p95": 1.13,
+   "max": 3.284,
+   "max_at": {
+    "z_cm": 139.3,
+    "angle_deg": 65.8,
+    "x_mm": 134.6
+   }
+  },
+  "drape_was": {
+   "p50": 0.1,
+   "p95": 0.82,
+   "max": 12.74,
+   "where_max_z_cm": 116.1,
+   "where_max_x_mm": -134.7
+  },
+  "mirrored": "no: the drape's own halves differ by more than 1 mm in places (front p99 2.3, back p99 4.3, sleeves max 2.2 mm), so mirroring would move it more than the brief allows; the topology is symmetric (her left triangulated as her right's mirror)"
+ },
+ "dents": {
+  "clusters": [],
+  "dense": 6713,
+  "p50_mm": 0.18311646833917364,
+  "p99_mm": 0.9157187565772515
+ },
+ "build": {
+  "seams": {
+   "lines": {
+    "side R": 55,
+    "side L": 55,
+    "shoulder R": 20,
+    "shoulder L": 20,
+    "armhole_front R": 49,
+    "armhole_front L": 49,
+    "armhole_back R": 45,
+    "armhole_back L": 45,
+    "sleeve R": 14,
+    "sleeve L": 14
+   },
+   "groove_depth_mm": 0.18,
+   "groove_strip_mm": 2.4,
+   "shoulder_rows_share": 0.33,
+   "eased_in_mm": 6.0,
+   "junction_fade_mm": [
+    10.0,
+    16.0
+   ],
+   "groove_vertices": 975
+  },
+  "seam_lines_as_draped_mm": {
+   "side R": {
+    "ridge_p50": 0.65,
+    "ridge_min_max": [
+     -4.5,
+     11.31
+    ],
+    "ridge_zigzag_p95": 6.25,
+    "sideways_zigzag_p95": 0.14
+   },
+   "side L": {
+    "ridge_p50": -0.53,
+    "ridge_min_max": [
+     -3.88,
+     36.62
+    ],
+    "ridge_zigzag_p95": 18.16,
+    "sideways_zigzag_p95": 0.15
+   },
+   "shoulder R": {
+    "ridge_p50": -2.77,
+    "ridge_min_max": [
+     -5.43,
+     0.96
+    ],
+    "ridge_zigzag_p95": 1.28,
+    "sideways_zigzag_p95": 0.04
+   },
+   "shoulder L": {
+    "ridge_p50": 2.7,
+    "ridge_min_max": [
+     0.91,
+     2.9
+    ],
+    "ridge_zigzag_p95": 0.1,
+    "sideways_zigzag_p95": 0.06
+   },
+   "armhole_front R": {
+    "ridge_p50": -2.31,
+    "ridge_min_max": [
+     -2.47,
+     1.24
+    ],
+    "ridge_zigzag_p95": 0.01,
+    "sideways_zigzag_p95": 0.33
+   },
+   "armhole_front L": {
+    "ridge_p50": -2.93,
+    "ridge_min_max": [
+     -8.7,
+     0.73
+    ],
+    "ridge_zigzag_p95": 0.02,
+    "sideways_zigzag_p95": 0.31
+   },
+   "armhole_back R": {
+    "ridge_p50": 0.59,
+    "ridge_min_max": [
+     -1.58,
+     15.94
+    ],
+    "ridge_zigzag_p95": 3.27,
+    "sideways_zigzag_p95": 0.13
+   },
+   "armhole_back L": {
+    "ridge_p50": 0.48,
+    "ridge_min_max": [
+     -4.44,
+     15.68
+    ],
+    "ridge_zigzag_p95": 6.69,
+    "sideways_zigzag_p95": 0.14
+   },
+   "sleeve R": {
+    "ridge_p50": -1.78,
+    "ridge_min_max": [
+     -3.11,
+     -0.46
+    ],
+    "ridge_zigzag_p95": 1.24,
+    "sideways_zigzag_p95": 0.13
+   },
+   "sleeve L": {
+    "ridge_p50": 6.94,
+    "ridge_min_max": [
+     6.94,
+     6.94
+    ],
+    "ridge_zigzag_p95": 0.0,
+    "sideways_zigzag_p95": 0.12
+   }
+  },
+  "thickness": {
+   "total_mm": 2.0,
+   "keep_off_skin_mm": 0.7,
+   "crossing_rounds": [
+    [
+     0,
+     0
+    ]
+   ],
+   "thickness_mm_p5_p50_min_max": [
+    1.82,
+    2.0,
+    1.82,
+    2.0
+   ],
+   "thinned_vertices": 0,
+   "thinned_where_z_cm": [],
+   "thinned_by_skin_first": 0
+  },
+  "relaxation": {
+   "iterations": 24,
+   "cap_mm": 1.5,
+   "zone_cap_mm": 0.6,
+   "seam_radius_mm": 10.0,
+   "junction_radius_mm": 14.0,
+   "junctions": {
+    "vertices": 88,
+    "max_mm": 1.24,
+    "p99_mm": 1.11
+   },
+   "seams": {
+    "vertices": 1095,
+    "max_mm": 1.22,
+    "p99_mm": 0.58
+   },
+   "back_belly": {
+    "vertices": 620,
+    "max_mm": 0.48,
+    "p99_mm": 0.36
+   },
+   "all": {
+    "vertices": 1803,
+    "max_mm": 1.24,
+    "p99_mm": 0.57
+   }
+  },
+  "seam_lines_after_relaxing_mm": {
+   "side R": {
+    "ridge_p50": 1.17,
+    "ridge_min_max": [
+     -4.34,
+     6.87
+    ],
+    "ridge_zigzag_p95": 4.96,
+    "sideways_zigzag_p95": 0.14
+   },
+   "side L": {
+    "ridge_p50": 0.64,
+    "ridge_min_max": [
+     -3.48,
+     16.83
+    ],
+    "ridge_zigzag_p95": 8.6,
+    "sideways_zigzag_p95": 0.14
+   },
+   "shoulder R": {
+    "ridge_p50": -0.48,
+    "ridge_min_max": [
+     -2.59,
+     0.3
+    ],
+    "ridge_zigzag_p95": 1.0,
+    "sideways_zigzag_p95": 0.04
+   },
+   "shoulder L": {
+    "ridge_p50": 2.8,
+    "ridge_min_max": [
+     0.62,
+     3.37
+    ],
+    "ridge_zigzag_p95": 0.27,
+    "sideways_zigzag_p95": 0.06
+   },
+   "armhole_front R": {
+    "ridge_p50": -3.51,
+    "ridge_min_max": [
+     -4.25,
+     2.15
+    ],
+    "ridge_zigzag_p95": 0.01,
+    "sideways_zigzag_p95": 0.32
+   },
+   "armhole_front L": {
+    "ridge_p50": -4.8,
+    "ridge_min_max": [
+     -9.59,
+     1.66
+    ],
+    "ridge_zigzag_p95": 0.01,
+    "sideways_zigzag_p95": 0.32
+   },
+   "armhole_back R": {
+    "ridge_p50": 0.69,
+    "ridge_min_max": [
+     -2.3,
+     5.36
+    ],
+    "ridge_zigzag_p95": 3.12,
+    "sideways_zigzag_p95": 0.13
+   },
+   "armhole_back L": {
+    "ridge_p50": 0.52,
+    "ridge_min_max": [
+     -3.41,
+     7.85
+    ],
+    "ridge_zigzag_p95": 5.02,
+    "sideways_zigzag_p95": 0.15
+   },
+   "sleeve R": {
+    "ridge_p50": 0.12,
+    "ridge_min_max": [
+     0.12,
+     0.12
+    ],
+    "ridge_zigzag_p95": 0.0,
+    "sideways_zigzag_p95": 0.14
+   },
+   "sleeve L": {
+    "ridge_p50": 4.95,
+    "ridge_min_max": [
+     4.95,
+     4.95
+    ],
+    "ridge_zigzag_p95": 0.0,
+    "sideways_zigzag_p95": 0.13
+   }
+  },
+  "hem_cut": {
+   "front": [
+    9.94,
+    9.31,
+    14.45
+   ],
+   "back": [
+    10.93,
+    9.91,
+    14.45
+   ]
+  },
+  "skirt_from": {
+   "file": "reference\\game\\workbench\\tangerine-tide.blend",
+   "modified": "Sat Dec 12 12:01:04 2026",
+   "parts": [
+    "TT_Skirt",
+    "TT_SkirtBand",
+    "TT_SkirtLoops",
+    "TT_SkirtRing_L1",
+    "TT_SkirtRing_L2",
+    "TT_SkirtRing_R1",
+    "TT_SkirtRing_R2"
+   ]
+  },
+  "refine_last": {
+   "round": 11,
+   "outer_triangles": 11536,
+   "worst_max_p99_candidates": {
+    "front": [
+     0.599,
+     0.357,
+     19
+    ],
+    "back": [
+     0.682,
+     0.367,
+     14
+    ],
+    "sleeve": [
+     2.357,
+     0.428,
+     32
+    ]
+   }
+  },
+  "remesh": null,
+  "choices_mine": {
+   "lattice_mm": 11.0,
+   "seam_samples_mm": 5.0,
+   "edge_samples_mm": 5.5,
+   "refine_tol_mm": 0.4,
+   "max_outer_triangles": 15000,
+   "groove_half_width_mm": 1.2,
+   "groove_ease_mm": 6.0,
+   "t_min_mm": 1.5,
+   "t_min_under_band_mm": 1.5,
+   "band_aim_mm": 0.5,
+   "band_floor_mm": 0.35,
+   "press_allow_mm": 0.5,
+   "extra_step_mm": 0.25
+  }
+ }
+}

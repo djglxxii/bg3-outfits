@@ -1,0 +1,548 @@
+{
+ "object": "TT_TeeY2K",
+ "construction": {
+  "triangles": 37992,
+  "vertices": 18992,
+  "raw_open_edges": 0,
+  "self_crossings": 0,
+  "true_body_crossing_pairs": 0,
+  "skirt_crossing_pairs": {
+   "TT_SkirtBand|TT_TeeY2K": 708
+  },
+  "thickness_outer_to_inner_mm": {
+   "min": 1.83,
+   "p5": 2.0,
+   "median": 2.0,
+   "p95": 2.0,
+   "max": 2.0
+  },
+  "back_layer_share_pct": 98.3,
+  "area_m2": {
+   "60": 0.1742,
+   "61": 0.1393,
+   "62": 0.0638,
+   "64": 0.3708,
+   "65": 0.0053
+  }
+ },
+ "bust_bumps": {
+  "her left": {
+   "vertices": 91,
+   "largest_bump_mm": 0.151,
+   "largest_dent_mm": 0.177,
+   "at": {
+    "z_cm": 139.2,
+    "x_mm": 93.1,
+    "y_mm": 161.6
+   },
+   "at_from_bust_point_mm": 7.4,
+   "cloth_over_true_nipple_mm": 3.23,
+   "inner_face_over_true_nipple_mm": 1.24
+  },
+  "her right": {
+   "vertices": 92,
+   "largest_bump_mm": 0.151,
+   "largest_dent_mm": 0.177,
+   "at": {
+    "z_cm": 139.2,
+    "x_mm": -93.1,
+    "y_mm": 161.6
+   },
+   "at_from_bust_point_mm": 7.5,
+   "cloth_over_true_nipple_mm": 3.28,
+   "inner_face_over_true_nipple_mm": 1.3
+  },
+  "floor: the back, z 125-135, |x| < 80 (same measure)": {
+   "largest_bump_mm": 0.054,
+   "largest_dent_mm": 0.034
+  },
+  "about": "outer vertex minus a quadratic fitted to the outer surface within 20 mm, along its normal; + stands out"
+ },
+ "v_neck": {
+  "v_point": {
+   "z_cm": 144.8,
+   "x_mm": 0.0,
+   "y_mm": 109.0
+  },
+  "v_point_cm": 144.77,
+  "v_point_station_cm": 146.9,
+  "band_point_cm": 143.47,
+  "band_point_target_cm": 143.5,
+  "band_point_off_skin_mm": 21.0,
+  "v_point_off_skin_mm": 15.3,
+  "sides": {
+   "her left": {
+    "points": 23,
+    "z_from_to_cm": [
+     144.77,
+     156.08
+    ],
+    "length_mm": 197.9,
+    "max_dev_from_straight_3d_mm": 12.84,
+    "max_dev_from_straight_front_view_mm": 2.51,
+    "max_dev_from_its_plane_mm": 1.37,
+    "front_view_angle_to_vertical_deg": 33.3,
+    "front_view_within_1mm_of_the_33deg_line_up_to_cm": 156.08,
+    "front_view_max_off_the_33deg_line_mm": 3.02,
+    "front_view_tightest_turn_radius_mm": 11.9,
+    "reaches_cm": 156.08,
+    "surface_angle_to_centre_line_deg": 23.6
+   },
+   "her right": {
+    "points": 23,
+    "z_from_to_cm": [
+     144.77,
+     156.08
+    ],
+    "length_mm": 197.9,
+    "max_dev_from_straight_3d_mm": 12.84,
+    "max_dev_from_straight_front_view_mm": 2.51,
+    "max_dev_from_its_plane_mm": 1.37,
+    "front_view_angle_to_vertical_deg": 33.3,
+    "front_view_within_1mm_of_the_33deg_line_up_to_cm": 156.08,
+    "front_view_max_off_the_33deg_line_mm": 3.02,
+    "front_view_tightest_turn_radius_mm": 11.9,
+    "reaches_cm": 156.08,
+    "surface_angle_to_centre_line_deg": 23.6
+   }
+  },
+  "rows": "the V edge is the panels' top row: every grid row ends on it (no face is cut by the edge)",
+  "neck_point": {
+   "z_cm": 156.1,
+   "x_mm": 77.1,
+   "y_mm": -34.0
+  },
+  "opening_width_at_the_shoulder_seam_mm": 154.1,
+  "back_neck_under_the_neck_points_mm": 20.0,
+  "edge_length_mm": 629.0,
+  "edge_length_note": "the outer edge round the opening; the rolled rim inside it is about 1 mm in all round, so its loop is about 6 mm shorter"
+ },
+ "clearance_from_true_skin_mm": {
+  "outer": {
+   "min": 3.31,
+   "p5": 4.02,
+   "median": 6.14,
+   "p95": 22.29,
+   "max": 37.05
+  },
+  "outer_least_at": {
+   "z_cm": 116.9,
+   "x_mm": 69.1,
+   "y_mm": -57.1
+  },
+  "outer_most_at": {
+   "z_cm": 138.4,
+   "x_mm": 0.0,
+   "y_mm": 166.8
+  },
+  "inner": {
+   "min": 1.32,
+   "p5": 2.03,
+   "median": 4.18,
+   "p95": 20.37,
+   "max": 35.64
+  },
+  "inner_least_at": {
+   "z_cm": 116.8,
+   "x_mm": 68.8,
+   "y_mm": -55.3
+  },
+  "vertices_inside_true_body": 0
+ },
+ "hull_depth_mm": [
+  {
+   "region": "cleavage: front, |x| < 30 mm, z 135-144",
+   "points": 230,
+   "max_mm": -2.1,
+   "p95_mm": -3.9,
+   "where_z_cm": 140.2,
+   "where_x_mm": 28.9
+  },
+  {
+   "region": "under the bust: front, |x| 30-110 mm, z 128-136",
+   "points": 398,
+   "max_mm": -3.0,
+   "p95_mm": -4.1,
+   "where_z_cm": 135.2,
+   "where_x_mm": 95.5
+  },
+  {
+   "region": "small of the back: back, |x| < 50 mm, z 117-128",
+   "points": 245,
+   "max_mm": -3.1,
+   "p95_mm": -3.8,
+   "where_z_cm": 117.4,
+   "where_x_mm": 45.1
+  },
+  {
+   "region": "spine: back, |x| < 20 mm, z 118-150",
+   "points": 318,
+   "max_mm": -3.4,
+   "p95_mm": -3.7,
+   "where_z_cm": 149.2,
+   "where_x_mm": 0.0
+  },
+  {
+   "region": "sternum: front, |x| < 20 mm, z 128-141",
+   "points": 161,
+   "max_mm": -2.4,
+   "p95_mm": -4.2,
+   "where_z_cm": 140.1,
+   "where_x_mm": 13.4
+  },
+  {
+   "region": "belly midline: front, |x| < 20 mm, z 118-128",
+   "points": 77,
+   "max_mm": -5.3,
+   "p95_mm": -5.7,
+   "where_z_cm": 118.6,
+   "where_x_mm": 15.3
+  },
+  {
+   "region": "between the shoulder blades: back, |x| < 110, z 138-152",
+   "points": 831,
+   "max_mm": -1.4,
+   "p95_mm": -2.8,
+   "where_z_cm": 150.7,
+   "where_x_mm": 104.8
+  },
+  {
+   "region": "front, anywhere",
+   "points": 4234,
+   "max_mm": 7.8,
+   "p95_mm": 0.2,
+   "where_z_cm": 153.6,
+   "where_x_mm": 142.9
+  },
+  {
+   "region": "back, anywhere",
+   "points": 3640,
+   "max_mm": 7.8,
+   "p95_mm": -1.5,
+   "where_z_cm": 153.6,
+   "where_x_mm": 142.9
+  }
+ ],
+ "centre_back": {
+  "cloth_inside_straight_tape_mm": {
+   "max": -2.8,
+   "at_z_cm": 132.9
+  },
+  "cloth_y_mm": {
+   "117.9": -59.4,
+   "119.9": -61.0,
+   "121.9": -64.7,
+   "123.9": -69.2,
+   "125.9": -74.0,
+   "127.9": -78.8,
+   "129.9": -82.6,
+   "131.9": -86.4,
+   "133.9": -90.8,
+   "135.9": -95.8,
+   "137.9": -101.0,
+   "139.9": -106.1,
+   "141.9": -109.9,
+   "143.9": -111.7,
+   "145.9": -111.8,
+   "147.9": -110.1,
+   "149.9": -106.2
+  },
+  "note": "centre back from the waistband's top (117.9) up: the cloth against the straight tape from there to the blades"
+ },
+ "neck_edge_off_skin_mm": {
+  "all": {
+   "min": 3.53,
+   "p5": 3.71,
+   "median": 4.39,
+   "p95": 10.94,
+   "max": 15.31
+  },
+  "front_V": {
+   "min": 3.71,
+   "p5": 3.76,
+   "median": 4.4,
+   "p95": 13.06,
+   "max": 15.31
+  },
+  "back_and_shoulders": {
+   "min": 3.53,
+   "p5": 3.61,
+   "median": 4.39,
+   "p95": 4.75,
+   "max": 4.83
+  },
+  "V_straight_edges": {
+   "min": 3.71,
+   "p5": 3.76,
+   "median": 4.4,
+   "p95": 13.06,
+   "max": 15.31
+  },
+  "most_at": {
+   "z_cm": 144.8,
+   "x_mm": 0.0,
+   "y_mm": 109.0
+  },
+  "least_at": {
+   "z_cm": 154.9,
+   "x_mm": 66.1,
+   "y_mm": -1.5
+  }
+ },
+ "hem": {
+  "mean_cm": 116.9,
+  "min_cm": 116.9,
+  "max_cm": 116.9,
+  "target_cm": 116.9,
+  "tuck_zone_116_9_to_118_5_outer_off_skin_mm": {
+   "all": {
+    "min": 3.31,
+    "p5": 3.54,
+    "median": 4.03,
+    "p95": 5.44,
+    "max": 7.5
+   },
+   "front +-45": {
+    "min": 3.37,
+    "p5": 3.49,
+    "median": 3.83,
+    "p95": 4.68,
+    "max": 5.03
+   },
+   "sides": {
+    "min": 3.31,
+    "p5": 3.64,
+    "median": 4.01,
+    "p95": 4.57,
+    "max": 5.4
+   },
+   "back +-45": {
+    "min": 3.9,
+    "p5": 3.98,
+    "median": 4.96,
+    "p95": 7.28,
+    "max": 7.5
+   }
+  }
+ },
+ "sleeves": {
+  "sleeve_L": {
+   "s_top_mm": 100.2,
+   "s_under_mm": 111.9,
+   "off_skin_min": 4.6,
+   "off_skin_p50": 6.9,
+   "off_skin_max": 8.5,
+   "md_target_s_top_under_mm": [
+    100,
+    112
+   ]
+  },
+  "sleeve_R": {
+   "s_top_mm": 100.2,
+   "s_under_mm": 111.9,
+   "off_skin_min": 4.5,
+   "off_skin_p50": 6.9,
+   "off_skin_max": 8.5,
+   "md_target_s_top_under_mm": [
+    100,
+    112
+   ]
+  }
+ },
+ "standoff_cloth_minus_skin_mm": {
+  "bust 139.6": {
+   "front": {
+    "cloth_off_skin": 46.0
+   },
+   "front 20 L": {
+    "cloth_off_skin": 10.3
+   },
+   "side L": {
+    "cloth_off_skin": 14.1
+   },
+   "back": {
+    "cloth_off_skin": 25.9
+   },
+   "side R": {
+    "cloth_off_skin": 14.4
+   },
+   "front 20 R": {
+    "cloth_off_skin": 10.2
+   }
+  },
+  "underbust 132.0": {
+   "front": {
+    "cloth_off_skin": 24.0
+   },
+   "front 20 L": {
+    "cloth_off_skin": 23.3
+   },
+   "side L": {
+    "cloth_off_skin": 10.7
+   },
+   "back": {
+    "cloth_off_skin": 34.1
+   },
+   "side R": {
+    "cloth_off_skin": 10.9
+   },
+   "front 20 R": {
+    "cloth_off_skin": 23.4
+   }
+  },
+  "waist 123.0": {
+   "front": {
+    "cloth_off_skin": 9.2
+   },
+   "front 20 L": {
+    "cloth_off_skin": 4.7
+   },
+   "side L": {
+    "cloth_off_skin": 16.3
+   },
+   "back": {
+    "cloth_off_skin": 29.5
+   },
+   "side R": {
+    "cloth_off_skin": 16.5
+   },
+   "front 20 R": {
+    "cloth_off_skin": 4.7
+   }
+  },
+  "band top 120.0": {
+   "front": {
+    "cloth_off_skin": 8.4
+   },
+   "front 20 L": {
+    "cloth_off_skin": 4.9
+   },
+   "side L": {
+    "cloth_off_skin": 7.2
+   },
+   "back": {
+    "cloth_off_skin": 17.0
+   },
+   "side R": {
+    "cloth_off_skin": 7.4
+   },
+   "front 20 R": {
+    "cloth_off_skin": 5.0
+   }
+  },
+  "tuck 117.9": {
+   "front": {
+    "cloth_off_skin": 5.0
+   },
+   "front 20 L": {
+    "cloth_off_skin": 3.8
+   },
+   "side L": {
+    "cloth_off_skin": 4.5
+   },
+   "back": {
+    "cloth_off_skin": 8.5
+   },
+   "side R": {
+    "cloth_off_skin": 4.7
+   },
+   "front 20 R": {
+    "cloth_off_skin": 3.9
+   }
+  },
+  "116.5": {
+   "front": {
+    "cloth_off_skin": null
+   },
+   "front 20 L": {
+    "cloth_off_skin": null
+   },
+   "side L": {
+    "cloth_off_skin": null
+   },
+   "back": {
+    "cloth_off_skin": null
+   },
+   "side R": {
+    "cloth_off_skin": null
+   },
+   "front 20 R": {
+    "cloth_off_skin": null
+   }
+  },
+  "hem +0.2 (116.1)": {
+   "front": {
+    "cloth_off_skin": null
+   },
+   "front 20 L": {
+    "cloth_off_skin": null
+   },
+   "side L": {
+    "cloth_off_skin": null
+   },
+   "back": {
+    "cloth_off_skin": null
+   },
+   "side R": {
+    "cloth_off_skin": null
+   },
+   "front 20 R": {
+    "cloth_off_skin": null
+   }
+  },
+  "tuck round, every 30 deg (0 front, 90 her left, 180 back)": {
+   "116.9": {
+    "000": 3.7,
+    "030": 3.5,
+    "060": 4.3,
+    "090": 4.8,
+    "120": 6.0,
+    "150": 5.0,
+    "180": 5.0,
+    "210": 5.0,
+    "240": 6.1,
+    "270": 5.0,
+    "300": 4.5,
+    "330": 3.6
+   },
+   "117.4": {
+    "000": 4.2,
+    "030": 3.7,
+    "060": 4.1,
+    "090": 4.7,
+    "120": 6.0,
+    "150": 6.1,
+    "180": 6.7,
+    "210": 6.1,
+    "240": 6.0,
+    "270": 4.9,
+    "300": 4.3,
+    "330": 3.8
+   },
+   "117.9": {
+    "000": 5.0,
+    "030": 4.1,
+    "060": 4.1,
+    "090": 4.5,
+    "120": 6.7,
+    "150": 7.7,
+    "180": 8.5,
+    "210": 7.7,
+    "240": 6.8,
+    "270": 4.7,
+    "300": 4.3,
+    "330": 4.2
+   }
+  }
+ },
+ "mirror_difference_mm": {
+  "p50": 0.0,
+  "p95": 0.0,
+  "max": 0.0,
+  "where_max": {
+   "z_cm": 116.9,
+   "x_mm": 0.0,
+   "y_mm": 119.6
+  }
+ }
+}

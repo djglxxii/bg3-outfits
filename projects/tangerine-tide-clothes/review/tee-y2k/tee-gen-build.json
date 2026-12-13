@@ -1,0 +1,116 @@
+{
+ "tris": 37992,
+ "verts": 18992,
+ "crossings_self": 0,
+ "crossings_true_body": 0,
+ "crossings_skirt": {
+  "TT_SkirtBand|TT_TeeY2K": 708
+ },
+ "neck_ring": {
+  "phi_line_end_deg": 81.1,
+  "phi_shoulder_deg": 97.1,
+  "slope_line": 0.0355,
+  "z_line_top": 1.5490964651107788,
+  "z_top": 1.5540532736896888,
+  "z_line_top_cm": 155.59,
+  "axis_y": -0.0232
+ },
+ "tape_body_filled_mm": {
+  "p50": 0.29,
+  "p95": 19.22,
+  "max": 40.41
+ },
+ "dense_surface": {
+  "coarse_to_dense_mm": {
+   "p50": 0.007,
+   "p99": 0.234,
+   "max": 0.632
+  },
+  "dense_to_coarse_mm": {
+   "p50": 0.037,
+   "p99": 0.307,
+   "max": 0.806,
+   "max_at": {
+    "z_cm": 155.5,
+    "x_mm": -79.7,
+    "y_mm": -20.4
+   }
+  },
+  "dense_outer_vertices": 23234,
+  "this_outer_vertices": 9180,
+  "over_0_15_mm_by_place": {
+   "back": {
+    "share_pct": 0.7,
+    "p95": 0.096,
+    "max": 0.213
+   },
+   "front": {
+    "share_pct": 5.8,
+    "p95": 0.16,
+    "max": 0.369
+   },
+   "neck and shoulders": {
+    "share_pct": 15.8,
+    "p95": 0.246,
+    "max": 0.806
+   },
+   "sides and underarm": {
+    "share_pct": 6.9,
+    "p95": 0.165,
+    "max": 0.554
+   },
+   "sleeves": {
+    "share_pct": 17.0,
+    "p95": 0.249,
+    "max": 0.739
+   }
+  }
+ },
+ "density": 1.0,
+ "nipple_out_of_fit_body_mm": 0.62,
+ "level_rows": 23,
+ "levels_cm": [
+  116.9,
+  117.4,
+  117.9,
+  118.6,
+  119.3,
+  120.0,
+  121.03,
+  122.03,
+  123.01,
+  123.95,
+  124.87,
+  125.77,
+  126.64,
+  127.48,
+  128.29,
+  129.08,
+  129.84,
+  130.57,
+  131.27,
+  131.95,
+  132.61,
+  133.23,
+  133.83,
+  134.4
+ ],
+ "outer_vertices": 9180,
+ "iters": 900,
+ "settings": {
+  "OFF_mm": 4.0,
+  "T_mm": 2.0,
+  "BRIDGE_mm": 75.0,
+  "L_WAIST_mm": 30.0,
+  "DIP_F_mm": 1.0,
+  "L_SLEEVE_mm": 22.0,
+  "DIP_mm": 4.0,
+  "V_cm": 144.77,
+  "V_half_deg": 33.0,
+  "hem_cm": 116.9,
+  "TIP_X": 0.162,
+  "S_TOP": 0.1,
+  "S_BOT": 0.112,
+  "SLEEVE_GAP_mm": 5.0
+ }
+}

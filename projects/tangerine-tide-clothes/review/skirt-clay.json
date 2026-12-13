@@ -1,0 +1,1204 @@
+{
+ "about": "Tangerine Tide skirt, clay stage: measure the built skirt (tools/create_tangerine_tide_skirt.py) against the approved\ndrape (drape-v5-900.obj, projects/tangerine-tide/pattern/drape-v1.json). Reads the workbench; saves nothing.",
+ "body": "HUM_F_NKD_Body_A_Mesh",
+ "triangles": {
+  "TT_Skirt": 20708,
+  "TT_SkirtBand": 11780,
+  "TT_SkirtLoops": 13160,
+  "TT_SkirtRing_L1": 1344,
+  "TT_SkirtRing_L2": 1344,
+  "TT_SkirtRing_R1": 1344,
+  "TT_SkirtRing_R2": 1344,
+  "total": 51024
+ },
+ "thickness_mm_p5_p50_max": {
+  "TT_Skirt": [
+   1.96,
+   2.0,
+   2.0
+  ],
+  "TT_SkirtBand": [
+   0.17,
+   2.5,
+   4.46
+  ],
+  "TT_SkirtLoops_min_over_width": [
+   0.51,
+   0.8,
+   0.8
+  ],
+  "targets": {
+   "TT_Skirt": "2 total [brief]; pieces.json v8 says 3",
+   "TT_SkirtBand": "about 2.5 [brief]; pieces.json v8 says 4",
+   "TT_SkirtLoops": "0.8 [brief pass 2]"
+  }
+ },
+ "layer_share_pct_of_triangles": {
+  "TT_Skirt": {
+   "outer": 46.5,
+   "facing_or_inner": 46.5,
+   "turned_edge": 7.0
+  },
+  "TT_SkirtBand": {
+   "outer": 39.5,
+   "facing_or_inner": 39.5,
+   "turned_edge": 20.9
+  }
+ },
+ "open_edges": {
+  "TT_Skirt": 0,
+  "TT_SkirtBand": 0,
+  "TT_SkirtLoops": 0,
+  "TT_SkirtRing_L1": 0,
+  "TT_SkirtRing_L2": 0,
+  "TT_SkirtRing_R1": 0,
+  "TT_SkirtRing_R2": 0
+ },
+ "crossings_at_rest": {
+  "self": {
+   "TT_Skirt": 0,
+   "TT_SkirtBand": 0,
+   "TT_SkirtLoops": 0,
+   "TT_SkirtRing_L1": 0,
+   "TT_SkirtRing_L2": 0,
+   "TT_SkirtRing_R1": 0,
+   "TT_SkirtRing_R2": 0,
+   "body_trunk": 0
+  },
+  "between": {},
+  "note": "body = the trunk without the arms: the rest pose is an A-pose, arms well clear of the skirt; the hands are measured in motion by tools/check_tangerine_tide_skirt_hands.py",
+  "with_hands_in_rest_pose_face_pairs": 0
+ },
+ "moved_from_approved_drape_mm": {
+  "outer_face_to_drape": {
+   "p99": 2.526,
+   "max": 3.712
+  },
+  "drape_to_outer_face": {
+   "p99": 2.596,
+   "max": 4.26
+  },
+  "untouched_drape": {
+   "p99": 0.262,
+   "max": 0.665,
+   "points": 8501,
+   "over_1mm": 0,
+   "max_at": {
+    "z_cm": 87.2,
+    "angle": 43.0
+   }
+  },
+  "slits_and_hem_corners": {
+   "p99": 3.478,
+   "max": 4.26,
+   "points": 1179,
+   "over_1mm": 347,
+   "max_at": {
+    "z_cm": 89.0,
+    "angle": 57.0
+   }
+  },
+  "top_30mm_under_the_band_seam": {
+   "p99": 3.739,
+   "max": 4.172,
+   "points": 1217,
+   "over_1mm": 222,
+   "max_at": {
+    "z_cm": 113.7,
+    "angle": 83.0
+   }
+  },
+  "build_log": {
+   "slits": {
+    "L": {
+     "tack_z_cm": 97.42,
+     "slit_length_mm": 117.3,
+     "surface_fit_rms_mm": 0.46,
+     "fit_points": 667,
+     "front_edge_proud_of_side_mm": {
+      "before_max": 4.37,
+      "after_max_abs": 0.58
+     },
+     "gap_mm": {
+      "full": 2.4,
+      "taper_mm": 15.0
+     },
+     "vertices_moved": 676,
+     "iterations": 259,
+     "move_mm": {
+      "max": 4.28,
+      "p99": 4.13
+     },
+     "hem_corner_off_the_smooth_surface_mm": {
+      "before": 2.12,
+      "after": 0.02
+     },
+     "hem_corner_radius_vs_cloth_30_45mm_behind_mm": {
+      "before": -3.09,
+      "after": -4.95
+     }
+    },
+    "R": {
+     "tack_z_cm": 97.43,
+     "slit_length_mm": 117.3,
+     "surface_fit_rms_mm": 0.45,
+     "fit_points": 680,
+     "front_edge_proud_of_side_mm": {
+      "before_max": 3.92,
+      "after_max_abs": 0.68
+     },
+     "gap_mm": {
+      "full": 2.4,
+      "taper_mm": 15.0
+     },
+     "vertices_moved": 675,
+     "iterations": 249,
+     "move_mm": {
+      "max": 3.5,
+      "p99": 3.21
+     },
+     "hem_corner_off_the_smooth_surface_mm": {
+      "before": 1.89,
+      "after": -0.02
+     },
+     "hem_corner_radius_vs_cloth_30_45mm_behind_mm": {
+      "before": -2.4,
+      "after": -4.03
+     }
+    }
+   },
+   "join_standoff": {
+    "vertices": 690,
+    "full_within_mm": 12.0,
+    "none_past_mm": 18.0,
+    "smoothed_deg": 4.0,
+    "radial_move_mm": {
+     "inward_max": 7.7,
+     "outward_max": 2.3,
+     "p99_abs": 6.69
+    },
+    "band_seam_standoff_mm": {
+     "min": 2.4,
+     "max": 4.28
+    }
+   },
+   "join": {
+    "vertices": 366,
+    "full_within_mm": 2.0,
+    "none_past_mm": 8.0,
+    "top_row_to_band_mm": {
+     "min": -0.91,
+     "max": 1.0
+    },
+    "radial_move_mm": {
+     "max": 1.0,
+     "p99": 0.89,
+     "median": 0.13,
+     "inward_max": 0.91,
+     "outward_max": 1.0
+    }
+   },
+   "moved_dense": {
+    "max": 7.75,
+    "p99": 3.36,
+    "over_1mm": 728,
+    "of": 10678
+   },
+   "density": {
+    "drape_panel_triangles": 21016,
+    "kept_sheet_triangles": 9000,
+    "held_vertices": 596,
+    "held_lost": 0,
+    "reduce_attempts": 2,
+    "held_for_shape": 50,
+    "kept_edge_mm_p5_p50_p95": [
+     4.99,
+     8.14,
+     14.95
+    ],
+    "drape_to_kept_surface_mm": {
+     "p99": 0.19,
+     "max": 0.399
+    },
+    "welded_at_tacks": 0
+   }
+  },
+  "note": "pass 5: no seam detail modelled. The only moves: the reduction to game density (everywhere), the slits (the front panel's edge brought level with the side panel's, item 3), the join to the band (the drape's ease bubble under the seam at the sides taken in, item 4); 'untouched' is everything else"
+ },
+ "standoff_mm": {
+  "waist top (band, 117.7)": {
+   "front": {
+    "off_skin": null,
+    "off_tape": null,
+    "drape_off_skin": 7.8
+   },
+   "side L": {
+    "off_skin": 11.2,
+    "off_tape": 11.2,
+    "drape_off_skin": 7.0
+   },
+   "back": {
+    "off_skin": null,
+    "off_tape": null,
+    "drape_off_skin": null
+   },
+   "side R": {
+    "off_skin": 11.4,
+    "off_tape": 11.4,
+    "drape_off_skin": 7.0
+   },
+   "front 20 L": {
+    "off_skin": null,
+    "off_tape": null,
+    "drape_off_skin": 7.6
+   },
+   "front 20 R": {
+    "off_skin": null,
+    "off_tape": null,
+    "drape_off_skin": 7.5
+   },
+   "back 20 L": {
+    "off_skin": null,
+    "off_tape": null,
+    "drape_off_skin": 8.3
+   },
+   "back 20 R": {
+    "off_skin": null,
+    "off_tape": null,
+    "drape_off_skin": 8.3
+   }
+  },
+  "waist seam (band, 114.4)": {
+   "front": {
+    "off_skin": 4.3,
+    "off_tape": 3.4,
+    "drape_off_skin": 3.9
+   },
+   "side L": {
+    "off_skin": 3.3,
+    "off_tape": 3.3,
+    "drape_off_skin": 2.9
+   },
+   "back": {
+    "off_skin": 2.2,
+    "off_tape": 2.1,
+    "drape_off_skin": null
+   },
+   "side R": {
+    "off_skin": 3.3,
+    "off_tape": 3.3,
+    "drape_off_skin": 2.7
+   },
+   "front 20 L": {
+    "off_skin": 3.3,
+    "off_tape": 3.3,
+    "drape_off_skin": 2.9
+   },
+   "front 20 R": {
+    "off_skin": 3.3,
+    "off_tape": 3.3,
+    "drape_off_skin": 2.7
+   },
+   "back 20 L": {
+    "off_skin": 4.1,
+    "off_tape": 3.6,
+    "drape_off_skin": 3.7
+   },
+   "back 20 R": {
+    "off_skin": 4.1,
+    "off_tape": 3.6,
+    "drape_off_skin": 3.7
+   }
+  },
+  "below the waist seam (skirt, 113.8)": {
+   "front": {
+    "off_skin": 5.2,
+    "off_tape": 4.6,
+    "drape_off_skin": 4.8
+   },
+   "side L": {
+    "off_skin": 3.7,
+    "off_tape": 3.7,
+    "drape_off_skin": 7.9
+   },
+   "back": {
+    "off_skin": 4.5,
+    "off_tape": 3.3,
+    "drape_off_skin": 4.8
+   },
+   "side R": {
+    "off_skin": 3.7,
+    "off_tape": 3.7,
+    "drape_off_skin": 7.9
+   },
+   "front 20 L": {
+    "off_skin": 4.8,
+    "off_tape": 4.8,
+    "drape_off_skin": 4.4
+   },
+   "front 20 R": {
+    "off_skin": 4.8,
+    "off_tape": 4.8,
+    "drape_off_skin": 4.3
+   },
+   "back 20 L": {
+    "off_skin": 6.0,
+    "off_tape": 4.5,
+    "drape_off_skin": 5.5
+   },
+   "back 20 R": {
+    "off_skin": 6.7,
+    "off_tape": 5.1,
+    "drape_off_skin": 5.9
+   }
+  },
+  "fullest seat (101.0)": {
+   "front": {
+    "off_skin": 46.7,
+    "off_tape": 38.9,
+    "drape_off_skin": 46.7
+   },
+   "side L": {
+    "off_skin": 5.0,
+    "off_tape": 5.0,
+    "drape_off_skin": 5.0
+   },
+   "back": {
+    "off_skin": 42.2,
+    "off_tape": 4.7,
+    "drape_off_skin": 42.2
+   },
+   "side R": {
+    "off_skin": 5.0,
+    "off_tape": 5.0,
+    "drape_off_skin": 5.0
+   },
+   "front 20 L": {
+    "off_skin": 47.1,
+    "off_tape": 33.2,
+    "drape_off_skin": 47.1
+   },
+   "front 20 R": {
+    "off_skin": 46.7,
+    "off_tape": 32.8,
+    "drape_off_skin": 46.7
+   },
+   "back 20 L": {
+    "off_skin": 10.2,
+    "off_tape": 4.9,
+    "drape_off_skin": 10.2
+   },
+   "back 20 R": {
+    "off_skin": 10.2,
+    "off_tape": 4.9,
+    "drape_off_skin": 10.2
+   }
+  },
+  "widest hip (97.0)": {
+   "front": {
+    "off_skin": 76.5,
+    "off_tape": 38.2,
+    "drape_off_skin": 76.5
+   },
+   "side L": {
+    "off_skin": 4.9,
+    "off_tape": 4.8,
+    "drape_off_skin": 4.9
+   },
+   "back": {
+    "off_skin": 77.3,
+    "off_tape": 14.2,
+    "drape_off_skin": 77.3
+   },
+   "side R": {
+    "off_skin": 4.8,
+    "off_tape": 4.8,
+    "drape_off_skin": 4.8
+   },
+   "front 20 L": {
+    "off_skin": 90.3,
+    "off_tape": 32.7,
+    "drape_off_skin": 90.3
+   },
+   "front 20 R": {
+    "off_skin": 90.0,
+    "off_tape": 32.4,
+    "drape_off_skin": 89.9
+   },
+   "back 20 L": {
+    "off_skin": 23.8,
+    "off_tape": 13.7,
+    "drape_off_skin": 23.8
+   },
+   "back 20 R": {
+    "off_skin": 23.8,
+    "off_tape": 13.7,
+    "drape_off_skin": 23.8
+   }
+  },
+  "under the seat (94.5)": {
+   "front": {
+    "off_skin": null,
+    "off_tape": 37.9,
+    "drape_off_skin": null
+   },
+   "side L": {
+    "off_skin": 4.8,
+    "off_tape": 4.8,
+    "drape_off_skin": 4.8
+   },
+   "back": {
+    "off_skin": null,
+    "off_tape": 31.3,
+    "drape_off_skin": null
+   },
+   "side R": {
+    "off_skin": 4.7,
+    "off_tape": 4.7,
+    "drape_off_skin": 4.8
+   },
+   "front 20 L": {
+    "off_skin": 87.0,
+    "off_tape": 32.5,
+    "drape_off_skin": 86.9
+   },
+   "front 20 R": {
+    "off_skin": 86.7,
+    "off_tape": 32.2,
+    "drape_off_skin": 86.7
+   },
+   "back 20 L": {
+    "off_skin": null,
+    "off_tape": 31.3,
+    "drape_off_skin": null
+   },
+   "back 20 R": {
+    "off_skin": null,
+    "off_tape": 31.3,
+    "drape_off_skin": null
+   }
+  },
+  "hem (86.2)": {
+   "front": {
+    "off_skin": null,
+    "off_tape": 40.0,
+    "drape_off_skin": null
+   },
+   "side L": {
+    "off_skin": 10.0,
+    "off_tape": 9.9,
+    "drape_off_skin": 10.0
+   },
+   "back": {
+    "off_skin": null,
+    "off_tape": 65.1,
+    "drape_off_skin": null
+   },
+   "side R": {
+    "off_skin": 10.1,
+    "off_tape": 10.1,
+    "drape_off_skin": 10.1
+   },
+   "front 20 L": {
+    "off_skin": null,
+    "off_tape": 35.3,
+    "drape_off_skin": null
+   },
+   "front 20 R": {
+    "off_skin": null,
+    "off_tape": 35.1,
+    "drape_off_skin": null
+   },
+   "back 20 L": {
+    "off_skin": null,
+    "off_tape": 61.3,
+    "drape_off_skin": null
+   },
+   "back 20 R": {
+    "off_skin": null,
+    "off_tape": 61.6,
+    "drape_off_skin": null
+   }
+  }
+ },
+ "facing_off_skin_mm": {
+  "min": 0.73,
+  "p5": 2.11,
+  "inside_skin": 0
+ },
+ "hem": {
+  "min_cm": 85.69,
+  "max_cm": 86.07,
+  "spread_mm": 3.8,
+  "lowest_point_cm": 85.58,
+  "drape_spread_mm": 3.8,
+  "target_cm": 85.7,
+  "centre_back_step_mm": 0.0
+ },
+ "slits_and_hem_corners": {
+  "L": {
+   "now": {
+    "gap_at_hem_mm": 7.7,
+    "gap_by_height_cm_mm_front_edge_proud_mm": [
+     [
+      86.5,
+      2.4,
+      0.05
+     ],
+     [
+      87.0,
+      2.4,
+      0.06
+     ],
+     [
+      87.5,
+      2.4,
+      0.07
+     ],
+     [
+      88.0,
+      2.4,
+      0.08
+     ],
+     [
+      88.5,
+      2.4,
+      0.02
+     ],
+     [
+      89.0,
+      2.4,
+      0.02
+     ],
+     [
+      89.5,
+      2.4,
+      0.02
+     ],
+     [
+      90.0,
+      2.4,
+      0.03
+     ],
+     [
+      90.5,
+      2.4,
+      0.04
+     ],
+     [
+      91.0,
+      2.4,
+      0.01
+     ],
+     [
+      91.5,
+      2.4,
+      0.02
+     ],
+     [
+      92.0,
+      2.4,
+      0.0
+     ],
+     [
+      92.5,
+      2.4,
+      0.01
+     ],
+     [
+      93.0,
+      2.4,
+      -0.05
+     ],
+     [
+      93.5,
+      2.4,
+      -0.04
+     ],
+     [
+      94.0,
+      2.4,
+      -0.14
+     ],
+     [
+      94.5,
+      2.4,
+      -0.23
+     ],
+     [
+      95.0,
+      2.41,
+      -0.38
+     ],
+     [
+      95.5,
+      2.43,
+      -0.67
+     ],
+     [
+      96.0,
+      2.38,
+      -0.8
+     ],
+     [
+      96.5,
+      1.55,
+      -0.73
+     ]
+    ],
+    "front_edge_proud_of_side_edge_mm": {
+     "min": -0.8,
+     "max": 0.08
+    },
+    "side_corner_off_skin_mm": 21.9,
+    "hem_3cm_behind_off_skin_mm": 19.0,
+    "hem_4cm_behind_off_skin_mm": 20.1,
+    "corner_turned_out_mm": 2.3
+   },
+   "approved_drape": {
+    "gap_at_hem_mm": 8.1,
+    "side_corner_off_skin_mm": 23.9,
+    "hem_3cm_behind_off_skin_mm": 19.3,
+    "hem_4cm_behind_off_skin_mm": 20.3,
+    "corner_turned_out_mm": 4.1
+   }
+  },
+  "R": {
+   "now": {
+    "gap_at_hem_mm": 7.7,
+    "gap_by_height_cm_mm_front_edge_proud_mm": [
+     [
+      86.5,
+      2.4,
+      0.03
+     ],
+     [
+      87.0,
+      2.4,
+      0.03
+     ],
+     [
+      87.5,
+      2.4,
+      0.05
+     ],
+     [
+      88.0,
+      2.4,
+      0.03
+     ],
+     [
+      88.5,
+      2.4,
+      0.04
+     ],
+     [
+      89.0,
+      2.4,
+      0.04
+     ],
+     [
+      89.5,
+      2.4,
+      0.01
+     ],
+     [
+      90.0,
+      2.4,
+      0.02
+     ],
+     [
+      90.5,
+      2.4,
+      0.03
+     ],
+     [
+      91.0,
+      2.4,
+      0.04
+     ],
+     [
+      91.5,
+      2.4,
+      0.04
+     ],
+     [
+      92.0,
+      2.4,
+      0.05
+     ],
+     [
+      92.5,
+      2.4,
+      0.06
+     ],
+     [
+      93.0,
+      2.4,
+      0.02
+     ],
+     [
+      93.5,
+      2.4,
+      -0.08
+     ],
+     [
+      94.0,
+      2.4,
+      -0.17
+     ],
+     [
+      94.5,
+      2.41,
+      -0.32
+     ],
+     [
+      95.0,
+      2.43,
+      -0.59
+     ],
+     [
+      95.5,
+      2.46,
+      -0.72
+     ],
+     [
+      96.0,
+      2.41,
+      -0.81
+     ],
+     [
+      96.5,
+      1.58,
+      -0.73
+     ]
+    ],
+    "front_edge_proud_of_side_edge_mm": {
+     "min": -0.81,
+     "max": 0.06
+    },
+    "side_corner_off_skin_mm": 23.3,
+    "hem_3cm_behind_off_skin_mm": 19.5,
+    "hem_4cm_behind_off_skin_mm": 20.5,
+    "corner_turned_out_mm": 3.3
+   },
+   "approved_drape": {
+    "gap_at_hem_mm": 8.2,
+    "side_corner_off_skin_mm": 25.1,
+    "hem_3cm_behind_off_skin_mm": 20.0,
+    "hem_4cm_behind_off_skin_mm": 20.7,
+    "corner_turned_out_mm": 4.8
+   }
+  }
+ },
+ "hull_depth_mm": {
+  "back": {
+   "p95": -2.3,
+   "max": 1.8,
+   "deepest_z_cm": 111.6
+  },
+  "front": {
+   "p95": -3.4,
+   "max": -1.3,
+   "deepest_z_cm": 112.5
+  },
+  "limit": 5.0,
+  "note": "the skirt's outer face; positive = inside the tape line",
+  "band_outer_max": 0.3,
+  "beside_the_seat_at_lower_ring_height": {
+   "L": {
+    "max": -3.0,
+    "p95": -4.1,
+    "where_angle": 129.0
+   },
+   "R": {
+    "max": -3.1,
+    "p95": -4.1,
+    "where_angle": 124.0
+   },
+   "note": "z 96.9 +- 1.5 cm, 100-170 degrees from the front; the approved drape's shape, not changed (brief point 7)"
+  }
+ },
+ "band_pass6": {
+  "outer_face_off_straight_line_in_section_mm": {
+   "max": 0.0,
+   "p95": 0.0,
+   "p50": 0.0,
+   "columns": 138
+  },
+  "lap_columns_near_the_centre_back_mm": {
+   "columns": 29,
+   "outer_top_corner_spread": 0.27,
+   "top_apex_spread": 0.83,
+   "outer_bottom_corner_note": "follows the skirt's seam line (not level by design)",
+   "note": "columns within 25 mm of the centre back on the left end and 40 mm before it on the right end, underlap included; top corner = the outer face's top row"
+  }
+ },
+ "band": {
+  "z_cm": [
+   114.16,
+   117.9
+  ],
+  "inner_face_to_tee_mm_116_9_to_117_9": {
+   "back": {
+    "min": 0.6,
+    "p50": 0.63,
+    "max": 2.14,
+    "n": 276
+   },
+   "sides": {
+    "min": 0.49,
+    "p50": 0.74,
+    "max": 1.18,
+    "n": 414
+   },
+   "front": {
+    "min": 0.55,
+    "p50": 0.67,
+    "max": 0.94,
+    "n": 210
+   },
+   "target": "0.4-0.8 [brief]"
+  },
+  "inner_face_to_skin_below_the_tee_mm": {
+   "back": {
+    "min": 0.8,
+    "p50": 1.58,
+    "max": 3.17,
+    "n": 93
+   },
+   "sides": {
+    "min": 0.68,
+    "p50": 1.33,
+    "max": 2.41,
+    "n": 138
+   },
+   "front": {
+    "min": 0.69,
+    "p50": 1.5,
+    "max": 2.81,
+    "n": 63
+   },
+   "target": "0.7-1.5 [brief]",
+   "note": "below the tee's lowest point (116.76 cm) less 8.5 mm"
+  },
+  "top_edge_to_tee_seen_from_above_mm": {
+   "min": 0.64,
+   "p50": 1.01,
+   "max": 1.8,
+   "angles": 72,
+   "limit": "about 1 [brief]",
+   "note": "every 5 degrees: the least level distance from the tee's outer face out to the band within the band's top 2 mm"
+  },
+  "centre_back_lap_outer_face_radial_spread_mm": {
+   "max": 0.68,
+   "each_3mm": [
+    0.68,
+    0.67,
+    0.65,
+    0.63,
+    0.61,
+    0.59,
+    0.58,
+    0.56,
+    0.54,
+    0.52,
+    0.5
+   ],
+   "note": "the outer face 1.5-8 degrees either side of the centre back, by height: how far the lapped end stands out of line"
+  },
+  "plan": {
+   "columns": 138,
+   "rows": 18,
+   "lap_mm": 15.0
+  }
+ },
+ "paint_guides": {
+  "uv_layers": [
+   "pattern"
+  ],
+  "active_uv": "pattern",
+  "seam_lines_as_edge_loops": {
+   "centre back": 44,
+   "side R": 44,
+   "side L": 44,
+   "dart L": 16,
+   "front L": 27,
+   "front R": 27,
+   "dart R": 16
+  },
+  "vertices_on_a_seam_line": 466,
+  "vertices_on_a_dart_line": 70,
+  "seam_ids": {
+   "centre back": 1256,
+   "front L": 2211,
+   "front R": 2181,
+   "side L": 1793,
+   "side R": 1765,
+   "dart L": 583,
+   "dart R": 565
+  },
+  "note": "TT_SeamLine / TT_DartLine: mm on the surface to the nearest seam / dart line; TT_SeamId: which (1 centre back, 2-3 front L/R, 4-5 side L/R, 6-7 darts L/R); each line runs along mesh edges"
+ },
+ "rings": {
+  "each": {
+   "TT_SkirtRing_L1": {
+    "max_off_cloth_mm": 6.03,
+    "min_gap_to_cloth_mm": 1.1,
+    "stands_more_than_6mm_off": true,
+    "thickness_across_its_plane_mm": 2.0,
+    "crossing_cloth": false,
+    "centre_z_cm": 108.9,
+    "centre_angle_deg": 76.4,
+    "outer_diameter_mm": 49.5
+   },
+   "TT_SkirtRing_L2": {
+    "max_off_cloth_mm": 5.47,
+    "min_gap_to_cloth_mm": 1.13,
+    "stands_more_than_6mm_off": false,
+    "thickness_across_its_plane_mm": 2.0,
+    "crossing_cloth": false,
+    "centre_z_cm": 96.9,
+    "centre_angle_deg": 78.0,
+    "outer_diameter_mm": 49.5
+   },
+   "TT_SkirtRing_R1": {
+    "max_off_cloth_mm": 6.14,
+    "min_gap_to_cloth_mm": 1.11,
+    "stands_more_than_6mm_off": true,
+    "thickness_across_its_plane_mm": 2.0,
+    "crossing_cloth": false,
+    "centre_z_cm": 108.9,
+    "centre_angle_deg": -76.4,
+    "outer_diameter_mm": 49.5
+   },
+   "TT_SkirtRing_R2": {
+    "max_off_cloth_mm": 5.46,
+    "min_gap_to_cloth_mm": 1.11,
+    "stands_more_than_6mm_off": false,
+    "thickness_across_its_plane_mm": 2.0,
+    "crossing_cloth": false,
+    "centre_z_cm": 96.9,
+    "centre_angle_deg": -78.0,
+    "outer_diameter_mm": 49.5
+   }
+  },
+  "note": "pass 2: rigid flat rings in the skirt's tangent plane at their centres (brief); flag when the rim stands more than 6 mm off the cloth; thickness across the plane = 2 mm for a flat ring"
+ },
+ "loop_ends_underside_off_cloth_mm": {
+  "each": {
+   "L_top": [
+    0.45,
+    0.48
+   ],
+   "L_strap": [
+    1.4,
+    1.39
+   ],
+   "L_bottom": [
+    0.44,
+    0.44
+   ],
+   "R_top": [
+    0.45,
+    0.46
+   ],
+   "R_strap": [
+    1.39,
+    1.39
+   ],
+   "R_bottom": [
+    0.45,
+    0.44
+   ]
+  },
+  "note": "the end station's lowest point to the skirt's outer face; stitched flat = small positive (0.15 mm by design), never floating, never below"
+ },
+ "loops_to_rings_min_gap_mm": {
+  "TT_SkirtRing_L1": 0.15,
+  "TT_SkirtRing_L2": 0.15,
+  "TT_SkirtRing_R1": 0.15,
+  "TT_SkirtRing_R2": 0.15
+ },
+ "slit_heads": {
+  "L": {
+   "head_residual_from_smooth_fit_mm": {
+    "now": {
+     "min": -1.49,
+     "max": 0.6,
+     "rms": 0.53,
+     "below_head": {
+      "min": -1.25,
+      "max": 0.54,
+      "rms": 0.48,
+      "deepest_at_mm": [
+       -20,
+       -10
+      ]
+     }
+    },
+    "approved_drape": {
+     "min": -2.22,
+     "max": 0.29,
+     "rms": 0.61,
+     "below_head": {
+      "min": -1.85,
+      "max": 0.28,
+      "rms": 0.48,
+      "deepest_at_mm": [
+       10,
+       -10
+      ]
+     }
+    }
+   },
+   "edges_now": {
+    "Centre front": {
+     "length_mm": 117.7,
+     "max_off_straight_mm": 1.61
+    },
+    "Side L": {
+     "length_mm": 117.2,
+     "max_off_straight_mm": 0.74
+    }
+   },
+   "edges_approved_drape": {
+    "Centre front": {
+     "1158": {
+      "length_mm": 118.1,
+      "max_off_straight_mm": 1.82
+     },
+     "1156": {
+      "length_mm": 170.8,
+      "max_off_straight_mm": 6.2
+     }
+    },
+    "Side L": {
+     "4670": {
+      "length_mm": 117.5,
+      "max_off_straight_mm": 2.55
+     },
+     "4672": {
+      "length_mm": 170.8,
+      "max_off_straight_mm": 6.2
+     }
+    }
+   },
+   "note": "residual of the outer face round the head (within 25 mm, from 5 mm below the tack up, beside the slit line) against a smooth surface fitted to the cloth 30-60 mm round it: a dimple is a negative min"
+  },
+  "R": {
+   "head_residual_from_smooth_fit_mm": {
+    "now": {
+     "min": -2.2,
+     "max": 0.08,
+     "rms": 0.62,
+     "below_head": {
+      "min": -1.92,
+      "max": 0.71,
+      "rms": 0.72,
+      "deepest_at_mm": [
+       10,
+       -10
+      ]
+     }
+    },
+    "approved_drape": {
+     "min": -2.53,
+     "max": -0.18,
+     "rms": 0.65,
+     "below_head": {
+      "min": -1.78,
+      "max": 0.2,
+      "rms": 0.48,
+      "deepest_at_mm": [
+       -10,
+       -10
+      ]
+     }
+    }
+   },
+   "edges_now": {
+    "Centre front": {
+     "length_mm": 117.8,
+     "max_off_straight_mm": 1.78
+    },
+    "Side R": {
+     "length_mm": 117.3,
+     "max_off_straight_mm": 0.77
+    }
+   },
+   "edges_approved_drape": {
+    "Centre front": {
+     "1244": {
+      "length_mm": 170.7,
+      "max_off_straight_mm": 5.74
+     },
+     "1242": {
+      "length_mm": 118.1,
+      "max_off_straight_mm": 2.3
+     }
+    },
+    "Side R": {
+     "8402": {
+      "length_mm": 170.7,
+      "max_off_straight_mm": 5.74
+     },
+     "8400": {
+      "length_mm": 117.6,
+      "max_off_straight_mm": 2.0
+     }
+    }
+   },
+   "note": "residual of the outer face round the head (within 25 mm, from 5 mm below the tack up, beside the slit line) against a smooth surface fitted to the cloth 30-60 mm round it: a dimple is a negative min"
+  }
+ },
+ "hollow_beside_the_seat_pass4": {
+  "each": {
+   "L": {
+    "now": {
+     "max_depth_mm": 1.24,
+     "z_cm": 104.0,
+     "angle_from_front": 101.0
+    },
+    "approved_drape": {
+     "max_depth_mm": 1.29,
+     "z_cm": 104.0,
+     "angle_from_front": 100.0
+    }
+   },
+   "R": {
+    "now": {
+     "max_depth_mm": 1.09,
+     "z_cm": 104.0,
+     "angle_from_front": 100.0
+    },
+    "approved_drape": {
+     "max_depth_mm": 1.14,
+     "z_cm": 104.0,
+     "angle_from_front": 100.0
+    }
+   }
+  },
+  "note": "horizontal sections z 98-113 cm, 70-180 degrees from the front each side: the deepest the cloth falls inside a straight line across it (the tape line) between any two points up to 60 degrees apart"
+ },
+ "left_right_mm": {
+  "skirt_outer": {
+   "p50": 0.12,
+   "p95": 0.75,
+   "max": 1.54,
+   "where_max_z_cm": 85.7,
+   "where_max_angle": -57.0
+  },
+  "drape_was": {
+   "p50": 0.12,
+   "p95": 0.73,
+   "max": 1.71,
+   "where_max_z_cm": 113.7,
+   "where_max_x_mm": 148.7
+  },
+  "ring_centres": {
+   "TT_SkirtRing_L1/TT_SkirtRing_R1": 0.03,
+   "TT_SkirtRing_L2/TT_SkirtRing_R2": 0.03
+  }
+ }
+}

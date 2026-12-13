@@ -54,6 +54,8 @@ KN_CLAY = {"KN_Top": KN_RED, "KN_Skirt": KN_RED, "KN_TopBands": KN_WHITE, "KN_To
            "KN_SkirtTassels": KN_WHITE, "KN_Belt": KN_WHITE, "KN_Brief": KN_WHITE,
            "KN_Fan": (0.40, 0.22, 0.12, 1), "KN_FanCord": KN_WHITE, "KN_Headband": KN_RED, "KN_HeadbandTails": KN_RED,
            "KN_Legging": KN_RED, "KN_LegPiping": KN_WHITE, "KN_Sandals": KN_WHITE, "KN_FootSkin": (0.66, 0.66, 0.66, 1)}
+TT_CLAY = {"BLK_Tee": (0.92, 0.92, 0.94, 1), "BLK_Skirt": (0.86, 0.42, 0.14, 1), "BLK_Ring": (0.62, 0.62, 0.66, 1),
+           "BLK_Boot": (0.66, 0.42, 0.24, 1)}                  # Tangerine Tide block-out
 if "clay-mask" in o:                                         # the regions the item hides in game
     import bmesh
     sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
@@ -72,7 +74,8 @@ body.data.materials.clear()
 body.data.materials.append(mb)
 for ob in pieces:                                            # one flat colour per piece; other pieces a lighter denim
     m = bpy.data.materials.new("clay_" + ob.name)
-    m.diffuse_color = {**CLAY, **HO_CLAY, **PP_CLAY, **KN_CLAY}.get(ob.name.split(".")[0], (0.36, 0.48, 0.68, 1))
+    m.diffuse_color = {**CLAY, **HO_CLAY, **PP_CLAY, **KN_CLAY}.get(ob.name.split(".")[0], next(
+        (c for k, c in TT_CLAY.items() if ob.name.startswith(k)), (0.36, 0.48, 0.68, 1)))
     ob.hide_viewport = False
     ob.data.materials.clear()
     ob.data.materials.append(m)

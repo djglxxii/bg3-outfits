@@ -1,0 +1,33 @@
+{
+  "garment": "construction: TT_TeeY2K",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "TT_TeeY2K: thickness",
+      "detail": "100% of the piece has a back layer, median 1.9 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "TT_TeeY2K: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "TT_TeeY2K": {
+      "vertices": 18992,
+      "triangles": 37992,
+      "back_layer_percent": 99.8,
+      "thickness_mm_median": 1.9,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "ok": 2
+  }
+}

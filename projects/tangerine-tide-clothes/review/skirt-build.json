@@ -1,0 +1,532 @@
+{
+ "about": "Tangerine Tide skirt, clay stage, pass 5 (seams painted): the Marvelous Designer drape v5 (frame 900) brought into the\nworkbench with its facing, a contour waistband lying over the tucked tee, four flat steel rings and their cloth loops.\nNo skinning, textures or export.",
+ "drape": "reference\\game\\tangerine-tide\\md\\drape-v5-900.obj",
+ "pass": 5,
+ "choices_mine": {
+  "ring_gap_mm": 0.15,
+  "loop_clearance_mm": 1.1,
+  "loop_gaps_mm": {
+   "cloth_to_loop": 0.15,
+   "loop_to_ring": 0.15,
+   "stacked": 0.15
+  },
+  "join_over_mm": 16.0,
+  "seam_gap_mm": 0.05,
+  "band_lap_gap_mm": 0.15,
+  "band_left_end_past_cb_mm": 0.45,
+  "facing_keep_off_skin_mm": 0.7,
+  "reduce_triangles": 9000
+ },
+ "tee": {
+  "object": "TT_TeeY2K",
+  "lowest_z_cm": 116.76
+ },
+ "drape_in": {
+  "md_vertices": 12028,
+  "welded_vertices": 11694,
+  "triangles": 23044,
+  "per_piece": {
+   "Waistband": 2028,
+   "Centre front": 6726,
+   "Side L": 3640,
+   "Back L": 3522,
+   "Side R": 3652,
+   "Back R": 3476
+  },
+  "panel_edge_mm_p5_p50_p95": [
+   4.28,
+   5.66,
+   7.9
+  ]
+ },
+ "pattern_uv": {
+  "source": "projects\\tangerine-tide\\pattern\\skirt.json",
+  "fit": {
+   "Centre front": {
+    "boundary_residual_mm_mean": 0.02,
+    "max": 0.8,
+    "choice": [
+     false,
+     1,
+     1
+    ]
+   },
+   "Side L": {
+    "boundary_residual_mm_mean": 0.04,
+    "max": 0.76,
+    "choice": [
+     false,
+     1,
+     1
+    ]
+   },
+   "Back L": {
+    "boundary_residual_mm_mean": 0.09,
+    "max": 2.68,
+    "choice": [
+     false,
+     1,
+     1
+    ]
+   },
+   "Side R": {
+    "boundary_residual_mm_mean": 0.04,
+    "max": 0.76,
+    "choice": [
+     false,
+     1,
+     1
+    ]
+   },
+   "Back R": {
+    "boundary_residual_mm_mean": 0.09,
+    "max": 2.68,
+    "choice": [
+     false,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "seam_lines": {
+  "centre back": {
+   "vertices": 44,
+   "top_z_cm": 114.3,
+   "bottom_z_cm": 86.0
+  },
+  "side R": {
+   "vertices": 44,
+   "top_z_cm": 114.2,
+   "bottom_z_cm": 86.0
+  },
+  "side L": {
+   "vertices": 44,
+   "top_z_cm": 114.2,
+   "bottom_z_cm": 86.1
+  },
+  "dart L": {
+   "vertices": 16,
+   "top_z_cm": 114.2,
+   "bottom_z_cm": 105.8
+  },
+  "front L": {
+   "vertices": 27,
+   "top_z_cm": 114.2,
+   "bottom_z_cm": 97.4
+  },
+  "front R": {
+   "vertices": 27,
+   "top_z_cm": 114.2,
+   "bottom_z_cm": 97.4
+  },
+  "dart R": {
+   "vertices": 16,
+   "top_z_cm": 114.2,
+   "bottom_z_cm": 105.8
+  }
+ },
+ "band_contour": {
+  "tee_lowest_cm": {
+   "min": 116.8,
+   "max": 116.9
+  },
+  "tee_full_round_from_cm": 116.9,
+  "skin_offset_mm": 1.0,
+  "tee_offset_mm": 0.6,
+  "ease_mm": 8.0,
+  "smoothed_deg": 2.0
+ },
+ "slits": {
+  "L": {
+   "tack_z_cm": 97.42,
+   "slit_length_mm": 117.3,
+   "surface_fit_rms_mm": 0.46,
+   "fit_points": 667,
+   "front_edge_proud_of_side_mm": {
+    "before_max": 4.37,
+    "after_max_abs": 0.58
+   },
+   "gap_mm": {
+    "full": 2.4,
+    "taper_mm": 15.0
+   },
+   "vertices_moved": 676,
+   "iterations": 259,
+   "move_mm": {
+    "max": 4.28,
+    "p99": 4.13
+   },
+   "hem_corner_off_the_smooth_surface_mm": {
+    "before": 2.12,
+    "after": 0.02
+   },
+   "hem_corner_radius_vs_cloth_30_45mm_behind_mm": {
+    "before": -3.09,
+    "after": -4.95
+   }
+  },
+  "R": {
+   "tack_z_cm": 97.43,
+   "slit_length_mm": 117.3,
+   "surface_fit_rms_mm": 0.45,
+   "fit_points": 680,
+   "front_edge_proud_of_side_mm": {
+    "before_max": 3.92,
+    "after_max_abs": 0.68
+   },
+   "gap_mm": {
+    "full": 2.4,
+    "taper_mm": 15.0
+   },
+   "vertices_moved": 675,
+   "iterations": 249,
+   "move_mm": {
+    "max": 3.5,
+    "p99": 3.21
+   },
+   "hem_corner_off_the_smooth_surface_mm": {
+    "before": 1.89,
+    "after": -0.02
+   },
+   "hem_corner_radius_vs_cloth_30_45mm_behind_mm": {
+    "before": -2.4,
+    "after": -4.03
+   }
+  }
+ },
+ "join_standoff": {
+  "vertices": 690,
+  "full_within_mm": 12.0,
+  "none_past_mm": 18.0,
+  "smoothed_deg": 4.0,
+  "radial_move_mm": {
+   "inward_max": 7.7,
+   "outward_max": 2.3,
+   "p99_abs": 6.69
+  },
+  "band_seam_standoff_mm": {
+   "min": 2.4,
+   "max": 4.28
+  }
+ },
+ "join": {
+  "vertices": 366,
+  "full_within_mm": 2.0,
+  "none_past_mm": 8.0,
+  "top_row_to_band_mm": {
+   "min": -0.91,
+   "max": 1.0
+  },
+  "radial_move_mm": {
+   "max": 1.0,
+   "p99": 0.89,
+   "median": 0.13,
+   "inward_max": 0.91,
+   "outward_max": 1.0
+  }
+ },
+ "moved_from_drape_dense_mm": {
+  "max": 7.75,
+  "p99": 3.36,
+  "over_1mm": 728,
+  "of": 10678
+ },
+ "density": {
+  "drape_panel_triangles": 21016,
+  "kept_sheet_triangles": 9000,
+  "held_vertices": 596,
+  "held_lost": 0,
+  "reduce_attempts": 2,
+  "held_for_shape": 50,
+  "kept_edge_mm_p5_p50_p95": [
+   4.99,
+   8.14,
+   14.95
+  ],
+  "drape_to_kept_surface_mm": {
+   "p99": 0.19,
+   "max": 0.399
+  },
+  "welded_at_tacks": 0
+ },
+ "facing": {
+  "slit_tacks_cm": [
+   97.42,
+   97.43
+  ],
+  "thickness_mm_p5_p50_max": [
+   1.99,
+   2.0,
+   2.0
+  ],
+  "crossing_rounds": [
+   [
+    242,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "slit_gap_mm": 2.4,
+  "slit_taper_mm": 15.0
+ },
+ "shading": {
+  "TT_Skirt_sharp_edges_at_turns": 680,
+  "TT_SkirtBand_sharp_edges_at_turns": 616
+ },
+ "skirt": {
+  "triangles": 20708,
+  "vertices": 10354,
+  "signed_volume_positive": true,
+  "attributes": [
+   "TT_Piece",
+   "TT_Side",
+   "TT_SeamLine",
+   "TT_DartLine",
+   "TT_SeamId",
+   "UV pattern"
+  ],
+  "seam_ids": {
+   "centre back": 1,
+   "front L": 2,
+   "front R": 3,
+   "side L": 4,
+   "side R": 5,
+   "dart L": 6,
+   "dart R": 7
+  }
+ },
+ "band": {
+  "triangles": 11780,
+  "columns": 138,
+  "rows": 18,
+  "top_z_cm": 117.902,
+  "seam_gap_mm": {
+   "min": 0.05,
+   "max": 0.55
+  },
+  "lap": {
+   "underlap_mm": 15.0,
+   "layer_mm": 1.175,
+   "gap_mm": 0.15,
+   "left_end_past_cb_mm": 0.45,
+   "right_step_mm": [
+    2.5,
+    0.3
+   ],
+   "left_step_mm": [
+    0.8,
+    2.5
+   ]
+  },
+  "crossings_last_round": {
+   "skirt": 0,
+   "within": 0,
+   "tee": 0,
+   "body": 0
+  },
+  "straight": {
+   "top_push_mm": {
+    "max": 2.06,
+    "p50": 1.36
+   }
+  },
+  "slack_mm": 0.15,
+  "uv": "pattern: mm along the lower edge from the left end, mm up from the seam row (a working map, not the draft)"
+ },
+ "rings": {
+  "TT_SkirtRing_L1": {
+   "triangles": 1344,
+   "centre_z_cm": 108.8,
+   "underside_over_plane_mm": 1.77,
+   "height_off_cloth_mm": {
+    "max": 6.41,
+    "min": 3.11
+   },
+   "gap_to_cloth_mm": {
+    "min": 1.11,
+    "max": 4.41
+   },
+   "normal": [
+    0.965,
+    0.022,
+    0.262
+   ]
+  },
+  "TT_SkirtRing_L2": {
+   "triangles": 1344,
+   "centre_z_cm": 96.9,
+   "underside_over_plane_mm": 1.1,
+   "height_off_cloth_mm": {
+    "max": 5.73,
+    "min": 3.13
+   },
+   "gap_to_cloth_mm": {
+    "min": 1.13,
+    "max": 3.73
+   },
+   "normal": [
+    0.981,
+    0.17,
+    0.096
+   ]
+  },
+  "TT_SkirtRing_R1": {
+   "triangles": 1344,
+   "centre_z_cm": 108.8,
+   "underside_over_plane_mm": 1.84,
+   "height_off_cloth_mm": {
+    "max": 6.46,
+    "min": 3.1
+   },
+   "gap_to_cloth_mm": {
+    "min": 1.1,
+    "max": 4.46
+   },
+   "normal": [
+    -0.965,
+    0.021,
+    0.262
+   ]
+  },
+  "TT_SkirtRing_R2": {
+   "triangles": 1344,
+   "centre_z_cm": 96.9,
+   "underside_over_plane_mm": 1.06,
+   "height_off_cloth_mm": {
+    "max": 5.7,
+    "min": 3.09
+   },
+   "gap_to_cloth_mm": {
+    "min": 1.09,
+    "max": 3.7
+   },
+   "normal": [
+    -0.98,
+    0.181,
+    0.086
+   ]
+  }
+ },
+ "loops_lifted_off_the_cloth_mm": [
+  0.15,
+  0.04,
+  0.03,
+  0.11,
+  0.04,
+  0.0
+ ],
+ "loops": {
+  "triangles": 13160,
+  "parts": {
+   "L_top": {
+    "vertices": [
+     0,
+     912
+    ],
+    "stations": 51,
+    "ends_h_mm": [
+     274.6,
+     278.6
+    ],
+    "ends_w_mm": [
+     0.55,
+     0.55
+    ]
+   },
+   "L_strap": {
+    "vertices": [
+     912,
+     2384
+    ],
+    "stations": 86,
+    "ends_h_mm": [
+     192.6,
+     150.4
+    ],
+    "ends_w_mm": [
+     1.5,
+     1.5
+    ]
+   },
+   "L_bottom": {
+    "vertices": [
+     2384,
+     3296
+    ],
+    "stations": 51,
+    "ends_h_mm": [
+     68.4,
+     64.4
+    ],
+    "ends_w_mm": [
+     0.55,
+     0.55
+    ]
+   },
+   "R_top": {
+    "vertices": [
+     3296,
+     4208
+    ],
+    "stations": 51,
+    "ends_h_mm": [
+     274.6,
+     278.6
+    ],
+    "ends_w_mm": [
+     0.55,
+     0.55
+    ]
+   },
+   "R_strap": {
+    "vertices": [
+     4208,
+     5680
+    ],
+    "stations": 86,
+    "ends_h_mm": [
+     192.6,
+     150.3
+    ],
+    "ends_w_mm": [
+     1.5,
+     1.5
+    ]
+   },
+   "R_bottom": {
+    "vertices": [
+     5680,
+     6592
+    ],
+    "stations": 51,
+    "ends_h_mm": [
+     68.3,
+     64.3
+    ],
+    "ends_w_mm": [
+     0.55,
+     0.55
+    ]
+   }
+  },
+  "construction": "top and bottom: one strip each folded round its rim, ends stacked and stitched; middle: one strap stitched between the rings, each end folded round a rim and stitched back on the strap"
+ },
+ "crossings_at_rest": {
+  "self": {
+   "TT_Skirt": 0,
+   "TT_SkirtBand": 0,
+   "TT_SkirtLoops": 0,
+   "TT_SkirtRing_L1": 0,
+   "TT_SkirtRing_L2": 0,
+   "TT_SkirtRing_R1": 0,
+   "TT_SkirtRing_R2": 0
+  },
+  "between": {},
+  "with_tee": {},
+  "with_body_trunk": {}
+ }
+}

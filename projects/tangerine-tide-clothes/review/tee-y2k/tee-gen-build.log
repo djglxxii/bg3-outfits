@@ -1,0 +1,25 @@
+OUT breast rounded: sank at most mm 4.86, stood out 1.66
+OUT breast rounded: sank at most mm 4.86, stood out 1.66
+OUT fairing moved the fit body mm p1 -0.50 p99 4.27
+OUT shoulder tape (over the front of the shoulder): filled max 6.87 mm at x 113 y 12, 714 fit-body vertices raised
+OUT tape body: filled mm p50 0.29 p95 19.22 max 40.41
+OUT true nipple out of the fit body mm 0.62
+OUT neck: V point (0.0, 0.109, 1.4409) | neck point (0.0771, -0.034, 1.554) | back (0.0, -0.0856, 1.5341) | half length mm 315 | axis y -0.0232 {'phi_line_end_deg': 81.1, 'phi_shoulder_deg': 97.1, 'slope_line': 0.0355, 'z_line_top': 1.5490964651107788, 'z_top': 1.5540532736896888}
+OUT shoulder tip (0.162, -0.034, 1.5243)
+OUT armhole lengths mm front 193 back 201
+OUT hem half length mm 370, front 185; front (0.0, 0.1196, 1.1622) side (0.1361, 0.024, 1.1622) back (0.0, -0.0616, 1.1622)
+OUT sleeve hem round mm 313, arm gap 4.5..8.5
+OUT half shell vertices 4647 level rows 23 front rows 57 back rows 55
+OUT off the fit body mm front  min 3.41 median 4.02 p90 5.14 max 16.61; least at z 153.1 cm x 162 y -34 mm
+OUT off the fit body mm back   min 3.41 median 4.00 p90 4.62 max 9.83; least at z 153.1 cm x 162 y -34 mm
+OUT off the fit body mm sleeve min 4.00 median 4.00 p90 5.84 max 12.21; least at z 148.2 cm x 208 y 2 mm
+OUT sampled onto the dense surface: 4485 vertices moved, mm p50 0.025 p95 0.273 max 1.569
+OUT border loops [50, 50, 80, 136]
+OUT tee: verts 18992 tris 37992 | TT_NeckDist max mm 417
+OUT against the dense surface: {'coarse_to_dense_mm': {'p50': 0.007, 'p99': 0.234, 'max': 0.632}, 'dense_to_coarse_mm': {'p50': 0.037, 'p99': 0.307, 'max': 0.806, 'max_at': {'z_cm': 155.5, 'x_mm': -79.7, 'y_mm': -20.4}}, 'dense_outer_vertices': 23234, 'this_outer_vertices': 9180, 'over_0_15_mm_by_place': {'back': {'share_pct': 0.7, 'p95': 0.096, 'max': 0.213}, 'front': {'share_pct': 5.8, 'p95': 0.16, 'max': 0.369}, 'neck and shoulders': {'share_pct': 15.8, 'p95': 0.246, 'max': 0.806}, 'sides and underarm': {'share_pct': 6.9, 'p95': 0.165, 'max': 0.554}, 'sleeves': {'share_pct': 17.0, 'p95': 0.249, 'max': 0.739}}}
+OUT self crossings 0 | with the skirt pieces {('TT_SkirtBand', 'TT_TeeY2K'): 708} | with the true body 0
+OUT off the true skin mm, outer: min 3.16 median 6.14 max 36.92; inner: min 1.32
+OUT least off the true skin, outer: 3.16 mm at z 138.5 cm x 209 y -78 mm
+OUT least off the true skin, inner: 1.32 mm at z 116.8 cm x 69 y -55 mm
+OUT least off the true skin, rims: 1.76 mm at z 116.8 cm x 69 y -56 mm
+OUT saved C:\src\Outfits\reference\game\workbench\tangerine-tide-tee-y2k.blend

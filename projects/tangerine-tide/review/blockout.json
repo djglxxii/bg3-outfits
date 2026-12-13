@@ -1,0 +1,1776 @@
+{
+ "pass1": {
+  "about": "Tangerine Tide reference-pack step 6 block-out (throwaway shells), 2026-12-11. measured_* blocks are measured by tools/check_tangerine_tide_blockout.py on reference/game/workbench/tangerine-tide.blend; choices_mine are the block-out's own choices (tools/create_tangerine_tide_blockout.py), not measurements. mm unless named; heights in cm above the sole.",
+  "choices_mine": {
+   "note": "mine (the block-out's), unconfirmed",
+   "hull_centre_xy_m": [
+    0.0001,
+    -0.0199
+   ],
+   "z_hip_widest_cm": 97.0,
+   "z_seat_fullest_cm": 100.5,
+   "skirt_ease_mm": {
+    "waist": 3.0,
+    "hips_and_below": 6.0
+   },
+   "skirt_flare_at_hem_mm": 6.2,
+   "hem_target_standoff_mm": 18.0,
+   "hem_standoff_no_flare_mm": {
+    "front_min": 44.2,
+    "side_min": 11.8
+   },
+   "slit": {
+    "column_x_at_hem_m": {
+     "L": 0.156,
+     "R": -0.156
+    },
+    "angle_from_front_deg": {
+     "L": 56.2,
+     "R": 56.3
+    },
+    "gap": "one column of faces removed (about 12 mm)",
+    "top_cm": 91.7
+   },
+   "skirt_rows_cm": [
+    118.0,
+    85.7
+   ],
+   "tee": {
+    "offset_mm": 4.0,
+    "tube_cm": [
+     118,
+     143.0
+    ],
+    "upper_offset_mm": {
+     "torso": 5,
+     "sleeve": 8
+    },
+    "v_point_cm": 143.5,
+    "sleeve_end": "plane at half the shoulder-elbow length"
+   },
+   "rings": {
+    "outer_mm": 70.0,
+    "wire_mm": 8.0,
+    "centres_cm": [
+     106.8,
+     94.9
+    ],
+    "on": "one side line for both rings: the skirt's column widest in x at the widest hip",
+    "standoff": "3 mm cloth + half the wire"
+   },
+   "boots": {
+    "heel_cm": 5.5,
+    "sole_cm": 2.0,
+    "shaft_top_cm": 29.5,
+    "offset_mm": "4 on the foot to 10 at the top",
+    "straps_centre_cm": [
+     26.5,
+     12.5
+    ],
+    "strap_height_mm": 25,
+    "heel_length_mm": 75,
+    "ball_from_back_mm": 165,
+    "arch_underside_cm": 3.0,
+    "welt_mm": 5,
+    "floor": "the boot stands on the bare sole's floor; the bare foot (masked) sits inside the sole and heel"
+   },
+   "weights": {
+    "skirt": "nearest trunk skin, smoothed sigma 40 mm",
+    "tee": "nearest skin incl. arms, sigma 20 mm",
+    "boots": "nearest skin of the same leg, sigma 25 mm",
+    "rings": "one set each: the skirt's at the ring centre (10 nearest)"
+   },
+   "hem_standoff_built_mm": {
+    "front_min": 47.0,
+    "side_min": 18.0
+   }
+  },
+  "measured_rest": {
+   "standoff_mm": {
+    "waist": {
+     "z_cm": 116.0,
+     "front": {
+      "nearest_mm": 4.7,
+      "straight_in_mm": 4.7
+     },
+     "side_L": {
+      "nearest_mm": 1.1,
+      "straight_in_mm": 1.4
+     },
+     "side_R": {
+      "nearest_mm": 1.1,
+      "straight_in_mm": 1.3
+     },
+     "back": {
+      "nearest_mm": 4.8,
+      "straight_in_mm": 5.6
+     }
+    },
+    "hip_widest": {
+     "z_cm": 97.0,
+     "front": {
+      "nearest_mm": 55.1,
+      "straight_in_mm": 75.9
+     },
+     "side_L": {
+      "nearest_mm": 6.6,
+      "straight_in_mm": 6.8
+     },
+     "side_R": {
+      "nearest_mm": 6.6,
+      "straight_in_mm": 6.8
+     },
+     "back": {
+      "nearest_mm": 33.6,
+      "straight_in_mm": 75.5
+     }
+    },
+    "seat_fullest": {
+     "z_cm": 100.5,
+     "front": {
+      "nearest_mm": 44.8,
+      "straight_in_mm": 47.2
+     },
+     "side_L": {
+      "nearest_mm": 4.6,
+      "straight_in_mm": 4.9
+     },
+     "side_R": {
+      "nearest_mm": 4.6,
+      "straight_in_mm": 4.9
+     },
+     "back": {
+      "nearest_mm": 28.4,
+      "straight_in_mm": 44.3
+     }
+    },
+    "under_seat": {
+     "z_cm": 87.2,
+     "front": {
+      "nearest_mm": 86.3,
+      "straight_in_mm": null
+     },
+     "side_L": {
+      "nearest_mm": 17.9,
+      "straight_in_mm": 18.3
+     },
+     "side_R": {
+      "nearest_mm": 17.9,
+      "straight_in_mm": 18.3
+     },
+     "back": {
+      "nearest_mm": 82.5,
+      "straight_in_mm": null
+     }
+    },
+    "hem": {
+     "z_cm": 85.8,
+     "front": {
+      "nearest_mm": 88.2,
+      "straight_in_mm": null
+     },
+     "side_L": {
+      "nearest_mm": 20.2,
+      "straight_in_mm": 20.7
+     },
+     "side_R": {
+      "nearest_mm": 20.2,
+      "straight_in_mm": 20.7
+     },
+     "back": {
+      "nearest_mm": 84.9,
+      "straight_in_mm": null
+     }
+    }
+   },
+   "front_half_width_mm": {
+    "100": {
+     "blockout_L_mm": 183.4,
+     "blockout_R_mm": 183.2,
+     "painted_L_mm": 189.2,
+     "painted_R_mm": 193.1,
+     "blockout_minus_painted_mm": -7.9
+    },
+    "95": {
+     "blockout_L_mm": 193.4,
+     "blockout_R_mm": 193.2,
+     "painted_L_mm": 188.5,
+     "painted_R_mm": 191.5,
+     "blockout_minus_painted_mm": 3.3
+    },
+    "90": {
+     "blockout_L_mm": 196.1,
+     "blockout_R_mm": 195.9,
+     "painted_L_mm": 193.1,
+     "painted_R_mm": 210.8,
+     "blockout_minus_painted_mm": -5.9
+    },
+    "86": {
+     "blockout_L_mm": 198.3,
+     "blockout_R_mm": 198.1,
+     "painted_L_mm": 200.0,
+     "painted_R_mm": 211.5,
+     "blockout_minus_painted_mm": -7.6
+    }
+   },
+   "boot_top_standoff_mm": {
+    "L": {
+     "min_mm": 6.4,
+     "median_mm": 8.6,
+     "max_mm": 10.0,
+     "n": 64
+    },
+    "R": {
+     "min_mm": 6.4,
+     "median_mm": 8.6,
+     "max_mm": 10.0,
+     "n": 64
+    }
+   },
+   "z_under_seat_cm": 87.2,
+   "hem_length_mm": 1086
+  },
+  "measured_loops": {
+   "step_s": 0.0667,
+   "loops": {
+    "idle": {
+     "frames": 173,
+     "hand_ring_min_mm": {
+      "L": 35.4,
+      "R": 26.3
+     },
+     "hand_skirt_min_mm": {
+      "L": 39.0,
+      "R": 13.2
+     },
+     "hand_skirtside_min_mm": {
+      "L": 39.0,
+      "R": 13.2
+     },
+     "hand_ring_pen_frames": 0,
+     "hand_skirt_pen_frames": 0,
+     "hand_ring_pen_mm": 0.0,
+     "hand_skirt_pen_mm": 0.0,
+     "thigh_out_mm": {
+      "front": 0.0,
+      "back": 0.0,
+      "side": 0.0
+     },
+     "thigh_out_rigid_mm": {
+      "front": 11.5,
+      "back": 0.0,
+      "side": 28.8
+     },
+     "thigh_frames": {
+      "thigh_out_rigid_mm:front": 173,
+      "thigh_out_rigid_mm:side": 173
+     },
+     "girth_ratio_max": 0.893,
+     "boot_boot_min_mm": 161.4,
+     "boot_leg_min_mm": 158.3,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    },
+    "walk": {
+     "frames": 30,
+     "hand_ring_min_mm": {
+      "L": 0.1,
+      "R": 0.0
+     },
+     "hand_skirt_min_mm": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "hand_skirtside_min_mm": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "hand_ring_pen_frames": 3,
+     "hand_skirt_pen_frames": 4,
+     "hand_ring_pen_mm": 3.5,
+     "hand_skirt_pen_mm": 21.7,
+     "thigh_out_mm": {
+      "front": 0.0,
+      "back": 0.0,
+      "side": 0.0
+     },
+     "thigh_out_rigid_mm": {
+      "front": 88.7,
+      "back": 25.5,
+      "side": 83.2
+     },
+     "thigh_frames": {
+      "thigh_out_rigid_mm:front": 30,
+      "thigh_out_rigid_mm:side": 30,
+      "thigh_out_rigid_mm:back": 7
+     },
+     "girth_ratio_max": 0.976,
+     "boot_boot_min_mm": 65.6,
+     "boot_leg_min_mm": 74.7,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    },
+    "run": {
+     "frames": 21,
+     "hand_ring_min_mm": {
+      "L": 25.5,
+      "R": 4.7
+     },
+     "hand_skirt_min_mm": {
+      "L": 31.6,
+      "R": 20.9
+     },
+     "hand_skirtside_min_mm": {
+      "L": 31.6,
+      "R": 20.9
+     },
+     "hand_ring_pen_frames": 0,
+     "hand_skirt_pen_frames": 0,
+     "hand_ring_pen_mm": 0.0,
+     "hand_skirt_pen_mm": 0.0,
+     "thigh_out_mm": {
+      "front": 0.0,
+      "back": 0.0,
+      "side": 0.0
+     },
+     "thigh_out_rigid_mm": {
+      "front": 124.5,
+      "back": 4.3,
+      "side": 126.5
+     },
+     "thigh_frames": {
+      "thigh_out_rigid_mm:front": 21,
+      "thigh_out_rigid_mm:side": 21,
+      "thigh_out_rigid_mm:back": 2
+     },
+     "girth_ratio_max": 1.077,
+     "boot_boot_min_mm": 70.4,
+     "boot_leg_min_mm": 65.5,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    },
+    "sprint": {
+     "frames": 19,
+     "hand_ring_min_mm": {
+      "L": 90.7,
+      "R": 40.1
+     },
+     "hand_skirt_min_mm": {
+      "L": 69.9,
+      "R": 45.3
+     },
+     "hand_skirtside_min_mm": {
+      "L": 69.9,
+      "R": 45.3
+     },
+     "hand_ring_pen_frames": 0,
+     "hand_skirt_pen_frames": 0,
+     "hand_ring_pen_mm": 0.0,
+     "hand_skirt_pen_mm": 0.0,
+     "thigh_out_mm": {
+      "front": 3.6,
+      "back": 2.8,
+      "side": 4.7
+     },
+     "thigh_out_rigid_mm": {
+      "front": 137.9,
+      "back": 0.0,
+      "side": 137.4
+     },
+     "thigh_frames": {
+      "thigh_out_rigid_mm:front": 19,
+      "thigh_out_rigid_mm:side": 19,
+      "thigh_out_mm:back": 1,
+      "thigh_out_mm:side": 9,
+      "thigh_out_mm:front": 2
+     },
+     "girth_ratio_max": 1.454,
+     "boot_boot_min_mm": 112.3,
+     "boot_leg_min_mm": 88.0,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    },
+    "ELF_F:idle": {
+     "frames": 60,
+     "hand_ring_min_mm": {
+      "L": 27.5,
+      "R": 43.1
+     },
+     "hand_skirt_min_mm": {
+      "L": 0.0,
+      "R": 35.8
+     },
+     "hand_skirtside_min_mm": {
+      "L": 0.0,
+      "R": 35.8
+     },
+     "hand_ring_pen_frames": 0,
+     "hand_skirt_pen_frames": 1,
+     "hand_ring_pen_mm": 0.0,
+     "hand_skirt_pen_mm": 2.1,
+     "thigh_out_mm": {
+      "front": 0.0,
+      "back": 0.0,
+      "side": 0.0
+     },
+     "thigh_out_rigid_mm": {
+      "front": 8.2,
+      "back": 0.0,
+      "side": 66.5
+     },
+     "thigh_frames": {
+      "thigh_out_rigid_mm:front": 60,
+      "thigh_out_rigid_mm:side": 60
+     },
+     "girth_ratio_max": 0.93,
+     "boot_boot_min_mm": 254.9,
+     "boot_leg_min_mm": 248.4,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    },
+    "ELF_F:walk": {
+     "frames": 30,
+     "hand_ring_min_mm": {
+      "L": 19.1,
+      "R": 0.0
+     },
+     "hand_skirt_min_mm": {
+      "L": 27.7,
+      "R": 0.1
+     },
+     "hand_skirtside_min_mm": {
+      "L": 27.7,
+      "R": 0.1
+     },
+     "hand_ring_pen_frames": 4,
+     "hand_skirt_pen_frames": 2,
+     "hand_ring_pen_mm": 3.1,
+     "hand_skirt_pen_mm": 0.4,
+     "thigh_out_mm": {
+      "front": 0.0,
+      "back": 0.0,
+      "side": 0.0
+     },
+     "thigh_out_rigid_mm": {
+      "front": 92.0,
+      "back": 0.0,
+      "side": 92.9
+     },
+     "thigh_frames": {
+      "thigh_out_rigid_mm:front": 30,
+      "thigh_out_rigid_mm:side": 30
+     },
+     "girth_ratio_max": 0.923,
+     "boot_boot_min_mm": 21.6,
+     "boot_leg_min_mm": 21.1,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    },
+    "ELF_F:run": {
+     "frames": 23,
+     "hand_ring_min_mm": {
+      "L": 54.2,
+      "R": 46.8
+     },
+     "hand_skirt_min_mm": {
+      "L": 44.1,
+      "R": 46.7
+     },
+     "hand_skirtside_min_mm": {
+      "L": 44.1,
+      "R": 46.7
+     },
+     "hand_ring_pen_frames": 0,
+     "hand_skirt_pen_frames": 0,
+     "hand_ring_pen_mm": 0.0,
+     "hand_skirt_pen_mm": 0.0,
+     "thigh_out_mm": {
+      "front": 0.0,
+      "back": 0.0,
+      "side": 0.0
+     },
+     "thigh_out_rigid_mm": {
+      "front": 134.1,
+      "back": 0.0,
+      "side": 123.1
+     },
+     "thigh_frames": {
+      "thigh_out_rigid_mm:front": 23,
+      "thigh_out_rigid_mm:side": 23
+     },
+     "girth_ratio_max": 1.057,
+     "boot_boot_min_mm": 50.8,
+     "boot_leg_min_mm": 56.7,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    },
+    "ELF_F:sprint": {
+     "frames": 19,
+     "hand_ring_min_mm": {
+      "L": ">300",
+      "R": 216.0
+     },
+     "hand_skirt_min_mm": {
+      "L": ">300",
+      "R": 225.4
+     },
+     "hand_skirtside_min_mm": {
+      "L": ">300",
+      "R": 225.4
+     },
+     "hand_ring_pen_frames": 0,
+     "hand_skirt_pen_frames": 0,
+     "hand_ring_pen_mm": 0.0,
+     "hand_skirt_pen_mm": 0.0,
+     "thigh_out_mm": {
+      "front": 5.4,
+      "back": 7.5,
+      "side": 4.9
+     },
+     "thigh_out_rigid_mm": {
+      "front": 136.8,
+      "back": 14.8,
+      "side": 137.0
+     },
+     "thigh_frames": {
+      "thigh_out_mm:side": 13,
+      "thigh_out_rigid_mm:front": 19,
+      "thigh_out_rigid_mm:side": 19,
+      "thigh_out_mm:back": 2,
+      "thigh_out_rigid_mm:back": 1,
+      "thigh_out_mm:front": 1
+     },
+     "girth_ratio_max": 1.471,
+     "boot_boot_min_mm": 70.0,
+     "boot_leg_min_mm": 82.2,
+     "boot_boot_overlap_frames": 0,
+     "boot_leg_overlap_frames": 0
+    }
+   },
+   "worst": {
+    "hand_L_ring_min_mm": {
+     "v": 0.1,
+     "at": "walk@1.93s"
+    },
+    "hand_L_skirt_min_mm": {
+     "v": 0.0,
+     "at": "walk@0.47s"
+    },
+    "hand_R_ring_min_mm": {
+     "v": 0.0,
+     "at": "walk@0.00s"
+    },
+    "hand_R_skirt_min_mm": {
+     "v": 0.0,
+     "at": "walk@0.00s"
+    },
+    "thigh_out_mm_front": {
+     "v": 5.4,
+     "at": "ELF_F:sprint@0.87s"
+    },
+    "thigh_out_mm_back": {
+     "v": 7.5,
+     "at": "ELF_F:sprint@0.20s"
+    },
+    "thigh_out_mm_side": {
+     "v": 4.9,
+     "at": "ELF_F:sprint@0.47s"
+    },
+    "thigh_out_rigid_mm_front": {
+     "v": 137.9,
+     "at": "sprint@0.40s"
+    },
+    "thigh_out_rigid_mm_back": {
+     "v": 25.5,
+     "at": "walk@0.20s"
+    },
+    "thigh_out_rigid_mm_side": {
+     "v": 137.4,
+     "at": "sprint@0.87s"
+    },
+    "legs_girth_over_hem_length": {
+     "v": 1.5,
+     "at": "sprint@0.80s"
+    },
+    "boot_boot_min_mm": {
+     "v": 21.6,
+     "at": "ELF_F:walk@1.00s"
+    },
+    "boot_leg_min_mm": {
+     "v": 21.1,
+     "at": "ELF_F:walk@1.47s"
+    },
+    "hand_ring_pen_mm": {
+     "v": 3.5,
+     "at": "walk@0.00s R hand"
+    },
+    "hand_skirt_pen_mm": {
+     "v": 21.7,
+     "at": "walk@0.47s L hand"
+    }
+   },
+   "rigs": [
+    "ELF_F",
+    "HUM_F"
+   ]
+  }
+ },
+ "choices_mine": {
+  "note": "choices made by the block-out (create_tangerine_tide_blockout.py), not measurements",
+  "hull_centre_xy_m": [
+   0.0001,
+   -0.0199
+  ],
+  "z_hip_widest_cm": 97.0,
+  "z_seat_fullest_cm": 101.0,
+  "skirt_ease_mm": {
+   "waist": 3.0,
+   "hips_and_below": 6.0
+  },
+  "skirt_flare_at_hem_mm": 6.2,
+  "side_standoff_mm": 6.0,
+  "side_blend_deg_from_side_line": {
+   "all_side_within": 25.0,
+   "all_front_back_beyond": 60.0
+  },
+  "hem_target_standoff_mm": 18.0,
+  "hem_standoff_no_flare_mm": {
+   "front_min": 44.0,
+   "side_min": 11.8
+  },
+  "slit": {
+   "column_x_at_hem_m": {
+    "L": 0.158,
+    "R": -0.157
+   },
+   "angle_from_front_deg": {
+    "L": 60.0,
+    "R": 60.0
+   },
+   "gap": "one column of faces removed (about 12 mm)",
+   "top_cm": 91.7
+  },
+  "skirt_rows_cm": [
+   118.0,
+   85.7
+  ],
+  "tee": {
+   "offset_mm": 4.0,
+   "tube_cm": [
+    118,
+    143.0
+   ],
+   "upper_offset_mm": {
+    "torso": 5,
+    "sleeve": 8
+   },
+   "v_point_cm": 143.5,
+   "sleeve_end": "plane at half the shoulder-elbow length"
+  },
+  "rings": {
+   "kind": "flat washer bent to the skirt",
+   "outer_mm": 70.0,
+   "rim_mm": 11.0,
+   "hole_mm": 48.00000000000001,
+   "thick_mm": 2.5,
+   "top_above_cloth_mm": 2.7,
+   "centres_cm": [
+    106.8,
+    94.9
+   ],
+   "side_line": "the skirt's column widest in x at the widest hip",
+   "arc_forward_of_side_line_mm": 30.0,
+   "placed": {
+    "L_Upper": {
+     "arc_from_side_mm": 30.0,
+     "deg_forward": 9.9,
+     "centre_on_cloth_xy_m": [
+      0.1663,
+      0.0205
+     ],
+     "seam_arc_mm": 80.2,
+     "ring_edge_to_seam_mm": 15.2
+    },
+    "L_Lower": {
+     "arc_from_side_mm": 30.0,
+     "deg_forward": 8.9,
+     "centre_on_cloth_xy_m": [
+      0.1878,
+      0.0224
+     ],
+     "seam_arc_mm": 88.3,
+     "ring_edge_to_seam_mm": 23.3
+    },
+    "R_Upper": {
+     "arc_from_side_mm": 30.0,
+     "deg_forward": 9.9,
+     "centre_on_cloth_xy_m": [
+      -0.1661,
+      0.0205
+     ],
+     "seam_arc_mm": 80.2,
+     "ring_edge_to_seam_mm": 15.2
+    },
+    "R_Lower": {
+     "arc_from_side_mm": 30.0,
+     "deg_forward": 8.9,
+     "centre_on_cloth_xy_m": [
+      -0.1876,
+      0.0224
+     ],
+     "seam_arc_mm": 88.3,
+     "ring_edge_to_seam_mm": 23.3
+    }
+   }
+  },
+  "boots": {
+   "heel_cm": 5.5,
+   "sole_cm": 2.0,
+   "shaft_top_cm": 29.5,
+   "offset_mm": "4 on the foot to 10 at the top",
+   "straps_centre_cm": [
+    26.5,
+    12.5
+   ],
+   "strap_height_mm": 25,
+   "heel_length_mm": 75,
+   "ball_from_back_mm": 165,
+   "arch_underside_cm": 3.0,
+   "welt_mm": 5,
+   "floor": "the boot stands on the bare sole's floor; the bare foot (masked) sits inside the sole and heel"
+  },
+  "weights": {
+   "skirt": "nearest trunk skin, smoothed sigma 40 mm",
+   "tee": "nearest skin incl. arms, sigma 20 mm",
+   "boots": "nearest skin of the same leg, sigma 25 mm",
+   "rings": "one set each: the skirt's at the ring centre (10 nearest)"
+  },
+  "hem_standoff_built_mm": {
+   "front_min": 46.8,
+   "side_min": 5.5
+  }
+ },
+ "measured_rest": {
+  "standoff_mm": {
+   "waist": {
+    "z_cm": 116.0,
+    "front": {
+     "nearest_mm": 4.3,
+     "straight_in_mm": 4.3
+    },
+    "side_L": {
+     "nearest_mm": 2.4,
+     "straight_in_mm": 3.0
+    },
+    "side_R": {
+     "nearest_mm": 2.4,
+     "straight_in_mm": 3.0
+    },
+    "back": {
+     "nearest_mm": 2.6,
+     "straight_in_mm": 3.0
+    }
+   },
+   "hip_widest": {
+    "z_cm": 97.0,
+    "front": {
+     "nearest_mm": 54.9,
+     "straight_in_mm": 75.7
+    },
+    "side_L": {
+     "nearest_mm": 6.0,
+     "straight_in_mm": 6.1
+    },
+    "side_R": {
+     "nearest_mm": 6.0,
+     "straight_in_mm": 6.1
+    },
+    "back": {
+     "nearest_mm": 33.4,
+     "straight_in_mm": 75.2
+    }
+   },
+   "seat_fullest": {
+    "z_cm": 101.0,
+    "front": {
+     "nearest_mm": 42.0,
+     "straight_in_mm": 46.1
+    },
+    "side_L": {
+     "nearest_mm": 5.7,
+     "straight_in_mm": 6.1
+    },
+    "side_R": {
+     "nearest_mm": 5.7,
+     "straight_in_mm": 6.1
+    },
+    "back": {
+     "nearest_mm": 28.1,
+     "straight_in_mm": 43.3
+    }
+   },
+   "under_seat": {
+    "z_cm": 87.2,
+    "front": {
+     "nearest_mm": 86.1,
+     "straight_in_mm": null
+    },
+    "side_L": {
+     "nearest_mm": 6.2,
+     "straight_in_mm": 6.3
+    },
+    "side_R": {
+     "nearest_mm": 6.2,
+     "straight_in_mm": 6.3
+    },
+    "back": {
+     "nearest_mm": 82.3,
+     "straight_in_mm": null
+    }
+   },
+   "hem": {
+    "z_cm": 85.8,
+    "front": {
+     "nearest_mm": 88.0,
+     "straight_in_mm": null
+    },
+    "side_L": {
+     "nearest_mm": 5.8,
+     "straight_in_mm": 6.0
+    },
+    "side_R": {
+     "nearest_mm": 5.8,
+     "straight_in_mm": 6.0
+    },
+    "back": {
+     "nearest_mm": 84.7,
+     "straight_in_mm": null
+    }
+   }
+  },
+  "front_half_width_mm": {
+   "100": {
+    "blockout_L_mm": 185.5,
+    "blockout_R_mm": 185.3,
+    "painted_L_mm": 189.2,
+    "painted_R_mm": 193.1,
+    "blockout_minus_painted_mm": -5.7
+   },
+   "95": {
+    "blockout_L_mm": 191.9,
+    "blockout_R_mm": 191.7,
+    "painted_L_mm": 188.5,
+    "painted_R_mm": 191.5,
+    "blockout_minus_painted_mm": 1.8
+   },
+   "90": {
+    "blockout_L_mm": 189.8,
+    "blockout_R_mm": 189.6,
+    "painted_L_mm": 193.1,
+    "painted_R_mm": 210.8,
+    "blockout_minus_painted_mm": -12.2
+   },
+   "86": {
+    "blockout_L_mm": 185.5,
+    "blockout_R_mm": 185.3,
+    "painted_L_mm": 200.0,
+    "painted_R_mm": 211.5,
+    "blockout_minus_painted_mm": -20.4
+   }
+  },
+  "boot_top_standoff_mm": {
+   "L": {
+    "min_mm": 6.4,
+    "median_mm": 8.6,
+    "max_mm": 10.0,
+    "n": 64
+   },
+   "R": {
+    "min_mm": 6.4,
+    "median_mm": 8.6,
+    "max_mm": 10.0,
+    "n": 64
+   }
+  },
+  "z_under_seat_cm": 87.2,
+  "hem_length_mm": 1028
+ },
+ "measured_loops": {
+  "step_s": 0.0667,
+  "loops": {
+   "idle": {
+    "frames": 173,
+    "hand_ring_min_mm": {
+     "L": 41.6,
+     "R": 37.4
+    },
+    "hand_skirt_min_mm": {
+     "L": 46.9,
+     "R": 22.5
+    },
+    "hand_skirtside_min_mm": {
+     "L": 46.9,
+     "R": 22.5
+    },
+    "hand_ring_pen_frames": 0,
+    "hand_skirt_pen_frames": 0,
+    "hand_ring_pen_mm": 0.0,
+    "hand_skirt_pen_mm": 0.0,
+    "thigh_out_mm": {
+     "front": 0.0,
+     "back": 0.0,
+     "side": 0.0
+    },
+    "thigh_out_rigid_mm": {
+     "front": 14.1,
+     "back": 0.0,
+     "side": 42.9
+    },
+    "thigh_frames": {
+     "thigh_out_rigid_mm:front": 173,
+     "thigh_out_rigid_mm:side": 173
+    },
+    "girth_ratio_max": 0.938,
+    "boot_boot_min_mm": 161.4,
+    "boot_leg_min_mm": 158.3,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0
+   },
+   "walk": {
+    "frames": 30,
+    "hand_ring_min_mm": {
+     "L": 2.0,
+     "R": 0.2
+    },
+    "hand_skirt_min_mm": {
+     "L": 0.2,
+     "R": 0.0
+    },
+    "hand_skirtside_min_mm": {
+     "L": 0.2,
+     "R": 0.0
+    },
+    "hand_ring_pen_frames": 1,
+    "hand_skirt_pen_frames": 2,
+    "hand_ring_pen_mm": 0.8,
+    "hand_skirt_pen_mm": 12.5,
+    "thigh_out_mm": {
+     "front": 0.0,
+     "back": 0.0,
+     "side": 0.0
+    },
+    "thigh_out_rigid_mm": {
+     "front": 89.9,
+     "back": 42.6,
+     "side": 86.8
+    },
+    "thigh_frames": {
+     "thigh_out_rigid_mm:front": 30,
+     "thigh_out_rigid_mm:side": 30,
+     "thigh_out_rigid_mm:back": 11
+    },
+    "girth_ratio_max": 1.034,
+    "boot_boot_min_mm": 65.6,
+    "boot_leg_min_mm": 74.7,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0,
+    "hand_skirt_pen_at": [
+     "walk@0.47s L 12.5 mm (skirt at +65 deg from the front, z 85.8 cm)",
+     "walk@1.00s R 3.4 mm (skirt at -91 deg from the front, z 90.8 cm)"
+    ]
+   },
+   "run": {
+    "frames": 21,
+    "hand_ring_min_mm": {
+     "L": 28.7,
+     "R": 17.2
+    },
+    "hand_skirt_min_mm": {
+     "L": 32.6,
+     "R": 21.6
+    },
+    "hand_skirtside_min_mm": {
+     "L": 32.6,
+     "R": 21.6
+    },
+    "hand_ring_pen_frames": 0,
+    "hand_skirt_pen_frames": 0,
+    "hand_ring_pen_mm": 0.0,
+    "hand_skirt_pen_mm": 0.0,
+    "thigh_out_mm": {
+     "front": 0.0,
+     "back": 0.0,
+     "side": 0.0
+    },
+    "thigh_out_rigid_mm": {
+     "front": 124.7,
+     "back": 38.6,
+     "side": 127.5
+    },
+    "thigh_frames": {
+     "thigh_out_rigid_mm:front": 21,
+     "thigh_out_rigid_mm:side": 21,
+     "thigh_out_rigid_mm:back": 5
+    },
+    "girth_ratio_max": 1.138,
+    "boot_boot_min_mm": 70.4,
+    "boot_leg_min_mm": 65.5,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0
+   },
+   "sprint": {
+    "frames": 19,
+    "hand_ring_min_mm": {
+     "L": 77.9,
+     "R": 42.7
+    },
+    "hand_skirt_min_mm": {
+     "L": 74.0,
+     "R": 47.5
+    },
+    "hand_skirtside_min_mm": {
+     "L": 74.0,
+     "R": 47.5
+    },
+    "hand_ring_pen_frames": 0,
+    "hand_skirt_pen_frames": 0,
+    "hand_ring_pen_mm": 0.0,
+    "hand_skirt_pen_mm": 0.0,
+    "thigh_out_mm": {
+     "front": 3.6,
+     "back": 2.4,
+     "side": 5.4
+    },
+    "thigh_out_rigid_mm": {
+     "front": 138.2,
+     "back": 0.0,
+     "side": 136.8
+    },
+    "thigh_frames": {
+     "thigh_out_rigid_mm:front": 19,
+     "thigh_out_rigid_mm:side": 19,
+     "thigh_out_mm:side": 11,
+     "thigh_out_mm:back": 1,
+     "thigh_out_mm:front": 2
+    },
+    "girth_ratio_max": 1.537,
+    "boot_boot_min_mm": 112.3,
+    "boot_leg_min_mm": 88.0,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0
+   },
+   "ELF_F:idle": {
+    "frames": 60,
+    "hand_ring_min_mm": {
+     "L": 36.5,
+     "R": 47.6
+    },
+    "hand_skirt_min_mm": {
+     "L": 10.1,
+     "R": 42.4
+    },
+    "hand_skirtside_min_mm": {
+     "L": 10.1,
+     "R": 42.4
+    },
+    "hand_ring_pen_frames": 0,
+    "hand_skirt_pen_frames": 0,
+    "hand_ring_pen_mm": 0.0,
+    "hand_skirt_pen_mm": 0.0,
+    "thigh_out_mm": {
+     "front": 0.0,
+     "back": 0.0,
+     "side": 0.0
+    },
+    "thigh_out_rigid_mm": {
+     "front": 10.6,
+     "back": 0.0,
+     "side": 71.6
+    },
+    "thigh_frames": {
+     "thigh_out_rigid_mm:front": 60,
+     "thigh_out_rigid_mm:side": 60
+    },
+    "girth_ratio_max": 0.983,
+    "boot_boot_min_mm": 254.9,
+    "boot_leg_min_mm": 248.4,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0
+   },
+   "ELF_F:walk": {
+    "frames": 30,
+    "hand_ring_min_mm": {
+     "L": 24.3,
+     "R": 1.8
+    },
+    "hand_skirt_min_mm": {
+     "L": 28.1,
+     "R": 0.3
+    },
+    "hand_skirtside_min_mm": {
+     "L": 28.1,
+     "R": 0.3
+    },
+    "hand_ring_pen_frames": 0,
+    "hand_skirt_pen_frames": 0,
+    "hand_ring_pen_mm": 0.0,
+    "hand_skirt_pen_mm": 0.0,
+    "thigh_out_mm": {
+     "front": 0.0,
+     "back": 0.0,
+     "side": 0.0
+    },
+    "thigh_out_rigid_mm": {
+     "front": 95.0,
+     "back": 10.9,
+     "side": 83.7
+    },
+    "thigh_frames": {
+     "thigh_out_rigid_mm:front": 30,
+     "thigh_out_rigid_mm:side": 30,
+     "thigh_out_rigid_mm:back": 2
+    },
+    "girth_ratio_max": 0.975,
+    "boot_boot_min_mm": 21.6,
+    "boot_leg_min_mm": 21.1,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0
+   },
+   "ELF_F:run": {
+    "frames": 23,
+    "hand_ring_min_mm": {
+     "L": 40.3,
+     "R": 49.3
+    },
+    "hand_skirt_min_mm": {
+     "L": 44.3,
+     "R": 47.2
+    },
+    "hand_skirtside_min_mm": {
+     "L": 44.3,
+     "R": 47.2
+    },
+    "hand_ring_pen_frames": 0,
+    "hand_skirt_pen_frames": 0,
+    "hand_ring_pen_mm": 0.0,
+    "hand_skirt_pen_mm": 0.0,
+    "thigh_out_mm": {
+     "front": 0.0,
+     "back": 0.0,
+     "side": 3.2
+    },
+    "thigh_out_rigid_mm": {
+     "front": 134.6,
+     "back": 11.9,
+     "side": 123.6
+    },
+    "thigh_frames": {
+     "thigh_out_rigid_mm:front": 23,
+     "thigh_out_rigid_mm:side": 23,
+     "thigh_out_rigid_mm:back": 3,
+     "thigh_out_mm:side": 2
+    },
+    "girth_ratio_max": 1.118,
+    "boot_boot_min_mm": 50.8,
+    "boot_leg_min_mm": 56.7,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0
+   },
+   "ELF_F:sprint": {
+    "frames": 19,
+    "hand_ring_min_mm": {
+     "L": ">300",
+     "R": 228.3
+    },
+    "hand_skirt_min_mm": {
+     "L": ">300",
+     "R": 226.8
+    },
+    "hand_skirtside_min_mm": {
+     "L": ">300",
+     "R": 226.8
+    },
+    "hand_ring_pen_frames": 0,
+    "hand_skirt_pen_frames": 0,
+    "hand_ring_pen_mm": 0.0,
+    "hand_skirt_pen_mm": 0.0,
+    "thigh_out_mm": {
+     "front": 5.4,
+     "back": 7.3,
+     "side": 5.6
+    },
+    "thigh_out_rigid_mm": {
+     "front": 137.0,
+     "back": 28.3,
+     "side": 135.6
+    },
+    "thigh_frames": {
+     "thigh_out_mm:side": 14,
+     "thigh_out_rigid_mm:front": 19,
+     "thigh_out_rigid_mm:side": 19,
+     "thigh_out_mm:back": 2,
+     "thigh_out_rigid_mm:back": 1,
+     "thigh_out_mm:front": 1
+    },
+    "girth_ratio_max": 1.563,
+    "boot_boot_min_mm": 70.0,
+    "boot_leg_min_mm": 82.2,
+    "boot_boot_overlap_frames": 0,
+    "boot_leg_overlap_frames": 0
+   }
+  },
+  "worst": {
+   "hand_L_ring_min_mm": {
+    "v": 2.0,
+    "at": "walk@0.47s"
+   },
+   "hand_L_skirt_min_mm": {
+    "v": 0.2,
+    "at": "walk@0.47s"
+   },
+   "hand_R_ring_min_mm": {
+    "v": 0.2,
+    "at": "walk@1.00s"
+   },
+   "hand_R_skirt_min_mm": {
+    "v": 0.0,
+    "at": "walk@1.00s"
+   },
+   "thigh_out_mm_front": {
+    "v": 5.4,
+    "at": "ELF_F:sprint@0.87s"
+   },
+   "thigh_out_mm_back": {
+    "v": 7.3,
+    "at": "ELF_F:sprint@0.87s"
+   },
+   "thigh_out_mm_side": {
+    "v": 5.6,
+    "at": "ELF_F:sprint@1.07s"
+   },
+   "thigh_out_rigid_mm_front": {
+    "v": 138.2,
+    "at": "sprint@0.40s"
+   },
+   "thigh_out_rigid_mm_back": {
+    "v": 42.6,
+    "at": "walk@0.27s"
+   },
+   "thigh_out_rigid_mm_side": {
+    "v": 136.8,
+    "at": "sprint@0.87s"
+   },
+   "legs_girth_over_hem_length": {
+    "v": 1.6,
+    "at": "ELF_F:sprint@0.47s"
+   },
+   "boot_boot_min_mm": {
+    "v": 21.6,
+    "at": "ELF_F:walk@1.00s"
+   },
+   "boot_leg_min_mm": {
+    "v": 21.1,
+    "at": "ELF_F:walk@1.47s"
+   },
+   "hand_skirt_pen_mm": {
+    "v": 12.5,
+    "at": "walk@0.47s L hand (skirt at +65 deg from the front, z 85.8 cm)"
+   },
+   "hand_ring_pen_mm": {
+    "v": 0.8,
+    "at": "walk@1.00s R hand"
+   }
+  },
+  "rigs": [
+   "ELF_F",
+   "HUM_F"
+  ]
+ },
+ "pass2_sweeps": {
+  "note": "pass 2 sweeps (measured, hands only, every second frame of the human and elf idle/walk/run/sprint); flat washer rings; side stand-off sweep with rings on the side line; the ring sweep at side 6 mm. Run on the corrected exact-section hull (after a sparse-slice dip at z 90 was found and fixed).",
+  "side_standoff_sweep": [
+   {
+    "side_mm": 6,
+    "skirt_pen": {
+     "walk": {
+      "frames": 2,
+      "mm": 12.5,
+      "at": [
+       "walk@0.47s L 12.5 mm (skirt at +65 deg from the front, z 85.8 cm)",
+       "walk@1.00s R 3.4 mm (skirt at -91 deg from the front, z 90.8 cm)"
+      ]
+     }
+    },
+    "hand_skirt_min_mm": {
+     "idle": {
+      "L": 46.9,
+      "R": 22.5
+     },
+     "walk": {
+      "L": 0.2,
+      "R": 0.0
+     },
+     "run": {
+      "L": 32.6,
+      "R": 21.6
+     },
+     "sprint": {
+      "L": 74.0,
+      "R": 47.5
+     },
+     "ELF_F:idle": {
+      "L": 10.1,
+      "R": 42.4
+     },
+     "ELF_F:walk": {
+      "L": 28.1,
+      "R": 0.3
+     },
+     "ELF_F:run": {
+      "L": 44.3,
+      "R": 47.2
+     },
+     "ELF_F:sprint": {
+      "L": ">300",
+      "R": 226.8
+     }
+    }
+   },
+   {
+    "side_mm": 8,
+    "skirt_pen": {
+     "walk": {
+      "frames": 4,
+      "mm": 14.5,
+      "at": [
+       "walk@0.00s R 1.3 mm (skirt at -96 deg from the front, z 91.7 cm)",
+       "walk@0.47s L 14.5 mm (skirt at +65 deg from the front, z 85.8 cm)",
+       "walk@1.00s R 5.4 mm (skirt at -91 deg from the front, z 90.8 cm)",
+       "walk@1.93s L 1.2 mm (skirt at +89 deg from the front, z 92.8 cm)"
+      ]
+     },
+     "ELF_F:walk": {
+      "frames": 3,
+      "mm": 1.6,
+      "at": [
+       "ELF_F:walk@1.20s R 1.4 mm (skirt at -96 deg from the front, z 96.2 cm)",
+       "ELF_F:walk@1.27s R 1.6 mm (skirt at -99 deg from the front, z 95.3 cm)",
+       "ELF_F:walk@1.33s R 0.6 mm (skirt at -89 deg from the front, z 94.2 cm)"
+      ]
+     }
+    },
+    "hand_skirt_min_mm": {
+     "idle": {
+      "L": 44.9,
+      "R": 20.8
+     },
+     "walk": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "run": {
+      "L": 30.6,
+      "R": 20.2
+     },
+     "sprint": {
+      "L": 72.1,
+      "R": 45.5
+     },
+     "ELF_F:idle": {
+      "L": 8.1,
+      "R": 40.4
+     },
+     "ELF_F:walk": {
+      "L": 26.2,
+      "R": 0.0
+     },
+     "ELF_F:run": {
+      "L": 42.3,
+      "R": 45.5
+     },
+     "ELF_F:sprint": {
+      "L": ">300",
+      "R": 226.0
+     }
+    }
+   },
+   {
+    "side_mm": 10,
+    "skirt_pen": {
+     "walk": {
+      "frames": 4,
+      "mm": 16.5,
+      "at": [
+       "walk@0.00s R 3.3 mm (skirt at -96 deg from the front, z 91.7 cm)",
+       "walk@0.47s L 16.5 mm (skirt at +65 deg from the front, z 85.8 cm)",
+       "walk@1.00s R 7.4 mm (skirt at -91 deg from the front, z 90.8 cm)",
+       "walk@1.93s L 3.2 mm (skirt at +89 deg from the front, z 92.8 cm)"
+      ]
+     },
+     "ELF_F:walk": {
+      "frames": 4,
+      "mm": 3.5,
+      "at": [
+       "ELF_F:walk@0.13s R 0.8 mm (skirt at -95 deg from the front, z 97.8 cm)",
+       "ELF_F:walk@1.20s R 3.3 mm (skirt at -96 deg from the front, z 96.2 cm)",
+       "ELF_F:walk@1.27s R 3.5 mm (skirt at -99 deg from the front, z 95.3 cm)",
+       "ELF_F:walk@1.33s R 2.6 mm (skirt at -89 deg from the front, z 94.2 cm)"
+      ]
+     }
+    },
+    "hand_skirt_min_mm": {
+     "idle": {
+      "L": 42.9,
+      "R": 19.3
+     },
+     "walk": {
+      "L": 0.0,
+      "R": 0.0
+     },
+     "run": {
+      "L": 28.7,
+      "R": 18.8
+     },
+     "sprint": {
+      "L": 70.2,
+      "R": 43.5
+     },
+     "ELF_F:idle": {
+      "L": 6.2,
+      "R": 38.5
+     },
+     "ELF_F:walk": {
+      "L": 24.3,
+      "R": 0.0
+     },
+     "ELF_F:run": {
+      "L": 40.3,
+      "R": 43.8
+     },
+     "ELF_F:sprint": {
+      "L": ">300",
+      "R": 225.2
+     }
+    }
+   }
+  ],
+  "flat_ring_arc_sweep": [
+   {
+    "arc_mm": 0,
+    "deg_forward": {
+     "L_Upper": 0.0,
+     "L_Lower": 0.0
+    },
+    "ring_edge_to_seam_mm": {
+     "L_Upper": 45.2,
+     "L_Lower": 53.3
+    },
+    "centres_on_cloth_xy_m": {
+     "L_Upper": [
+      0.1636,
+      -0.0091
+     ],
+     "L_Lower": [
+      0.192,
+      -0.0073
+     ],
+     "R_Upper": [
+      -0.1634,
+      -0.0091
+     ],
+     "R_Lower": [
+      -0.1918,
+      -0.0073
+     ]
+    },
+    "hand_ring_min_mm_by_loop": {
+     "idle": 37.5,
+     "walk": 0.0,
+     "run": 17.3,
+     "sprint": 46.5,
+     "ELF_F:idle": 35.7,
+     "ELF_F:walk": 0.1,
+     "ELF_F:run": 56.6,
+     "ELF_F:sprint": 224.3
+    },
+    "ring_pen": {
+     "walk": {
+      "frames": 3,
+      "mm": 1.0
+     },
+     "ELF_F:walk": {
+      "frames": 3,
+      "mm": 1.0
+     }
+    }
+   },
+   {
+    "arc_mm": 15,
+    "deg_forward": {
+     "L_Upper": 4.9,
+     "L_Lower": 4.5
+    },
+    "ring_edge_to_seam_mm": {
+     "L_Upper": 30.2,
+     "L_Lower": 38.3
+    },
+    "centres_on_cloth_xy_m": {
+     "L_Upper": [
+      0.1663,
+      0.0055
+     ],
+     "L_Lower": [
+      0.1905,
+      0.0076
+     ],
+     "R_Upper": [
+      -0.1661,
+      0.0055
+     ],
+     "R_Lower": [
+      -0.1903,
+      0.0076
+     ]
+    },
+    "hand_ring_min_mm_by_loop": {
+     "idle": 37.3,
+     "walk": 0.1,
+     "run": 17.2,
+     "sprint": 43.1,
+     "ELF_F:idle": 37.6,
+     "ELF_F:walk": 0.0,
+     "ELF_F:run": 47.9,
+     "ELF_F:sprint": 225.7
+    },
+    "ring_pen": {
+     "walk": {
+      "frames": 3,
+      "mm": 1.2
+     },
+     "ELF_F:walk": {
+      "frames": 1,
+      "mm": 1.1
+     }
+    }
+   },
+   {
+    "arc_mm": 24,
+    "deg_forward": {
+     "L_Upper": 7.9,
+     "L_Lower": 7.1
+    },
+    "ring_edge_to_seam_mm": {
+     "L_Upper": 21.2,
+     "L_Lower": 29.3
+    },
+    "centres_on_cloth_xy_m": {
+     "L_Upper": [
+      0.1664,
+      0.0145
+     ],
+     "L_Lower": [
+      0.1889,
+      0.0165
+     ],
+     "R_Upper": [
+      -0.1662,
+      0.0145
+     ],
+     "R_Lower": [
+      -0.1887,
+      0.0165
+     ]
+    },
+    "hand_ring_min_mm_by_loop": {
+     "idle": 37.3,
+     "walk": 0.0,
+     "run": 17.2,
+     "sprint": 42.7,
+     "ELF_F:idle": 36.2,
+     "ELF_F:walk": 0.0,
+     "ELF_F:run": 42.6,
+     "ELF_F:sprint": 227.0
+    },
+    "ring_pen": {
+     "walk": {
+      "frames": 2,
+      "mm": 1.1
+     },
+     "ELF_F:walk": {
+      "frames": 1,
+      "mm": 0.1
+     }
+    }
+   },
+   {
+    "arc_mm": 30,
+    "deg_forward": {
+     "L_Upper": 9.9,
+     "L_Lower": 8.9
+    },
+    "ring_edge_to_seam_mm": {
+     "L_Upper": 15.2,
+     "L_Lower": 23.3
+    },
+    "centres_on_cloth_xy_m": {
+     "L_Upper": [
+      0.1663,
+      0.0205
+     ],
+     "L_Lower": [
+      0.1878,
+      0.0224
+     ],
+     "R_Upper": [
+      -0.1661,
+      0.0205
+     ],
+     "R_Lower": [
+      -0.1876,
+      0.0224
+     ]
+    },
+    "hand_ring_min_mm_by_loop": {
+     "idle": 37.4,
+     "walk": 0.2,
+     "run": 17.2,
+     "sprint": 42.7,
+     "ELF_F:idle": 36.5,
+     "ELF_F:walk": 1.8,
+     "ELF_F:run": 40.3,
+     "ELF_F:sprint": 228.3
+    },
+    "ring_pen": {
+     "walk": {
+      "frames": 1,
+      "mm": 0.8
+     }
+    }
+   },
+   {
+    "arc_mm": 45,
+    "deg_forward": {
+     "L_Upper": 14.7,
+     "L_Lower": 13.4
+    },
+    "ring_edge_to_seam_mm": {
+     "L_Upper": 0.2,
+     "L_Lower": 8.3
+    },
+    "centres_on_cloth_xy_m": {
+     "L_Upper": [
+      0.1656,
+      0.0355
+     ],
+     "L_Lower": [
+      0.1837,
+      0.0367
+     ],
+     "R_Upper": [
+      -0.1654,
+      0.0355
+     ],
+     "R_Lower": [
+      -0.1835,
+      0.0367
+     ]
+    },
+    "hand_ring_min_mm_by_loop": {
+     "idle": 37.2,
+     "walk": 0.3,
+     "run": 17.7,
+     "sprint": 43.2,
+     "ELF_F:idle": 38.1,
+     "ELF_F:walk": 17.5,
+     "ELF_F:run": 36.9,
+     "ELF_F:sprint": 233.7
+    },
+    "ring_pen": {
+     "walk": {
+      "frames": 1,
+      "mm": 0.4
+     }
+    }
+   },
+   {
+    "arc_mm": 60,
+    "deg_forward": {
+     "L_Upper": 19.6,
+     "L_Lower": 17.9
+    },
+    "ring_edge_to_seam_mm": {
+     "L_Upper": -14.8,
+     "L_Lower": -6.7
+    },
+    "centres_on_cloth_xy_m": {
+     "L_Upper": [
+      0.1612,
+      0.0498
+     ],
+     "L_Lower": [
+      0.1773,
+      0.0503
+     ],
+     "R_Upper": [
+      -0.161,
+      0.0498
+     ],
+     "R_Lower": [
+      -0.1771,
+      0.0503
+     ]
+    },
+    "hand_ring_min_mm_by_loop": {
+     "idle": 37.1,
+     "walk": 0.2,
+     "run": 22.7,
+     "sprint": 43.2,
+     "ELF_F:idle": 42.6,
+     "ELF_F:walk": 26.1,
+     "ELF_F:run": 36.4,
+     "ELF_F:sprint": 241.0
+    },
+    "ring_pen": {
+     "walk": {
+      "frames": 1,
+      "mm": 0.7
+     }
+    }
+   },
+   {
+    "arc_mm": 35,
+    "deg_forward": {
+     "L_Upper": 11.5,
+     "L_Lower": 10.4
+    },
+    "ring_edge_to_seam_mm": {
+     "L_Upper": 10.2,
+     "L_Lower": 18.3
+    },
+    "hand_ring_min_mm_by_loop": {
+     "idle": 37.3,
+     "walk": 0.1,
+     "run": 17.1,
+     "sprint": 42.5,
+     "ELF_F:idle": 36.2,
+     "ELF_F:walk": 7.2,
+     "ELF_F:run": 38.7,
+     "ELF_F:sprint": 229.7
+    },
+    "ring_pen": {
+     "walk": {
+      "frames": 1,
+      "mm": 0.9
+     }
+    }
+   }
+  ],
+  "chosen": {
+   "side_standoff_mm": 6,
+   "ring_arc_mm": 30,
+   "why": "6 mm: the smallest allowed; no side stand-off cleared the hands (human walk). 30 mm: no flat-ring position cleared with 5 mm spare; 30 and 35 tie (one human-walk frame, under 1 mm), 30 is nearer the side and 15 mm from the seam; mine, unconfirmed"
+  },
+  "found_and_fixed": "the hull radius table read vertices within 1 cm of each height; the thigh's vertex rows are up to 2 cm apart, so at z 89.5-90.5 it missed the outer thigh (side 30 mm short, which the pass-1 running maximum hid). Now cut from the body's edges exactly; pass-2 sweeps were rerun on the corrected shape."
+ },
+ "about": "Tangerine Tide reference-pack step 6 block-out. Top-level measured_* and choices_mine: pass 2 (close sides 6 mm, flat washer rings 30 mm forward of the side line), measured by tools/check_tangerine_tide_blockout.py. pass1: the first pass's numbers. pass2_sweeps: the side stand-off and ring-position sweeps. mm unless named; heights cm above the sole."
+}

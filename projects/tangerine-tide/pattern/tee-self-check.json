@@ -1,0 +1,756 @@
+{
+ "method": "knit block from measurements",
+ "seams": [
+  {
+   "seam": "1 side seam L, hem to 134",
+   "a": 204.0,
+   "b": 204.0,
+   "diff": 0.0
+  },
+  {
+   "seam": "2 side seam R, hem to 134",
+   "a": 204.0,
+   "b": 204.0,
+   "diff": 0.0
+  },
+  {
+   "seam": "1b side seam L, 134 to underarm (front 0 mm ease)",
+   "a": 70.1,
+   "b": 70.1,
+   "diff": 0.0
+  },
+  {
+   "seam": "2b side seam R, 134 to underarm (front 0 mm ease)",
+   "a": 70.1,
+   "b": 70.1,
+   "diff": 0.0
+  },
+  {
+   "seam": "3 shoulder seam L",
+   "a": 97.9,
+   "b": 97.9,
+   "diff": 0.0
+  },
+  {
+   "seam": "4 shoulder seam R",
+   "a": 97.9,
+   "b": 97.9,
+   "diff": 0.0
+  },
+  {
+   "seam": "5 armhole front L",
+   "a": 214.4,
+   "b": 214.4,
+   "diff": 0.0
+  },
+  {
+   "seam": "6 armhole back L",
+   "a": 187.5,
+   "b": 187.5,
+   "diff": 0.0
+  },
+  {
+   "seam": "7 armhole front R",
+   "a": 214.4,
+   "b": 214.4,
+   "diff": 0.0
+  },
+  {
+   "seam": "8 armhole back R",
+   "a": 187.5,
+   "b": 187.5,
+   "diff": 0.0
+  },
+  {
+   "seam": "9 sleeve seam L",
+   "a": 68.1,
+   "b": 68.1,
+   "diff": 0.0
+  },
+  {
+   "seam": "10 sleeve seam R",
+   "a": 68.1,
+   "b": 68.1,
+   "diff": 0.0
+  }
+ ],
+ "problems": [],
+ "side_seam": {
+  "front": 274.0,
+  "back": 274.0,
+  "front_eased_mm": 0.0,
+  "eased_between_cm": [
+   134.0,
+   140.65
+  ],
+  "mirror_shaped": "the front's side is the back's moved out by 16 mm and lengthened 0 mm between 134.0 and the underarm"
+ },
+ "armhole_vs_cap": {
+  "front_armhole": 214.4,
+  "cap_front": 214.4,
+  "back_armhole": 187.5,
+  "cap_back": 187.5,
+  "cap_ease_mm": 0.0,
+  "cap_height": 83.6,
+  "cap_top_toward_front_mm": -15.1,
+  "front_curve": {
+   "handles": [
+    90.0,
+    115.0
+   ],
+   "across_miss": 0.0
+  },
+  "back_curve": {
+   "handles": [
+    37.5,
+    117.5
+   ],
+   "across_miss": 0.0
+  },
+  "across_back_half": 156.8,
+  "across_front_half": 150.8
+ },
+ "stretch_by_station": {
+  "hem": {
+   "z_cm": 115.9,
+   "body_tape": 734.9,
+   "form": 734.7,
+   "pattern": 689.9,
+   "stretch_vs_form_pct": 6.5,
+   "stretch_vs_tape_pct": 6.5,
+   "front_half": 180.5,
+   "back_half": 164.5,
+   "flat_y_back": 0.0,
+   "flat_y_front": 0.0
+  },
+  "tuck": {
+   "z_cm": 117.9,
+   "body_tape": 690.8,
+   "form": 690.9,
+   "pattern": 648.7,
+   "stretch_vs_form_pct": 6.5,
+   "stretch_vs_tape_pct": 6.5,
+   "front_half": 170.2,
+   "back_half": 154.2,
+   "flat_y_back": 22.4,
+   "flat_y_front": 22.4
+  },
+  "band_top": {
+   "z_cm": 120.0,
+   "body_tape": 648.1,
+   "form": 648.1,
+   "pattern": 611.4,
+   "stretch_vs_form_pct": 6.0,
+   "stretch_vs_tape_pct": 6.0,
+   "front_half": 160.8,
+   "back_half": 144.8,
+   "flat_y_back": 43.9,
+   "flat_y_front": 43.9
+  },
+  "waist": {
+   "z_cm": 123.0,
+   "body_tape": 613.6,
+   "form": 614.9,
+   "pattern": 580.1,
+   "stretch_vs_form_pct": 6.0,
+   "stretch_vs_tape_pct": 5.8,
+   "front_half": 153.0,
+   "back_half": 137.0,
+   "flat_y_back": 74.1,
+   "flat_y_front": 74.1
+  },
+  "stripe4": {
+   "z_cm": 123.5,
+   "body_tape": 613.9,
+   "form": 618.2,
+   "pattern": 581.6,
+   "stretch_vs_form_pct": 6.3,
+   "stretch_vs_tape_pct": 5.6,
+   "front_half": 153.4,
+   "back_half": 137.4,
+   "flat_y_back": 79.1,
+   "flat_y_front": 79.1
+  },
+  "stripe3": {
+   "z_cm": 126.8,
+   "body_tape": 645.8,
+   "form": 664.7,
+   "pattern": 633.1,
+   "stretch_vs_form_pct": 5.0,
+   "stretch_vs_tape_pct": 2.0,
+   "front_half": 166.3,
+   "back_half": 150.3,
+   "flat_y_back": 112.5,
+   "flat_y_front": 112.5
+  },
+  "stripe2": {
+   "z_cm": 130.1,
+   "body_tape": 697.9,
+   "form": 730.6,
+   "pattern": 709.4,
+   "stretch_vs_form_pct": 3.0,
+   "stretch_vs_tape_pct": -1.6,
+   "front_half": 185.3,
+   "back_half": 169.3,
+   "flat_y_back": 146.9,
+   "flat_y_front": 146.9
+  },
+  "underbust": {
+   "z_cm": 132.0,
+   "body_tape": 728.7,
+   "form": 776.8,
+   "pattern": 769.1,
+   "stretch_vs_form_pct": 1.0,
+   "stretch_vs_tape_pct": -5.3,
+   "front_half": 200.3,
+   "back_half": 184.3,
+   "flat_y_back": 166.9,
+   "flat_y_front": 166.9
+  },
+  "stripe1": {
+   "z_cm": 133.3,
+   "body_tape": 775.6,
+   "form": 809.9,
+   "pattern": 794.0,
+   "stretch_vs_form_pct": 2.0,
+   "stretch_vs_tape_pct": -2.3,
+   "front_half": 206.5,
+   "back_half": 190.5,
+   "flat_y_back": 181.2,
+   "flat_y_front": 181.2
+  },
+  "bust": {
+   "z_cm": 139.63,
+   "body_tape": 936.3,
+   "form": 940.4,
+   "pattern": 817.8,
+   "stretch_vs_form_pct": 15.0,
+   "stretch_vs_tape_pct": 14.5,
+   "front_half": 212.4,
+   "back_half": 196.4,
+   "flat_y_back": 251.2,
+   "flat_y_front": 251.2
+  },
+  "underarm": {
+   "z_cm": 140.65,
+   "body_tape": 934.3,
+   "form": 939.1,
+   "pattern": 816.5,
+   "stretch_vs_form_pct": 15.0,
+   "stretch_vs_tape_pct": 14.4,
+   "front_half": 212.1,
+   "back_half": 196.1,
+   "flat_y_back": 261.7,
+   "flat_y_front": 261.7
+  }
+ },
+ "stretch_every_5mm": [
+  {
+   "z": 115.9,
+   "form": 734.7,
+   "tape": 734.9,
+   "pattern": 689.9,
+   "stretch_vs_form_pct": 6.5,
+   "stretch_vs_tape_pct": 6.5
+  },
+  {
+   "z": 116.4,
+   "form": 724.3,
+   "tape": 724.5,
+   "pattern": 679.4,
+   "stretch_vs_form_pct": 6.6,
+   "stretch_vs_tape_pct": 6.6
+  },
+  {
+   "z": 116.9,
+   "form": 713.4,
+   "tape": 713.6,
+   "pattern": 668.9,
+   "stretch_vs_form_pct": 6.6,
+   "stretch_vs_tape_pct": 6.7
+  },
+  {
+   "z": 117.4,
+   "form": 702.1,
+   "tape": 702.3,
+   "pattern": 658.6,
+   "stretch_vs_form_pct": 6.6,
+   "stretch_vs_tape_pct": 6.6
+  },
+  {
+   "z": 117.9,
+   "form": 690.9,
+   "tape": 690.8,
+   "pattern": 648.7,
+   "stretch_vs_form_pct": 6.5,
+   "stretch_vs_tape_pct": 6.5
+  },
+  {
+   "z": 118.4,
+   "form": 679.7,
+   "tape": 679.7,
+   "pattern": 639.0,
+   "stretch_vs_form_pct": 6.4,
+   "stretch_vs_tape_pct": 6.4
+  },
+  {
+   "z": 118.9,
+   "form": 669.2,
+   "tape": 669.3,
+   "pattern": 629.5,
+   "stretch_vs_form_pct": 6.3,
+   "stretch_vs_tape_pct": 6.3
+  },
+  {
+   "z": 119.4,
+   "form": 659.3,
+   "tape": 659.4,
+   "pattern": 620.5,
+   "stretch_vs_form_pct": 6.2,
+   "stretch_vs_tape_pct": 6.3
+  },
+  {
+   "z": 119.9,
+   "form": 649.9,
+   "tape": 650.0,
+   "pattern": 612.8,
+   "stretch_vs_form_pct": 6.1,
+   "stretch_vs_tape_pct": 6.1
+  },
+  {
+   "z": 120.4,
+   "form": 641.4,
+   "tape": 641.5,
+   "pattern": 605.9,
+   "stretch_vs_form_pct": 5.9,
+   "stretch_vs_tape_pct": 5.9
+  },
+  {
+   "z": 120.9,
+   "form": 633.7,
+   "tape": 633.8,
+   "pattern": 598.7,
+   "stretch_vs_form_pct": 5.8,
+   "stretch_vs_tape_pct": 5.9
+  },
+  {
+   "z": 121.4,
+   "form": 626.6,
+   "tape": 626.7,
+   "pattern": 592.0,
+   "stretch_vs_form_pct": 5.9,
+   "stretch_vs_tape_pct": 5.9
+  },
+  {
+   "z": 121.9,
+   "form": 620.3,
+   "tape": 620.2,
+   "pattern": 586.2,
+   "stretch_vs_form_pct": 5.8,
+   "stretch_vs_tape_pct": 5.8
+  },
+  {
+   "z": 122.4,
+   "form": 615.9,
+   "tape": 615.2,
+   "pattern": 582.0,
+   "stretch_vs_form_pct": 5.8,
+   "stretch_vs_tape_pct": 5.7
+  },
+  {
+   "z": 122.9,
+   "form": 614.9,
+   "tape": 613.7,
+   "pattern": 580.1,
+   "stretch_vs_form_pct": 6.0,
+   "stretch_vs_tape_pct": 5.8
+  },
+  {
+   "z": 123.4,
+   "form": 617.5,
+   "tape": 613.8,
+   "pattern": 581.0,
+   "stretch_vs_form_pct": 6.3,
+   "stretch_vs_tape_pct": 5.6
+  },
+  {
+   "z": 123.9,
+   "form": 622.0,
+   "tape": 614.4,
+   "pattern": 584.7,
+   "stretch_vs_form_pct": 6.4,
+   "stretch_vs_tape_pct": 5.1
+  },
+  {
+   "z": 124.4,
+   "form": 627.2,
+   "tape": 615.4,
+   "pattern": 590.6,
+   "stretch_vs_form_pct": 6.2,
+   "stretch_vs_tape_pct": 4.2
+  },
+  {
+   "z": 124.9,
+   "form": 633.5,
+   "tape": 618.4,
+   "pattern": 598.3,
+   "stretch_vs_form_pct": 5.9,
+   "stretch_vs_tape_pct": 3.4
+  },
+  {
+   "z": 125.4,
+   "form": 641.0,
+   "tape": 625.0,
+   "pattern": 607.0,
+   "stretch_vs_form_pct": 5.6,
+   "stretch_vs_tape_pct": 3.0
+  },
+  {
+   "z": 125.9,
+   "form": 649.2,
+   "tape": 632.4,
+   "pattern": 616.4,
+   "stretch_vs_form_pct": 5.3,
+   "stretch_vs_tape_pct": 2.6
+  },
+  {
+   "z": 126.4,
+   "form": 657.7,
+   "tape": 639.8,
+   "pattern": 625.8,
+   "stretch_vs_form_pct": 5.1,
+   "stretch_vs_tape_pct": 2.2
+  },
+  {
+   "z": 126.9,
+   "form": 666.5,
+   "tape": 647.3,
+   "pattern": 634.8,
+   "stretch_vs_form_pct": 5.0,
+   "stretch_vs_tape_pct": 2.0
+  },
+  {
+   "z": 127.4,
+   "form": 675.7,
+   "tape": 655.4,
+   "pattern": 644.3,
+   "stretch_vs_form_pct": 4.9,
+   "stretch_vs_tape_pct": 1.7
+  },
+  {
+   "z": 127.9,
+   "form": 685.3,
+   "tape": 663.8,
+   "pattern": 654.8,
+   "stretch_vs_form_pct": 4.7,
+   "stretch_vs_tape_pct": 1.4
+  },
+  {
+   "z": 128.4,
+   "form": 695.1,
+   "tape": 671.5,
+   "pattern": 666.1,
+   "stretch_vs_form_pct": 4.4,
+   "stretch_vs_tape_pct": 0.8
+  },
+  {
+   "z": 128.9,
+   "form": 705.1,
+   "tape": 679.1,
+   "pattern": 678.2,
+   "stretch_vs_form_pct": 4.0,
+   "stretch_vs_tape_pct": 0.1
+  },
+  {
+   "z": 129.4,
+   "form": 715.3,
+   "tape": 686.7,
+   "pattern": 690.8,
+   "stretch_vs_form_pct": 3.5,
+   "stretch_vs_tape_pct": -0.6
+  },
+  {
+   "z": 129.9,
+   "form": 726.1,
+   "tape": 694.6,
+   "pattern": 704.0,
+   "stretch_vs_form_pct": 3.1,
+   "stretch_vs_tape_pct": -1.3
+  },
+  {
+   "z": 130.4,
+   "form": 737.6,
+   "tape": 702.8,
+   "pattern": 718.2,
+   "stretch_vs_form_pct": 2.7,
+   "stretch_vs_tape_pct": -2.1
+  },
+  {
+   "z": 130.9,
+   "form": 749.6,
+   "tape": 711.1,
+   "pattern": 734.9,
+   "stretch_vs_form_pct": 2.0,
+   "stretch_vs_tape_pct": -3.2
+  },
+  {
+   "z": 131.4,
+   "form": 761.8,
+   "tape": 719.2,
+   "pattern": 751.9,
+   "stretch_vs_form_pct": 1.3,
+   "stretch_vs_tape_pct": -4.3
+  },
+  {
+   "z": 131.9,
+   "form": 774.2,
+   "tape": 727.2,
+   "pattern": 766.7,
+   "stretch_vs_form_pct": 1.0,
+   "stretch_vs_tape_pct": -5.2
+  },
+  {
+   "z": 132.4,
+   "form": 786.8,
+   "tape": 736.6,
+   "pattern": 778.2,
+   "stretch_vs_form_pct": 1.1,
+   "stretch_vs_tape_pct": -5.3
+  },
+  {
+   "z": 132.9,
+   "form": 799.6,
+   "tape": 753.9,
+   "pattern": 788.0,
+   "stretch_vs_form_pct": 1.5,
+   "stretch_vs_tape_pct": -4.3
+  },
+  {
+   "z": 133.4,
+   "form": 812.5,
+   "tape": 781.5,
+   "pattern": 795.2,
+   "stretch_vs_form_pct": 2.2,
+   "stretch_vs_tape_pct": -1.7
+  },
+  {
+   "z": 133.9,
+   "form": 825.8,
+   "tape": 807.0,
+   "pattern": 801.2,
+   "stretch_vs_form_pct": 3.1,
+   "stretch_vs_tape_pct": 0.7
+  },
+  {
+   "z": 134.4,
+   "form": 839.3,
+   "tape": 828.6,
+   "pattern": 806.7,
+   "stretch_vs_form_pct": 4.0,
+   "stretch_vs_tape_pct": 2.7
+  },
+  {
+   "z": 134.9,
+   "form": 852.7,
+   "tape": 846.9,
+   "pattern": 811.3,
+   "stretch_vs_form_pct": 5.1,
+   "stretch_vs_tape_pct": 4.4
+  },
+  {
+   "z": 135.4,
+   "form": 865.9,
+   "tape": 863.0,
+   "pattern": 814.6,
+   "stretch_vs_form_pct": 6.3,
+   "stretch_vs_tape_pct": 5.9
+  },
+  {
+   "z": 135.9,
+   "form": 879.0,
+   "tape": 877.0,
+   "pattern": 816.3,
+   "stretch_vs_form_pct": 7.7,
+   "stretch_vs_tape_pct": 7.4
+  },
+  {
+   "z": 136.4,
+   "form": 891.3,
+   "tape": 889.2,
+   "pattern": 816.6,
+   "stretch_vs_form_pct": 9.1,
+   "stretch_vs_tape_pct": 8.9
+  },
+  {
+   "z": 136.9,
+   "form": 902.3,
+   "tape": 900.0,
+   "pattern": 816.8,
+   "stretch_vs_form_pct": 10.5,
+   "stretch_vs_tape_pct": 10.2
+  },
+  {
+   "z": 137.4,
+   "form": 912.3,
+   "tape": 909.6,
+   "pattern": 817.0,
+   "stretch_vs_form_pct": 11.7,
+   "stretch_vs_tape_pct": 11.3
+  },
+  {
+   "z": 137.9,
+   "form": 921.4,
+   "tape": 918.4,
+   "pattern": 817.1,
+   "stretch_vs_form_pct": 12.8,
+   "stretch_vs_tape_pct": 12.4
+  },
+  {
+   "z": 138.4,
+   "form": 929.4,
+   "tape": 926.0,
+   "pattern": 817.3,
+   "stretch_vs_form_pct": 13.7,
+   "stretch_vs_tape_pct": 13.3
+  },
+  {
+   "z": 138.9,
+   "form": 935.6,
+   "tape": 931.8,
+   "pattern": 817.6,
+   "stretch_vs_form_pct": 14.4,
+   "stretch_vs_tape_pct": 14.0
+  },
+  {
+   "z": 139.4,
+   "form": 939.5,
+   "tape": 935.4,
+   "pattern": 817.7,
+   "stretch_vs_form_pct": 14.9,
+   "stretch_vs_tape_pct": 14.4
+  },
+  {
+   "z": 139.9,
+   "form": 941.1,
+   "tape": 936.9,
+   "pattern": 817.6,
+   "stretch_vs_form_pct": 15.1,
+   "stretch_vs_tape_pct": 14.6
+  },
+  {
+   "z": 140.4,
+   "form": 940.3,
+   "tape": 935.8,
+   "pattern": 816.9,
+   "stretch_vs_form_pct": 15.1,
+   "stretch_vs_tape_pct": 14.6
+  }
+ ],
+ "stretch_max_pct": 15.1,
+ "sleeve": {
+  "arm_at_underarm_line": 314.6,
+  "width_at_underarm": 355.4,
+  "underarm_ease_pct": 13.0,
+  "arm_at_hem": 270.2,
+  "hem": 317.3,
+  "hem_ease_pct": 17.4,
+  "centre_length": 149.0,
+  "cap_height": 83.6,
+  "underarm_seam": 65.4
+ },
+ "v": {
+  "flat_point_y": 322.1,
+  "flat_band_point_y": 285.2,
+  "half_angle_flat_deg": 32.8,
+  "band_drop_on_fold_mm": 36.9,
+  "cf_length_hem_to_143_5_on_body": 295.2,
+  "length_allowance": -0.034,
+  "body_v_point_for_reference_cm": 145.97
+ },
+ "neck": {
+  "side_neck_point_3d_mm": [
+   55.0,
+   -42.3,
+   1571.3
+  ],
+  "neck_point_3d_mm": [
+   71.2,
+   -40.5,
+   1559.8
+  ],
+  "shoulder_point_3d_mm": [
+   162.0,
+   -30.0,
+   1527.7
+  ],
+  "neck_out_from_side_neck_point_mm": 20.0,
+  "shoulder_length_mm": 98.1,
+  "shoulder_slope_deg": 19.3,
+  "side_neck_to_shoulder_point_mm": 118.1,
+  "tt_shoulder_point_mm": [
+   141.5,
+   -34.2,
+   153.2
+  ],
+  "shoulder_point_moved_out_mm": 20.5,
+  "neck_base_cb_z_cm": 155.5,
+  "back_neck_edge_cb_z_cm": 156.65,
+  "back_neck_depth_mm": 20.0,
+  "neck_point_flat": [
+   81.5,
+   448.3
+  ],
+  "shoulder_point_flat": [
+   174.8,
+   418.6
+  ],
+  "shoulder_flat_mm": 97.9,
+  "neck_width_at_shoulders_flat_mm": 162.9,
+  "neck_width_at_shoulders_on_body_mm": 142.4
+ },
+ "neck_band": {
+  "width_mm": 20.0,
+  "along_shoulder_seam_front_mm": 20.72,
+  "along_shoulder_seam_back_mm": 21.66,
+  "mismatch_at_each_shoulder_mm": 0.93,
+  "v_edge_to_shoulder_deg": 105.2,
+  "back_neck_leaves_at_deg": 105.2
+ },
+ "shoulder": {
+  "length": 97.9,
+  "slope_deg_flat": 17.7,
+  "neck_point_flat_back": [
+   81.5,
+   448.3
+  ],
+  "shoulder_point_flat_back": [
+   174.8,
+   418.6
+  ],
+  "armhole_depth_flat": 164.9,
+  "back_neck_cb_flat_y": 428.3
+ },
+ "sizes_cm": {
+  "front": [
+   42.5,
+   44.8
+  ],
+  "back": [
+   39.3,
+   44.8
+  ],
+  "sleeve_L": [
+   35.5,
+   14.9
+  ],
+  "sleeve_R": [
+   35.5,
+   14.9
+  ]
+ },
+ "left_right_mm": {
+  "front": 0.0,
+  "back": 0.0,
+  "sleeves": 0.0
+ }
+}
