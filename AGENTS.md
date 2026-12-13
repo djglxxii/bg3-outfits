@@ -8,7 +8,7 @@ setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here
 
 Ask it before starting any piece, texture, tool or page, and again whenever something goes wrong. Then look, don't
 answer from memory: `.claude/skills/bg3-outfit-blender/references/made-before.md` for garment pieces, the skill's
-references and `tools/` for methods and scripts, `docs/developer-handbook.md` for faults. If we have, start from that
+references and `tools/` for methods and scripts, the skill's `references/failure-modes.md` for faults. If we have, start from that
 and say which one. If we have not, say so, and say what you searched. (The user, 2026-12-12.)
 
 ## The reference image is a guide, not a spec to copy 1-to-1
@@ -21,43 +21,53 @@ which piece, why it can't work, and what you propose instead, then wait. Never d
 on your own. Where the reference can be matched, still build to it, and to the user's source image over the painted
 reference pack (`source-outranks-pack`).
 
-## How the main session works: plan, delegate, check
+## How the session works: do the work yourself
 
-The user, 2026-12-08: the main session's job is not to do the work itself.
+The user, 2026-12-12: no delegation of work to subagents, and no choosing of models or effort for them. Sessions
+ground on a piece with no real improvement while the work was split across briefs and reports. This replaces the
+2026-12-08 rule (plan, delegate, check).
 
-- **Plan** the stage, then break it into bounded pieces: one goal each, its inputs, what done looks like and how it is
-  measured, and what it may not touch. Brief each subagent completely (it sees only the brief): the files, the rules
-  that apply (this file, `docs/garment-review.md`, the skill's references), the numbers to hit and where they come
-  from, and what was already tried.
-- **Pick the model and effort for each piece.** Use the defaults for the active provider.
-
-  | Work | Anthropic | OpenAI (Codex) |
-  | --- | --- | --- |
-  | Design and pattern work, Marvelous Designer drafting and draping, fault diagnosis | Opus 5.5 High | GPT-6.2-Sol High |
-  | Scripted pipeline runs (UVs, maps, export, LODs, renders, pose checks, build and deploy) | Sonnet Medium | GPT-6.2-Sol Medium |
-  | Lookups and searches | Haiku Low | GPT-6.2-Sol Low |
-
-  Anthropic is capped at Opus 5.5 (`model: "opus"`) at its highest effort unless the user changes the cap.
-  OpenAI is capped at GPT-6.2-Sol Extra high (`model: "gpt-6.2-sol"`, `reasoning_effort: "xhigh"`).
-  Use `fork_turns: "none"` when specifying the model or effort in Codex.
-  Give the dedicated `garment-reviewer` agent only the renders for fresh-eyes review.
-- **Check every result yourself** before it reaches the user: read the numbers, look at the renders, run the garment
-  review. A subagent's report is a claim, not proof. Send it back with what is wrong, or fix the brief. Show the user
-  only work you judge right, or a question that is the user's to answer.
-- **When a subagent fails, find out why before retrying.** Try a new route if the method was wrong. Fix the brief
-  if it left something out. If the model or effort level was insufficient, move to a stronger model or higher
-  effort within the active provider's cap. Ask the user before going beyond that cap. Log each piece that needed
-  an escalation in the handbook so the defaults improve.
+- **Do the work in the main session**: planning, design, modelling, drafting, scripts, renders, diagnosis.
+- **Two checks by fresh eyes are the only delegated activities**: the `garment-reviewer` agent, given only the
+  item's renders and the body area's measurements (garment review, question 4), and the fresh agent that checks the pieces file before Blender work
+  (`docs/pieces-file.md`, "The inspector"). Neither does any of the work.
+- **Check your own result** before it reaches the user: read the numbers, look at the renders, run the garment review.
 - **Before a second attempt at a fault**, look up how an earlier outfit of ours solved it (`references/made-before.md`
   in the outfit skill).
-- **Stop at 3 failed attempts** on one fault, by one subagent or across several: stop, and tell the user the status,
-  what was tried, and the options (an alternate design or route), then wait.
-- Pieces that touch the same files run one after another, never at once. Saving the workbench `.blend` is one writer at
-  a time.
+- **A fault from the fresh-eyes reviewer is not yours to fix unasked**: stop at once and put its findings to the user
+  (garment review, question 4). The three attempts below are for faults you find yourself.
+- **Stop at 3 failed attempts** on one fault: stop, and tell the user the status, what was tried, and the options (an
+  alternate design or route), then wait. No tangible improvement between attempts counts as a failed attempt.
+- Saving the workbench `.blend` is one writer at a time.
+
+## Intake: core components, then references the user picks, then build
+
+The order when a new outfit source image arrives (the user, 2026-12-12):
+
+1. **Decompose the outfit into its core components**, as they map onto Larian's character model:
+   - chest wear: shirt, blouse, tee, jacket, the top of a dress
+   - leg wear: skirt, shorts, trousers, the skirt of a dress
+   - hose and footwear: hose, stockings, leggings, leg warmers, shoes, boots, heels
+   - accessories: headwear (hat, headband), chokers, gloves, arm bands, leg bands and other ornaments attached to
+     the body. Leggings can belong here instead, depending on how they join the main outfit.
+2. **Look every component up before proposing how to build it**: our released outfits
+   (`.claude/skills/bg3-outfit-blender/references/made-before.md`), then Larian's garments and the studied mods in the
+   parts catalogue (`python tools/catalog/find.py "<word>"`, `--mod vanilla` for Larian's) and Larian's garments by
+   item name (the skill's `references/modelling.md`, "Finding a game garment by the item's name").
+3. **Present the closest matches to the user as the reference items to build against**: for each component, the
+   candidates with their pictures, where each comes from (ours, Larian's, a mod's) and whether it may be reused or
+   cut from, or only studied. Say so when a component has no match, and what was searched.
+4. **The user chooses** the reference for each component. Never pick one silently. The choice is the piece's `route`
+   in the pieces file.
+5. **Only when nothing is found, or the user selects none,** make the component from scratch in Blender and/or
+   Marvelous Designer, by the tight-or-hanging rule in stage 1 of the outfit skill.
+
+Method: stage 1 in `.claude/skills/bg3-outfit-blender/references/stages.md`.
 
 ## Building a garment piece: our own passed recipe, a real garment, or Marvelous Designer
 
-Before modelling any piece, name its route and say it to the user. In this order:
+Before modelling any piece, its route is chosen by the user from the references found at intake (the section above).
+Offer them in this order:
 
 1. **A recipe from one of our publicly released outfits for this kind of piece** (the user, 2026-12-12, after the Tangerine Tide tee:
    "if we have successfully created a particular piece before, we should automatically know how to re-create it").
@@ -109,8 +119,13 @@ of a session and again after a context summary.
 3. **Is each piece constructed?** One row per piece: what holds it, which layer is on top at each overlap and what
    holds the two together there, its thickness (never a paper-thin sheet), how each edge is finished, where each
    cord ends. Then how the garment opens.
-4. **Fresh eyes.** Have the `garment-reviewer` agent look at the renders (with raking-light glossy close-ups of every
-   dense cloth piece, `tools/render_raking.py`) without your table or your opinion, and record what it found.
+4. **Fresh eyes.** Look at the raking-light glossy close-ups of every dense cloth piece yourself
+   (`tools/render_raking.py`). Then have the `garment-reviewer` agent (an expert seamstress, tailor and costume
+   designer) look at the item on its own: its renders and the measurements of the body area it fits, never the source
+   picture, your table or your opinion. Its only job is whether the item fits that part of the body naturally and
+   makes sense (can it be put on). Record what it found. **When it reports a fault, stop: tell the user what it
+   found and change nothing.** No fix and no second attempt until the user has said which findings they agree with
+   (the user, 2026-12-12).
 
 Write it in `projects/<item>/review/audit.md` (`python outfit.py audit <item> --new`, then `--stamp`). `outfit.py
 build` warns and `deploy` refuses while it is missing or older than the mesh; `--skip-audit` only on the user's word.
@@ -141,7 +156,8 @@ build` warns and `deploy` refuses while it is missing or older than the mesh; `-
 - Check inheritance against local game data. Do not invent root-template UUIDs,
   equipment race GUIDs, combat parents or body compatibility. Record factual
   discoveries in docs; keep full extracts only in reference/game/.
-- Keep `docs/developer-handbook.md` as the running record of what you learn about
+- `docs/developer-handbook.md` is a diary to write to, never reading to load (the user, 2026-12-12): don't read
+  it in to find a method; the skills and docs hold what was kept. Keep it as the running record of what you learn about
   making outfits: discoveries, tips and tricks, dead ends, tooling quirks, and how
   the user likes to work. Add an entry when you learn something, not at the end of
   the task, because context summaries drop the details. Keep entries short and

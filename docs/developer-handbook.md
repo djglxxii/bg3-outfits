@@ -11782,3 +11782,106 @@ Status: open
   level. 15 mm of centre-back flare folded in under the seat; 5 mm did not (`projects/tangerine-tide/pattern/drape-v1.json`).
 - The intake entry above quotes the block-out's pass-1 hand numbers; pass 2 found a body-slice fault in them. Use
   `projects/tangerine-tide/review/blockout.json` pass 2.
+
+### 2026-12-12 · Reference · Body tattoos: the game has them, players can't pick one without other mods
+Asked for a Tangerine Tide arm tattoo; parked by the user ("Not now"). What was found:
+- The body shader has its own tattoo setting (`BodyTattooIndex`, intensity, colour) reading one of 20 designs on
+  `Skin_Atlas_Body_UNI_Tattoo_A_MSK1` (4 × 5); each design covers the whole body, so an arm tattoo is a design drawn
+  only on the arm. [measured] All 45 character-creation tattoo choices (`CharacterCreationAppearanceMaterials.lsx`,
+  Shared.pak) set the face `TattooIndex` only; just two NPC presets set a body tattoo (`Selune_deva_tattoo_01`,
+  `Druid_Base_Tattoo`, in `Tattoo Makeup Presets/[PAK]_Tattoos`).
+- Players get body tattoos through frameworks: Rogue Tattoo (Nexus 15308) takes over the Draconic Bloodline menu
+  behind a "Body Tattoos" passive; new designs replace atlas files as loose `Data\Generated` files, some needing
+  Unique Tav or KAVT, usually one at a time (Nexus 23737, 1684). [doc] Not a fit for a mod.io outfit pak.
+- A Magic Mirror route the user proposed: a new entry in the vanilla Tattoo list whose preset sets the body tattoo.
+  Larian's own `Selune_deva_tattoo_01` does this, setting `BodyTattooIndex` 17 and face `TattooIndex` 4 in one
+  preset [measured]. Unknown: whether a preset can point the body at our own atlas texture (instead of replacing
+  Larian's, which every user shares). Choosing it takes the one Tattoo slot: no face tattoo with it, as with two face tattoos [agreed, the user 2026-12-12].
+- The route proposed for an outfit (untested): a thin alpha-cut ink layer on the arm, skinned like a sleeve, inside
+  the camp clothes item or as an optional Underwear item. Ships in our pak, no dependencies, any skin tone. Test one
+  design on one arm in game first.
+- Status: open (parked by the user)
+
+## 2026-12-12 · Modelling · A new tee of ours: re-run the tee generator with new numbers, first
+
+Tangerine Tide's fitted V-neck tee took three routes. (1) Surgery on the finished Y2K mesh: failed after three passes
+(bust nubs, stepped V). (2) Marvelous Designer knit block over a bra form: real folds, but a straight bar across the
+bust, a bowed V, drag-fold knots at the underarm and re-mesh nicks; many passes. (3) `tools/create_y2k_tee.py` copied
+and re-run with new design numbers (V as the neck ring, hem ring at the waist, waist-following fit, waves off): clean
+in one pass (bust bump 0.17 mm, V edge 0.33 mm off straight, band point on target). The user chose (3) and will have
+the folds painted. Rule: for a close knit top, the generator with new numbers is the first route; MD only when the
+folds must be real geometry. Evidence: `projects/tangerine-tide-clothes/review/tee-comparison.png`, `tee-y2k/tee-gen.json`.
+Status: open (fold into made-before.md and close-fitting.md).
+
+## 2026-12-12 · Modelling · Don't press seams, darts and bar tacks into a draped surface
+
+Tangerine Tide skirt: four clay passes modelled seam grooves (0.3-0.45 mm), pressed creases, dart fills and bar tacks
+on the Marvelous Designer drape. Each fix disturbed the cloth beside it and each fresh-eyes review found the
+disturbance (jagged darts, saw-tooth seams, star puckers at the slit heads); the surface drifted up to 4.8 mm from the
+approved drape. The user: "paint the seams on the skirt". Rule: a draped piece keeps the drape's surface; seams, darts,
+topstitch and bar tacks are painted (edge loops and a seam-distance attribute kept for the texture code). Same choice
+as the tee's bands. Evidence: `projects/tangerine-tide-clothes/review/skirt-clay.json`, the pass 1-4 reviews in this
+session. Status: open (fold into modelling.md and marvelous-designer.md).
+
+## 2026-12-12 · Planning · Tight or hanging decides the tool, and a piece keeps one tool
+
+Asked what the catalogued mods teach about construction (the user, after the Tangerine Tide tee went through a Y2K
+recut, a Marvelous Designer drape and a generated shell). Read from finished meshes: tight pieces are shells taken from
+the body, hanging pieces are one drape frozen at rest, garments are assembled from separate parts (Larian's collars and
+cuffs), fine folds are in the normal map, and no piece shows two tools. The authors' workflows are not known; this is
+my reading [mine]. Rule the user approved: at intake say tight or hanging for each piece; tight = our body-derived
+recipe, hanging = one drape kept as it falls; no change of tool without the user's word. The separate-neckband idea
+is untested. Status: folded into the skill's references/stages.md (stage 1, "Tight or hanging first") (2026-12-12).
+
+## 2026-12-12 · Marvelous Designer · A fitted knit tee on the game body: what the pattern needs (study, 14 drapes)
+
+Why Tangerine Tide's MD tee struggled, tested one change per drape (`projects/tangerine-tide/pattern/md-tee-study.md`,
+sheets `md-tee-study.png`, `md-tee-study-round2.png`). Folds under the arm, deepest, mm: our draft 5.1/5.4; high cap
+0.29 x armhole with a narrow sleeve 4.4/4.2; plus the bust's width shared between front and back in proportion to
+the body's arcs and the back armhole 5-15 mm longer than the front 3.1/3.3. The V edge's 6-7 mm bow goes under 2 mm
+when the flat edge is curved toward the opening by the measured bow plus 1 mm. The "bar" across the bust was the
+draping form's filled centre: drape over cups with no bridge. Did nothing: finer particles (7 -> 4 mm), Fitting
+quality, a gravity tug, symmetry, MD's own +4% ease (worse: side seam puckers), a low wide cap (worse). MD ships a
+women's V-neck tee block (loads through ImportFile) whose proportions these are. Left: a 3 mm crease at the underarm
+seam (pattern and the 34-degree arm pose) and 18% front stretch over a dartless bust. A neckband piece was not tested.
+Status: open (fold the recipe into marvelous-designer.md and pattern-drafting.md).
+
+## 2026-12-12 · Reference · Catalogue naming at Low effort skips the part pictures; vanilla chunk 2
+
+Vanilla chunk 2 (50 garments: 13 trousers, 11 skirts, corsets, belts, collars, companions' camp tops; 346 parts) was
+named by four Opus passes at Low effort on the user's word. All four filled every entry and passed the id check, but
+opened 0, 2, 3 and 5 part pictures where the brief asks for about half (about 680,000 tokens together). Escalation
+(logged per AGENTS.md): four correction passes at Medium, each opening 26 to 40 pictures of the parts with
+construction, changed 139 entries and found real misreadings from the tiles (a corset's hem band named lacing, a
+prong buckle named prongless, a knee bow named flaps, a scarf knot on the wrong side, unverified cloth statements);
+about 860,000 tokens. Rule (the user, the same day): Medium is the minimum effort for every Anthropic subagent, never Low; now in
+AGENTS.md. A naming pass also gets the list of parts to open written in its brief [mine]. What chunk 2
+shows of Larian's build, rest pose only: no trousers are simulated; skirt cloth proxies are 560 to 1,080 triangles,
+a third to a half of the drawn mesh; corset eyelets, boning and often the lower lacing are painted, each modelled
+crossing is its own short tube with ends buried in the edge; bows are round cord tubes with a modelled knot wrap or
+doubled flat tape; ruffles are cascade strips with modelled flutes (Astarion's shirt). Searches:
+`python tools/catalog/find.py "<word>" --mod vanilla`. Six vocabulary terms added (drawstring, holster, jabot,
+neckerchief, pouch, tool). Status: open (fold the effort rule into the catalogue method in mod-patterns.md).
+
+## 2026-12-12 · Process · Boots: three from-scratch passes failed; the user pointed at an existing boot in the catalogue
+
+Tangerine Tide's boots were built from the Mosh Pit recipe with every shape redrawn from new number tables. Three
+passes failed fresh-eyes review (wellington shaft, long toe, wrong prongs). The catalogue search at intake had found
+Phantom of Ruins' boots and I filed them as "for study"; the user (2026-12-12): "once again we go down this road of
+trying to build something from scratch without finding an equivalent". Rule: when the catalogue holds a boot of the
+right size and sole, propose cutting from it at intake and show its picture, before any recipe with new tables; a
+recipe is for a design of the same proportions as the one that shipped. Escalation: Medium failed three passes, the
+new route runs at High. Evidence: `projects/tangerine-tide-boots/review/boots-pass1..3-summary.png`.
+Status: open (fold into footwear.md and the intake steps in stages.md).
+
+## 2026-12-12 · Planning · Intake order: core components, catalogue references the user picks, then build
+
+The user set the order for a new source image. Decompose the outfit into its core components as they map onto the
+character model (chest wear, leg wear, hose and footwear, accessories). Look each one up in the made-before table and
+the parts catalogue. Present the closest matches as the reference items to build against. The user chooses. Only when
+nothing is found or chosen is a component made from scratch in Blender and/or Marvelous Designer. What changed: the
+agent used to name a route and say it; now it shows the candidates and the user picks. The catalogue's limits stay as
+they were: ten mods (study-only unless an entry says otherwise) and 100 of Larian's 638 garments [measured,
+`reference/game/catalog/vanilla/_chunks.json`, chunks 1 and 2 of 13], so "no match" for a Larian garment also needs
+the search by item name.
+Status: folded into AGENTS.md ("Intake: core components, then references the user picks, then build"), the skill's references/stages.md (stage 1) and SKILL.md (stage 1 line), docs/pieces-file.md (`route`) (2026-12-12)

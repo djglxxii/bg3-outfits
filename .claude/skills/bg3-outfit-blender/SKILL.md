@@ -32,8 +32,8 @@ count or a passing gate is not this review.
    under them; ribbons and ties hang.
 3. **Construction: one row per piece.** Held by, over/under at each overlap and what holds the two there, thickness,
    edge finish, where each cord ends; then how the garment opens. Read each row off the built mesh.
-4. **Fresh eyes.** The `garment-reviewer` agent looks at the renders (with raking-light glossy close-ups of every dense
-   cloth piece: `tools/render_raking.py`) without your table or your opinion
+4. **Fresh eyes.** Look at the raking-light close-ups yourself (`tools/render_raking.py`). The `garment-reviewer`
+   agent (seamstress, tailor, costume designer) sees one item alone with the body area's measurements, never the source
    (`docs/garment-review.md` §4).
 
 Write it in `projects/<item>/review/audit.md`: `python outfit.py audit <item> --new` for the form, `--stamp` when
@@ -158,7 +158,7 @@ below only name the stage and its gate.
 
 - **0. Project.** `python outfit.py new <slug> --name "<Name>" --kind <kind>`; a `bundle.json` for several items.
    Never write UUIDs or handles by hand.
-- **1. Plan.** The object inventory with the user, then the pieces file written from it and checked by a fresh agent (`docs/pieces-file.md`), hangs or skin tight per garment, bodies, slot, materials, layers,
+- **1. Plan.** Core components first (chest, legs, hose and footwear, accessories), each looked up in `made-before.md` and the parts catalogue, the matches shown, the user picks the references; from scratch only when none. The object inventory with the user, then the pieces file written from it and checked by a fresh agent (`docs/pieces-file.md`), hangs or skin tight per garment, bodies, slot, materials, layers,
    dye channels, masks, shader, map size, the route for each cloth garment, an example for each new kind of piece.
    Gate: the user confirms the plan.
 - **2. Reference scene.** `python outfit.py reference --bodies HUM_F --blend`; the workbench in

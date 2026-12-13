@@ -1487,6 +1487,69 @@
     ],
     "zone": "hips",
     "category": "closure"
+  },
+  {
+    "term": "drawstring",
+    "synonyms": [
+      "draw cord",
+      "waist tie",
+      "tie cord"
+    ],
+    "zone": "waist",
+    "category": "closure"
+  },
+  {
+    "term": "holster",
+    "synonyms": [
+      "tool roll",
+      "tool holder",
+      "sheath panel"
+    ],
+    "zone": "thigh",
+    "category": "accessory"
+  },
+  {
+    "term": "jabot",
+    "synonyms": [
+      "lace jabot",
+      "neck frill",
+      "cravat frill"
+    ],
+    "zone": "neck",
+    "category": "neckwear"
+  },
+  {
+    "term": "neckerchief",
+    "synonyms": [
+      "scarf",
+      "bandana",
+      "kerchief",
+      "neck cloth"
+    ],
+    "zone": "neck",
+    "category": "neckwear"
+  },
+  {
+    "term": "pouch",
+    "synonyms": [
+      "belt pouch",
+      "purse",
+      "bag"
+    ],
+    "zone": "waist",
+    "category": "accessory"
+  },
+  {
+    "term": "tool",
+    "synonyms": [
+      "hammer",
+      "chisel",
+      "file",
+      "punch",
+      "implement"
+    ],
+    "zone": "any",
+    "category": "accessory"
   }
 ]
 }

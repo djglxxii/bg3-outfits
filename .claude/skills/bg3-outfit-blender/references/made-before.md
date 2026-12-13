@@ -124,11 +124,11 @@ This runs every time an outfit or a new version of one goes live, without being 
 `python outfit.py pack-release` prints a notice when the build it records is not listed under "Releases covered", the
 Outfit Pack's build warns, and `python outfit.py made-before` lists what is owed (exit 1 if any).
 
-1. Give one subagent (design-level model) the outfit's `objects.md`, `pieces.json`, its `tools/` scripts, its memory
-   decisions file and its `docs/validation.md` section. Ask for a row per piece that is new in this release: kind,
+1. Read the outfit's `objects.md`, `pieces.json`, its `tools/` scripts, its memory decisions file and its
+   `docs/validation.md` section yourself (no subagent: the user, 2026-12-12). Draft a row per piece that is new in this release: kind,
    script, method in one line, result as the user gave it in game, what the recipe can vary, known traps. A piece that
    was tried and replaced is listed only as a trap on the row of the piece that shipped.
-2. Check the rows yourself: every script path exists, the method matches the script's docstring, the result is the
+2. Check the rows: every script path exists, the method matches the script's docstring, the result is the
    user's own verdict and not an offline check.
 3. Add the rows, any repeated lesson as a bullet under its kind, and the build's line below. A release with no new
    pieces (a bug fix, a body type refitted from the same recipe) gets its line and a note on the affected rows only.

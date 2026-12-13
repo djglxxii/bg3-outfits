@@ -152,12 +152,14 @@ of turned hems are open loops. Each still gets its answer in the table.
 
 Before the garment is shown to the user, someone who did not build it looks at it. Start the `garment-reviewer`
 agent (`.claude/agents/garment-reviewer.md`; in a session that started before the file existed, a general-purpose
-agent given that file as its brief). Give it:
+agent given that file as its brief). Its role is an expert seamstress, tailor and costume designer, and its only job
+is to say whether the item fits naturally on the part of the body it is made for and makes sense as a garment: can
+it be put on, what holds it, could it be made (the user, 2026-12-12). It reviews one item at a time, on its own, and
+never sees the source picture: likeness to the source is the session's and the user's to judge. Give it:
 
 - review renders of the current build only, each labelled with its build: clay, front, back, both sides, one view
   with a colour per piece (so it can see what is a separate piece), a close-up of every overlap, closure and cord
-  end (side-on and from above as well as from the front), the garment alone off the body where one exists, and
-  raking-light glossy close-ups of every dense cloth piece (the next to last bullet).
+  end (side-on and from above as well as from the front), and the garment alone off the body where one exists.
   Render the close-ups as the game draws the item, so read its shader from `art/material.json` first. A one-sided
   item is rendered with back-face culling on, and an open underside shows as a hole. A two-sided (`_2S`) item shows
   its inner faces in game: culled, a strap whose outer face points at the body vanishes and the reviewer calls it
@@ -167,32 +169,43 @@ agent given that file as its brief). Give it:
   off; or the pieces in front hidden (`cut=True` and `hide=[...]` in `tools/render_hello_owlie_garment_review.py`).
   Colour a section by layer, not by piece: in one colour the reviewer read a boot cuff's backing, 0.6 mm off the
   shaft, as a loose cuff with a slot into it, and withdrew the fault once each layer had its colour;
-- **raking-light glossy close-ups of every dense cloth piece**, front, back and both sides, in 28 cm tiles: a glossy
+- (not for the reviewer since 2026-12-12: the session looks at these itself before it starts the reviewer)
+  **raking-light glossy close-ups of every dense cloth piece**, front, back and both sides, in 28 cm tiles: a glossy
   mid-grey material, one low light (17 degrees off the surface) from above and then from the side, the mesh's own
   normals (`python tools\\bin\\blender.cmd --background <blend> --python tools\\render_raking.py -- objects=A,B
   out=projects\\<item>\\review\\raking`; `rakelib.py`, 48 tiles of the Harlequin waistcoat in 7 s). Even-lit clay at
   whole-garment scale hid a 5.5 mm dimple at a dart's foot on the Harlequin BT2 waistcoat; the game's moving highlight
-  on glossy cloth showed it (2026-12-10), and in these tiles it is a dark crack with a bright rim. The reviewer is told
-  to look for dents, dimples, puckers and ridges in them, and to say when they are missing. They find pinches a
-  mesh that passes every intersection and thickness check still has. Brief it to judge at game distance and to say
-  which findings show only in the close-ups (about 10x game size); don't chase those;
+  on glossy cloth showed it (2026-12-10), and in these tiles it is a dark crack with a bright rim. Look for dents, dimples, puckers and ridges in them. They find pinches a
+  mesh that passes every intersection and thickness check still has. Judge at game distance: a finding that shows
+  only in the close-ups (about 10x game size) is not chased;
 - which way the renders are mirrored, if they are (workbench renders can be mirror-handed);
 - which pieces to review, when the pictures show others too;
-- the source reference picture and one line saying what the garment is meant to be.
+- one line naming the item and where on the body it is worn ("a cropped knit tee, shoulders to the waist"). Not the
+  source or reference picture, and not what it was meant to look like;
+- **the measurements of that part of the body**, in a short table: the tape girths at each height the item goes round
+  (bust, under-bust, waist, hip, thigh, calf, ankle, upper arm, wrist, neck, as they apply), the lengths between
+  them, and for an item pulled on, the widest thing it must pass (head, shoulders, hips, heel, hand). Take them from
+  the body the item is fitted to: `docs/outfit-reference-brief.md`, "The body's numbers" for HUM_F, or
+  `patternlib.measurements(verts, faces, {name: height})` for another body or height (a tape spans hollows, so a
+  girth is the convex hull's perimeter). Say which body they are.
 
 Do not give it the audit table, the plan, this file or your opinion of the result: its brief holds the questions,
 and this file's evidence list would tell it where the builder has gone wrong before. It answers from the pictures
-alone and lists what it could not judge. A "could not judge" means a missing view: render it and ask again. Copy its
-faults into the audit under "Independent review", with what was done about each. A fault you disagree with goes to
-the user as a question; it is not dropped.
+alone and lists what it could not judge. A "could not judge" means a missing view or measurement: supply it and ask again.
+
+**When the reviewer reports a fault, stop and tell the user (the user, 2026-12-12).** Do not fix it, and do not try
+again: sessions ground through fix after fix with no real improvement. Give the user each finding as the reviewer
+put it (the piece, the picture or measurement, what it would do instead), say which you agree with and which you
+think is the render or the measure, and wait. The user decides which findings stand; only those are fixed. Copy the
+findings into the audit under "Independent review", with the user's word on each and what was done.
 
 **Before fixing a fault, measure it again a second way.** Three of Harlequin's 15 after-the-fact faults were partly
 or wholly the measure: a "1 mm crotch" was the facing's ends measured instead of the outer edge, straps "standing
 off" came from the hull at each height (§2), and a "floating" pendant hung where the body mesh has no neck. The real
 faults behind them were different ones (a neck in the cloth standing 6 mm off the skin, a missing bail).
 
-Each pass finds the last round's faults fixed and a new, smaller set: four passes on the Hello Owlie jacket. Fix what
-the user named and what could not exist; once only small things are left, they go to the user for the look in game.
+Each pass finds the last round's faults fixed and a new, smaller set: four passes on the Hello Owlie jacket. Fix only
+what the user agreed to; every finding goes to the user first.
 
 The reviewer judges pictures. It does not replace the measurements above or the look in game.
 

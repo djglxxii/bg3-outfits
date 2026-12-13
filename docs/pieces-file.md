@@ -71,7 +71,7 @@ A piece:
 
 - `evidence`: one of seen, inferred, made (how such garments are made), guess, choice, user. Anything more goes in
   `evidence_note`.
-- `route`: how the piece will be made, decided with the made-before table open (the user, 2026-12-12: a piece we
+- `route`: how the piece will be made. The user picks it from the reference items shown at intake (`AGENTS.md`, "Intake", 2026-12-12); it is decided with the made-before table open (the user, 2026-12-12: a piece we
   have made before is looked up, not re-invented). `by` is one of: `ours` (a recipe from a released outfit: `from` is
   a script in the table's rows for that kind; a new design reruns it with new numbers), `cut` (from Larian's or a
   mod's garment, named in `from`), `md` (drafted and draped in Marvelous Designer), `with` (made as part of another
@@ -103,7 +103,8 @@ A join:
 
 ## The inspector
 
-One fresh agent (general-purpose), after the file is written and before any modelling. Give it the pieces file,
+One fresh agent (general-purpose), after the file is written and before any modelling. It is one of the two
+delegated activities, with the fresh-eyes garment review (the user, 2026-12-12). Give it the pieces file,
 the pack's views and the made-before table, and nothing else: no audits, plans, scripts or opinions. It changes nothing. Ask it to check, with
 the reasoning or arithmetic written out:
 
