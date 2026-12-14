@@ -1,0 +1,348 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "tools/create_tangerine_tide_staff.py"
+ },
+ "extensionsUsed": [
+  "EXT_lslib_profile"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    11
+   ],
+   "extensions": {
+    "EXT_lslib_profile": {
+     "MetadataVersion": 3,
+     "LSLibMajor": 1,
+     "LSLibMinor": 20,
+     "LSLibPatch": 4,
+     "BoneOrder": {
+      "Dummy_WPN_TangerineTideStaff": 1,
+      "Dummy_Sheath": 2,
+      "Dummy_Sheath_Versatile": 3,
+      "Dummy_Sheath_Rage": 4,
+      "Dummy_Attachment": 5,
+      "Dummy_Attachment_Versatile": 6,
+      "Dummy_Attachment_Rage": 7,
+      "Dummy_FX_02": 8,
+      "Dummy_FX_01": 9,
+      "Dummy_FX": 10,
+      "WPN_TangerineTideStaff_Mesh": 11
+     },
+     "ModelName": "Dummy_WPN_TangerineTideStaff"
+    }
+   }
+  }
+ ],
+ "nodes": [
+  {
+   "name": "Dummy_WPN_TangerineTideStaff",
+   "children": [
+    1
+   ]
+  },
+  {
+   "rotation": [
+    6.123234e-17,
+    1,
+    6.123234e-17,
+    -4.6688927e-20
+   ],
+   "translation": [
+    2.085212e-18,
+    0.01702705,
+    -0.7606743
+   ],
+   "name": "Dummy_Sheath",
+   "children": [
+    2
+   ]
+  },
+  {
+   "translation": [
+    -6.85631e-33,
+    2.220446e-18,
+    0.20152514
+   ],
+   "name": "Dummy_Sheath_Versatile",
+   "children": [
+    3
+   ]
+  },
+  {
+   "translation": [
+    3.2047473e-33,
+    0,
+    0
+   ],
+   "name": "Dummy_Sheath_Rage",
+   "children": [
+    4
+   ]
+  },
+  {
+   "rotation": [
+    2.4135762e-33,
+    1,
+    0,
+    -6.123234e-17
+   ],
+   "translation": [
+    8.011868e-34,
+    1.5543122e-17,
+    -0.5512777
+   ],
+   "name": "Dummy_Attachment",
+   "children": [
+    5
+   ]
+  },
+  {
+   "rotation": [
+    0,
+    1.2246469e-16,
+    -1.3358229e-33,
+    1
+   ],
+   "translation": [
+    1.5777218e-32,
+    0,
+    0
+   ],
+   "name": "Dummy_Attachment_Versatile",
+   "children": [
+    6
+   ]
+  },
+  {
+   "translation": [
+    -1.5097019e-16,
+    0,
+    0
+   ],
+   "name": "Dummy_Attachment_Rage",
+   "children": [
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "translation": [
+    -1.9642718e-16,
+    1.1546319e-16,
+    0.9455737
+   ],
+   "name": "Dummy_FX_02"
+  },
+  {
+   "translation": [
+    4.678809e-16,
+    -1.02140514e-16,
+    -0.9077087
+   ],
+   "name": "Dummy_FX_01"
+  },
+  {
+   "translation": [
+    1.5097019e-16,
+    0,
+    0
+   ],
+   "name": "Dummy_FX"
+  },
+  {
+   "translation": [
+    1.5097019e-16,
+    0,
+    0
+   ],
+   "name": "WPN_TangerineTideStaff_Mesh"
+  },
+  {
+   "mesh": 0,
+   "skin": 0
+  }
+ ],
+ "skins": [
+  {
+   "inverseBindMatrices": 7,
+   "joints": [
+    10,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Dummy",
+   "pbrMetallicRoughness": {}
+  }
+ ],
+ "meshes": [
+  {
+   "name": "WPN_TangerineTideStaff_Mesh",
+   "extensions": {
+    "EXT_lslib_profile": {
+     "Rigid": true,
+     "Cloth": false,
+     "MeshProxy": false,
+     "ProxyGeometry": false,
+     "Spring": false,
+     "Occluder": false,
+     "ClothPhysics": false,
+     "Cloth01": false,
+     "Cloth02": false,
+     "Cloth04": false,
+     "Impostor": false,
+     "ExportOrder": 0,
+     "LOD": 0,
+     "LODDistance": 0,
+     "ParentBone": ""
+    }
+   },
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TANGENT": 2,
+      "TEXCOORD_0": 3,
+      "JOINTS_0": 4,
+      "WEIGHTS_0": 5
+     },
+     "indices": 6,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "WPN.bin",
+   "byteLength": 122804
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 16380,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 16380,
+   "byteLength": 16380,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 32760,
+   "byteLength": 21840,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 54600,
+   "byteLength": 10920,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 65520,
+   "byteLength": 5460,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 70980,
+   "byteLength": 21840,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 92820,
+   "byteLength": 29280,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 122100,
+   "byteLength": 704
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1365,
+   "type": "VEC3",
+   "min": [
+    -0.020593028515577316,
+    -0.0035930280573666096,
+    -1.3630000352859497
+   ],
+   "max": [
+    0.020593028515577316,
+    0.03759302943944931,
+    0.5410000085830688
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1365,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1365,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 1365,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5121,
+   "count": 1365,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 1365,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5125,
+   "count": 7320,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 11,
+   "type": "MAT4"
+  }
+ ]
+}

@@ -9,7 +9,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .model import RACES, SLOTS, SKIN_TWINS
+from .model import RACES, SLOTS, SKIN_TWINS, is_weapon, stats_id
 from .tools import TEXCONV, divine, run
 from .xmlio import save, node, attr, write
 from .material import (settings as material_settings, default_preset, SHADERS, shader_file,
@@ -415,7 +415,23 @@ def asset_uuid(m: dict, key: str) -> str:
     return str(uuid.uuid5(uuid.UUID(m["uuid"]), key))
 
 
+WEAPON_MESH = "WPN"            # a weapon's one mesh: art/mesh/WPN.glb (.gltf, .gr2)
+# Larian's plain textured shader, the non-virtual-texture Base_VT that vanilla weapons use: basecolor, normalmap and
+# physicalmap in group "Texture Map" (Materials.pak Base.lsf, read 2026-12-14). No dye channels.
+WEAPON_SHADER = "Public/Shared/Assets/Materials/Base/Base.lsf"
+
+
 def meshes(project: Path, m: dict) -> dict[str, Path]:
+    if is_weapon(m):
+        files = [p for p in (project / "art/mesh").glob("*") if p.suffix.lower() in {".glb", ".gltf", ".dae", ".gr2"}]
+        stray = [p.name for p in files if p.stem != WEAPON_MESH]
+        if stray:
+            raise ValueError(f"A weapon's mesh is art/mesh/{WEAPON_MESH}.*; remove " + ", ".join(stray))
+        if len(files) > 1:
+            raise ValueError(f"Choose one source mesh format for {WEAPON_MESH}: {files}")
+        if not files:
+            raise ValueError(f"A weapon needs art/mesh/{WEAPON_MESH}.glb (its rigid mesh on the vanilla attach dummies)")
+        return {WEAPON_MESH: files[0]}
     found = {}
     for body in [*RACES, *SKIN_TWINS]:
         matches = [p for p in (project / "art/mesh").glob(body + ".*")
@@ -454,9 +470,99 @@ def texture_source(project: Path, body: str, kind: str) -> Path | None:
     return None
 
 
+def build_weapon_assets(project: Path, m: dict, src: Path, scratch: Path, source: Path) -> None:
+    """A weapon's visual, material and textures. The GR2 keeps the vanilla weapon's dummies (Dummy_<model>, the
+    Sheath and Attachment dummies the game hangs it by) and one or more rigid meshes with their LODs; the visual
+    names the model's root dummy as its Template, as vanilla's WPN_HUM_Quarterstaff_A_0 does."""
+    for kind in ("BM", "NM", "PM"):
+        if texture_source(project, WEAPON_MESH, kind) is None:
+            raise ValueError(f"The weapon needs {kind}.png/.tga")
+    module = m["module"]
+    relative = f"Public/{module}/Assets"
+    assets = src / relative
+    assets.mkdir(parents=True)
+    visual_doc, visual_bank = save("VisualBank")
+    material_doc, material_bank = save("MaterialBank")
+    texture_doc, texture_bank = save("TextureBank")
+    label = stats_id(m)
+    gr2 = assets / (label + ".GR2")
+    if source.suffix.lower() == ".gr2":
+        gr2.write_bytes(source.read_bytes())
+    else:
+        divine("-a", "convert-model", "-s", source.resolve(), "-d", gr2.resolve(),
+               "-i", source.suffix[1:].lower(), "-o", "gr2")
+    if not gr2.is_file() or not gr2.stat().st_size:
+        raise ValueError("GR2 conversion produced no mesh for the weapon")
+    info = scratch / "WPN.gltf"
+    divine("-a", "convert-model", "-s", gr2.resolve(), "-d", info.resolve(), "-i", "gr2", "-o", "gltf")
+    gltf = json.loads(info.read_text(encoding="utf-8"))
+    found_meshes = visual_meshes(gltf, gr2.stem, WEAPON_MESH)
+    profile = gltf["scenes"][gltf.get("scene", 0)].get("extensions", {}).get("EXT_lslib_profile", {})
+    model_name = profile.get("ModelName")
+    if not model_name or not model_name.startswith("Dummy_"):
+        raise ValueError("The weapon's model must be rooted on its Dummy_<name> node, as vanilla weapons are")
+    bones = set(profile.get("BoneOrder", {}))
+    missing = {"Dummy_Sheath", "Dummy_Attachment"} - bones
+    if missing:
+        raise ValueError("The weapon lacks the attach dummies the game hangs it by: " + ", ".join(sorted(missing)))
+    if any(not (mesh.get("extensions", {}).get("EXT_lslib_profile", {}).get("Rigid")) for mesh in gltf["meshes"]):
+        raise ValueError("Every weapon mesh must be Rigid (EXT_lslib_profile), as vanilla's are")
+    bounds_min, bounds_max = found_meshes["bounds"]
+    mat_id = asset_uuid(m, "material:" + WEAPON_MESH)
+    v = node(visual_bank, "Resource")
+    for field, value, kind in (("ID", asset_uuid(m, "visual:" + WEAPON_MESH), "FixedString"),
+                                ("Name", label, "LSString"), ("SourceFile", relative + "/" + gr2.name, "LSString"),
+                                ("Template", relative + "/" + gr2.stem + "." + model_name + ".0", "FixedString"),
+                                ("Slot", "Unassigned", "FixedString"), ("MaterialType", 4, "uint8"),
+                                ("SupportsVertexColorMask", "False", "bool"),
+                                ("NeedsSkeletonRemap", "False", "bool"), ("SkeletonResource", "", "FixedString"),
+                                ("BoundsMin", " ".join(map(str, bounds_min)), "fvec3"),
+                                ("BoundsMax", " ".join(map(str, bounds_max)), "fvec3")):
+        attr(v, field, value, kind)
+    add_objects(v, found_meshes["objects"], mat_id, None, found_meshes["lods"])
+    material = node(material_bank, "Resource")
+    attr(material, "ID", mat_id)
+    attr(material, "Name", label + "_Material", "LSString")
+    attr(material, "MaterialType", 4, "uint8")
+    attr(material, "SourceFile", WEAPON_SHADER, "LSString")
+    for kind, fmt in FORMATS.items():
+        texture = texture_source(project, WEAPON_MESH, kind)
+        if texture is None:
+            continue
+        if kind == "MSK":
+            raise ValueError("The weapon's shader has no dye mask; remove MSK.png")
+        if kind == "NM" and material_settings(project)["normal_encoding"] == "bg3-ag":
+            fmt = "BC3_UNORM"          # X in alpha, Y in green, as our clothes' maps (art/material.json)
+        output = scratch / f"WPN_{kind}"
+        output.mkdir()
+        run([TEXCONV, "-nologo", "-y", "-f", fmt, "-o", output, texture.resolve()])
+        converted = next(output.glob("*.[dD][dD][sS]"), None)
+        if converted is None:
+            raise ValueError(f"texconv produced no DDS for {texture}")
+        dds = assets / f"{label}_{kind}.DDS"
+        dds.write_bytes(converted.read_bytes())
+        header = dds.read_bytes()[:128]
+        if header[:4] != b"DDS ":
+            raise ValueError(f"Invalid DDS: {dds}")
+        height, width = struct.unpack_from("<II", header, 12)
+        tex_id = asset_uuid(m, "texture:" + WEAPON_MESH + ":" + kind)
+        entry = node(texture_bank, "Resource")
+        for field, value, typ in (("ID", tex_id, "FixedString"), ("Name", dds.stem, "LSString"),
+                                  ("SourceFile", relative + "/" + dds.name, "LSString"), ("Template", dds.stem, "FixedString"),
+                                  ("SRGB", "True" if kind == "BM" else "False", "bool"),
+                                  ("Streaming", "True", "bool"), ("Type", 1, "int32"),
+                                  ("Width", width, "int32"), ("Height", height, "int32"), ("Depth", 1, "int32")):
+            attr(entry, field, value, typ)
+        add_texture_parameter(material, kind, tex_id, "Texture Map")
+    for name, doc in (("Visuals", visual_doc), ("Materials", material_doc), ("Textures", texture_doc)):
+        write(src / content_dir(module) / f"{name}.lsx", doc)
+
+
 def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) -> None:
     if not found:
         return
+    if is_weapon(m):
+        return build_weapon_assets(project, m, src, scratch, found[WEAPON_MESH])
     authored = material_settings(project)
     for body in found:
         glass_suffix = for_body(authored, body)["glass_suffix"]      # the item's, or the body's own ("bodies")

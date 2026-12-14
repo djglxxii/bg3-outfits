@@ -7,11 +7,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-from .assets import meshes, asset_uuid, build_assets, skin_twins
+from .assets import meshes, asset_uuid, build_assets, skin_twins, WEAPON_MESH
 from .icons import build_icon, icon_cells, icon_files, CONTAINER_FOLDER
 from .logo import logo_source, logo_path, FOLDER as LOGO_FOLDER
 from .generate import installed_dependency, write_generated
-from .model import load
+from .model import load, stats_file, is_weapon
 from .tools import config, divine, package_paths
 from .loot import settings as loot_settings
 from .bundle import is_bundle, manifest_file
@@ -21,7 +21,7 @@ def required_paths(m: dict, loot=None) -> set[str]:
     module = m["module"]
     paths = {f"Mods/{module}/meta.lsx", f"Mods/{module}/Localization/English/english.xml",
             f"Localization/English/{module}.loca", f'Public/{module}/RootTemplates/{m["template_uuid"]}.lsf',
-            f"Public/{module}/Stats/Generated/Data/Armor.txt", f"Public/{module}/Stats/Generated/TreasureTable.txt"}
+            f"Public/{module}/Stats/Generated/Data/{stats_file(m)}", f"Public/{module}/Stats/Generated/TreasureTable.txt"}
     if loot and loot["delivery"] == "container":
         paths.update({f'Public/{module}/RootTemplates/{loot["template_uuid"]}.lsf',
                       f"Public/{module}/Stats/Generated/Data/Object.txt"})
@@ -86,8 +86,11 @@ def build(project: Path, *, source_only=False, settings: dict | None = None) -> 
     settings = settings or config()
     dep = installed_dependency(settings)
     found = meshes(project, m)
-    visuals = {body: asset_uuid(m, "visual:" + body) for body in [*found, *skin_twins(project, found)]}
-    src = write_generated(project, m, dep, visuals)
+    if is_weapon(m):
+        src = write_generated(project, m, dep, weapon_visual=asset_uuid(m, "visual:" + WEAPON_MESH))
+    else:
+        visuals = {body: asset_uuid(m, "visual:" + body) for body in [*found, *skin_twins(project, found)]}
+        src = write_generated(project, m, dep, visuals)
     # LSLib excludes files if any ancestor directory starts with a dot.
     with tempfile.TemporaryDirectory(prefix="build-", dir=project) as temporary:
         scratch = Path(temporary)

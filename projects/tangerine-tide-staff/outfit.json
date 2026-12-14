@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "module": "TangerineTideStaff",
+  "name": "Tangerine Tide Bo Staff",
+  "author": "djgLXXII",
+  "description": "A straight hardwood bo staff, tapered to rounded ends, with a cord-wrapped grip.",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "uuid": "f6dd188d-9a45-41e6-9fe6-a7c89df423ab",
+  "template_uuid": "a76d3f35-1c8c-4055-97e0-9cdfe7377018",
+  "display_handle": "hb181ff70ga45cg44fcg9c20gc50b68aa7b2f",
+  "description_handle": "h9fedbd22gfcfeg44d7g92f7g788725801743",
+  "kind": "quarterstaff",
+  "slot": "weapon",
+  "using": "WPN_Quarterstaff",
+  "parent_template": "96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1.8,
+  "armor_class": null,
+  "icon": "Item_WPN_HUM_Quarterstaff_A_0",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": []
+}

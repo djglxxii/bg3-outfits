@@ -5,7 +5,7 @@ import shutil
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from .model import validate, version64, race_of, SAME_BODY, DEFAULT_PARENT_RACES
+from .model import validate, version64, race_of, SAME_BODY, DEFAULT_PARENT_RACES, is_weapon, stats_id, stats_file
 from .xmlio import save, node, attr, translated, write, attributes
 from .material import assign_preset, settings as material_settings, dye_colors
 from .loot import settings as loot_settings, container_template, container_stats, treasure_tables
@@ -117,13 +117,29 @@ def race_entries(inherited: RaceMap, visuals: dict[str, str], keep_parent: bool 
 
 def root_template(m: dict, visuals: dict[str, str] | None = None, *, dye_preset=False,
                   inherited: RaceMap | None = None, icon: str | None = None,
-                  equipment_copy: ET.Element | None = None) -> ET.Element:
+                  equipment_copy: ET.Element | None = None, weapon_visual: str | None = None) -> ET.Element:
+    if is_weapon(m):
+        # A weapon has no race map: its one rigid visual is the template's VisualTemplate, as on vanilla's
+        # WPN_HUM_Quarterstaff_A_0 (held, sheathed and dropped alike). Everything else comes from the parent.
+        if visuals or equipment_copy is not None or dye_preset:
+            raise ValueError("A weapon takes art/mesh/WPN.* only: no body meshes, equipment_from or dye preset")
+        document, root = save("Templates")
+        item = node(root, "GameObjects")
+        fields = [("MapKey", m["template_uuid"]), ("Name", stats_id(m)), ("Type", "item"), ("Stats", stats_id(m)),
+                  ("ParentTemplateId", m["parent_template"]), ("Icon", icon or m["icon"])]
+        if weapon_visual:
+            fields.append(("VisualTemplate", weapon_visual))
+        for field, value in fields:
+            attr(item, field, value, "LSString" if field == "Name" else "FixedString")
+        translated(item, "DisplayName", m["display_handle"])
+        translated(item, "Description", m["description_handle"])
+        return document
     if visuals and inherited is None:
         raise ValueError("Custom visuals need the parent template's race map (reference.race_map)")
     document, root = save("Templates")
     item = node(root, "GameObjects")
-    for field, value in (("MapKey", m["template_uuid"]), ("Name", "ARM_" + m["module"]),
-                         ("Type", "item"), ("Stats", "ARM_" + m["module"]),
+    for field, value in (("MapKey", m["template_uuid"]), ("Name", stats_id(m)),
+                         ("Type", "item"), ("Stats", stats_id(m)),
                          ("ParentTemplateId", m["parent_template"]), ("Icon", icon or m["icon"])):
         attr(item, field, value, "LSString" if field == "Name" else "FixedString")
     translated(item, "DisplayName", m["display_handle"])
@@ -160,7 +176,12 @@ def root_template(m: dict, visuals: dict[str, str] | None = None, *, dye_preset=
 
 
 def stats(m: dict) -> str:
-    lines = [f'new entry "ARM_{m["module"]}"', 'type "Armor"', f'using "{m["using"]}"',
+    if is_weapon(m):
+        # The vanilla weapon's stats whole, through `using`: only the template, value, rarity and weight are ours.
+        return "\n".join([f'new entry "{stats_id(m)}"', 'type "Weapon"', f'using "{m["using"]}"',
+                          f'data "RootTemplate" "{m["template_uuid"]}"', f'data "ValueOverride" "{m["value"]}"',
+                          f'data "Rarity" "{m["rarity"]}"', f'data "Weight" "{m["weight"]}"']) + "\n"
+    lines = [f'new entry "{stats_id(m)}"', 'type "Armor"', f'using "{m["using"]}"',
              f'data "RootTemplate" "{m["template_uuid"]}"', f'data "ValueOverride" "{m["value"]}"',
              f'data "Rarity" "{m["rarity"]}"', f'data "Weight" "{m["weight"]}"']
     if m["armor_class"] is not None:
@@ -168,7 +189,7 @@ def stats(m: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = None, *,
+def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = None, *, weapon_visual: str | None = None,
                     root_templates: Path | tuple[Path, ...] = ROOT_TEMPLATE_FILES) -> Path:
     validate(m)
     # vanilla_visuals: a body with no mesh of ours wears one of the game's own visuals, named by its resource ID
@@ -193,7 +214,7 @@ def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = No
                     for parent in equipment_copy.iter():
                         if slot in list(parent):
                             parent.remove(slot)
-    inherited = race_map(m["parent_template"], root_templates) if visuals else None
+    inherited = race_map(m["parent_template"], root_templates) if visuals and not is_weapon(m) else None
     project = project.resolve()
     loot = loot_settings(project)
     src = project / "src"
@@ -219,8 +240,9 @@ def write_generated(project: Path, m: dict, dep: dict, visuals: dict | None = No
     write(src / f"Localization/English/{module}.xml", localization(m, loot))
     write(public / f'RootTemplates/{m["template_uuid"]}.lsx',
           root_template(m, visuals, dye_preset=bool(dye_colors(material_settings(project))), inherited=inherited,
-                        icon=icon_name(m) if icon_source(project) else None, equipment_copy=equipment_copy))
-    data = public / "Stats/Generated/Data/Armor.txt"
+                        icon=icon_name(m) if icon_source(project) else None, equipment_copy=equipment_copy,
+                        weapon_visual=weapon_visual))
+    data = public / "Stats/Generated/Data" / stats_file(m)
     data.parent.mkdir(parents=True, exist_ok=True)
     data.write_text(stats(m), encoding="utf-8")
     if loot["delivery"] == "container":

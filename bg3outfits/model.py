@@ -22,7 +22,25 @@ PRESETS = {
     # The Underwear slot, for accessories worn with camp clothes (a headband, jewellery). ARM_Underwear's root
     # template, Underwear_Humans_A, is in SharedDev; its stats parent _Underwear sets Slot Underwear, Weight 0.1.
     "underwear": ("ARM_Underwear", "d40b567d-6b66-447e-8923-2bbd0d7aea00", "underwear", 0.1),
+    # A weapon: its stats copy a vanilla weapon's whole (WPN_Quarterstaff: 1d6/1d8 versatile, Topple) and its template
+    # takes Larian's WPN_HUM_Quarterstaff_A_0 as parent (physics, equipment type, sounds); only the look is ours, one
+    # rigid mesh on the vanilla weapon's attach dummies (art/mesh/WPN.*). Read from Shared 2026-12-14 (bg3-data).
+    "quarterstaff": ("WPN_Quarterstaff", "96e2abaf-78ff-4dcb-a6a3-a5f0c348bd9f", "weapon", 1.8),
 }
+WEAPON_KINDS = frozenset({"quarterstaff"})
+
+
+def is_weapon(m: dict) -> bool:
+    return m.get("kind") in WEAPON_KINDS
+
+
+def stats_id(m: dict) -> str:
+    """The item's stats entry and template name: WPN_<Module> for a weapon, ARM_<Module> for everything worn."""
+    return ("WPN_" if is_weapon(m) else "ARM_") + m["module"]
+
+
+def stats_file(m: dict) -> str:
+    return "Weapon.txt" if is_weapon(m) else "Armor.txt"
 
 # EquipmentRace Guid values from Mods/Shared[Dev]/EquipmentSettings/EquipmentRaces.lsx.
 RACES = {
@@ -90,7 +108,7 @@ SLOTS = {"body": "Body", "boots": "Footwear", "gloves": "Gloves", "head": "Helme
 # keep_parent_visuals: each fitted race draws the parent's own visuals beside the item's mesh (an Underwear-slot
 # accessory keeps the vanilla underwear under it); unfitted races always draw the parent's.
 OPTIONAL = {"keep_parent_visuals": False, "equipment_from": None, "equipment_keep_hair": False, "vanilla_visuals": None}
-NO_ARMOR_CLASS = {"camp", "camp-boots", "gloves", "head", "cloak", "underwear"}
+NO_ARMOR_CLASS = {"camp", "camp-boots", "gloves", "head", "cloak", "underwear", *WEAPON_KINDS}
 SLUG = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*\Z")
 SYMBOL = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 # A Toolkit project's folder: its name plus "_" and the module UUID (DeretheeOutfit_ffa3237f-...), as the
@@ -135,7 +153,7 @@ def new_manifest(slug: str, name: str, kind: str = "camp", author: str = "djgLXX
             "kind": kind, "slot": slot, "using": using, "parent_template": parent,
             "rarity": "Common", "value": 1, "weight": weight,
             "armor_class": None, "icon": "Item_ARM_Leather_3",
-            "treasure_table": "TUT_Chest_Potions", "bodies": ["HUM_F", "HUM_M"]}
+            "treasure_table": "TUT_Chest_Potions", "bodies": [] if kind in WEAPON_KINDS else ["HUM_F", "HUM_M"]}
 
 
 def validate(m: dict) -> dict:
@@ -195,7 +213,10 @@ def validate(m: dict) -> dict:
             raise ValueError("armor_class overrides are supported only on combat body armour/robes")
         if type(m["armor_class"]) is not int or not 0 <= m["armor_class"] <= 100:
             raise ValueError("armor_class must be an integer from 0 to 100, or null to inherit")
-    if not isinstance(m["bodies"], list) or not m["bodies"] or any(b not in RACES for b in m["bodies"]):
+    if is_weapon(m):
+        if m["bodies"] != []:
+            raise ValueError("A weapon is worn by no body: bodies must be [] (its mesh is art/mesh/WPN.*)")
+    elif not isinstance(m["bodies"], list) or not m["bodies"] or any(b not in RACES for b in m["bodies"]):
         raise ValueError("bodies must contain supported body prefixes")
     if len(m["bodies"]) != len(set(m["bodies"])):
         raise ValueError("Duplicate bodies")

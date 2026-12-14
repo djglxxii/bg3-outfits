@@ -1,0 +1,16 @@
+{
+ "size": 2048,
+ "mm_per_texel_round_mid": 0.233,
+ "mm_per_texel_along": 0.243,
+ "grip_texels": 793600,
+ "wood_mean_srgb": [
+  0.29,
+  0.186,
+  0.17
+ ],
+ "cord_mean_srgb": [
+  0.194,
+  0.161,
+  0.141
+ ]
+}

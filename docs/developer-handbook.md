@@ -11998,3 +11998,16 @@ texture 885d5e96..., reference/game/banks/HumanFemaleBody.lsx), so the lower leg
 join. Expect the same on any origin with her own body material (Karlach etc.); custom characters on the standard body
 should match (not yet tested in game). The Sock Hop legs use the same method; whether they show a line on Shadowheart is unchecked. Status: open, put to
 the user.
+
+2026-12-14 — First weapon: the Tangerine Tide bo staff (projects/tangerine-tide-staff, test build 1.0.0.0 installed).
+Builder: kind "quarterstaff" (model.PRESETS/WEAPON_KINDS): stats `WPN_<Module>` type Weapon using WPN_Quarterstaff
+(Weapon.txt), template parent Larian's WPN_HUM_Quarterstaff_A_0 (96e2abaf...) with only VisualTemplate set (no
+Equipment/race map), bodies []. Mesh art/mesh/WPN.gltf; assets.build_weapon_assets writes one visual (Slot Unassigned,
+Template `<gr2>.Dummy_<model>.0`) on Base.lsf (basecolor/normalmap/physicalmap, group "Texture Map"; vanilla weapons
+use Base_VT, which we can't). Vanilla weapon GR2 facts (reference/game/weapons, Divine to glTF): root Dummy_<model>,
+Dummy_Sheath/_Versatile/_Rage and Dummy_Attachment/_Versatile/_Rage and Dummy_FX* nodes; each mesh Rigid, bound
+weight 1 to its own node; the quarterstaff runs z -1.363..+0.541 on axis (0, 0.017), the hand's attachment at its
+middle z -0.411; WPN_Quarterstaff_REF.GR2 carries a GripZone guide mesh (z -0.814..-0.008, r 22 mm). A glTF written
+with those nodes and IBMs round-trips through Divine unchanged. Gotchas: a tip vertex on the axis gave a zero tangent
+and SharpGLTF refused the file; UV columns need gutters or bilinear filtering shows the neighbour column as a seam.
+Status: open (fold into a weapons reference once it passes in game).

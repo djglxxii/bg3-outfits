@@ -27,7 +27,7 @@ from pathlib import Path
 
 from .assets import asset_uuid
 from .loot import settings as loot_settings
-from .model import stats_prefix
+from .model import stats_prefix, stats_id
 from .tools import TEXCONV, run
 from .xmlio import save, node, attr, write
 
@@ -77,7 +77,7 @@ def container_icon_source(project: Path) -> Path | None:
 
 
 def icon_name(m: dict) -> str:
-    return "Item_ARM_" + m["module"]
+    return "Item_" + stats_id(m)
 
 
 def container_icon_name(m: dict) -> str:

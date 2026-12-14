@@ -4,7 +4,7 @@ import json
 import re
 import uuid
 
-from .model import SYMBOL, stats_prefix
+from .model import SYMBOL, stats_prefix, stats_id
 from .xmlio import save, node, attr, translated
 
 # Verified local Shared root: LOOT_GEN_Backpack_D_Posed_A -> movable/pickable container.
@@ -92,7 +92,7 @@ def container_stats(m: dict, loot: dict) -> str:
 def treasure_tables(m: dict, loot: dict) -> str:
     if loot["delivery"] == "none":
         return "\n"
-    entry = bag_entry(m) if loot["delivery"] == "container" else "ARM_" + m["module"]
+    entry = bag_entry(m) if loot["delivery"] == "container" else stats_id(m)
     text = (f'new treasuretable "{m["treasure_table"]}"\nCanMerge 1\nnew subtable "1,1"\n'
             f'object category "I_{entry}",1,0,0,0,0,0,0,0\n')
     if loot["delivery"] == "container":

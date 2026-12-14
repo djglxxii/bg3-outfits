@@ -17,7 +17,7 @@ from .icons import (icon_cells, icon_files, gui_metadata, icon_source, container
                     CONTAINER_FOLDER)
 from .logo import logo_source, NAME as LOGO_NAME
 from .imagemeta import clean_bytes
-from .model import load, SLUG, FOLDER, version64
+from .model import load, SLUG, FOLDER, version64, stats_id
 from .generate import metadata, installed_dependency
 from .tools import config, divine, package_paths
 from .xmlio import write, attributes
@@ -465,7 +465,7 @@ def chest_twice(paths: list[Path]) -> list[str]:
     for member in paths:
         loot = loot_settings(member)
         if loot["delivery"] == "direct":
-            loose.add("ARM_" + load(member)["module"])
+            loose.add(stats_id(load(member)))
         elif loot["delivery"] == "container":
             bagged.update(loot["items"])
     return sorted(loose & bagged)
