@@ -37,7 +37,9 @@ local function hotbar()
   local found
   local function scan(el, depth)
     if found or not el or depth > 6 then return end
-    if tostring(el.Name) == "HotBar" then found = el return end
+    local nm = tostring(el.Name)
+    if (nm == "HotBar" or nm == "HudIndicator") and pcall(function() return el.DataContext.TogglePhotoModeOnCommand end)
+        and el.DataContext.TogglePhotoModeOnCommand then found = el return end   -- HudIndicator: the controller layout (2026-12-14)
     local n = 0
     pcall(function() n = el.VisualChildrenCount end)
     for i = 1, math.min(n or 0, 40) do scan(el:VisualChild(i), depth + 1) end

@@ -20,11 +20,12 @@ sys.path.insert(0, str(root/'.claude/skills/bg3-outfit-blender/scripts'))
 import exportlib as xl
 import meshlib as ml
 
-project = root/'projects/tangerine-tide-pouch-test'
+_pj = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--project=')]
+project = root/'projects'/(_pj[0] if _pj else 'tangerine-tide-pouch-test')   # --project=tangerine-tide-clothes: the real item (2026-12-14)
 # --real (2026-12-14): keep the stage-5 UVs (tools/uv_tangerine_tide.py) and copy the clothes item's textured maps and
 # material.json (tools/texture_tangerine_tide_clothes.py) into the test item, in place of the test swatches
 REAL = '--real' in sys.argv
-if REAL:
+if REAL and project.name != 'tangerine-tide-clothes':
     import shutil
     src_art = root/'projects/tangerine-tide-clothes/art'
     for f in ('BM.png', 'NM.png', 'PM.png', 'MSK.png'):

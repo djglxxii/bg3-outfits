@@ -12011,3 +12011,11 @@ middle z -0.411; WPN_Quarterstaff_REF.GR2 carries a GripZone guide mesh (z -0.81
 with those nodes and IBMs round-trips through Divine unchanged. Gotchas: a tip vertex on the axis gave a zero tangent
 and SharpGLTF refused the file; UV columns need gutters or bilinear filtering shows the neighbour column as a seam.
 Status: open (fold into a weapons reference once it passes in game).
+
+### 2026-12-14 · In-game photos · A weapon in the shoot: Show weapons and a taller crop (Tangerine Tide, Maddala Deadeye)
+The user wanted the bo staff shown ("Character Settings ... Show weapons"). Setting `SelectedActorSettings.ShowWeapons`
+from Lua (`SetProperty`) changes the value but not the game: the staff stayed hidden. The user ticked the box by hand.
+The sheathed staff stands above her head, and `crop.py`'s fixed band (170-1970 of 2160) cut its top in the back views;
+`--band 20,2160` keeps it. The controller now opens Photo Mode through HotBar or HudIndicator. Raw captures and face
+close-ups (3840 px PNGs) go to the ignored `reference/game/<outfit>/ingame-<date>/`, not `art/promo`, which is tracked.
+Status: open (fold into the bg3-ingame-photos skill).

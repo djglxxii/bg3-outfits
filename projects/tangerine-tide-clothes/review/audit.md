@@ -142,3 +142,7 @@ this?" (yes: a sewn-on neckband is held by a twin-needle coverstitch). The textu
 drawn (its filter stopped at 14 mm from the edge; the rows sit at 15.5 and 18.5 mm). Now drawn, 3.2 mm pitch, 1.1 mm
 thread, a slightly lighter thread on the band with a little relief (12,582 texels). A mitre seam at the V's point was
 tried twice and did not show in the renders; dropped. Texture only, no mesh change (`review/neck1/compare.png`).
+
+<!-- audited-meshes
+HUM_F.glb 3984585abaac51bdd60bd951a3bd4a7da4123c0210d86954442a1fe30cd3cb68
+-->

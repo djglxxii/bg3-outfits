@@ -29,7 +29,8 @@
       "hello-owlie",
       "hello-owlie (Body Type 2)",
       "harlequin (Body Type 1, Echo Minthara)",
-      "harlequin (Body Type 2, Echo Wyll)"
+      "harlequin (Body Type 2, Echo Wyll)",
+      "tangerine-tide (Body Type 1, Maddala Deadeye, staff shown)"
     ]
   },
   "models": {
@@ -77,6 +78,18 @@
         "tgt_h": 0.9
       },
       "note": "The user's pick for the Harlequin Outfit (2026-12-10). Facing: the temporary item at position - 4 * (sin yaw, 0, cos yaw), as for Astarion; at + she faced yaw -110.8."
+    },
+    "body-type-1-maddala": {
+      "name": "Maddala Deadeye",
+      "uuid": "e4818484-7ee4-466b-82b3-60bbd7b2ff8f",
+      "template": "S_GLO_Hirelings_Rogue",
+      "body_type": 1,
+      "orbit": {
+        "dist": 2.4,
+        "cam_h": 1.0,
+        "tgt_h": 0.9
+      },
+      "note": "The user's pick for Tangerine Tide (2026-12-14), a hireling. Facing: the temporary item at position - 4 * (sin yaw, 0, cos yaw) gave yaw -110.78 first time. With a sheathed staff, crop.py --band 20,2160."
     },
     "body-type-2-echo-wyll": {
       "name": "Echo Wyll",

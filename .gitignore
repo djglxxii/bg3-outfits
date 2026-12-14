@@ -48,3 +48,8 @@ projects/harlequin/retired/*/HUM_M.glb
 projects/harlequin-suit-test/art/mesh/HUM_M.glb
 # Gladiatrix's costume mesh holds Larian's Nightsong side drapes (HUM_F_ARM_Nightsong_A_Body_OLD): not in Git (AGENTS.md).
 projects/gladiatrix-costume/art/mesh/HUM_F.glb
+# Tangerine Tide's clothes carry briefs cut from Larian's HUM_F_CLT_Humans_Underwear_A: not in Git (AGENTS.md).
+# Rebuild with the tools/*tangerine_tide* create, skin, UV and texture stages and
+# tools/export_tangerine_tide_test.py --real --project=tangerine-tide-clothes.
+projects/tangerine-tide-clothes/art/mesh/HUM_F.glb
+projects/tangerine-tide-pouch-test/art/mesh/HUM_F.glb

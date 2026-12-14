@@ -30,10 +30,12 @@ def main():
     ap.add_argument("dst")
     ap.add_argument("prefix")
     ap.add_argument("--gamma", type=float, default=0.85)
+    ap.add_argument("--band", default=f"{Y0},{Y1}", help="y0,y1 of the crop band at 3840x2160; wider for a sheathed staff (Tangerine Tide, 2026-12-14)")
     a = ap.parse_args()
     src, dst = pathlib.Path(a.src), pathlib.Path(a.dst)
     dst.mkdir(parents=True, exist_ok=True)
-    h = Y1 - Y0
+    y0, y1 = (int(v) for v in a.band.split(","))
+    h = y1 - y0
     w = h * 16 // 9
     shots = sorted(src.glob("o_*.png"))
     if not shots:
@@ -41,14 +43,14 @@ def main():
     for f in shots:
         im = Image.open(f).convert("RGB")
         x0 = (im.width - w) // 2
-        out = im.crop((x0, Y0, x0 + w, Y1)).resize((1920, 1080), Image.LANCZOS)
+        out = im.crop((x0, y0, x0 + w, y1)).resize((1920, 1080), Image.LANCZOS)
         lift(out, a.gamma).save(dst / f"{a.prefix}-{f.stem[2:]}.jpg", quality=92)
     pw = h * 480 // 1080
     sheet = Image.new("RGB", (1920, 1080))
     for i, ang in enumerate(("000", "090", "180", "270")):
         im = Image.open(src / f"o_{ang}.png").convert("RGB")
         px = im.width // 2 - pw // 2
-        sheet.paste(im.crop((px, Y0, px + pw, Y1)).resize((480, 1080), Image.LANCZOS), (i * 480, 0))
+        sheet.paste(im.crop((px, y0, px + pw, y1)).resize((480, 1080), Image.LANCZOS), (i * 480, 0))
     lift(sheet, a.gamma).save(dst / f"{a.prefix}-turnaround.jpg", quality=92)
     print(f"{len(shots)} views + turnaround -> {dst} (gamma {a.gamma})")
 
