@@ -195,9 +195,10 @@
    "evidence": "seen",
    "evidence_note": "Start at 16 wider pleats. At each station divide front finished arc by 7 and rear by 9. Half a central pitch plus 3 or 4 full pitches reaches each side. Add 36 mm intake per repeat (252 front + 324 rear = 576 mm) before allowances. Assign each terminal return to preceding face. Sew down first 20 mm permanently except across zip teeth. No slit.",
    "route": {
-    "by": "md",
+    "by": "cut",
     "kind": "Skirts and dresses",
-    "why_not_ours": "Sock Hop is a full flared petticoat skirt and Dragon Officer a doublet extension. Neither gives pressed knife folds. Draft the selected Pop Princess Modest silhouette afresh with wider pleats. Pop Princess is outside the released list."
+    "from": "Pop Princess Modest skirt (PP_SkirtCovered): its recipe tools/create_pop_princess_skirt.py re-run as tools/create_tangerine_tide_skirt.py with 16 pleats, 6 segments a face",
+    "why_not_ours": "The user's choice (2026-12-14: \"no just widen the pleats and move on\"). Sock Hop is a full petticoat skirt and Dragon Officer a doublet extension; neither has pressed knife pleats. Pop Princess is unreleased, so it is not a table recipe. Supersedes the MD flat pattern (projects/tangerine-tide/pattern/turnaround/): MD's pattern import hung twice."
    },
    "fit": "hangs",
    "held_by": [
@@ -630,7 +631,9 @@
    "route": {
     "by": "ours",
     "kind": "Shoes, boots and sandals",
-    "from": "tools/create_dragon_officer_boots.py"
+    "from": "tools/create_harlequin_boots.py",
+    "why": "The user, 2026-12-14: \"repurpose our own Harlequin boot for this, and re-texture to suede, keep the revised lower leg\"; \"mid-calf, keep the platform\"",
+    "how": "re-run as tools/create_tangerine_tide_boots.py: mid-calf rim 0.31, block heel, no stockings, the reshaped leg as a skin piece"
    },
    "fit": "taut",
    "held_by": [
@@ -668,8 +671,11 @@
    "evidence": "inferred",
    "evidence_note": "Side tabs visible. Paired functional loops inferred.",
    "route": {
-    "by": "with",
-    "from": "boot_shaft"
+    "by": "ours",
+    "kind": "Shoes, boots and sandals",
+    "from": "tools/create_harlequin_boots.py",
+    "why": "The user, 2026-12-14: \"repurpose our own Harlequin boot for this, and re-texture to suede, keep the revised lower leg\"; \"mid-calf, keep the platform\"",
+    "how": "re-run as tools/create_tangerine_tide_boots.py: mid-calf rim 0.31, block heel, no stockings, the reshaped leg as a skin piece"
    },
    "fit": "taut",
    "held_by": [
@@ -704,10 +710,11 @@
    "evidence": "seen",
    "evidence_note": "Visible in the turnaround. Construction details are proposed.",
    "route": {
-    "by": "cut",
+    "by": "ours",
     "kind": "Shoes, boots and sandals",
-    "why_not_ours": "Selected riding boot provides the plain foot, toe and heel profile. Dragon Officer supplies the shaft, its pointed dress toe differs.",
-    "from": "Larian Leather Boots 2 HUM_F_ARM_Footwear_Leather_D #12"
+    "from": "tools/create_harlequin_boots.py",
+    "why": "The user, 2026-12-14: \"repurpose our own Harlequin boot for this, and re-texture to suede, keep the revised lower leg\"; \"mid-calf, keep the platform\"",
+    "how": "re-run as tools/create_tangerine_tide_boots.py: mid-calf rim 0.31, block heel, no stockings, the reshaped leg as a skin piece"
    },
    "fit": "tight",
    "held_by": [
@@ -743,8 +750,11 @@
    "evidence": "seen",
    "evidence_note": "Visible in the turnaround. Construction details are proposed.",
    "route": {
-    "by": "with",
-    "from": "boot_foot"
+    "by": "ours",
+    "kind": "Shoes, boots and sandals",
+    "from": "tools/create_harlequin_boots.py",
+    "why": "The user, 2026-12-14: \"repurpose our own Harlequin boot for this, and re-texture to suede, keep the revised lower leg\"; \"mid-calf, keep the platform\"",
+    "how": "re-run as tools/create_tangerine_tide_boots.py: mid-calf rim 0.31, block heel, no stockings, the reshaped leg as a skin piece"
    },
    "fit": "rigid",
    "held_by": [
@@ -782,8 +792,11 @@
    "evidence": "seen",
    "evidence_note": "Visible in the turnaround. Construction details are proposed.",
    "route": {
-    "by": "with",
-    "from": "boot_foot"
+    "by": "ours",
+    "kind": "Shoes, boots and sandals",
+    "from": "tools/create_harlequin_boots.py",
+    "why": "The user, 2026-12-14: \"repurpose our own Harlequin boot for this, and re-texture to suede, keep the revised lower leg\"; \"mid-calf, keep the platform\"",
+    "how": "re-run as tools/create_tangerine_tide_boots.py: mid-calf rim 0.31, block heel, no stockings, the reshaped leg as a skin piece"
    },
    "fit": "rigid",
    "held_by": [

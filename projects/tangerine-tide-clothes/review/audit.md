@@ -32,3 +32,31 @@ Pullover and stretch briefs. The test waistband is continuous. The hidden right 
 ## Independent review
 
 Study 03, 2026-12-14. The independent reviewer found a continuous waistband with no visible opening. A 753 mm band needs roughly 32% stretch to pass a 996 mm seat. The user confirmed retaining the concealed right zip and hook for detailed construction. The tee spans the bust naturally, skirt bridges seat and thighs and hem reads level. Stretch openings, brief fit and edges, tee finishes, pouch attachment and pocket access, seated and raised-arm behaviour remain unverified. The user wants to judge pouch contact in game and accepts some clipping. Keep the study placement for that check. No shipping mesh stamp.
+
+## 16-pleat skirt, 14 December (copper redo)
+
+Built by `tools/create_tangerine_tide_skirt.py` (the Pop Princess Modest skirt's recipe, 16 pleats, 6 segments a face):
+12,288 triangles, no self crossings, body crossings only the lining and closed edges under the outside at the waist,
+the same counts as the Pop Princess skirt that passed in game (`stage3-skirt.json`). Renders and raking close-ups:
+`skirt16/`.
+
+Fresh eyes (garment-reviewer, 2026-12-14): faults: no opening shown (band 690-750 mm against a 996 mm hip); lining
+joined to the hem, which would lock real pleats. Could not judge: pleat depth (12 mm), the band's ease, bending and
+sitting. Sound: band snug on the high hip, pleats hang from it, level hem, back bridges the seat, all pleats one way.
+
+The user: "paint the zip, leave the lining and pleats for now. I will inspect in-game. I just mostly want the pleat
+realistic look, but they do not actually have to work independent of each other." The concealed right-side zip and hook
+are painted at stage 6; the closed hem and 12 mm depth stay.
+
+## Untucked tee, 14 December (copper redo)
+
+The user: a slight gap of skin between the tee and the skirt, the tee not tucked. Built by
+`tools/create_tangerine_tide_tee.py -- --keep-y2k --hem=118.2 --tuck=119.2 --press=100,101 --hem-paint=120.7`: the
+shipped Y2K tee's surface kept where it exists (as the Pop Princess covered tee), the V recut, rows grown plumb below
+the cut hem to 118.2 cm (2 cm above the skirt's band top at 116.2 cm), the waist join smoothed. 80,634 triangles, no
+crossings, at least 1.0 mm off the skin, thickness at least 0.8 mm (5.9% under 2 mm). Renders: `untucked/`.
+
+The first untucked build (the script's torso reshaping on) had "bubbles" above the bust (the user) and a waist that
+clung (fresh eyes); three tweaks to the reshaping failed; `--keep-y2k` removed both. Fresh eyes on this build: no
+faults. Could not judge: the dip between the breasts (the Y2K tee's own shape, passed in game), the garment's girths,
+raised arms, faceted shading on the back of the left sleeve and a small kink at the hem's side corners in close-up.

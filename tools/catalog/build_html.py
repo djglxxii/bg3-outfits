@@ -34,6 +34,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:
 <header>
 <input id="q" type="search" placeholder="search: name, type, synonym, zone, mod, item...">
 <select id="zone"><option value="">any zone</option></select>
+<select id="family"><option value="">any family</option></select>
 <select id="type"><option value="">any type</option></select>
 <select id="mod"><option value="">any mod</option></select>
 <select id="kind"><option value="">rigid / skinned / cloth</option><option>rigid</option><option>skinned</option><option>cloth</option></select>
@@ -49,7 +50,8 @@ const syn = {};
 for (const t of VOCAB) { for (const w of [t.term, ...(t.synonyms||[])]) { (syn[w.toLowerCase()] ||= new Set()).add(t.term.toLowerCase()); } }
 const $ = id => document.getElementById(id);
 function fill(sel, vals){ for (const v of [...new Set(vals)].filter(Boolean).sort()) { const o=document.createElement('option'); o.textContent=v; sel.appendChild(o);} }
-fill($('zone'), PARTS.map(p=>p.zone)); fill($('type'), PARTS.map(p=>p.type)); fill($('mod'), PARTS.map(p=>p.mod));
+fill($('zone'), PARTS.map(p=>p.zone)); fill($('family'), PARTS.map(p=>p.family)); fill($('type'), PARTS.map(p=>p.type));
+$('family').addEventListener('input', ()=>{ const f=$('family').value, s=$('type'); s.length=1; fill(s, PARTS.filter(p=>!f||p.family===f).map(p=>p.type)); }); fill($('mod'), PARTS.map(p=>p.mod));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function card(p){
   const links = [`<a href="${p.visual_sheet}">visual sheet</a>`, `<a href="${p.parts_sheet}">parts sheet</a>`]
@@ -68,12 +70,12 @@ function matches(p, words){
 }
 function render(){
   const words = $('q').value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  const z=$('zone').value, t=$('type').value, m=$('mod').value, k=$('kind').value, s=$('sep').checked;
-  const hits = PARTS.filter(p => (!z||p.zone===z)&&(!t||p.type===t)&&(!m||p.mod===m)&&(!k||p.kind===k)&&(!s||p.separable)&&($('all').checked||p.primary)&&matches(p, words));
+  const z=$('zone').value, fam=$('family').value, t=$('type').value, m=$('mod').value, k=$('kind').value, s=$('sep').checked;
+  const hits = PARTS.filter(p => (!z||p.zone===z)&&(!fam||p.family===fam)&&(!t||p.type===t)&&(!m||p.mod===m)&&(!k||p.kind===k)&&(!s||p.separable)&&($('all').checked||p.primary)&&matches(p, words));
   $('grid').innerHTML = hits.map(card).join('');
   $('count').textContent = `${hits.length} of ${PARTS.length} parts`;
 }
-for (const id of ['q','zone','type','mod','kind','sep','all']) $(id).addEventListener('input', render);
+for (const id of ['q','zone','family','type','mod','kind','sep','all']) $(id).addEventListener('input', render);
 render();
 </script></body></html>
 """
@@ -87,6 +89,7 @@ def rel(p):
 
 def main():
     parts = read_json(CATALOG / "parts_index.json", {"parts": []})["parts"]
+    FAMILY = {x: fam for fam, ts in read_json(Path(__file__).with_name("types.json"), {"families": {}})["families"].items() for x in ts}
     vocab = read_json(Path(__file__).with_name("vocabulary.json"), {"terms": []}).get("terms", [])
     rows = []
     for p in parts:
@@ -94,10 +97,10 @@ def main():
         kind = "cloth" if p.get("cloth") else ("rigid" if p.get("rigid") else ("skinned" if p.get("rigid") is False else "?"))
         terms = [x.lower() for x in [n.get("type")] + list(n.get("also") or []) +
                  [f.get("type") for f in n.get("features") or [] if isinstance(f, dict)] if x]
-        hay = " ".join(str(x) for x in (p["id"], n.get("name"), n.get("notes"), " ".join(terms), p.get("body_zone"),
+        hay = " ".join(str(x) for x in (p["id"], n.get("name"), n.get("notes"), " ".join(terms), FAMILY.get(n.get("type")), p.get("body_zone"),
                                         p.get("side"), p.get("layer"), p["mod"], p.get("mod_name"), p.get("author"),
                                         p.get("visual"), " ".join(p.get("items") or []), kind)).lower()
-        rows.append({"id": p["id"], "name": n.get("name"), "type": n.get("type"), "zone": p.get("body_zone"),
+        rows.append({"id": p["id"], "name": n.get("name"), "type": n.get("type"), "family": FAMILY.get(n.get("type")), "zone": p.get("body_zone"),
                      "side": p.get("side"), "layer": p.get("layer"), "tris": p["triangles"],
                      "size": " x ".join(f"{v:.0f}" for v in p["size_cm"]), "kind": kind,
                      "separable": bool(p.get("separable")), "group": p.get("group"),

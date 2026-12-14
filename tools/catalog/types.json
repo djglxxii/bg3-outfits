@@ -1,0 +1,35 @@
+{
+ "_comment": "The fixed list of part types for the catalogue, in families. names.json 'type' must be one of these (singular, lower case). 'aliases' maps other words to a listed type; tools/catalog/retype.py applies them and keeps the old word in the entry's 'also' so searches still find it. Add a type here before using it.",
+ "families": {
+  "garment": ["apron", "bikini", "bodice", "bodysuit", "bolero", "bra", "briefs", "camisole", "cape", "coat", "corset", "dress", "jacket", "jerkin", "legging", "loincloth", "mantle", "robe", "shirt", "shorts", "skirt", "stocking", "tabard", "top", "trousers", "tunic", "vest", "waistcoat"],
+  "garment part": ["collar", "cowl", "cuff", "flap", "halter", "hem", "lapel", "lining", "neckline", "panel", "peplum", "placket", "pocket", "sleeve", "tail", "waistband", "yoke"],
+  "headwear": ["brim", "cheek guard", "chin guard", "circlet", "crest", "crown", "eyepatch", "hair", "hat", "headband", "headdress", "helmet", "hood", "mask", "nose guard", "neck guard", "plume", "veil", "visor"],
+  "footwear": ["boot", "heel", "sandal", "shoe", "sole"],
+  "handwear": ["gauntlet", "glove"],
+  "neckwear": ["choker", "jabot", "neckerchief", "necktie", "scarf"],
+  "armour": ["bracer", "breastplate", "couter", "cuisse", "fauld", "gorget", "greave", "knee guard", "lame", "mail", "pad", "pauldron", "plate", "rerebrace", "rib", "sabaton", "scale", "tasset", "vambrace"],
+  "closure": ["bow", "buckle", "button", "clasp", "closure", "drawstring", "frog closure", "hook", "hook-and-eye", "knot", "lacing", "tie", "toggle"],
+  "strap and belt": ["armband", "band", "belt", "belt loop", "garter", "garter belt", "garter strap", "hanger", "harness", "keeper", "sash", "slider", "strap", "strap end", "tab"],
+  "hardware": ["boss", "chain", "d-ring", "fitting", "hinge", "link", "loop", "ring", "rivet", "spike", "stud", "weight"],
+  "jewellery": ["anklet", "bangle", "bead", "bead strand", "bell", "bracelet", "brooch", "charm", "coin", "crescent", "crystal", "disc", "earring", "finger ring", "finial", "gem", "hairpin", "medallion", "necklace", "pendant", "piercing", "pin", "plaque"],
+  "trim": ["aglet", "badge", "cord", "feather", "filigree", "fringe", "fur", "lace", "leaf", "ornament", "patch", "piping", "ribbon", "rope", "ruffle", "strip", "tassel", "trim", "vine"],
+  "wrap": ["bandage", "wrap"],
+  "creature": ["animal tail", "body skin", "bone", "claw", "ears", "fang", "fungus", "horn", "skull", "wing"],
+  "carried": ["holster", "knife", "pouch", "sheath", "tool"],
+  "other": ["cap", "piece"]
+ },
+ "aliases": {
+  "D-ring": "d-ring", "blouse": "shirt", "doublet": "jacket", "cardigan": "jacket", "capelet": "cape", "cloak": "cape",
+  "mermaid gown": "dress", "qipao": "dress", "breeches": "trousers", "fishnet": "stocking",
+  "panel skirt": "skirt", "pencil skirt": "skirt", "pleated skirt": "skirt", "wrap skirt": "skirt", "overskirt": "skirt", "petticoat": "skirt",
+  "bandeau": "top", "cup": "bra", "puff sleeve": "sleeve", "sleeve cap": "sleeve", "skirt panel": "panel", "pane": "panel", "insert": "panel",
+  "drape": "wrap", "plastron": "panel", "ruff": "collar", "bib": "collar", "stock": "necktie",
+  "bonnet": "hat", "wimple": "veil", "nasal": "nose guard", "topknot": "hair", "braid": "hair",
+  "shoelace": "lacing", "knee pad": "knee guard", "poleyn": "knee guard", "epaulette": "pauldron", "cuirass": "breastplate",
+  "padding": "pad", "roll": "pad", "Chinese knot": "knot", "prong": "buckle", "frame": "buckle",
+  "jewel": "gem", "drop": "pendant", "stem": "pendant", "frill": "ruffle", "leaf cards": "leaf", "rosette": "ornament", "scroll": "ornament",
+  "decal": "patch", "slashing": "ribbon", "skin": "body skin", "blade": "knife", "rod": "fitting", "bar": "fitting", "arch": "fitting",
+  "proxy": "piece", "fragment": "piece", "card": "piece", "cluster": "fur", "swags": "chain", "bandaged": "bandage"
+ },
+ "from_name": ["arm", "back", "bust", "chest", "feet", "fingers", "forearm", "front", "hand", "hip", "leg", "neck", "shin", "shoulder", "thigh", "torso", "waist", "edge", "end", "hole", "frame"]
+}

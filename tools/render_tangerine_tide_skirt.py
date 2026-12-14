@@ -1,0 +1,85 @@
+"""Clay review renders of the Tangerine Tide skirt (TT_Skirt) on HUM_F, worn and alone. Reads the workbench, never saves.
+
+  tools\\bin\\blender.cmd --background reference/game/workbench/tangerine-tide-copper-study.blend --python-exit-code 1
+      --python tools/render_tangerine_tide_skirt.py -- [out=projects/tangerine-tide-clothes/review/skirt16] [tee=1]
+
+Then: python outfit.py strip-metadata <out>.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[1]
+args = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a) if "--" in sys.argv else {}
+out = Path(args.get("out", "projects/tangerine-tide-clothes/review/skirt16"))
+out = out if out.is_absolute() else ROOT / out
+out.mkdir(parents=True, exist_ok=True)
+
+scene = bpy.context.scene
+body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+skirt = bpy.data.objects["TT_Skirt"]
+tee = bpy.data.objects.get("TT_Tee") if args.get("tee") == "1" else None
+shown = [o for o in (body, skirt, tee) if o]
+for o in scene.objects:
+    o.hide_render = o not in shown
+
+scene.render.engine = "BLENDER_WORKBENCH"
+sh = scene.display.shading
+sh.light, sh.color_type, sh.show_cavity, sh.show_shadows = "STUDIO", "MATERIAL", True, False
+sh.cavity_type = "BOTH"
+sh.show_backface_culling = False
+scene.display.render_aa = "8"
+scene.world = scene.world or bpy.data.worlds.new("Studio")
+scene.world.use_nodes = False
+scene.world.color = (.89, .87, .84)
+scene.view_settings.view_transform = "Standard"
+scene.render.image_settings.file_format = "PNG"
+scene.render.resolution_x, scene.render.resolution_y = 900, 1100
+
+
+def clay(o, rgb):
+    m = bpy.data.materials.new("clay_review")
+    m.diffuse_color = (*rgb, 1)
+    o.data.materials.clear()
+    o.data.materials.append(m)
+
+
+clay(skirt, (.81, .245, .063))
+clay(body, (.80, .66, .58))
+if tee:
+    clay(tee, (.90, .89, .86))
+
+cd = bpy.data.cameras.new("review")
+cd.type = "ORTHO"
+cam = bpy.data.objects.new("review", cd)
+scene.collection.objects.link(cam)
+scene.camera = cam
+centre = Vector((0.0, 0.01, 1.01 if not tee else 1.22))
+
+
+def shot(name, yaw, pitch=0.0, scale=0.55 if not tee else 0.85, at=centre):
+    d = Vector((math.sin(math.radians(yaw)) * math.cos(math.radians(pitch)),
+                math.cos(math.radians(yaw)) * math.cos(math.radians(pitch)),
+                math.sin(math.radians(pitch))))
+    cam.location = at + d * 3.0
+    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    cd.ortho_scale = scale
+    scene.render.filepath = str(out / f"{name}.png")
+    bpy.ops.render.render(write_still=True)
+
+
+# her front faces +y in Blender (the skirt scripts: y front)
+views = dict(front=0, three_quarter=40, left=90, back=180, right=270)
+for n, yaw in views.items():
+    shot(f"worn-{n}", yaw)
+shot("worn-below", 20, pitch=-55, scale=0.6)
+body.hide_render = True
+if tee:
+    tee.hide_render = True
+for n in ("front", "left", "back"):
+    shot(f"alone-{n}", views[n])
+shot("alone-below", 20, pitch=-55, scale=0.6)
+print("OUT rendered to", out)

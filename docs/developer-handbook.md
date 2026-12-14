@@ -11901,3 +11901,26 @@ Status: folded into AGENTS.md ("Intake: core components, then references the use
 2026-12-14 — [Tangerine Tide pouch test](../projects/tangerine-tide-pouch-test/review/audit.md). The user prefers to judge hand contact in game and accepts some clipping. A separate camp item preserves the study placement. Two zero tangents on the plain briefs swatch needed unit directions in the tangent plane. No directional detail there.
 
 2026-12-14 — [Copper skirt flat draft](../projects/tangerine-tide/pattern/turnaround/construction.md). Half returns put side seams in valleys. Check waist lengths after subtracting fold intake. A lining can pass at full hip and still be wider than the stitched pleat heads. Match the first 20 mm before releasing. No MD result yet.
+
+2026-12-14 — MD pleat test, Tangerine Tide. `pattern_api.ImportPatternJSON` hung again on an empty project (after
+`NewProject()`, no figure, a 4-piece pleat file with fold angles 360/0 at strength 100), dialog watcher running and
+no dialog seen; MD stopped answering `ping`. Second hang in two tries on a file of more than two pieces: treat the
+JSON fold route as unusable without a restart plan. Files: `reference/game/tangerine-tide/md/pleat-test/`.
+Then the user: "I thought the skirt was effectively built since we're using pop princess skirt with just wider
+pleats?" — the skirt's route is a re-run of `tools/create_pop_princess_skirt.py` with fewer pleats, not MD.
+Status: open.
+
+2026-12-14 — Tangerine Tide tee, copper redo. The user circled "bubbles" above the bust. Cause: our own reshaping in
+`tools/create_tangerine_tide_tee.py` (membrane, cleavage span, rounding, and the blend back to the Y2K shape), written
+12 December for the tucked tee; the shipped Y2K tee and the Pop Princess covered tee (same mesh, hem only) have none
+(raking close-up of `Y2K_Tee`, same tile). Three smoothing/blend tweaks failed. Fix: `--keep-y2k` keeps the shipped
+surface and only grows plumb rows below the cut hem, with a smoothed join; it also loosened the waist the reviewer
+wanted. Lesson: re-running one of our scripts is not the same as re-running a passed recipe; check what the script does
+to the passed mesh before using it. Status: open.
+
+### 2026-12-14: catalogue part types are a fixed list
+
+- **Area:** Tooling
+- **What:** free-text types drifted to 277 labels ("boot" and "boots", body areas used as types). They are now 196 types in 16 families in `tools/catalog/types.json`; `retype.py` maps aliases onto the list and keeps the old word in `also`; `names.py` reports any type not listed.
+- **Evidence:** [measured] 385 entries retyped, 9,517 parts, 0 types outside the list.
+- **Status:** nothing to fold: the rule is in the tool and its docstring (2026-12-14)

@@ -141,9 +141,13 @@ def rebuild(quiet=False):
     write_json(CATALOG / "parts_index.json", {"updated": time.strftime("%Y-%m-%d %H:%M"), "parts": parts_out})
     write_json(CATALOG / "_unmatched.json", {"updated": time.strftime("%Y-%m-%d %H:%M"),
                                              "names_without_a_part": unmatched_names, "parts_without_a_name": unnamed})
+    listed = {t for ts in read_json(VOCAB.with_name("types.json"), {"families": {}})["families"].values() for t in ts}
+    stray = sorted({str((p.get("names") or {}).get("type")) for p in parts_out
+                    if (p.get("names") or {}).get("name") and (p.get("names") or {}).get("type") not in listed})
     if not quiet:
         print(f"{len(parts_out)} parts in {len(groups)} shape groups; {len(unmatched_names)} names entries match no part; "
-              f"{len(unnamed)} parts unnamed")
+              f"{len(unnamed)} parts unnamed; {len(stray)} types not in types.json"
+              + (": " + ", ".join(stray) + " (run tools/catalog/retype.py)" if stray else ""))
     return parts_out
 
 

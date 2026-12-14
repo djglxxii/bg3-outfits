@@ -1,0 +1,83 @@
+{
+ "leg_skin_x_boot": {
+  "TT_BootUpper": 0,
+  "TT_BootSole": 0,
+  "TT_BootStrap": 0,
+  "TT_BootBuckle": 0,
+  "TT_BootZip": 0
+ },
+ "boot_top": 0.31,
+ "tris": {
+  "TT_BootUpper": 29332,
+  "TT_BootSole": 15992,
+  "TT_BootStrap": 8280,
+  "TT_BootBuckle": 480,
+  "TT_BootZip": 96
+ },
+ "total_tris": 54180,
+ "crossings_self": {
+  "TT_BootUpper": 0,
+  "TT_BootSole": 0,
+  "TT_BootStrap": 0,
+  "TT_BootBuckle": 0,
+  "TT_BootZip": 0
+ },
+ "crossings_pairs": {},
+ "gaps": {
+  "upper_leg_skin_mm": 9.77
+ },
+ "sole": {
+  "edge_sag_mm": 0.08,
+  "stations": 67,
+  "ring": 205,
+  "toe_past_cm": -0.93,
+  "heel_past_cm": 2.29,
+  "length_cm": 26.25,
+  "ball_cm": 10.05,
+  "height_mm": {
+   "y -0.08": 10.7,
+   "y +0.00": 35.7,
+   "y +0.08": 28.0,
+   "y +0.14": 11.0
+  }
+ },
+ "heel": {
+  "len_cm": 6.02,
+  "top_w_cm": 7.82,
+  "bottom_w_cm": 7.82,
+  "back_h_cm": 10.06,
+  "breast_h_cm": 6.88,
+  "stiletto_tip_mm": [
+   78.2,
+   60.2
+  ],
+  "tip_y": -0.0899
+ },
+ "upper": {
+  "spine": [
+   0.0951,
+   -0.0115
+  ],
+  "arc_r": 0.0806,
+  "arc_deg": 70.4,
+  "arc_rings": 39,
+  "foot_rings": 9,
+  "toe_rings": 15,
+  "rings": 95,
+  "arc_end_y": 0.0422
+ },
+ "strap": {
+  "z": 0.283,
+  "buckle_lift_mm": 0.0
+ },
+ "length": {
+  "shoe_y_mm": [
+   -127.4,
+   139.2
+  ],
+  "shoe_length_mm": 266.6,
+  "bare_foot_mm": 248
+ },
+ "calf": 0.55,
+ "lowest_z": -0.00343
+}

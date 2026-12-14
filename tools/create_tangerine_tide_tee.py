@@ -2,6 +2,11 @@
 
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\tangerine-tide.blend --python-exit-code 1
       --python tools/create_tangerine_tide_tee.py -- [--save | --copy=<blend>] [--report=<json>]
+      [--hem=<cm> --tuck=<cm> --press=<cm>,<cm> --hem-paint=<cm> --k-back=<pull> --bust-smooth=<passes> --cleav-deg=<a>,<b> --cleav-z=<z0>,<z1>,<z2>,<z3> --keep-y2k]
+
+2026-12-14 (copper redo), the user: untucked, "a slight gap between the skirt and the tee", skin showing. Run with the
+hem above the skirt's waistband and --press below the hem (nothing pressed onto the body); --tuck is then only a ring
+of the mesh between the hem and the painted band's top.
 
 Construction: projects/tangerine-tide/reference/pack/pieces.json v6 (tee_body, tee_sleeves; stations). Since 2026-12-11
 (the user) the V-neck band and the hem band are painted on the tee, like the stripes: the tee is one piece, TT_Tee, and
@@ -47,6 +52,11 @@ import toplib as tl  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
+# 2026-12-14, the user ("yes, make that change"): keep the shipped Y2K tee's surface where it exists, as the Pop Princess
+# covered tee did; only the rows grown below its cut hem are new, each column falling plumb from the cut and kept
+# 4 mm off the trunk's smoothed hull. No reshaping of the torso (membrane, cleavage span, rounding, underarm smoothing).
+KEEP_Y2K = "--keep-y2k" in ARGS
+JOIN_SMOOTH, JOIN_SIGMA = int(OPT.get("join-smooth", 300)), 0.03   # the join's smoothing: passes, band (m) [mine]
 REPORT = Path(OPT.get("report", "projects/tangerine-tide-clothes/review/tee-clay.json"))
 REPORT = REPORT if REPORT.is_absolute() else ROOT / REPORT
 MM = ml.MM
@@ -62,10 +72,10 @@ T_TEE = 2.0 * MM             # thickness [brief, pieces.json]
 PAINT_W = 20.0 * MM          # the painted neck band's width inside the neck edge [pieces.json neck_band]
 PAINT_V_CM = 143.5           # the painted band's lower point at the V [audit-sheet edge table]
 V_OPEN_CM0 = 146.94          # first guess at the V opening's point (pass 1's band inner mitre point) [coordinator]
-HEM_EDGE_CM = 115.9          # the tee's turned hem, its lowest point: tucked into the skirt's waistband (z 114.2-117.9) [coordinator, pass 3]
-TUCK_CM = 117.9              # the waistband's top: a ring of the mesh lies there; visible cloth ends there [coordinator]
-PRESS_CM = (118.5, 119.0)    # pressed onto the body below 118.5, free cloth above 119.0 [coordinator]
-HEM_PAINT_CM = 120.0         # the painted hem band's top: a ring of the mesh lies there [coordinator]
+HEM_EDGE_CM = float(OPT.get("hem", 115.9))          # the tee's turned hem, its lowest point: tucked into the skirt's waistband (z 114.2-117.9) [coordinator, pass 3]
+TUCK_CM = float(OPT.get("tuck", 117.9))              # the waistband's top: a ring of the mesh lies there; visible cloth ends there [coordinator]
+PRESS_CM = tuple(float(v) for v in OPT.get("press", "118.5,119.0").split(","))    # pressed onto the body below 118.5, free cloth above 119.0 [coordinator]
+HEM_PAINT_CM = float(OPT.get("hem-paint", 120.0))         # the painted hem band's top: a ring of the mesh lies there [coordinator]
 Y_JOIN = -0.010              # the V's arm joins the Y2K neckline 24 mm in front of the shoulder seam (y -0.034) [mine]
 SLEEVE_EXT = 25.0 * MM       # the sleeves carried on down the arm: Y2K's ends at 0.33 of shoulder-to-elbow, the source's at 0.42-0.44 [mine]
 SLV_GAP = 5.0 * MM           # the sleeve's least gap to the arm (the Y2K hem's: 5.4-7.2 mm) [mine]
@@ -78,12 +88,17 @@ Z_UH_TOP = 1.41              # the first guess's taut columns' top [mine]
 Z_FIELD = (1.34, 1.41)       # the first guess: Y2K rows fully on it below 1.34, the Y2K tee kept above 1.41 [mine]
 SIG_Z, SIG_DEG = 4 * MM, 2.0  # the hull's smoothing: 4 mm up and down, 2 deg round [mine]
 CLEAV_SPAN = 0.82            # the knit spans 82% of the cleavage's depth (it dips at most about 7 mm) [mine, pass 2]
-CLEAV_DEG, CLEAV_Z = (20.0, 35.0), (1.32, 1.34, 1.43, 1.45)   # within 20 deg of the front, between z 1.34 and 1.43 [mine]
+CLEAV_DEG = tuple(float(v) for v in OPT.get("cleav-deg", "20,35").split(","))
+CLEAV_Z = tuple(float(v) for v in OPT.get("cleav-z", "1.32,1.34,1.43,1.45").split(","))   # within 20 deg of the front, between z 1.34 and 1.43 [mine]
 ROUND_ITER, ROUND_SINK = 60, 1.5 * MM   # the bust's creases rounded: 60 passes, the cloth may sink 1.5 mm into its offset,
 ROUND_DEG, ROUND_Z = (50.0, 80.0), (1.27, 1.30)   # within 50 deg of the front (none past 80), above z 1.30 [mine, pass 2]
 MEM_ITER, MEM_LAMBDA = 3000, 0.5   # the membrane's relaxation [mine]
-K_BACK, K_DEG = 0.01, (60.0, 110.0)  # its pull in toward the body: none within 60 deg of the front (taut from the bust),
+K_BACK, K_DEG = float(OPT.get("k-back", 0.01)), (60.0, 110.0)  # its pull in toward the body: none within 60 deg of the front (taut from the bust),
                                      # 0.01 past 110 deg (it then follows hollows wider than about 15 mm: the waist) [mine]
+BUST_SMOOTH = int(OPT.get("bust-smooth", 0))   # 2026-12-14: smoothing passes over the upper bust after the hand-over
+BUST_SMOOTH_Z = (1.400, 1.415, 1.475, 1.500)   # its band: above the nipple outline (z 1.39), up to the shoulders [mine]
+BUST_SMOOTH_MAX = float(OPT.get("bust-smooth-max", 3.0)) * MM   # how far it may move the cloth either way [mine]
+BUST_SMOOTH_DEG = (50.0, 75.0)   # within 50 deg of the front (none past 75) [mine]
 MEM_TOP = (1.43, 1.48)       # the membrane fades out to the Y2K tee between these heights (shoulders, back neck) [mine]
 MEM_TOP_BACK = (1.505, 1.535)  # behind, it reaches up to the back neck edge (pass 3) [mine]
 MEM_BACK_DEG = (60.0, 120.0)   # front to back hand-over of that top, by angle from the front [mine]
@@ -296,15 +311,29 @@ def field(z, th):
 
 
 # the Y2K rows from the cut up to the bust: onto the line, fully below Z_FIELD[0], easing to the Y2K tee (spanned) at Z_FIELD[1]
-bz = (1 - ml.smoothstep_array(Z_FIELD[0], Z_FIELD[1], P[:, 2])) * TORSO
+bz = (1 - ml.smoothstep_array(Z_FIELD[0], Z_FIELD[1], P[:, 2])) * TORSO * (0.0 if KEEP_Y2K else 1.0)
 mv = np.where(bz > 1e-4)[0]
 thm, rm = polar(P[mv])
 rnew = rm + bz[mv] * (field(P[mv, 2], thm) - rm)
 dmv = (rnew - rm) / MM
-print(f"OUT rows onto the torso line: {len(mv)} vertices, move mm min {dmv.min():.1f} max {dmv.max():.1f}; "
-      f"largest at {P[mv[int(np.argmax(np.abs(dmv)))]].round(4).tolist()}")
+if len(mv):
+    print(f"OUT rows onto the torso line: {len(mv)} vertices, move mm min {dmv.min():.1f} max {dmv.max():.1f}; "
+          f"largest at {P[mv[int(np.argmax(np.abs(dmv)))]].round(4).tolist()}")
+else:
+    print("OUT rows onto the torso line: none (--keep-y2k)")
 P[mv] = from_polar(thm, rnew, P[mv, 2])
 profiles = [(lambda t=th_c[c]: (lambda q: field(q, np.full_like(np.asarray(q, float), t))))() for c in range(NC)]
+if KEEP_Y2K:
+    _, rb_ = polar(P[base])
+
+    def plumb(c):
+        def f(q):
+            q = np.asarray(q, float)
+            h = table_at(HSO, q, np.full_like(q, th_c[c]))
+            k = 4 * MM
+            return 0.5 * (rb_[c] + h + np.sqrt((rb_[c] - h) ** 2 + k * k))   # a smooth max: plumb, or on the hips
+        return f
+    profiles = [plumb(c) for c in range(NC)]
 # the new rows, one ring per step, columns plumb
 NEWR = np.zeros((NC, N_NEW + 1, 3))
 for c in range(NC):
@@ -508,6 +537,8 @@ top1 = MEM_TOP[1] + backness * (MEM_TOP_BACK[1] - MEM_TOP[1])
 wM = (torso_v * (1 - ml.smoothstep_array(0.0, 1.0, (zV - top0) / (top1 - top0)))
       * ml.smoothstep_array(MEM_ARM[0], MEM_ARM[1], d_slv) * (1 - ml.smoothstep_array(MEM_FLAT[0], MEM_FLAT[1], np.abs(NZ))))
 wM[BNDV & ~hem_ring] = 0.0
+if KEEP_Y2K:
+    wM[:] = 0.0
 Hc = np.maximum(hull_rs(zV, thV), hull_r(zV, thV) - 0.5 * MM) + OFF   # the smoothed line, never 0.5 mm inside the exact one
 # the skin's own radius on each ray out from the axis (the cleavage's depth, and the tuck below)
 SKR0 = np.zeros_like(RT)
@@ -561,6 +592,32 @@ for it in range(ROUND_ITER):
         r_ = np.maximum(r_ + wR * fac * dr, LB2)
 Mr = r_.copy()
 r_ = rV + wM * (Mr - rV)
+# 2026-12-14 (the user circled "bubbles" above the bust): the hand-over from the membrane to the Y2K tee leaves a swell
+# on the upper slope of each breast; smoothing passes there, after the blend, may move it at most BUST_SMOOTH_MAX either way
+if BUST_SMOOTH:
+    wB = (torso_v * (1 - ml.smoothstep_array(BUST_SMOOTH_DEG[0], BUST_SMOOTH_DEG[1], degV))
+          * ml.smoothstep_array(BUST_SMOOTH_Z[0], BUST_SMOOTH_Z[1], zV) * (1 - ml.smoothstep_array(BUST_SMOOTH_Z[2], BUST_SMOOTH_Z[3], zV)))
+    wB[BNDV] = 0.0
+    r0_ = r_.copy()
+    # plain Laplacian passes (Taubin keeps a swell this broad, about 3 cm: tried first, no visible change)
+    for it in range(BUST_SMOOTH):
+        X = from_polar(thV, r_, zV)
+        dr = ((nbr_mean(X) - X)[:, :2] * uV).sum(1)
+        r_ = np.clip(r_ + wB * 0.5 * dr, r0_ - BUST_SMOOTH_MAX, r0_ + BUST_SMOOTH_MAX)
+    print(f"OUT upper bust smoothed: {int((wB > 0).sum())} vertices, moved mm {(r_ - r0_).min() / MM:.2f} to {(r_ - r0_).max() / MM:.2f}")
+# --keep-y2k: the join between the Y2K tee's waist (curving in) and the new rows (plumb) leaves a line round the body;
+# plain smoothing in a band either side of the cut ring, never nearer the trunk than its smoothed hull + 2 mm
+if KEEP_Y2K:
+    zc = float(np.mean(P[base, 2]))
+    wJ = torso_v * np.exp(-0.5 * ((zV - zc) / JOIN_SIGMA) ** 2)
+    wJ[BNDV] = 0.0
+    lbJ = table_at(HSO, zV, thV) - 2 * MM
+    rJ0 = r_.copy()
+    for it in range(JOIN_SMOOTH):
+        X = from_polar(thV, r_, zV)
+        dr = ((nbr_mean(X) - X)[:, :2] * uV).sum(1)
+        r_ = np.maximum(r_ + wJ * 0.5 * dr, np.minimum(lbJ, rJ0))
+    print(f"OUT waist join (z {zc:.3f}) smoothed: moved mm {(r_ - rJ0).min() / MM:.2f} to {(r_ - rJ0).max() / MM:.2f}")
 # 3b. the tuck: below the skirt's waistband top the tee is pressed onto the body (outer face TUCK_OFF off the skin along
 # the radial line), easing into the free cloth above
 SKR = gauss(gauss(SKR0, 0, 1.0, False), 1, 1.0, True)
@@ -576,7 +633,7 @@ print(f"OUT membrane: {int((wM > 0).sum())} vertices, moved mm {mvd.min():.1f} t
 seamv = [v for v in range(nV) if 62 in vtagV[v] and vtagV[v] & {60, 61} and VL[v, 0] > 0]
 UA = VL[min(seamv, key=lambda v: VL[v, 2])]
 dua = np.minimum(np.linalg.norm(VL - UA, axis=1), np.linalg.norm(VL - UA * (-1, 1, 1), axis=1))
-wU = 1 - ml.smoothstep_array(0.03, UA_R, dua)
+wU = (1 - ml.smoothstep_array(0.03, UA_R, dua)) * (0.0 if KEEP_Y2K else 1.0)
 # and the band either side of the armhole seams below the shoulder (where the membrane hands over to the Y2K tee)
 seam_all = VL[[v for v in range(nV) if 62 in vtagV[v] and vtagV[v] & {60, 61}]]
 kdm = KDTree(len(seam_all))
@@ -584,7 +641,7 @@ for i, p_ in enumerate(seam_all):
     kdm.insert(p_, i)
 kdm.balance()
 d_seam = np.array([kdm.find(p_)[2] for p_ in VL])
-wU = np.maximum(wU, (1 - ml.smoothstep_array(ARMBAND[0], ARMBAND[1], d_seam)) * (1 - ml.smoothstep_array(1.44, 1.47, VL[:, 2])))
+wU = np.maximum(wU, (1 - ml.smoothstep_array(ARMBAND[0], ARMBAND[1], d_seam)) * (1 - ml.smoothstep_array(1.44, 1.47, VL[:, 2])) * (0.0 if KEEP_Y2K else 1.0))
 wU[BNDV] = 0.0
 X = VL.copy()
 moved_ua = 0.0
