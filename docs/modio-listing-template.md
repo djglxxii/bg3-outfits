@@ -57,6 +57,9 @@ This file has two parts:
   bullet is fixed text. It says the outfit needs neither and that the Tailor needs BG3 Script Extender, because
   "Requirements" promises no Script Extender. The Tailor is on Nexus, so it can't be a mod.io dependency; the
   Sock Hop page predates the bullet.
+- **Split pieces.** The costume bullet ends with a fixed sentence: pieces are also split into their own camp clothes
+  items where it can be done, and not every slot can be split (the user, 2026-12-14: "going forward we will break pieces
+  into the camp clothes slot for those players that want individual pieces").
 - **One costume.** Every listing's "Good to know" says, right after the slot bullet, that the outfit is made as a
   full costume and Underwear slot items are optional (fixed text; the user, 2026-12-05, after a Nexus comment asked
   for modular parts; `docs/garment-review.md` §1).
@@ -138,7 +141,7 @@ What the in-game Mod Manager shows, from `meta.lsx`. `bundle.json`'s `descriptio
 ### Good to know
 
 - {{SLOT_BULLET}}
-- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras. Where it can be done, pieces are also split into their own camp clothes items for players who want them on their own; not every slot can be split.
 - {{EXTRA_BULLETS}}
 - **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The {{MOD_TITLE}} needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes. If none of them is quite the colour you're after, my [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293) lets you mix your own and watch it on the outfit as you go. It needs BG3 Script Extender; the {{MOD_TITLE}} doesn't.
