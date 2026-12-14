@@ -389,236 +389,43 @@
    },
    "thickness_note": "1 mm jersey body, doubled to 2 mm over gusset. Inside jersey gusset facing captured in both elasticated leg edges, transverse seams enclosed front and rear."
   },
-  "mount": {
-   "what": "Local leather carrier",
-   "object": "Bridge at left front. 100 mm projected, 15 mm flat box anchor at each end, 70 mm projected clear span. Allow two 3 mm step-outs for loop backs, 106 mm developed before bend correction. Thread loops before stitching. Reinforce with 100 by 28 mm backing inside band.",
-   "item": "tangerine-tide-clothes",
-   "mesh": "TT_mount",
-   "evidence": "choice",
-   "evidence_note": "Proposed local mount centred vertically on band, angle toward wearer left.",
-   "route": {
-    "by": "with",
-    "from": "pouch"
-   },
-   "fit": "taut",
-   "held_by": [
-    {
-     "by": "stitch",
-     "to": "waist"
-    }
-   ],
-   "count": {
-    "bridges": 1,
-    "box_stitches": 2,
-    "backing_patches": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 2
-   },
-   "edge": "Skived, burnished ends",
-   "ends": [
-    "Medial end box stitched to waistband",
-    "Lateral end box stitched to waistband"
-   ],
-   "targets": {
-    "width_mm": 16,
-    "span_mm": 100,
-    "anchor_each_mm": 15,
-    "clear_span_mm": 70,
-    "centre_from_front_degrees": 48,
-    "developed_length_mm": 106,
-    "stand_off_mm": 3
-   }
-  },
-  "loops": {
-   "what": "Rear belt loops",
-   "object": "Two vertical leather loops behind bag. Wrap bridge with 18 by 4 mm clear passage.",
-   "item": "tangerine-tide-clothes",
-   "mesh": "TT_loops",
-   "evidence": "inferred",
-   "evidence_note": "Rear mounting hidden. 62 mm occupied in 70 mm span. The 18 mm clear opening starts 6 mm below reinforced edge. Allow 1.5 mm for bend and catch tops inside binding.",
-   "route": {
-    "by": "with",
-    "from": "pouch"
-   },
-   "fit": "taut",
-   "held_by": [
-    {
-     "by": "fold",
-     "to": "mount"
-    }
-   ],
-   "count": {
-    "loops": 2
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 1.5
-   },
-   "edge": "Turned ends caught to reinforced back",
-   "ends": [
-    "Upper ends caught under reinforced top binding of back extension, stitch 3 mm below edge",
-    "Lower ends box stitched onto back below bridge, 12 mm stitch land"
-   ],
-   "targets": {
-    "width_mm": 18,
-    "centres_mm": 44,
-    "passage_height_mm": 18,
-    "passage_depth_mm": 4
-   }
-  },
-  "pouch": {
-   "what": "Slim brown leather bag",
-   "object": "Rounded front, extended back and continuous side-bottom gusset. Align to left mount, hang close over pleats. Rear extends to band top behind loops.",
-   "item": "tangerine-tide-clothes",
-   "mesh": "TT_pouch",
-   "evidence": "seen",
-   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
-   "route": {
-    "by": "cut",
-    "kind": "Belts, straps and hardware",
-    "why_not_ours": "Released belts and garters lack the bag, rear loops and flap. Use the selected narrow refit of Dammon’s bag.",
-    "from": "Larian Dammon's Blacksmith Clothes HUM_F_CLT_Blacksmith_Pouch #01–04"
-   },
-   "fit": "hangs",
-   "held_by": [
-    {
-     "by": "stitch",
-     "to": "loops"
-    }
-   ],
-   "count": {
-    "bags": 1,
-    "panels": 2,
-    "gussets": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 2
-   },
-   "edge": "Bound mouth and welted side seams",
-   "ends": [],
-   "targets": {
-    "extent": "pouch",
-    "width_mm": 100,
-    "body_length_mm": 230,
-    "back_extension_mm": 25,
-    "gusset_mm": 16,
-    "corner_radius_mm": 18
-   },
-   "fit_note": "Hinge at carrier, upper back follows pelvis. Lower bag follows outer left thigh swing with limited outward rotation. Keep rings rigid with flap following bag, no free ring swing. Keep the accepted Study 03 placement and ring spacing. The test mesh is the placement reference."
-  },
-  "flap": {
-   "what": "Long leather flap",
-   "object": "Hinged across rear mouth, wraps over gusset then down face. Concealed snap 15 mm from bottom. Undo and lift flap with rings to access pocket.",
-   "item": "tangerine-tide-clothes",
-   "mesh": "TT_flap",
-   "evidence": "choice",
-   "evidence_note": "Long flap proposed to carry both rings while keeping mouth accessible.",
-   "route": {
-    "by": "with",
-    "from": "pouch"
-   },
-   "fit": "hangs",
-   "held_by": [
-    {
-     "by": "seam",
-     "to": "pouch"
-    },
-    {
-     "by": "fastener",
-     "to": "pouch"
-    }
-   ],
-   "count": {
-    "flaps": 1,
-    "snaps": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 2
-   },
-   "edge": "Burnished, stitched 3 mm inside perimeter",
-   "ends": [],
-   "targets": {
-    "width_mm": 96,
-    "face_length_mm": 225,
-    "top_bridge_mm": 16,
-    "snap_diameter_mm": 10
-   }
-  },
-  "keepers": {
-   "what": "Ring keepers",
-   "object": "One folded leather tab per ring, stitched through flap with backing. Top bar captured with 8 mm clear bore.",
-   "item": "tangerine-tide-clothes",
-   "mesh": "TT_keepers",
-   "evidence": "seen",
-   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
-   "route": {
-    "by": "with",
-    "from": "pouch"
-   },
-   "fit": "taut",
-   "held_by": [
-    {
-     "by": "stitch",
-     "to": "flap"
-    }
-   ],
-   "count": {
-    "tabs": 2
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 1.5
-   },
-   "edge": "Skived folded leather with burnished sides",
-   "ends": [
-    "Each front tail stitched above ring crown",
-    "Each return tail shares stitch box above crown"
-   ],
-   "targets": {
-    "width_mm": 18,
-    "bore_mm": 8,
-    "stitch_land_mm": 12
-   }
-  },
   "rings": {
-   "what": "Two silver metal rings",
-   "object": "Round section hoops hung vertically one above the other on flap centreline, rest flat against leather.",
+   "what": "Two flat metal rings at each hip, decorative",
+   "object": "Flat rings, 90 mm outside, band 6 mm wide and 2 mm deep, stacked two a side at about 55 deg from centre front, shaped to the hip.",
    "item": "tangerine-tide-clothes",
-   "mesh": "TT_rings",
-   "evidence": "seen",
-   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "mesh": "TT_Rings",
+   "evidence": "art choice",
+   "evidence_note": "The user, 2026-12-14: rings on the skirt both sides, no pouch, flat (\"thin I meant the width\"), enlarged (90 mm the most two stacked fit), \"decorative pieces, not functional\".",
    "route": {
-    "by": "cut",
-    "kind": "Belts, straps and hardware",
-    "why_not_ours": "Hello Owlie uses heart garter fittings. User selected Mizora’s circular hoop. Use hoop alone in leather keepers.",
-    "from": "Larian Mizora HUM_F_CLT_Mizora_Belt_A #20"
+    "by": "with",
+    "from": "skirt",
+    "note": "Decorative hardware made with the skirt by tools/create_tangerine_tide_rings.py (a flat torus and folded tabs, not cloth); no released outfit of ours has skirt rings."
    },
    "fit": "rigid",
    "held_by": [
     {
      "by": "fold",
-     "to": "keepers"
+     "to": "ring_tabs"
     }
    ],
    "count": {
-    "rings": 2
+    "rings": 4
    },
    "thickness": {
     "closed": true,
-    "mm": 6
+    "mm": 2
    },
-   "edge": "Continuous polished round section",
+   "edge": "Rounded flat band",
    "ends": [],
    "targets": {
-    "upper_centre": "upper_ring",
-    "lower_centre": "lower_ring",
-    "outside_diameter_mm": 74,
-    "inside_diameter_mm": 62,
-    "wire_mm": 6
+    "outside_diameter_mm": 90,
+    "band_mm": 6,
+    "depth_mm": 2,
+    "centres_cm": [
+     106,
+     96
+    ],
+    "angle_deg": 55
    }
   },
   "boot_shaft": {
@@ -825,6 +632,39 @@
     "stack_mm": 35,
     "lift_mm": 5
    }
+  },
+  "ring_tabs": {
+   "what": "Brown leather tab per ring",
+   "object": "A 12 mm strip folded round the ring's top bar and sewn flat to the skirt above it.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_RingTabs",
+   "evidence": "art choice",
+   "evidence_note": "The user: brown tabs.",
+   "route": {
+    "by": "with",
+    "from": "rings"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "skirt"
+    }
+   ],
+   "count": {
+    "tabs": 4
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 1
+   },
+   "edge": "Folded leather, cut edges",
+   "ends": [
+    "Both tails stitched flat to the skirt above the ring"
+   ],
+   "targets": {
+    "width_mm": 12
+   }
   }
  },
  "joins": [
@@ -919,105 +759,6 @@
    }
   },
   {
-   "over": "mount",
-   "under": "waist",
-   "where": "Through outer and reinforcement only, both ends",
-   "held": {
-    "by": "stitch",
-    "to": "waist"
-   }
-  },
-  {
-   "over": "loops",
-   "under": "mount",
-   "where": "Both loops encircle bridge between end stops",
-   "held": {
-    "by": "fold",
-    "to": "mount"
-   }
-  },
-  {
-   "over": "loops",
-   "under": "pouch",
-   "where": "Two reinforced rear attachment lines",
-   "held": {
-    "by": "stitch",
-    "to": "pouch"
-   }
-  },
-  {
-   "over": "pouch",
-   "under": "mount",
-   "where": "Back extension carried on bridge by paired loops",
-   "held": {
-    "by": "fold",
-    "to": "loops"
-   }
-  },
-  {
-   "over": "pouch",
-   "under": "waist",
-   "where": "Back extension against left front band, suspended via loops",
-   "held": {
-    "by": "fold",
-    "to": "loops"
-   }
-  },
-  {
-   "over": "pouch",
-   "under": "skirt",
-   "where": "Free over continuous pleats, suspended from carrier",
-   "held": {
-    "by": "fold",
-    "to": "loops"
-   }
-  },
-  {
-   "over": "flap",
-   "under": "pouch",
-   "where": "Hinge seam at back lip",
-   "held": {
-    "by": "seam",
-    "to": "pouch"
-   }
-  },
-  {
-   "over": "flap",
-   "under": "pouch",
-   "where": "Snap at lower front, opens upward with rings",
-   "held": {
-    "by": "fastener",
-    "to": "pouch"
-   }
-  },
-  {
-   "over": "keepers",
-   "under": "flap",
-   "where": "Backing boxes above each ring",
-   "held": {
-    "by": "stitch",
-    "to": "flap"
-   }
-  },
-  {
-   "over": "keepers",
-   "under": "rings",
-   "where": "Tab folds around each upper arc",
-   "held": {
-    "by": "fold",
-    "to": "rings"
-   }
-  },
-  {
-   "over": "rings",
-   "under": "flap",
-   "where": "Face contact only, hung from tabs",
-   "held": {
-    "by": "fold",
-    "to": "keepers"
-   }
-  },
-  {
    "over": "boot_tabs",
    "under": "boot_shaft",
    "where": "Both tails anchored outside each reinforced side seam below the free loop.",
@@ -1079,13 +820,22 @@
     "by": "tension",
     "to": "waist"
    }
+  },
+  {
+   "over": "ring_tabs",
+   "under": "skirt",
+   "where": "Each tab sewn flat to the outer pleat face above its ring",
+   "held": {
+    "by": "stitch",
+    "to": "skirt"
+   }
   }
  ],
  "opens": {
   "tangerine-tide-clothes": [
-   "Remove boots first. Leave pouch snapped and attached. Unhook right waistband and lower zipper fully.",
-   "Slide skirt, lining and pouch together down over hips and step out.",
-   "Slide separate stretch briefs down and step out. Pull jersey over head and free arms. When dressing tuck 50 mm before closing skirt."
+   "Unhook the right waistband and lower the concealed zip.",
+   "Slide the skirt and lining down over the hips and step out; the rings go with the skirt.",
+   "Slide the briefs down and step out. Pull the tee over the head and free the arms."
   ],
   "tangerine-tide-boots": [
    "Hold heel counter and slide heel up through throat, withdraw toes. Repeat on other foot. Use paired tabs to pull on."
@@ -1093,13 +843,13 @@
  },
  "open_questions": [],
  "not_built": [
-  "Hair and facial studies describe the wearer. No head item."
+  "Hair and facial studies describe the wearer. No head item.",
+  "Hip pouch (bag, flap, mount, loops, keepers): dropped 2026-12-14 by the user; the rings go on the skirt instead."
  ],
  "fit_checks": [
   "Check head through stretched V and arms through cuffs. Verify tuck in overhead reach and crouch.",
   "Measure dressed waist and hips. Verify opened band, zipper split and lining clear widest hip on removal. Confirm lining allows full stride.",
-  "Check the bag, both rigid rings and pleat edges against hands and thighs in human and elf idle, walk, run, sprint and sneak. Preserve both rings. Compare with Pouch Fit Test 01. The user accepts minor clipping at this placement.",
   "Check each shaft constriction against heel diagonal through insertion and calf after entry. Inspect ankle blend at full flex and ground contact through gait.",
-  "Check 18 mm above upper ring crown accommodates the folded keeper and 12 mm stitch land after bending. Keep rings below the waistband."
+  "Check the four rings and tabs against hands and thighs in human and elf idle, walk, run, sprint and sneak (tools/check_tangerine_tide_rings.py)."
  ]
 }

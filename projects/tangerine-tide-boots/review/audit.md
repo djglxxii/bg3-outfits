@@ -68,6 +68,13 @@ the strap, strap over the zip, the buckle's depth, the sole plate, the zip's len
 
 In game, 14 December (test 1.0.0.2 / boots 1.0.0.1), the user: "This looks good to me."
 
+## Test 02: real UVs and suede textures, 14 December
+
+No mesh change since 1.0.0.1, which the user passed in game ("This looks good to me"). `tools/export_tangerine_tide_boots_test.py
+--real` keeps the stage-5 UVs and the image-model suede maps with the painted wear the user approved (creases at the
+ankle and the front of the foot, rubbing at toe, heel and rim, the zip painted down the inner side to the welt). Export
+check: 0 fails. To judge in game: the suede, the wear and the zip.
+
 <!-- audited-meshes
-HUM_F.glb 12dd587401f63d2c3cc800724b46c6eb7aec797af7ff47c9867c0402117d69fb
+HUM_F.glb f927cdd9663f9a4fbd39ad63ecfc1a0eaaa5176ee3703f68e953942a30264388
 -->

@@ -60,3 +60,71 @@ The first untucked build (the script's torso reshaping on) had "bubbles" above t
 clung (fresh eyes); three tweaks to the reshaping failed; `--keep-y2k` removed both. Fresh eyes on this build: no
 faults. Could not judge: the dip between the breasts (the Y2K tee's own shape, passed in game), the garment's girths,
 raised arms, faceted shading on the back of the left sleeve and a small kink at the hem's side corners in close-up.
+
+## Rings on the skirt, 2026-12-14 (pouch dropped)
+
+The user dropped the hip pouch and asked for rings on the skirt, both sides, flat, enlarged, decorative only.
+Built by `tools/create_tangerine_tide_rings.py`: two 90 mm flat rings (6 x 2 mm band) a hip at 55 deg, each held by
+a 12 mm, 1 mm brown leather tab folded round its top bar (down past the bar, round it, back up onto itself) and
+sewn flat to the outer pleat face; the upper tab at the waistband seam. Rings and tabs carry the skirt's own weights
+per vertex. Shaped to a smoothed hip: middle about 3 mm off the skirt, edges up to about 15 mm where the ring spans
+the hip and pleat steps; the user: "keep them as they are, judge in game". Crossings: none with skirt, tee, body or
+each other. Movement (`tools/check_tangerine_tide_rings.py`, human and elf idle, walk, run, sprint, sneak): hands
+and forearms touch the rings in no frame; thigh contacts with the rings in sprint and sneak are no more than the
+skirt's own at that spot. Renders: `review/rings6/`.
+
+Fresh eyes (garment-reviewer, renders and hip measurements only): no faults. Could not judge, with answers:
+- Tab loop: it is closed; the tab doubles back behind the bar onto itself (built so, not visible in the close-ups).
+- Lower tab near a pleat fold would stop the pleat opening: the pleats are skinned, not simulated, and never open in
+  game; the user asked for the realistic look only, not working pleats (2026-12-14).
+- Hands at 55 deg: the movement check shows no hand contact in any loop.
+- Sitting: the lower ring lies on the thigh above the hem; to judge in game.
+
+## Rings widened to 14 mm; briefs weights; jersey smoothed (14 December)
+
+The user, after test 1.0.0.3: "The boots are perfect"; rings "more like the 2nd ring" (a broader band), chose "14mm" from
+`ring-band-options.png`; "the briefs are clipping through the skirt, and noticeably in the back while sneaking"; the tee
+"looks a little rougher than I would like".
+- Rings: band 14 x 2.5 mm (was 6 x 2), 90 mm across, same tabs and placement; 0 crossings with the skirt, tabs, tee and
+  body. UV: one texel of overlap between two neighbouring faces of a ring (plain steel), accepted.
+- Briefs: weights blended to the skirt's at the nearest point of its leather (`tools/skin_tangerine_tide_briefs.py`, full
+  within 8 mm, own beyond 30 mm; positions unchanged). `tools/check_tangerine_tide_briefs_motion.py`: idle, walk and run,
+  human and elf, from a crossing in nearly every frame to none; sneak from 130 of 134 frames (394 pairs most, 77% at the
+  back) to 88 (73 most); sprint about half the frames, at the front of the thigh. Wider blend (20/60 mm) no better; more
+  room inside the leather (4.5 mm) cut the sneak to 38 frames but put the briefs into the skin in 210 places at rest, so
+  not kept (three tries, the first kept). Sneak idle (crouched): the skirt folds into her lap there and crosses the
+  body itself.
+- Tee: jersey swatch tone contrast 0.4 of the swatch's, knit relief 0.010 mm per SD (was 1.0, 0.025) [mine].
+- Fresh eyes (rings14 renders): one fault, no opening: the user's decision stands (the concealed right zip and hook are
+  painted, "paint the zip"). Could not judge: ring flatness (the rings are curved to the hip, the user: "keep them as they
+  are, judge in game"), tab turn-back (each tab folds behind its bar, as built), hands (the motion check: no contact in
+  any loop), sitting (in game).
+
+## Rings at 70 degrees; the braided belt (14 December)
+
+- Rings moved from 55 to 70 degrees from the front (the user: "move the rings more to the side"; "keep 70"). Motion check
+  (`tools/check_tangerine_tide_rings.py` on a copy): hands touch a ring in 2 of 30 human walk frames, none in any other
+  loop, human or elf (at 55: none); thighs reach a ring in the sprint and sneak where they already pass the skirt. 65
+  degrees: a tab into the pleats at rest. Fresh eyes (rings70): no opening (the user's painted right zip stands; at 70
+  degrees the zip is about 20 degrees behind the rings); fingers over the rings in the clay A-pose (the game's loops:
+  the 2 walk frames above). The user chose 70.
+- Belt (the user: "add the belt with code-drawn braid"): `tools/create_tangerine_tide_belt.py`, a copy of the Aerobics
+  belt recipe (passed in game). Design: a 22 mm braided leather belt on the 31 mm waistband, a frame buckle at the centre
+  front with the end passing over its centre bar, five 10 mm belt loops sewn to the band (+-0.24 and +-0.62 of the half
+  length from the front, and the centre back). Fit: 0.8 mm off the band (taut on its convex hull, pushed out where the
+  band bulges); weights the skirt's own at each vertex, so it moves with the band. Construction: belt 2.5 mm thick,
+  rounded section; buckle frame 2 mm, 0.5 mm off the belt; loops 2 mm, wrapping the belt, ends tucked to the band.
+  0 crossings with the skirt, tee, rings, tabs, body and each other. Braid drawn in the texture (strands at +-45
+  degrees, 5 mm pitch, 0.35 mm relief), tan Leather_Secondary; loops Leather_Primary; buckle Metal_Primary.
+- Fresh eyes on the belt: running when the user asked for the build ("go ahead, build and install for in-game test");
+  its findings go to the user before any change.
+
+## The buckle made to fasten (14 December)
+
+Fresh eyes on the belt (belt1): the buckle read as a solid plate (my texture painted the belt's end steel) and nothing
+held it shut (no prong, no free end). The user: "fix both if minor". Now: a centre bar across the frame, a prong lying
+on the belt's end, the end (1 mm leather, braided) running from under the left bar out past the frame to a pointed tip
+48 mm from the centre, held by a 10 mm keeper 28 mm from the centre; the frame raised over the end. 0 crossings, the
+buckle's own parts included (0.3 mm gaps where the centre bar and prong meet the frame). The end is textured as braid.
+Fresh eyes on this (belt2): running when the user asked for the build ("go ahead, build and install for in-game
+test"); its findings go to the user before any change.

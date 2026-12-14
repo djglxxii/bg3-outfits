@@ -22,7 +22,8 @@ scene = bpy.context.scene
 body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
 skirt = bpy.data.objects["TT_Skirt"]
 tee = bpy.data.objects.get("TT_Tee") if args.get("tee") == "1" else None
-shown = [o for o in (body, skirt, tee) if o]
+rings = [bpy.data.objects[n] for n in ("TT_Rings", "TT_RingTabs", "TT_Belt", "TT_Buckle", "TT_BeltLoops") if n in bpy.data.objects]
+shown = [o for o in (body, skirt, tee, *rings) if o]
 for o in scene.objects:
     o.hide_render = o not in shown
 
@@ -48,6 +49,8 @@ def clay(o, rgb):
 
 
 clay(skirt, (.81, .245, .063))
+for o in rings:
+    clay(o, (.75, .75, .76) if o.name in ("TT_Rings", "TT_Buckle") else (.25, .13, .06) if o.name == "TT_RingTabs" else (.42, .28, .15))
 clay(body, (.80, .66, .58))
 if tee:
     clay(tee, (.90, .89, .86))
@@ -82,4 +85,8 @@ if tee:
 for n in ("front", "left", "back"):
     shot(f"alone-{n}", views[n])
 shot("alone-below", 20, pitch=-55, scale=0.6)
+if rings:
+    body.hide_render = False
+    for n_, yaw_ in (("rings-left", 50), ("rings-right", -50)):
+        shot(n_, yaw_, scale=0.32, at=Vector((0.0, 0.01, 1.01)))
 print("OUT rendered to", out)

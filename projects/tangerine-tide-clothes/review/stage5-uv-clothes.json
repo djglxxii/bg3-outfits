@@ -1,0 +1,190 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "metal": 0.6,
+  "inner": 0.4,
+  "badge": 1.9
+ },
+ "pieces": {
+  "TT_Tee": {
+   "still_not_discs": 0,
+   "seam_edges": 1577,
+   "islands": 12,
+   "smart_faces": 0
+  },
+  "TT_Skirt": {
+   "still_not_discs": 0,
+   "seam_edges": 723,
+   "islands": 17,
+   "smart_faces": 0
+  },
+  "Study_Briefs": {
+   "still_not_discs": 0,
+   "seam_edges": 585,
+   "reunwrapped_angle_based": 1659,
+   "uneven_islands": [
+    {
+     "faces": 1963,
+     "group": "inner",
+     "min": 0.32,
+     "max": 8.11,
+     "area_share_off_0_8_to_1_25": 0.182,
+     "off_faces_centre_mm": [
+      -33,
+      -61,
+      1050
+     ]
+    },
+    {
+     "faces": 2,
+     "group": "inner",
+     "min": 0.79,
+     "max": 2.06,
+     "area_share_off_0_8_to_1_25": 1.0,
+     "off_faces_centre_mm": [
+      -98,
+      -66,
+      1124
+     ]
+    },
+    {
+     "faces": 168,
+     "group": "inner",
+     "min": 0.94,
+     "max": 1.79,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      -123,
+      75,
+      1116
+     ]
+    },
+    {
+     "faces": 51,
+     "group": "inner",
+     "min": 0.9,
+     "max": 8.04,
+     "area_share_off_0_8_to_1_25": 0.006,
+     "off_faces_centre_mm": [
+      -158,
+      4,
+      1074
+     ]
+    }
+   ],
+   "islands": 86,
+   "smart_faces": 0
+  },
+  "TT_Rings": {
+   "still_not_discs": 0,
+   "seam_edges": 752,
+   "islands": 8,
+   "smart_faces": 0
+  },
+  "TT_RingTabs": {
+   "still_not_discs": 0,
+   "seam_edges": 1376,
+   "islands": 24,
+   "smart_faces": 0
+  },
+  "TT_Belt": {
+   "still_not_discs": 0,
+   "seam_edges": 96,
+   "islands": 2,
+   "smart_faces": 0
+  },
+  "TT_Buckle": {
+   "still_not_discs": 1,
+   "seam_edges": 96,
+   "islands": 18,
+   "smart_faces": 160
+  },
+  "TT_BeltLoops": {
+   "still_not_discs": 0,
+   "seam_edges": 482,
+   "islands": 18,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 7199.9,
+   "texels_per_m": 3708,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "inner": {
+   "area_cm2": 7015.1,
+   "texels_per_m": 1483,
+   "face_density_p5": 0.91,
+   "face_density_p95": 1.08
+  },
+  "metal": {
+   "area_cm2": 326.7,
+   "texels_per_m": 2225,
+   "face_density_p5": 0.92,
+   "face_density_p95": 1.09
+  }
+ },
+ "fill_percent": 69.2,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "Study_Briefs",
+   "group": "inner",
+   "faces": 1963,
+   "centre_mm": [
+    1,
+    -79,
+    1059
+   ],
+   "min": 0.32,
+   "max": 8.11
+  },
+  {
+   "piece": "Study_Briefs",
+   "group": "inner",
+   "faces": 2,
+   "centre_mm": [
+    -98,
+    -66,
+    1124
+   ],
+   "min": 0.79,
+   "max": 2.06
+  },
+  {
+   "piece": "Study_Briefs",
+   "group": "inner",
+   "faces": 168,
+   "centre_mm": [
+    -137,
+    60,
+    1100
+   ],
+   "min": 0.94,
+   "max": 1.79
+  },
+  {
+   "piece": "Study_Briefs",
+   "group": "inner",
+   "faces": 51,
+   "centre_mm": [
+    -134,
+    -52,
+    1069
+   ],
+   "min": 0.9,
+   "max": 8.04
+  }
+ ]
+}

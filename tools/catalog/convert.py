@@ -78,7 +78,8 @@ def _matrix(el):
     return _floats(el).reshape(4, 4) if el is not None else np.eye(4)
 
 
-def parse_dae(path: Path) -> list[dict]:
+def parse_dae(path: Path, full=False) -> list[dict]:
+    """full=True adds what pull.py needs to rebuild a mesh: every UV set, the colour map and all skin weights."""
     root = ET.parse(path).getroot()
     geoms = {g.get("id"): g for g in root.iter(NS + "geometry")}
     ctrls = {c.get("id"): c for c in root.iter(NS + "controller")}
@@ -103,11 +104,11 @@ def parse_dae(path: Path) -> list[dict]:
             geom = geoms[skin.get("source").lstrip("#")]
         else:
             geom = geoms[ig.get("url").lstrip("#")]
-        meshes.append(_mesh(geom, skin, world, node.get("name")))
+        meshes.append(_mesh(geom, skin, world, node.get("name"), full))
     return meshes
 
 
-def _mesh(geom, skin, world, node_name) -> dict:
+def _mesh(geom, skin, world, node_name, full=False) -> dict:
     mesh = geom.find(NS + "mesh")
     sources = {s.get("id"): s for s in mesh.findall(NS + "source")}
 
@@ -124,6 +125,8 @@ def _mesh(geom, skin, world, node_name) -> dict:
         for e in tq:
             extras.setdefault(e.tag, []).append(e.text)
     tri_parts, nrm_parts, uv_parts, col_parts = [], [], [], []
+    uv_all = {}
+    skin_full = None
     uv_sets, colour_sets = 0, 0
     colours = None
     for tri in mesh.findall(NS + "triangles") + mesh.findall(NS + "polylist"):
@@ -143,6 +146,8 @@ def _mesh(geom, skin, world, node_name) -> dict:
                 tri_parts.append(idx[:, off].reshape(-1, 3))
             elif sem == "NORMAL":
                 nrm_parts.append(src_array(i.get("source"))[idx[:, off], :3])
+        for n_, tx in enumerate(tex):
+            uv_all.setdefault(n_, []).append(src_array(tx.get("source"))[idx[:, int(tx.get("offset"))], :2])
         if tex:
             uv_parts.append(src_array(tex[0].get("source"))[idx[:, int(tex[0].get("offset"))], :2])
         if cols:
@@ -179,6 +184,7 @@ def _mesh(geom, skin, world, node_name) -> dict:
         has = vcount > 0
         dom_bone[has] = j[order][first[has]]
         joint_names = names
+        skin_full = (owner[nz].astype(np.int32), j[nz].astype(np.int32), w[nz].astype(np.float32))
         infl_hist = {str(k): int((infl == k).sum()) for k in range(0, int(infl.max()) + 1)} if len(infl) else {}
     M = world @ bind
     P = np.c_[positions, np.ones(len(positions))] @ M.T
@@ -193,7 +199,15 @@ def _mesh(geom, skin, world, node_name) -> dict:
     corner_normals, corner_uv0, corner_col = (None if a is None else a.reshape(len(tris), 3, -1)[:, WIND].reshape(len(a), -1)
                                               for a in (corner_normals, corner_uv0, corner_col))
     colour = colour_summary(corner_col)
+    more = {}
+    if full:
+        sets = [np.concatenate(uv_all[n_]) for n_ in sorted(uv_all)]
+        more = {"corner_uvs": [s.reshape(len(tris), 3, -1)[:, WIND].reshape(len(s), -1).astype(np.float32) for s in sets
+                               if len(s) == len(tris) * 3],
+                "corner_rgb": None if corner_col is None else corner_col.astype(np.float32),
+                "skin": skin_full}
     return {
+        **more,
         "name": geom.get("name") or node_name,
         "node": node_name,
         "export_order": int(extras["ExportOrder"][0]) if "ExportOrder" in extras else None,

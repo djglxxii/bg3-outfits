@@ -1,0 +1,232 @@
+{
+ "off": [],
+ "welt_stitch_texels": 283322,
+ "zip_texels": 46641,
+ "wear": {
+  "relief": {
+   "views": {
+    "boot_front": {
+     "pixels": 187566,
+     "kept": 0.977,
+     "texels_seen": 1147137,
+     "pos_err_mm_p50_90": [
+      0.17,
+      0.33
+     ],
+     "log_p5_50_95": [
+      -0.179,
+      0.004,
+      0.134
+     ]
+    },
+    "boot_back": {
+     "pixels": 140004,
+     "kept": 0.971,
+     "texels_seen": 669007,
+     "pos_err_mm_p50_90": [
+      0.16,
+      0.28
+     ],
+     "log_p5_50_95": [
+      -0.124,
+      -0.0,
+      0.12
+     ]
+    },
+    "boot_outer": {
+     "pixels": 277172,
+     "kept": 0.98,
+     "texels_seen": 1273840,
+     "pos_err_mm_p50_90": [
+      0.15,
+      0.21
+     ],
+     "log_p5_50_95": [
+      -0.171,
+      0.006,
+      0.139
+     ]
+    },
+    "boot_inner": {
+     "pixels": 276964,
+     "kept": 0.982,
+     "texels_seen": 1270428,
+     "pos_err_mm_p50_90": [
+      0.15,
+      0.21
+     ],
+     "log_p5_50_95": [
+      -0.154,
+      0.004,
+      0.127
+     ]
+    }
+   },
+   "agreement": {
+    "boot_front~boot_outer": {
+     "texels": 91758,
+     "r": -0.305
+    },
+    "boot_front~boot_inner": {
+     "texels": 96092,
+     "r": 0.144
+    },
+    "boot_back~boot_outer": {
+     "texels": 96109,
+     "r": -0.119
+    },
+    "boot_back~boot_inner": {
+     "texels": 80192,
+     "r": 0.322
+    }
+   },
+   "unseen": 393267,
+   "of": 3789936,
+   "mm_per_log": 6.807,
+   "height_p5_50_95_mm": [
+    -0.787,
+    0.057,
+    0.721
+   ]
+  },
+  "tone": {
+   "views": {
+    "boot_front": {
+     "pixels": 184805,
+     "kept": 0.973,
+     "texels_seen": 1147132,
+     "pos_err_mm_p50_90": [
+      0.17,
+      0.33
+     ],
+     "log_p5_50_95": [
+      -0.173,
+      -0.003,
+      0.175
+     ],
+     "segments": {
+      "tones": 18,
+      "offsets_p5_95": [
+       -0.235,
+       0.149
+      ]
+     }
+    },
+    "boot_back": {
+     "pixels": 138525,
+     "kept": 0.969,
+     "texels_seen": 669007,
+     "pos_err_mm_p50_90": [
+      0.16,
+      0.28
+     ],
+     "log_p5_50_95": [
+      -0.146,
+      0.003,
+      0.134
+     ],
+     "segments": {
+      "tones": 16,
+      "offsets_p5_95": [
+       -0.133,
+       0.109
+      ]
+     }
+    },
+    "boot_outer": {
+     "pixels": 275586,
+     "kept": 0.979,
+     "texels_seen": 1273750,
+     "pos_err_mm_p50_90": [
+      0.15,
+      0.21
+     ],
+     "log_p5_50_95": [
+      -0.161,
+      0.0,
+      0.151
+     ],
+     "segments": {
+      "tones": 16,
+      "offsets_p5_95": [
+       -0.181,
+       0.156
+      ]
+     }
+    },
+    "boot_inner": {
+     "pixels": 273000,
+     "kept": 0.967,
+     "texels_seen": 1264836,
+     "pos_err_mm_p50_90": [
+      0.15,
+      0.21
+     ],
+     "log_p5_50_95": [
+      -0.137,
+      0.0,
+      0.145
+     ],
+     "segments": {
+      "tones": 19,
+      "offsets_p5_95": [
+       -0.18,
+       0.254
+      ]
+     }
+    }
+   },
+   "agreement": {
+    "boot_front~boot_outer": {
+     "texels": 91757,
+     "r": 0.095
+    },
+    "boot_front~boot_inner": {
+     "texels": 95518,
+     "r": -0.047
+    },
+    "boot_back~boot_outer": {
+     "texels": 96109,
+     "r": -0.032
+    },
+    "boot_back~boot_inner": {
+     "texels": 79302,
+     "r": 0.329
+    }
+   },
+   "unseen": 398766,
+   "of": 3789936,
+   "tone_factor_p1_5_50_95_99": [
+    0.922,
+    0.949,
+    1.0,
+    1.05,
+    1.05
+   ]
+  }
+ },
+ "nm_tilt_deg": {
+  "TT_BootUpper": 6.32,
+  "TT_BootSole": 1.24,
+  "TT_BootStrap": 5.01,
+  "TT_BootBuckle": 0.0,
+  "TT_BootZip": 0.0
+ },
+ "colours_linear": {
+  "Leather_Primary": [
+   0.2453,
+   0.1011,
+   0.0344
+  ],
+  "Leather_Secondary": [
+   0.0441,
+   0.0205,
+   0.0103
+  ],
+  "Metal_Primary": [
+   0.7101,
+   0.6575,
+   0.5749
+  ]
+ }
+}

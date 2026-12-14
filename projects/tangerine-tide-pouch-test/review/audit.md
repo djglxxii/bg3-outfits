@@ -53,6 +53,35 @@ armpit. Fold pairs at the underarm as the Pop Princess covered tee. To judge in 
 
 In game, 14 December (test 1.0.0.2 / boots 1.0.0.1), the user: "This looks good to me."
 
+## Test 03: rings on the skirt, real UVs and painted textures, 14 December
+
+The pouch is dropped and the rings and tabs are on the skirt (reviewed in
+[the clothes review](../../tangerine-tide-clothes/review/audit.md), "Rings on the skirt"). `tools/export_tangerine_tide_test.py
+--real` keeps the stage-5 UVs and copies the clothes item's image-model textures with the painted wear the user approved
+("apply the skirt wear, then do the boots and tee"). One mesh change since test 02: the briefs were laid back under the
+16-pleat skirt (`tools/fit_tangerine_tide_briefs_under.py`): they crossed its leather in 692 triangle pairs at the hips,
+showing as orange patches in the textured close-up. Now 2.5 mm inside the leather and 1.2 mm off the skin, moved at most
+6.3 mm, 0 crossings with the leather or the body; they still pass the skirt's lining, which is hidden under the leather.
+Design, fit and construction of the briefs are otherwise unchanged (hidden under the skirt; no fresh-eyes review alone, as
+before). Export check: the briefs keep Larian's UV layout, 5 faces of which collapse in UV space (hidden; as the
+Harlequin coat's Larian layout). To judge in game: the textures and wear, and the briefs never showing through.
+
+## Test 04: 14 mm rings, briefs weights, smoother tee, 14 December
+
+From the user's notes on test 03 ("The boots are perfect"): rings widened to a 14 mm band, the briefs given the skirt's
+weights where they lie under it, the tee's jersey smoothed. Garment review, motion numbers and fresh eyes in
+[the clothes review](../../tangerine-tide-clothes/review/audit.md), "Rings widened to 14 mm; briefs weights; jersey
+smoothed". To judge in game: the briefs in the sneak and sprint (fewer crossings, not none), the rings, the tee.
+
+## Test 05: rings at 70 degrees and the braided belt, 14 December
+
+Garment review in [the clothes review](../../tangerine-tide-clothes/review/audit.md), "Rings at 70 degrees; the braided
+belt". To judge in game: the belt and its braid, the rings at the side against the hands in the walk.
+
+## Test 06: the buckle made to fasten, 14 December
+
+See [the clothes review](../../tangerine-tide-clothes/review/audit.md), "The buckle made to fasten".
+
 <!-- audited-meshes
-HUM_F.glb 5120f1856bf1e85311b8e5d563d3de1722c59c0c35bc5c0a50f0ea06ac93b89c
+HUM_F.glb 1ea1a3c73205dd2ae1938f037c7a87856d882adbc4227cef303362457b61fd65
 -->

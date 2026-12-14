@@ -1,0 +1,257 @@
+{
+ "off": [],
+ "tee": {
+  "blue_texels": 1984816,
+  "neck_fold_pts": 470,
+  "cuff_fold_pts": 528,
+  "hem_fold_pts": 832
+ },
+ "zip": {
+  "texels": 88069,
+  "side": "her right (-X)",
+  "length_mm": 150
+ },
+ "wear": {
+  "folder": "C:\\src\\Outfits\\reference\\game\\tangerine-tide\\refpack\\wear-skirt",
+  "relief": {
+   "views": {
+    "skirt_front": {
+     "pixels": 447528,
+     "kept": 0.975,
+     "texels_seen": 1085277,
+     "pos_err_mm_p50_90": [
+      0.18,
+      0.27
+     ],
+     "log_p5_50_95": [
+      -0.106,
+      0.0,
+      0.099
+     ]
+    },
+    "skirt_back": {
+     "pixels": 566970,
+     "kept": 0.992,
+     "texels_seen": 1485969,
+     "pos_err_mm_p50_90": [
+      0.19,
+      0.3
+     ],
+     "log_p5_50_95": [
+      -0.097,
+      0.0,
+      0.08
+     ]
+    }
+   },
+   "agreement": {},
+   "unseen": 1598377,
+   "of": 4169623,
+   "depth_p95_mm": 0.6,
+   "mm_per_log": 7.037,
+   "height_p5_50_95_mm": [
+    -0.5,
+    0.004,
+    0.445
+   ]
+  },
+  "tone": {
+   "views": {
+    "skirt_front": {
+     "pixels": 444484,
+     "kept": 0.973,
+     "texels_seen": 1084142,
+     "pos_err_mm_p50_90": [
+      0.18,
+      0.27
+     ],
+     "log_p5_50_95": [
+      -0.084,
+      -0.002,
+      0.122
+     ],
+     "segments": {
+      "tones": 26,
+      "offsets_p5_95": [
+       -0.248,
+       0.153
+      ]
+     }
+    },
+    "skirt_back": {
+     "pixels": 563978,
+     "kept": 0.991,
+     "texels_seen": 1485059,
+     "pos_err_mm_p50_90": [
+      0.19,
+      0.3
+     ],
+     "log_p5_50_95": [
+      -0.071,
+      -0.002,
+      0.085
+     ],
+     "segments": {
+      "tones": 27,
+      "offsets_p5_95": [
+       -0.239,
+       0.083
+      ]
+     }
+    }
+   },
+   "agreement": {},
+   "unseen": 1600422,
+   "of": 4169623,
+   "tone_factor_p1_5_50_95_99": [
+    0.96,
+    0.976,
+    1.0,
+    1.023,
+    1.04
+   ]
+  }
+ },
+ "wear_tee": {
+  "crease": {
+   "views": {
+    "tee_front": {
+     "pixels": 624360,
+     "kept": 0.991,
+     "texels_seen": 1864435,
+     "pos_err_mm_p50_90": [
+      0.2,
+      0.33
+     ],
+     "log_p5_50_95": [
+      -0.103,
+      0.007,
+      0.064
+     ]
+    },
+    "tee_back": {
+     "pixels": 657689,
+     "kept": 0.992,
+     "texels_seen": 1734571,
+     "pos_err_mm_p50_90": [
+      0.18,
+      0.27
+     ],
+     "log_p5_50_95": [
+      -0.086,
+      0.007,
+      0.061
+     ]
+    }
+   },
+   "agreement": {},
+   "unseen": 1251967,
+   "of": 4850973,
+   "crease_factor_p1_5_50_95_99": [
+    0.86,
+    0.918,
+    1.0,
+    1.05,
+    1.05
+   ]
+  },
+  "tone": {
+   "views": {
+    "tee_front": {
+     "pixels": 611713,
+     "kept": 0.96,
+     "texels_seen": 1817595,
+     "pos_err_mm_p50_90": [
+      0.2,
+      0.33
+     ],
+     "log_p5_50_95": [
+      -0.099,
+      0.003,
+      0.101
+     ],
+     "segments": {
+      "tones": 55,
+      "offsets_p5_95": [
+       -0.348,
+       0.053
+      ]
+     }
+    },
+    "tee_back": {
+     "pixels": 644823,
+     "kept": 0.962,
+     "texels_seen": 1699702,
+     "pos_err_mm_p50_90": [
+      0.18,
+      0.27
+     ],
+     "log_p5_50_95": [
+      -0.079,
+      0.001,
+      0.079
+     ],
+     "segments": {
+      "tones": 50,
+      "offsets_p5_95": [
+       -0.473,
+       0.002
+      ]
+     }
+    }
+   },
+   "agreement": {},
+   "unseen": 1333676,
+   "of": 4850973,
+   "tone_factor_p1_5_50_95_99": [
+    0.942,
+    0.974,
+    1.0,
+    1.023,
+    1.04
+   ]
+  }
+ },
+ "nm_tilt_deg": {
+  "TT_Tee": 1.43,
+  "TT_Skirt": 5.74,
+  "Study_Briefs": 0.59,
+  "TT_Rings": 0.0,
+  "TT_RingTabs": 5.61,
+  "TT_Belt": 15.53,
+  "TT_Buckle": 9.2,
+  "TT_BeltLoops": 6.06
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.9153,
+   0.8977,
+   0.863
+  ],
+  "Cloth_Tertiary": [
+   0.0174,
+   0.0581,
+   0.4238
+  ],
+  "Cloth_Secondary": [
+   0.8924,
+   0.1624,
+   0.0207
+  ],
+  "Leather_Primary": [
+   0.1838,
+   0.0723,
+   0.0282
+  ],
+  "Leather_Secondary": [
+   0.4403,
+   0.2165,
+   0.074
+  ],
+  "Metal_Primary": [
+   0.7781,
+   0.7781,
+   0.8134
+  ]
+ }
+}

@@ -21,20 +21,28 @@ import exportlib as xl
 import meshlib as ml
 
 project = root/'projects/tangerine-tide-pouch-test'
+# --real (2026-12-14): keep the stage-5 UVs (tools/uv_tangerine_tide.py) and copy the clothes item's textured maps and
+# material.json (tools/texture_tangerine_tide_clothes.py) into the test item, in place of the test swatches
+REAL = '--real' in sys.argv
+if REAL:
+    import shutil
+    src_art = root/'projects/tangerine-tide-clothes/art'
+    for f in ('BM.png', 'NM.png', 'PM.png', 'MSK.png'):
+        shutil.copyfile(src_art/'textures'/f, project/'art/textures'/f)
+    shutil.copyfile(src_art/'material.json', project/'art/material.json')
 module = json.loads((project/'outfit.json').read_bytes())['module']
 rig = bpy.data.objects['HUM_F_NKD_Body_A_Mesh'].find_armature()
 mat = bpy.data.materials.new('FitCheck')
 parts = []
 # Temporary swatch coordinates only. Keep every position and bone influence.
-for i, key in enumerate(['Tee', 'Skirt', 'Briefs', 'Mount', 'Bag', 'Flap',
-                         'Keeper0', 'Keeper1', 'Ring0', 'Ring1']):
-    ob = bpy.data.objects[{'Tee': 'TT_Tee', 'Skirt': 'TT_Skirt'}.get(key, 'Study_'+key)]
+for i, key in enumerate(['Tee', 'Skirt', 'Briefs', 'Rings', 'RingTabs', 'Belt', 'Buckle', 'BeltLoops']):   # the pouch dropped 2026-12-14
+    ob = bpy.data.objects[{'Tee': 'TT_Tee', 'Skirt': 'TT_Skirt', 'Rings': 'TT_Rings', 'RingTabs': 'TT_RingTabs', 'Belt': 'TT_Belt', 'Buckle': 'TT_Buckle', 'BeltLoops': 'TT_BeltLoops'}.get(key, 'Study_'+key)]
     me = ob.data
     matrix = ob.matrix_world.copy()
     ob.parent = rig
     ob.matrix_world = matrix
     assert [m.object for m in ob.modifiers if m.type=='ARMATURE'] == [rig]
-    if key in ('Briefs','Flap','Mount','Keeper0','Keeper1','Bag'):
+    if key in ('Briefs','Flap','Mount','Keeper0','Keeper1','Bag','Belt','Buckle','BeltLoops'):
         bm=bmesh.new()
         bm.from_mesh(me)
         if key=='Flap':
@@ -56,15 +64,19 @@ for i, key in enumerate(['Tee', 'Skirt', 'Briefs', 'Mount', 'Bag', 'Flap',
         shift=np.linalg.norm(np.array([v.co[:] for v in me.vertices])-original,axis=1)*1000
         print('BRIEFS',log,cleared,shift.max(),(shift>.001).sum())
         assert cleared
-    for layer in list(me.uv_layers):
-        me.uv_layers.remove(layer)
     for attr in list(me.color_attributes):
         me.color_attributes.remove(attr)
-    # Use the opaque test blocks and an oblique projection per dominant axis.
-    uv = me.uv_layers.new(name='UVMap')
-    centre = np.array([.42,.14 if key in ('Skirt','Briefs','Ring0','Ring1') else .54])
-    for face in me.polygons:
-        if key in ('Briefs','Flap','Mount','Keeper0','Keeper1','Bag'):
+    if REAL:
+        assert len(me.uv_layers) == 1, (key, len(me.uv_layers))
+        me.uv_layers[0].name = 'UVMap'
+    else:
+        for layer in list(me.uv_layers):
+            me.uv_layers.remove(layer)
+        # Use the opaque test blocks and an oblique projection per dominant axis.
+        uv = me.uv_layers.new(name='UVMap')
+        centre = np.array([.42,.14 if key in ('Skirt','Briefs','Rings') else .54])
+    for face in (me.polygons if not REAL else []):
+        if key in ('Briefs','Flap','Mount','Keeper0','Keeper1','Bag','Belt','Buckle','BeltLoops'):
             assert len(face.loop_indices)==3
             for l,offset in zip(face.loop_indices,[(-.06,-.045),(.06,-.045),(0,.045)]):
                 uv.data[l].uv = centre + offset

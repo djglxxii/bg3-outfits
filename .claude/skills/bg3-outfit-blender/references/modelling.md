@@ -158,8 +158,16 @@ the first came from an addition: padding, a two-sided shader, a separate zip, fa
     garment, or Marvelous Designer). `python tools/catalog/find.py "<word>"` makes a contact sheet of named parts from
     nine studied mods; `--mod vanilla` searches Larian's own garments. The catalogue is rest-pose renders and measured
     mesh data, not in-game evidence. Each mod's entry carries its permission: Larian's own meshes may be cut from;
-    a mod is for study or for reuse with credit, as its entry records. Only chunk 1 of Larian's 13 is catalogued (50
-    garments); more run only when the user asks (`python tools/catalog/run.py --vanilla --chunk N --no-outfit`). What
+    a mod is for study or for reuse with credit, as its entry records. All 638 of Larian's Body Type 1 garments are
+    catalogued (2026-12-13). A `?` after a part's type means it was named from measurements, not from its picture.
+  - **Pull a part into Blender with `python tools/catalog/pull.py "<visual>#<n>"`** (the id the search prints;
+    several ids make one file, `--whole` takes the garment unsplit). It writes a `.blend` under the ignored
+    `reference/game/catalog/_pulled/<mod>/` with the part's triangles, every UV set, the colour map, the stored
+    normals and all its weights, on the HUM_F body and rig in the workbench's frame, plus a check picture and a
+    `.json` that says where it came from and whether it may be reused. Append the `PULL_...` object into the
+    outfit's workbench and point its Armature modifier at the workbench rig. A pulled mesh matches Divine's own
+    glTF import of the garment vertex for vertex [measured, handbook 2026-12-14]. It is a starting mesh, not a
+    fitted piece: the garment review and the pose checks still apply to what is made from it. What
     the searches found while naming is in `mod-patterns.md` (handbook 2026-12-11, "The parts catalogue covers all
     nine studied mods"; 2026-12-12, "Larian's own clothes in the parts catalogue").
   - **A mod's mesh names can lead to the Larian garment it was cut from.** Queen's Garments' Nightsong Dress meshes are

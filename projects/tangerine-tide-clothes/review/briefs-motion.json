@@ -1,0 +1,88 @@
+{
+ "idle": {
+  "frames": 173,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "walk": {
+  "frames": 30,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "run": {
+  "frames": 21,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "sprint": {
+  "frames": 19,
+  "frames_crossing": 9,
+  "most_pairs": 321,
+  "share_back": 0.12,
+  "z_p5_50_95": [
+   0.946,
+   0.983,
+   1.044
+  ]
+ },
+ "ELF_F:idle": {
+  "frames": 60,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "ELF_F:walk": {
+  "frames": 30,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "ELF_F:run": {
+  "frames": 23,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "ELF_F:sprint": {
+  "frames": 19,
+  "frames_crossing": 16,
+  "most_pairs": 316,
+  "share_back": 0.06,
+  "z_p5_50_95": [
+   0.896,
+   0.949,
+   1.023
+  ]
+ },
+ "sneak": {
+  "frames": 134,
+  "frames_crossing": 38,
+  "most_pairs": 67,
+  "share_back": 0.82,
+  "z_p5_50_95": [
+   0.752,
+   0.795,
+   0.842
+  ]
+ },
+ "sneak_idle": {
+  "frames": 176,
+  "frames_crossing": 176,
+  "most_pairs": 184,
+  "share_back": 0.0,
+  "z_p5_50_95": [
+   0.457,
+   0.509,
+   0.547
+  ]
+ }
+}

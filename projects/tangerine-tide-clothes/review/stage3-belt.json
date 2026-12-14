@@ -1,0 +1,101 @@
+{
+ "triangles": {
+  "TT_Belt": 1536,
+  "TT_Buckle": 1124,
+  "TT_BeltLoops": 5916,
+  "total": 8576
+ },
+ "self_crossings": {
+  "TT_Belt": 0,
+  "TT_Buckle": 0,
+  "TT_BeltLoops": 0
+ },
+ "crossing_pairs": {},
+ "clearance_mm": {
+  "belt_skirt": 0.77,
+  "buckle_frame_belt": 1.61,
+  "buckle_panel_belt": 0.26,
+  "buckle_skirt": 3.73,
+  "loops_belt": 0.16,
+  "loops_skirt": 0.34
+ },
+ "belt": {
+  "half_length_mm": 390.8,
+  "station_spacing_mm": 8.1,
+  "pushed_samples": 284,
+  "push_max_mm": 0.58,
+  "front_centre_z": [
+   1.1285,
+   1.1505
+  ],
+  "front_centre_y": 0.1217,
+  "back_centre_y": -0.0722,
+  "width_mm": 22.0,
+  "skin_offset_mm": {
+   "min": 2.76,
+   "median": 5.31
+  }
+ },
+ "buckle": {
+  "frame_mm": [
+   26.0,
+   28.5
+  ],
+  "frame_z": [
+   1.125,
+   1.1535
+  ],
+  "panel_stations": 7
+ },
+ "loops": {
+  "z": [
+   1.126,
+   1.1536
+  ],
+  "width_mm": 10.0,
+  "each": [
+   {
+    "at": 0.24,
+    "end_shift_mm": [
+     -0.09,
+     -0.09
+    ]
+   },
+   {
+    "at": -0.24,
+    "end_shift_mm": [
+     -0.18,
+     -0.17
+    ]
+   },
+   {
+    "at": 0.62,
+    "end_shift_mm": [
+     -0.18,
+     -0.27
+    ]
+   },
+   {
+    "at": -0.62,
+    "end_shift_mm": [
+     -0.34,
+     -0.46
+    ]
+   },
+   {
+    "at": 1.0,
+    "end_shift_mm": [
+     0.09,
+     0.16
+    ]
+   },
+   {
+    "at": "keeper",
+    "end_shift_mm": [
+     -0.47,
+     -0.43
+    ]
+   }
+  ]
+ }
+}

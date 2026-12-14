@@ -42,9 +42,9 @@
    "detail": ""
   },
   {
-   "status": "warn",
+   "status": "ok",
    "check": "no UV overlaps",
-   "detail": "80.95% of used texels are shared by two faces; baked detail needs unique UVs"
+   "detail": ""
   },
   {
    "status": "ok",
@@ -52,9 +52,9 @@
    "detail": ""
   },
   {
-   "status": "warn",
+   "status": "ok",
    "check": "texel density",
-   "detail": "128 texels/m at 2048; target at least 1300"
+   "detail": "1461 texels/m at 2048; target at least 1300"
   },
   {
    "status": "ok",
@@ -106,11 +106,11 @@
   "vertices": 6144,
   "faces": 6160,
   "bones": 82,
-  "uv_fill_percent": 0.1,
-  "uv_overlap_percent": 80.95,
+  "uv_fill_percent": 29.4,
+  "uv_overlap_percent": 0.0,
   "uv_folded_triangles": 0,
   "uv_triangles_wound_against_their_side": 0,
-  "texels_per_metre_at_2048": 128,
+  "texels_per_metre_at_2048": 1461,
   "triangles": 12288,
   "edge_length_p95_mm": 12.8,
   "edges_over_15mm_percent": 0.4,
@@ -127,7 +127,7 @@
  "poses": {},
  "summary": {
   "fail": 0,
-  "warn": 6,
-  "ok": 14
+  "warn": 4,
+  "ok": 16
  }
 }

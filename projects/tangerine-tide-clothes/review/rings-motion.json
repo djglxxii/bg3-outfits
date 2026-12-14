@@ -1,0 +1,92 @@
+{
+ "rest_pairs": {},
+ "motion": {
+  "idle": {
+   "frames": 173,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 173,
+   "leg_skirt_at_rings": 0
+  },
+  "walk": {
+   "frames": 30,
+   "hand_gear": 0,
+   "hand_skirt": 5,
+   "leg_gear": 0,
+   "leg_skirt": 30,
+   "leg_skirt_at_rings": 0
+  },
+  "run": {
+   "frames": 21,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 21,
+   "leg_skirt_at_rings": 0
+  },
+  "sprint": {
+   "frames": 19,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 11,
+   "leg_skirt": 19,
+   "leg_skirt_at_rings": 12,
+   "Rings": 10,
+   "RingTabs": 4
+  },
+  "ELF_F:idle": {
+   "frames": 60,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 60,
+   "leg_skirt_at_rings": 0
+  },
+  "ELF_F:walk": {
+   "frames": 30,
+   "hand_gear": 0,
+   "hand_skirt": 5,
+   "leg_gear": 0,
+   "leg_skirt": 30,
+   "leg_skirt_at_rings": 0
+  },
+  "ELF_F:run": {
+   "frames": 23,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 23,
+   "leg_skirt_at_rings": 2
+  },
+  "ELF_F:sprint": {
+   "frames": 19,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 14,
+   "leg_skirt": 19,
+   "Rings": 13,
+   "leg_skirt_at_rings": 17,
+   "RingTabs": 6
+  },
+  "sneak": {
+   "frames": 134,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 28,
+   "leg_skirt": 134,
+   "leg_skirt_at_rings": 39,
+   "Rings": 28
+  },
+  "sneak_idle": {
+   "frames": 176,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 176,
+   "leg_skirt": 176,
+   "Rings": 176,
+   "RingTabs": 176,
+   "leg_skirt_at_rings": 176
+  }
+ }
+}

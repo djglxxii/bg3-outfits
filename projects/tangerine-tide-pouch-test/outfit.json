@@ -3,12 +3,12 @@
   "module": "TangerineTidePouchTest",
   "name": "Tangerine Tide - Pouch Fit Test",
   "author": "djgLXXII",
-  "description": "Temporary Body Type 1 camp clothes: the Tangerine Tide tee, skirt, briefs and pouch for an in-game look. Test colours.",
+  "description": "Temporary Body Type 1 camp clothes: the Tangerine Tide tee, skirt with rings and belt, and briefs for an in-game look.",
   "version": [
     1,
     0,
     0,
-    2
+    6
   ],
   "uuid": "58dc1d0a-1ead-4763-9b47-750eb03fc4bb",
   "template_uuid": "838d51b0-9fd9-46bb-b0fb-7b716cfc8b9c",

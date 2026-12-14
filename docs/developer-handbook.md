@@ -11938,3 +11938,36 @@ front-facing faces (--shaft-front) for the ankle bone. Status: open (fold into f
 - **What:** the part names and construction notes lived only in the ignored reference folder; `tools/catalog/backup.py` now copies them to `tools/catalog/data/` and `names.py` says when the copy is behind. `find.py` matched inside words and in notes at the same weight, and its 24 hits could all come from one garment; it now matches whole words, needs every query word, ranks type over name over notes, and spreads hits across garments. Parts named from measurements score half.
 - **Evidence:** [measured] 1,711 text files, 12 MB; 2,904 of 9,517 parts named from measurements; "snake" now returns 9 hits, all snakes.
 - **Status:** nothing to fold: the rule is in the tools' docstrings (2026-12-14)
+
+### 2026-12-14: catalogue parts can be pulled into a .blend
+
+- **Area:** Tooling
+- **What:** `python tools/catalog/pull.py "<visual>#<n>"` lifts catalogue parts (or a whole garment, `--whole`) into a `.blend` under the ignored `reference/game/catalog/_pulled/`, on the HUM_F body and rig in the workbench's frame, with every UV set, the colour map, stored normals and all weights, a check picture, and a `.json` with the source and the reuse right. It refuses to write into a tracked folder. The geometry comes from Divine's DAE, so it also works where Divine refuses glTF (the Maid meshes, 3 UV sets).
+- **Evidence:** [measured] the padded armour's skirt (`HUM_F_ARM_Padded_A_0_Body#25`, 1,850 triangles) against Blender's glTF import of the same GR2: largest vertex distance 0.0009 mm, weight difference 0, no flipped face, UV difference 0.0001; appended into `gladiatrix.blend` (not saved) it sat on the same rig with no missing bone and Knee_L at x = 0.0987 in both. Also pulled: a Maid skirt (3 parts, 3 UV sets), Spartan greaves (3 parts), a repeated leaf string with a ribbon knot from another garment, one whole garment.
+- **Not tested:** nothing pulled has been built into an outfit or seen in game; cloth proxies are not pulled (the cloth paint is in the colour map only).
+- **Status:** folded into the skill's references/modelling.md ("Search the parts catalogue first") and references/mod-patterns.md (2026-12-14)
+
+## 2026-12-14 — Painted wear on a pleated skirt, a fitted tee and suede boots (Tangerine Tide)
+
+- **A flat render with no folds makes the model invent them.** The skirt's first flat paint-overs drew pleat lines where
+  the skirt has none (emission only, so the pleats were invisible). Darkening the flat render by facing (Layer Weight
+  Facing, 1.0 -> 0.55) marked the real pleats faintly, and the repaint followed them. The read-back is a ratio, so the
+  mark cancels. `tools/render_tangerine_tide_wear.py --pleat-mark`. Evidence: `projects/tangerine-tide-clothes/review/wear1-2`.
+- **Keep the read-back further off parts laid on the cloth.** At 2 mm the skirt's rings printed a faint outline into
+  the leather; 6 mm cleared it (`--wear-margin`).
+- **Briefs left fitted to an earlier skirt showed through the new one** as ragged orange patches in the textured close-up,
+  not in clay. Found by ray-probe and a crossing count, fixed by `tools/fit_tangerine_tide_briefs_under.py` (2.5 mm inside
+  the leather, 1.2 mm off the skin). Lesson: re-check under-layers against every outer piece that is rebuilt.
+- **The tee took tone only** (lit creases read as shade, `exp(1.5 band)` clipped 0.86-1.05; no relief), the boots relief
+  0.9 mm p95 from four left-boot views read mirrored on the right. 18 calls in all, $1.07.
+Status: open (fold into painted-textures.md §2/§7).
+
+## 2026-12-14 — Briefs under a skinned skirt: give them the skirt's weights (Tangerine Tide)
+
+Briefs on body weights under a skirt on its own (Pop Princess) weights crossed it in nearly every frame of every loop,
+idle included (the user saw it at the back in the sneak). Blending each briefs vertex to the skirt's weights at the
+nearest point of its leather (full within 8 mm, own beyond 30 mm) cleared idle/walk/run and cut the sneak from 130 to 88
+of 134 frames (`tools/skin_tangerine_tide_briefs.py`, measured by `tools/check_tangerine_tide_briefs_motion.py`). The
+lesson "layers at one place move alike" applied to an under-layer. A wider blend did nothing; more room put the briefs
+into the skin. What is left is in the sprint and crouch, where the skinned pleats themselves fold in.
+Status: open (fold into skinning.md, layered garments).

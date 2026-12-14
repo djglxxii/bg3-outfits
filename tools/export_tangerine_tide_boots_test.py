@@ -21,7 +21,9 @@ import exportlib as xl  # noqa: E402
 
 BODY = ["TT_BootUpper", "TT_BootSole", "TT_BootStrap", "TT_BootBuckle", "TT_BootZip"]
 CENTRE = np.array([0.42, 0.14])          # the swatch maps' plain block (Cloth_Primary in the mask)
-for name in BODY:
+# --real (2026-12-14): keep the stage-5 UVs and the suede maps already in art/ (tools/texture_tangerine_tide_boots.py)
+REAL = "--real" in sys.argv
+for name in (BODY if not REAL else []):
     me = bpy.data.objects[name].data
     for layer in list(me.uv_layers):
         me.uv_layers.remove(layer)

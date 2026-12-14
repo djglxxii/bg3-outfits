@@ -37,14 +37,14 @@
    "detail": ""
   },
   {
-   "status": "ok",
+   "status": "fail",
    "check": "every face has UV area",
-   "detail": ""
+   "detail": "6 faces collapse to a point or line in UV space"
   },
   {
-   "status": "warn",
+   "status": "ok",
    "check": "no UV overlaps",
-   "detail": "100.00% of used texels are shared by two faces; baked detail needs unique UVs"
+   "detail": ""
   },
   {
    "status": "ok",
@@ -52,9 +52,9 @@
    "detail": ""
   },
   {
-   "status": "ok",
+   "status": "warn",
    "check": "texel density",
-   "detail": "37685 texels/m at 2048; target at least 1300"
+   "detail": "742 texels/m at 2048; target at least 1300"
   },
   {
    "status": "ok",
@@ -79,12 +79,12 @@
   {
    "status": "warn",
    "check": "edge length",
-   "detail": "95% of edges are under 13.9 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+   "detail": "95% of edges are under 13.8 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
   },
   {
    "status": "ok",
    "check": "no local dents on dense cloth",
-   "detail": "1622 dense vertices judged"
+   "detail": "1629 dense vertices judged"
   },
   {
    "status": "ok",
@@ -99,35 +99,35 @@
   {
    "status": "warn",
    "check": "faces point away from the body",
-   "detail": "485 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+   "detail": "453 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
   }
  ],
  "metrics": {
   "vertices": 2929,
   "faces": 5644,
   "bones": 82,
-  "uv_fill_percent": 0.5,
-  "uv_overlap_percent": 100.0,
+  "uv_fill_percent": 1.2,
+  "uv_overlap_percent": 0.0,
   "uv_folded_triangles": 0,
   "uv_triangles_wound_against_their_side": 0,
-  "texels_per_metre_at_2048": 37685,
+  "texels_per_metre_at_2048": 742,
   "triangles": 5644,
-  "edge_length_p95_mm": 13.9,
-  "edges_over_15mm_percent": 2.7,
-  "dense_vertices_judged_for_dents": 1622,
+  "edge_length_p95_mm": 13.8,
+  "edges_over_15mm_percent": 2.6,
+  "dense_vertices_judged_for_dents": 1629,
   "self_intersecting_faces": 0,
   "body": "HUM_F_NKD_Body_A_Mesh",
   "rest_offset_mm": {
    "p5": 0.9,
-   "median": 3.3,
-   "p95": 9.6
+   "median": 2.3,
+   "p95": 9.2
   },
-  "inward_facing_faces_near_body": 485
+  "inward_facing_faces_near_body": 453
  },
  "poses": {},
  "summary": {
-  "fail": 0,
+  "fail": 1,
   "warn": 4,
-  "ok": 16
+  "ok": 15
  }
 }

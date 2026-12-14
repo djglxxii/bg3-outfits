@@ -1,0 +1,128 @@
+{
+ "garment": "HUM_F_ARM_TangerineTidePouchTest_BeltLoops",
+ "checks": [
+  {
+   "status": "ok",
+   "check": "one armature modifier",
+   "detail": "Armature"
+  },
+  {
+   "status": "ok",
+   "check": "armature visible",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "bone export order",
+   "detail": "82 bones, unique order"
+  },
+  {
+   "status": "ok",
+   "check": "no other unparented meshes on this skeleton",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "BG3 mesh properties",
+   "detail": ""
+  },
+  {
+   "status": "warn",
+   "check": "object name",
+   "detail": "HUM_F_ARM_TangerineTidePouchTest_BeltLoops: the docs use {PREFIX}_ARM_{Module}_Body"
+  },
+  {
+   "status": "ok",
+   "check": "one material",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "every face has UV area",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "no UV overlaps",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "no folded UV triangles",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "texel density",
+   "detail": "1854 texels/m at 2048; target at least 1300"
+  },
+  {
+   "status": "ok",
+   "check": "every vertex weighted",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "at most 4 influences",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "normalised weights",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "no degenerate triangles",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "no local dents on dense cloth",
+   "detail": "2918 dense vertices judged"
+  },
+  {
+   "status": "ok",
+   "check": "no self-intersecting faces",
+   "detail": ""
+  },
+  {
+   "status": "ok",
+   "check": "rest pose: outside the skin",
+   "detail": ""
+  },
+  {
+   "status": "warn",
+   "check": "faces point away from the body",
+   "detail": "2535 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+  }
+ ],
+ "metrics": {
+  "vertices": 2970,
+  "faces": 5916,
+  "bones": 82,
+  "uv_fill_percent": 0.4,
+  "uv_overlap_percent": 0.0,
+  "uv_folded_triangles": 0,
+  "uv_triangles_wound_against_their_side": 0,
+  "texels_per_metre_at_2048": 1854,
+  "triangles": 5916,
+  "edge_length_p95_mm": 4.4,
+  "edges_over_15mm_percent": 0.0,
+  "dense_vertices_judged_for_dents": 2918,
+  "self_intersecting_faces": 0,
+  "body": "HUM_F_NKD_Body_A_Mesh",
+  "rest_offset_mm": {
+   "p5": 3.2,
+   "median": 7.3,
+   "p95": 10.0
+  },
+  "inward_facing_faces_near_body": 2535
+ },
+ "poses": {},
+ "summary": {
+  "fail": 0,
+  "warn": 2,
+  "ok": 17
+ }
+}

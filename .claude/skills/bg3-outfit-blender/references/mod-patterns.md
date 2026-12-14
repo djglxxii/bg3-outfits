@@ -51,7 +51,8 @@ starting choice, and record the in-game result in `docs/validation.md`.
   Game data; still open there with the Might Maiden work).
 - **Look the part up before building it.** `reference/game/catalog/` (ignored) names the parts of nine studied mods
   and of Larian's own garments, one `construction.md` per visual; `python tools/catalog/find.py "<word>"` makes a
-  contact sheet (`--mod vanilla` for Larian's). Rest-pose renders and measured mesh data only, nothing seen in game.
+  contact sheet (`--mod vanilla` for Larian's), and `python tools/catalog/pull.py "<visual>#<n>"` lifts a part into
+  a `.blend` to study or, for Larian's own, to cut from. Rest-pose renders and measured mesh data only, nothing seen in game.
   What they show, as starting points (handbook 2026-12-11, "The parts catalogue covers all nine studied mods"):
 
   | Part | Search | How it is built |
