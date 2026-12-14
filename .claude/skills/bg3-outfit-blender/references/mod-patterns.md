@@ -94,6 +94,13 @@ starting choice, and record the in-game result in `docs/validation.md`.
   skin-tight pieces in game; for a tight piece the route to try is a finer MD drape baked to the game mesh's normal
   map, with the image model kept for grain and wear [mine, not tested] (handbook 2026-12-11, "Where other makers put
   folds and creases").
+- **What Larian's own garments show** (100 garments read at rest, vanilla catalogue chunk 2): no trousers are
+  simulated; a skirt's cloth proxy is 560 to 1,080 triangles, a third to a half of the drawn mesh; corset eyelets,
+  boning and often the lower lacing are painted, and each modelled crossing is its own short tube with its ends buried
+  in the edge; bows are round cord tubes with a modelled knot wrap, or doubled flat tape; ruffles are cascade strips
+  with modelled flutes; Dammon's pouch hangs on separate loops. Pleats to study in the mods: CHAR Maid's broad box
+  pleats, Duskraven's knife folds with under-folds (both study only). Search by part:
+  `python tools/catalog/find.py "<word>" --mod vanilla`.
 - **Body under the cloth.** The Char body garments don't mask `Torso` or `Thighs`, so the body
   stays drawn under them. That works only when the cloth clears the skin in every pose, so keep
   the 4–7 mm offset. Mask a region only when the garment fully covers it and its pose tests show

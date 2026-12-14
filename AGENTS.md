@@ -31,6 +31,9 @@ ground on a piece with no real improvement while the work was split across brief
 - **Two checks by fresh eyes are the only delegated activities**: the `garment-reviewer` agent, given only the
   item's renders and the body area's measurements (garment review, question 4), and the fresh agent that checks the pieces file before Blender work
   (`docs/pieces-file.md`, "The inspector"). Neither does any of the work.
+- **The pattern-from-description experiment is the one exception**, and only when the user asks for it: its blind
+  tailor and machinist run as `docs/pattern-from-description.md` says, and every message to them is shown to the user
+  first.
 - **Check your own result** before it reaches the user: read the numbers, look at the renders, run the garment review.
 - **Before a second attempt at a fault**, look up how an earlier outfit of ours solved it (`references/made-before.md`
   in the outfit skill).
@@ -76,11 +79,13 @@ Offer them in this order:
    Name the outfit and the script. Each piece's route goes in the pieces file, and `python outfit.py made-before
    --pieces <pieces.json>` must pass before any piece is modelled (`docs/pieces-file.md`).
 2. Cut from a similar existing garment (Larian's or another mod's, named).
-3. When neither exists, drafted, sewn and draped in Marvelous Designer first, then fitted.
+3. When neither exists: a piece that hangs is drafted, sewn and draped in Marvelous Designer first, then fitted. A
+   tight piece (tee, fitted top, leggings) is a shell of the body area by the method of the nearest recipe in
+   `made-before.md`, with its creases painted (the user, 2026-12-13); it is not draped.
 
 Never invent a new way to generate a cloth piece in code around the body (a grid pushed off the skin, openings cut by
 fields); a recipe in `made-before.md` is not that. An outfit that is only in the repo, unreleased, is not an approved recipe
-(the user, 2026-12-12). Don't rule MD out to save time (the user,
+(the user, 2026-12-12). For a piece that hangs, don't rule MD out to save time (the user,
 2026-12-08, after the Harlequin Body Type 2 waistcoat). When a fault appears, check how the outfits in `made-before.md`
 solved it before changing route. Methods: `.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` and
 `pattern-drafting.md`.
@@ -109,9 +114,9 @@ of a session and again after a context summary.
 
 1. **Could it exist?** Could it be cut and sewn from real material, and would a garment designer do it this way?
    Does every piece have a job? Does it read as the garment it is meant to be? How does she put it on? Which part
-   of the costume is it: an outfit is one costume, not separates for other mods. Camp clothes are the top half,
-   camp shoes the bottom half (with what is fitted over them), Underwear items optional extras that the costume
-   makes sense without.
+   of the costume is it: an outfit is designed as one costume. Camp clothes are the top half, camp shoes the bottom
+   half (with what is fitted over them), Underwear items optional extras that the costume makes sense without.
+   Where a piece can stand alone it also ships as a camp clothes item of its own (the user, 2026-12-14).
 2. **Does it fit as this garment would?** Which pieces hang and which are skin tight. Hanging cloth falls from what
    holds it and bridges hollows on the tape-measure line, never following the skin into them; a skin-tight piece
    shows the form under it. Ribbons and ties hang. Where a piece crosses a joint (knee, ankle, elbow, wrist, hand),
@@ -157,7 +162,8 @@ build` warns and `deploy` refuses while it is missing or older than the mesh; `-
   equipment race GUIDs, combat parents or body compatibility. Record factual
   discoveries in docs; keep full extracts only in reference/game/.
 - `docs/developer-handbook.md` is a diary to write to, never reading to load (the user, 2026-12-12): don't read
-  it in to find a method; the skills and docs hold what was kept. Keep it as the running record of what you learn about
+  it in to find a method; the skills and docs hold what was kept. Where a skill cites a handbook entry, that names
+  the evidence: act on the skill's text, and open the entry only to check that evidence. Keep it as the running record of what you learn about
   making outfits: discoveries, tips and tricks, dead ends, tooling quirks, and how
   the user likes to work. Add an entry when you learn something, not at the end of
   the task, because context summaries drop the details. Keep entries short and
@@ -174,8 +180,8 @@ build` warns and `deploy` refuses while it is missing or older than the mesh; `-
   inside the selected project. LSLib skips paths with dot-prefixed ancestors, so
   use `build-` for temporary staging directories.
 - Workspace setup and builds do not require changing the user's game profile.
-  Use deploy when the user requests installing/testing a mod; preserve existing
-  mods, keep backups and refuse while the game is running.
+  Deploy each test build once it is checked, without asking (the user, 2026-11-26); preserve existing
+  mods, keep backups and refuse while the game is running. Publishing waits for the user's word.
 - The toolchain smoke check is not evidence that an outfit works in game. Verify
   fit, skinning, materials, race/body coverage and dyes in game before calling an
   authored outfit finished.

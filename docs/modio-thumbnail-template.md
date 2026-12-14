@@ -5,7 +5,9 @@ Every outfit's mod.io thumbnail follows one standard (the user, 2026-11-20 and 2
 - the mod's title across the top;
 - an example character wearing the outfit on the left;
 - each item on the right, shown on its own in a gold-framed panel and labelled with its in-game name. Only worn
-  items get a panel (the user, 2026-12-03: "only render worn items in the mod.io thumbnail image"). The bag or
+  items get a panel (the user, 2026-12-03: "only render worn items in the mod.io thumbnail image"). Pieces that are also
+  split into their own camp clothes items get no panels of their own: the costume's item shows them (the user,
+  2026-12-14, Tangerine Tide's Tee and Skirt). The bag or
   container the items come in, and anything else not worn, gets none (Dragon Officer's first cover had its Kit Bag in
   a panel and was redone; Sock Hop's shows its two items only).
 

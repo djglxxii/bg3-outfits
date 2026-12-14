@@ -177,6 +177,10 @@ Laplacian solve by conjugate gradients in numpy, started from the drawn flat; ab
 `flatten_grid` in `tools/harlequin_m_md_cravat_pattern.py`). What is left is the surface's own double curvature
 (strain p5 -4.7%, p95 +5.0%). A turn tighter than half the piece's width folds its inner edge over itself.
 
+**Draft a skirt's hem level.** A hem squared by lifting lines curves the waist edges and the skirt hangs as a cone.
+15 mm of centre-back flare folded in under the seat; 5 mm did not (`projects/tangerine-tide/pattern/drape-v1.json`).
+A fitted knit tee's proportions are in `marvelous-designer.md` §8, "A fitted knit tee on the game body".
+
 ## 5. The pattern sheet
 
 `patternlib.sheet(pattern, path)` draws every piece at 1 px per mm, each seam's two edges in one colour with its

@@ -113,6 +113,11 @@ front capture first and check her front is lit before the orbit.
     short, say in the brief: "smooth, sleek" for slicked hair, and where the boot top sits (handbook 2026-12-11, "A new
     cover from the user's own character").
 
+**A weapon in the shot.** The user ticks Photo Mode's "Show weapons" by hand: setting `ShowWeapons` from Lua changes
+the value and not the game. A sheathed staff stands above the head and the fixed crop band cuts it in the back views:
+`crop.py --band 20,2160` keeps it. Raw captures and face close-ups go to the ignored
+`reference/game/<outfit>/ingame-<date>/`, never to a tracked folder (Tangerine Tide, 2026-12-14).
+
 ## Leaving the game as you found it
 
 The controller left installed made the game look frozen to the user. After every run:
@@ -140,8 +145,6 @@ Each upload is outward-facing: the user's word first, per page.
 - The mod.io covers (thumbnails) are still painted art, though a cover can be painted from a shoot (step 10); the user
   hasn't asked for in-game covers.
 - A `bg3_photo` MCP tool could run steps 6-9 in one call; not built.
-- `controller.lua` opens Photo Mode through the HotBar widget only; with the controller layout on, "HotBar" has to be
-  replaced by "HudIndicator" by hand. It should try both.
 - When the bg3-data connector will not start (its `layers.json` named a Divine.exe that no longer existed, and that
   value outranks `BG3_DIVINE`), a script can import the connector's own `bg3data.se` and `bg3data.gameui` with
   `sources.CONFIG` pointed at a temporary copy of the file (`uv run --directory C:\src\bg3-data-mcp python <script>`).

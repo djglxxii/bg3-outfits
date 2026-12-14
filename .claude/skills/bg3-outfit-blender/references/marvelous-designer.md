@@ -128,6 +128,8 @@ into the library (2026-12-03).
   (`skinning.md`).
 - **A garment of several sewn pieces is thickened differently** from a tube (§8, "Bring it in"): weld it into one
   sheet and give it thickness per vertex with `meshlib.thick_sheet`, not a Solidify per piece.
+- **Once approved, the drape's surface is not remodelled.** Seams, darts and bar tacks are painted (`modelling.md`,
+  "Draped from a pattern").
 
 ## 6. Six checks a render never shows
 
@@ -384,6 +386,19 @@ Bringing it in (adds to "Bring it in", §8):
 - **Stitch remeshed band ends with a strip of faces,** zipped across, not left with a gap: the reviewer saw a slit.
 - **Seat a band on the body's own horizontal slice hull,** not on the drape's collider: a cleft-filled collider
   overshot at the band's height (3.8 cm off the centre back, where a real tape gives 2.0-2.8).
+
+### A fitted knit tee on the game body (study, 14 drapes, 2026-12-12)
+
+One change per drape; folds under the arm, deepest, in mm [measured, `projects/tangerine-tide/pattern/md-tee-study.md`].
+Not seen in game: the tee that shipped is the generator's (`made-before.md`).
+- **What helped:** a high sleeve cap (0.29 x the armhole) with a narrow sleeve (5.1/5.4 to 4.4/4.2); then the bust's
+  width shared between front and back by the body's arcs, with the back armhole 5-15 mm longer than the front (3.1/3.3).
+  MD's own women's V-neck tee block has these proportions and loads through `ImportFile`.
+- **A V edge bows 6-7 mm.** Curve the flat edge toward the opening by the measured bow plus 1 mm: under 2 mm.
+- **A bar across the bust is the draping form's filled centre.** Drape over cups with no bridge between them.
+- **Did nothing or made it worse:** finer particles (7 to 4 mm), Fitting quality, a gravity tug, symmetry, MD's +4%
+  ease (side seam puckers), a low wide cap.
+- **Left:** a 3 mm crease at the underarm seam and 18% front stretch over a dartless bust.
 
 ## 9. A garment taken from an example's pattern, and what MD does with it
 

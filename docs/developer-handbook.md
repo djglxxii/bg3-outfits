@@ -16,6 +16,8 @@ skill and docs that day. The `handbook-fold` skill folds entries into the skills
   `validation.md` section, a commit, a file, a measurement). Don't paste long output.
 - Label numbers as the docs do: [measured], [doc], [agreed], or [mine] for a proposal not yet
   confirmed.
+- Use the heading and the `- Status:` line exactly as in the form below. The fold's list reads only those: 17 entries
+  written as `## date`, a bare dated line or an inline "Status:" were missed by it until the 2026-12-14 fold.
 - When an entry is folded into a skill or doc, change its status to the file it went into and
   the date. Don't delete it.
 - Where the image model's brief (`docs/outfit-reference-brief.md`) or the pack it produced wasn't
@@ -11763,11 +11765,9 @@ run only on request. Search with `python tools/catalog/find.py "<word>" --mod va
   and elf), and an A-line skirt 20 mm off the side of the thigh is too (21.7 mm). The "nothing hangs at the side of
   the hip" rule holds for things stitched flat, and for loose cloth there.
 - Evidence: `projects/tangerine-tide/review/blockout.json`, `reference/blockout-loops.png`, `pack/audit-sheet.md`.
-- Status: open
+- Status: folded into docs/pieces-file.md ("Checks when writing the file") and the skill's references/accessories.md ("Nothing hangs at the side of the hip"); the image-edit tip was already in docs/reference-pack-workflow.md (2026-12-14)
 
-## 2026-12-12 · Modelling · Tangerine Tide: a close tee cut from a cropped tee failed after three passes; MD instead
-
-Status: open
+### 2026-12-12 · Modelling · Tangerine Tide: a close tee cut from a cropped tee failed after three passes; MD instead
 
 - Cutting a waist-length V-neck tee from the Y2K cropped tee (lift the mesh, grow rings down, recut the neck) took
   three Opus High passes and still left two faults the route could not remove: the body's bust points tent a cloth
@@ -11782,6 +11782,7 @@ Status: open
   level. 15 mm of centre-back flare folded in under the seat; 5 mm did not (`projects/tangerine-tide/pattern/drape-v1.json`).
 - The intake entry above quotes the block-out's pass-1 hand numbers; pass 2 found a body-slice fault in them. Use
   `projects/tangerine-tide/review/blockout.json` pass 2.
+- Status: folded into the skill's references/made-before.md ("Close knit tops"), modelling.md ("Draped from a pattern") and pattern-drafting.md (section 4, hem level) (2026-12-14)
 
 ### 2026-12-12 · Reference · Body tattoos: the game has them, players can't pick one without other mods
 Asked for a Tangerine Tide arm tattoo; parked by the user ("Not now"). What was found:
@@ -11802,7 +11803,7 @@ Asked for a Tangerine Tide arm tattoo; parked by the user ("Not now"). What was 
   design on one arm in game first.
 - Status: open (parked by the user)
 
-## 2026-12-12 · Modelling · A new tee of ours: re-run the tee generator with new numbers, first
+### 2026-12-12 · Modelling · A new tee of ours: re-run the tee generator with new numbers, first
 
 Tangerine Tide's fitted V-neck tee took three routes. (1) Surgery on the finished Y2K mesh: failed after three passes
 (bust nubs, stepped V). (2) Marvelous Designer knit block over a bra form: real folds, but a straight bar across the
@@ -11811,9 +11812,9 @@ and re-run with new design numbers (V as the neck ring, hem ring at the waist, w
 in one pass (bust bump 0.17 mm, V edge 0.33 mm off straight, band point on target). The user chose (3) and will have
 the folds painted. Rule: for a close knit top, the generator with new numbers is the first route; MD only when the
 folds must be real geometry. Evidence: `projects/tangerine-tide-clothes/review/tee-comparison.png`, `tee-y2k/tee-gen.json`.
-Status: open (fold into made-before.md and close-fitting.md).
+- Status: folded into the skill's references/made-before.md ("Close knit tops") and close-fitting.md (section 2) (2026-12-14)
 
-## 2026-12-12 · Modelling · Don't press seams, darts and bar tacks into a draped surface
+### 2026-12-12 · Modelling · Don't press seams, darts and bar tacks into a draped surface
 
 Tangerine Tide skirt: four clay passes modelled seam grooves (0.3-0.45 mm), pressed creases, dart fills and bar tacks
 on the Marvelous Designer drape. Each fix disturbed the cloth beside it and each fresh-eyes review found the
@@ -11821,9 +11822,10 @@ disturbance (jagged darts, saw-tooth seams, star puckers at the slit heads); the
 approved drape. The user: "paint the seams on the skirt". Rule: a draped piece keeps the drape's surface; seams, darts,
 topstitch and bar tacks are painted (edge loops and a seam-distance attribute kept for the texture code). Same choice
 as the tee's bands. Evidence: `projects/tangerine-tide-clothes/review/skirt-clay.json`, the pass 1-4 reviews in this
-session. Status: open (fold into modelling.md and marvelous-designer.md).
+session.
+- Status: folded into the skill's references/modelling.md ("Draped from a pattern") and marvelous-designer.md (section 5) (2026-12-14)
 
-## 2026-12-12 · Planning · Tight or hanging decides the tool, and a piece keeps one tool
+### 2026-12-12 · Planning · Tight or hanging decides the tool, and a piece keeps one tool
 
 Asked what the catalogued mods teach about construction (the user, after the Tangerine Tide tee went through a Y2K
 recut, a Marvelous Designer drape and a generated shell). Read from finished meshes: tight pieces are shells taken from
@@ -11831,9 +11833,10 @@ the body, hanging pieces are one drape frozen at rest, garments are assembled fr
 cuffs), fine folds are in the normal map, and no piece shows two tools. The authors' workflows are not known; this is
 my reading [mine]. Rule the user approved: at intake say tight or hanging for each piece; tight = our body-derived
 recipe, hanging = one drape kept as it falls; no change of tool without the user's word. The separate-neckband idea
-is untested. Status: folded into the skill's references/stages.md (stage 1, "Tight or hanging first") (2026-12-12).
+is untested.
+- Status: folded into the skill's references/stages.md (stage 1, "Tight or hanging first") (2026-12-12)
 
-## 2026-12-12 · Marvelous Designer · A fitted knit tee on the game body: what the pattern needs (study, 14 drapes)
+### 2026-12-12 · Marvelous Designer · A fitted knit tee on the game body: what the pattern needs (study, 14 drapes)
 
 Why Tangerine Tide's MD tee struggled, tested one change per drape (`projects/tangerine-tide/pattern/md-tee-study.md`,
 sheets `md-tee-study.png`, `md-tee-study-round2.png`). Folds under the arm, deepest, mm: our draft 5.1/5.4; high cap
@@ -11844,9 +11847,9 @@ draping form's filled centre: drape over cups with no bridge. Did nothing: finer
 quality, a gravity tug, symmetry, MD's own +4% ease (worse: side seam puckers), a low wide cap (worse). MD ships a
 women's V-neck tee block (loads through ImportFile) whose proportions these are. Left: a 3 mm crease at the underarm
 seam (pattern and the 34-degree arm pose) and 18% front stretch over a dartless bust. A neckband piece was not tested.
-Status: open (fold the recipe into marvelous-designer.md and pattern-drafting.md).
+- Status: folded into the skill's references/marvelous-designer.md (section 8, "A fitted knit tee on the game body") and pattern-drafting.md (section 4) (2026-12-14)
 
-## 2026-12-12 · Reference · Catalogue naming at Low effort skips the part pictures; vanilla chunk 2
+### 2026-12-12 · Reference · Catalogue naming at Low effort skips the part pictures; vanilla chunk 2
 
 Vanilla chunk 2 (50 garments: 13 trousers, 11 skirts, corsets, belts, collars, companions' camp tops; 346 parts) was
 named by four Opus passes at Low effort on the user's word. All four filled every entry and passed the id check, but
@@ -11861,9 +11864,10 @@ a third to a half of the drawn mesh; corset eyelets, boning and often the lower 
 crossing is its own short tube with ends buried in the edge; bows are round cord tubes with a modelled knot wrap or
 doubled flat tape; ruffles are cascade strips with modelled flutes (Astarion's shirt). Searches:
 `python tools/catalog/find.py "<word>" --mod vanilla`. Six vocabulary terms added (drawstring, holster, jabot,
-neckerchief, pouch, tool). Status: open (fold the effort rule into the catalogue method in mod-patterns.md).
+neckerchief, pouch, tool).
+- Status: folded into the skill's references/mod-patterns.md ("What Larian's own garments show"); the effort rule is superseded by AGENTS.md "do the work yourself" (2026-12-12), nothing of it to fold (2026-12-14)
 
-## 2026-12-12 · Process · Boots: three from-scratch passes failed; the user pointed at an existing boot in the catalogue
+### 2026-12-12 · Process · Boots: three from-scratch passes failed; the user pointed at an existing boot in the catalogue
 
 Tangerine Tide's boots were built from the Mosh Pit recipe with every shape redrawn from new number tables. Three
 passes failed fresh-eyes review (wellington shaft, long toe, wrong prongs). The catalogue search at intake had found
@@ -11872,9 +11876,9 @@ trying to build something from scratch without finding an equivalent". Rule: whe
 right size and sole, propose cutting from it at intake and show its picture, before any recipe with new tables; a
 recipe is for a design of the same proportions as the one that shipped. Escalation: Medium failed three passes, the
 new route runs at High. Evidence: `projects/tangerine-tide-boots/review/boots-pass1..3-summary.png`.
-Status: open (fold into footwear.md and the intake steps in stages.md).
+- Status: folded into the skill's references/footwear.md (section 2); the intake step was already in stages.md stage 1 (2026-12-14)
 
-## 2026-12-12 · Planning · Intake order: core components, catalogue references the user picks, then build
+### 2026-12-12 · Planning · Intake order: core components, catalogue references the user picks, then build
 
 The user set the order for a new source image. Decompose the outfit into its core components as they map onto the
 character model (chest wear, leg wear, hose and footwear, accessories). Look each one up in the made-before table and
@@ -11884,70 +11888,89 @@ agent used to name a route and say it; now it shows the candidates and the user 
 they were: ten mods (study-only unless an entry says otherwise) and 100 of Larian's 638 garments [measured,
 `reference/game/catalog/vanilla/_chunks.json`, chunks 1 and 2 of 13], so "no match" for a Larian garment also needs
 the search by item name.
-Status: folded into AGENTS.md ("Intake: core components, then references the user picks, then build"), the skill's references/stages.md (stage 1) and SKILL.md (stage 1 line), docs/pieces-file.md (`route`) (2026-12-12)
+- Status: folded into AGENTS.md ("Intake: core components, then references the user picks, then build"), the skill's references/stages.md (stage 1) and SKILL.md (stage 1 line), docs/pieces-file.md (`route`) (2026-12-12)
 
-### 2026-12-13 Catalogue: Larian visual names can contain a space
+### 2026-12-13 · Tooling · Catalogue: Larian visual names can contain a space
 
-- Area: Tooling
-- Status: open
 - `tools/catalog/run.py --list` split the list file on whitespace, so `HUM_F_CLT_Humans_ Underwear_A` (Larian's name, with a space) was silently skipped: the batch reported 17 of 18 visuals and no failure. Fixed to read one name per line. Check a batch's "done N visuals" against the list length. The vanilla catalogue finished the same day: 638 garments, 8,784 parts.
+- Status: nothing to fold: fixed in tools/catalog/run.py (2026-12-14)
 
-2026-12-14 — [Tangerine Tide redo](../projects/tangerine-tide/reference/intake-2026-12-14.md). CHAR Maid has broad box pleats and Duskraven has repeated knife folds with under-folds. Both are study only. Dammon's left pouch has separate hanging loops in the vanilla catalogue.
+### 2026-12-14 · Reference · Tangerine Tide redo: pleat and pouch examples in the catalogue
 
-2026-12-14 — [Tangerine Tide fitting](../projects/tangerine-tide/reference/pack/fitting.md). Dark shading on the legs fooled a colour-only boot trace. A change across the shaft width found the peaks. Compare lowered arms by distance along the upper arm. The user reiterated that the turnaround guides the silhouette and allows fit adjustments.
+[Tangerine Tide redo](../projects/tangerine-tide/reference/intake-2026-12-14.md). CHAR Maid has broad box pleats and Duskraven has repeated knife folds with under-folds. Both are study only. Dammon's left pouch has separate hanging loops in the vanilla catalogue.
+- Status: folded into the skill's references/mod-patterns.md ("What Larian's own garments show") (2026-12-14)
 
-2026-12-14 — [Copper study 03](../projects/tangerine-tide/review/copper-blockout/checks.json). The single rigid pouch transform hit the thigh throughout elf idle. Following the skirt by height, with one weight set per ring, cleared idle and both sneaks. Sprint still contacts hardware. Test against hand and thigh separately.
+### 2026-12-14 · Reference · Tangerine Tide fitting: a colour-only boot trace fooled by shading
 
-2026-12-14 — [Tangerine Tide pouch test](../projects/tangerine-tide-pouch-test/review/audit.md). The user prefers to judge hand contact in game and accepts some clipping. A separate camp item preserves the study placement. Two zero tangents on the plain briefs swatch needed unit directions in the tangent plane. No directional detail there.
+[Tangerine Tide fitting](../projects/tangerine-tide/reference/pack/fitting.md). Dark shading on the legs fooled a colour-only boot trace. A change across the shaft width found the peaks. Compare lowered arms by distance along the upper arm. The user reiterated that the turnaround guides the silhouette and allows fit adjustments.
+- Status: nothing to fold: one outfit's fitting notes; the turnaround as a guide is in AGENTS.md (2026-12-14)
 
-2026-12-14 — [Copper skirt flat draft](../projects/tangerine-tide/pattern/turnaround/construction.md). Half returns put side seams in valleys. Check waist lengths after subtracting fold intake. A lining can pass at full hip and still be wider than the stitched pleat heads. Match the first 20 mm before releasing. No MD result yet.
+### 2026-12-14 · Skinning · Copper study 03: a pouch on a skirt follows the skirt by height
 
-2026-12-14 — MD pleat test, Tangerine Tide. `pattern_api.ImportPatternJSON` hung again on an empty project (after
+[Copper study 03](../projects/tangerine-tide/review/copper-blockout/checks.json). The single rigid pouch transform hit the thigh throughout elf idle. Following the skirt by height, with one weight set per ring, cleared idle and both sneaks. Sprint still contacts hardware. Test against hand and thigh separately.
+- Status: nothing to fold: an instance of the skill's references/skinning.md "Everything at one place moves alike"; not seen in game (2026-12-14)
+
+### 2026-12-14 · Working with the user · Tangerine Tide pouch test: hand contact is judged in game
+
+[Tangerine Tide pouch test](../projects/tangerine-tide-pouch-test/review/audit.md). The user prefers to judge hand contact in game and accepts some clipping. A separate camp item preserves the study placement. Two zero tangents on the plain briefs swatch needed unit directions in the tangent plane. No directional detail there.
+- Status: folded into the skill's references/accessories.md ("Flat hardware and loose cloth at the side of the hip") (2026-12-14)
+
+### 2026-12-14 · Pattern · Copper skirt flat draft: pleat returns and waist lengths
+
+[Copper skirt flat draft](../projects/tangerine-tide/pattern/turnaround/construction.md). Half returns put side seams in valleys. Check waist lengths after subtracting fold intake. A lining can pass at full hip and still be wider than the stitched pleat heads. Match the first 20 mm before releasing. No MD result yet.
+- Status: nothing to fold: no Marvelous Designer result yet; the skirt was made by re-running the Pop Princess generator (2026-12-14)
+
+### 2026-12-14 · Marvelous Designer · MD pleat test: ImportPatternJSON hung again (Tangerine Tide)
+
+MD pleat test, Tangerine Tide. `pattern_api.ImportPatternJSON` hung again on an empty project (after
 `NewProject()`, no figure, a 4-piece pleat file with fold angles 360/0 at strength 100), dialog watcher running and
 no dialog seen; MD stopped answering `ping`. Second hang in two tries on a file of more than two pieces: treat the
 JSON fold route as unusable without a restart plan. Files: `reference/game/tangerine-tide/md/pleat-test/`.
 Then the user: "I thought the skirt was effectively built since we're using pop princess skirt with just wider
 pleats?" — the skirt's route is a re-run of `tools/create_pop_princess_skirt.py` with fewer pleats, not MD.
-Status: open.
+- Status: folded into the skill's references/failure-modes.md (Blender table, "Marvelous Designer stops answering after ImportPatternJSON") (2026-12-14)
 
-2026-12-14 — Tangerine Tide tee, copper redo. The user circled "bubbles" above the bust. Cause: our own reshaping in
+### 2026-12-14 · Modelling · Tangerine Tide tee, copper redo: our own reshaping made the bubbles
+
+Tangerine Tide tee, copper redo. The user circled "bubbles" above the bust. Cause: our own reshaping in
 `tools/create_tangerine_tide_tee.py` (membrane, cleavage span, rounding, and the blend back to the Y2K shape), written
 12 December for the tucked tee; the shipped Y2K tee and the Pop Princess covered tee (same mesh, hem only) have none
 (raking close-up of `Y2K_Tee`, same tile). Three smoothing/blend tweaks failed. Fix: `--keep-y2k` keeps the shipped
 surface and only grows plumb rows below the cut hem, with a smoothed join; it also loosened the waist the reviewer
 wanted. Lesson: re-running one of our scripts is not the same as re-running a passed recipe; check what the script does
-to the passed mesh before using it. Status: open.
+to the passed mesh before using it.
+- Status: folded into the skill's references/made-before.md ("Re-running a script is not re-running a passed recipe") (2026-12-14)
 
-### 2026-12-14: catalogue part types are a fixed list
+### 2026-12-14 · Tooling · Catalogue part types are a fixed list
 
-- **Area:** Tooling
 - **What:** free-text types drifted to 277 labels ("boot" and "boots", body areas used as types). They are now 196 types in 16 families in `tools/catalog/types.json`; `retype.py` maps aliases onto the list and keeps the old word in `also`; `names.py` reports any type not listed.
 - **Evidence:** [measured] 385 entries retyped, 9,517 parts, 0 types outside the list.
-- **Status:** nothing to fold: the rule is in the tool and its docstring (2026-12-14)
+- Status: nothing to fold: the rule is in the tool and its docstring (2026-12-14)
 
-2026-12-14 — Re-running the Harlequin boot (`tools/create_harlequin_boots.py`) taller, as `tools/create_tangerine_tide_boots.py`:
+### 2026-12-14 · Footwear · Re-running the Harlequin boot taller: two numbers move with the rim
+
+Re-running the Harlequin boot (`tools/create_harlequin_boots.py`) taller, as `tools/create_tangerine_tide_boots.py`:
 two numbers are tied to the rim height and must move with it. shoelib samples the leg only to SHAFT_Z0 + 5 mm x SHAFT_N
 (Harlequin: to .26), so a 31 cm rim cut 1,100 triangles into the calf until SHAFT_N reached past the rim; and the leg skin
 piece's rigid_blend (rigid with the boot below .25) must start above the rim, or the skin bends inside a rigid shaft.
 A boot that stands off the leg: SHAFT_OFF growing with height (--flare, --flare-z), and the shaft bridging allowed onto
-front-facing faces (--shaft-front) for the ankle bone. Status: open (fold into footwear.md).
+front-facing faces (--shaft-front) for the ankle bone.
+- Status: folded into the skill's references/footwear.md (section 3, "Two numbers move with the rim") (2026-12-14)
 
-### 2026-12-14: catalogue names backed up; search by whole words; measured names flagged
+### 2026-12-14 · Tooling · Catalogue names backed up; search by whole words; measured names flagged
 
-- **Area:** Tooling
 - **What:** the part names and construction notes lived only in the ignored reference folder; `tools/catalog/backup.py` now copies them to `tools/catalog/data/` and `names.py` says when the copy is behind. `find.py` matched inside words and in notes at the same weight, and its 24 hits could all come from one garment; it now matches whole words, needs every query word, ranks type over name over notes, and spreads hits across garments. Parts named from measurements score half.
 - **Evidence:** [measured] 1,711 text files, 12 MB; 2,904 of 9,517 parts named from measurements; "snake" now returns 9 hits, all snakes.
-- **Status:** nothing to fold: the rule is in the tools' docstrings (2026-12-14)
+- Status: nothing to fold: the rule is in the tools' docstrings (2026-12-14)
 
-### 2026-12-14: catalogue parts can be pulled into a .blend
+### 2026-12-14 · Tooling · Catalogue parts can be pulled into a .blend
 
-- **Area:** Tooling
 - **What:** `python tools/catalog/pull.py "<visual>#<n>"` lifts catalogue parts (or a whole garment, `--whole`) into a `.blend` under the ignored `reference/game/catalog/_pulled/`, on the HUM_F body and rig in the workbench's frame, with every UV set, the colour map, stored normals and all weights, a check picture, and a `.json` with the source and the reuse right. It refuses to write into a tracked folder. The geometry comes from Divine's DAE, so it also works where Divine refuses glTF (the Maid meshes, 3 UV sets).
 - **Evidence:** [measured] the padded armour's skirt (`HUM_F_ARM_Padded_A_0_Body#25`, 1,850 triangles) against Blender's glTF import of the same GR2: largest vertex distance 0.0009 mm, weight difference 0, no flipped face, UV difference 0.0001; appended into `gladiatrix.blend` (not saved) it sat on the same rig with no missing bone and Knee_L at x = 0.0987 in both. Also pulled: a Maid skirt (3 parts, 3 UV sets), Spartan greaves (3 parts), a repeated leaf string with a ribbon knot from another garment, one whole garment.
 - **Not tested:** nothing pulled has been built into an outfit or seen in game; cloth proxies are not pulled (the cloth paint is in the colour map only).
-- **Status:** folded into the skill's references/modelling.md ("Search the parts catalogue first") and references/mod-patterns.md (2026-12-14)
+- Status: folded into the skill's references/modelling.md ("Search the parts catalogue first") and references/mod-patterns.md (2026-12-14)
 
-## 2026-12-14 — Painted wear on a pleated skirt, a fitted tee and suede boots (Tangerine Tide)
+### 2026-12-14 · Textures · Painted wear on a pleated skirt, a fitted tee and suede boots (Tangerine Tide)
 
 - **A flat render with no folds makes the model invent them.** The skirt's first flat paint-overs drew pleat lines where
   the skirt has none (emission only, so the pleats were invisible). Darkening the flat render by facing (Layer Weight
@@ -11960,9 +11983,9 @@ front-facing faces (--shaft-front) for the ankle bone. Status: open (fold into f
   the leather, 1.2 mm off the skin). Lesson: re-check under-layers against every outer piece that is rebuilt.
 - **The tee took tone only** (lit creases read as shade, `exp(1.5 band)` clipped 0.86-1.05; no relief), the boots relief
   0.9 mm p95 from four left-boot views read mirrored on the right. 18 calls in all, $1.07.
-Status: open (fold into painted-textures.md §2/§7).
+- Status: folded into the skill's references/painted-textures.md (section 2, "What was learned") and skinning.md ("Stacked layers at one place") (2026-12-14)
 
-## 2026-12-14 — Briefs under a skinned skirt: give them the skirt's weights (Tangerine Tide)
+### 2026-12-14 · Skinning · Briefs under a skinned skirt: give them the skirt's weights (Tangerine Tide)
 
 Briefs on body weights under a skirt on its own (Pop Princess) weights crossed it in nearly every frame of every loop,
 idle included (the user saw it at the back in the sneak). Blending each briefs vertex to the skirt's weights at the
@@ -11970,9 +11993,10 @@ nearest point of its leather (full within 8 mm, own beyond 30 mm) cleared idle/w
 of 134 frames (`tools/skin_tangerine_tide_briefs.py`, measured by `tools/check_tangerine_tide_briefs_motion.py`). The
 lesson "layers at one place move alike" applied to an under-layer. A wider blend did nothing; more room put the briefs
 into the skin. What is left is in the sprint and crouch, where the skinned pleats themselves fold in.
-Status: open (fold into skinning.md, layered garments).
+- Status: folded into the skill's references/skinning.md ("Stacked layers at one place") (2026-12-14)
 
 ### 2026-12-14 · Skin pieces · A line at the leg piece's top on Shadowheart is her own skin, not the join (Tangerine Tide boots)
+
 The user, on Shadowheart in the Tangerine Tide boots: "an odd straight line crease on the back of her knee". Zoomed, it
 is a tone step (darker thigh, lighter leg), not a gap. The join measured perfect: 13 places at z 0.52-0.54, moved
 0.002 mm, weights equal, normals 0.016 deg (`ml.skin_piece` join report); in the game's loops it stays within 0.02 mm.
@@ -11981,25 +12005,30 @@ own virtual texture and MSK in `reference/game/banks/HumanFemaleBody.lsx`), whil
 generic body material (5e46e917, `SKIN_MATERIALS`). Of the Body Type 1 player characters only she differs (Karlach
 has her own too, on TIF_FS). Sock Hop's leg piece has the same mismatch on her, but its skirt hides the knee. A
 custom character should show no line; the builder can't pick a material per character.
-Status: open (fold into references/modelling.md "Skin pieces" and other-bodies.md).
+- Status: folded into the skill's references/modelling.md ("Skin pieces"), other-bodies.md and failure-modes.md (In game) (2026-12-14)
 
 ### 2026-12-14 · Texturing · A stitch row filtered out by its own distance cap (Tangerine Tide tee)
+
 The tee's V-band coverstitch rows were drawn at 15.5 and 18.5 mm from the neck edge, but the texels were picked
 within 14 mm, so they were never drawn (0 texels) on any build until the user asked for stitching. Check a feature's
 texel count in the texture report before trusting it is there; `rep["neck_stitch"]` now reports it.
-Status: open.
+- Status: folded into the skill's references/texturing.md (section 4) (2026-12-14)
 
-2026-12-14 — Skin pieces show a tone line on origins with their own body skin (Tangerine Tide boots, Shadowheart).
+### 2026-12-14 · Skin pieces · Skin pieces show a tone line on origins with their own body skin (second note)
+
+Skin pieces show a tone line on origins with their own body skin (Tangerine Tide boots, Shadowheart).
 The user saw a sharp straight line behind Shadowheart's knee at the top of the boots' reshaped lower-leg skin piece
 (TT_Leg_Skin). Geometry is exact: the join moves 0.0019 mm at rest, weights 0.0 off, normals 0.016 deg off, and stays
 within 0.019 mm of the body through idle/walk/run/sprint. Cause: the `_Skin` piece is drawn on the generic HUM_F body
 material (5e46e917...), while Shadowheart wears her own (HUM_F_NKD_Body_Shadowheart, 07dc85eb..., own virtual
 texture 885d5e96..., reference/game/banks/HumanFemaleBody.lsx), so the lower leg takes a different skin tone below the
 join. Expect the same on any origin with her own body material (Karlach etc.); custom characters on the standard body
-should match (not yet tested in game). The Sock Hop legs use the same method; whether they show a line on Shadowheart is unchecked. Status: open, put to
-the user.
+should match (not yet tested in game). The Sock Hop legs use the same method; whether they show a line on Shadowheart is unchecked.
+- Status: folded into the skill's references/modelling.md ("Skin pieces"), other-bodies.md and failure-modes.md (In game) (2026-12-14)
 
-2026-12-14 — First weapon: the Tangerine Tide bo staff (projects/tangerine-tide-staff, test build 1.0.0.0 installed).
+### 2026-12-14 · Builder · First weapon: the Tangerine Tide bo staff
+
+First weapon: the Tangerine Tide bo staff (projects/tangerine-tide-staff, test build 1.0.0.0 installed).
 Builder: kind "quarterstaff" (model.PRESETS/WEAPON_KINDS): stats `WPN_<Module>` type Weapon using WPN_Quarterstaff
 (Weapon.txt), template parent Larian's WPN_HUM_Quarterstaff_A_0 (96e2abaf...) with only VisualTemplate set (no
 Equipment/race map), bodies []. Mesh art/mesh/WPN.gltf; assets.build_weapon_assets writes one visual (Slot Unassigned,
@@ -12010,29 +12039,34 @@ weight 1 to its own node; the quarterstaff runs z -1.363..+0.541 on axis (0, 0.0
 middle z -0.411; WPN_Quarterstaff_REF.GR2 carries a GripZone guide mesh (z -0.814..-0.008, r 22 mm). A glTF written
 with those nodes and IBMs round-trips through Divine unchanged. Gotchas: a tip vertex on the axis gave a zero tangent
 and SharpGLTF refused the file; UV columns need gutters or bilinear filtering shows the neighbour column as a seam.
-Status: open (fold into a weapons reference once it passes in game).
+- Status: open (fold into a weapons reference once it passes in game)
 
 ### 2026-12-14 · In-game photos · A weapon in the shoot: Show weapons and a taller crop (Tangerine Tide, Maddala Deadeye)
+
 The user wanted the bo staff shown ("Character Settings ... Show weapons"). Setting `SelectedActorSettings.ShowWeapons`
 from Lua (`SetProperty`) changes the value but not the game: the staff stayed hidden. The user ticked the box by hand.
 The sheathed staff stands above her head, and `crop.py`'s fixed band (170-1970 of 2160) cut its top in the back views;
 `--band 20,2160` keeps it. The controller now opens Photo Mode through HotBar or HudIndicator. Raw captures and face
 close-ups (3840 px PNGs) go to the ignored `reference/game/<outfit>/ingame-<date>/`, not `art/promo`, which is tracked.
-Status: open (fold into the bg3-ingame-photos skill).
+- Status: folded into the bg3-ingame-photos skill's SKILL.md ("A weapon in the shot"; the HotBar note under Open removed) (2026-12-14)
 
 ### 2026-12-14 · Builder · Split items share one texture set
+
 The user wants items split so players can mix them with other outfits (the Tangerine Tide Tee and Skirt beside the
 combined Tee and Skirt, all camp clothes; "only for players that might want to use a tool to copy them to another slot").
 Each split item carried its own copy of the textures (104 MB pak, and 59 MB of PNGs per copy in Git). Now a split item
 names the textures it reads (`material.json` `textures_from`) and the bundle keeps one copy of identical DDS files
 (`bundle.share_textures`): 54 MB. The split item's own `mask_slots` keep the other half of the underwear showing.
-Docs: `docs/windows-workflow.md` "Paint textures". Status: open (fold into the outfit skill's release/pipeline notes).
+Docs: `docs/windows-workflow.md` "Paint textures".
 Also seen: `tools/smoke_test.py` stops at the quarterstaff kind (a weapon needs art/mesh/WPN.glb); not from this change.
+- Status: folded into the skill's references/release.md (section 1, pieces shipped as items of their own) (2026-12-14)
 
 ### 2026-12-14 · Textures · A badge on a braided belt, and a rerun that dropped the wear
+
 Tangerine Tide's badge (shared/badge): the braid would break the letters, so they are pressed into a small plate where
 the braid is pressed flat. The plate first read lighter than the braid (the braid's grooves shade it darker in render),
 so its tone went to 0.56 of the strand tone before it blended in. A rerun of the texture script without
 `--wear`/`--wear-tee` quietly wrote maps without the painted wear; caught by diffing the maps against HEAD (73,000
 roughness pixels changed across the whole atlas instead of one patch). The script's docstring now names the options.
 Lesson: after re-texturing an approved item, diff the maps against the last commit and expect only the patch you meant.
+- Status: folded into the skill's references/painted-textures.md (section 3, lettering on a plate) and texturing.md (section 4) (2026-12-14)

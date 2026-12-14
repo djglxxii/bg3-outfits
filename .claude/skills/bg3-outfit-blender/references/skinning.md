@@ -417,6 +417,13 @@ differences in their weights carry one through the other in every frame.
   weights ended with 5-6 bones on 154 vertices, which Divine drops. Cap each vertex at its 4 strongest and renormalise
   as the last step of the last script that blends, not at export, and read the influence line on the joined item.
   Blended weights also drift off 1 (0.9987-0.999 on 9 vertices failed the check).
+- **An under-layer takes the outer piece's weights where it lies near it.** Briefs on body weights under a skirt on its
+  own weights crossed it in nearly every frame, idle included. Blending each briefs vertex to the skirt's weights at
+  the nearest point (full within 8 mm, its own beyond 30 mm [mine]) cleared idle, walk and run and cut the sneak from
+  130 to 88 of 134 frames [measured, `tools/check_tangerine_tide_briefs_motion.py`; `tools/skin_tangerine_tide_briefs.py`].
+  A wider blend did nothing; more room put the briefs into the skin.
+- **Re-fit and re-check every under-layer when an outer piece is rebuilt.** Briefs left fitted to an earlier skirt
+  showed through the new one in the textured close-up, not in clay (`tools/fit_tangerine_tide_briefs_under.py`).
 
 ## Cloth parts
 

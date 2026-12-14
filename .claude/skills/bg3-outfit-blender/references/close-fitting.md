@@ -99,6 +99,9 @@ body's depth peaks (the nipple). Draw it as a curve in absolute coordinates (§4
 
 To span the cleavage instead of showing it, see `modelling.md`, "A fitted top that bridges".
 
+**A new close knit top: re-run the tee generator with new numbers first, and keep the shipped surface where the design
+doesn't change it** (`made-before.md`, "Close knit tops"; Tangerine Tide tee, 2026-12-12 and 2026-12-14).
+
 ## 3. The crotch
 
 The user looks here first, and two versions failed review before one "looks much more natural".

@@ -522,6 +522,11 @@ set Custom_1, Custom_2 and the Metal channels, so those dye like any other.
 
 ## 4. Review and gate
 
+- **Read each drawn feature's texel count in the texture report.** A tee's stitch rows were drawn 15.5 and 18.5 mm from
+  the neck edge but picked within 14 mm: 0 texels on every build, unnoticed until the user asked for stitching.
+- **After re-texturing an approved item, diff the maps against the last commit** and expect only the patch you meant. A
+  rerun without the script's wear options wrote maps with no painted wear (73,000 roughness pixels changed, not one
+  patch). Name such options in the script's docstring.
 - **Judge cloth at the edge of a shadow, at the game's pixel size.** Soft, even light and the denoiser hid what
   the game showed at once: grain shows where light grazes. Render the piece under one hard light whose shadow
   edge crosses it, at about 0.45 mm a pixel (the user's inventory view on a 4K screen), with no denoiser, and

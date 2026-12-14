@@ -117,6 +117,8 @@ Agree on these with the user, as for a new outfit (SKILL.md, stage 1):
   badly, because her own body differs (Derethee 1.1.0.3, `docs/validation.md`). Subraces may share one
   equipment race: forest, deep and rock gnomes wear one fit, and lightfoot and strongheart halflings
   another. List the characters the user will test with.
+  An origin with her own body material (Shadowheart, Karlach) still shows a tone step at a skin piece's edge
+  (`modelling.md`, "Skin pieces").
   A race that reaches a fit through `DefaultParent` wears its meshes but not its skin. An item with bare-skin pieces
   (`skin_suffix`) then needs a visual for each skin material that reaches it: tieflings drew the Sock Hop legs on the
   human body's skin until the builder gave them a twin (`SKIN_TWINS`; Sock Hop 1.0.0.34 in game; `docs/windows-workflow.md`,

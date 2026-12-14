@@ -1,6 +1,6 @@
 """Clay renders of the Body Type 2 candidates on the HUM_M body (run in Blender).
 
-  python outfit.py blender -- --background --python tools/render_kunoichi_bt2_candidates.py
+  tools/bin/blender.cmd --background --python tools/render_kunoichi_bt2_candidates.py
 """
 import math, sys
 from pathlib import Path
@@ -20,7 +20,13 @@ def imp(path):
     new = [o for o in bpy.data.objects if o not in before]
     for o in new:
         if o.type == "ARMATURE": o.hide_render = True
-    return [o for o in new if o.type == "MESH"]
+    keep = []
+    for o in new:
+        if o.type == "MESH" and ("_LOD" in o.name or o.name.startswith("Icosphere")):
+            bpy.data.objects.remove(o)
+        elif o.type == "MESH":
+            keep.append(o)
+    return keep
 
 def mat(name, rgb):
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -44,7 +50,12 @@ for glb in sorted(CAND.glob("*.glb")):
     mb, mg = mat("body", (0.35, 0.35, 0.37)), mat("gar", (0.85, 0.85, 0.83))
     for o in body: o.data.materials.clear(); o.data.materials.append(mb)
     for o in gar: o.data.materials.clear(); o.data.materials.append(mg)
-    lo, hi = bounds(gar); c = (lo + hi) / 2; size = max((hi - lo).x, (hi - lo).z, 0.25) * 1.25
+    blo, bhi = bounds(body); H = (bhi - blo).z
+    n = glb.stem
+    lo_f, hi_f = (0.0, 0.2) if ("Footwear" in n) else ((0.0, 0.66) if ("Pants" in n and "Scarf" not in n) else ((0.44, 0.68) if "Scarf" in n else (0.36, 0.93)))
+    zc = blo.z + H * (lo_f + hi_f) / 2
+    c = Vector(((blo.x + bhi.x) / 2, (blo.y + bhi.y) / 2, zc)); size = H * (hi_f - lo_f) * 1.15
+    if "Footwear" in n: size = max(size, 0.45)
     for ang, tag in ((0, "front"), (180, "back"), (60, "side")):
         cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam)
         cam.data.type = "ORTHO"; cam.data.ortho_scale = size * 1.0

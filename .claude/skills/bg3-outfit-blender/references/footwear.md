@@ -90,6 +90,10 @@ the leg is only a form to build on: no skin piece, no skin twin for races with t
   elevation").
 - **Build in the drawn frame.** The Sock Hop shoe is drawn with the foot 3° toe-up from the rest pose. Turn the leg
   piece −3° about the ankle joint, build every part against it, and turn them all back +3° at the end (`sl.tilt`).
+- **A boot in the catalogue of the right size and sole comes before a recipe with new tables.** Show its picture at
+  intake and propose cutting from it. A recipe is for a design of the same proportions as the one that shipped: the
+  Mosh Pit recipe redrawn from new number tables failed three reviews (wellington shaft, long toe) while a catalogue
+  boot found at intake had been filed "for study" (Tangerine Tide, the user, 2026-12-12).
 
 ## 3. Model
 
@@ -195,6 +199,11 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   front (the user marked it); run the leg column right down under the insole's line, or its lower end dents the side
   of the ankle (the high heel's rule, end it above the arch, is for a steep foot). `SHAFT_N` is the number of shaft
   sections, not a density: set it from the rim's height, and raise the leg's ray tree with it.
+- **Two numbers move with the rim when a boot recipe is re-run taller.** `shoelib` samples the leg only to `SHAFT_Z0` +
+  5 mm x `SHAFT_N`: a 31 cm rim cut 1,100 triangles into the calf until `SHAFT_N` reached past it. The leg skin piece's
+  `rigid_blend` must start above the rim, or the skin bends inside a rigid shaft. For a shaft that stands off the leg,
+  grow the offset with height and let the bridging onto front-facing faces (`tools/create_tangerine_tide_boots.py
+  --flare --flare-z --shaft-front`).
 - **Measure a boot's length over the foot only:** over the whole boot the calf's back read as the heel.
 - **A stiff shaft bridges the Achilles dip and the ankle bones.** Built at an offset it follows them "like a sock".
   Smooth the shell outward only, on its own mesh (`modelling.md`, "Bridging hollows on a finished shell"); a straight

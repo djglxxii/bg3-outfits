@@ -179,6 +179,10 @@ brief: what to deliver, what to attach, a shared prompt, and the checks after ge
   items and its description. The meshes are in `modelling.md`, "Fork the nearest item that passed in game".
   Every item a bag holds needs its own `loot.json` with `{"delivery": "none"}`, or it lands loose in the chest as well
   (Pop Princess 1.0.0.21); the bundle build now refuses that double (`chest_twice` in `bg3outfits/bundle.py`).
+- **Pieces also shipped as items of their own share one texture set.** The split item's `material.json` names the
+  item whose textures it reads (`textures_from`), and the bundle keeps one copy of identical DDS files
+  (`share_textures` in `bg3outfits/bundle.py`): Tangerine Tide's pak went from 104 MB to 54 MB [measured]. Its own
+  `mask_slots` keep the other half of the underwear showing (`docs/windows-workflow.md`, "Paint textures").
 - **A piece moved out of an item into its own item** (Harlequin's choker into two Underwear items, 1.0.0.57;
   `tools/split_harlequin_choker.py` is the pattern; handbook 2026-12-11, "Moving a piece out of an item"):
   - Cut it from the built GLB, not the .blend, at every level, so the source item's distance versions carry over.

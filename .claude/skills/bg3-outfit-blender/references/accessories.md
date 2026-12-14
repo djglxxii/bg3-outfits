@@ -34,7 +34,7 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
   When a parameter doesn't explain itself, the compiled shader is the authority.
 - **Measure the line before promising a length.** The chain was planned at 0.95 m from the hips' girth and came
   out at 0.69, because it lies round the waist.
-- **An accessory is optional.** An outfit is one costume, not separates for other mods (`docs/garment-review.md`
+- **An accessory is optional.** An outfit is designed as one costume (`docs/garment-review.md`
   §1): an accessory is its own Underwear item only when the costume makes sense without it; otherwise it goes in the
   half it sits on.
 - **Several accessories ship as combination items.** Agree the set with the user: each optional piece alone, plus
@@ -47,6 +47,10 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
   loop by 28 mm or more, and the front between the thighs' middles clears the hands by 9 mm, on a thigh that lifts.
   Run `tools/check_hip_gear_hands.py` on every belt-hung piece before the plan promises it. Relocate once; if it is
   still in the way, drop it (the user: "don't try and force it"). The Dragon Officer book and satchel were dropped so.
+- **Flat hardware and loose cloth at the side of the hip are in the hands' path too.** Flat rings 8 mm proud were 0 to
+  3.5 mm inside the hand in the walk, and an A-line skirt 20 mm off the side of the thigh 21.7 mm, human and elf
+  [measured, `projects/tangerine-tide/review/blockout.json`, pass 2]. The user judges hand contact in game and accepts
+  some (2026-12-14): report it, don't grind on it.
 - **The rear centre is the place for a carried piece.** The Kunoichi fan sits there on a hip cord, leaning to the back's
   profile (a stadium loft 3.2-6.0 cm wide, 2 cm thick, 17.7° top-in); the lower back curves in, so its top stands off
   the back (3.5 cm against the painting's 1.5). Shorten it until what hangs above (the top's tassels) clears it

@@ -405,6 +405,14 @@ Choose the route by what makes the garment's look (`marvelous-designer.md` §1):
   game (1.0.0.7); the user, 2026-12-04, put that down to not using MD properly (`marvelous-designer.md` §1).
 - **Blender's own cloth** settles tails and stacked hems resting on a shoe (`trousers.md`), but didn't bunch a knit
   tube on a limb.
+
+**A draped piece keeps the drape's surface.** Seams, darts, topstitch and bar tacks are painted, not pressed into it;
+keep edge loops and a seam-distance attribute for the texture code. Four clay passes of modelled grooves (0.3-0.45 mm),
+dart fills and bar tacks on the Tangerine Tide skirt each disturbed the cloth beside them, and the surface drifted up to
+4.8 mm from the approved drape [measured, `projects/tangerine-tide-clothes/review/skirt-clay.json`]; the user: "paint
+the seams on the skirt". A neck or hem on a diagonal belongs in the pattern or the generator's rings: cut across a
+finished grid it leaves a stepped edge.
+
 The method, the checks a drape needs before it is a game mesh, and its maps are in `marvelous-designer.md`; the tools'
 quirks in `docs/drape-tools.md`. Bringing a sewn drape in (one welded sheet thickened per vertex; laps cut beneath and
 laid where they were; points shared without a seam split; the upper binding at an overlap with its own turned edge)
@@ -970,6 +978,11 @@ build it from the local extract and keep its GLB out of Git.
   `DefaultParent` but has her own skin material, and her legs drew human skin until the builder gave her a skin twin
   (`SKIN_TWINS`, Sock Hop 1.0.0.34). It is automatic for HUM_F; for another body, check `SKIN_MATERIALS` in
   `bg3outfits/material.py` lists it.
+- **An origin with her own body skin shows a tone step at the piece's edge.** A `_Skin` piece draws on the body's
+  generic material; Shadowheart (`HUM_F_NKD_Body_Shadowheart`) and Karlach have their own material and skin texture
+  [doc, `reference/game/banks/HumanFemaleBody.lsx`]. The user saw a straight line behind Shadowheart's knee above the
+  Tangerine Tide boots; the join itself measured 0.002 mm at rest and 0.02 mm in the loops. It is not a mesh fault and
+  the builder can't pick a material per character. A custom character should show none [not tested in game].
 
 **Fur cards** (a fuzzy outline: a plush collar, a pompom). Alpha-cut tuft cards, built so they never cross: the export
 gate refuses crossings (`tools/create_sock_hop_collar_fur.py`; Sock Hop 1.0.0.16 in game: "yes that looks perfect now").

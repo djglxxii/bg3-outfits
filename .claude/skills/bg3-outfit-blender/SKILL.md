@@ -42,8 +42,8 @@ the mesh. A question without a real answer is a fault: fix it before showing any
 
 ## Read before starting
 
-- `AGENTS.md`: the hard rules (preserve UUIDs and handles, no Larian assets in Git, camp clothes have no AC, deploy when the user asks).
-- `docs/outfit-art-workflow.md`: the stage checklist, map conventions, see-through materials, the Primal Furs skinning lessons.
+- `AGENTS.md`: the hard rules (preserve UUIDs and handles, no Larian assets in Git, camp clothes have no AC).
+- `docs/outfit-art-workflow.md`: the stage checklist, map conventions, see-through materials.
 - `docs/windows-workflow.md`, the "Fit and skin original art" and "Paint textures" sections: export names, settings, body prefixes, `material.json`.
 - `docs/validation.md`: what has been proven in game and what has not. Read the section for the outfit you're touching.
 - `references/mod-patterns.md` when planning a new outfit: what six well-made mods do (shaders, dye coverage, triangle budget, rigid parts, body coverage) and which of it needs builder work. The evidence is in `docs/third-party-mod-study.md`.
@@ -90,7 +90,7 @@ Full text and evidence: `references/lessons.md`. Read it at stage 1 of every out
 Making the garment:
 - Name the 3D object first: say what object the piece is and its few numbers, build that, then fit it.
 - Find an existing example (Larian's or a mod's, searched by item name) before building a new kind of garment.
-- A real garment first; draft and drape (Marvelous Designer) only when there is none.
+- Our own released recipe first (`made-before.md`), then a real garment; drape in Marvelous Designer only a hanging piece with neither.
 - An outer garment (coat, jacket) is part of the item it is worn over, never its own item in another slot.
 - Fix the pattern, not the vertices.
 - Drape in the pose you skin: the game's rest pose, arms down.

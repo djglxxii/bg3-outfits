@@ -20,6 +20,8 @@ Only outfits that are live on mod.io are listed (the user, 2026-12-12: "just bec
 - The membrane cannot span the cleavage when the neckline is fixed far behind the bust (Sock Hop sank 21 to 22 mm even at L 200 mm). Use `hull_push` to the section hull, or keep the valley if the design shows it.
 - Smooth the fit body (PN triangles) first or its facets show through pale cloth. A crop hem clears the bust when set off the widest section in the 12 mm above it.
 - The tube-cut-by-planes route (Mosh Pit, Hello Owlie) has none of the relax faults at cuts; choose it for tanks and crop tops with straight cuts.
+- **A new close knit tee starts as a re-run of `tools/create_y2k_tee.py` with new design numbers** (neck ring, hem ring, fit). Tangerine Tide's fitted V-neck tee failed as surgery on the finished Y2K mesh (three passes: bust nubs, a stepped V) and took many passes in Marvelous Designer; the generator re-run was clean in one (bust bump 0.17 mm, V edge 0.33 mm off straight [measured], `projects/tangerine-tide-clothes/review/tee-comparison.png`). Marvelous Designer only when the folds must be real geometry.
+- **Re-running a script is not re-running a passed recipe.** Read what the copy does to the passed mesh before using it. The Tangerine Tide copy added its own reshaping (membrane, cleavage span, rounding) and put "bubbles" above the bust that the shipped tee does not have; three smoothing passes failed. Keeping the shipped surface and only growing rows below the hem fixed it (`tools/create_tangerine_tide_tee.py --keep-y2k`).
 
 ## Bodysuits and leotards
 

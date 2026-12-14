@@ -75,6 +75,13 @@ What was learned:
 - **It adds things.** Say "no new rips, holes, patches or pockets". What it added the first time (a rip on each back
   pocket) the user liked and had cut as real holes; then the piece is rebuilt, re-rendered and painted again.
 - **A painting outlives a UV relayout** (it is read by 3D position), but not a change to that piece's shape.
+- **A flat render with no folds makes the model invent them.** A pleated skirt rendered emission-only came back with
+  pleat lines where it has none. Darken the flat render by facing (Layer Weight Facing, 1.0 to 0.55) so the real folds
+  show faintly; the read-back is a ratio, so the mark cancels (`tools/render_tangerine_tide_wear.py --pleat-mark`).
+- **Keep the read-back off parts laid on the cloth.** At 2 mm a skirt's rings printed an outline into the leather; 6 mm
+  cleared it (`--wear-margin` in `tools/texture_tangerine_tide_clothes.py`).
+- **Relief read from one side's views can be mirrored** onto the other (boots: four left-boot views, 0.9 mm p95). A
+  fitted tee took tone only, no relief (§6, "Where painted wear and relief work").
 
 ## 3. Artwork: badges, buttons, prints
 
@@ -99,6 +106,10 @@ flipped). The art sits in a channel whose dye is white, as full colour in the BM
 
 A face attribute that numbers such parts can come back all 0 after a weld. Find each part by its centre from the build
 report instead.
+
+**Lettering on a textured surface needs a flat plate.** A braid would break a badge's letters: press them into a small
+plate where the braid is pressed flat, and darken the plate to the braid's rendered tone (0.56 of the strand tone on
+Tangerine Tide's belt: the grooves shade the braid darker than its colour).
 
 ## 4. Frayed edges from a painted strip
 

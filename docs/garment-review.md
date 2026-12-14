@@ -22,7 +22,9 @@ A question without a real answer is a fault. Fix it before showing anything; don
 Look at the garment as a garment maker would, off the body and on it.
 
 - **Which part of the costume is it?** An outfit is one costume, split across the character sheet's camp slots so
-  that it fills them. It is not a set of separates meant to mix with other mods' clothes. The camp clothes item is
+  that it fills them, and it is designed and reviewed as one costume. Where a piece can stand alone, it also ships as
+  a camp clothes item of its own for players who want single pieces (the user, 2026-12-14; not every slot can be
+  split). The camp clothes item is
   the top half: the costume's main garments. The camp shoes item is the bottom half: the footwear and whatever is
   fitted with it (leg warmers, stockings, the Y2K jeans whose hems bunch over the sneakers). Underwear-slot items
   are optional extras: headwear, jewellery, gloves. The two halves are made for each other, and a piece fitted over

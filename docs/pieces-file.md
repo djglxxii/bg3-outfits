@@ -101,6 +101,15 @@ A join:
 `over` and `under` are piece ids; add `.part` for a part of one (`top_panels.left`). Layer order alone is not a join:
 `held` says what fastens the two at the overlap itself.
 
+## Checks when writing the file
+
+From the first file the inspector read cold (Tangerine Tide, 2026-12-11):
+- Every ring's inside size against what passes through it (a 32 mm ring, 24 mm inside, for a 25 mm strap).
+- Every closed boot's opening: a buckle opens nothing on a rigid tube.
+- Hardware is sized on the object, not from the painted views (one flat ring read 9 cm edge-on and 5 cm face-on).
+- Check the inspector's own reading of the picture against an enlarged crop: it miscounted stripes and swapped left
+  and right.
+
 ## The inspector
 
 One fresh agent (general-purpose), after the file is written and before any modelling. It is one of the two
