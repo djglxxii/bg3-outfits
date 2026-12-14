@@ -128,3 +128,9 @@ on the belt's end, the end (1 mm leather, braided) running from under the left b
 buckle's own parts included (0.3 mm gaps where the centre bar and prong meet the frame). The end is textured as braid.
 Fresh eyes on this (belt2): running when the user asked for the build ("go ahead, build and install for in-game
 test"); its findings go to the user before any change.
+
+Fresh eyes on the fastened buckle (belt2), told to the user: the end is a 1 mm strip on a closed band (a real belt's
+end is the belt itself); the tip reads steel in clay (the clay shades the whole buckle object; textured it is braid);
+nothing shows where the end stops. The user: "fix 3 in the texture, leave 1". The end is now 15% darker, its cut edges
+dark and a dark line runs along its outline on top (texture only, no mesh change); the construction of the end is left
+for the in-game look.

@@ -925,6 +925,17 @@ The same message (`skirt-brief-2.md`) to two blind tailors.
 - Second failed attempt at holding a pleat in the simulation (fold as a plain seam; fold set through the
   pattern file).
 
+### 2026-12-14: the user's conclusions after the skirt runs
+
+- **Reuse first.** "in practice a huge amount of work is burned when possibly just trying to re-use existing things
+  from the parts catalog might be wiser". Order: our released outfits and the parts catalogue first; the blind
+  tailor and machinist only for a hanging piece with no match; a body shell for tight pieces. The tailor's
+  pattern can still serve as a design sheet when altering a borrowed garment.
+- **Pleats only have to look like pleats.** "You don't need to actual craft real pleat-like behavior. As long as
+  it looked like pleats is all that matters." Simulating each fold (cut panels, fold seams, the pattern-file
+  import) was overkill. Build the pleated look as shape and texture: folds modelled as geometry or drawn into
+  the surface on a simple skirt, as our earlier pleated skirts were. The curved-edge import test is dropped.
+
 ## What worked
 
 - A generalised description plus a measurement table was enough for a complete, recognisable western boot

@@ -11,6 +11,10 @@
   "side": "her right (-X)",
   "length_mm": 150
  },
+ "belt_end": {
+  "texels": 13307,
+  "top": 6240
+ },
  "wear": {
   "folder": "C:\\src\\Outfits\\reference\\game\\tangerine-tide\\refpack\\wear-skirt",
   "relief": {
@@ -244,9 +248,9 @@
    0.0282
   ],
   "Leather_Secondary": [
-   0.4403,
-   0.2165,
-   0.074
+   0.4417,
+   0.2172,
+   0.0742
   ],
   "Metal_Primary": [
    0.7781,
