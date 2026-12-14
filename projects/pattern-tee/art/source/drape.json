@@ -1,0 +1,46 @@
+{
+ "obj": "reference/game/pattern-from-description/tee-run7/tee7-draped.obj",
+ "name": "PT_Tee",
+ "pull_in_mm": 3.0,
+ "keep_mm": 2.2,
+ "clean": [
+  "BLK_"
+ ],
+ "pieces": {
+  "Front": {
+   "role": "panel",
+   "colour": 0,
+   "thick_mm": 1.2
+  },
+  "Back": {
+   "role": "panel",
+   "colour": 0,
+   "thick_mm": 1.2
+  },
+  "Sleeve_R": {
+   "role": "sleeve",
+   "colour": 0,
+   "thick_mm": 1.2
+  },
+  "Sleeve_L": {
+   "role": "sleeve",
+   "colour": 0,
+   "thick_mm": 1.2
+  },
+  "SleeveBand_R": {
+   "role": "sleeve",
+   "colour": 1,
+   "thick_mm": 2.0
+  },
+  "SleeveBand_L": {
+   "role": "sleeve",
+   "colour": 1,
+   "thick_mm": 2.0
+  },
+  "Neckband": {
+   "role": "panel",
+   "colour": 1,
+   "thick_mm": 2.0
+  }
+ }
+}

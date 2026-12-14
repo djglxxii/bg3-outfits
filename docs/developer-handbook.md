@@ -11885,3 +11885,9 @@ they were: ten mods (study-only unless an entry says otherwise) and 100 of Laria
 `reference/game/catalog/vanilla/_chunks.json`, chunks 1 and 2 of 13], so "no match" for a Larian garment also needs
 the search by item name.
 Status: folded into AGENTS.md ("Intake: core components, then references the user picks, then build"), the skill's references/stages.md (stage 1) and SKILL.md (stage 1 line), docs/pieces-file.md (`route`) (2026-12-12)
+
+### 2026-12-13 Catalogue: Larian visual names can contain a space
+
+- Area: Tooling
+- Status: open
+- `tools/catalog/run.py --list` split the list file on whitespace, so `HUM_F_CLT_Humans_ Underwear_A` (Larian's name, with a space) was silently skipped: the batch reported 17 of 18 visuals and no failure. Fixed to read one name per line. Check a batch's "done N visuals" against the list length. The vanilla catalogue finished the same day: 638 garments, 8,784 parts.

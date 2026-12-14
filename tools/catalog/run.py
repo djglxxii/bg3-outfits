@@ -584,7 +584,9 @@ def main():
         CULL_BACKFACES = True
         idx, mod_key = VAN.VanillaIndex(), "vanilla"
         pick = set(VAN.chunk_ids(a.chunk)) if a.chunk else None
-        names_ok = set(Path(a.list).read_text(encoding="utf-8").split()) if a.list else None
+        # one name per line: some of Larian's visual names hold a space ("HUM_F_CLT_Humans_ Underwear_A")
+        names_ok = ({ln.strip() for ln in Path(a.list).read_text(encoding="utf-8").splitlines() if ln.strip()}
+                    if a.list else None)
         vids = [vid for vid, v in idx.visuals.items() if rx.search(v["attrs"].get("Name") or "")
                 and (pick is None or vid in pick) and (names_ok is None or v["attrs"].get("Name") in names_ok)]
         VAN.prefetch(idx, vids)

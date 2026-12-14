@@ -1,0 +1,20 @@
+{
+  "shader": "CHAR_BASE_AlphaTest_2S",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Underwear_Bra",
+    "Nipple Covers"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.72,
+      0.72,
+      0.74
+    ],
+    "Cloth_Secondary": [
+      0.1,
+      0.22,
+      0.55
+    ]
+  }
+}
