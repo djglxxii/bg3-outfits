@@ -1,27 +1,35 @@
-# Tangerine Tide | Copper boot study 03 | 14 December
+# Tangerine Tide | Boots, from the Harlequin boot | 14 December
 
 ## Design
 
-HUM_F camp shoes, mid-calf pull-on leather Western boots. Dragon Officer upper and sole volumes used for the proportion check. Riding boot foot cut, tooling and pull tabs remain for the actual build.
+HUM_F camp shoes: mid-calf pull-on boots on a block heel and thin platform, a strap and buckle under the rim, an inner
+zip (pull built, teeth painted later), over the reshaped lower leg drawn in her own skin (skin piece). The Harlequin
+Outfit's released boot (`tools/create_harlequin_boots.py`) re-run by `tools/create_tangerine_tide_boots.py`. Earlier
+copper studies (Dragon Officer volumes, western boots) are replaced.
 
 ## Fit
 
-Peak 39.4 cm, scalloped down front and back. External tape at 20 cm improved from 317 to 334 mm, 347 mm at 25 cm. The calf is roomier at the top. Glossy tiles show horizontal changes at ankle and upper calf. One pair intersection in elf walk across [685 motion samples](../../tangerine-tide/review/copper-blockout/checks.json). No motion pass. Renders omit covered lower legs below 28.5 cm in memory only.
+Rigid shaft standing off the leg: about 6 mm at the ankle, 10-15 mm at the rim (31 cm), 347 mm round at the strap over a
+leg about 250 mm round; the ankle hollows bridged. The foot, platform and heel as the Harlequin boot (10 cm heel, 2.8 cm
+platform, foot 3 degrees toe-up), which passed in game. No crossings with the leg skin or between pieces at rest.
 
 ## Construction
 
-| Volume | Support, overlap, thickness and edge in study 03 |
+| Piece | Held by, overlaps, thickness, edges |
 | --- | --- |
-| Upper pair | Shaped by instep and foot. Turned donor rim with short facing. Open inner edges at facing and lasting margin, 548 boundary edges. Full lining, side pulls and tooling pending. |
-| Sole and heel pair | Closed donor welt, outsole and heel stack seated into upper. Combined depth up to 45.7 mm. Heel joins ground, arch lifts. No lacing or straps. |
+| Upper | Rigid on the shin 80% and foot 20%; shell with a rolled rim, facing turned in 8 mm; closed to the welt. |
+| Sole and heel | Welt, sidewall, outsole and block heel stack under the upper; rigid with it. |
+| Strap and buckle | Strap 12 mm wide round the shaft at 28.3 cm through a keeper and carrier; frame and prong over the strap. |
+| Zip | Pull tab built at the top inner side; the chain painted on the upper (texture stage). |
+| Leg skin | The body's own shins and knees, reshaped calf; rigid with the boot to 5 mm above its rim, the body's weights from 15 cm above. |
 
 ## Opening
 
-Pull on through dipped shaft. Minimum heel tape near 310 mm. Outer girths do not establish a lined passage. Verify with last and lining before accepting.
+Pull on through the shaft with the inner zip opened from the rim to the welt (painted); the strap unbuckled first.
 
 ## Independent review
 
-Study 03, 14 December. The independent reviewer found no established fault. The scalloped tops and firm shafts read naturally. Check internal length and the minimum inside girth through the bend, since only 24 mm separates the sampled outside tape from the bare heel diagonal. Section the pale line at the heel seat, inspect the inside facing, and check heel slip and ankle folds at toe-off. No shipping mesh stamp.
+See the sections below: each build's fresh-eyes findings and the user's decisions (toe and sole judged in game).
 
 ## Harlequin boot re-run, 14 December (copper redo)
 
@@ -46,3 +54,20 @@ Fresh eyes: faults - a ridge and dip at the outer ankle (the ankle bone and the 
 dome narrower than the platform, and the outsole reading as an inset plate under the platform. Could not judge: a keeper
 for the strap, the zip's painted length (it must open near the welt), the rim lining from above, the ankle when bent.
 Sound: rigid shaft, ease at the rim, height, heel and welt. Stopped: put to the user, nothing changed.
+
+### Ankle fix (hq5)
+
+The user: "fix the ankle, judge toe and sole in game". `--shaft-passes=600 --shaft-cap=15 --shaft-z=0.07,0.09
+--shaft-front=0.80,0.97` on top of the flare: the bridging starts lower and reaches the front-facing side of the ankle
+(the first try, without --shaft-front, barely changed it). The ankle ridge is now a soft swell; no crossings.
+
+Fresh eyes: the ankle and shaft sound ("nothing sinking into hollows"; the ankle crease where it bends). Faults: ridges
+across the vamp and toe (the toe, left for the in-game look on the user's word); the inside of the rim faceted in the
+top view, no visible thickness; a sharp V highlight down the shin in the front close-up. Could not judge: what holds
+the strap, strap over the zip, the buckle's depth, the sole plate, the zip's length. Stopped: put to the user.
+
+In game, 14 December (test 1.0.0.2 / boots 1.0.0.1), the user: "This looks good to me."
+
+<!-- audited-meshes
+HUM_F.glb 12dd587401f63d2c3cc800724b46c6eb7aec797af7ff47c9867c0402117d69fb
+-->

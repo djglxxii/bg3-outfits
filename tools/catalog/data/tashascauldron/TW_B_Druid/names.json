@@ -1,0 +1,671 @@
+{
+ "visual": "TW_B_Druid",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Druid#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 1241,
+    "centroid_cm": [
+     -29,
+     140,
+     5
+    ]
+   },
+   "name": "buckled arm strap, her left",
+   "type": "strap",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1241 triangles, 5.7 x 8.9 x 10.1 cm, off skin median 3.31 mm",
+    "bones Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.84, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 721,
+    "centroid_cm": [
+     30,
+     139,
+     5
+    ]
+   },
+   "name": "buckled arm strap, her right",
+   "type": "strap",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "721 triangles, 5.7 x 7.5 x 10.1 cm, off skin median 3.66 mm",
+    "bones Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.736, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 201,
+    "centroid_cm": [
+     -27,
+     139,
+     6
+    ]
+   },
+   "name": "plain arm band",
+   "type": "band",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "201 triangles, 5.7 x 7.7 x 11.2 cm, off skin median 3.63 mm",
+    "bones Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.216, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 678,
+    "centroid_cm": [
+     0,
+     118,
+     -1
+    ]
+   },
+   "name": "folded waist wrap",
+   "type": "wrap",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "678 triangles, 28.7 x 8.7 x 17.0 cm, off skin median 4.97 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.891, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     114,
+     8
+    ]
+   },
+   "name": "leather belt tab",
+   "type": "tab",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 24.6 x 5.0 x 3.2 cm, off skin median 18.82 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.773, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     1,
+     113,
+     9
+    ]
+   },
+   "name": "leather belt tab",
+   "type": "tab",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 2.0 x 4.8 x 3.0 cm, off skin median 24.16 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.803, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     -16,
+     112,
+     -2
+    ]
+   },
+   "name": "leather belt tab",
+   "type": "tab",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 2.4 x 5.1 x 3.1 cm, off skin median 12.47 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.833, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     16,
+     112,
+     -2
+    ]
+   },
+   "name": "leather belt tab",
+   "type": "tab",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 2.0 x 4.7 x 2.9 cm, off skin median 11.12 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.758, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -10,
+     112,
+     -11
+    ]
+   },
+   "name": "curved rope at the waist",
+   "type": "rope",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 3.5 x 1.9 x 2.0 cm, off skin median 20.04 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.869, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 1586,
+    "centroid_cm": [
+     1,
+     112,
+     -2
+    ]
+   },
+   "name": "wide belt with keepers and a ring buckle",
+   "type": "buckle",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1586 triangles, 33.6 x 11.7 x 25.2 cm, off skin median 13.66 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.782, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 659,
+    "centroid_cm": [
+     -2,
+     112,
+     -6
+    ]
+   },
+   "name": "low hip belt with studs",
+   "type": "stud",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "659 triangles, 32.4 x 6.2 x 23.9 cm, off skin median 18.61 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.483, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     11,
+     111,
+     -10
+    ]
+   },
+   "name": "leather belt tab",
+   "type": "tab",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 2.7 x 5.5 x 1.5 cm, off skin median 21.25 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.864, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     8,
+     110,
+     -13
+    ]
+   },
+   "name": "short strap end",
+   "type": "strap end",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 3.2 x 0.5 x 0.5 cm, off skin median 28.46 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.571, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     7,
+     110,
+     -12
+    ]
+   },
+   "name": "shaped ring buckle frame",
+   "type": "buckle",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 4.2 x 3.8 x 1.2 cm, off skin median 24.44 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.637, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     -8,
+     110,
+     -12
+    ]
+   },
+   "name": "leather belt tab",
+   "type": "tab",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 2.6 x 5.5 x 1.6 cm, off skin median 24.79 mm",
+    "bones Root_M, Spine1_M; max 3 influences",
+    "thickness share 0.652, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     2,
+     110,
+     -13
+    ]
+   },
+   "name": "leather belt tab",
+   "type": "tab",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 2.2 x 5.6 x 1.1 cm, off skin median 21.73 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.697, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 518,
+    "centroid_cm": [
+     0,
+     110,
+     -2
+    ]
+   },
+   "name": "loincloth front with a notched edge",
+   "type": "loincloth",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "518 triangles, 34.1 x 21.4 x 26.1 cm, off skin median 10.49 mm",
+    "bones Root_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.533, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -11,
+     109,
+     -11
+    ]
+   },
+   "name": "curved rope at the hip",
+   "type": "rope",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 3.7 x 2.1 x 2.2 cm, off skin median 25.58 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.798, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Druid#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_A_Body_Mesh",
+    "triangles": 1568,
+    "centroid_cm": [
+     0,
+     97,
+     2
+    ]
+   },
+   "name": "hip drape panel",
+   "type": "panel",
+   "also": [
+    "from Larian's Druid A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Druid_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1568 triangles, 42.4 x 32.6 x 26.8 cm, off skin median 18.58 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.996, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  }
+ ]
+}

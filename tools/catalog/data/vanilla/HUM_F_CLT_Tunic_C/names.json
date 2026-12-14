@@ -1,0 +1,292 @@
+{
+ "visual": "HUM_F_CLT_Tunic_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Tunic_C#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 218,
+    "centroid_cm": [
+     0,
+     147,
+     -5
+    ]
+   },
+   "name": "edge band down the wrap top's crossover V",
+   "type": "trim",
+   "also": [
+    "band",
+    "facing",
+    "lapel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed strip (0.23)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "218 triangles, 14.7 x 26.1 x 22.6 cm, off skin median 7.93 mm",
+    "bones Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.232, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_C#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 2520,
+    "centroid_cm": [
+     0,
+     137,
+     1
+    ]
+   },
+   "name": "crossover wrap top with V front and short sleeves",
+   "type": "top",
+   "also": [
+    "wrap top",
+    "kimono",
+    "sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and arms",
+    "edges": "single sheet (0.06)",
+    "ends": null,
+    "closure": "wrap, overlapping fronts held by the sash",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2520 triangles, 68.3 x 35.9 x 29.8 cm, off skin median 21.55 mm",
+    "bones Chest_M, Spine2_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.058, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_C#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     -28,
+     136,
+     5
+    ]
+   },
+   "name": "turned-back short-sleeve hem, her left",
+   "type": "cuff",
+   "also": [
+    "sleeve hem"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "closed band (0.14)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 10.4 x 11.3 x 13.4 cm, off skin median 19.39 mm",
+    "bones Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.138, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_C#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     30,
+     135,
+     4
+    ]
+   },
+   "name": "turned-back short-sleeve hem, her right",
+   "type": "cuff",
+   "also": [
+    "sleeve hem"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "closed band (0.17)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 10.6 x 12.1 x 14.0 cm, off skin median 20.87 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R; max 3 influences",
+    "thickness share 0.169, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_C#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 742,
+    "centroid_cm": [
+     0,
+     121,
+     -4
+    ]
+   },
+   "name": "sash belt round the waist",
+   "type": "sash",
+   "also": [
+    "belt",
+    "obi"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "742 triangles, 26.7 x 5.0 x 20.2 cm, off skin median 16.57 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.016, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_C#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 756,
+    "centroid_cm": [
+     0,
+     104,
+     8
+    ]
+   },
+   "name": "wide culotte shorts, front half, with a slit",
+   "type": "shorts",
+   "also": [
+    "culottes"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and thighs",
+    "edges": "sheet (0.23)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "756 triangles, 42.4 x 32.2 x 19.6 cm, off skin median 22.28 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.234, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_C#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 728,
+    "centroid_cm": [
+     0,
+     103,
+     -11
+    ]
+   },
+   "name": "wide culotte shorts, back half",
+   "type": "shorts",
+   "also": [
+    "culottes"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and thighs",
+    "edges": "sheet (0.24)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "728 triangles, 42.4 x 35.4 x 18.1 cm, off skin median 29.89 mm",
+    "bones Spine1_M, Root_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.242, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_C#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_C_Mesh",
+    "triangles": 1046,
+    "centroid_cm": [
+     0,
+     98,
+     0
+    ]
+   },
+   "name": "hip wrap panels over the shorts, pair",
+   "type": "panel",
+   "also": [
+    "wrap",
+    "skirt panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet (0.32)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1046 triangles, 42.1 x 26.5 x 32.1 cm, off skin median 26.21 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.316, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

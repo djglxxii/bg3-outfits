@@ -1,0 +1,177 @@
+{
+ "visual": "HUM_F_Spartan_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Spartan_Cloak#01",
+   "match": {
+    "mesh": "Cloak.ArmorCoat.Cape.Pin",
+    "triangles": 48,
+    "centroid_cm": [
+     -7,
+     150,
+     -9
+    ]
+   },
+   "name": "cloak pin",
+   "type": "pin",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 4.9 x 3.2 x 2.6 cm, off skin median 39.93 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.808, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Cloak#02",
+   "match": {
+    "mesh": "Cloak.ArmorCoat.Cape",
+    "triangles": 112,
+    "centroid_cm": [
+     -6,
+     150,
+     -9
+    ]
+   },
+   "name": "round brooch at the shoulder",
+   "type": "brooch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 1.9 x 2.2 x 2.0 cm, off skin median 31.5 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.859, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Cloak#03",
+   "match": {
+    "mesh": "Cloak.ArmorCoat.Cape.backface",
+    "triangles": 112,
+    "centroid_cm": [
+     -6,
+     150,
+     -9
+    ]
+   },
+   "name": "round brooch at the shoulder, back face",
+   "type": "brooch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 1.9 x 2.2 x 2.0 cm, off skin median 31.5 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.375, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Cloak#04",
+   "match": {
+    "mesh": "Cloak.ArmorCoat.Cape",
+    "triangles": 11680,
+    "centroid_cm": [
+     0,
+     106,
+     15
+    ]
+   },
+   "name": "long wool cloak",
+   "type": "cape",
+   "also": [
+    "cape",
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "11680 triangles, 60.6 x 144.5 x 38.0 cm, off skin median 92.48 mm",
+    "bones Root_M, Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.082, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Cloak#05",
+   "match": {
+    "mesh": "Cloak.ArmorCoat.Cape.backface",
+    "triangles": 11680,
+    "centroid_cm": [
+     0,
+     106,
+     15
+    ]
+   },
+   "name": "long wool cloak, back face",
+   "type": "cape",
+   "also": [
+    "cape",
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "11680 triangles, 60.6 x 144.5 x 38.0 cm, off skin median 92.48 mm",
+    "bones Root_M, Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.053, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

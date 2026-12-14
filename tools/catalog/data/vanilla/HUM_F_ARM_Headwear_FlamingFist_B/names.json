@@ -1,0 +1,204 @@
+{
+ "visual": "HUM_F_ARM_Headwear_FlamingFist_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_FlamingFist_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_FlamingFist_B_Mesh",
+    "triangles": 1520,
+    "centroid_cm": [
+     0,
+     180,
+     -8
+    ]
+   },
+   "name": "crest on top",
+   "type": "crest",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1520 triangles, 19.8 x 12.2 x 23.0 cm, off skin median 269.43 mm",
+    "bones ; max None influences",
+    "thickness share 0.975, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_FlamingFist_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_FlamingFist_B_Mesh",
+    "triangles": 3413,
+    "centroid_cm": [
+     0,
+     171,
+     -5
+    ]
+   },
+   "name": "helm shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3413 triangles, 18.8 x 25.0 x 22.8 cm, off skin median 177.42 mm",
+    "bones ; max None influences",
+    "thickness share 0.549, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_FlamingFist_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_FlamingFist_B_Mesh",
+    "triangles": 306,
+    "centroid_cm": [
+     -6,
+     164,
+     -7
+    ]
+   },
+   "name": "small side fitting",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "306 triangles, 0.7 x 3.3 x 2.0 cm, off skin median 117.0 mm",
+    "bones ; max None influences",
+    "thickness share 0.961, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_FlamingFist_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_FlamingFist_B_Mesh",
+    "triangles": 244,
+    "centroid_cm": [
+     0,
+     160,
+     -8
+    ]
+   },
+   "name": "small front fitting",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "244 triangles, 5.7 x 2.8 x 1.6 cm, off skin median 93.27 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_FlamingFist_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_FlamingFist_B_Mesh",
+    "triangles": 366,
+    "centroid_cm": [
+     2,
+     160,
+     -8
+    ]
+   },
+   "name": "small front fitting, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "366 triangles, 4.4 x 3.2 x 1.8 cm, off skin median 94.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.961, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_FlamingFist_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_FlamingFist_B_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     -1,
+     160,
+     -8
+    ]
+   },
+   "name": "chin strap end",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 3.1 x 1.0 x 1.5 cm, off skin median 91.16 mm",
+    "bones ; max None influences",
+    "thickness share 0.986, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

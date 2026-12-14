@@ -1,0 +1,280 @@
+{
+ "visual": "HUM_F_CLT_Shirt_D_Corset_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_D_Corset_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Corset_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     0,
+     151,
+     1
+    ]
+   },
+   "name": "neck-hole modesty plate, a small flat fill inside the front neckline",
+   "type": "panel",
+   "also": null,
+   "features": [
+    {
+     "type": "panel",
+     "note": "flat plate under the neckline opening, seen only through it"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only (measured)",
+    "edges": "open single sheet, thickness share 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat plate",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "A filler that closes the view down the neckline onto the hidden Torso region. Worth copying as a habit, not as a part.",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, about 14-18 x 10-13 x 17 cm, median 3 mm off the skin",
+    "one bone (Chest_M), so it never wrinkles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D_Corset_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Corset_Mesh",
+    "triangles": 501,
+    "centroid_cm": [
+     0,
+     144,
+     7
+    ]
+   },
+   "name": "Shirt D back and shoulders, cropped at the corset top",
+   "type": "tunic",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "back yoke and shoulders"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Scapula (measured)",
+    "edges": "open sheet, thickness share 0.03",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "yoke seam",
+    "in_colour_only": null
+   },
+   "notes": "Cut off where the corset covers it.",
+   "reference_value": 2,
+   "technique": [
+    "501 triangles, 34 x 27 x 13 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D_Corset_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Corset_Mesh",
+    "triangles": 646,
+    "centroid_cm": [
+     0,
+     144,
+     -5
+    ]
+   },
+   "name": "Shirt D front with a deep U neck, cropped at the corset top",
+   "type": "tunic",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "front with a deep U neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Scapula (measured)",
+    "edges": "open sheet, thickness share 0.03",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "neck band",
+    "in_colour_only": null
+   },
+   "notes": "Ends just inside the corset top edge.",
+   "reference_value": 2,
+   "technique": [
+    "646 triangles, 34 x 27 x 19 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D_Corset_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Corset_Mesh",
+    "triangles": 2038,
+    "centroid_cm": [
+     0,
+     132,
+     3
+    ]
+   },
+   "name": "long plain sleeve, pair",
+   "type": "sleeve",
+   "also": null,
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "straight long sleeve, slight flare at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to shoulder, twists, elbow, wrist, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.16",
+    "ends": null,
+    "closure": null,
+    "modelled": "sleeve",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,038 triangles for the pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D_Corset_B#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_B_Shirt_D_Mesh",
+    "triangles": 1576,
+    "centroid_cm": [
+     0,
+     124,
+     -4
+    ]
+   },
+   "name": "underbust corset with front lacing, pointed at centre front top and bottom",
+   "type": "corset",
+   "also": [
+    "lacing",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "corset",
+     "note": "waist corset from under the bust to the hip"
+    },
+    {
+     "type": "lacing",
+     "note": "cross lacing down the centre front, relief only"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll pattern on the side panels"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1, Chest_M, Spine2, max 4 (measured)",
+    "edges": "shell with thickness share 0.28-0.33 (measured), bound rim",
+    "ends": null,
+    "closure": "front lacing (normal map only)",
+    "modelled": "body shape and the shaped top and bottom edges",
+    "in_normal_map": "lacing, boning channels, scroll embossing",
+    "in_colour_only": "leather primary/secondary dyes, metal 0.008"
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_H_Corset_B#03. Lacing is not modelled. The shirt under it is cut away (see the peplum part).",
+   "reference_value": 2,
+   "technique": [
+    "1,576 triangles, 29 x 25 x 24 cm, z 1.11-1.36 m",
+    "off-skin median 4 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D_Corset_B#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Corset_Mesh",
+    "triangles": 383,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "inside lining of the wrist, pair",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner shell of the open wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_Twist and Wrist (measured), inside the sleeve",
+    "edges": "thickness share 0.52",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner shell",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same cuff-lining habit as Shirt_E.",
+   "reference_value": 1,
+   "technique": [
+    "383 triangles for the pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D_Corset_B#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Corset_Mesh",
+    "triangles": 406,
+    "centroid_cm": [
+     0,
+     114,
+     -2
+    ]
+   },
+   "name": "shirt tail below the corset, curved hem",
+   "type": "tunic",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "short loose tail of the shirt showing below the corset"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1, Root_M (measured), hangs from the corset",
+    "edges": "open sheet, thickness share 0.01",
+    "ends": null,
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Only the part below the corset exists; the waist under it is cut away.",
+   "reference_value": 3,
+   "technique": [
+    "406 triangles, 32 x 19 x 25 cm, z 1.03-1.23 m"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

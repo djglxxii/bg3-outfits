@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Cloth_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_B_Mesh",
+    "triangles": 2700,
+    "centroid_cm": [
+     0,
+     22,
+     3
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2700 triangles, 34.8 x 45.5 x 30.0 cm, off skin median 12.71 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.073, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

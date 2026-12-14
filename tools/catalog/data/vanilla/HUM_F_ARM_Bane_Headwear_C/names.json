@@ -1,0 +1,173 @@
+{
+ "visual": "HUM_F_ARM_Bane_Headwear_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_C#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_C_Mesh",
+    "triangles": 4418,
+    "centroid_cm": [
+     0,
+     175,
+     -3
+    ]
+   },
+   "name": "tall crest",
+   "type": "crown",
+   "also": [
+    "crest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4418 triangles, 39.1 x 32.9 x 26.2 cm, off skin median 209.07 mm",
+    "bones Head_M; max 4 influences",
+    "thickness share 0.083, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_C#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_C_Mesh",
+    "triangles": 2898,
+    "centroid_cm": [
+     0,
+     167,
+     0
+    ]
+   },
+   "name": "helm",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2898 triangles, 23.5 x 32.9 x 26.0 cm, off skin median 114.11 mm",
+    "bones Head_M, Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.723, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_C#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_C_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     165,
+     -9
+    ]
+   },
+   "name": "side strip, pair",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 11.3 x 2.5 x 1.8 cm, off skin median 136.32 mm",
+    "bones Head_M; max 4 influences",
+    "thickness share 0.858, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_C#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_C_Mesh",
+    "triangles": 178,
+    "centroid_cm": [
+     -5,
+     162,
+     -8
+    ]
+   },
+   "name": "small side piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "178 triangles, 2.6 x 5.7 x 3.0 cm, off skin median 115.6 mm",
+    "bones Head_M; max 4 influences",
+    "thickness share 0.358, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_C#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_C_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     5,
+     162,
+     -9
+    ]
+   },
+   "name": "small side piece, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 2.4 x 5.7 x 1.7 cm, off skin median 117.66 mm",
+    "bones Head_M; max 4 influences",
+    "thickness share 0.415, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

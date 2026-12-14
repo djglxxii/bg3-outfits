@@ -1,0 +1,80 @@
+{
+ "visual": "HUM_F_CLT_Doublet_Rich_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_B_Mesh",
+    "triangles": 2778,
+    "centroid_cm": [
+     -2,
+     131,
+     2
+    ]
+   },
+   "name": "set-in sleeves with a gathered upper sleeve, fitted forearm and turned-back cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff",
+    "puff sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to shoulder, elbow and wrist bones, separate tube from the body",
+    "edges": "closed tube, single sheet; cuff edge turned back",
+    "ends": "top hidden under the doublet's armhole",
+    "closure": null,
+    "modelled": "gathers as broad volume, cuff turn-back",
+    "in_normal_map": "smaller gathers and seam lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2778 triangles, 123.5 x 35.1 x 18.4 cm, off skin median 10.01 mm",
+    "bones Elbow_L, Elbow_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.113, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_B_Mesh",
+    "triangles": 3689,
+    "centroid_cm": [
+     0,
+     128,
+     -1
+    ]
+   },
+   "name": "sleeveless doublet body with wing collar, edge-to-edge front, centre-back vent and long front skirts",
+   "type": "bodice",
+   "also": [
+    "doublet",
+    "collar",
+    "vest",
+    "waistcoat"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the spine and chest bones",
+    "edges": "single sheet with a modelled facing visible inside the front and hem",
+    "ends": null,
+    "closure": "edge to edge at centre front, no fastening modelled",
+    "modelled": "collar, front facing, back vent, hem shape",
+    "in_normal_map": "panel seams, quilted brocade, piping",
+    "in_colour_only": null
+   },
+   "notes": "Good reference for a dressy fitted vest: wing collar and split back hem in 3,689 triangles.",
+   "reference_value": 3,
+   "technique": [
+    "3689 triangles, 40.9 x 64.9 x 30.0 cm, off skin median 15.08 mm",
+    "bones Chest_M, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.116, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

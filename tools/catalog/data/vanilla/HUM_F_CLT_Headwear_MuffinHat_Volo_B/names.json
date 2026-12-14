@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_CLT_Headwear_MuffinHat_Volo_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_Volo_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_Volo_B_Mesh",
+    "triangles": 5842,
+    "centroid_cm": [
+     -1,
+     175,
+     -1
+    ]
+   },
+   "name": "muffin hat body",
+   "type": "hat",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5842 triangles, 29.5 x 19.0 x 32.8 cm, off skin median 205.56 mm",
+    "bones ; max None influences",
+    "thickness share 0.143, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_Volo_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_Volo_B_Mesh",
+    "triangles": 409,
+    "centroid_cm": [
+     0,
+     175,
+     0
+    ]
+   },
+   "name": "hat band",
+   "type": "band",
+   "also": [
+    "hat"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "409 triangles, 19.0 x 7.3 x 22.1 cm, off skin median 189.42 mm",
+    "bones ; max None influences",
+    "thickness share 0.402, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

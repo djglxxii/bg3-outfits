@@ -1,0 +1,460 @@
+{
+ "visual": "HUM_F_ARM_DeathKnight_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Feather_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     -1,
+     192,
+     19
+    ]
+   },
+   "name": "feather card cluster, 1",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 22.4 x 29.6 x 46.5 cm, off skin median 408.45 mm",
+    "bones ; max None influences",
+    "thickness share 0.114, closed, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Feather_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     -4,
+     191,
+     13
+    ]
+   },
+   "name": "feather card cluster, 2",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 17.6 x 33.9 x 33.6 cm, off skin median 356.86 mm",
+    "bones ; max None influences",
+    "thickness share 0.088, closed, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Feather_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     2,
+     191,
+     7
+    ]
+   },
+   "name": "feather card cluster, 3",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 19.7 x 24.6 x 22.1 cm, off skin median 341.45 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Feather_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     -5,
+     191,
+     9
+    ]
+   },
+   "name": "feather card cluster, 4",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 10.5 x 17.6 x 22.7 cm, off skin median 345.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.022, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Feather_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     6,
+     190,
+     14
+    ]
+   },
+   "name": "feather card cluster, 5",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 11.8 x 18.2 x 38.2 cm, off skin median 367.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Feather_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     6,
+     188,
+     14
+    ]
+   },
+   "name": "feather card cluster, 6",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 11.0 x 15.1 x 33.4 cm, off skin median 337.02 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Feather_Mesh",
+    "triangles": 648,
+    "centroid_cm": [
+     0,
+     184,
+     18
+    ]
+   },
+   "name": "feather card cluster, 7",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "648 triangles, 26.8 x 21.1 x 32.6 cm, off skin median 321.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.106, closed, 9 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Mesh",
+    "triangles": 1158,
+    "centroid_cm": [
+     0,
+     181,
+     4
+    ]
+   },
+   "name": "helm crest ridge",
+   "type": "helmet",
+   "also": [
+    "crest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1158 triangles, 14.4 x 4.4 x 18.9 cm, off skin median 249.11 mm",
+    "bones ; max None influences",
+    "thickness share 0.164, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Mesh",
+    "triangles": 1562,
+    "centroid_cm": [
+     0,
+     177,
+     1
+    ]
+   },
+   "name": "helm dome",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1562 triangles, 18.4 x 13.9 x 27.1 cm, off skin median 212.7 mm",
+    "bones ; max None influences",
+    "thickness share 0.043, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     175,
+     -2
+    ]
+   },
+   "name": "helm inner piece",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 14.4 x 6.0 x 21.0 cm, off skin median 198.48 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Mesh",
+    "triangles": 606,
+    "centroid_cm": [
+     0,
+     169,
+     5
+    ]
+   },
+   "name": "face guard",
+   "type": "helmet",
+   "also": [
+    "visor"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "606 triangles, 19.2 x 14.3 x 13.0 cm, off skin median 126.73 mm",
+    "bones ; max None influences",
+    "thickness share 0.023, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#12",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Mesh",
+    "triangles": 718,
+    "centroid_cm": [
+     0,
+     166,
+     -6
+    ]
+   },
+   "name": "cheek guards",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "718 triangles, 19.3 x 19.9 x 19.0 cm, off skin median 128.38 mm",
+    "bones ; max None influences",
+    "thickness share 0.003, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DeathKnight_Headwear#13",
+   "match": {
+    "mesh": "HUM_F_ARM_DeathKnight_Headwear_Mesh",
+    "triangles": 370,
+    "centroid_cm": [
+     0,
+     165,
+     -1
+    ]
+   },
+   "name": "neck guard",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "370 triangles, 18.3 x 21.5 x 25.8 cm, off skin median 97.68 mm",
+    "bones ; max None influences",
+    "thickness share 0.005, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,603 @@
+{
+ "visual": "HUM_F_ARM_Bane_Plate_Footwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 736,
+    "centroid_cm": [
+     0,
+     44,
+     -3
+    ]
+   },
+   "name": "pointed knee cop with two hex studs",
+   "type": "plate",
+   "also": [
+    "knee",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "736 triangles, 27.5 x 14.0 x 4.2 cm, off skin median 22.34 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.647, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 1012,
+    "centroid_cm": [
+     0,
+     43,
+     6
+    ]
+   },
+   "name": "curved knee plate with spiral relief",
+   "type": "plate",
+   "also": [
+    "knee"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1012 triangles, 37.1 x 20.5 x 16.1 cm, off skin median 21.16 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.827, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 1012,
+    "centroid_cm": [
+     0,
+     43,
+     6
+    ]
+   },
+   "name": "curved knee plate, second",
+   "type": "plate",
+   "also": [
+    "knee"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1012 triangles, 18.4 x 20.4 x 16.1 cm, off skin median 21.92 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.827, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     25,
+     10
+    ]
+   },
+   "name": "pebbled strap",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 30.2 x 1.7 x 4.1 cm, off skin median 10.98 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     25,
+     7
+    ]
+   },
+   "name": "strap end with a ring",
+   "type": "strap",
+   "also": [
+    "ring",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 10.7 x 2.2 x 3.2 cm, off skin median 12.57 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     25,
+     7
+    ]
+   },
+   "name": "strap end with a ring, second",
+   "type": "strap",
+   "also": [
+    "ring",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 30.5 x 2.2 x 3.2 cm, off skin median 8.65 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     21,
+     9
+    ]
+   },
+   "name": "pebbled strap, second",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 28.8 x 1.5 x 3.7 cm, off skin median 12.94 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.977, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     21,
+     7
+    ]
+   },
+   "name": "strap end with a ring, third",
+   "type": "strap",
+   "also": [
+    "ring",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 11.4 x 2.3 x 3.2 cm, off skin median 13.99 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     21,
+     7
+    ]
+   },
+   "name": "strap end with a ring, fourth",
+   "type": "strap",
+   "also": [
+    "ring",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 29.2 x 2.3 x 3.2 cm, off skin median 10.76 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 1624,
+    "centroid_cm": [
+     0,
+     19,
+     3
+    ]
+   },
+   "name": "tooled shin guard with scroll relief",
+   "type": "greave",
+   "also": [
+    "shin",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1624 triangles, 30.6 x 30.3 x 8.7 cm, off skin median 14.05 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.772, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     17,
+     7
+    ]
+   },
+   "name": "strap end with a ring, fifth",
+   "type": "strap",
+   "also": [
+    "ring",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 11.6 x 2.3 x 3.1 cm, off skin median 15.54 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     17,
+     7
+    ]
+   },
+   "name": "strap end with a ring, sixth",
+   "type": "strap",
+   "also": [
+    "ring",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 28.7 x 2.3 x 3.1 cm, off skin median 14.26 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     17,
+     9
+    ]
+   },
+   "name": "pebbled strap, third",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 28.3 x 1.9 x 3.8 cm, off skin median 14.56 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 2024,
+    "centroid_cm": [
+     0,
+     16,
+     1
+    ]
+   },
+   "name": "soft knee boot",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2024 triangles, 33.1 x 45.6 x 29.9 cm, off skin median 11.27 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.104, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 592,
+    "centroid_cm": [
+     0,
+     7,
+     -1
+    ]
+   },
+   "name": "toe cap plate",
+   "type": "plate",
+   "also": [
+    "toe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "592 triangles, 27.5 x 5.6 x 4.3 cm, off skin median 11.25 mm",
+    "bones Ankle_L, Ankle_R; max 3 influences",
+    "thickness share 0.72, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 1296,
+    "centroid_cm": [
+     0,
+     6,
+     7
+    ]
+   },
+   "name": "instep plate with spiral relief",
+   "type": "plate",
+   "also": [
+    "instep"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1296 triangles, 29.6 x 10.2 x 12.5 cm, off skin median 21.6 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.883, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Plate_Footwear_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Plate_Footwear_A_Mesh",
+    "triangles": 712,
+    "centroid_cm": [
+     0,
+     4,
+     -4
+    ]
+   },
+   "name": "ankle band with relief",
+   "type": "band",
+   "also": [
+    "ankle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "712 triangles, 30.2 x 8.4 x 8.5 cm, off skin median 14.26 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 2 influences",
+    "thickness share 0.883, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

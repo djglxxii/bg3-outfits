@@ -1,0 +1,573 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Helm_Of_Teleportation",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     0,
+     181,
+     -12
+    ]
+   },
+   "name": "octahedral gem",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 2.1 x 3.9 x 2.0 cm, off skin median 288.78 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.2, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 1972,
+    "centroid_cm": [
+     0,
+     181,
+     -10
+    ]
+   },
+   "name": "swept fan crest",
+   "type": "crest",
+   "also": [
+    "wing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1972 triangles, 12.8 x 14.8 x 1.8 cm, off skin median 268.96 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.982, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 910,
+    "centroid_cm": [
+     0,
+     180,
+     -10
+    ]
+   },
+   "name": "split-ring arch over the brow",
+   "type": "crest",
+   "also": [
+    "arch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "910 triangles, 15.1 x 18.4 x 2.6 cm, off skin median 252.96 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.973, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 1658,
+    "centroid_cm": [
+     0,
+     180,
+     2
+    ]
+   },
+   "name": "domed skull with a top spike and engraved rim",
+   "type": "helmet",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "engraving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1658 triangles, 19.8 x 26.2 x 24.3 cm, off skin median 234.16 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.181, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 490,
+    "centroid_cm": [
+     0,
+     177,
+     -12
+    ]
+   },
+   "name": "pointed nose ornament",
+   "type": "ornament",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "490 triangles, 2.5 x 6.6 x 2.2 cm, off skin median 252.32 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.769, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 1278,
+    "centroid_cm": [
+     0,
+     173,
+     -11
+    ]
+   },
+   "name": "antler-like brow ornament",
+   "type": "ornament",
+   "also": [
+    "antler"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1278 triangles, 12.9 x 9.9 x 4.1 cm, off skin median 221.82 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.963, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 2776,
+    "centroid_cm": [
+     0,
+     172,
+     -4
+    ]
+   },
+   "name": "framing strip round the face",
+   "type": "strip",
+   "also": [
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2776 triangles, 19.5 x 8.6 x 23.5 cm, off skin median 171.65 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.921, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 2860,
+    "centroid_cm": [
+     0,
+     169,
+     -3
+    ]
+   },
+   "name": "curved rim band with modelled staples",
+   "type": "band",
+   "also": [
+    "rim",
+    "staple"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2860 triangles, 20.5 x 10.6 x 13.7 cm, off skin median 154.59 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.95, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 3800,
+    "centroid_cm": [
+     0,
+     168,
+     -1
+    ]
+   },
+   "name": "quilted padded cheek lame with studs",
+   "type": "cheek guard",
+   "also": [
+    "padded",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3800 triangles, 19.1 x 16.5 x 7.8 cm, off skin median 153.8 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.688, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 984,
+    "centroid_cm": [
+     0,
+     168,
+     -1
+    ]
+   },
+   "name": "mail cowl",
+   "type": "mail",
+   "also": [
+    "coif",
+    "cowl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "984 triangles, 16.7 x 21.4 x 20.5 cm, off skin median 105.78 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.011, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 5008,
+    "centroid_cm": [
+     0,
+     167,
+     4
+    ]
+   },
+   "name": "quilted padded cheek lame, double, with studs",
+   "type": "cheek guard",
+   "also": [
+    "padded",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5008 triangles, 19.2 x 17.5 x 9.1 cm, off skin median 109.76 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.607, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 1234,
+    "centroid_cm": [
+     0,
+     167,
+     9
+    ]
+   },
+   "name": "pointed brow band",
+   "type": "band",
+   "also": [
+    "brow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1234 triangles, 17.0 x 9.1 x 7.0 cm, off skin median 112.0 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.692, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 3384,
+    "centroid_cm": [
+     0,
+     167,
+     -5
+    ]
+   },
+   "name": "quilted padded cheek lame with studs, back",
+   "type": "cheek guard",
+   "also": [
+    "padded",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3384 triangles, 17.7 x 17.6 x 6.7 cm, off skin median 142.36 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.679, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 1336,
+    "centroid_cm": [
+     0,
+     164,
+     8
+    ]
+   },
+   "name": "quilted lame at the nape",
+   "type": "neck guard",
+   "also": [
+    "padded"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1336 triangles, 11.1 x 10.2 x 3.5 cm, off skin median 80.0 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.6, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     1,
+     164,
+     8
+    ]
+   },
+   "name": "quilted neck lame with studs",
+   "type": "neck guard",
+   "also": [
+    "padded",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 6.5 x 10.1 x 3.6 cm, off skin median 69.26 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.54, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helm_Of_Teleportation#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helm_Of_Teleportation_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     -1,
+     164,
+     8
+    ]
+   },
+   "name": "quilted neck lame with studs, second",
+   "type": "neck guard",
+   "also": [
+    "padded",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 6.3 x 10.2 x 3.5 cm, off skin median 68.49 mm",
+    "bones Neck_M, Head_M; max 3 influences",
+    "thickness share 0.561, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,905 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Beast",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -2,
+     192,
+     0
+    ]
+   },
+   "name": "ostrich plume cards, 1",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 8.0 x 8.9 x 8.6 cm, off skin median 365.56 mm",
+    "bones ; max None influences",
+    "thickness share 0.955, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     192,
+     7
+    ]
+   },
+   "name": "ostrich plume cards, 2",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 6.5 x 6.9 x 10.5 cm, off skin median 350.52 mm",
+    "bones ; max None influences",
+    "thickness share 0.833, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 404,
+    "centroid_cm": [
+     0,
+     192,
+     1
+    ]
+   },
+   "name": "ostrich plume cards, 3",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "404 triangles, 11.0 x 14.4 x 12.0 cm, off skin median 352.66 mm",
+    "bones ; max None influences",
+    "thickness share 0.863, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     1,
+     192,
+     5
+    ]
+   },
+   "name": "ostrich plume cards, 4",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 10.4 x 9.4 x 12.6 cm, off skin median 344.65 mm",
+    "bones ; max None influences",
+    "thickness share 0.826, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     -1,
+     191,
+     -2
+    ]
+   },
+   "name": "ostrich plume cards, 5",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 9.9 x 12.2 x 9.1 cm, off skin median 359.46 mm",
+    "bones ; max None influences",
+    "thickness share 0.84, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     2,
+     191,
+     -1
+    ]
+   },
+   "name": "ostrich plume cards, 6",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 6.3 x 8.5 x 15.4 cm, off skin median 344.68 mm",
+    "bones ; max None influences",
+    "thickness share 0.839, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -3,
+     190,
+     4
+    ]
+   },
+   "name": "ostrich plume cards, 7",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 9.1 x 12.5 x 10.1 cm, off skin median 336.48 mm",
+    "bones ; max None influences",
+    "thickness share 0.866, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     190,
+     5
+    ]
+   },
+   "name": "ostrich plume cards, 8",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 13.0 x 12.4 x 24.9 cm, off skin median 331.81 mm",
+    "bones ; max None influences",
+    "thickness share 0.71, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 490,
+    "centroid_cm": [
+     -1,
+     189,
+     0
+    ]
+   },
+   "name": "ostrich plume cards, 9",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "490 triangles, 15.1 x 16.9 x 26.5 cm, off skin median 335.08 mm",
+    "bones ; max None influences",
+    "thickness share 0.78, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     1,
+     189,
+     -4
+    ]
+   },
+   "name": "ostrich plume cards, 10",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 8.0 x 13.8 x 7.5 cm, off skin median 338.7 mm",
+    "bones ; max None influences",
+    "thickness share 0.827, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     -1,
+     188,
+     -6
+    ]
+   },
+   "name": "ostrich plume cards, 11",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 6.6 x 15.8 x 5.9 cm, off skin median 332.64 mm",
+    "bones ; max None influences",
+    "thickness share 0.846, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     -2,
+     188,
+     -5
+    ]
+   },
+   "name": "ostrich plume cards, 12",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 7.7 x 12.4 x 13.7 cm, off skin median 337.19 mm",
+    "bones ; max None influences",
+    "thickness share 0.875, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     188,
+     0
+    ]
+   },
+   "name": "ostrich plume cards, 13",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 14.4 x 16.1 x 27.0 cm, off skin median 323.64 mm",
+    "bones ; max None influences",
+    "thickness share 0.825, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     -2,
+     188,
+     -3
+    ]
+   },
+   "name": "ostrich plume cards, 14",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 4.0 x 7.3 x 9.5 cm, off skin median 322.91 mm",
+    "bones ; max None influences",
+    "thickness share 0.925, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 404,
+    "centroid_cm": [
+     -2,
+     187,
+     5
+    ]
+   },
+   "name": "ostrich plume cards, 15",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "404 triangles, 8.2 x 19.1 x 16.9 cm, off skin median 302.45 mm",
+    "bones ; max None influences",
+    "thickness share 0.851, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     -2,
+     187,
+     -4
+    ]
+   },
+   "name": "ostrich plume cards, 16",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 7.8 x 11.9 x 13.1 cm, off skin median 322.42 mm",
+    "bones ; max None influences",
+    "thickness share 0.925, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     -1,
+     187,
+     0
+    ]
+   },
+   "name": "ostrich plume cards, 17",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 7.6 x 14.1 x 13.1 cm, off skin median 314.32 mm",
+    "bones ; max None influences",
+    "thickness share 0.895, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     187,
+     -9
+    ]
+   },
+   "name": "ostrich plume cards, 18",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 5.6 x 12.0 x 5.9 cm, off skin median 328.36 mm",
+    "bones ; max None influences",
+    "thickness share 0.872, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     -2,
+     186,
+     -6
+    ]
+   },
+   "name": "ostrich plume cards, 19",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 5.5 x 8.7 x 8.5 cm, off skin median 321.8 mm",
+    "bones ; max None influences",
+    "thickness share 0.858, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 860,
+    "centroid_cm": [
+     0,
+     186,
+     11
+    ]
+   },
+   "name": "ostrich plume cards, 20",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "860 triangles, 13.8 x 19.1 x 20.3 cm, off skin median 289.92 mm",
+    "bones ; max None influences",
+    "thickness share 0.796, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     -2,
+     185,
+     -9
+    ]
+   },
+   "name": "ostrich plume cards, 21",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 5.6 x 10.9 x 7.9 cm, off skin median 321.11 mm",
+    "bones ; max None influences",
+    "thickness share 0.917, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     1,
+     185,
+     -9
+    ]
+   },
+   "name": "ostrich plume cards, 22",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 3.2 x 10.4 x 8.4 cm, off skin median 314.07 mm",
+    "bones ; max None influences",
+    "thickness share 0.849, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     -1,
+     184,
+     1
+    ]
+   },
+   "name": "ostrich plume cards, 23",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 13.6 x 23.7 x 35.0 cm, off skin median 301.38 mm",
+    "bones ; max None influences",
+    "thickness share 0.729, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     -5,
+     182,
+     1
+    ]
+   },
+   "name": "strap tab with button, her left",
+   "type": "strap",
+   "also": [
+    "tab",
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "364 triangles, 8.0 x 15.5 x 6.2 cm, off skin median 243.54 mm",
+    "bones ; max None influences",
+    "thickness share 0.864, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Beast#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Beast_Mesh",
+    "triangles": 1952,
+    "centroid_cm": [
+     0,
+     179,
+     -1
+    ]
+   },
+   "name": "bicorne hat",
+   "type": "hat",
+   "also": [
+    "bicorne"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1952 triangles, 17.0 x 20.0 x 40.1 cm, off skin median 247.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.371, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

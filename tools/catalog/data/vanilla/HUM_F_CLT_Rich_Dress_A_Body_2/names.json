@@ -1,0 +1,318 @@
+{
+ "visual": "HUM_F_CLT_Rich_Dress_A_Body_2",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_Dress_A_Body_2#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_A_Body_2_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     142,
+     -9
+    ]
+   },
+   "name": "quilted front panel (stomacher) under the open bodice",
+   "type": "panel",
+   "also": [
+    "quilting",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "quilted front panel (stomacher) under the open bodice"
+    },
+    {
+     "type": "quilting",
+     "note": "vertical quilted channels"
+    },
+    {
+     "type": "strap",
+     "note": "shoulder straps"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (96), Scapulas",
+    "edges": "open sheet, thickness share 0.214 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "flat panel",
+    "in_normal_map": "quilting channels",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Rich_Dress_A_Body#01. 3.5 mm off the skin.",
+   "reference_value": 2,
+   "technique": [
+    "224 triangles, 21.9 x 34.5 x 18.7 cm",
+    "cloth-flagged mesh, bones Chest_M (96), Scapula_R (17), Scapula_L (17), max 4 influences",
+    "off the skin median 3.5 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_A_Body_2#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_A_Body_2_Mesh",
+    "triangles": 912,
+    "centroid_cm": [
+     0,
+     140,
+     -2
+    ]
+   },
+   "name": "bodice / short open jacket over the stomacher",
+   "type": "bodice",
+   "also": [],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "bodice / short open jacket over the stomacher"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (285), Scapulas, Spine2_M",
+    "edges": "open sheet, thickness share 0.339 (measured)",
+    "ends": null,
+    "closure": "open front",
+    "modelled": "body",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Rich_Dress_A_Body#02. Thickness 0.34.",
+   "reference_value": 2,
+   "technique": [
+    "912 triangles, 30.0 x 35.0 x 28.3 cm",
+    "cloth-flagged mesh, bones Chest_M (285), Scapula_R (76), Scapula_L (76), max 4 influences",
+    "off the skin median 9.65 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_A_Body_2#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_A_Body_2_Mesh",
+    "triangles": 1350,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "long sleeves with flared cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "long sleeves with flared cuff, pair"
+    },
+    {
+     "type": "cuff",
+     "note": "flared trumpet cuff"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder twists, Wrist_L/R",
+    "edges": "open sheet, thickness share 0.146 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "sleeve",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Rich_Dress_A_Body#03. Single sheet (0.15).",
+   "reference_value": 2,
+   "technique": [
+    "1,350 triangles, 126.8 x 41.5 x 19.1 cm",
+    "cloth-flagged mesh, bones Wrist_R (90), Wrist_L (90), Shoulder_R_Twist_01 (84), max 4 influences",
+    "off the skin median 8.01 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_A_Body_2#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_A_Body_2_Mesh",
+    "triangles": 2488,
+    "centroid_cm": [
+     -2,
+     122,
+     -3
+    ]
+   },
+   "name": "studded belt at the waist",
+   "type": "belt",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "studded belt at the waist"
+    },
+    {
+     "type": "stud",
+     "note": "round and square studs"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2_M (948), Spine1_M",
+    "edges": "closed shell, thickness share 0.482 (measured)",
+    "ends": null,
+    "closure": "none shown",
+    "modelled": "closed band, modelled studs",
+    "in_normal_map": "edge beading",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Rich_Dress_A_Body#04. 2,488 tris for a belt: studs are geometry. Same mesh in Rich_Shirt_A_Body #02.",
+   "reference_value": 2,
+   "technique": [
+    "2,488 triangles, 24.9 x 4.9 x 20.5 cm",
+    "cloth-flagged mesh, bones Spine2_M (948), Spine1_M (320), max 4 influences",
+    "off the skin median 14.95 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_A_Body_2#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_A_Body_2_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     120,
+     -1
+    ]
+   },
+   "name": "cuff facing inside the flared sleeve ends, pair",
+   "type": "cuff",
+   "also": [],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "cuff facing inside the flared sleeve ends, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist_L/R, Elbow twists",
+    "edges": "open sheet, thickness share 0.421 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "inner shell",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Rich_Dress_A_Body#05. Gives the flared cuff an inside.",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles, 126.4 x 13.4 x 11.2 cm",
+    "cloth-flagged mesh, bones Wrist_R (47), Wrist_L (47), Elbow_Twist_R (29), max 3 influences",
+    "off the skin median 16.57 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_A_Body_2#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_A_Trim_B_Mesh",
+    "triangles": 1260,
+    "centroid_cm": [
+     0,
+     116,
+     -9
+    ]
+   },
+   "name": "front trim / collar band, version B (Trim_B), shoulders to hem",
+   "type": "trim",
+   "also": [
+    "collar",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "front trim / collar band, version B (Trim_B), shoulders to hem"
+    },
+    {
+     "type": "collar",
+     "note": "wide flat collar"
+    },
+    {
+     "type": "trim",
+     "note": "narrower front bands"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Scapulas; own 230-tri proxy, AnimDriveSpringForce 125",
+    "edges": "closed shell, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": "open front",
+    "modelled": "closed double shell (1.0)",
+    "in_normal_map": "pattern",
+    "in_colour_only": null
+   },
+   "notes": "Variant trim on its own proxy.",
+   "reference_value": 3,
+   "technique": [
+    "1,260 triangles, 39.9 x 146.1 x 36.0 cm",
+    "cloth-flagged mesh, bones Chest_M (184), Scapula_R (78), Scapula_L (78), max 4 influences",
+    "off the skin median 19.1 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_A_Body_2#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_A_Body_2_Mesh",
+    "triangles": 1596,
+    "centroid_cm": [
+     0,
+     64,
+     7
+    ]
+   },
+   "name": "floor-length skirt",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "floor-length skirt"
+    },
+    {
+     "type": "skirt",
+     "note": "full gathered A-line"
+    },
+    {
+     "type": "hem",
+     "note": "hem at 0.10 m"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/R, Root_M, Spine1_M; simulated through a 660-tri proxy",
+    "edges": "closed shell, thickness share 0.045 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "closed shell, two sides on one surface",
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Rich_Dress_A_Body#07. Closed (boundary 0) but thickness share 0.045: two shells meeting at the hem rather than a doubled cloth. 111 mm off the skin.",
+   "reference_value": 2,
+   "technique": [
+    "1,596 triangles, 87.2 x 110.7 x 63.7 cm",
+    "cloth-flagged mesh, bones Knee_L (105), Knee_R (102), Root_M (57), max 4 influences",
+    "off the skin median 111.31 mm"
+   ],
+   "named_from": "copied entry"
+  }
+ ],
+ "retired": []
+}

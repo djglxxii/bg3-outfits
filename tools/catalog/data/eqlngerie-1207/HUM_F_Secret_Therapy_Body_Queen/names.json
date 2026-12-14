@@ -1,0 +1,1131 @@
+{
+ "visual": "HUM_F_Secret_Therapy_Body_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#01",
+   "match": {
+    "mesh": "Top",
+    "triangles": 197,
+    "centroid_cm": [
+     0,
+     158,
+     1
+    ]
+   },
+   "name": "halter neck band, stand-up band round the neck",
+   "type": "choker",
+   "also": [
+    "halter",
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "choker",
+     "note": "flat upright band, 4 cm tall"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck, Neck_M/Chest_M, max 3 influences (measured); cups #07/#08 run up into it",
+    "edges": "open sheet, thickness share 0.15 (measured); single-layer band, no rolled edge (from the pictures)",
+    "ends": null,
+    "closure": "none modelled; the back tie #02/#04/#05 stands in for one",
+    "modelled": "band",
+    "in_normal_map": "faint fabric grain",
+    "in_colour_only": null
+   },
+   "notes": "Plain ring band; the stand-off from the skin is large for a neckband. same construction as HUM_F_Secret_Therapy_Body_Base#01; cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "197 triangles, 12 x 4 x 11 cm, z 1.56-1.61 m",
+    "stands off the neck: median 35 mm, p90 56 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-halter",
+    "what": "halter top: neck band, back tie and two gathered cups",
+    "role": "neck band"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#02",
+   "match": {
+    "mesh": "Top",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     156,
+     8
+    ]
+   },
+   "name": "back neck tie loops, pair of flat strips at the nape",
+   "type": "bow",
+   "also": [
+    "ribbon",
+    "halter"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "two flat strips stand for the loops of the nape tie"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back of the neck band #01, Chest_M/Neck_M (measured)",
+    "edges": "open sheet, thickness share 0.065 (measured); flat strips with cut ends",
+    "ends": "short pointed ends",
+    "closure": "a tied bow at the nape implied, no knot modelled",
+    "modelled": "two flat strips",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Reads as a nape bow only with the tails #04/#05 hanging below it. same construction as HUM_F_Secret_Therapy_Body_Base#02; cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles for the pair, 11 x 7 x 4 cm",
+    "rigid to the neck, not simulated (Top mesh has no cloth flag)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-halter",
+    "what": "halter top: neck band, back tie and two gathered cups",
+    "role": "nape tie loops"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#03",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 283,
+    "centroid_cm": [
+     0,
+     152,
+     -4
+    ]
+   },
+   "name": "fine double necklace, two strands at different lengths",
+   "type": "necklace",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "necklace",
+     "note": "two thin strands, upper one carries the stone #06"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the chest from the neck band sides, Chest_M/Neck_M (measured); hangs from #01 by the part data",
+    "edges": "flat ribbon strips, thickness share 0.004 (measured); open sheet with 279 boundary edges",
+    "ends": "strand ends tucked under the neck band (from the pictures)",
+    "closure": null,
+    "modelled": "two flat strips",
+    "in_normal_map": null,
+    "in_colour_only": "gold colour by the colour map"
+   },
+   "notes": "Not tubes: flat bands that read as fine chain only from the front. same construction as HUM_F_Secret_Therapy_Body_Base#03; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "283 triangles for both strands, 12 x 14 x 13 cm",
+    "flat strips 5 mm off the skin (median), p90 11 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#04",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 18,
+    "centroid_cm": [
+     1,
+     151,
+     12
+    ]
+   },
+   "name": "back neck tie tail, centre-back, hanging",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "single hanging tail from the nape tie"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the nape tie #02 (from the pictures); in the Skirt mesh, cloth flag set (measured)",
+    "edges": "open single sheet, 20 boundary edges (measured)",
+    "ends": "cut point at the bottom",
+    "closure": null,
+    "modelled": "flat strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Measured side is centre; it is the right-hand of the two nape tails seen from behind (from the pictures). same construction as HUM_F_Secret_Therapy_Body_Base#04; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "18 triangles, 2 x 16 x 8 cm",
+    "kept in the Skirt mesh so the skirt's cloth setup moves it"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-halter",
+    "what": "halter top: neck band, back tie and two gathered cups",
+    "role": "nape tie tail"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#05",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 18,
+    "centroid_cm": [
+     -2,
+     151,
+     13
+    ]
+   },
+   "name": "back neck tie tail, her left, hanging",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "single hanging tail from the nape tie"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the nape tie #02 (from the pictures); in the Skirt mesh, cloth flag set (measured)",
+    "edges": "open single sheet, 20 boundary edges (measured)",
+    "ends": "cut point at the bottom",
+    "closure": null,
+    "modelled": "flat strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Pair of #04. same construction as HUM_F_Secret_Therapy_Body_Base#05; cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "18 triangles, 2 x 15 x 9 cm",
+    "moved by the skirt cloth setup (Skirt mesh)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-halter",
+    "what": "halter top: neck band, back tie and two gathered cups",
+    "role": "nape tie tail"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#06",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     149,
+     -8
+    ]
+   },
+   "name": "faceted pear-cut stone on the necklace",
+   "type": "gem",
+   "also": [
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "pear cut, facets modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs on the upper strand of #03, Chest_M (measured)",
+    "edges": "closed shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "facets as flat-shaded geometry",
+    "in_normal_map": null,
+    "in_colour_only": "black stone by colour"
+   },
+   "notes": "168 triangles is enough for a readable pear cut at this size. same construction as HUM_F_Secret_Therapy_Body_Base#06; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "168 triangles, 2 x 2 x 2 cm",
+    "facets read from hard edges, no normal-map work"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#07",
+   "match": {
+    "mesh": "Top",
+    "triangles": 349,
+    "centroid_cm": [
+     8,
+     143,
+     -7
+    ]
+   },
+   "name": "gathered halter cup, her right",
+   "type": "halter",
+   "also": [
+    "bra"
+   ],
+   "features": [
+    {
+     "type": "halter",
+     "note": "triangle cup from the neck band to a gathered point at the under-bust"
+    },
+    {
+     "type": "ruffle",
+     "note": "gathers at the bottom point, pinched geometry plus normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "top runs into the neck band #01; bottom gathered into a point at z 1.28 m and clamped by the bow knot #10 (from the pictures)",
+    "edges": "open single sheet, thickness share 0.09 (measured); no lining or rolled edge",
+    "ends": "top: under the neck band; bottom: into the bow knot",
+    "closure": "none; pulls on over the head with the band",
+    "modelled": "cup shape and the narrowed gathered bottom",
+    "in_normal_map": "drape folds and gather lines (Top NM 2048 px)",
+    "in_colour_only": null
+   },
+   "notes": "Very low triangle count; the gathers are mostly normal map at 2048 px over a pinched point. same construction as HUM_F_Secret_Therapy_Body_Base#07; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "349 triangles, 14 x 33 x 24 cm",
+    "Chest_M, Spine2_M, Neck_M, Scapula_R, max 4 influences",
+    "off the skin median 7 mm, p90 13 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-halter",
+    "what": "halter top: neck band, back tie and two gathered cups",
+    "role": "cup"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#08",
+   "match": {
+    "mesh": "Top",
+    "triangles": 323,
+    "centroid_cm": [
+     -9,
+     142,
+     -10
+    ]
+   },
+   "name": "gathered halter cup, her left",
+   "type": "halter",
+   "also": [
+    "bra"
+   ],
+   "features": [
+    {
+     "type": "halter",
+     "note": "triangle cup, gathered at the bottom"
+    },
+    {
+     "type": "ruffle",
+     "note": "gathers at the bottom point, pinched geometry plus normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "top runs into the neck band #01; bottom gathered and held by the leather slider of the body strands #15 (from the pictures)",
+    "edges": "open single sheet, thickness share 0.064 (measured)",
+    "ends": "bottom into the strand slider #15",
+    "closure": "none",
+    "modelled": "cup and gathered point",
+    "in_normal_map": "drape folds",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #07 in shape; held at the bottom by different hardware (slider instead of bow). same construction as HUM_F_Secret_Therapy_Body_Base#08; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "323 triangles, 12 x 31 x 24 cm",
+    "off the skin median 6 mm, p90 10 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-halter",
+    "what": "halter top: neck band, back tie and two gathered cups",
+    "role": "cup"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#09",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 200,
+    "centroid_cm": [
+     26,
+     139,
+     5
+    ]
+   },
+   "name": "leather arm band, her right upper arm",
+   "type": "armband",
+   "also": [],
+   "features": [
+    {
+     "type": "armband",
+     "note": "plain band, leather grain"
+    }
+   ],
+   "construction": {
+    "held_by": "round the upper arm, Shoulder_R_Twist_02 (measured)",
+    "edges": "closed band, thickness share 0.92 (measured)",
+    "ends": null,
+    "closure": "none (pulls on)",
+    "modelled": "band with thickness",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "black by colour"
+   },
+   "notes": "same construction as HUM_F_Secret_Therapy_Body_Base#09; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "200 triangles, 6 x 8 x 10 cm",
+    "3 mm off the skin (median), one twist bone"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#10",
+   "match": {
+    "mesh": "Bow",
+    "triangles": 1208,
+    "centroid_cm": [
+     10,
+     127,
+     -12
+    ]
+   },
+   "name": "ruched band knot at the centre of the side bow",
+   "type": "knot",
+   "also": [
+    "bow",
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "short ruched sleeve wrapped round the bow waist stands in for the tied knot"
+    },
+    {
+     "type": "ruffle",
+     "note": "ruching modelled as ridges"
+    }
+   ],
+   "construction": {
+    "held_by": "wraps the waist of the bow loops #12/#13; Spine2_M only (measured)",
+    "edges": "closed shell, thickness share 0.89 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ruched band with ridges",
+    "in_normal_map": "small creases",
+    "in_colour_only": "black satin by colour"
+   },
+   "notes": "Not a tied knot: a closed ruched cuff slipped over the pinched loops; the cup point #07 enters it. Dense for its size. same construction as HUM_F_Secret_Therapy_Body_Base#10; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,208 triangles for a 4 x 3 x 4 cm band",
+    "rigid on Spine2_M, max 3 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-side-bow",
+    "what": "big satin bow at the right under-bust, pinned through a ruched knot band, with a large ring",
+    "role": "knot"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#11",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 1008,
+    "centroid_cm": [
+     8,
+     127,
+     -15
+    ]
+   },
+   "name": "large ring hung on the side bow",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "round tube torus about 5.5 cm across"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs through the eye of the pin #14 (from the pictures); Spine2_M (measured)",
+    "edges": "closed tube, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "torus",
+    "in_normal_map": null,
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Decorative; it holds nothing. same construction as HUM_F_Secret_Therapy_Body_Base#11; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,008 triangles, 5 x 6 x 4 cm",
+    "stands 34 mm off the skin (median)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-side-bow",
+    "what": "big satin bow at the right under-bust, pinned through a ruched knot band, with a large ring",
+    "role": "ring"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#12",
+   "match": {
+    "mesh": "Bow",
+    "triangles": 2143,
+    "centroid_cm": [
+     10,
+     127,
+     -12
+    ]
+   },
+   "name": "side bow loops, front layer, at her right under-bust",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "two flared loops, folds modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "pinched through the knot band #10 at the end of the right cup #07; Spine2_M/Chest_M (measured)",
+    "edges": "open sheet, thickness share 0.75 (measured): doubled by the back layer #13",
+    "ends": "loop ends cut square-ish, edge turned (from the pictures)",
+    "closure": null,
+    "modelled": "loop volume and the pinch folds",
+    "in_normal_map": "satin creases (Bow NM)",
+    "in_colour_only": "black satin by colour"
+   },
+   "notes": "The bow is two shells (#12 face, #13 back) rather than one sheet with thickness. same construction as HUM_F_Secret_Therapy_Body_Base#12; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "2,143 triangles, 11 x 9 x 11 cm",
+    "with #13 makes a two-layer bow; not separable from #13 (UV split)",
+    "rigid, not simulated"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-side-bow",
+    "what": "big satin bow at the right under-bust, pinned through a ruched knot band, with a large ring",
+    "role": "loops, face"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#13",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 76,
+    "centroid_cm": [
+     -8,
+     127,
+     -14
+    ]
+   },
+   "name": "leather slider sleeve gathering the left cup point",
+   "type": "slider",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "slider",
+     "note": "small black leather sleeve round a gold bar"
+    }
+   ],
+   "construction": {
+    "held_by": "round the bottom of cup #08, the body strands #16 hang from it (from the pictures); Spine2_M (measured)",
+    "edges": "closed shell, thickness share 0.875 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sleeve",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "black by colour"
+   },
+   "notes": "Split out here as its own part; in Body_Base it is inside the strands part #15.",
+   "reference_value": 1,
+   "technique": [
+    "76 triangles, 2 x 2 x 3 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-body-chains",
+    "what": "fine gold body strands over the hips and down the back",
+    "role": "slider"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#14",
+   "match": {
+    "mesh": "Bow",
+    "triangles": 1753,
+    "centroid_cm": [
+     10,
+     127,
+     -12
+    ]
+   },
+   "name": "side bow loops, back layer",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "back face of the loops, sharper pinch creases"
+    }
+   ],
+   "construction": {
+    "held_by": "pinched in the knot #10 behind #12; Spine2_M/Chest_M (measured)",
+    "edges": "open sheet, thickness share 0.8 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop and pinch creases",
+    "in_normal_map": "satin creases",
+    "in_colour_only": "black by colour"
+   },
+   "notes": "Second layer of #12. same construction as HUM_F_Secret_Therapy_Body_Base#13; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,753 triangles, 11 x 9 x 11 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-side-bow",
+    "what": "big satin bow at the right under-bust, pinned through a ruched knot band, with a large ring",
+    "role": "loops, back"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#15",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 3832,
+    "centroid_cm": [
+     10,
+     127,
+     -12
+    ]
+   },
+   "name": "long two-prong pin with an eye, through the side bow knot",
+   "type": "hairpin",
+   "also": [
+    "brooch"
+   ],
+   "features": [
+    {
+     "type": "hairpin",
+     "note": "two parallel prongs and a round eye at the top"
+    }
+   ],
+   "construction": {
+    "held_by": "pushed through the knot band #10, the ring #11 hangs from its eye (from the pictures)",
+    "edges": "closed tubes, thickness share 1.0 (measured)",
+    "ends": "prongs end bluntly below the knot",
+    "closure": null,
+    "modelled": "prongs and eye",
+    "in_normal_map": null,
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Triangle count is far beyond what a 7 cm pin needs; a 300-triangle version would read the same in game (judgement). same construction as HUM_F_Secret_Therapy_Body_Base#14; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "3,832 triangles for a 3 x 7 x 5 cm pin: the densest part per cm in the outfit",
+    "Spine2_M/Chest_M, max 3 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-side-bow",
+    "what": "big satin bow at the right under-bust, pinned through a ruched knot band, with a large ring",
+    "role": "pin"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#16",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 2730,
+    "centroid_cm": [
+     -5,
+     124,
+     -14
+    ]
+   },
+   "name": "looped body strands from a leather slider at her left cup point",
+   "type": "chain",
+   "also": [
+    "slider",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "three fine strands in swags over the skirt drape"
+    },
+    {
+     "type": "slider",
+     "note": "black leather sleeve with a gold bar, gathers the left cup point"
+    }
+   ],
+   "construction": {
+    "held_by": "from the slider at the bottom of cup #08, swagging over the skirt top #24/#23 (from the pictures)",
+    "edges": "thin strips, thickness share 0.72 (measured), open, 835 boundary edges",
+    "ends": "upper ends in the slider; one strand runs on to the hip strands #20",
+    "closure": null,
+    "modelled": "strands, slider sleeve and bar",
+    "in_normal_map": null,
+    "in_colour_only": "gold strands, black slider by colour"
+   },
+   "notes": "Measured zone chest; it sits at the under-bust and front waist. The slider is the left counterpart of the bow. same construction as HUM_F_Secret_Therapy_Body_Base#15; cut for the larger-bust body: structure only. In Body_Base 2,806 triangles including the slider; here 2,730 with the slider as #13.",
+   "reference_value": 2,
+   "technique": [
+    "2,806 triangles, 17 x 29 x 7 cm",
+    "Spine2_M, Spine1_M, Root_M, max 4 influences; not simulated",
+    "median 7 mm, p90 31 mm off the skin (swags stand off)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-body-chains",
+    "what": "fine gold body strands over the hips and down the back",
+    "role": "front swags"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#17",
+   "match": {
+    "mesh": "Bow",
+    "triangles": 150,
+    "centroid_cm": [
+     11,
+     124,
+     -10
+    ]
+   },
+   "name": "side bow tail, front",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "short tapered tail with a tan binding band at the end"
+    }
+   ],
+   "construction": {
+    "held_by": "from under the knot #10 (from the pictures); Spine2_M/Spine1_M (measured)",
+    "edges": "single open sheet, thickness share 0.14 (measured)",
+    "ends": "square-cut end; the tan band is colour only",
+    "closure": null,
+    "modelled": "flat tapered strip",
+    "in_normal_map": null,
+    "in_colour_only": "end binding stripe by colour"
+   },
+   "notes": "Paper-thin tail beside a heavily built bow. same construction as HUM_F_Secret_Therapy_Body_Base#16; cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 5 x 8 x 4 cm",
+    "rigid, not simulated"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-side-bow",
+    "what": "big satin bow at the right under-bust, pinned through a ruched knot band, with a large ring",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#18",
+   "match": {
+    "mesh": "Bow",
+    "triangles": 137,
+    "centroid_cm": [
+     8,
+     123,
+     -13
+    ]
+   },
+   "name": "side bow tail, back",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "second tapered tail"
+    }
+   ],
+   "construction": {
+    "held_by": "from under the knot #10 (part data: hangs from #10)",
+    "edges": "single open sheet, thickness share 0.07 (measured)",
+    "ends": "square-cut end, colour stripe",
+    "closure": null,
+    "modelled": "flat strip",
+    "in_normal_map": null,
+    "in_colour_only": "end stripe by colour"
+   },
+   "notes": "Pair of #16. same construction as HUM_F_Secret_Therapy_Body_Base#17; cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "137 triangles, 3 x 8 x 4 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-side-bow",
+    "what": "big satin bow at the right under-bust, pinned through a ruched knot band, with a large ring",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#19",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 4203,
+    "centroid_cm": [
+     0,
+     110,
+     11
+    ]
+   },
+   "name": "back strand from the nape to a ring at the thong back",
+   "type": "chain",
+   "also": [
+    "ring",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "single fine strand down the spine"
+    },
+    {
+     "type": "ring",
+     "note": "ring at the bottom on the thong"
+    }
+   ],
+   "construction": {
+    "held_by": "from the neck band at the nape down the spine to the thong #19 (from the pictures)",
+    "edges": "thin strand, thickness share 0.85 (measured)",
+    "ends": "top under the neck band; bottom in a ring at the thong waist",
+    "closure": null,
+    "modelled": "strand and ring",
+    "in_normal_map": null,
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Measured zone hips; it runs the whole back. same construction as HUM_F_Secret_Therapy_Body_Base#18; cut for the larger-bust body: structure only. 4,203 triangles here against 2,187 in Body_Base: the bottom ring gains small links (from the picture).",
+   "reference_value": 2,
+   "technique": [
+    "2,187 triangles, 6 x 52 x 4 cm, z 1.06-1.58 m",
+    "Root_M to Chest_M, max 4 influences, not simulated"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-body-chains",
+    "what": "fine gold body strands over the hips and down the back",
+    "role": "back strand"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#20",
+   "match": {
+    "mesh": "Undies",
+    "triangles": 776,
+    "centroid_cm": [
+     0,
+     108,
+     -1
+    ]
+   },
+   "name": "strappy thong with double side straps and a front ring",
+   "type": "briefs",
+   "also": [
+    "ring",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "small front and back pieces, mesh fabric by colour"
+    },
+    {
+     "type": "strap",
+     "note": "two raised straps each side, modelled as thin bands"
+    },
+    {
+     "type": "ring",
+     "note": "ring at the back waist (#18 ends there)"
+    }
+   ],
+   "construction": {
+    "held_by": "round the hips, Root_M/Spine1_M (measured)",
+    "edges": "open sheet, thickness share 0.064 (measured); straps are raised strips",
+    "ends": null,
+    "closure": "none (pulls on)",
+    "modelled": "pieces and straps",
+    "in_normal_map": null,
+    "in_colour_only": "sheer panels by colour"
+   },
+   "notes": "Measured zone hips is right. same construction as HUM_F_Secret_Therapy_Body_Base#19; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "776 triangles, 29 x 22 x 22 cm",
+    "4 mm off the skin (median), p90 6 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#21",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 490,
+    "centroid_cm": [
+     -12,
+     106,
+     5
+    ]
+   },
+   "name": "double hip strands, her left, with a small ring",
+   "type": "chain",
+   "also": [
+    "ring",
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "two parallel strands from the waist over the hip"
+    },
+    {
+     "type": "ring",
+     "note": "small jump ring at the front end"
+    }
+   ],
+   "construction": {
+    "held_by": "over the left hip from the back strand to the front (from the pictures); Root_M, Hip_L_Twist_01 (measured)",
+    "edges": "thin strands, thickness share 0.87 (measured)",
+    "ends": "front end in a small ring",
+    "closure": null,
+    "modelled": "strands, ring",
+    "in_normal_map": null,
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Lies over the skirt top at the hip; does not hold the skirt (judgement from the pictures). same construction as HUM_F_Secret_Therapy_Body_Base#20; cut for the larger-bust body: structure only. 490 triangles here against 1,498 in Body_Base: a lighter rebuild of the hip strands.",
+   "reference_value": 2,
+   "technique": [
+    "1,498 triangles, 18 x 33 x 27 cm",
+    "median 7 mm, p90 24 mm off the skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-body-chains",
+    "what": "fine gold body strands over the hips and down the back",
+    "role": "hip strands"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#22",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 490,
+    "centroid_cm": [
+     12,
+     105,
+     6
+    ]
+   },
+   "name": "double hip strands, her right, with a small ring",
+   "type": "chain",
+   "also": [
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "two parallel strands"
+    },
+    {
+     "type": "ring",
+     "note": "small jump ring"
+    }
+   ],
+   "construction": {
+    "held_by": "over the right hip; Root_M, Hip_R_Twist_01 (measured)",
+    "edges": "thin strands, thickness share 0.92 (measured)",
+    "ends": "small ring",
+    "closure": null,
+    "modelled": "strands, ring",
+    "in_normal_map": null,
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Mirror of #20. same construction as HUM_F_Secret_Therapy_Body_Base#21; cut for the larger-bust body: structure only. 490 triangles here against 1,498 in Body_Base: a lighter rebuild of the hip strands.",
+   "reference_value": 1,
+   "technique": [
+    "1,498 triangles",
+    "median 8 mm, p90 30 mm off the skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-body-chains",
+    "what": "fine gold body strands over the hips and down the back",
+    "role": "hip strands"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#23",
+   "match": {
+    "mesh": "Accessories",
+    "triangles": 364,
+    "centroid_cm": [
+     10,
+     86,
+     1
+    ]
+   },
+   "name": "leather thigh band, her right",
+   "type": "garter",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "garter",
+     "note": "plain band, leather grain"
+    }
+   ],
+   "construction": {
+    "held_by": "round the right thigh, Hip_R_Twist_01 (measured)",
+    "edges": "closed band, thickness share 0.99 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "band with thickness",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "black by colour"
+   },
+   "notes": "Seen through the skirt slit. same construction as HUM_F_Secret_Therapy_Body_Base#22; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "364 triangles, 18 x 4 x 19 cm",
+    "6 mm off the skin (median)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#24",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 1933,
+    "centroid_cm": [
+     1,
+     71,
+     -13
+    ]
+   },
+   "name": "front cowl panel of the long skirt, centre front, to the floor",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "cowl"
+   ],
+   "features": [
+    {
+     "type": "cowl",
+     "note": "small cowl folds at the top between the two cup points, modelled"
+    },
+    {
+     "type": "panel",
+     "note": "narrow front panel; open at the side seams forming the leg slit"
+    }
+   ],
+   "construction": {
+    "held_by": "top corners at the two cup points at z 1.27 m (from the pictures); weighted to Root_M, Spine1_M and the leg bones incl. Toes_L (measured); simulated through Skirt_Cloth_Mesh",
+    "edges": "single open sheet, thickness share 0.015 (measured)",
+    "ends": "hem raw single edge at the floor",
+    "closure": "none",
+    "modelled": "cowl folds at the top",
+    "in_normal_map": "drape folds (Skirt NM 2048 px)",
+    "in_colour_only": null
+   },
+   "notes": "Measured zone thigh; it runs from the under-bust to the floor. same construction as HUM_F_Secret_Therapy_Body_Base#23; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,933 of the 9,029 Skirt triangles, 19 x 127 x 13 cm",
+    "off the skin median 61 mm, p90 140 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-cowl-skirt",
+    "what": "long cowl-draped skirt hanging from the cup points, simulated",
+    "role": "front panel"
+   }
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Body_Queen#25",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 7060,
+    "centroid_cm": [
+     0,
+     44,
+     15
+    ]
+   },
+   "name": "long cowl-draped skirt, sides and back, with a cowl back below the waist",
+   "type": "skirt",
+   "also": [
+    "cowl",
+    "dress"
+   ],
+   "features": [
+    {
+     "type": "cowl",
+     "note": "deep cowl at the back below the waist, about three hanging folds, modelled"
+    },
+    {
+     "type": "hem",
+     "note": "floor-length raw hem, ripples modelled at the sides"
+    }
+   ],
+   "construction": {
+    "held_by": "front corners rise to the cup points at z 1.27 m; nothing at the hip but the body strands lying over it (from the pictures); skinned to Knee_L/R, hip twists, Root_M (measured); simulated through Skirt_Cloth_Mesh",
+    "edges": "single open sheet, thickness share 0.12 (measured); 244 boundary edges",
+    "ends": "top edge at the back is the cowl lip itself, nothing hides it; side edges open at the front slit",
+    "closure": "none",
+    "modelled": "cowl and drape folds",
+    "in_normal_map": "small folds (Skirt NM 2048 px)",
+    "in_colour_only": null
+   },
+   "notes": "Measured zone knee; it runs from the under-bust to the floor. Hangs from the cups, not from the waist. same construction as HUM_F_Secret_Therapy_Body_Base#24; cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "7,060 of the 9,029 Skirt triangles, 49 x 126 x 59 cm",
+    "off the skin median 80 mm, p10 13 mm, p90 204 mm (measured)",
+    "Skirt_Cloth_Mesh proxy 9,029 triangles, same as the drawn mesh; LinearStiffness 1, BendingStiffness 1, StretchLimit 1.2, CompressionLimit 0.8, Damping 0.02, AnimDriveSpringForce 25, SolverFrequency 30"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "secret-therapy-cowl-skirt",
+    "what": "long cowl-draped skirt hanging from the cup points, simulated",
+    "role": "main skirt"
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+Metal Helm G: a segmented domed helm with a spout-like crest socket (#10, 5,430) carrying a tall plume of flat bent strip cards (#01-08), with a hooked swept side guard (#09), crown band plates (#11, #12), a peg-and-socket crest fitting (#13) and a brim (#14). Under the rim: a padded nape guard with a piped edge (#15), padded cheek lames hung from strap loops (#16, #17), a studded cheek plate laced through bent wire staples (#18), plain rings (#19, #21), a pointed nasal (#20) and laced flaps at the neck (#22-25). Sheet read.
+
+Lesson: the cheek plates hang from modelled strap loops and bent wire staples, each a separate piece.

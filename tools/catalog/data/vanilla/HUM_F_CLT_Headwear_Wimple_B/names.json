@@ -1,0 +1,143 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Wimple_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Wimple_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Wimple_B_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     178,
+     -1
+    ]
+   },
+   "name": "brow band",
+   "type": "band",
+   "also": [
+    "wimple"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 16.8 x 1.0 x 19.2 cm, off skin median 219.24 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.816, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Wimple_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Wimple_B_Mesh",
+    "triangles": 1927,
+    "centroid_cm": [
+     0,
+     170,
+     1
+    ]
+   },
+   "name": "wimple",
+   "type": "veil",
+   "also": [
+    "veil",
+    "wimple"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1927 triangles, 20.8 x 32.8 x 25.2 cm, off skin median 177.43 mm",
+    "bones Head_M, Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.371, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Wimple_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Wimple_B_Mesh",
+    "triangles": 291,
+    "centroid_cm": [
+     -6,
+     166,
+     1
+    ]
+   },
+   "name": "side veil",
+   "type": "veil",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "291 triangles, 10.9 x 24.9 x 24.5 cm, off skin median 102.99 mm",
+    "bones Head_M, Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.538, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Wimple_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Wimple_B_Mesh",
+    "triangles": 299,
+    "centroid_cm": [
+     6,
+     165,
+     3
+    ]
+   },
+   "name": "side veil, second",
+   "type": "veil",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "299 triangles, 11.1 x 24.9 x 24.6 cm, off skin median 102.85 mm",
+    "bones Head_M, Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.561, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

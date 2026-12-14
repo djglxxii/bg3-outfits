@@ -1,0 +1,175 @@
+{
+ "visual": "HUM_F_ARM_Myrkul_B_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Myrkul_B_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_B_Headwear_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     0,
+     186,
+     -12
+    ]
+   },
+   "name": "tiny piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 0.9 x 3.4 x 0.6 cm, off skin median 334.24 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.8, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_B_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_B_Headwear_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     0,
+     176,
+     -11
+    ]
+   },
+   "name": "small ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 5.6 x 3.5 x 0.8 cm, off skin median 242.37 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.955, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_B_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_B_Headwear_Mesh",
+    "triangles": 4274,
+    "centroid_cm": [
+     0,
+     176,
+     0
+    ]
+   },
+   "name": "hood",
+   "type": "hood",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4274 triangles, 28.0 x 36.4 x 25.6 cm, off skin median 210.71 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.763, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_B_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_B_Headwear_Mesh",
+    "triangles": 1292,
+    "centroid_cm": [
+     0,
+     175,
+     -12
+    ]
+   },
+   "name": "small ornament, second",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1292 triangles, 2.7 x 3.3 x 1.2 cm, off skin median 239.73 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.454, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_B_Headwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_B_Headwear_Mesh_Proxy",
+    "triangles": 2130,
+    "centroid_cm": [
+     0,
+     174,
+     -1
+    ]
+   },
+   "name": "physics proxy of the hood",
+   "type": "piece",
+   "also": [
+    "proxy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2130 triangles, 28.0 x 36.4 x 25.6 cm, off skin median 201.73 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.473, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

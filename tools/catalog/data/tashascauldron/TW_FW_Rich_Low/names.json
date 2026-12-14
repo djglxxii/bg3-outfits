@@ -1,0 +1,181 @@
+{
+ "visual": "TW_FW_Rich_Low",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_FW_Rich_Low#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Footwear_Mesh",
+    "triangles": 3428,
+    "centroid_cm": [
+     0,
+     11,
+     -1
+    ]
+   },
+   "name": "piece from Rich Dress B Footwear, shin, 3,428 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Rich Dress B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_Dress_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3428 triangles, 27.4 x 6.6 x 4.3 cm, off skin median 25.08 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.104, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_FW_Rich_Low#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Footwear_Mesh",
+    "triangles": 3688,
+    "centroid_cm": [
+     0,
+     6,
+     -1
+    ]
+   },
+   "name": "piece from Rich Dress B Footwear, foot, 3,688 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Rich Dress B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_Dress_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3688 triangles, 31.8 x 15.6 x 28.1 cm, off skin median 9.49 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 3 influences",
+    "thickness share 0.08, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_FW_Rich_Low#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Footwear_Mesh",
+    "triangles": 2224,
+    "centroid_cm": [
+     0,
+     4,
+     -12
+    ]
+   },
+   "name": "piece from Rich Dress B Footwear, foot, 2,224 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Rich Dress B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_Dress_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2224 triangles, 25.4 x 3.4 x 8.4 cm, off skin median 17.63 mm",
+    "bones Toes_L, Toes_R; max 2 influences",
+    "thickness share 0.136, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_FW_Rich_Low#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Footwear_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     3,
+     -14
+    ]
+   },
+   "name": "piece from Rich Dress B Footwear, foot, 320 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Rich Dress B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_Dress_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 21.1 x 0.9 x 2.0 cm, off skin median 19.06 mm",
+    "bones Toes_L, Toes_R; max 1 influences; rigid",
+    "thickness share 0.194, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_FW_Rich_Low#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Footwear_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     1,
+     -2
+    ]
+   },
+   "name": "V-shaped fleur frame",
+   "type": "buckle",
+   "also": [
+    "from Larian's Rich Dress B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_Dress_B_Footwear_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 31.0 x 2.1 x 28.0 cm, off skin median 8.55 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 2 influences",
+    "thickness share 0.074, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

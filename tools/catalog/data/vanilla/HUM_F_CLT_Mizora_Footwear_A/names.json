@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_CLT_Mizora_Footwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Mizora_Footwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Footwear_A_Mesh",
+    "triangles": 1900,
+    "centroid_cm": [
+     0,
+     18,
+     3
+    ]
+   },
+   "name": "shoe and leg, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1900 triangles, 31.8 x 47.1 x 23.2 cm, off skin median 3.51 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.006, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

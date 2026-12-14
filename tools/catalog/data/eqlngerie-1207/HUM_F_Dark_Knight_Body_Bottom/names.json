@@ -1,0 +1,45 @@
+{
+  "visual": "HUM_F_Dark_Knight_Body_Bottom",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom#01",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 1900,
+        "centroid_cm": [
+          0,
+          84,
+          2
+        ]
+      },
+      "name": "capri trousers: skin-tight leggings from low waist to below the knee, side seam line",
+      "type": "trousers",
+      "also": [
+        "stocking"
+      ],
+      "features": [
+        {
+          "type": "seam",
+          "note": "outer side seam, normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M, Hip_L/R_Twist_01 (~195), Hip, Knee, max 4 (measured)",
+        "edges": "open sheet, thickness share 0.0 (measured)",
+        "ends": "hem below the knee hidden by the boot tops",
+        "closure": "none modelled",
+        "modelled": "leg shape",
+        "in_normal_map": "side seam, light creases",
+        "in_colour_only": "Cloth_Primary 1.0 (measured)"
+      },
+      "notes": "The 'Body_Bottom' visual is just these trousers.",
+      "reference_value": 2,
+      "technique": [
+        "1,900 triangles, 39 x 71 x 25 cm, 9 mm median off skin",
+        "skinned, not simulated"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

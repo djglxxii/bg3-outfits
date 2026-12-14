@@ -1,0 +1,320 @@
+{
+ "visual": "HUM_F_ARM_Daisy_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     129,
+     3
+    ]
+   },
+   "name": "plain cuff",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 99.4 x 12.4 x 11.2 cm, off skin median 7.37 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.212, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     126,
+     2
+    ]
+   },
+   "name": "curled strap band round the arm",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 100.1 x 6.3 x 10.3 cm, off skin median 15.15 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.966, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 1448,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "tooled bracer with vine relief",
+   "type": "bracer",
+   "also": [
+    "vine"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "vine relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1448 triangles, 125.5 x 17.8 x 14.0 cm, off skin median 13.21 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 4 influences",
+    "thickness share 0.585, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     124,
+     -1
+    ]
+   },
+   "name": "pointed leaf-shaped arm plate",
+   "type": "plate",
+   "also": [
+    "leaf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 92.9 x 4.4 x 5.1 cm, off skin median 19.51 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.946, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 588,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "curled strap band round the arm, second",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "588 triangles, 119.9 x 5.2 x 8.4 cm, off skin median 15.5 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.953, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "pointed leaf-shaped arm plate, second",
+   "type": "plate",
+   "also": [
+    "leaf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 109.7 x 3.4 x 6.1 cm, off skin median 15.47 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.944, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     118,
+     -7
+    ]
+   },
+   "name": "pointed back-of-hand plate",
+   "type": "plate",
+   "also": [
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "400 triangles, 121.9 x 5.1 x 4.6 cm, off skin median 3.82 mm",
+    "bones ThumbFinger1_R, ThumbFinger1_L, Wrist_R; max 3 influences",
+    "thickness share 0.941, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 1182,
+    "centroid_cm": [
+     0,
+     117,
+     -4
+    ]
+   },
+   "name": "crown of spikes round the wrist",
+   "type": "band",
+   "also": [
+    "spike",
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1182 triangles, 134.7 x 4.8 x 9.3 cm, off skin median 6.79 mm",
+    "bones Wrist_R, Wrist_L, RingFinger0_R; max 4 influences",
+    "thickness share 0.936, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Gloves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Gloves_Mesh",
+    "triangles": 3426,
+    "centroid_cm": [
+     0,
+     114,
+     -4
+    ]
+   },
+   "name": "clawed glove with pointed fingertips",
+   "type": "glove",
+   "also": [
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3426 triangles, 145.7 x 16.9 x 15.1 cm, off skin median 4.75 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.056, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

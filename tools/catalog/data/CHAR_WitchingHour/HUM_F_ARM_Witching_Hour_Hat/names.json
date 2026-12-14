@@ -1,0 +1,169 @@
+{
+ "visual": "HUM_F_ARM_Witching_Hour_Hat",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Hat#01",
+   "match": {
+    "mesh": "Witching_Hour_Hat",
+    "triangles": 598,
+    "centroid_cm": [
+     -22,
+     189,
+     13
+    ]
+   },
+   "name": "star charm hanging on a ring from the crown tip, her left",
+   "type": "charm",
+   "also": [
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "five-point star with faceted faces"
+    },
+    {
+     "type": "ring",
+     "note": "jump ring through a bail loop on the star"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Head_M, 1 influence (measured); hangs from the bent crown tip (from the pictures)",
+    "edges": "closed solid, thickness share 0.88 (measured)",
+    "ends": "ring through a loop on the star",
+    "closure": null,
+    "modelled": "star, bail, ring",
+    "in_normal_map": "facet bevels",
+    "in_colour_only": "metal by colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "598 triangles, 4 x 6 x 1 cm (measured)",
+    "rigid: does not swing"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Hat#02",
+   "match": {
+    "mesh": "Witching_Hour_Hat",
+    "triangles": 1523,
+    "centroid_cm": [
+     -7,
+     189,
+     2
+    ]
+   },
+   "name": "witch hat crown, tall cone bent over to her left, with a hat band and bow",
+   "type": "hat",
+   "also": [
+    "bow",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "hat",
+     "note": "cone crown, tip curls over"
+    },
+    {
+     "type": "trim",
+     "note": "band round the base, ivory"
+    },
+    {
+     "type": "bow",
+     "note": "bow on the band, small, modelled with the crown"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Head_M (measured); sits on the brim",
+    "edges": "single open sheet, thickness share 0.001 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "crown and bend, band",
+    "in_normal_map": "creases",
+    "in_colour_only": "black and ivory by dye"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "1,523 triangles, 30 x 21 x 24 cm (measured)",
+    "bend sculpted, rigid"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Hat#03",
+   "match": {
+    "mesh": "Witching_Hour_Hat",
+    "triangles": 3161,
+    "centroid_cm": [
+     0,
+     178,
+     1
+    ]
+   },
+   "name": "hat brim, top face",
+   "type": "hat",
+   "also": [],
+   "features": [
+    {
+     "type": "hat",
+     "note": "wide flat brim, rolled rim"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Head_M (measured)",
+    "edges": "single sheet, thickness 0 (measured); rim rolled",
+    "ends": null,
+    "closure": null,
+    "modelled": "brim waves, rim roll",
+    "in_normal_map": "creases",
+    "in_colour_only": "black"
+   },
+   "notes": "Pairs with #04 underside.",
+   "reference_value": 2,
+   "technique": [
+    "3,161 triangles, 64 x 62 cm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Hat#04",
+   "match": {
+    "mesh": "Witching_Hour_Hat",
+    "triangles": 3306,
+    "centroid_cm": [
+     1,
+     176,
+     1
+    ]
+   },
+   "name": "hat brim, underside",
+   "type": "hat",
+   "also": [],
+   "features": [
+    {
+     "type": "hat",
+     "note": "underside sheet with radial creases"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Head_M (measured)",
+    "edges": "single sheet, thickness 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "underside",
+    "in_normal_map": "radial creases",
+    "in_colour_only": "grey"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "3,306 triangles, 64 x 62 cm (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

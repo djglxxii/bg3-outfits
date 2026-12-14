@@ -1,0 +1,371 @@
+{
+ "visual": "HUM_F_ARM_ShadowDruid_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     34,
+     6
+    ]
+   },
+   "name": "strap or wrap, 1",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "368 triangles, 34.9 x 7.7 x 15.1 cm, off skin median 12.6 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.723, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 1968,
+    "centroid_cm": [
+     0,
+     30,
+     5
+    ]
+   },
+   "name": "shin piece, pair",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1968 triangles, 34.8 x 37.4 x 16.3 cm, off skin median 11.24 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.255, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     28,
+     6
+    ]
+   },
+   "name": "strap or wrap, 3",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 32.3 x 6.4 x 13.6 cm, off skin median 11.82 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.588, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     26,
+     6
+    ]
+   },
+   "name": "strap or wrap, 4",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "368 triangles, 29.8 x 6.4 x 12.5 cm, off skin median 10.43 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.821, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     19,
+     6
+    ]
+   },
+   "name": "strap or wrap, 5",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 27.7 x 5.3 x 11.1 cm, off skin median 10.99 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.664, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 800,
+    "centroid_cm": [
+     0,
+     15,
+     6
+    ]
+   },
+   "name": "strap or wrap, 6",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "800 triangles, 25.7 x 5.7 x 9.8 cm, off skin median 3.23 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     12,
+     5
+    ]
+   },
+   "name": "strap or wrap, 7",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "960 triangles, 26.3 x 5.9 x 9.7 cm, off skin median 4.25 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.988, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     0,
+     7,
+     7
+    ]
+   },
+   "name": "strap or wrap, 8",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "664 triangles, 28.7 x 16.2 x 7.1 cm, off skin median 3.67 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.988, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 568,
+    "centroid_cm": [
+     0,
+     4,
+     1
+    ]
+   },
+   "name": "strap or wrap, 9",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "568 triangles, 29.5 x 12.7 x 6.5 cm, off skin median 3.16 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 3 influences",
+    "thickness share 0.923, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     4,
+     6
+    ]
+   },
+   "name": "strap or wrap, 10",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 28.8 x 11.8 x 9.0 cm, off skin median 3.86 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ShadowDruid_Footwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_ShadowDruid_Footwear_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     3,
+     1
+    ]
+   },
+   "name": "strap or wrap, 11",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 28.6 x 8.9 x 8.7 cm, off skin median 3.34 mm",
+    "bones Ankle_L, Ankle_R; max 3 influences",
+    "thickness share 0.994, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

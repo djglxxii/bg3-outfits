@@ -1,0 +1,107 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Leather_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_C#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_C_Mesh",
+    "triangles": 1996,
+    "centroid_cm": [
+     0,
+     17,
+     2
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1996 triangles, 33.9 x 43.7 x 29.4 cm, off skin median 13.27 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.012, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_C#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_C_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     10,
+     -2
+    ]
+   },
+   "name": "strap on the foot",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 17.1 x 3.3 x 3.1 cm, off skin median 28.9 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_C#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_C_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     9,
+     -1
+    ]
+   },
+   "name": "small piece on the foot",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 18.1 x 4.0 x 4.7 cm, off skin median 26.68 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 0.92, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

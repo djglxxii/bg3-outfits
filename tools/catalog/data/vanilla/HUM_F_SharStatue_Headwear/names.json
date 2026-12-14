@@ -1,0 +1,208 @@
+{
+ "visual": "HUM_F_SharStatue_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_SharStatue_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_SharStatue_Headwear_Mesh",
+    "triangles": 857,
+    "centroid_cm": [
+     -3,
+     185,
+     5
+    ]
+   },
+   "name": "headdress sheet",
+   "type": "headdress",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "857 triangles, 38.8 x 35.2 x 10.5 cm, off skin median 288.7 mm",
+    "bones ; max None influences",
+    "thickness share 0.03, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_SharStatue_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_SharStatue_Headwear_Mesh",
+    "triangles": 2351,
+    "centroid_cm": [
+     -4,
+     181,
+     0
+    ]
+   },
+   "name": "large headdress sheet",
+   "type": "headdress",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2351 triangles, 40.3 x 35.9 x 21.1 cm, off skin median 249.95 mm",
+    "bones ; max None influences",
+    "thickness share 0.026, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_SharStatue_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_SharStatue_Headwear_Mesh",
+    "triangles": 130,
+    "centroid_cm": [
+     12,
+     180,
+     2
+    ]
+   },
+   "name": "small sheet piece",
+   "type": "headdress",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "130 triangles, 10.3 x 8.6 x 7.7 cm, off skin median 242.84 mm",
+    "bones ; max None influences",
+    "thickness share 0.033, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_SharStatue_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_SharStatue_Headwear_Mesh",
+    "triangles": 663,
+    "centroid_cm": [
+     17,
+     178,
+     2
+    ]
+   },
+   "name": "headdress sheet, second",
+   "type": "headdress",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "663 triangles, 13.0 x 17.7 x 6.9 cm, off skin median 235.01 mm",
+    "bones ; max None influences",
+    "thickness share 0.045, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_SharStatue_Headwear#05",
+   "match": {
+    "mesh": "HUM_F_SharStatue_Headwear_Mesh",
+    "triangles": 657,
+    "centroid_cm": [
+     5,
+     172,
+     -5
+    ]
+   },
+   "name": "headdress sheet, low",
+   "type": "headdress",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "657 triangles, 13.6 x 12.7 x 15.8 cm, off skin median 187.16 mm",
+    "bones ; max None influences",
+    "thickness share 0.032, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_SharStatue_Headwear#06",
+   "match": {
+    "mesh": "HUM_F_SharStatue_Headwear_Mesh",
+    "triangles": 87,
+    "centroid_cm": [
+     -2,
+     171,
+     -9
+    ]
+   },
+   "name": "tiny piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "87 triangles, 4.8 x 2.4 x 4.4 cm, off skin median 192.64 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "visual": "HUM_F_ARM_Nightsong_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Nightsong_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Headwear_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     185,
+     -9
+    ]
+   },
+   "name": "small gem",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 2.2 x 1.8 x 1.3 cm, off skin median 316.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.873, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Headwear_Mesh",
+    "triangles": 702,
+    "centroid_cm": [
+     0,
+     179,
+     -10
+    ]
+   },
+   "name": "front ornament",
+   "type": "ornament",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "702 triangles, 7.0 x 18.4 x 5.7 cm, off skin median 257.62 mm",
+    "bones ; max None influences",
+    "thickness share 0.634, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Headwear_Mesh",
+    "triangles": 1784,
+    "centroid_cm": [
+     0,
+     175,
+     -2
+    ]
+   },
+   "name": "side piece, pair",
+   "type": "headdress",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1784 triangles, 21.8 x 33.4 x 22.5 cm, off skin median 213.14 mm",
+    "bones ; max None influences",
+    "thickness share 0.708, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Headwear_Mesh",
+    "triangles": 1154,
+    "centroid_cm": [
+     0,
+     174,
+     0
+    ]
+   },
+   "name": "head shell",
+   "type": "headdress",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1154 triangles, 18.4 x 19.4 x 22.9 cm, off skin median 192.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.383, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

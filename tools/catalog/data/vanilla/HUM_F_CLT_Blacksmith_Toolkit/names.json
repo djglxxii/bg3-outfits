@@ -1,0 +1,234 @@
+{
+ "visual": "HUM_F_CLT_Blacksmith_Toolkit",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Blacksmith_Toolkit#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Toolkit_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     -11,
+     105,
+     -12
+    ]
+   },
+   "name": "file blade in the tool holster",
+   "type": "tool",
+   "also": [],
+   "features": [
+    {
+     "type": "knife",
+     "note": "flat file with crosshatch"
+    }
+   ],
+   "construction": {
+    "held_by": "loop of holster #03, Root_M",
+    "edges": "closed",
+    "ends": "in a loop",
+    "closure": "none",
+    "modelled": "bar",
+    "in_normal_map": "crosshatch teeth",
+    "in_colour_only": "metal"
+   },
+   "notes": "Term wanted: tool.",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Toolkit#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Toolkit_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     -9,
+     101,
+     -13
+    ]
+   },
+   "name": "turned tool handle with a collar, second loop from the top",
+   "type": "tool",
+   "also": [],
+   "features": [
+    {
+     "type": "knife",
+     "note": "tapered turned handle with a knob and a collar"
+    }
+   ],
+   "construction": {
+    "held_by": "through a loop of holster #03, Root_M 110, Hip_L_Twist_01 36",
+    "edges": "closed",
+    "ends": "both ends stick out either side of the loop strap",
+    "closure": "none",
+    "modelled": "turned handle",
+    "in_normal_map": "none",
+    "in_colour_only": "metal"
+   },
+   "notes": "Term wanted: tool.",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Toolkit#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Toolkit_Mesh",
+    "triangles": 1378,
+    "centroid_cm": [
+     -10,
+     98,
+     -12
+    ]
+   },
+   "name": "stitched leather tool holster on the front of her left thigh",
+   "type": "holster",
+   "also": [
+    "strap",
+    "belt loop"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "one vertical strap stitched down the centre, forming five horizontal tool loops"
+    },
+    {
+     "type": "belt loop",
+     "note": "strap top folds over, slit, to hang from the belt"
+    },
+    {
+     "type": "seam",
+     "note": "saddle stitching round the border, in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the belt, Hip_L_Twist_01 405, Root_M 209, Spine1_M 67 (measured)",
+    "edges": "closed (0.78), rolled border",
+    "ends": "top tab folded over the belt",
+    "closure": "none",
+    "modelled": "panel, centre strap and its loops",
+    "in_normal_map": "border stitching, grain",
+    "in_colour_only": "leather tertiary"
+   },
+   "notes": "Tools are separate rigid pieces through the loops. Term wanted: holster.",
+   "reference_value": 3,
+   "technique": [
+    "1,378 triangles, 31 cm long",
+    "weighted to the hip twist so it follows the thigh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Toolkit#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Toolkit_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     -10,
+     96,
+     -13
+    ]
+   },
+   "name": "tapered punch with a flat foot, third loop from the top",
+   "type": "tool",
+   "also": [],
+   "features": [
+    {
+     "type": "knife",
+     "note": "flat foot at one end, swelling shank, short cone tip"
+    }
+   ],
+   "construction": {
+    "held_by": "through a loop of holster #03, Hip_L_Twist_01",
+    "edges": "closed",
+    "ends": "both ends stick out either side of the loop strap",
+    "closure": "none",
+    "modelled": "punch",
+    "in_normal_map": "none",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "168 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Toolkit#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Toolkit_Mesh",
+    "triangles": 118,
+    "centroid_cm": [
+     -11,
+     92,
+     -13
+    ]
+   },
+   "name": "punch or awl through a loop",
+   "type": "tool",
+   "also": [],
+   "features": [
+    {
+     "type": "knife",
+     "note": "thin rod with a point"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L_Twist_01",
+    "edges": "closed",
+    "ends": "in a loop",
+    "closure": "none",
+    "modelled": "rod",
+    "in_normal_map": "none",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "118 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Toolkit#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Toolkit_Mesh",
+    "triangles": 68,
+    "centroid_cm": [
+     -10,
+     90,
+     -13
+    ]
+   },
+   "name": "chisel in the bottom loop",
+   "type": "tool",
+   "also": [],
+   "features": [
+    {
+     "type": "knife",
+     "note": "faceted chisel"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L_Twist_01",
+    "edges": "closed",
+    "ends": "in a loop",
+    "closure": "none",
+    "modelled": "chisel",
+    "in_normal_map": "none",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "68 triangles"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

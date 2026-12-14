@@ -1,0 +1,48 @@
+{
+  "visual": "HUM_F_CLT_Pants_H_Twitch",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Pants_H_Twitch#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_H_Mesh",
+        "triangles": 2592,
+        "centroid_cm": [
+          0,
+          70,
+          0
+        ]
+      },
+      "name": "skin-tight full-length trousers with embossed leather pattern",
+      "type": "trousers",
+      "also": [
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "embossing",
+          "note": "floral tooling in the normal map over the whole leg"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to the body: waist by Spine1_M/Root_M, legs by Hip twist and Knee bones (measured); nothing models a belt or drawstring",
+        "edges": "one skin-hugging shell, thickness share 0.14 (measured); waist and hem are open rims",
+        "ends": "plain ankle rim",
+        "closure": "none modelled; pulls on",
+        "modelled": "leg shape only, very little relief",
+        "in_normal_map": "seams, creases, folds at knee and ankle",
+        "in_colour_only": null
+      },
+      "notes": "Worn by Simple Courtesan, Chatterbox's Tabard and Longcoat items.",
+      "reference_value": 2,
+      "technique": [
+        "2,592 triangles, single mesh, max 4 influences",
+        "off the skin median 7.0 mm: a second skin, not hanging cloth",
+        "not simulated (no cloth flag)",
+        "closed mesh (0 boundary edges)",
+        "metal share 0.12 of UV: small studs or trim painted"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+{
+ "visual": "HUM_F_ARM_Robe_D_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Collar_Mesh",
+    "triangles": 2637,
+    "centroid_cm": [
+     0,
+     151,
+     -1
+    ]
+   },
+   "name": "wide pointed shirt collar draped as a capelet",
+   "type": "collar",
+   "also": [
+    "capelet",
+    "shirt collar",
+    "bertha"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulders",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "2637 triangles, 37.5 x 27.8 x 25.8 cm, off skin median 17.24 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.727, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Collar_Mesh",
+    "triangles": 1880,
+    "centroid_cm": [
+     1,
+     148,
+     -9
+    ]
+   },
+   "name": "ornate sculpted brooch clasp",
+   "type": "clasp",
+   "also": [
+    "brooch",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "scrolls",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1880 triangles, 6.9 x 2.9 x 2.9 cm, off skin median 22.37 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.785, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 1915,
+    "centroid_cm": [
+     0,
+     139,
+     2
+    ]
+   },
+   "name": "short-sleeved fitted top with notch neckline",
+   "type": "top",
+   "also": [
+    "bodice",
+    "blouse"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1915 triangles, 67.2 x 39.6 x 27.9 cm, off skin median 16.16 mm",
+    "bones Chest_M, Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.274, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Sleeves_Mesh",
+    "triangles": 697,
+    "centroid_cm": [
+     -43,
+     129,
+     2
+    ]
+   },
+   "name": "embroidered long under-sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "697 triangles, 42.5 x 30.5 x 14.4 cm, off skin median 3.9 mm",
+    "bones Elbow_L, Elbow_Twist_L, Wrist_L; max 4 influences",
+    "thickness share 0.481, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Sleeves_Mesh",
+    "triangles": 687,
+    "centroid_cm": [
+     43,
+     129,
+     2
+    ]
+   },
+   "name": "embroidered long under-sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "687 triangles, 43.4 x 30.9 x 15.2 cm, off skin median 4.05 mm",
+    "bones Elbow_R, Wrist_R, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.392, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     -2,
+     118,
+     -3
+    ]
+   },
+   "name": "tooled belt",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 29.0 x 5.9 x 24.4 cm, off skin median 18.98 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.477, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -5,
+     118,
+     -13
+    ]
+   },
+   "name": "bent strap end",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 3.8 x 2.2 x 1.0 cm, off skin median 19.27 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.903, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     -8,
+     117,
+     -12
+    ]
+   },
+   "name": "octagonal disc on the belt",
+   "type": "disc",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 2.1 x 2.1 x 1.3 cm, off skin median 26.4 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.789, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     -8,
+     117,
+     -11
+    ]
+   },
+   "name": "belt keeper with crescent tooling",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 2.6 x 3.9 x 2.3 cm, off skin median 18.35 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.625, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 282,
+    "centroid_cm": [
+     -1,
+     117,
+     -14
+    ]
+   },
+   "name": "oval belt buckle with faceted gem",
+   "type": "buckle",
+   "also": [
+    "gem",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "gem facets",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "282 triangles, 8.5 x 5.5 x 2.1 cm, off skin median 28.31 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.413, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -5,
+     116,
+     -13
+    ]
+   },
+   "name": "bent strap end, second",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 3.9 x 2.1 x 1.0 cm, off skin median 22.89 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.952, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_D_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_D_Body_Mesh",
+    "triangles": 668,
+    "centroid_cm": [
+     0,
+     75,
+     1
+    ]
+   },
+   "name": "long front-split robe skirt",
+   "type": "skirt",
+   "also": [
+    "robe skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "668 triangles, 58.1 x 95.4 x 51.7 cm, off skin median 99.3 mm",
+    "bones Hip_R_Twist_01, Hip_R_Twist_02, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.015, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

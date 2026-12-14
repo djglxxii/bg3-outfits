@@ -1,0 +1,768 @@
+{
+ "visual": "HUM_F_ARM_Bhaal_A_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 147,
+    "centroid_cm": [
+     1,
+     186,
+     1
+    ]
+   },
+   "name": "small spike or ornament, 1",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "147 triangles, 3.5 x 1.4 x 2.3 cm, off skin median 294.4 mm",
+    "bones ; max None influences",
+    "thickness share 0.75, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     186,
+     -2
+    ]
+   },
+   "name": "small spike or ornament, 2",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 7.3 x 2.4 x 1.6 cm, off skin median 294.36 mm",
+    "bones ; max None influences",
+    "thickness share 0.427, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 187,
+    "centroid_cm": [
+     -5,
+     184,
+     1
+    ]
+   },
+   "name": "small spike or ornament, 3",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "187 triangles, 3.8 x 2.7 x 5.9 cm, off skin median 268.44 mm",
+    "bones ; max None influences",
+    "thickness share 0.477, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 75,
+    "centroid_cm": [
+     6,
+     183,
+     -2
+    ]
+   },
+   "name": "small spike or ornament, 4",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "75 triangles, 1.9 x 2.0 x 1.3 cm, off skin median 267.92 mm",
+    "bones ; max None influences",
+    "thickness share 0.419, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 134,
+    "centroid_cm": [
+     3,
+     182,
+     -7
+    ]
+   },
+   "name": "small spike or ornament, 5",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "134 triangles, 2.4 x 3.3 x 2.8 cm, off skin median 279.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.519, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 134,
+    "centroid_cm": [
+     -4,
+     182,
+     -6
+    ]
+   },
+   "name": "small spike or ornament, 6",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "134 triangles, 2.9 x 1.5 x 2.6 cm, off skin median 273.74 mm",
+    "bones ; max None influences",
+    "thickness share 0.558, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 594,
+    "centroid_cm": [
+     2,
+     182,
+     5
+    ]
+   },
+   "name": "side plate",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "594 triangles, 16.0 x 6.7 x 7.8 cm, off skin median 246.31 mm",
+    "bones ; max None influences",
+    "thickness share 0.519, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 118,
+    "centroid_cm": [
+     2,
+     179,
+     -10
+    ]
+   },
+   "name": "small spike or ornament, 8",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "118 triangles, 2.1 x 3.0 x 1.4 cm, off skin median 267.55 mm",
+    "bones ; max None influences",
+    "thickness share 0.58, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     6,
+     179,
+     -5
+    ]
+   },
+   "name": "small spike or ornament, 9",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 1.9 x 3.2 x 0.8 cm, off skin median 232.21 mm",
+    "bones ; max None influences",
+    "thickness share 0.741, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 450,
+    "centroid_cm": [
+     -8,
+     179,
+     -2
+    ]
+   },
+   "name": "small spike or ornament, 10",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "450 triangles, 4.8 x 6.2 x 8.9 cm, off skin median 231.93 mm",
+    "bones ; max None influences",
+    "thickness share 0.584, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 230,
+    "centroid_cm": [
+     -4,
+     178,
+     -9
+    ]
+   },
+   "name": "small spike or ornament, 11",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "230 triangles, 4.0 x 5.2 x 3.5 cm, off skin median 236.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.615, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     8,
+     178,
+     -1
+    ]
+   },
+   "name": "small spike or ornament, 12",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 2.7 x 6.6 x 2.5 cm, off skin median 210.3 mm",
+    "bones ; max None influences",
+    "thickness share 0.514, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     -4,
+     177,
+     9
+    ]
+   },
+   "name": "small spike or ornament, 13",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 2.2 x 6.1 x 2.9 cm, off skin median 201.9 mm",
+    "bones ; max None influences",
+    "thickness share 0.561, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     4,
+     176,
+     9
+    ]
+   },
+   "name": "small spike or ornament, 14",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 2.2 x 2.7 x 2.1 cm, off skin median 188.03 mm",
+    "bones ; max None influences",
+    "thickness share 0.757, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     9,
+     175,
+     3
+    ]
+   },
+   "name": "small spike or ornament, 15",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 1.8 x 3.8 x 1.2 cm, off skin median 174.98 mm",
+    "bones ; max None influences",
+    "thickness share 0.757, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Headwear_Mesh",
+    "triangles": 2538,
+    "centroid_cm": [
+     0,
+     174,
+     -2
+    ]
+   },
+   "name": "hood",
+   "type": "hood",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2538 triangles, 18.3 x 31.0 x 21.8 cm, off skin median 199.74 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.8, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     -7,
+     174,
+     6
+    ]
+   },
+   "name": "small spike or ornament, 17",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 1.1 x 3.1 x 1.2 cm, off skin median 181.44 mm",
+    "bones ; max None influences",
+    "thickness share 0.769, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     7,
+     174,
+     6
+    ]
+   },
+   "name": "small spike or ornament, 18",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 1.0 x 3.1 x 1.2 cm, off skin median 181.64 mm",
+    "bones ; max None influences",
+    "thickness share 0.654, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 236,
+    "centroid_cm": [
+     -9,
+     174,
+     1
+    ]
+   },
+   "name": "small spike or ornament, 19",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "236 triangles, 2.2 x 5.3 x 7.3 cm, off skin median 174.47 mm",
+    "bones ; max None influences",
+    "thickness share 0.643, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Spike_Headwear_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     8,
+     172,
+     -2
+    ]
+   },
+   "name": "small spike or ornament, 20",
+   "type": "spike",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 2.8 x 6.2 x 5.1 cm, off skin median 165.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.712, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Headwear_Mesh",
+    "triangles": 1496,
+    "centroid_cm": [
+     0,
+     164,
+     2
+    ]
+   },
+   "name": "lower cowl",
+   "type": "cowl",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1496 triangles, 21.1 x 25.7 x 22.0 cm, off skin median 87.26 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.877, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Headwear#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Headwear_Mesh",
+    "triangles": 1720,
+    "centroid_cm": [
+     0,
+     164,
+     2
+    ]
+   },
+   "name": "lower cowl, outer",
+   "type": "cowl",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1720 triangles, 21.3 x 24.9 x 22.1 cm, off skin median 80.7 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.953, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

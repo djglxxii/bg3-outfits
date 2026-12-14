@@ -1,0 +1,276 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Shar_Crown_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     181,
+     6
+    ]
+   },
+   "name": "small side piece, pair",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 17.3 x 13.3 x 4.9 cm, off skin median 240.9 mm",
+    "bones ; max None influences",
+    "thickness share 0.903, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 1320,
+    "centroid_cm": [
+     0,
+     179,
+     -6
+    ]
+   },
+   "name": "crescent side plate, pair",
+   "type": "crown",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1320 triangles, 21.1 x 18.7 x 7.2 cm, off skin median 232.94 mm",
+    "bones ; max None influences",
+    "thickness share 0.937, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 424,
+    "centroid_cm": [
+     0,
+     179,
+     4
+    ]
+   },
+   "name": "side piece, pair",
+   "type": "crown",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "424 triangles, 17.5 x 14.5 x 14.8 cm, off skin median 211.85 mm",
+    "bones ; max None influences",
+    "thickness share 0.852, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 302,
+    "centroid_cm": [
+     0,
+     178,
+     -10
+    ]
+   },
+   "name": "front ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "302 triangles, 9.6 x 8.7 x 1.5 cm, off skin median 244.7 mm",
+    "bones ; max None influences",
+    "thickness share 0.928, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     0,
+     176,
+     -10
+    ]
+   },
+   "name": "small front ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 6.6 x 5.3 x 1.1 cm, off skin median 243.27 mm",
+    "bones ; max None influences",
+    "thickness share 0.883, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     176,
+     1
+    ]
+   },
+   "name": "band, pair",
+   "type": "circlet",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 17.7 x 4.5 x 11.5 cm, off skin median 194.8 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     175,
+     7
+    ]
+   },
+   "name": "thin band, pair",
+   "type": "circlet",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 17.0 x 1.2 x 6.3 cm, off skin median 183.98 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_Crown_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_Crown_A_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     175,
+     9
+    ]
+   },
+   "name": "back piece",
+   "type": "crown",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 16.2 x 8.3 x 6.4 cm, off skin median 177.64 mm",
+    "bones ; max None influences",
+    "thickness share 0.995, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

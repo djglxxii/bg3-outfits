@@ -1,0 +1,43 @@
+{
+ "visual": "HUM_F_ARM_Robe_C_UnderShirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_C_UnderShirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_UnderShirt_Mesh",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     142,
+     1
+    ]
+   },
+   "name": "undershirt shoulder band round the armhole, pair",
+   "type": "band",
+   "also": [
+    "undershirt",
+    "sleeve cap",
+    "armhole"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulder",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "400 triangles, 31.8 x 11.2 x 16.3 cm, off skin median 3.07 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.209, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

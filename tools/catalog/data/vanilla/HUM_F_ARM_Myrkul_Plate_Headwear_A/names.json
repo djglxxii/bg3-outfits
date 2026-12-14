@@ -1,0 +1,39 @@
+{
+ "visual": "HUM_F_ARM_Myrkul_Plate_Headwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Headwear_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Headwear_A_Mesh",
+    "triangles": 696,
+    "centroid_cm": [
+     0,
+     171,
+     -3
+    ]
+   },
+   "name": "hood or head shell",
+   "type": "hood",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "696 triangles, 24.6 x 46.8 x 27.8 cm, off skin median 157.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.023, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Cult_Absolute_Scarf_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Scarf_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Scarf_A_Mesh",
+    "triangles": 1736,
+    "centroid_cm": [
+     0,
+     156,
+     0
+    ]
+   },
+   "name": "wrapped scarf at the neck",
+   "type": "scarf",
+   "also": [
+    "cowl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1736 triangles, 16.4 x 14.1 x 19.8 cm, off skin median 33.23 mm",
+    "bones Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.128, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

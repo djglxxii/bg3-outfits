@@ -1,0 +1,1 @@
+Pieces: opera gloves to above the elbow, one mesh with both gloves, 7,942 triangles (measured). Skin tight (1.2 mm off skin), skinned to wrist, finger and shoulder-twist bones. Fingers modelled; beige wrist band and top rim by colour, rim rolled. Pull on. Lesson: hide hands, wrists and lower arms with vertex mask slots so the body never shows through.

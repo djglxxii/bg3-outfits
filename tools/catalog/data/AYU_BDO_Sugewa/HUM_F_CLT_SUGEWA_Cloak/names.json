@@ -1,0 +1,319 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_Cloak#01",
+   "match": {
+    "mesh": "PVW_10_Cloak_0095_hair__Mesh_",
+    "triangles": 2041,
+    "centroid_cm": [
+     0,
+     129,
+     5
+    ]
+   },
+   "name": "long lace cardigan, body and wide sleeves in one sheet",
+   "type": "jacket",
+   "also": [
+    "lace",
+    "sleeve",
+    "cardigan"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "yoke, sleeve cuffs and hem lace as alpha (AlphaTest_2S_Dither) over a plain surface"
+    },
+    {
+     "type": "trim",
+     "note": "scalloped hem and cuffs: alpha, the clay hem is straight"
+    },
+    {
+     "type": "sleeve",
+     "note": "wide sleeves joined to the body in one sheet"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders; skinned to Chest_M, shoulders, elbows, hips (measured) and flagged Cloth",
+    "edges": "single sheet, thickness share 0.002 (measured); edges in alpha",
+    "ends": "hem at the knee (z 0.62 m)",
+    "closure": "open front, no fastening (from the pictures); back tie decorative",
+    "modelled": "one sheet for body and sleeves",
+    "in_normal_map": "folds",
+    "in_colour_only": "lace and scallops via alpha"
+   },
+   "notes": "Measured zone 'upper arm' is the centroid; it is a full-length garment. Shipped in Cloak and Underwear slots. Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "2,041 triangles, 106 x 96 x 36 cm",
+    "17 mm off the body (median), 48 mm (p90; measured)",
+    "the mesh carries a 330-triangle HUM_F_CLT_Blacksmith_Body_Cloth_Mesh typed ClothPhysics: a borrowed Larian physics proxy that drives the skirt",
+    "vertex colour red is graded (76 values, measured): the cloth weight paint"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Cloak#02",
+   "match": {
+    "mesh": "PVW_10_Cloak_0095_hair__Mesh_",
+    "triangles": 108,
+    "centroid_cm": [
+     0,
+     123,
+     3
+    ]
+   },
+   "name": "cardigan back tie string, arc across the upper back",
+   "type": "cord",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "thin flattened string"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back of the cardigan; Spine2_M/Spine1_M, flagged cloth (measured)",
+    "edges": "thickness share 0.68 (measured)",
+    "ends": "ends butt the cardigan sides",
+    "closure": "decorative",
+    "modelled": "string",
+    "in_normal_map": null,
+    "in_colour_only": "dye"
+   },
+   "notes": "Zone 'upper back' measured; sits about under-bust height on the back.",
+   "reference_value": 2,
+   "technique": [
+    "108 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Cloak:back-tie",
+    "what": "cardigan back tie: string across the back, V string to a bow, two loops, two tails (854 triangles)",
+    "role": "string"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Cloak#03",
+   "match": {
+    "mesh": "PVW_10_Cloak_0095_hair__Mesh_",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     120,
+     5
+    ]
+   },
+   "name": "cardigan back tie V string down to the bow",
+   "type": "cord",
+   "also": null,
+   "features": [
+    {
+     "type": "cord",
+     "note": "flattened string in a V"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back sides to the bow at the small of the back; Spine2_M/Root_M/Spine1_M (measured)",
+    "edges": "thickness share 0.42 (measured)",
+    "ends": "meets the knot (touches #05, #07)",
+    "closure": "decorative",
+    "modelled": "string",
+    "in_normal_map": null,
+    "in_colour_only": "dye"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "160 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Cloak:back-tie",
+    "what": "cardigan back tie: string across the back, V string to a bow, two loops, two tails (854 triangles)",
+    "role": "string"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Cloak#04",
+   "match": {
+    "mesh": "PVW_10_Cloak_0095_hair__Mesh_",
+    "triangles": 132,
+    "centroid_cm": [
+     -1,
+     109,
+     16
+    ]
+   },
+   "name": "cardigan back bow loop, narrow",
+   "type": "bow",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "flattened loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot; Root_M only, flagged cloth (measured)",
+    "edges": "thickness share 0.37 (measured)",
+    "ends": "ends at the knot",
+    "closure": "none",
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": "dye"
+   },
+   "notes": "Member of the cardigan back tie; see #05.",
+   "reference_value": 2,
+   "technique": [
+    "132 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Cloak:back-tie",
+    "what": "cardigan back tie: string across the back, V string to a bow, two loops, two tails (854 triangles)",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Cloak#05",
+   "match": {
+    "mesh": "PVW_10_Cloak_0095_hair__Mesh_",
+    "triangles": 138,
+    "centroid_cm": [
+     1,
+     107,
+     17
+    ]
+   },
+   "name": "cardigan back bow at the small of the back, main loop",
+   "type": "bow",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "small lump where loops and tails meet (seen in the context views); which shell carries it the pictures do not settle"
+    },
+    {
+     "type": "bow",
+     "note": "long loop"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the V string (#03); Root_M only, flagged cloth (measured)",
+    "edges": "thickness share 0.38 (measured)",
+    "ends": "ends at the knot",
+    "closure": "decorative",
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": "dye"
+   },
+   "notes": "Cheapest bow in this mod; plain strips with no crease map. Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "bow 586 triangles in 4 shells (loops 132, 138; tails 98, 218); whole tie with strings 854",
+    "measured 62-66 mm off the skin because it lies on the cardigan, not the body"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Cloak:back-tie",
+    "what": "cardigan back tie: string across the back, V string to a bow, two loops, two tails (854 triangles)",
+    "role": "main: loop at the knot"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Cloak#06",
+   "match": {
+    "mesh": "PVW_10_Cloak_0095_hair__Mesh_",
+    "triangles": 98,
+    "centroid_cm": [
+     -1,
+     103,
+     18
+    ]
+   },
+   "name": "cardigan back bow short tail",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "thin flattened tail"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot; Root_M, Hip_L_Twist_01 (measured)",
+    "edges": "thickness share 0.38 (measured)",
+    "ends": "pointed end, 26 cm",
+    "closure": "none",
+    "modelled": "tail",
+    "in_normal_map": null,
+    "in_colour_only": "dye"
+   },
+   "notes": "Member of the cardigan back tie.",
+   "reference_value": 2,
+   "technique": [
+    "98 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Cloak:back-tie",
+    "what": "cardigan back tie: string across the back, V string to a bow, two loops, two tails (854 triangles)",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Cloak#07",
+   "match": {
+    "mesh": "PVW_10_Cloak_0095_hair__Mesh_",
+    "triangles": 218,
+    "centroid_cm": [
+     1,
+     102,
+     17
+    ]
+   },
+   "name": "cardigan back bow long tail to the hem",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "long tail, small ball at its top end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot; Root_M, Hip_R_Twist_01/02 (measured)",
+    "edges": "thickness share 0.58 (measured)",
+    "ends": "pointed end near the hem, 53 cm",
+    "closure": "none",
+    "modelled": "tail",
+    "in_normal_map": null,
+    "in_colour_only": "dye"
+   },
+   "notes": "Member of the cardigan back tie.",
+   "reference_value": 2,
+   "technique": [
+    "218 triangles; hip-twist weights let it follow the leg"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Cloak:back-tie",
+    "what": "cardigan back tie: string across the back, V string to a bow, two loops, two tails (854 triangles)",
+    "role": "tail"
+   }
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_B_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 1",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 110.7 x 9.2 x 8.2 cm, off skin median 15.15 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 2 influences",
+    "thickness share 0.095, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     129,
+     -2
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 2",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 96.5 x 4.6 x 1.2 cm, off skin median 11.96 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.488, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 1640,
+    "centroid_cm": [
+     0,
+     128,
+     3
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1640 triangles, 97.8 x 11.6 x 10.6 cm, off skin median 5.02 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.652, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     127,
+     5
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 4",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 105.5 x 3.9 x 4.0 cm, off skin median 10.61 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.528, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     126,
+     -1
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 5",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 95.4 x 3.5 x 1.7 cm, off skin median 12.1 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.628, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     125,
+     -2
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 6",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 114.4 x 4.4 x 2.3 cm, off skin median 6.77 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.397, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     0,
+     125,
+     -1
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 7",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 116.7 x 4.5 x 2.6 cm, off skin median 7.91 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.684, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     124,
+     6
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 8",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 103.6 x 3.2 x 3.5 cm, off skin median 11.93 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.384, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 292,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 9",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "292 triangles, 117.4 x 3.9 x 3.1 cm, off skin median 8.66 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.48, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 292,
+    "centroid_cm": [
+     0,
+     123,
+     -3
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 10",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "292 triangles, 109.1 x 2.9 x 2.3 cm, off skin median 8.78 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.64, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     122,
+     3
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 11",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 116.0 x 2.8 x 2.6 cm, off skin median 9.83 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.308, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 464,
+    "centroid_cm": [
+     0,
+     120,
+     -3
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 12",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "464 triangles, 131.7 x 4.9 x 7.4 cm, off skin median 14.75 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 0.068, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     120,
+     2
+    ]
+   },
+   "name": "thin strap or bone spike on the arm, 13",
+   "type": "strap",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 112.2 x 2.6 x 2.4 cm, off skin median 11.02 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.349, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Gloves#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Gloves_Mesh",
+    "triangles": 2658,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "glove, pair",
+   "type": "glove",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2658 triangles, 133.0 x 14.7 x 13.6 cm, off skin median 3.71 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.635, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

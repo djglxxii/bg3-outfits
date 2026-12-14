@@ -1,0 +1,239 @@
+{
+  "visual": "HUM_F_FRQ_Frost_Queen_Gloves",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Gloves#01",
+      "match": {
+        "mesh": "Gloves.Arms.B",
+        "triangles": 4784,
+        "centroid_cm": [
+          0,
+          147,
+          6
+        ]
+      },
+      "name": "ice crystal cluster pauldrons, pair, bursting over each shoulder",
+      "type": "pauldron",
+      "also": [
+        "crystal",
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "dense cluster of faceted shards"
+        },
+        {
+          "type": "pauldron",
+          "note": "covers the shoulder cap"
+        }
+      ],
+      "construction": {
+        "held_by": "rigid on Shoulder_*_Twist_01 only, 1 influence (measured); off skin median 40 mm",
+        "edges": "closed solids (0 boundary edges, measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "every shard",
+        "in_normal_map": "frost grain",
+        "in_colour_only": "dark dye Cloth_Secondary 1.0; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": "Covers the top edge of the opera gloves #02. Most expensive part of the set.",
+      "reference_value": 3,
+      "technique": [
+        "4,784 triangles for the pair (2,392 each), 79 x 34 x 28 cm, z 1.35-1.70 m",
+        "a few dozen faceted closed shards, about 50-100 triangles each (from the pictures)",
+        "rigid one-bone skinning keeps shards from bending"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Gloves#02",
+      "match": {
+        "mesh": "Gloves.Sleeves.A",
+        "triangles": 2708,
+        "centroid_cm": [
+          0,
+          122,
+          -1
+        ]
+      },
+      "name": "full-length opera gloves, pair, wrist to shoulder, with icy ridged relief and spiked knuckles",
+      "type": "glove",
+      "also": [
+        "claw",
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "glove",
+          "note": "opera glove to the shoulder"
+        },
+        {
+          "type": "spike",
+          "note": "small spikes along the forearm and knuckles"
+        }
+      ],
+      "construction": {
+        "held_by": "skin tight on the arm and hand, off skin median 3.5 mm (measured); Wrist 77, Shoulder 69, Elbow 60, Elbow_Twist 49 per side, fingers (measured); hides body regions hands, upperarm, lowerarm, wrists (facts)",
+        "edges": "single sheet, thickness share 0.08 (measured); jagged top edge under the pauldron",
+        "ends": null,
+        "closure": "none; pulls on",
+        "modelled": "glove, knuckle spikes",
+        "in_normal_map": "ridged ice relief down the forearm, elbow creases",
+        "in_colour_only": "frost pattern"
+      },
+      "notes": "Not detached sleeves: one sleeve-glove per arm.",
+      "reference_value": 3,
+      "technique": [
+        "2,708 triangles for the pair, z 1.08-1.54 m",
+        "pinky claw is inside this mesh (PinkyFinger2 50, measured)"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Gloves#03",
+      "match": {
+        "mesh": "Gloves.Sleeves.A",
+        "triangles": 156,
+        "centroid_cm": [
+          0,
+          113,
+          -11
+        ]
+      },
+      "name": "thumb claw, pair",
+      "type": "claw",
+      "also": [],
+      "features": [
+        {
+          "type": "claw",
+          "note": "faceted curved claw tip"
+        }
+      ],
+      "construction": {
+        "held_by": "rigid on ThumbFinger3, 1 influence (measured)",
+        "edges": "open shell, thickness share 0.22",
+        "ends": "point",
+        "closure": null,
+        "modelled": "claw",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "156 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Gloves#04",
+      "match": {
+        "mesh": "Gloves.Sleeves.A",
+        "triangles": 206,
+        "centroid_cm": [
+          0,
+          111,
+          -3
+        ]
+      },
+      "name": "ring finger claw, pair",
+      "type": "claw",
+      "also": [],
+      "features": [
+        {
+          "type": "claw",
+          "note": "faceted claw sheath"
+        }
+      ],
+      "construction": {
+        "held_by": "RingFinger2/3, 2 influences (measured)",
+        "edges": "open shell",
+        "ends": "point",
+        "closure": null,
+        "modelled": "claw",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "206 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Gloves#05",
+      "match": {
+        "mesh": "Gloves.Sleeves.A",
+        "triangles": 224,
+        "centroid_cm": [
+          0,
+          111,
+          -6
+        ]
+      },
+      "name": "middle finger claw, pair",
+      "type": "claw",
+      "also": [],
+      "features": [
+        {
+          "type": "claw",
+          "note": "faceted claw sheath"
+        }
+      ],
+      "construction": {
+        "held_by": "MiddleFinger2/3, 2 influences (measured)",
+        "edges": "open shell",
+        "ends": "point",
+        "closure": null,
+        "modelled": "claw",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "224 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Gloves#06",
+      "match": {
+        "mesh": "Gloves.Sleeves.A",
+        "triangles": 228,
+        "centroid_cm": [
+          0,
+          111,
+          -9
+        ]
+      },
+      "name": "index finger claw, pair",
+      "type": "claw",
+      "also": [],
+      "features": [
+        {
+          "type": "claw",
+          "note": "faceted claw sheath"
+        }
+      ],
+      "construction": {
+        "held_by": "IndexFinger2/3, 2 influences (measured)",
+        "edges": "open shell, thickness share 0.47",
+        "ends": "point",
+        "closure": null,
+        "modelled": "claw",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "228 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+ "visual": "HUM_F_CLT_Serenity_Bolero",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Serenity_Bolero#01",
+   "match": {
+    "mesh": "Serenity_Bolero",
+    "triangles": 396,
+    "centroid_cm": [
+     0,
+     149,
+     0
+    ]
+   },
+   "name": "bolero front edge trim, pair: narrow band down each front opening with a picot lace edge",
+   "type": "trim",
+   "also": [
+    "lace",
+    "bolero"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "lies along the bolero front edges (touches #02); Chest_M 114, Scapula ~88 each (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": "runs from the back neck round to the underarm (from the left panel)",
+    "closure": "none: open-front bolero",
+    "modelled": "the band",
+    "in_normal_map": "small dot relief",
+    "in_colour_only": "picot scallops in alpha/colour only; Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "396 triangles for the pair, 30 x 19 x 14 cm",
+    "flat strip, lace edge cut by alpha at 2,692 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Bolero#02",
+   "match": {
+    "mesh": "Serenity_Bolero",
+    "triangles": 17672,
+    "centroid_cm": [
+     0,
+     136,
+     4
+    ]
+   },
+   "name": "cropped bolero with full balloon sleeves, pair: shrug body and sleeves in one, ribbed knit",
+   "type": "bolero",
+   "also": [
+    "puff sleeve",
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "bolero",
+     "note": "cropped shrug body across the upper back"
+    },
+    {
+     "type": "puff sleeve",
+     "note": "long balloon sleeve gathered into the cuff, fullness modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned across Chest_M, Scapula, Shoulder twists ~858 each, Elbow ~1,120 each, max 4 (measured); held on by the arms through the sleeves (from the pictures)",
+    "edges": "single sheet, thickness share 0.001 (measured)",
+    "ends": "sleeve ends gathered into cuff #03; front edges carry trim #01",
+    "closure": "none; open front, put on like a jacket",
+    "modelled": "sleeve volume and the balloon over the cuff",
+    "in_normal_map": "vertical rib knit and gather creases",
+    "in_colour_only": "Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": "Body and sleeves are one surface with no armhole seam; real boleros would set the sleeve in.",
+   "reference_value": 3,
+   "technique": [
+    "17,672 triangles for the pair (the densest part of the outfit), 112 x 39 x 17 cm",
+    "rib knit only in the normal map at 1,022 texels/m",
+    "balloon fullness modelled; gathers at the cuff partly in the normal map",
+    "weights reach Elbow (not just twist bones) so the balloon bends with the arm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Bolero#03",
+   "match": {
+    "mesh": "Serenity_Bolero",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "sleeve cuff band, pair: straight wide cuff at the wrist with lace overlay",
+   "type": "cuff",
+   "also": [
+    "lace"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "closes the sleeve end (touches #02); Elbow_Twist ~210 each, Wrist ~60 each (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured): an open tube",
+    "ends": "sleeve fullness tucks into its top edge",
+    "closure": "none modelled",
+    "modelled": "plain tube",
+    "in_normal_map": "flower relief",
+    "in_colour_only": "lace pattern in colour/alpha; Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "960 triangles for the pair, about 8 cm long tube each",
+    "a paper-thin open tube; a real cuff would be doubled and finished"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

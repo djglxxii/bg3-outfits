@@ -1,0 +1,318 @@
+{
+  "visual": "HUM_F_FRQ_Frost_Queen_Body_Queen_Squished_Ribbed",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Body_Queen_Squished_Ribbed#01",
+      "match": {
+        "mesh": "Body.Neck.B",
+        "triangles": 794,
+        "centroid_cm": [
+          0,
+          155,
+          1
+        ]
+      },
+      "name": "spiked frost collar (gorget) round the neck, flaring into icicle points over the collarbones",
+      "type": "collar",
+      "also": [
+        "spike",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "collar",
+          "note": "high stand-up collar, jagged top edge"
+        },
+        {
+          "type": "spike",
+          "note": "about 16 icicle points round the lower edge, the centre one longest"
+        },
+        {
+          "type": "embossing",
+          "note": "vein/frost-branch relief"
+        }
+      ],
+      "construction": {
+        "held_by": "sits on neck and upper chest, skinned Chest_M 285 / Neck_M 172 / Scapula 20+18, max 4 influences (measured); off skin median 12 mm (measured)",
+        "edges": "open sheet, thickness share 0.16 (measured); points are thin tapered flaps",
+        "ends": null,
+        "closure": "none visible; would have to open at the back to go on (from the pictures)",
+        "modelled": "collar band and icicle points",
+        "in_normal_map": "branching frost/vein relief over the whole collar",
+        "in_colour_only": "dyed Cloth_Secondary 1.0 (measured)"
+      },
+      "notes": "Reads as a sculpted frost gorget. Covers the join of Body.A's neck yoke #02.",
+      "reference_value": 3,
+      "technique": [
+        "794 triangles, 22 x 18 x 23 cm, z 1.44-1.62 m",
+        "points modelled as flaps; relief only in the normal map at 1,590 texels/m",
+        "own mesh Body.Neck.B, separable"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-body",
+        "what": "Frost Queen bikini-cut body: one alpha-cut shell + spiked collar + spiked hip ornament",
+        "role": "collar"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Body_Queen_Squished_Ribbed#02",
+      "match": {
+        "mesh": "Body.A",
+        "triangles": 96,
+        "centroid_cm": [
+          0,
+          152,
+          9
+        ]
+      },
+      "name": "back neck yoke of the body shell, under the collar",
+      "type": "panel",
+      "also": [
+        "strap"
+      ],
+      "features": [
+        {
+          "type": "panel",
+          "note": "small yoke strip; the alpha leaves only two thin strap lines"
+        }
+      ],
+      "construction": {
+        "held_by": "on the upper back under the collar #01, Chest_M 38 / Scapula 15+12 (measured)",
+        "edges": "open single sheet, thickness 0 (measured); edge shape set by alpha",
+        "ends": null,
+        "closure": null,
+        "modelled": "a plain strip",
+        "in_normal_map": null,
+        "in_colour_only": "the visible thin strap lines exist only as alpha in the colour map"
+      },
+      "notes": "UV-split fragment of Body.A. Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction.",
+      "reference_value": 1,
+      "technique": [
+        "96 triangles, 25 x 7 x 5 cm",
+        "geometry is a solid strip; the texture's alpha cuts it to two straps"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-body",
+        "what": "Frost Queen bikini-cut body: one alpha-cut shell + spiked collar + spiked hip ornament",
+        "role": "neck yoke"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Body_Queen_Squished_Ribbed#03",
+      "match": {
+        "mesh": "Body.Neck.B",
+        "triangles": 126,
+        "centroid_cm": [
+          0,
+          133,
+          -17
+        ]
+      },
+      "name": "small icicle pendant at the centre front between the bust cups",
+      "type": "pendant",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "pendant",
+          "note": "faceted three-point icicle drop"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned Chest_M 87 (measured); off skin median 40 mm against the standard body (measured) - from the pictures it sits on the front of the top, touching #04",
+        "edges": "faceted solid-like open shell, thickness share 0.14 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "faceted icicle",
+        "in_normal_map": null,
+        "in_colour_only": "dyed Cloth_Secondary (measured)"
+      },
+      "notes": "Cut for the larger-bust body: structure only; off-skin at the bust is against the standard body and means little there.",
+      "reference_value": 1,
+      "technique": [
+        "126 triangles, 4 x 5 x 2 cm",
+        "one mesh with the collar (Body.Neck.B)"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-body",
+        "what": "Frost Queen bikini-cut body: one alpha-cut shell + spiked collar + spiked hip ornament",
+        "role": "centre ornament"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Body_Queen_Squished_Ribbed#04",
+      "match": {
+        "mesh": "Body.A",
+        "triangles": 4132,
+        "centroid_cm": [
+          0,
+          131,
+          -11
+        ]
+      },
+      "name": "bikini-cut body shell, front and sides: halter bikini top, thong front and thin thigh strap lines cut by alpha from a wide torso-and-hip sheet",
+      "type": "bikini",
+      "also": [
+        "bodysuit",
+        "halter",
+        "briefs",
+        "cut-out",
+        "strap"
+      ],
+      "features": [
+        {
+          "type": "bikini",
+          "note": "halter bikini top with deep cups and a thong-cut brief, all set by alpha"
+        },
+        {
+          "type": "strap",
+          "note": "thin curving strap lines down the ribs and thighs, alpha only"
+        },
+        {
+          "type": "cut-out",
+          "note": "the mesh runs neck to mid-thigh with stepped jagged panels; most of it is cut away by alpha"
+        },
+        {
+          "type": "embossing",
+          "note": "frost relief on the cups"
+        }
+      ],
+      "construction": {
+        "held_by": "skin tight; skinned Chest_M 1,466, Root_M 157, Spine1 153, Spine2 130, Hip twists 77/76, Scapula 64/63, max 4 (measured); off skin median 22 mm (bust-inflated), p10 3 mm (measured)",
+        "edges": "single open sheet, thickness 0 (measured); every visible edge is an alpha edge, no turned hem",
+        "ends": null,
+        "closure": "none; the visible bikini would tie or hook at the back (not shown)",
+        "modelled": "torso shell from neck to 0.62 m with stepped thigh flaps (bust shape for the larger body)",
+        "in_normal_map": "cup relief, frost veining",
+        "in_colour_only": "the visible garment outline, strap lines and thong shape are alpha in FRQ_A_BMA (DXT5)"
+      },
+      "notes": "Cut for the larger-bust body: structure only; off-skin at the bust is against the standard body and means little there. The clay view looks like a tank bodysuit; textured it is a bikini with string lines. Single sheet, no thickness.",
+      "reference_value": 3,
+      "technique": [
+        "4,132 triangles for the pair halves, 34 x 92 x 29 cm, z 0.62-1.54 m",
+        "AlphaTest shader cuts a bikini out of a bodysuit-shaped sheet: geometry outline is not the garment outline",
+        "hip/crotch on Root_M and Hip_*_Twist_01 (measured)"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-body",
+        "what": "Frost Queen bikini-cut body: one alpha-cut shell + spiked collar + spiked hip ornament",
+        "role": "main shell front"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Body_Queen_Squished_Ribbed#05",
+      "match": {
+        "mesh": "Body.A",
+        "triangles": 824,
+        "centroid_cm": [
+          0,
+          117,
+          6
+        ]
+      },
+      "name": "back of the bikini-cut body shell: bikini back band and thong back, with strap lines cut by alpha",
+      "type": "bikini",
+      "also": [
+        "briefs",
+        "strap",
+        "cut-out"
+      ],
+      "features": [
+        {
+          "type": "bikini",
+          "note": "back band with frost relief and thong back"
+        },
+        {
+          "type": "strap",
+          "note": "crossing strap lines over the back, alpha only"
+        }
+      ],
+      "construction": {
+        "held_by": "skin tight on the back; Spine1 140, Root_M 119, Chest_M 103, Spine2 52, Hip twists 25/23 (measured); off skin median 7 mm (measured)",
+        "edges": "single open sheet, thickness share 0.01 (measured); edges are alpha",
+        "ends": null,
+        "closure": null,
+        "modelled": "back panel with tabbed top and thong tail",
+        "in_normal_map": "band relief across the back",
+        "in_colour_only": "strap lines and band outline are alpha"
+      },
+      "notes": "Valid off-skin here (back): 7 mm.",
+      "reference_value": 2,
+      "technique": [
+        "824 triangles, 30 x 49 x 13 cm",
+        "same alpha-cutout method as #04"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-body",
+        "what": "Frost Queen bikini-cut body: one alpha-cut shell + spiked collar + spiked hip ornament",
+        "role": "main shell back"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Body_Queen_Squished_Ribbed#06",
+      "match": {
+        "mesh": "Body.Waist.A",
+        "triangles": 1460,
+        "centroid_cm": [
+          0,
+          111,
+          -3
+        ]
+      },
+      "name": "sculpted spiked hip ornament: thorned frost girdle with ring bosses front and back and a point down the centre front",
+      "type": "belt",
+      "also": [
+        "spike",
+        "medallion",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "belt",
+          "note": "low-slung girdle round the hips"
+        },
+        {
+          "type": "spike",
+          "note": "thorn points along both edges"
+        },
+        {
+          "type": "medallion",
+          "note": "round ring bosses at centre front and centre back"
+        },
+        {
+          "type": "embossing",
+          "note": "frost-branch relief"
+        }
+      ],
+      "construction": {
+        "held_by": "round the hips over the bikini, Root_M 506 / Spine1 349 (measured); off skin median 15 mm (measured)",
+        "edges": "open shell, thickness share 0.25 (measured)",
+        "ends": null,
+        "closure": "none; a closed hoop",
+        "modelled": "girdle shape, thorns, ring bosses",
+        "in_normal_map": "branch relief",
+        "in_colour_only": "dyed Cloth_Secondary 1.0 (measured)"
+      },
+      "notes": "Hides the top edge of the skirt panels and the bikini brief join.",
+      "reference_value": 2,
+      "technique": [
+        "1,460 triangles, 33 x 27 x 23 cm, z 0.96-1.24 m",
+        "own mesh Body.Waist.A at 1,527 texels/m",
+        "also covers the skirt panels' top edge (from the pictures)"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-body",
+        "what": "Frost Queen bikini-cut body: one alpha-cut shell + spiked collar + spiked hip ornament",
+        "role": "hip ornament"
+      }
+    }
+  ]
+}

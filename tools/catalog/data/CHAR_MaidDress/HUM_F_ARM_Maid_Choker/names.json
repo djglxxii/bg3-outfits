@@ -1,0 +1,192 @@
+{
+ "visual": "HUM_F_ARM_Maid_Choker",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Maid_Choker#01",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Neck",
+    "triangles": 1674,
+    "centroid_cm": [
+     0,
+     157,
+     -1
+    ]
+   },
+   "name": "studded leather collar with a standing ruffle, front ring and ribbon bow",
+   "type": "choker",
+   "also": [
+    "collar",
+    "ruffle",
+    "bow",
+    "ring",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "leather band about 3 cm deep, round studs and small card-suit motifs (diamond, spade) on it"
+    },
+    {
+     "type": "ruffle",
+     "note": "standing frill rising from the top edge of the band, folds modelled"
+    },
+    {
+     "type": "ring",
+     "note": "O-ring hung from a short leather tab at centre front"
+    },
+    {
+     "type": "bow",
+     "note": "ribbon bow under the ring: two loops, two long tails, a small heart plaque on the knot"
+    },
+    {
+     "type": "knot",
+     "note": "knot shown as a wrap over the join; nothing is tied"
+    }
+   ],
+   "construction": {
+    "held_by": "closed band round the neck (skinned Neck_M/Chest_M, measured); nothing else holds it",
+    "edges": "open sheet, thickness share 0.17 (measured): the band reads as a solid strip, ruffle and bow are single sheets",
+    "ends": "two bow tails hang to about the collarbone, ends cut at an angle",
+    "closure": "none at the front; the back carries a D-ring and ring-chain (#02-#04), which would be the fastening (from the pictures)",
+    "modelled": "band, ruffle folds, front tab, O-ring, bow loops and tails, heart plaque",
+    "in_normal_map": "studs, card-suit motifs, leather grain, fabric grain on the bow",
+    "in_colour_only": "four dye zones (measured UV share): leather 0.36, cloth primary 0.29, cloth secondary 0.25, metal 0.10; studs and motifs take colour from the map"
+   },
+   "technique": [
+    "choker = band + standing ruffle + front tab with O-ring + bow, 1,674 triangles, 15 x 17 x 16 cm",
+    "skinned to Neck_M (714 vertices) and Chest_M (196), max 3 influences: the bow follows the chest, the band the neck",
+    "studs and motifs only in the normal map at 2,287 texels/m"
+   ],
+   "notes": "A full maid collar in one mesh; the bow hangs from the ring rather than being glued to the band. The ruffle is a single sheet with no turned edge.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Choker#02",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Neck",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     157,
+     8
+    ]
+   },
+   "name": "back D-ring on a strap-end clip, with a short chain of small rings below it",
+   "type": "d-ring",
+   "also": [
+    "clasp",
+    "closure",
+    "ring",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "d-ring",
+     "note": "D-ring with a straight bar, hung from a capped strap-end clip on the back of the band"
+    },
+    {
+     "type": "ring",
+     "note": "four small jump rings hanging below the D-ring, drawn on a flat card"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the back of the collar band at the nape (facing back, measured)",
+    "edges": "D-ring and clip closed solid shapes (thickness share 0.91, measured); the ring-chain is a flat card",
+    "ends": "the ring-chain ends at the heart (#04)",
+    "closure": "would be the collar's back fastening (from the pictures; no catch is modelled)",
+    "modelled": "strap-end clip, D-ring, swivel stub",
+    "in_normal_map": "relief of the four small rings on the card",
+    "in_colour_only": "the card between the rings is cut away by the alpha: in the textured panel only the gold rings show"
+   },
+   "technique": [
+    "348 triangles, 3 x 6 x 2 cm, metal dye only",
+    "ring-chain = one flat card, rings by alpha cut-out + normal map at 6,482 texels/m",
+    "skinned Chest_M/Neck_M, max 2 influences"
+   ],
+   "notes": "Cheap chain: a flat alpha card with ring relief reads as loose links. Copy it for short chains; the card shows edge-on from the side.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Choker#03",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Neck",
+    "triangles": 122,
+    "centroid_cm": [
+     0,
+     155,
+     9
+    ]
+   },
+   "name": "octagonal jump ring with two more small rings below, back of the collar",
+   "type": "ring",
+   "also": [
+    "link",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "faceted octagonal ring, modelled"
+    },
+    {
+     "type": "chain",
+     "note": "two small rings on a flat alpha card"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the D-ring assembly (#02, measured hangs_from)",
+    "edges": "ring closed solid; the card is a single flat sheet (thickness share 0.94 counts the ring)",
+    "ends": "card ends at the heart (#04)",
+    "closure": null,
+    "modelled": "octagonal ring",
+    "in_normal_map": "relief of the two small rings",
+    "in_colour_only": "card cut away by the alpha, only the rings show"
+   },
+   "technique": [
+    "122 triangles, 0.4 x 2.2 x 1.1 cm",
+    "continues the alpha-card ring-chain from #02, 8,701 texels/m"
+   ],
+   "notes": "Fragment of the back chain; look at it with #02.",
+   "reference_value": 1,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Choker#04",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Neck",
+    "triangles": 124,
+    "centroid_cm": [
+     0,
+     153,
+     9
+    ]
+   },
+   "name": "small metal heart at the end of the collar's back chain",
+   "type": "charm",
+   "also": [
+    "pendant"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the ring-chain (#02-#03) by a short stem; touches nothing in the measured contacts",
+    "edges": "closed solid (thickness share 1.0, open_sheet false, measured)",
+    "ends": "stem at the top meets the chain card",
+    "closure": null,
+    "modelled": "heart with a stem",
+    "in_normal_map": null,
+    "in_colour_only": "metal dye only"
+   },
+   "technique": [
+    "124 triangles, 2.9 x 2.4 x 0.9 cm, faceted, low poly",
+    "skinned to Chest_M only, max 2 influences"
+   ],
+   "notes": "Ordinary low-poly charm; the stem is how it meets the chain.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

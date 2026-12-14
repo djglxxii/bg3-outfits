@@ -1,0 +1,672 @@
+{
+ "visual": "HUM_F_ARM_Cape_Collector",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cape_Collector#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     8,
+     155,
+     7
+    ]
+   },
+   "name": "folded collar piece, her right",
+   "type": "collar",
+   "also": [
+    "fold"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 3.1 x 1.9 x 4.4 cm, off skin median 14.12 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     -10,
+     155,
+     1
+    ]
+   },
+   "name": "strap tab with stud through a ring, her left",
+   "type": "strap",
+   "also": [
+    "tab",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 1.2 x 0.9 x 2.4 cm, off skin median 15.06 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.855, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     10,
+     154,
+     1
+    ]
+   },
+   "name": "strap tab with stud through a ring, her right",
+   "type": "strap",
+   "also": [
+    "tab",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 1.0 x 1.0 x 2.2 cm, off skin median 13.9 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 0.855, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     152,
+     11
+    ]
+   },
+   "name": "folded collar piece at the neck, pair",
+   "type": "collar",
+   "also": [
+    "fold"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 13.3 x 3.0 x 3.7 cm, off skin median 21.96 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.935, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     -6,
+     151,
+     12
+    ]
+   },
+   "name": "folded collar piece at the neck, her left",
+   "type": "collar",
+   "also": [
+    "fold"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 3.8 x 3.2 x 3.5 cm, off skin median 26.85 mm",
+    "bones Chest_M, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.833, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     6,
+     151,
+     12
+    ]
+   },
+   "name": "folded collar piece at the neck, her right",
+   "type": "collar",
+   "also": [
+    "fold"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 3.8 x 2.6 x 3.2 cm, off skin median 28.62 mm",
+    "bones Chest_M, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.896, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     -3,
+     149,
+     14
+    ]
+   },
+   "name": "folded collar piece at the back, her left",
+   "type": "collar",
+   "also": [
+    "fold"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 3.4 x 2.1 x 1.8 cm, off skin median 37.47 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.81, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     3,
+     149,
+     14
+    ]
+   },
+   "name": "folded collar piece at the back, her right",
+   "type": "collar",
+   "also": [
+    "fold"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 3.5 x 2.3 x 1.8 cm, off skin median 39.94 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.759, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 660,
+    "centroid_cm": [
+     0,
+     148,
+     15
+    ]
+   },
+   "name": "folded bow-shaped clasp",
+   "type": "bow",
+   "also": [
+    "clasp",
+    "fold"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "660 triangles, 9.7 x 11.7 x 6.6 cm, off skin median 48.74 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.765, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 5116,
+    "centroid_cm": [
+     1,
+     147,
+     9
+    ]
+   },
+   "name": "long cape",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5116 triangles, 42.9 x 100.8 x 28.8 cm, off skin median 16.93 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.774, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     144,
+     17
+    ]
+   },
+   "name": "braided cord necklace",
+   "type": "cord",
+   "also": [
+    "necklace",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 7.3 x 7.6 x 4.4 cm, off skin median 67.74 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.974, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     -13,
+     144,
+     14
+    ]
+   },
+   "name": "V-shaped clasp, her left",
+   "type": "clasp",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 2.1 x 1.9 x 1.1 cm, off skin median 41.29 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     13,
+     144,
+     14
+    ]
+   },
+   "name": "V-shaped clasp, her right",
+   "type": "clasp",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 2.1 x 2.0 x 1.4 cm, off skin median 44.27 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     -6,
+     142,
+     15
+    ]
+   },
+   "name": "chain with diamond charms, her left",
+   "type": "chain",
+   "also": [
+    "charm",
+    "pendant"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 24.5 x 20.3 x 14.7 cm, off skin median 55.46 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.993, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     139,
+     18
+    ]
+   },
+   "name": "chain with a diamond drop",
+   "type": "chain",
+   "also": [
+    "pendant"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 14.0 x 18.5 x 8.8 cm, off skin median 91.15 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     136,
+     18
+    ]
+   },
+   "name": "V-shaped clasps, pair",
+   "type": "clasp",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 20.4 x 2.2 x 1.8 cm, off skin median 82.75 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     133,
+     21
+    ]
+   },
+   "name": "V-shaped clasp at the back",
+   "type": "clasp",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 2.2 x 2.1 x 0.8 cm, off skin median 130.51 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 538,
+    "centroid_cm": [
+     -18,
+     116,
+     14
+    ]
+   },
+   "name": "side lining panel, her left",
+   "type": "lining",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "538 triangles, 23.4 x 96.6 x 19.0 cm, off skin median 103.79 mm",
+    "bones Root_M, Chest_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.07, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Collector#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Collector_Mesh",
+    "triangles": 538,
+    "centroid_cm": [
+     18,
+     112,
+     15
+    ]
+   },
+   "name": "side lining panel, her right",
+   "type": "lining",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "538 triangles, 23.3 x 96.5 x 18.9 cm, off skin median 109.53 mm",
+    "bones Root_M, Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.017, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

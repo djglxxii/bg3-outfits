@@ -1,0 +1,898 @@
+{
+ "visual": "HUM_F_ARM_StuddedLeather_A_1_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 1190,
+    "centroid_cm": [
+     0,
+     155,
+     1
+    ]
+   },
+   "name": "rolled stand-and-fall collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1190 triangles, 19.1 x 10.6 x 18.3 cm, off skin median 3.83 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.592, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 1480,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "woven-leather quilted pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "shoulder cap",
+    "woven"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with rolled rim",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "basket weave and studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1480 triangles, 60.8 x 10.5 x 17.7 cm, off skin median 23.73 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.327, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 6502,
+    "centroid_cm": [
+     0,
+     147,
+     0
+    ]
+   },
+   "name": "studded leather jerkin with quilted yoke",
+   "type": "jerkin",
+   "also": [
+    "brigandine",
+    "vest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rows of studs, quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "6502 triangles, 35.8 x 34.7 x 27.8 cm, off skin median 12.04 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.435, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 1108,
+    "centroid_cm": [
+     0,
+     144,
+     4
+    ]
+   },
+   "name": "woven-leather lower pauldron lame, pair",
+   "type": "pauldron",
+   "also": [
+    "lame",
+    "woven"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with rolled rim",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "basket weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1108 triangles, 63.8 x 9.2 x 14.9 cm, off skin median 22.36 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.341, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     140,
+     -14
+    ]
+   },
+   "name": "strap with an arrow-point end and stud, chest, first",
+   "type": "strap end",
+   "also": [
+    "pendant",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 8.1 x 3.1 x 1.0 cm, off skin median 13.59 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.985, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     140,
+     -2
+    ]
+   },
+   "name": "knobbed curved buckle frame on the upper arm, pair",
+   "type": "buckle",
+   "also": [
+    "frame",
+    "D-buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "knob ends and tongue",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "576 triangles, 52.1 x 3.2 x 1.0 cm, off skin median 20.46 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.883, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     140,
+     3
+    ]
+   },
+   "name": "strap round the upper arm, pair",
+   "type": "strap",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 56.7 x 10.5 x 13.4 cm, off skin median 17.19 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.928, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 2434,
+    "centroid_cm": [
+     0,
+     139,
+     4
+    ]
+   },
+   "name": "puffed undershirt sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "puff sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2434 triangles, 71.1 x 24.8 x 18.7 cm, off skin median 15.17 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.289, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     135,
+     -15
+    ]
+   },
+   "name": "strap with an arrow-point end and stud, chest, second",
+   "type": "strap end",
+   "also": [
+    "pendant",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 8.1 x 3.1 x 1.0 cm, off skin median 10.08 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.97, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     131,
+     -14
+    ]
+   },
+   "name": "strap with an arrow-point end and stud, chest, third",
+   "type": "strap end",
+   "also": [
+    "pendant",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 8.1 x 3.1 x 1.0 cm, off skin median 9.2 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.985, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     123,
+     -2
+    ]
+   },
+   "name": "narrow belt with diamond studs",
+   "type": "belt",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 25.5 x 4.9 x 22.9 cm, off skin median 23.98 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.987, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 1448,
+    "centroid_cm": [
+     1,
+     123,
+     -2
+    ]
+   },
+   "name": "wide leather waist belt",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1448 triangles, 26.0 x 7.6 x 22.9 cm, off skin median 21.07 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.848, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 2124,
+    "centroid_cm": [
+     0,
+     123,
+     -3
+    ]
+   },
+   "name": "ruched cloth waist sash",
+   "type": "sash",
+   "also": [
+    "cummerbund",
+    "ruching"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2124 triangles, 26.6 x 14.1 x 24.6 cm, off skin median 14.19 mm",
+    "bones Spine2_M, Spine1_M, Chest_M; max 4 influences",
+    "thickness share 0.205, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     4,
+     122,
+     -14
+    ]
+   },
+   "name": "punched belt strap with tongue",
+   "type": "strap",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 16.5 x 3.8 x 2.4 cm, off skin median 28.12 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.978, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 76,
+    "centroid_cm": [
+     -6,
+     122,
+     -13
+    ]
+   },
+   "name": "belt keeper with a stud",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "76 triangles, 1.7 x 3.4 x 1.4 cm, off skin median 15.61 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 68,
+    "centroid_cm": [
+     6,
+     122,
+     -14
+    ]
+   },
+   "name": "belt keeper, plain",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "68 triangles, 1.8 x 3.4 x 1.6 cm, off skin median 25.85 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     1,
+     122,
+     -15
+    ]
+   },
+   "name": "buckle tongue",
+   "type": "buckle",
+   "also": [
+    "tongue",
+    "pin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 2.2 x 0.3 x 0.7 cm, off skin median 31.0 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Body_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     1,
+     122,
+     -15
+    ]
+   },
+   "name": "knobbed curved buckle frame on the belt",
+   "type": "buckle",
+   "also": [
+    "frame",
+    "D-buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "knob ends and tongue",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "680 triangles, 3.9 x 4.2 x 1.3 cm, off skin median 28.16 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.813, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Skirt_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     111,
+     -15
+    ]
+   },
+   "name": "hanging strap pendant with arrow-point end, waist, pair",
+   "type": "strap end",
+   "also": [
+    "pendant",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 12.5 x 5.7 x 2.1 cm, off skin median 36.97 mm",
+    "bones Spine1_M, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.974, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Skirt_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     100,
+     -14
+    ]
+   },
+   "name": "pointed front flap with tooled ribs",
+   "type": "flap",
+   "also": [
+    "codpiece",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 27.2 x 35.2 x 6.7 cm, off skin median 50.49 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.379, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Skirt_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     100,
+     -16
+    ]
+   },
+   "name": "hanging strap pendant with arrow-point end, hips, pair",
+   "type": "strap end",
+   "also": [
+    "pendant",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 19.2 x 5.6 x 1.5 cm, off skin median 82.63 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.972, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Skirt_Mesh",
+    "triangles": 1024,
+    "centroid_cm": [
+     0,
+     96,
+     -2
+    ]
+   },
+   "name": "studded banded leather skirt, back",
+   "type": "skirt",
+   "also": [
+    "tasset",
+    "faulds"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "bands and studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1024 triangles, 52.1 x 57.4 x 35.4 cm, off skin median 30.85 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.062, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Skirt_Mesh",
+    "triangles": 1814,
+    "centroid_cm": [
+     0,
+     93,
+     -3
+    ]
+   },
+   "name": "studded banded leather skirt, sides",
+   "type": "skirt",
+   "also": [
+    "tasset",
+    "faulds"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "bands and studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1814 triangles, 53.9 x 58.1 x 37.1 cm, off skin median 61.9 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.036, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Skirt_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     87,
+     -18
+    ]
+   },
+   "name": "hanging strap pendant with arrow-point end, thigh, pair",
+   "type": "strap end",
+   "also": [
+    "pendant",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 25.8 x 6.2 x 1.2 cm, off skin median 92.07 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.947, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_1_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_1_Skirt_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     74,
+     -18
+    ]
+   },
+   "name": "hanging strap pendant with arrow-point end, thigh, second pair",
+   "type": "strap end",
+   "also": [
+    "pendant",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 29.1 x 5.7 x 1.2 cm, off skin median 109.66 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.947, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

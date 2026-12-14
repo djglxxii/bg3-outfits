@@ -1,0 +1,99 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Umberlee_Stocking",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Umberlee_Stocking#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_Accessories_D_2_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     77,
+     1
+    ]
+   },
+   "name": "Umberlee stocking top band, cut-out pattern",
+   "type": "stocking",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe stocking mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "120 triangles, skinned, bones Hip_R_Twist_01, Hip_L_Twist_02, Hip_L_Twist_01, off skin median 11 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Umberlee_Stocking#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_Accessories_D_2_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     77,
+     1
+    ]
+   },
+   "name": "Umberlee stocking top band, cut-out pattern, other leg",
+   "type": "stocking",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe stocking mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "120 triangles, skinned, bones Hip_L_Twist_01, Hip_R_Twist_02, Hip_R_Twist_01, off skin median 11 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Umberlee_Stocking#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_Accessories_D_Mesh",
+    "triangles": 1596,
+    "centroid_cm": [
+     0,
+     35,
+     3
+    ]
+   },
+   "name": "Umberlee stirrup stocking",
+   "type": "stocking",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe stocking mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,596 triangles, skinned, bones Knee_L, Knee_R, Ankle_L, off skin median 3 mm"
+   ]
+  }
+ ]
+}

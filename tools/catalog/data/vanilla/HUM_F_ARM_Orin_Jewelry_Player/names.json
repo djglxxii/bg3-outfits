@@ -1,0 +1,913 @@
+{
+ "visual": "HUM_F_ARM_Orin_Jewelry_Player",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 2064,
+    "centroid_cm": [
+     0,
+     145,
+     4
+    ]
+   },
+   "name": "twisted cord necklace with swirl beads",
+   "type": "necklace",
+   "also": [
+    "cord",
+    "twist"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2064 triangles, 11.9 x 12.7 x 22.2 cm, off skin median 9.18 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.967, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     142,
+     -11
+    ]
+   },
+   "name": "diamond pendant",
+   "type": "pendant",
+   "also": [
+    "diamond"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 1.6 x 3.0 x 1.5 cm, off skin median 4.61 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.92, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 1100,
+    "centroid_cm": [
+     0,
+     141,
+     -15
+    ]
+   },
+   "name": "cord necklace with small spikes",
+   "type": "necklace",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1100 triangles, 18.6 x 4.6 x 3.4 cm, off skin median 11.15 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.983, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 1044,
+    "centroid_cm": [
+     0,
+     136,
+     -16
+    ]
+   },
+   "name": "cord necklace with spikes and horn ends",
+   "type": "necklace",
+   "also": [
+    "spike",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1044 triangles, 11.3 x 6.8 x 1.7 cm, off skin median 11.9 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.963, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     133,
+     8
+    ]
+   },
+   "name": "star-headed spike at the back, pair",
+   "type": "spike",
+   "also": [
+    "piercing",
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 9.7 x 1.7 x 0.9 cm, off skin median 8.38 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.941, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     126,
+     5
+    ]
+   },
+   "name": "star-headed spike, small, at the back, pair",
+   "type": "spike",
+   "also": [
+    "piercing",
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 6.4 x 1.0 x 0.6 cm, off skin median 8.57 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.971, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     125,
+     -13
+    ]
+   },
+   "name": "star-headed spike at the chest, pair",
+   "type": "spike",
+   "also": [
+    "piercing",
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 5.7 x 1.4 x 0.5 cm, off skin median 7.91 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.971, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 1340,
+    "centroid_cm": [
+     -2,
+     123,
+     -6
+    ]
+   },
+   "name": "star-headed spikes, five, pair",
+   "type": "spike",
+   "also": [
+    "piercing",
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1340 triangles, 16.7 x 36.0 x 21.6 cm, off skin median 9.87 mm",
+    "bones Chest_M, Spine2_M, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.886, open sheet, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     121,
+     -13
+    ]
+   },
+   "name": "star-headed spikes and horn tips at the chest",
+   "type": "spike",
+   "also": [
+    "piercing",
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 3.8 x 5.2 x 1.0 cm, off skin median 7.28 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.985, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     0,
+     109,
+     11
+    ]
+   },
+   "name": "twisted horn hoop with octagon bead, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 19.7 x 2.7 x 1.8 cm, off skin median 13.95 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.886, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 980,
+    "centroid_cm": [
+     0,
+     109,
+     12
+    ]
+   },
+   "name": "twisted horn hoop with ball ends and horn, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "980 triangles, 12.5 x 5.8 x 2.4 cm, off skin median 21.3 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.279, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     0,
+     109,
+     9
+    ]
+   },
+   "name": "twisted horn hoop with octagon bead, second, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 27.0 x 2.7 x 3.2 cm, off skin median 11.95 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.881, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     0,
+     108,
+     6
+    ]
+   },
+   "name": "twisted horn hoop with octagon bead, third, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 32.0 x 2.7 x 3.6 cm, off skin median 12.03 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.884, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     108,
+     3
+    ]
+   },
+   "name": "ring chain belt with a clasp, four pieces, pair",
+   "type": "belt",
+   "also": [
+    "chain",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 34.1 x 3.5 x 17.6 cm, off skin median 10.17 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.665, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 1056,
+    "centroid_cm": [
+     0,
+     108,
+     -1
+    ]
+   },
+   "name": "twisted horn hoops with two octagon beads, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1056 triangles, 36.2 x 2.8 x 5.3 cm, off skin median 13.22 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.91, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     107,
+     -4
+    ]
+   },
+   "name": "twisted horn hoop, plain, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 36.4 x 2.9 x 2.4 cm, off skin median 17.7 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.804, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     0,
+     107,
+     -7
+    ]
+   },
+   "name": "twisted horn hoop with octagon bead, fourth, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 34.1 x 3.0 x 3.2 cm, off skin median 11.92 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.881, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 980,
+    "centroid_cm": [
+     0,
+     106,
+     -10
+    ]
+   },
+   "name": "twisted horn hoop with ball ends and horn, second, pair",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "980 triangles, 30.6 x 5.8 x 2.3 cm, off skin median 20.46 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.267, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 540,
+    "centroid_cm": [
+     -6,
+     104,
+     -12
+    ]
+   },
+   "name": "twisted horn hoop with ball ends and a plaque, her left",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "540 triangles, 5.8 x 8.9 x 2.0 cm, off skin median 34.33 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.336, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 698,
+    "centroid_cm": [
+     6,
+     104,
+     -13
+    ]
+   },
+   "name": "twisted horn hoop with ball ends and beads, her right",
+   "type": "ring",
+   "also": [
+    "hoop",
+    "horn",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "698 triangles, 6.1 x 6.7 x 2.4 cm, off skin median 36.06 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.353, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     -6,
+     103,
+     -13
+    ]
+   },
+   "name": "swirl bead with ball, her left",
+   "type": "bead",
+   "also": [
+    "swirl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 1.9 x 2.1 x 0.5 cm, off skin median 45.24 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.964, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     10,
+     101,
+     -12
+    ]
+   },
+   "name": "hanging chain of square plaques, her right",
+   "type": "chain",
+   "also": [
+    "plaque",
+    "pendant"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 6.1 x 12.0 x 2.2 cm, off skin median 41.31 mm",
+    "bones Root_M, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.61, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 470,
+    "centroid_cm": [
+     1,
+     98,
+     -13
+    ]
+   },
+   "name": "hanging chains of square plaques at the front",
+   "type": "chain",
+   "also": [
+    "plaque",
+    "pendant"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "470 triangles, 13.9 x 23.2 x 3.1 cm, off skin median 43.87 mm",
+    "bones Root_M, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.401, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 106,
+    "centroid_cm": [
+     -9,
+     82,
+     -11
+    ]
+   },
+   "name": "hanging chains of square cards, her left",
+   "type": "chain",
+   "also": [
+    "plaque",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "106 triangles, 9.3 x 35.5 x 4.0 cm, off skin median 40.46 mm",
+    "bones Hip_L_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.236, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Jewelry_Player#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 62,
+    "centroid_cm": [
+     9,
+     76,
+     -11
+    ]
+   },
+   "name": "hanging chain of square cards, her right",
+   "type": "chain",
+   "also": [
+    "plaque",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "62 triangles, 9.0 x 28.4 x 4.0 cm, off skin median 40.52 mm",
+    "bones Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.158, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

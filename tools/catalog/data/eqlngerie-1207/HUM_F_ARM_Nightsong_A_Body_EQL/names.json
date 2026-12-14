@@ -1,0 +1,812 @@
+{
+ "visual": "HUM_F_ARM_Nightsong_A_Body_EQL",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#01",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 1096,
+    "centroid_cm": [
+     -1,
+     157,
+     7
+    ]
+   },
+   "name": "Nightsong neck chain with star link, front",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#01.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,096 triangles, skinned, bones Chest_M, Neck_M, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#02",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     5,
+     156,
+     5
+    ]
+   },
+   "name": "Nightsong chain with star links, neck to shoulder",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#02.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "960 triangles, skinned, bones Chest_M, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#03",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 1616,
+    "centroid_cm": [
+     8,
+     153,
+     0
+    ]
+   },
+   "name": "Nightsong shoulder chain segment with star link",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#03.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,616 triangles, skinned, bones Chest_M, Scapula_R, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#04",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 1672,
+    "centroid_cm": [
+     -7,
+     151,
+     -3
+    ]
+   },
+   "name": "Nightsong chest chain with star links, her left",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#04.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,672 triangles, skinned, bones Chest_M, Scapula_L, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#05",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 3288,
+    "centroid_cm": [
+     -2,
+     150,
+     -4
+    ]
+   },
+   "name": "Nightsong collar chain segments with star links, three",
+   "type": "chain",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference.",
+   "reference_value": 1,
+   "named_from": "tiled sheet",
+   "technique": [
+    "3,288 triangles, skinned, bones Chest_M, Scapula_L, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#06",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 2364,
+    "centroid_cm": [
+     0,
+     147,
+     1
+    ]
+   },
+   "name": "Nightsong shoulder drape, short wrapped cloth",
+   "type": "panel",
+   "also": [
+    "wrap"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#08.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,364 triangles, skinned, bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R, Scapula_L, off skin median 9 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#07",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 1664,
+    "centroid_cm": [
+     0,
+     147,
+     5
+    ]
+   },
+   "name": "Nightsong thin shoulder cord",
+   "type": "cord",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#07.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,664 triangles, skinned, bones Scapula_R, Scapula_L, Chest_M, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#08",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     0,
+     146,
+     3
+    ]
+   },
+   "name": "Nightsong thin shoulder cord",
+   "type": "cord",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#07.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,008 triangles, skinned, bones Chest_M, Scapula_R, Scapula_L, off skin median 1 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#09",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 2310,
+    "centroid_cm": [
+     1,
+     146,
+     -8
+    ]
+   },
+   "name": "Nightsong necklace cord with winged pendant",
+   "type": "necklace",
+   "also": [
+    "pendant"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#06.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,310 triangles, skinned, bones Chest_M, Neck_M, off skin median 6 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#10",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 2320,
+    "centroid_cm": [
+     0,
+     137,
+     4
+    ]
+   },
+   "name": "Nightsong flame-edged armband with hanging discs",
+   "type": "armband",
+   "also": [
+    "medallion"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#12.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,320 triangles, skinned, bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Shoulder_R, Shoulder_L, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#11",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 3048,
+    "centroid_cm": [
+     0,
+     137,
+     -7
+    ]
+   },
+   "name": "Nightsong bustier cups with sculpted points",
+   "type": "bra",
+   "also": [
+    "bodice"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#11.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "3,048 triangles, skinned, bones Chest_M, Spine2_M, Scapula_R, Scapula_L, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#12",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 864,
+    "centroid_cm": [
+     0,
+     135,
+     5
+    ]
+   },
+   "name": "Nightsong round discs hanging from the armband",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference.",
+   "reference_value": 1,
+   "named_from": "tiled sheet",
+   "technique": [
+    "864 triangles, skinned, bones Shoulder_R, Shoulder_L, Shoulder_R_Twist_02, Shoulder_L_Twist_02, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#13",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 2084,
+    "centroid_cm": [
+     0,
+     134,
+     2
+    ]
+   },
+   "name": "Nightsong criss-cross lacing at the hip, small",
+   "type": "lacing",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#13.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,084 triangles, skinned, bones Chest_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#14",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Body_Mesh",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     126,
+     -13
+    ]
+   },
+   "name": "Nightsong spike pendant on a ring, chest",
+   "type": "pendant",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#14.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,216 triangles, skinned, bones Spine2_M, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#15",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 1844,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "Nightsong criss-cross lacing at the hip, small",
+   "type": "lacing",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#13.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,844 triangles, cloth, bones Spine1_M, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#16",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 2336,
+    "centroid_cm": [
+     0,
+     110,
+     -3
+    ]
+   },
+   "name": "Nightsong hip chain with star link and hanging discs",
+   "type": "chain",
+   "also": [
+    "medallion",
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#16.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,336 triangles, cloth, bones Root_M, Spine1_M, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#17",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 1728,
+    "centroid_cm": [
+     -1,
+     109,
+     -1
+    ]
+   },
+   "name": "Nightsong sculpted brief with a V waist and small pendant",
+   "type": "briefs",
+   "also": [
+    "pendant"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#19.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,728 triangles, cloth, bones Root_M, Spine1_M, Spine2_M, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#18",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 2752,
+    "centroid_cm": [
+     0,
+     109,
+     -2
+    ]
+   },
+   "name": "Nightsong hip rings",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#15.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,752 triangles, cloth, bones Root_M, off skin median 11 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#19",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     106,
+     7
+    ]
+   },
+   "name": "Nightsong spike pendant on a ring, hip",
+   "type": "pendant",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#18.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,216 triangles, cloth, bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#20",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 1612,
+    "centroid_cm": [
+     0,
+     104,
+     4
+    ]
+   },
+   "name": "Nightsong narrow hanging strip at the hip",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour refitted for the larger-bust body: structure only; the vanilla original is the better reference. No matching part in the earlier Nightsong refit; named from the tiled sheet.",
+   "reference_value": 1,
+   "named_from": "tiled sheet",
+   "technique": [
+    "1,612 triangles, cloth, bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01, off skin median 8 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#21",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     101,
+     -10
+    ]
+   },
+   "name": "Nightsong spike pendant on a ring, hip, second",
+   "type": "pendant",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#20.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,216 triangles, cloth, bones Root_M, off skin median 17 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#22",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 2494,
+    "centroid_cm": [
+     0,
+     83,
+     -10
+    ]
+   },
+   "name": "Nightsong long front panel with sculpted top",
+   "type": "loincloth",
+   "also": [
+    "panel"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#22.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,494 triangles, cloth, bones Root_M, off skin median 35 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#23",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 12282,
+    "centroid_cm": [
+     0,
+     74,
+     2
+    ]
+   },
+   "name": "Nightsong side drape, her right",
+   "type": "panel",
+   "also": [
+    "cape"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#23.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "12,282 triangles, cloth, bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L, Knee_R, off skin median 45 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#24",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 1620,
+    "centroid_cm": [
+     0,
+     74,
+     11
+    ]
+   },
+   "name": "Nightsong long back panel with sculpted top",
+   "type": "loincloth",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference.",
+   "reference_value": 1,
+   "named_from": "tiled sheet",
+   "technique": [
+    "1,620 triangles, cloth, bones Root_M, Spine1_M, off skin median 63 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Body_EQL#25",
+   "match": {
+    "mesh": "OLD_HUM_F_ARM_Nightsong_A_Skirt_Mesh",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     12,
+     9
+    ]
+   },
+   "name": "Nightsong spike pendants at the drape ends",
+   "type": "pendant",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's OLD_HUM_F_ARM_Nightsong_A meshes refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Nightsong_04#25.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,216 triangles, cloth, bones Knee_L, Knee_R, off skin median 92 mm"
+   ]
+  }
+ ]
+}

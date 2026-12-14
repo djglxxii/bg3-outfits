@@ -1,0 +1,1249 @@
+{
+ "visual": "HUM_F_VHL_Aur_Body_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#01",
+   "match": {
+    "mesh": "Body.Top.BD",
+    "triangles": 832,
+    "centroid_cm": [
+     0,
+     154,
+     3
+    ]
+   },
+   "name": "gorget with a high round collar and a pointed front and back bib, scale-textured collar, engraved centre",
+   "type": "gorget",
+   "also": [
+    "collar",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "gorget",
+     "note": "stand-up tube collar flaring to a shoulder yoke, point at the sternum"
+    },
+    {
+     "type": "embossing",
+     "note": "scale pattern on the collar, knotwork panel at the front, ribbed cloth at the sides, all normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on neck and upper chest, skinned to Chest_M 188, Neck_M 125, both Scapula 65, Head_M 7, max 4 influences (measured)",
+    "edges": "open sheet, thickness share 0.53 (measured): collar top edge reads rolled, bib edges single",
+    "ends": null,
+    "closure": "none visible; would have to open at the back to go on (from the pictures)",
+    "modelled": "collar tube, yoke, bib point",
+    "in_normal_map": "scales, knotwork, ribbing, centre seam line",
+    "in_colour_only": "metal-tan engraved centre and dark cloth sides are dye regions (from the textured view)"
+   },
+   "notes": "Neck-to-sternum yoke as one skinned sheet; the detail is all normal map. cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "832 triangles, 30 x 23 x 24 cm, z 1.39-1.62 m",
+    "off skin median 15 mm (p10 4, p90 46)",
+    "touches the bodice #12 and pendant #14"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-shoulder",
+    "what": "layered shoulder armour: under-plate, pauldron, crest, lower plate, arm band",
+    "role": "neck piece"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#02",
+   "match": {
+    "mesh": "Body.Arms.BD",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     152,
+     5
+    ]
+   },
+   "name": "pointed crest plates on top of the pauldrons, two stacked per shoulder, pair",
+   "type": "plate",
+   "also": [
+    "pauldron"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "arrow-headed ridge plate with raised groove engraving"
+    },
+    {
+     "type": "embossing",
+     "note": "groove lines modelled shallow plus normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Shoulder_*_Twist_01 (190 each), 1 influence (measured); sits on the pauldron #05 (touches)",
+    "edges": "open sheet with a folded rim, thickness share 0.98 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "two overlapping pointed lames per side",
+    "in_normal_map": "groove engraving",
+    "in_colour_only": null
+   },
+   "notes": "Decorative crest on the pauldron; overlap of two lames suggests articulation that is not rigged (one bone).",
+   "reference_value": 2,
+   "technique": [
+    "672 triangles: four 168-triangle lames (measured)",
+    "off skin median 58 mm: rides on top of the pauldron",
+    "rigid, one bone per side"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-shoulder",
+    "what": "layered shoulder armour: under-plate, pauldron, crest, lower plate, arm band",
+    "role": "crest"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#03",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 668,
+    "centroid_cm": [
+     0,
+     152,
+     -2
+    ]
+   },
+   "name": "braided shoulder cords with an end cap and a round boss, two per shoulder, pair",
+   "type": "hair",
+   "also": [
+    "cord",
+    "medallion",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "rope twist modelled as ridges along the tube, deepened in the normal map"
+    },
+    {
+     "type": "medallion",
+     "note": "small round boss with a knotwork face at the inner end"
+    },
+    {
+     "type": "cord",
+     "note": "cylindrical end cap where the cord leaves the boss"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_R/L 171 and Chest_M 42, max 3 (measured); lie over the shoulder top from the gorget towards the back (from the pictures)",
+    "edges": "open-ended tube, thickness share 0.27 (measured)",
+    "ends": "inner end: cap and boss; outer end: cut open under the shoulder plate (from the pictures)",
+    "closure": null,
+    "modelled": "twisted tube, boss, cap",
+    "in_normal_map": "twist depth, boss pattern",
+    "in_colour_only": null
+   },
+   "notes": "Twist is in the geometry as well as the normal map, so the silhouette reads as rope. Outer ends hide under the shoulder plate.",
+   "reference_value": 3,
+   "technique": [
+    "668 triangles for 4 cords + bosses; each long cord 256 (measured), bosses 30",
+    "31 x 5 x 9 cm overall, off skin 11 mm median"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "shoulder cords"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#04",
+   "match": {
+    "mesh": "Body.Top.BD",
+    "triangles": 928,
+    "centroid_cm": [
+     0,
+     150,
+     4
+    ]
+   },
+   "name": "engraved under-pauldron, rounded shield-shaped plate behind the shoulder, beaded rim, pair",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "interlace",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "curved plate over the back of the shoulder, under #05"
+    },
+    {
+     "type": "interlace",
+     "note": "knotwork field in the normal map"
+    },
+    {
+     "type": "embossing",
+     "note": "beaded border band"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_*_Twist_01 176 and Scapula 82, max 4 (measured); sits under the main pauldron (from the pictures)",
+    "edges": "open sheet with a raised rim, thickness share 0.71 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate curve, rim lip",
+    "in_normal_map": "knotwork, beads, border",
+    "in_colour_only": null
+   },
+   "notes": "The back layer of a two-plate shoulder; its scapula weighting differs from the rigid front pauldron.",
+   "reference_value": 2,
+   "technique": [
+    "928 triangles for the pair, 4 members of 232 (measured)",
+    "off skin median 29 mm",
+    "blend of arm twist and scapula keeps it on the shoulder blade as the arm lifts"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-shoulder",
+    "what": "layered shoulder armour: under-plate, pauldron, crest, lower plate, arm band",
+    "role": "under-plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#05",
+   "match": {
+    "mesh": "Body.Arms.BD",
+    "triangles": 1316,
+    "centroid_cm": [
+     0,
+     146,
+     5
+    ]
+   },
+   "name": "main pauldron, shield-shaped engraved plate over the shoulder with a centre boss and beaded rim, pair",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "large domed shield plate, point at the top"
+    },
+    {
+     "type": "embossing",
+     "note": "beaded band, raised frame, centre oval boss modelled low"
+    },
+    {
+     "type": "interlace",
+     "note": "knotwork field in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Shoulder_*_Twist_01 396 each, 1 influence (measured); crest #02 above, lower plate #07 below (touches)",
+    "edges": "open sheet with a turned rim, thickness share 0.55 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "dome, rim, centre boss",
+    "in_normal_map": "knotwork, beaded frame, scratches",
+    "in_colour_only": null
+   },
+   "notes": "Good rigid-pauldron example: one twist bone, plate stands 3-6 cm off the deltoid so it never clips when the arm lifts.",
+   "reference_value": 3,
+   "technique": [
+    "1,316 triangles for the pair, 79 x 18 x 19 cm (measured)",
+    "off skin median 44 mm (p10 34, p90 55)",
+    "rigid to the upper-arm twist bone: no deformation at the shoulder"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-shoulder",
+    "what": "layered shoulder armour: under-plate, pauldron, crest, lower plate, arm band",
+    "role": "main plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#06",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 1200,
+    "centroid_cm": [
+     0,
+     142,
+     10
+    ]
+   },
+   "name": "long braided cords from the shoulder down the back to the hips, two strands each side, pair",
+   "type": "hair",
+   "also": [
+    "cord",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "twisted strands modelled, double strand per side"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula 200, Chest_M 188, Spine1/2 40, Root_M 60, max 4 (measured); start at the shoulder top, end at the hip cords (from the pictures)",
+    "edges": "open-ended tubes, thickness share 0.44 (measured)",
+    "ends": "top: hooked curl over the shoulder; bottom: cut end at the back of the hip (from the pictures)",
+    "closure": null,
+    "modelled": "two twisted tubes",
+    "in_normal_map": "strand twist",
+    "in_colour_only": null
+   },
+   "notes": "Back cords of the harness; skinned down the spine so they follow the back, not hanging.",
+   "reference_value": 2,
+   "technique": [
+    "1,200 triangles for the pair: 392 per main strand (measured)",
+    "29 x 43 x 7 cm, off skin median 21 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "back cords"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#07",
+   "match": {
+    "mesh": "Body.Arms.BD",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     141,
+     5
+    ]
+   },
+   "name": "lower arm plate under the pauldron, V-shaped engraved lame with slotted ends, pair",
+   "type": "plate",
+   "also": [
+    "pauldron",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "V-folded lame across the upper arm"
+    },
+    {
+     "type": "interlace",
+     "note": "knotwork in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Shoulder_*_Twist_01 169 each, 1 influence (measured); hangs under the pauldron #05 (touches)",
+    "edges": "open sheet with a raised edge, thickness share 0.53 (measured)",
+    "ends": "slot cut at each wing end (from the pictures)",
+    "closure": null,
+    "modelled": "folded lame, edge, end slots",
+    "in_normal_map": "knotwork",
+    "in_colour_only": null
+   },
+   "notes": "Lowest lame of the shoulder stack.",
+   "reference_value": 2,
+   "technique": [
+    "576 triangles for the pair, 208 per lame plus 40-triangle end pieces (measured)",
+    "off skin median 30 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-shoulder",
+    "what": "layered shoulder armour: under-plate, pauldron, crest, lower plate, arm band",
+    "role": "lower lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#08",
+   "match": {
+    "mesh": "Body.Arms.Bands.BD",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     140,
+     5
+    ]
+   },
+   "name": "plain decagonal arm band round the upper arm, pair",
+   "type": "armband",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "armband",
+     "note": "10-sided band with a lip at top and bottom"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_*_Twist_01 and _02, max 3 (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured): no inner face",
+    "ends": null,
+    "closure": "none; slides on over the hand",
+    "modelled": "10-sided band, lips",
+    "in_normal_map": "small dark marks",
+    "in_colour_only": null
+   },
+   "notes": "Cheapest possible armband; one-sided, so the inside is invisible from above.",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles for the pair: 80 each, 10 sides (measured)",
+    "off skin median 6.5 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-shoulder",
+    "what": "layered shoulder armour: under-plate, pauldron, crest, lower plate, arm band",
+    "role": "arm band"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#09",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 828,
+    "centroid_cm": [
+     0,
+     138,
+     -17
+    ]
+   },
+   "name": "front harness junction under the bust: three-strap clasp, ring, hinged barrel link and an octagonal coin medallion",
+   "type": "ring",
+   "also": [
+    "link",
+    "medallion",
+    "clasp",
+    "coin"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "closed torus about 3.5 cm across"
+    },
+    {
+     "type": "link",
+     "note": "barrel hinge between ring and stem"
+    },
+    {
+     "type": "clasp",
+     "note": "three angled strap ends meet in a capped block with a stud"
+    },
+    {
+     "type": "medallion",
+     "note": "octagonal coin with a serpent and rune border, relief in normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only (412), max 3 reported (measured): effectively rigid on the chest; the bust cords #15 and bodice #12 meet it (touches)",
+    "edges": "closed solids, boundary edges 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring, barrel hinge, stem collar, 8-sided coin",
+    "in_normal_map": "serpent, runes",
+    "in_colour_only": null
+   },
+   "notes": "Heavy triangle spend on a 4 cm fitting. Hinge is modelled but not rigged. cut for the larger-bust body: structure only.",
+   "reference_value": 3,
+   "technique": [
+    "828 triangles: 748 for clasp + ring + hinge + coin, 80 for a second member (measured)",
+    "4 x 8 x 2 cm",
+    "ring and hinge are about 16-sided (from the picture)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "front junction"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#10",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 748,
+    "centroid_cm": [
+     0,
+     137,
+     9
+    ]
+   },
+   "name": "upper back harness junction: three-strap clasp over a ring with a hinged barrel link",
+   "type": "ring",
+   "also": [
+    "link",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "closed torus"
+    },
+    {
+     "type": "link",
+     "note": "barrel hinge below the ring"
+    },
+    {
+     "type": "clasp",
+     "note": "three strap ends in a capped block with a stud"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only (370), max 3 reported (measured); joins the lower junction #13 (touches)",
+    "edges": "closed solids, boundary edges 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "clasp block, ring, hinge, stem",
+    "in_normal_map": "stud detail",
+    "in_colour_only": null
+   },
+   "notes": "Same kit as #09 and #13, reused front and back.",
+   "reference_value": 3,
+   "technique": [
+    "748 triangles, 4 x 5 x 2 cm (measured)",
+    "off skin median 9 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "back upper junction"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#11",
+   "match": {
+    "mesh": "Body.Top.BD",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     137,
+     -17
+    ]
+   },
+   "name": "engraved crescent cup plates under the bust with a pointed centre tab, pair",
+   "type": "plate",
+   "also": [
+    "bra",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "crescent underwire plate per cup"
+    },
+    {
+     "type": "interlace",
+     "note": "dense knotwork in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only (406), max 3 (measured); along the lower edge of the bodice cups #12 (touches)",
+    "edges": "open sheet with raised rims, thickness share 0.80 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "crescent, rim, centre tab",
+    "in_normal_map": "knotwork",
+    "in_colour_only": null
+   },
+   "notes": "Cup armour as a lower-cup crescent only; the cup itself is the bodice. cut for the larger-bust body: structure only. Off-skin 34 mm is against the standard body.",
+   "reference_value": 2,
+   "technique": [
+    "680 triangles for the pair: 188 + 152 per side (measured)",
+    "28 x 8 x 8 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "cup plates"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#12",
+   "match": {
+    "mesh": "Body.Top.BD",
+    "triangles": 806,
+    "centroid_cm": [
+     0,
+     135,
+     -14
+    ]
+   },
+   "name": "plunging bodice with scaled cup panels and a ribbed centre front to the hips",
+   "type": "bodice",
+   "also": [
+    "halter",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "two scaled cup panels over the shoulders joined to a narrow centre front panel"
+    },
+    {
+     "type": "embossing",
+     "note": "scale pattern on the cups, ribbed cloth down the centre, piped edges, all normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M 373, Spine1/2 ~34, Root_M 30, max 4 (measured); cups run up into the gorget #01",
+    "edges": "open sheet, thickness share 0.65 (measured); edges piped in the normal map",
+    "ends": null,
+    "closure": "none visible (from the pictures)",
+    "modelled": "cup volume, centre panel",
+    "in_normal_map": "scales, ribbing, piping, centre seam",
+    "in_colour_only": "dark cloth centre against tan scale cups"
+   },
+   "notes": "The 'scaled centre piece'. cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "806 triangles, 28 x 46 x 15 cm, z 1.05-1.51 m (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#13",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 748,
+    "centroid_cm": [
+     0,
+     132,
+     7
+    ]
+   },
+   "name": "lower back harness junction: ring with a hinged barrel link and a three-strap clasp below",
+   "type": "ring",
+   "also": [
+    "link",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "closed torus"
+    },
+    {
+     "type": "link",
+     "note": "barrel hinge above the ring"
+    },
+    {
+     "type": "clasp",
+     "note": "capped three-strap block with stud"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only (370), max 3 reported (measured); hangs from #10, feeds the hip cords #16 (touches)",
+    "edges": "closed solids, boundary edges 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring, hinge, clasp block",
+    "in_normal_map": "stud",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #10, the two make a ring-link-ring chain down the back.",
+   "reference_value": 3,
+   "technique": [
+    "748 triangles, 3 x 5 x 2 cm (measured)",
+    "off skin median 13 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "back lower junction"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#14",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     131,
+     -5
+    ]
+   },
+   "name": "neck pendant drop with a round bead, two cord-end fittings beside it and two small toggles, set of four",
+   "type": "pendant",
+   "also": [
+    "gem",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "elongated diamond drop under a round bead at the throat"
+    },
+    {
+     "type": "clasp",
+     "note": "two long engraved cord-end fittings flanking the drop"
+    },
+    {
+     "type": "stud",
+     "note": "two small toggles at the bust junction"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 344 and Root_M 180, max 4 (measured); hangs from the gorget point (from the pictures)",
+    "edges": "open sheets, thickness share 0.39 (measured)",
+    "ends": "fittings end in rounded caps (from the pictures)",
+    "closure": null,
+    "modelled": "drop, bead, fittings",
+    "in_normal_map": "engraving",
+    "in_colour_only": null
+   },
+   "notes": "Grouped by nearness; four separate small pieces. Measured zone 'chest' fits. cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "960 triangles in 4 members of 176 or more (measured)",
+    "spread 7 x 40 x 32 cm because the members are apart"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "pendant and fittings"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#15",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 620,
+    "centroid_cm": [
+     0,
+     129,
+     -16
+    ]
+   },
+   "name": "sternum keystone plate with four braided cords fanning down to the waist",
+   "type": "hair",
+   "also": [
+    "plate",
+    "cord",
+    "stud",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "ribbed keystone plate below the front junction, pointed tip"
+    },
+    {
+     "type": "braid",
+     "note": "four twisted cords, two each side"
+    },
+    {
+     "type": "stud",
+     "note": "round bosses where the cords leave the plate"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 223, Spine2_M 92, Spine1_M 47, max 4 (measured); hangs from the front junction #09, cords end at the hip plate #20 (touches)",
+    "edges": "open sheets, thickness share 0.75 (measured)",
+    "ends": "top: bosses on the plate; bottom: under bosses at the waist (from the pictures)",
+    "closure": null,
+    "modelled": "plate, twisted cords, bosses",
+    "in_normal_map": "plate ribbing, twist",
+    "in_colour_only": null
+   },
+   "notes": "Cords are only 36 triangles each: twist mostly normal map. Shows how a harness pulls the front panel down to the belt.",
+   "reference_value": 3,
+   "technique": [
+    "620 triangles: plate 464, cords 36 each (measured)",
+    "24 x 18 x 12 cm, off skin median 36 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "front fan"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#16",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 1168,
+    "centroid_cm": [
+     -3,
+     116,
+     6
+    ]
+   },
+   "name": "braided hip cords from the back junction round the hips, ending in serpent-head caps",
+   "type": "hair",
+   "also": [
+    "cord",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "twisted cord"
+    },
+    {
+     "type": "cord",
+     "note": "serpent-head end caps, one bead slider part way"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 268, Chest_M 200, hips 48 each, Spine 70, max 4 (measured); from the lower back junction #13 down and round to the hips",
+    "edges": "open-ended tubes, thickness share 0.33 (measured)",
+    "ends": "serpent-head caps at the upper ends; lower ends tuck behind the hip wing #18 (from the pictures)",
+    "closure": null,
+    "modelled": "cord, heads, slider",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "Measured side 'her left' is wrong: the part is a mirrored pair across the back (from the picture).",
+   "reference_value": 3,
+   "technique": [
+    "1,168 triangles, 41 x 35 x 23 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-harness",
+    "what": "ring-and-link chest harness: braided cords meeting at hinged ring junctions front and back",
+    "role": "hip cords"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#17",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 496,
+    "centroid_cm": [
+     10,
+     114,
+     9
+    ]
+   },
+   "name": "coin pairs and a cord-end ferrule at the hip, her right",
+   "type": "coin",
+   "also": [
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "coin",
+     "note": "two pairs of stacked 10-sided coins"
+    },
+    {
+     "type": "clasp",
+     "note": "faceted ferrule capping a cord end"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 174, Spine1_M 84, max 4 (measured); on the hip wing and cord (from the pictures)",
+    "edges": "closed solids, boundary edges 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "coins, ferrule",
+    "in_normal_map": "coin faces",
+    "in_colour_only": null
+   },
+   "notes": "Scattered small pieces; coins are 10-sided discs.",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 5 x 11 x 7 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "coins"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#18",
+   "match": {
+    "mesh": "Body.Top.BD",
+    "triangles": 704,
+    "centroid_cm": [
+     0,
+     113,
+     -1
+    ]
+   },
+   "name": "curved engraved hip wings, sickle-shaped plates sweeping back over each hip, pair",
+   "type": "fauld",
+   "also": [
+    "plate",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "fauld",
+     "note": "sickle plate over the hip bone"
+    },
+    {
+     "type": "interlace",
+     "note": "loop knotwork in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 292, Spine1_M 64, max 4 (measured); meets the front plate #20 and the cords (touches)",
+    "edges": "closed solid, boundary edges 0, thickness share 0.80 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "curved plate with thickness",
+    "in_normal_map": "knot loops",
+    "in_colour_only": null
+   },
+   "notes": "Closed plate with real thickness, rigid-ish on the pelvis.",
+   "reference_value": 3,
+   "technique": [
+    "704 triangles for the pair, 352 each (measured)",
+    "off skin median 24 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "side wings"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#19",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 636,
+    "centroid_cm": [
+     -15,
+     111,
+     0
+    ]
+   },
+   "name": "braided coin swag on the hip, a cord with four coins hanging from it, her left, with a coin pair",
+   "type": "coin",
+   "also": [
+    "braid",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "coin",
+     "note": "four 10-sided coins along the swag, plus a coin pair"
+    },
+    {
+     "type": "braid",
+     "note": "twisted cord carrier"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 252, Spine1_M 84, max 4 (measured); hangs between the hip wing and front plate (from the pictures)",
+    "edges": "cord open at the ends, boundary edges 12 (measured)",
+    "ends": "cord ends run under the plates (from the pictures)",
+    "closure": null,
+    "modelled": "cord and coins",
+    "in_normal_map": "twist, coin faces",
+    "in_colour_only": null
+   },
+   "notes": "Coins are fused to the cord, not strung on links.",
+   "reference_value": 2,
+   "technique": [
+    "636 triangles, 7 x 12 x 16 cm (measured)",
+    "fixed on the pelvis, not simulated"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "coin swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#20",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 1390,
+    "centroid_cm": [
+     0,
+     111,
+     -10
+    ]
+   },
+   "name": "winged front hip plate with knotwork and a centre crest, coin pairs at the wing tips",
+   "type": "fauld",
+   "also": [
+    "plate",
+    "interlace",
+    "coin"
+   ],
+   "features": [
+    {
+     "type": "fauld",
+     "note": "bat-wing plate across the lower belly"
+    },
+    {
+     "type": "interlace",
+     "note": "knotwork field"
+    },
+    {
+     "type": "spike",
+     "note": "faceted crest at the centre"
+    },
+    {
+     "type": "coin",
+     "note": "two coin pairs each side"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 390, Spine1_M 356, max 4 (measured); the fan cords #15 end on it, panties #25 below (touches)",
+    "edges": "open sheet with a raised rim, thickness share 0.58 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "wing plate, rim, crest",
+    "in_normal_map": "knotwork",
+    "in_colour_only": null
+   },
+   "notes": "The hip plate the harness hangs to.",
+   "reference_value": 3,
+   "technique": [
+    "1,390 triangles: plate 1,186, coins 18 each (measured)",
+    "29 x 22 x 23 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "front plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#21",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     110,
+     -2
+    ]
+   },
+   "name": "loose coins at the hips, a large serpent coin and smaller coins, three per side",
+   "type": "coin",
+   "also": [
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "coin",
+     "note": "10-sided coins, the large one with the serpent seal"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 252, max 4 (measured); on the swags (from the pictures)",
+    "edges": "closed solids (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "coin discs",
+    "in_normal_map": "faces",
+    "in_colour_only": null
+   },
+   "notes": "80 triangles per coin: a 10-sided prism with a bevel.",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles: 80 per coin (measured)",
+    "repeat x3 per side"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "coins"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#22",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 476,
+    "centroid_cm": [
+     16,
+     109,
+     -2
+    ]
+   },
+   "name": "braided coin swag on the hip, her right, four coins",
+   "type": "coin",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "coin",
+     "note": "four coins fused to the cord"
+    },
+    {
+     "type": "braid",
+     "note": "twisted cord"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 252, max 4 (measured)",
+    "edges": "boundary edges 12 (measured)",
+    "ends": "ends under plates (from the pictures)",
+    "closure": null,
+    "modelled": "cord and coins",
+    "in_normal_map": "twist, coin faces",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #19.",
+   "reference_value": 2,
+   "technique": [
+    "476 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "coin swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#23",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     108,
+     -4
+    ]
+   },
+   "name": "cords with pointed metal drops at the front of the thighs, three per side",
+   "type": "pendant",
+   "also": [
+    "cord",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "faceted elongated drop under a round bead"
+    },
+    {
+     "type": "braid",
+     "note": "twisted cord from the waist"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 150, Spine 90, hips ~30, Chest_M 20, max 4 (measured); hang from the waist cords (from the pictures)",
+    "edges": "open sheet, thickness share 0.51 (measured)",
+    "ends": "bead and pointed drop at the bottom (from the pictures)",
+    "closure": null,
+    "modelled": "cord, bead, drop",
+    "in_normal_map": "twist, drop engraving",
+    "in_colour_only": null
+   },
+   "notes": "Single cords, no fringe: ending in a metal finial. Skinned partly to the hip twist bones.",
+   "reference_value": 2,
+   "technique": [
+    "528 triangles; 80 per member (measured)",
+    "skinned, not simulated: the drops do not swing"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "drops"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#24",
+   "match": {
+    "mesh": "Body.Acc.CL",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     106,
+     -5
+    ]
+   },
+   "name": "braided waist cords looping under the hip wings with a cap at one end, pair",
+   "type": "hair",
+   "also": [
+    "cord",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "twisted cord"
+    },
+    {
+     "type": "cord",
+     "note": "plain end cap"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 270, hips 45, max 3 (measured)",
+    "edges": "open-ended tubes, thickness share 0.33 (measured)",
+    "ends": "cap at the front end (from the pictures)",
+    "closure": null,
+    "modelled": "cord, cap",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "688 triangles: 176 per loop plus caps (measured)",
+    "39 x 8 x 23 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-hips",
+    "what": "hip assembly: winged front plate, side wings, braided coin swags, cords with drops",
+    "role": "waist cords"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Queen#25",
+   "match": {
+    "mesh": "Body.Panties.CL",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     102,
+     3
+    ]
+   },
+   "name": "thong panties",
+   "type": "briefs",
+   "also": [],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "high-cut thong"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 102, hips 15, max 4 (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "shape",
+    "in_normal_map": null,
+    "in_colour_only": "texture looks like reused detail from another region (from the picture)"
+   },
+   "notes": "Plain underlayer.",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

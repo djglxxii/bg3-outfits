@@ -1,0 +1,517 @@
+{
+ "visual": "HUM_F_Cyber_Bunny_Cloak_v2_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#01",
+   "match": {
+    "mesh": "Cloak.UV2",
+    "triangles": 24,
+    "centroid_cm": [
+     0,
+     162,
+     6
+    ]
+   },
+   "name": "small label strip at the back top of the high collar",
+   "type": "tab",
+   "also": [],
+   "features": [
+    {
+     "type": "tab",
+     "note": "flat strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the collar #02; Neck_M (measured)",
+    "edges": "single sheet (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "24 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#02",
+   "match": {
+    "mesh": "Cloak.UV1",
+    "triangles": 1844,
+    "centroid_cm": [
+     0,
+     159,
+     2
+    ]
+   },
+   "name": "high stand collar of the cyber sleeves: flared tube with panel lines, slots and orange light strips",
+   "type": "collar",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand collar flared at the base"
+    },
+    {
+     "type": "embossing",
+     "note": "slots, dots and a barcode in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck; Neck_M 780, Chest_M 134, Head_M 68 (measured)",
+    "edges": "open sheet, thickness share 0.017, 120 boundary edges (measured); rolled top edge modelled",
+    "ends": null,
+    "closure": "closed tube; no opening modelled",
+    "modelled": "stand, flare, panel steps",
+    "in_normal_map": "slots, barcode, dots",
+    "in_colour_only": "orange light strips"
+   },
+   "notes": "Hard-surface collar; 39 mm off the neck median (measured).",
+   "reference_value": 2,
+   "technique": [
+    "1,844 triangles, 14 x 12 x 12 cm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#03",
+   "match": {
+    "mesh": "Cloak.UV1",
+    "triangles": 1586,
+    "centroid_cm": [
+     0,
+     151,
+     -5
+    ]
+   },
+   "name": "front chest yoke plate with a U neckline and orange line detail",
+   "type": "plate",
+   "also": [
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "rigid-looking yoke over the upper chest"
+    },
+    {
+     "type": "tab",
+     "note": "small tab at the bottom centre"
+    }
+   ],
+   "construction": {
+    "held_by": "on the upper chest; Chest_M 333, Neck_M 196, Scapula 165 each (measured)",
+    "edges": "open sheet, thickness share 0.18 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate with stepped rim",
+    "in_normal_map": "dots",
+    "in_colour_only": "orange lines"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are against the standard body and mean little at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "1,586 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#04",
+   "match": {
+    "mesh": "Cloak.UV1",
+    "triangles": 1818,
+    "centroid_cm": [
+     0,
+     150,
+     9
+    ]
+   },
+   "name": "back yoke plate with slotted strap anchors",
+   "type": "plate",
+   "also": [
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "yoke over the shoulder blades"
+    },
+    {
+     "type": "tab",
+     "note": "slotted anchors for the back strap #05"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 410, Scapula 290 each (measured)",
+    "edges": "open sheet, thickness share 0.19 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate, anchors, slots",
+    "in_normal_map": null,
+    "in_colour_only": "orange lines, rabbit logo"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,818 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#05",
+   "match": {
+    "mesh": "Cloak.UV1",
+    "triangles": 604,
+    "centroid_cm": [
+     0,
+     147,
+     11
+    ]
+   },
+   "name": "ribbed strap bar across the back between the yoke anchors",
+   "type": "strap",
+   "also": [],
+   "features": [
+    {
+     "type": "strap",
+     "note": "ribbed bar"
+    }
+   ],
+   "construction": {
+    "held_by": "between the anchors of #04; Chest_M (measured)",
+    "edges": "closed shell (measured)",
+    "ends": "into the slots of #04",
+    "closure": null,
+    "modelled": "bar",
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "604 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#06",
+   "match": {
+    "mesh": "Cloak.UV1",
+    "triangles": 3480,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "shoulder pauldron plate with a raised rim and orange slots, pair",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "rimmed plate over the shoulder cap"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_Twist_01 872 each (measured)",
+    "edges": "closed shell, thickness share 0.10 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate, rim, slots",
+    "in_normal_map": null,
+    "in_colour_only": "orange slots"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "3,480 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#07",
+   "match": {
+    "mesh": "Cloak.UV1",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     146,
+     10
+    ]
+   },
+   "name": "rounded orange-tipped tab on the back yoke, pair",
+   "type": "tab",
+   "also": [],
+   "features": [
+    {
+     "type": "tab",
+     "note": "pill-shaped tab"
+    }
+   ],
+   "construction": {
+    "held_by": "on #04; Scapula (measured)",
+    "edges": "open sheet (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "tab",
+    "in_normal_map": null,
+    "in_colour_only": "orange tip"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "400 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#08",
+   "match": {
+    "mesh": "Cloak.UV2",
+    "triangles": 336,
+    "centroid_cm": [
+     2,
+     146,
+     -3
+    ]
+   },
+   "name": "ribbed elastic strap from the chest yoke to the shoulder, pair",
+   "type": "strap",
+   "also": [],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat ribbed strap"
+    }
+   ],
+   "construction": {
+    "held_by": "from #03 to the shoulder (measured touches #03)",
+    "edges": "closed shell (measured)",
+    "ends": "tucked under the plates",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "336 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#09",
+   "match": {
+    "mesh": "Cloak.UV2",
+    "triangles": 616,
+    "centroid_cm": [
+     0,
+     145,
+     9
+    ]
+   },
+   "name": "ribbed strap with end caps and two keepers over the pauldron, pair",
+   "type": "strap",
+   "also": [
+    "slider"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "ribbed strap"
+    },
+    {
+     "type": "slider",
+     "note": "two keepers"
+    }
+   ],
+   "construction": {
+    "held_by": "on the pauldron #06; Shoulder_Twist_01 (measured)",
+    "edges": "closed shell (measured)",
+    "ends": "capped ends",
+    "closure": null,
+    "modelled": "strap, caps, keepers",
+    "in_normal_map": "ribs",
+    "in_colour_only": "tan caps"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "616 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#10",
+   "match": {
+    "mesh": "Cloak.UV2",
+    "triangles": 1064,
+    "centroid_cm": [
+     0,
+     145,
+     -3
+    ]
+   },
+   "name": "ribbed arm strap with a rectangular slider buckle round the upper arm, pair",
+   "type": "strap",
+   "also": [
+    "slider"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "ribbed band"
+    },
+    {
+     "type": "slider",
+     "note": "rectangular slider, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "holds the pauldron to the sleeve; Shoulder_Twist_01 (measured)",
+    "edges": "closed shell (measured)",
+    "ends": null,
+    "closure": "slider",
+    "modelled": "band and slider",
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,064 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#11",
+   "match": {
+    "mesh": "Cloak.UV2",
+    "triangles": 20,
+    "centroid_cm": [
+     0,
+     144,
+     10
+    ]
+   },
+   "name": "small red tag on the back",
+   "type": "tab",
+   "also": [],
+   "features": [
+    {
+     "type": "tab",
+     "note": "tag"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (measured)",
+    "edges": "closed (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "tag",
+    "in_normal_map": null,
+    "in_colour_only": "red"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "20 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#12",
+   "match": {
+    "mesh": "Cloak.UV2",
+    "triangles": 696,
+    "centroid_cm": [
+     0,
+     141,
+     10
+    ]
+   },
+   "name": "small oblong studs and a tab on the back yoke, pair",
+   "type": "stud",
+   "also": [
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "stud",
+     "note": "oblong studs"
+    },
+    {
+     "type": "tab",
+     "note": "small tab"
+    }
+   ],
+   "construction": {
+    "held_by": "on #04; Chest_M (measured)",
+    "edges": "open sheet (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs, tab",
+    "in_normal_map": null,
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "696 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Cloak_v2_Queen#13",
+   "match": {
+    "mesh": "Cloak.UV1",
+    "triangles": 10918,
+    "centroid_cm": [
+     0,
+     134,
+     3
+    ]
+   },
+   "name": "detached loose sleeve, pair: flared rigid-looking cap at the top, ribbed gathered sleeve to a banded wrist",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "loose ribbed sleeve with modelled folds"
+    },
+    {
+     "type": "cuff",
+     "note": "banded wrist, folds stacked above it"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned along the arm: Shoulder_Twist_01 ~920, Elbow ~600, Elbow_Twist ~490 each side, max 3 influences (measured); held at the top by strap #10",
+    "edges": "open sheet, thickness share 0.093, 6 boundary edges (measured): almost closed, one layer",
+    "ends": "wrist band ends the sleeve",
+    "closure": "none; slides on over the hand",
+    "modelled": "flare cap, rings, ribs, folds",
+    "in_normal_map": "fine rib",
+    "in_colour_only": "orange and tan rings"
+   },
+   "notes": "Detached sleeves: no body; hand mask 58 listed in facts (measured).",
+   "reference_value": 3,
+   "technique": [
+    "10,918 triangles for the pair, 15 mm off the skin median (measured)",
+    "966 texels/m"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

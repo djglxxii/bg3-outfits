@@ -1,0 +1,393 @@
+{
+  "visual": "HUM_F_CLT_Pants_E",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Pants_E#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 1074,
+        "centroid_cm": [
+          0,
+          56,
+          0
+        ]
+      },
+      "name": "flared leather knee cuffs with a red band round the top, pair",
+      "type": "cuff",
+      "also": [
+        "trim"
+      ],
+      "features": [
+        {
+          "type": "cuff",
+          "note": "boot-top style cuff, 16 cm deep, flaring from the knee to a wider rolled lower edge"
+        },
+        {
+          "type": "trim",
+          "note": "raised band round the upper third, modelled, red in the dye"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L/R and Hip_L/R (measured); sits over the trouser leg #07, not part of it",
+        "edges": "open sheet with a modelled rolled lower edge (thickness share 0.46)",
+        "ends": "lower edge flares 26 mm median, 63 mm p90 off the leg",
+        "closure": "none: a closed tube; the bow #02-#06 at the outer side is decoration",
+        "modelled": "flare, raised band, rolled hem",
+        "in_normal_map": "leather grain, vertical crease lines",
+        "in_colour_only": "red band, brown leather"
+      },
+      "notes": "Not a turned-down trouser hem: a separate flared cuff tube. The front centre has a V notch in the outline (sheet, front view).",
+      "reference_value": 3,
+      "technique": [
+        "1,074 triangles for the pair, 40 x 16 x 22 cm, z 0.48-0.64 m",
+        "a separate cuff over a plain leg: the leg stays a second skin (6 mm) and the cuff carries the volume",
+        "skinned to Knee and Hip bones so it bends with the knee; not simulated"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 304,
+        "centroid_cm": [
+          0,
+          55,
+          0
+        ]
+      },
+      "name": "ribbon bow at the outer knee, front loop, pair",
+      "type": "bow",
+      "also": [
+        "ribbon"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "broad flat loop, 8 cm, standing out from the cuff"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L/R only (measured): rigid with the knee",
+        "edges": "closed mesh, thickness share 0.19: a puffed two-sided loop",
+        "ends": null,
+        "closure": null,
+        "modelled": "loop volume",
+        "in_normal_map": null,
+        "in_colour_only": "red ribbon, worn spots"
+      },
+      "notes": "Bow parts on each outer knee: front loop #02, back loop #03, tails #04/#05 and #06.",
+      "reference_value": 2,
+      "technique": [
+        "304 triangles for the pair, 8 x 5 cm",
+        "stands 70 mm off the leg, 90 mm p90",
+        "no wrap at the centre: the two loops (#02, #03) meet at the cuff band and the tails (#04-#06) hang below"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 356,
+        "centroid_cm": [
+          0,
+          55,
+          -4
+        ]
+      },
+      "name": "ribbon bow at the outer knee, back loop, pair",
+      "type": "bow",
+      "also": [
+        "ribbon"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "flat loop folded back on itself"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L/R only (measured)",
+        "edges": "closed mesh, thickness share 0.07",
+        "ends": null,
+        "closure": null,
+        "modelled": "loop",
+        "in_normal_map": null,
+        "in_colour_only": "red ribbon"
+      },
+      "notes": "Second loop of the knee bow; see #02.",
+      "reference_value": 1,
+      "technique": [
+        "356 triangles for the pair, 7 cm",
+        "81 mm off the leg median, 99 p90"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 116,
+        "centroid_cm": [
+          19,
+          53,
+          0
+        ]
+      },
+      "name": "ribbon bow tail at the outer knee, bent, her right",
+      "type": "ribbon",
+      "also": [
+        "bow"
+      ],
+      "features": [
+        {
+          "type": "ribbon",
+          "note": "tail bent outward at the bottom, cut square"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_R only (measured)",
+        "edges": "closed strip, thickness share 0.90",
+        "ends": "square cut, bent out",
+        "closure": null,
+        "modelled": "strip with a kink",
+        "in_normal_map": null,
+        "in_colour_only": "red ribbon"
+      },
+      "notes": "Hangs below the cuff from the knee bow #02/#03.",
+      "reference_value": 1,
+      "technique": [
+        "116 triangles, 15 cm, z 0.43-0.58 m",
+        "posed with a fixed kink rather than simulated"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 116,
+        "centroid_cm": [
+          -19,
+          52,
+          0
+        ]
+      },
+      "name": "ribbon bow tail at the outer knee, bent, her left",
+      "type": "ribbon",
+      "also": [
+        "bow"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "Knee_L",
+        "edges": "closed strip",
+        "ends": "square cut, bent out",
+        "closure": null,
+        "modelled": "strip with a kink",
+        "in_normal_map": null,
+        "in_colour_only": "red ribbon"
+      },
+      "notes": "Mirror of #04.",
+      "reference_value": 1,
+      "technique": [
+        "116 triangles"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 152,
+        "centroid_cm": [
+          0,
+          51,
+          -3
+        ]
+      },
+      "name": "ribbon bow tails at the outer knee, straight, pair",
+      "type": "ribbon",
+      "also": [
+        "bow"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "Knee_L/R only (measured)",
+        "edges": "closed strip, thickness share 0.98",
+        "ends": "square cut",
+        "closure": null,
+        "modelled": "flat strip",
+        "in_normal_map": null,
+        "in_colour_only": "red ribbon"
+      },
+      "notes": "Second tail of each knee bow; see #02.",
+      "reference_value": 1,
+      "technique": [
+        "152 triangles for the pair, 16 cm long",
+        "84 mm off the leg"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 2102,
+        "centroid_cm": [
+          0,
+          50,
+          4
+        ]
+      },
+      "name": "slim full-length trousers with buttoned shins",
+      "type": "trousers",
+      "also": [
+        "button"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "Knee and Hip twist bones (measured)",
+        "edges": "single shell, thickness share 0.15",
+        "ends": "ankle rim; cuffs #01 sit at the knee",
+        "closure": null,
+        "modelled": "leg shape",
+        "in_normal_map": "seams and creases",
+        "in_colour_only": "leather lower leg, cloth upper"
+      },
+      "notes": "Gregory Bright, Fentamia Viney. Whole set 4,540 triangles.",
+      "reference_value": 2,
+      "technique": [
+        "2,102 triangles",
+        "off the skin 6 mm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#08",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 64,
+        "centroid_cm": [
+          15,
+          48,
+          5
+        ]
+      },
+      "name": "button below the knee cuff, her right",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on Knee_R",
+        "edges": null,
+        "ends": null,
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "64 triangles"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#09",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 64,
+        "centroid_cm": [
+          -15,
+          48,
+          5
+        ]
+      },
+      "name": "button below the knee cuff, her left",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on Knee_L",
+        "edges": null,
+        "ends": null,
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "64 triangles"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#10",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 128,
+        "centroid_cm": [
+          0,
+          27,
+          6
+        ]
+      },
+      "name": "buttons on the shins, pair",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on Knee bones",
+        "edges": null,
+        "ends": null,
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "128 triangles"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_E#11",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_E_Mesh",
+        "triangles": 64,
+        "centroid_cm": [
+          -14,
+          22,
+          5
+        ]
+      },
+      "name": "button on the left shin",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on Knee_L",
+        "edges": null,
+        "ends": null,
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "64 triangles"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

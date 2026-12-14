@@ -1,0 +1,152 @@
+{
+ "visual": "HUM_F_CLT_Camp_Shar_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Shar_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shar_Body_Mesh",
+    "triangles": 2126,
+    "centroid_cm": [
+     0,
+     139,
+     -1
+    ]
+   },
+   "name": "plunging sleeveless top with hood-like high back neck",
+   "type": "bodice",
+   "also": [
+    "cowl"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "deep V to the waist, folds in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, scapulae, Spine1_M",
+    "edges": "open, thickness 0.25",
+    "ends": null,
+    "closure": "pull-on",
+    "modelled": "body",
+    "in_normal_map": "draped folds",
+    "in_colour_only": null
+   },
+   "notes": "Folds painted into the normal map, not modelled.",
+   "reference_value": 2,
+   "technique": [
+    "2,126 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shar_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shar_Body_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     131,
+     -15
+    ]
+   },
+   "name": "curved leather trim along the V, pair",
+   "type": "trim",
+   "also": [],
+   "features": [
+    {
+     "type": "trim",
+     "note": "crescent band"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "340 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shar_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shar_Body_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     127,
+     -14
+    ]
+   },
+   "name": "crescent ornament at the V base",
+   "type": "plaque",
+   "also": [],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "Shar crescent"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2_M",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "crescent",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "248 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shar_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shar_Body_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     0,
+     125,
+     -14
+    ]
+   },
+   "name": "crescent horn tips, pair",
+   "type": "plaque",
+   "also": [],
+   "features": [
+    {
+     "type": "plaque",
+     "note": ""
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2_M",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "tip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "132 tris"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

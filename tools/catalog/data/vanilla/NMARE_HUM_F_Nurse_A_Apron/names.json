@@ -1,0 +1,175 @@
+{
+ "visual": "NMARE_HUM_F_Nurse_A_Apron",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Apron#01",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Apron_Mesh",
+    "triangles": 1210,
+    "centroid_cm": [
+     1,
+     116,
+     5
+    ]
+   },
+   "name": "apron bib",
+   "type": "apron",
+   "also": [
+    "bib"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1210 triangles, 23.6 x 32.2 x 27.5 cm, off skin median 20.66 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.873, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Apron#02",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Apron_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     -13,
+     110,
+     -8
+    ]
+   },
+   "name": "apron strap, her side",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 12.3 x 26.3 x 7.8 cm, off skin median 11.54 mm",
+    "bones Hip_L_Twist_01, Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.897, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Apron#03",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Apron_Mesh",
+    "triangles": 314,
+    "centroid_cm": [
+     12,
+     108,
+     -9
+    ]
+   },
+   "name": "apron strap, second",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "314 triangles, 11.1 x 29.4 x 6.5 cm, off skin median 16.08 mm",
+    "bones Hip_R_Twist_01, Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.925, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Apron#04",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Apron_Mesh",
+    "triangles": 850,
+    "centroid_cm": [
+     0,
+     93,
+     -3
+    ]
+   },
+   "name": "apron waist piece",
+   "type": "apron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "850 triangles, 45.4 x 65.3 x 32.9 cm, off skin median 27.46 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.219, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Apron#05",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Apron_Mesh",
+    "triangles": 1117,
+    "centroid_cm": [
+     -1,
+     69,
+     1
+    ]
+   },
+   "name": "long apron skirt",
+   "type": "apron",
+   "also": [
+    "skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1117 triangles, 43.3 x 106.0 x 32.2 cm, off skin median 42.76 mm",
+    "bones Hip_L, Hip_R, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.002, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

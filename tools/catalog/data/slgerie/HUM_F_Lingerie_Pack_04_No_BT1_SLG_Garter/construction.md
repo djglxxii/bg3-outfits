@@ -1,0 +1,1 @@
+One alpha-cut shell (1,632 triangles, measured) from waist to mid-thigh: lace belt, four straps, small bows, sliders and clips, all flat relief in the normal map. Skinned Root_M and Hip twist_01, so the straps stretch with the thigh.

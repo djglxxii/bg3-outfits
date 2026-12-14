@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_NKD_Hair_Shadowheart_Evil_Circlet",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_NKD_Hair_Shadowheart_Evil_Circlet#01",
+   "match": {
+    "mesh": "HUM_F_NKD_Hair_Shadowheart_Evil_Circlet_Mesh",
+    "triangles": 1802,
+    "centroid_cm": [
+     0,
+     176,
+     -8
+    ]
+   },
+   "name": "circlet",
+   "type": "circlet",
+   "also": [
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1802 triangles, 16.1 x 3.3 x 20.5 cm, off skin median 237.49 mm",
+    "bones ; max None influences",
+    "thickness share 0.824, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

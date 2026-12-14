@@ -1,0 +1,849 @@
+{
+ "visual": "HUM_F_ARM_Platemail_B_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Skirt_Sleeves_Mesh",
+    "triangles": 536,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "padded stand collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "536 triangles, 23.1 x 15.6 x 19.2 cm, off skin median 23.28 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.068, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "narrow tooled shoulder lame, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "960 triangles, 26.5 x 6.3 x 17.2 cm, off skin median 12.23 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.719, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 2352,
+    "centroid_cm": [
+     0,
+     151,
+     4
+    ]
+   },
+   "name": "scroll-tooled shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2352 triangles, 46.4 x 11.6 x 22.0 cm, off skin median 27.02 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.785, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1328,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "scroll-tooled upper arm lame, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1328 triangles, 47.3 x 10.9 x 20.3 cm, off skin median 31.31 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.816, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     -22,
+     147,
+     5
+    ]
+   },
+   "name": "curved arm lame, her left",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "664 triangles, 8.5 x 10.8 x 20.4 cm, off skin median 37.34 mm",
+    "bones Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.841, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1328,
+    "centroid_cm": [
+     22,
+     147,
+     5
+    ]
+   },
+   "name": "curved arm lames, her right",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1328 triangles, 9.9 x 11.8 x 20.8 cm, off skin median 38.37 mm",
+    "bones Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.831, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     -23,
+     146,
+     5
+    ]
+   },
+   "name": "curved arm lame, second, her left",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "664 triangles, 8.9 x 10.3 x 20.4 cm, off skin median 39.1 mm",
+    "bones Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.827, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 2138,
+    "centroid_cm": [
+     0,
+     144,
+     0
+    ]
+   },
+   "name": "back plate with stand collar",
+   "type": "plate",
+   "also": [
+    "backplate",
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "flutes",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2138 triangles, 30.5 x 32.0 x 28.8 cm, off skin median 18.18 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.503, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 2756,
+    "centroid_cm": [
+     0,
+     142,
+     5
+    ]
+   },
+   "name": "large curved upper arm lame, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2756 triangles, 58.6 x 17.3 x 22.9 cm, off skin median 36.1 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.799, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Skirt_Sleeves_Mesh",
+    "triangles": 1232,
+    "centroid_cm": [
+     0,
+     138,
+     4
+    ]
+   },
+   "name": "mail sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1232 triangles, 87.1 x 27.5 x 19.9 cm, off skin median 11.36 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.052, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 2056,
+    "centroid_cm": [
+     0,
+     134,
+     5
+    ]
+   },
+   "name": "spiral-tooled couter, pair",
+   "type": "couter",
+   "also": [
+    "elbow cop",
+    "spiral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2056 triangles, 85.1 x 17.5 x 12.1 cm, off skin median 26.8 mm",
+    "bones Shoulder_R, Shoulder_L, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.802, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1132,
+    "centroid_cm": [
+     0,
+     134,
+     9
+    ]
+   },
+   "name": "rounded upper arm cop, pair",
+   "type": "rerebrace",
+   "also": [
+    "cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1132 triangles, 80.4 x 12.2 x 11.2 cm, off skin median 31.3 mm",
+    "bones Shoulder_R, Shoulder_L, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.905, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 488,
+    "centroid_cm": [
+     0,
+     128,
+     -4
+    ]
+   },
+   "name": "pointed breast band",
+   "type": "breastplate",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "flutes",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "488 triangles, 26.3 x 13.9 x 25.7 cm, off skin median 16.51 mm",
+    "bones Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.551, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1864,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "tooled vambrace, pair",
+   "type": "vambrace",
+   "also": [
+    "bracer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1864 triangles, 123.3 x 17.2 x 14.1 cm, off skin median 6.45 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 3 influences; cloth-simulated",
+    "thickness share 0.363, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1434,
+    "centroid_cm": [
+     0,
+     121,
+     -6
+    ]
+   },
+   "name": "fluted waist plate",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "flutes",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1434 triangles, 29.3 x 26.1 x 22.2 cm, off skin median 16.39 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.539, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 330,
+    "centroid_cm": [
+     0,
+     120,
+     -15
+    ]
+   },
+   "name": "C-shaped buckle frame with bar",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "330 triangles, 2.9 x 3.1 x 1.0 cm, off skin median 32.02 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.965, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1772,
+    "centroid_cm": [
+     0,
+     118,
+     -2
+    ]
+   },
+   "name": "tooled belt plate with side tabs",
+   "type": "belt",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1772 triangles, 33.7 x 18.6 x 23.4 cm, off skin median 21.01 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.796, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1238,
+    "centroid_cm": [
+     0,
+     113,
+     -5
+    ]
+   },
+   "name": "lamed hip band, upper, pair",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1238 triangles, 33.6 x 11.2 x 24.8 cm, off skin median 21.53 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.805, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1238,
+    "centroid_cm": [
+     0,
+     111,
+     -4
+    ]
+   },
+   "name": "lamed hip band, middle, pair",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1238 triangles, 36.3 x 11.2 x 25.8 cm, off skin median 27.81 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.759, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1238,
+    "centroid_cm": [
+     0,
+     108,
+     -4
+    ]
+   },
+   "name": "lamed hip band, lower, pair",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1238 triangles, 38.1 x 11.1 x 26.6 cm, off skin median 30.63 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.799, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Body_Mesh",
+    "triangles": 1716,
+    "centroid_cm": [
+     0,
+     101,
+     -4
+    ]
+   },
+   "name": "scroll-tooled thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1716 triangles, 41.0 x 21.0 x 27.4 cm, off skin median 31.69 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.768, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Skirt_Sleeves_Mesh",
+    "triangles": 1616,
+    "centroid_cm": [
+     0,
+     93,
+     -1
+    ]
+   },
+   "name": "quilted split skirt",
+   "type": "skirt",
+   "also": [
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1616 triangles, 44.1 x 60.6 x 36.1 cm, off skin median 38.74 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.298, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Skirt_Sleeves_Mesh",
+    "triangles": 3368,
+    "centroid_cm": [
+     0,
+     78,
+     2
+    ]
+   },
+   "name": "mail skirt with dagged hem",
+   "type": "skirt",
+   "also": [
+    "chainmail",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3368 triangles, 42.4 x 66.5 x 36.1 cm, off skin median 67.71 mm",
+    "bones Hip_L, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.863, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Pants_Mesh",
+    "triangles": 1692,
+    "centroid_cm": [
+     0,
+     60,
+     2
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1692 triangles, 38.0 x 108.9 x 25.2 cm, off skin median 5.25 mm",
+    "bones Knee_R, Knee_L, Root_M; max 4 influences",
+    "thickness share 0.08, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

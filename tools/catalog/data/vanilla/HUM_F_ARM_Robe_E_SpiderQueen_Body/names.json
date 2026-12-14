@@ -1,0 +1,894 @@
+{
+ "visual": "HUM_F_ARM_Robe_E_SpiderQueen_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 146,
+    "centroid_cm": [
+     -3,
+     157,
+     0
+    ]
+   },
+   "name": "stand collar half with ribbed edge, her left",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "146 triangles, 6.4 x 12.0 x 10.9 cm, off skin median 31.79 mm",
+    "bones Neck_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.468, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 226,
+    "centroid_cm": [
+     2,
+     155,
+     -1
+    ]
+   },
+   "name": "stand collar half, her right",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "226 triangles, 8.1 x 15.8 x 15.1 cm, off skin median 24.12 mm",
+    "bones Neck_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.46, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     155,
+     7
+    ]
+   },
+   "name": "pointed lace yoke panel at the neck",
+   "type": "yoke",
+   "also": [
+    "lace",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lace",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "420 triangles, 34.2 x 16.4 x 9.4 cm, off skin median 12.72 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.129, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 308,
+    "centroid_cm": [
+     -6,
+     151,
+     -4
+    ]
+   },
+   "name": "pointed lace yoke panel, her left",
+   "type": "yoke",
+   "also": [
+    "lace",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "308 triangles, 17.1 x 21.8 x 19.3 cm, off skin median 14.77 mm",
+    "bones Chest_M, Neck_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.274, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 258,
+    "centroid_cm": [
+     7,
+     151,
+     -4
+    ]
+   },
+   "name": "pointed lace yoke panel, her right",
+   "type": "yoke",
+   "also": [
+    "lace",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "258 triangles, 17.2 x 21.7 x 19.4 cm, off skin median 15.53 mm",
+    "bones Chest_M, Scapula_R, Neck_M; max 4 influences; cloth-simulated",
+    "thickness share 0.222, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     -27,
+     138,
+     4
+    ]
+   },
+   "name": "fitted under-sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 29.1 x 26.1 x 14.1 cm, off skin median 6.77 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L, Elbow_L; max 4 influences; cloth-simulated",
+    "thickness share 0.065, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     27,
+     138,
+     4
+    ]
+   },
+   "name": "fitted under-sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 29.5 x 26.0 x 13.3 cm, off skin median 5.14 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.049, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 546,
+    "centroid_cm": [
+     28,
+     137,
+     4
+    ]
+   },
+   "name": "puffed sleeve slash panel, her right",
+   "type": "sleeve",
+   "also": [
+    "puff",
+    "slash"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "546 triangles, 25.7 x 23.2 x 15.0 cm, off skin median 17.4 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.796, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 724,
+    "centroid_cm": [
+     28,
+     137,
+     4
+    ]
+   },
+   "name": "puffed sleeve gathered at the elbow, her right",
+   "type": "sleeve",
+   "also": [
+    "puff",
+    "bishop sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathered cuff",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "724 triangles, 31.6 x 26.5 x 17.0 cm, off skin median 18.28 mm",
+    "bones Shoulder_R_Twist_01, Elbow_R, Shoulder_R; max 4 influences; cloth-simulated",
+    "thickness share 0.712, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 597,
+    "centroid_cm": [
+     -28,
+     137,
+     4
+    ]
+   },
+   "name": "puffed sleeve slash panel, her left",
+   "type": "sleeve",
+   "also": [
+    "puff",
+    "slash"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "597 triangles, 25.1 x 24.1 x 15.0 cm, off skin median 18.93 mm",
+    "bones Shoulder_L, Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.865, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 831,
+    "centroid_cm": [
+     -30,
+     136,
+     4
+    ]
+   },
+   "name": "puffed sleeve gathered at the elbow, her left",
+   "type": "sleeve",
+   "also": [
+    "puff",
+    "bishop sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "831 triangles, 31.6 x 26.9 x 16.8 cm, off skin median 20.06 mm",
+    "bones Shoulder_L, Shoulder_L_Twist_01, Elbow_L; max 4 influences; cloth-simulated",
+    "thickness share 0.744, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     0,
+     135,
+     0
+    ]
+   },
+   "name": "side panel round the armhole, pair",
+   "type": "panel",
+   "also": [
+    "gusset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "334 triangles, 32.3 x 37.4 x 22.6 cm, off skin median 8.66 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.078, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 222,
+    "centroid_cm": [
+     0,
+     134,
+     -5
+    ]
+   },
+   "name": "hidden side panel, pair",
+   "type": "panel",
+   "also": [
+    "gusset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "probably hidden",
+   "reference_value": 1,
+   "technique": [
+    "222 triangles, 40.3 x 46.0 x 15.2 cm, off skin median 16.36 mm",
+    "bones Chest_M, Spine1_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.611, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 125,
+    "centroid_cm": [
+     14,
+     134,
+     6
+    ]
+   },
+   "name": "lacing edge strip, her right",
+   "type": "trim",
+   "also": [
+    "facing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "125 triangles, 10.0 x 47.9 x 12.4 cm, off skin median 14.08 mm",
+    "bones Scapula_R, Chest_M, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.617, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 117,
+    "centroid_cm": [
+     -14,
+     134,
+     5
+    ]
+   },
+   "name": "lacing edge strip, her left",
+   "type": "trim",
+   "also": [
+    "facing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "117 triangles, 10.0 x 47.8 x 12.4 cm, off skin median 13.28 mm",
+    "bones Scapula_L, Chest_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.615, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 1746,
+    "centroid_cm": [
+     0,
+     124,
+     -2
+    ]
+   },
+   "name": "zig-zag ribbon side lacing, pair",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "criss-cross"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "1746 triangles, 29.2 x 14.5 x 6.9 cm, off skin median 11.98 mm",
+    "bones Spine2_M, Spine1_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.984, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     -15,
+     116,
+     -1
+    ]
+   },
+   "name": "small strip, her left",
+   "type": "trim",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.2 x 3.2 x 1.4 cm, off skin median 16.36 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.944, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     15,
+     116,
+     -1
+    ]
+   },
+   "name": "small strip, her right",
+   "type": "trim",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.1 x 3.1 x 1.2 cm, off skin median 19.33 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "narrow side facing, pair",
+   "type": "trim",
+   "also": [
+    "facing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 33.2 x 3.8 x 1.3 cm, off skin median 18.3 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.923, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 1395,
+    "centroid_cm": [
+     0,
+     106,
+     12
+    ]
+   },
+   "name": "gown bodice with sweetheart neckline and long front",
+   "type": "dress",
+   "also": [
+    "gown",
+    "bodice",
+    "sweetheart"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1395 triangles, 40.9 x 136.9 x 32.0 cm, off skin median 21.28 mm",
+    "bones Chest_M, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.325, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 1297,
+    "centroid_cm": [
+     0,
+     104,
+     -11
+    ]
+   },
+   "name": "long narrow front panel",
+   "type": "panel",
+   "also": [
+    "placket",
+    "dress front"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1297 triangles, 40.9 x 135.6 x 24.7 cm, off skin median 27.25 mm",
+    "bones Hip_R_Twist_01, Chest_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.511, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 4176,
+    "centroid_cm": [
+     0,
+     86,
+     -15
+    ]
+   },
+   "name": "small round buttons down the front, twelve",
+   "type": "button",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "each button",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4176 triangles, 3.1 x 104.7 x 7.8 cm, off skin median 89.47 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.964, closed, 12 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 314,
+    "centroid_cm": [
+     0,
+     62,
+     -16
+    ]
+   },
+   "name": "back overskirt panel",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "overskirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "314 triangles, 25.5 x 89.4 x 11.4 cm, off skin median 120.7 mm",
+    "bones Hip_R_Twist_01, Root_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.726, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 1682,
+    "centroid_cm": [
+     0,
+     56,
+     5
+    ]
+   },
+   "name": "long overskirt",
+   "type": "skirt",
+   "also": [
+    "overskirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1682 triangles, 60.5 x 91.3 x 52.0 cm, off skin median 103.08 mm",
+    "bones Knee_L, Knee_R, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.754, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_E_SpiderQueen_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_E_Body_Mesh",
+    "triangles": 1828,
+    "centroid_cm": [
+     0,
+     55,
+     0
+    ]
+   },
+   "name": "long overskirt side panel, pair",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "overskirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1828 triangles, 61.3 x 99.8 x 49.9 cm, off skin median 106.72 mm",
+    "bones Knee_L, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.726, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_CLT_Bard_Footwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Bard_Footwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Footwear_A_Mesh",
+    "triangles": 2380,
+    "centroid_cm": [
+     0,
+     5,
+     0
+    ]
+   },
+   "name": "shoe, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2380 triangles, 31.0 x 13.8 x 29.4 cm, off skin median 13.0 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 3 influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

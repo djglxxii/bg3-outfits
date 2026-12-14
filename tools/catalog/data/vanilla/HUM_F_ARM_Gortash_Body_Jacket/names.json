@@ -1,0 +1,907 @@
+{
+ "visual": "HUM_F_ARM_Gortash_Body_Jacket",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     -14,
+     148,
+     -3
+    ]
+   },
+   "name": "curved horn ring at the shoulder, her left",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 3.3 x 3.5 x 1.6 cm, off skin median 8.91 mm",
+    "bones Scapula_L; max 3 influences",
+    "thickness share 0.96, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 462,
+    "centroid_cm": [
+     15,
+     148,
+     -4
+    ]
+   },
+   "name": "curved horn ring at the shoulder, her right",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "462 triangles, 3.4 x 4.3 x 1.8 cm, off skin median 13.41 mm",
+    "bones Scapula_R; max 4 influences",
+    "thickness share 0.967, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 4922,
+    "centroid_cm": [
+     -1,
+     148,
+     -4
+    ]
+   },
+   "name": "demon face medallion with horns at the shoulder, pair",
+   "type": "medallion",
+   "also": [
+    "demon",
+    "face",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4922 triangles, 40.0 x 6.5 x 3.4 cm, off skin median 17.71 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.598, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     147,
+     -9
+    ]
+   },
+   "name": "curved horn at the chest, pair",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 29.5 x 3.2 x 3.0 cm, off skin median 34.46 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.885, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 772,
+    "centroid_cm": [
+     0,
+     146,
+     -5
+    ]
+   },
+   "name": "curved horn at the shoulder, pair",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "772 triangles, 41.5 x 2.7 x 2.2 cm, off skin median 30.58 mm",
+    "bones Scapula_R, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.96, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     1,
+     145,
+     -9
+    ]
+   },
+   "name": "twisted cord across the opening",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 9.6 x 3.4 x 3.7 cm, off skin median 3.01 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 1076,
+    "centroid_cm": [
+     8,
+     145,
+     -12
+    ]
+   },
+   "name": "demon face with horns, her right",
+   "type": "medallion",
+   "also": [
+    "demon",
+    "face",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1076 triangles, 4.4 x 3.9 x 3.5 cm, off skin median 24.72 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.647, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 1076,
+    "centroid_cm": [
+     -9,
+     144,
+     -12
+    ]
+   },
+   "name": "demon face with horns, her left",
+   "type": "medallion",
+   "also": [
+    "demon",
+    "face",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1076 triangles, 4.1 x 3.6 x 3.5 cm, off skin median 25.12 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.64, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 1140,
+    "centroid_cm": [
+     0,
+     144,
+     -12
+    ]
+   },
+   "name": "curved horn hooked, pair",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1140 triangles, 29.5 x 2.2 x 3.1 cm, off skin median 32.84 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.984, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -2,
+     144,
+     -10
+    ]
+   },
+   "name": "twisted cord, second",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 8.3 x 3.5 x 3.4 cm, off skin median 6.49 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.97, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 1578,
+    "centroid_cm": [
+     0,
+     143,
+     -6
+    ]
+   },
+   "name": "lapelled collar panel with dagged edges",
+   "type": "collar",
+   "also": [
+    "lapel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1578 triangles, 39.8 x 42.5 x 36.0 cm, off skin median 26.7 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.768, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 268,
+    "centroid_cm": [
+     -6,
+     142,
+     -13
+    ]
+   },
+   "name": "twisted cord with tip, her left",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "268 triangles, 0.7 x 9.0 x 9.6 cm, off skin median 5.42 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.993, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     -1,
+     142,
+     -12
+    ]
+   },
+   "name": "twisted cords crossing, two",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 7.8 x 3.8 x 3.4 cm, off skin median 7.12 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.931, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 310,
+    "centroid_cm": [
+     4,
+     142,
+     -13
+    ]
+   },
+   "name": "twisted cord with tip, her right",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "310 triangles, 1.5 x 10.6 x 10.1 cm, off skin median 6.17 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.987, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 268,
+    "centroid_cm": [
+     8,
+     140,
+     -17
+    ]
+   },
+   "name": "curved horn S-shaped, her right",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "268 triangles, 1.5 x 2.1 x 1.3 cm, off skin median 16.25 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.993, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 681,
+    "centroid_cm": [
+     0,
+     139,
+     -10
+    ]
+   },
+   "name": "low V-neck shirt front",
+   "type": "shirt",
+   "also": [
+    "front"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "681 triangles, 20.5 x 32.5 x 19.7 cm, off skin median 5.63 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences",
+    "thickness share 0.372, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     -2,
+     139,
+     -14
+    ]
+   },
+   "name": "twisted cord, short",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 4.6 x 3.3 x 0.9 cm, off skin median 7.96 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.881, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 1032,
+    "centroid_cm": [
+     9,
+     139,
+     -17
+    ]
+   },
+   "name": "demon skull with tentacle horns, her right",
+   "type": "medallion",
+   "also": [
+    "demon",
+    "skull",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1032 triangles, 5.8 x 5.4 x 3.3 cm, off skin median 18.43 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.541, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 1300,
+    "centroid_cm": [
+     -9,
+     139,
+     -17
+    ]
+   },
+   "name": "demon skull with horns, her left",
+   "type": "medallion",
+   "also": [
+    "demon",
+    "skull",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1300 triangles, 5.5 x 5.0 x 4.2 cm, off skin median 17.34 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.624, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 268,
+    "centroid_cm": [
+     -11,
+     138,
+     -17
+    ]
+   },
+   "name": "curved horn S-shaped, her left",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "268 triangles, 2.2 x 1.0 x 1.5 cm, off skin median 19.93 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 268,
+    "centroid_cm": [
+     10,
+     138,
+     -17
+    ]
+   },
+   "name": "curved horn S-shaped, second, her right",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "268 triangles, 2.2 x 1.4 x 0.8 cm, off skin median 20.73 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.993, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     -1,
+     138,
+     -14
+    ]
+   },
+   "name": "twisted cord, short, second",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 3.2 x 3.6 x 0.6 cm, off skin median 11.55 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.881, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 84,
+    "centroid_cm": [
+     0,
+     137,
+     -14
+    ]
+   },
+   "name": "twisted cord, short, third",
+   "type": "cord",
+   "also": [
+    "rope",
+    "twist",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "84 triangles, 2.6 x 1.7 x 0.7 cm, off skin median 13.93 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.875, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 4891,
+    "centroid_cm": [
+     -19,
+     132,
+     1
+    ]
+   },
+   "name": "cropped jacket with high open collar and long sleeves",
+   "type": "jacket",
+   "also": [
+    "coat"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4891 triangles, 99.7 x 37.7 x 29.7 cm, off skin median 11.45 mm",
+    "bones Elbow_Twist_L, Chest_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.491, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Jacket#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Jacket_Mesh",
+    "triangles": 1944,
+    "centroid_cm": [
+     49,
+     125,
+     0
+    ]
+   },
+   "name": "gnarled forearm sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "bark"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "gnarls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1944 triangles, 44.3 x 32.1 x 15.2 cm, off skin median 3.92 mm",
+    "bones Elbow_Twist_R, Wrist_R, Elbow_R; max 4 influences",
+    "thickness share 0.563, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

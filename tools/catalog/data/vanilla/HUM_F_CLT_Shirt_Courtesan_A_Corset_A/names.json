@@ -1,0 +1,1012 @@
+{
+ "visual": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 551,
+    "centroid_cm": [
+     0,
+     151,
+     9
+    ]
+   },
+   "name": "neckline frill, back and shoulders",
+   "type": "ruffle",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "wavy frill standing up round the wide neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "on the neckline edge of the body panels, Chest_M/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.748 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill waves modelled",
+    "in_normal_map": "frill gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#01.",
+   "reference_value": 2,
+   "technique": [
+    "551 triangles, 24.5 x 5.7 x 7.7 cm, z 1.487-1.544 m",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 654,
+    "centroid_cm": [
+     0,
+     147,
+     -6
+    ]
+   },
+   "name": "neckline frill, front, round the scoop",
+   "type": "ruffle",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "wavy frill standing up round the wide neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "on the neckline edge of the body panels, Chest_M/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.66 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill waves modelled",
+    "in_normal_map": "frill gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#02.",
+   "reference_value": 2,
+   "technique": [
+    "654 triangles, 24.7 x 13.0 x 17.5 cm, z 1.415-1.544 m",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     142,
+     7
+    ]
+   },
+   "name": "chemise back cut away to a yoke above the corset",
+   "type": "panel",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "shirring tiers, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulders, ends under the corset top",
+    "edges": "open sheet, thickness share 0.14; lower edge hidden under the corset",
+    "ends": null,
+    "closure": null,
+    "modelled": "yoke only",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "The puffy shirt body (#07/#08 of Courtesan_A, 1,289 tris) is cut to 288 + 321 triangles: only what shows above the corset is kept; off the skin 0-4 mm under it.",
+   "reference_value": 3,
+   "technique": [
+    "288 triangles, 32.4 x 23.6 x 12.6 cm, z 1.303-1.539 m",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 285,
+    "centroid_cm": [
+     22,
+     141,
+     3
+    ]
+   },
+   "name": "puffed short sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "puff sleeve"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "balloon puff gathered at both ends"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole, Shoulder_R_Twist_01/02 (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff volume",
+    "in_normal_map": "gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#03.",
+   "reference_value": 2,
+   "technique": [
+    "285 triangles, 15.8 x 18.7 x 15.0 cm, z 1.337-1.524 m",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02, Scapula_R; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 285,
+    "centroid_cm": [
+     -23,
+     141,
+     4
+    ]
+   },
+   "name": "puffed short sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "puff sleeve"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "balloon puff"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_L_Twist bones",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#04.",
+   "reference_value": 1,
+   "technique": [
+    "285 triangles, 18.3 x 19.8 x 16.3 cm, z 1.33-1.528 m",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01, Scapula_L, Shoulder_L; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 611,
+    "centroid_cm": [
+     0,
+     140,
+     11
+    ]
+   },
+   "name": "small drawstring bow at the chemise neckline, centre front",
+   "type": "bow",
+   "also": [
+    "cord",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "two loops and two hanging tails"
+    },
+    {
+     "type": "knot",
+     "note": "knot wrap at the centre"
+    }
+   ],
+   "construction": {
+    "held_by": "on the neckline of the chemise #07 (zone 'upper back' is wrong: it sits at the front neckline, from the context picture)",
+    "edges": "round cord tubes, thickness share 1.0 (measured)",
+    "ends": "two tails with aglets",
+    "closure": null,
+    "modelled": "loops, knot and tails as tubes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "611 triangles for a small bow: cord is full round geometry.",
+   "reference_value": 3,
+   "technique": [
+    "611 triangles, 5.4 x 3.8 x 1.4 cm, z 1.375-1.413 m",
+    "bones Chest_M; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 321,
+    "centroid_cm": [
+     0,
+     140,
+     -8
+    ]
+   },
+   "name": "chemise front cut away to a yoke above the corset",
+   "type": "panel",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "gathered neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulders, tucked under the corset top",
+    "edges": "open sheet, thickness share 0.05",
+    "ends": null,
+    "closure": null,
+    "modelled": "yoke only",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Pair of #03; median 4 mm off the skin where the corset covers it.",
+   "reference_value": 3,
+   "technique": [
+    "321 triangles, 32.4 x 22.1 x 18.9 cm, z 1.313-1.534 m",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 374,
+    "centroid_cm": [
+     -1,
+     136,
+     -16
+    ]
+   },
+   "name": "corset lacing bow, first loop and tail, top of the front lacing",
+   "type": "bow",
+   "also": [
+    "lacing",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "loop with a hanging tail"
+    },
+    {
+     "type": "knot",
+     "note": "knot wrap shared with #09"
+    }
+   ],
+   "construction": {
+    "held_by": "at the top eyelets of the corset lacing",
+    "edges": "cord tube, thickness share 0.98",
+    "ends": "tail with an aglet hanging free",
+    "closure": null,
+    "modelled": "loop and tail",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "374 triangles, 8.0 x 5.3 x 1.4 cm, z 1.329-1.382 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 354,
+    "centroid_cm": [
+     1,
+     136,
+     -16
+    ]
+   },
+   "name": "corset lacing bow, second loop and tail",
+   "type": "bow",
+   "also": [
+    "lacing",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "loop with a tail"
+    },
+    {
+     "type": "knot",
+     "note": "knot wrap"
+    }
+   ],
+   "construction": {
+    "held_by": "top of the corset lacing",
+    "edges": "open sheet, thickness share 0.978 (measured)",
+    "ends": "tail hangs down the lacing",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "With #08 the full bow.",
+   "reference_value": 2,
+   "technique": [
+    "354 triangles, 8.1 x 6.2 x 1.3 cm, z 1.321-1.383 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 84,
+    "centroid_cm": [
+     -2,
+     136,
+     -16
+    ]
+   },
+   "name": "lacing span under the bow, top",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "horizontal top span"
+    }
+   ],
+   "construction": {
+    "held_by": "top eyelets",
+    "edges": "open sheet, thickness share 0.544 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "84 triangles, 7.5 x 2.4 x 1.2 cm, z 1.345-1.37 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 286,
+    "centroid_cm": [
+     30,
+     136,
+     4
+    ]
+   },
+   "name": "sleeve frill below the gathered band, her right",
+   "type": "ruffle",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "flared frill hanging from the puff's band"
+    }
+   ],
+   "construction": {
+    "held_by": "hem of puff #03, Shoulder_R_Twist_02 (measured)",
+    "edges": "open sheet, thickness share 0.394 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flare and elastic band",
+    "in_normal_map": "gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#05.",
+   "reference_value": 2,
+   "technique": [
+    "286 triangles, 9.8 x 11.6 x 11.8 cm, z 1.295-1.412 m",
+    "bones Shoulder_R_Twist_02, Shoulder_R; max 3 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     1,
+     136,
+     -16
+    ]
+   },
+   "name": "lacing span under the bow, second",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "span"
+    }
+   ],
+   "construction": {
+    "held_by": "top eyelets",
+    "edges": "open sheet, thickness share 0.567 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 7.8 x 2.7 x 2.0 cm, z 1.343-1.37 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 3511,
+    "centroid_cm": [
+     0,
+     135,
+     -2
+    ]
+   },
+   "name": "laced overbust corset with shoulder straps, front-laced, boning lines and a busk-like centre panel",
+   "type": "corset",
+   "also": [
+    "lacing",
+    "strap",
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "corset",
+     "note": "panelled body, boning in the normal map"
+    },
+    {
+     "type": "strap",
+     "note": "wide shoulder straps"
+    },
+    {
+     "type": "eyelet",
+     "note": "eyelets along the front edges, painted"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Spine1/Spine2 (measured), straps over the shoulders",
+    "edges": "open sheet, thickness share 0.514 (measured)",
+    "ends": null,
+    "closure": "front lacing spans #15-#24 and bow #08/#09; gap between the edges",
+    "modelled": "corset shell, straps, front edges",
+    "in_normal_map": "boning channels, panel seams, eyelets",
+    "in_colour_only": null
+   },
+   "notes": "Boning is drawn, not modelled; no separate busk: the front is laced, so there is no busk.",
+   "reference_value": 3,
+   "technique": [
+    "3,511 triangles, 26.9 x 42.3 x 28.3 cm, z 1.117-1.54 m",
+    "bones Chest_M, Spine1_M, Spine2_M, Scapula_L; max 4 influences",
+    "group of 2 intertwined components",
+    "thickness share 0.51"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 286,
+    "centroid_cm": [
+     -32,
+     135,
+     5
+    ]
+   },
+   "name": "sleeve frill, her left",
+   "type": "ruffle",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "flared frill"
+    }
+   ],
+   "construction": {
+    "held_by": "hem of puff #04",
+    "edges": "open sheet, thickness share 0.36 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#06.",
+   "reference_value": 1,
+   "technique": [
+    "286 triangles, 10.1 x 11.0 x 11.7 cm, z 1.29-1.401 m",
+    "bones Shoulder_L, Shoulder_L_Twist_02; max 3 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 153,
+    "centroid_cm": [
+     0,
+     133,
+     -15
+    ]
+   },
+   "name": "corset front lacing span, upper cross",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.486 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "153 triangles, 8.0 x 2.5 x 2.0 cm, z 1.321-1.346 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     131,
+     -14
+    ]
+   },
+   "name": "corset front lacing span, second cross (two strands)",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.422 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 7.2 x 3.0 x 1.8 cm, z 1.292-1.322 m",
+    "bones Chest_M, Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 85,
+    "centroid_cm": [
+     1,
+     128,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, third, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.603 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "85 triangles, 4.1 x 2.9 x 1.0 cm, z 1.265-1.294 m",
+    "bones Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 79,
+    "centroid_cm": [
+     -1,
+     128,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, third, other strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.5 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "79 triangles, 4.6 x 3.0 x 1.0 cm, z 1.264-1.294 m",
+    "bones Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 69,
+    "centroid_cm": [
+     1,
+     125,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, fourth, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.583 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "69 triangles, 3.6 x 2.9 x 0.9 cm, z 1.237-1.266 m",
+    "bones Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     -1,
+     125,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, fourth, other strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.812 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 3.5 x 2.9 x 0.7 cm, z 1.237-1.266 m",
+    "bones Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     1,
+     122,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, fifth, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.491 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 3.3 x 3.0 x 0.4 cm, z 1.207-1.237 m",
+    "bones Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     -1,
+     122,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, fifth, other strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.6 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 3.2 x 3.1 x 1.1 cm, z 1.206-1.237 m",
+    "bones Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     0,
+     119,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, sixth cross (two strands)",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.536 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 4.2 x 2.8 x 1.2 cm, z 1.179-1.207 m",
+    "bones Spine1_M, Spine2_M; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_A_Shirt_Mesh",
+    "triangles": 147,
+    "centroid_cm": [
+     0,
+     116,
+     -13
+    ]
+   },
+   "name": "corset front lacing span, lowest cross (two strands)",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing of the front lacing, a separate flat-backed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset front #13, Chest_M/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.624 (measured)",
+    "ends": "ends run under the corset edges at the eyelets",
+    "closure": null,
+    "modelled": "cord span",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of the 10 spans #15-#24 (69-153 triangles); the X crossings are separate pieces laid over each other.",
+   "reference_value": 1,
+   "technique": [
+    "147 triangles, 5.4 x 3.2 x 1.1 cm, z 1.148-1.18 m",
+    "bones Spine1_M; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_A_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     114,
+     -3
+    ]
+   },
+   "name": "chemise hem frill showing below the corset",
+   "type": "ruffle",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "short frilled peplum below the corset edge"
+    }
+   ],
+   "construction": {
+    "held_by": "separate band starting under the corset bottom edge",
+    "edges": "open sheet, thickness share 0.602 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "The shirt's midriff is deleted; only the hem frill is kept below the corset.",
+   "reference_value": 2,
+   "technique": [
+    "344 triangles, 31.5 x 11.1 x 23.6 cm, z 1.089-1.2 m",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.6"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

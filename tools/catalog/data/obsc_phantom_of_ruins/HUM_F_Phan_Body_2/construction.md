@@ -1,0 +1,1 @@
+Outfit v.2 (measured): the v.1 parts without mesh 5, so no tunic front/back and no lace sleeves. Left: shoulder strip, bust shell, back pad, mini skirt (2,840 triangles) and the side lacing (16,056). See HUM_F_Phan_Body/construction.md; the bank calls both visuals HUM_F_Phan_Body.

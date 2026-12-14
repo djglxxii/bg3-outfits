@@ -1,0 +1,464 @@
+{
+ "visual": "NMARE_HUM_F_Nurse_A_Corset",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#01",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 413,
+    "centroid_cm": [
+     0,
+     159,
+     0
+    ]
+   },
+   "name": "inner stand collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "413 triangles, 12.5 x 10.9 x 11.7 cm, off skin median 39.17 mm",
+    "bones Chest_M, Neck_M; max 3 influences",
+    "thickness share 0.856, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#02",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 366,
+    "centroid_cm": [
+     0,
+     157,
+     -1
+    ]
+   },
+   "name": "stand collar with a button",
+   "type": "collar",
+   "also": [
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "366 triangles, 13.0 x 8.1 x 14.1 cm, off skin median 30.77 mm",
+    "bones Chest_M, Neck_M; max 3 influences",
+    "thickness share 0.896, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#03",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 494,
+    "centroid_cm": [
+     1,
+     156,
+     -1
+    ]
+   },
+   "name": "thin cord tie round the neck",
+   "type": "cord",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "494 triangles, 13.5 x 6.4 x 14.5 cm, off skin median 28.77 mm",
+    "bones Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.992, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#04",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 1724,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "wide collar with pointed lapels",
+   "type": "collar",
+   "also": [
+    "lapel",
+    "capelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1724 triangles, 37.7 x 20.6 x 29.1 cm, off skin median 25.1 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.654, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#05",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 308,
+    "centroid_cm": [
+     -2,
+     154,
+     -6
+    ]
+   },
+   "name": "cord bow loop with knot, her left",
+   "type": "bow",
+   "also": [
+    "knot",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "308 triangles, 7.2 x 2.5 x 1.3 cm, off skin median 30.36 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#06",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     -3,
+     151,
+     -8
+    ]
+   },
+   "name": "cord tie end, her left",
+   "type": "cord",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 7.3 x 6.1 x 4.1 cm, off skin median 31.81 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.938, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#07",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     5,
+     150,
+     -8
+    ]
+   },
+   "name": "cord tie end, her right",
+   "type": "cord",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 8.4 x 8.4 x 5.4 cm, off skin median 32.11 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.938, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#08",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 1072,
+    "centroid_cm": [
+     3,
+     147,
+     -9
+    ]
+   },
+   "name": "ruffle strip down the front, her right",
+   "type": "ruffle",
+   "also": [
+    "frill"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1072 triangles, 6.1 x 12.0 x 8.8 cm, off skin median 21.35 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.911, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#09",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 1028,
+    "centroid_cm": [
+     -3,
+     147,
+     -10
+    ]
+   },
+   "name": "ruffle strip down the front, her left",
+   "type": "ruffle",
+   "also": [
+    "frill"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1028 triangles, 5.1 x 12.0 x 9.9 cm, off skin median 21.21 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.909, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#10",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 3308,
+    "centroid_cm": [
+     0,
+     147,
+     1
+    ]
+   },
+   "name": "ruffle strip round the collar",
+   "type": "ruffle",
+   "also": [
+    "frill"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3308 triangles, 42.1 x 13.3 x 30.7 cm, off skin median 22.7 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.86, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#11",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 1766,
+    "centroid_cm": [
+     -1,
+     140,
+     0
+    ]
+   },
+   "name": "wide bands under the bust, pair",
+   "type": "band",
+   "also": [
+    "underbust"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1766 triangles, 27.0 x 26.9 x 26.5 cm, off skin median 10.56 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.76, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#12",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 488,
+    "centroid_cm": [
+     0,
+     139,
+     -10
+    ]
+   },
+   "name": "front-laced corset",
+   "type": "corset",
+   "also": [
+    "bodice"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "boning and eyelets",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "488 triangles, 29.9 x 31.9 x 15.3 cm, off skin median 5.69 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.963, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Corset#13",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Corset_Mesh",
+    "triangles": 9492,
+    "centroid_cm": [
+     0,
+     139,
+     -11
+    ]
+   },
+   "name": "lacing crosses down the front, 24",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "cross"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "9492 triangles, 2.7 x 27.8 x 9.1 cm, off skin median 9.2 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 1.0, open sheet, 24 repeats"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

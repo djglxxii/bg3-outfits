@@ -1,0 +1,580 @@
+{
+ "visual": "HUM_F_ARM_RibbonRequiem",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2508,
+    "centroid_cm": [
+     -26,
+     144,
+     5
+    ]
+   },
+   "name": "knotted tie on the upper-arm band, her left: a squashed pillow knot with two short tails",
+   "type": "knot",
+   "also": [
+    "ribbon",
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "one rounded cushion-shaped lump about 3 x 2 cm, closed and puffy, folds pinched at its corners; the two tails come out of its underside in the same mesh piece, no wrap-round turn modelled"
+    },
+    {
+     "type": "ribbon",
+     "note": "two tails 4-5 cm long hanging down the outer arm, the front one wider and splayed, both cut on a slant; flat strips with thin rolled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the upper-arm double band #02 (touches #02, measured); skinned to Shoulder_L_Twist_01 (1,031) and _02 (239), max 4 influences (measured)",
+    "edges": "open sheet (24 boundary edges) but thickness share 0.905 (measured): the knot is a closed puff, the tails read as thin two-sided strips",
+    "ends": "tails start under the knot and end in slanted cut ends lying on the band and the arm; nothing tucks in",
+    "closure": "decorative: the band below is a closed ring, the knot does not tie it",
+    "modelled": "knot lump, both tails with slight twist",
+    "in_normal_map": "knit weave, small creases on the knot and tails",
+    "in_colour_only": "greyed off-white cloth; no dye split"
+   },
+   "notes": "The measured zone 'upper arm' is right here: the locator puts the knot on the outer upper arm, on band #02, not at the hip. Body-side label 'her left' agrees with the _L bones (labels corrected by the 2026-12-11 mirror fix). A real knot would show the band passing through it; here the lump just sits on a closed ring.",
+   "reference_value": 3,
+   "technique": [
+    "2,508 triangles for knot and tails, 6 x 4 x 5 cm overall (measured)",
+    "knot built as a pillow (a short closed tube pinched at both ends) with the tails welded under it, not as a ribbon passed through a loop",
+    "off skin median 8.5 mm, p90 15 mm (measured): the knot stands proud of the band, the tails lie on it",
+    "skinned to the two upper-arm twist bones only; no cloth"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#02",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2952,
+    "centroid_cm": [
+     -26,
+     139,
+     5
+    ]
+   },
+   "name": "double-turn bandage band round the upper arm, her left, base of the tie #01",
+   "type": "wrap",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "two turns of strip, the upper turn level, the lower one slanting down the arm and crossing under it at the outer side"
+    },
+    {
+     "type": "armband",
+     "note": "worn just below the shoulder"
+    }
+   ],
+   "construction": {
+    "held_by": "closed rings round the upper arm; skinned to Shoulder_L_Twist_01 (750), _02 (567), Shoulder_L (159), max 4 (measured)",
+    "edges": "closed shell, no boundary edges, thickness share 0.864 (measured): the strip has a front and back face and turned edges",
+    "ends": "no free end: both turns are closed loops",
+    "closure": "none; would pull on over the hand",
+    "modelled": "two turns, the step where the lower turn passes under the upper",
+    "in_normal_map": "fine wrinkles across the band, knit weave",
+    "in_colour_only": "none"
+   },
+   "notes": "Measured zone 'upper arm' is correct (the brief's hip reading does not fit the locator or bones). Two closed loops stand in for one strip wound twice.",
+   "reference_value": 2,
+   "technique": [
+    "2,952 triangles, 17 x 12 x 11 cm (measured)",
+    "off skin median 5.2 mm, p10 2.5 (measured)",
+    "inner face shows lumpy relief in the normal map (visible from inside)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#03",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2136,
+    "centroid_cm": [
+     -28,
+     137,
+     4
+    ]
+   },
+   "name": "single bandage band round the upper arm below the double band, her left",
+   "type": "armband",
+   "also": [
+    "wrap"
+   ],
+   "features": [
+    {
+     "type": "armband",
+     "note": "one straight closed ring about 4 cm wide"
+    }
+   ],
+   "construction": {
+    "held_by": "closed ring round the upper arm; Shoulder_L_Twist_02 (865), _01 (124), Shoulder_L (79), max 4 (measured)",
+    "edges": "closed shell, thickness share 0.912 (measured)",
+    "ends": "none, a closed ring",
+    "closure": "none",
+    "modelled": "ring with slight crumple",
+    "in_normal_map": "horizontal creases and weave",
+    "in_colour_only": "none"
+   },
+   "notes": "Measured zone correct: on the upper arm under #02. Only this arm has the tie #01 and the upper-arm bands.",
+   "reference_value": 1,
+   "technique": [
+    "2,136 triangles, 4 x 12 x 10 cm (measured)",
+    "off skin median 4.6 mm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#04",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 13398,
+    "centroid_cm": [
+     0,
+     134,
+     -7
+    ]
+   },
+   "name": "bandage bandeau: strapless chest band with wound layers",
+   "type": "top",
+   "also": [
+    "wrap",
+    "bodice",
+    "bandeau"
+   ],
+   "features": [
+    {
+     "type": "bandeau",
+     "note": "strapless band 12 cm deep, cupped over the bust, straight across the back"
+    },
+    {
+     "type": "wrap",
+     "note": "two or three modelled strip edges step across the lower front, slanting from the side; the top cups are one smooth shell"
+    }
+   ],
+   "construction": {
+    "held_by": "tight round the chest; Chest_M 6,320, Spine2_M 344, Scapula 56/41 vertices, max 4 (measured)",
+    "edges": "open sheet with 126 boundary edges (the step edges and top/bottom), thickness share 0.945 (measured): a thick band",
+    "ends": "strip ends at the lower front side stop in the band; no tail",
+    "closure": "none modelled; no back fastening",
+    "modelled": "cups and the lower layered strip edges as real steps",
+    "in_normal_map": "knit weave, creases under the bust and along the turns",
+    "in_colour_only": "off-white; slight pink-beige over the bust"
+   },
+   "notes": "Layered in part: the upper cups are one shell, the lower turns real offset edges. No strap; held up by the body like a tube top.",
+   "reference_value": 3,
+   "technique": [
+    "13,398 triangles, 27 x 12 x 26 cm (measured)",
+    "off skin median 5.1 mm, p10 1.4, p90 12.7 (measured)",
+    "layer edges modelled only on the lower front; the rest one shell with weave in the normal map"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#05",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 11352,
+    "centroid_cm": [
+     47,
+     126,
+     2
+    ]
+   },
+   "name": "criss-cross bandage wrap on the forearm, elbow to wrist, her right",
+   "type": "wrap",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "strips spiral both ways round the forearm, crossing into open diamonds; a wider turn ring at the top below the elbow"
+    }
+   ],
+   "construction": {
+    "held_by": "spirals round the forearm; Elbow_R 2,066, Elbow_Twist_R 1,845, Shoulder_R 1,101, Wrist_R 696, max 4 (measured)",
+    "edges": "open sheet, 64 boundary edges, thickness share 0.827 (measured): two-faced strips with turned edges",
+    "ends": "lower ends run into the hand wrap #08 (touches); upper end is a closed ring",
+    "closure": "none",
+    "modelled": "crossing strips with real layering at the crossings",
+    "in_normal_map": "weave, creases along each strip",
+    "in_colour_only": "none"
+   },
+   "notes": "From the pictures it reads as two opposite spirals in one piece rather than one continuous ribbon; #06 adds a third strip. p10 near 0 mm means the under-strips lie on or barely in the skin.",
+   "reference_value": 3,
+   "technique": [
+    "11,352 triangles, 31 x 21 x 14 cm (measured)",
+    "off skin median 2.8 mm, p10 0.1, p90 6.0 (measured): the lower strip at a crossing is on the skin, the upper about 3-6 mm off",
+    "skinned across the elbow to Shoulder_R, Elbow_R and Elbow_Twist_R with up to 4 influences"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#06",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2328,
+    "centroid_cm": [
+     49,
+     125,
+     1
+    ]
+   },
+   "name": "loose single bandage strip spiralling down the forearm under the criss-cross wrap, her right",
+   "type": "wrap",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "one strip with pointed cut ends, a half-turn round the forearm, slightly crumpled"
+    }
+   ],
+   "construction": {
+    "held_by": "lies under #05, touching #05 and #08; Elbow_R 538, Elbow_Twist_R 350, Wrist_R 244, max 4 (measured)",
+    "edges": "open sheet, 24 boundary edges, thickness share 0.849 (measured)",
+    "ends": "both ends tapered to points and cut off; they show between the wrap's diamonds",
+    "closure": "none",
+    "modelled": "crumpled strip",
+    "in_normal_map": "weave, small creases",
+    "in_colour_only": "none"
+   },
+   "notes": "A strip ending in nothing at both ends; reads as an underlayer filling the diamonds.",
+   "reference_value": 1,
+   "technique": [
+    "2,328 triangles, 24 x 16 x 12 cm (measured)",
+    "off skin median 2.5 mm (measured): under #05's 2.8"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#07",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 19800,
+    "centroid_cm": [
+     -52,
+     123,
+     0
+    ]
+   },
+   "name": "criss-cross bandage wrap on the forearm, elbow to wrist, with a wrist band, her left",
+   "type": "wrap",
+   "also": [
+    "ribbon",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "strips crossing both ways in diamonds, a crumpled underlayer between them, closed band at the elbow"
+    },
+    {
+     "type": "cuff",
+     "note": "several stacked turns at the wrist, running onto the back of the hand"
+    }
+   ],
+   "construction": {
+    "held_by": "round the forearm; Wrist_L 3,261, Elbow_L 2,608, Elbow_Twist_L 2,223, PinkyFinger0_L 888, Shoulder_L 799, max 4 (measured)",
+    "edges": "open sheet, 112 boundary edges, thickness share 0.851 (measured)",
+    "ends": "wrist turns finish on the hand; under-strip ends hidden under the crossings",
+    "closure": "none",
+    "modelled": "crossing strips, stacked wrist turns, crumpled underlayer",
+    "in_normal_map": "weave and creases",
+    "in_colour_only": "none"
+   },
+   "notes": "Same design as #05+#06+#08 on the other arm, but merged into one part; the hand wrap here is shorter.",
+   "reference_value": 3,
+   "technique": [
+    "19,800 triangles, 32 x 22 x 18 cm (measured): this side's wrap, underlayer and wrist turns in one part",
+    "off skin median 2.6 mm, p10 -0.1 (measured): some under-strip vertices sit just inside the skin",
+    "wrist turns weighted to finger bones (PinkyFinger0, RingFinger0, ThumbFinger2) so they follow the hand"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#08",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 6120,
+    "centroid_cm": [
+     61,
+     117,
+     -4
+    ]
+   },
+   "name": "hand wrap: bandage turns round the palm and between thumb and fingers, her right",
+   "type": "wrap",
+   "also": [
+    "glove"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "three stacked turns round the knuckles, a strip running up between thumb and index to a pointed end"
+    }
+   ],
+   "construction": {
+    "held_by": "round the hand; Wrist_R 2,056, PinkyFinger0_R 690, ThumbFinger2_R 125, RingFinger0_R 105, max 4 (measured)",
+    "edges": "open sheet, 24 boundary edges, thickness share 0.897 (measured); turns are separate offset layers",
+    "ends": "one pointed end rises past the thumb; the other runs into the forearm wrap",
+    "closure": "none",
+    "modelled": "stacked turns with visible step edges, the thumb strip",
+    "in_normal_map": "weave, creases",
+    "in_colour_only": "none"
+   },
+   "notes": "Measured zone 'hand' is right.",
+   "reference_value": 2,
+   "technique": [
+    "6,120 triangles, 9 x 7 x 9 cm (measured)",
+    "off skin median 2.7 mm, p10 -0.6 (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#09",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 4296,
+    "centroid_cm": [
+     -1,
+     108,
+     0
+    ]
+   },
+   "name": "upper hip wrap band, slanting low at the back",
+   "type": "wrap",
+   "also": [
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "one closed bandage turn round the hips, dipping at the back"
+    }
+   ],
+   "construction": {
+    "held_by": "closed ring round the hips over the briefs; Root_M 1,898, Hip_L_Twist_01 250, max 4 (measured)",
+    "edges": "closed shell, thickness share 0.888 (measured)",
+    "ends": "none, closed",
+    "closure": "none",
+    "modelled": "band with slight twist",
+    "in_normal_map": "creases, weave",
+    "in_colour_only": "none"
+   },
+   "notes": "With #10 forms the hip wrap: two separate closed bands crossing each other at the sides, not one strip wound twice.",
+   "reference_value": 2,
+   "technique": [
+    "4,296 triangles, 34 x 11 x 24 cm (measured)",
+    "off skin median 6.5 mm (measured): it sits on #10, 1.3 mm further out"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#10",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 5892,
+    "centroid_cm": [
+     0,
+     107,
+     0
+    ]
+   },
+   "name": "lower hip wrap band, under the upper band",
+   "type": "wrap",
+   "also": [
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "one closed bandage turn, crossing #09 at the sides"
+    }
+   ],
+   "construction": {
+    "held_by": "closed ring round the hips; Root_M 2,871, Hip_R_Twist_01 75, max 4 (measured)",
+    "edges": "closed shell, thickness share 0.923 (measured)",
+    "ends": "none",
+    "closure": "none",
+    "modelled": "band",
+    "in_normal_map": "weave, creases",
+    "in_colour_only": "none"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "5,892 triangles, 34 x 9 x 23 cm (measured)",
+    "off skin median 5.2 mm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#11",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 4248,
+    "centroid_cm": [
+     0,
+     100,
+     4
+    ]
+   },
+   "name": "bandage-cloth briefs, high cut, under the hip wrap",
+   "type": "briefs",
+   "also": null,
+   "features": [
+    {
+     "type": "briefs",
+     "note": "triangular front and back panels, high-cut legs, top edge hidden under the hip bands"
+    }
+   ],
+   "construction": {
+    "held_by": "tight on the hips; Root_M 1,766, Hip_L/R_Twist_01 211/195, max 4 (measured); top edge tucked under #09/#10",
+    "edges": "open sheet, 96 boundary edges, thickness share 0.907 (measured)",
+    "ends": "top edge ends under the hip bands; leg edges plain",
+    "closure": "none",
+    "modelled": "panel shape only",
+    "in_normal_map": "weave, centre seam line, small creases",
+    "in_colour_only": "none"
+   },
+   "notes": "Briefs are smooth cloth, not wound strips.",
+   "reference_value": 2,
+   "technique": [
+    "4,248 triangles, 20 x 14 x 24 cm (measured)",
+    "off skin median 3.7 mm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#12",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 37128,
+    "centroid_cm": [
+     10,
+     60,
+     2
+    ]
+   },
+   "name": "long criss-cross bandage wrap from upper thigh to ankle, her right",
+   "type": "wrap",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "strips crossing both ways in diamonds from upper thigh down past the knee to the ankle, a crumpled underlayer at the knee, a closed turn at the ankle"
+    }
+   ],
+   "construction": {
+    "held_by": "round the leg; Knee_R 7,858, Hip_R_Twist_01 6,569, Hip_R_Twist_02 2,544, Hip_R 1,637, max 4 (measured)",
+    "edges": "open sheet, 88 boundary edges, thickness share 0.871 (measured)",
+    "ends": "top turn closes round the thigh, ankle turn closed; inner strip ends hidden under the crossings",
+    "closure": "none",
+    "modelled": "crossing strips, underlayer, modelled crumple at the knee",
+    "in_normal_map": "weave and creases",
+    "in_colour_only": "none"
+   },
+   "notes": "Measured zone 'thigh' covers only the top; it runs thigh to ankle. Its lower part is #13's partner. The other leg has only the shin wrap #14.",
+   "reference_value": 3,
+   "technique": [
+    "37,128 triangles, 18 x 82 x 22 cm (measured): the densest part, 28% of the mesh",
+    "off skin median 2.9 mm, p90 5.6 (measured)",
+    "no ankle bone in the weights: everything below the knee follows Knee_R"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#13",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2892,
+    "centroid_cm": [
+     10,
+     32,
+     7
+    ]
+   },
+   "name": "single strip spiralling round the shin under the long leg wrap, her right",
+   "type": "wrap",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "one strip, about one and a half turns, square-cut ends"
+    }
+   ],
+   "construction": {
+    "held_by": "under #12 (touches; hangs_from #12, measured); skinned only to Knee_R, 1 influence (measured)",
+    "edges": "open sheet, 16 boundary edges, thickness share 0.869 (measured)",
+    "ends": "square-cut ends showing in the diamonds; nothing tucks",
+    "closure": "none",
+    "modelled": "strip",
+    "in_normal_map": "weave",
+    "in_colour_only": "none"
+   },
+   "notes": "Fills the diamonds of #12 below the knee, as #06 does on the arm.",
+   "reference_value": 1,
+   "technique": [
+    "2,892 triangles, 12 x 34 x 12 cm (measured)",
+    "off skin median 2.1 mm (measured), under #12",
+    "rigid to the knee bone: will not bend at the ankle"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem#14",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 16716,
+    "centroid_cm": [
+     -10,
+     30,
+     6
+    ]
+   },
+   "name": "criss-cross bandage wrap on the shin, below knee to ankle, her left",
+   "type": "wrap",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "wide strips crossing in large diamonds, closed turns at top and ankle, underlayer in the gaps"
+    }
+   ],
+   "construction": {
+    "held_by": "round the shin; skinned only to Knee_L, 1 influence (measured)",
+    "edges": "open sheet, 52 boundary edges, thickness share 0.878 (measured)",
+    "ends": "top and ankle turns closed; inner ends hidden",
+    "closure": "none",
+    "modelled": "crossing strips with real overlap",
+    "in_normal_map": "weave, creases",
+    "in_colour_only": "none"
+   },
+   "notes": "Measured zone right. This leg has no thigh wrap.",
+   "reference_value": 2,
+   "technique": [
+    "16,716 triangles, 12 x 39 x 13 cm (measured)",
+    "off skin median 3.2 mm, p90 6.6 (measured)",
+    "one bone, one influence: cheap skinning that holds because the shin does not bend"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

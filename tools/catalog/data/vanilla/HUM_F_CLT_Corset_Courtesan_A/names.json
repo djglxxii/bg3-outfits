@@ -1,0 +1,478 @@
+{
+  "visual": "HUM_F_CLT_Corset_Courtesan_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 108,
+        "centroid_cm": [
+          0,
+          135,
+          -14
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "108 triangles, 4.0 x 0.7 x 0.5 cm, Chest_M 70; off-skin median 7.67 mm, thickness share 0.857"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 108,
+        "centroid_cm": [
+          0,
+          134,
+          -14
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "108 triangles, 3.8 x 1.8 x 0.8 cm, Chest_M 70; off-skin median 8.55 mm, thickness share 0.871"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 36,
+        "centroid_cm": [
+          0,
+          133,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "36 triangles, 3.9 x 1.7 x 0.5 cm, Chest_M 28; off-skin median 1.23 mm, thickness share 0.75"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 108,
+        "centroid_cm": [
+          0,
+          132,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "108 triangles, 4.2 x 2.1 x 0.7 cm, Chest_M 70; off-skin median 2.45 mm, thickness share 0.886"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 36,
+        "centroid_cm": [
+          0,
+          130,
+          -12
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "36 triangles, 3.5 x 1.8 x 0.7 cm, Spine2_M 21, Chest_M 7; off-skin median -4.16 mm, thickness share 0.75"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 108,
+        "centroid_cm": [
+          0,
+          129,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "108 triangles, 4.0 x 2.2 x 0.8 cm, Spine2_M 70; off-skin median -0.99 mm, thickness share 0.886"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 876,
+        "centroid_cm": [
+          0,
+          128,
+          -6
+        ]
+      },
+      "name": "overbust corset with sweetheart cups, stitched boning and an open laced front",
+      "type": "corset",
+      "also": [
+        "bodice",
+        "seam",
+        "eyelet",
+        "lacing"
+      ],
+      "features": [
+        {
+          "type": "corset",
+          "note": "overbust, two front halves with a gap, hem dipping to a point at centre front"
+        },
+        {
+          "type": "seam",
+          "note": "cup seams and double-stitched boning channels in the normal map"
+        },
+        {
+          "type": "eyelet",
+          "note": "eyelets on both front edges in the normal map, not modelled"
+        },
+        {
+          "type": "strap",
+          "note": "a thin curved strap rises from the outer top of each cup; where it ends is out of frame"
+        }
+      ],
+      "construction": {
+        "held_by": "skin tight, Chest_M 244, Spine1_M 176, Spine2_M 73; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "top edge of the cups a modelled lip; hem and front edges plain cut on a shell partly doubled (thickness share 0.383)",
+        "ends": null,
+        "closure": "front lacing over the gap (#01-#12)",
+        "modelled": "cups, gap, shaping, cup top lip",
+        "in_normal_map": "boning stitches, cup seams, eyelets, leather grain",
+        "in_colour_only": null
+      },
+      "notes": "876 triangles for the whole shell: a cheap example. The 'hooked tips' first noted are thin straps leaving the cups.",
+      "reference_value": 3,
+      "technique": [
+        "876 triangles, 28.5 x 29.1 x 25.6 cm; off-skin median 5.86 mm, thickness share 0.383",
+        "A low shell carries all boning and eyelets in the normal map; only the cup top edge gets a modelled lip"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#08",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 120,
+        "centroid_cm": [
+          0,
+          126,
+          -13
+        ]
+      },
+      "name": "lacing cord crossings, front, two runs in one shell",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "120 triangles, 3.7 x 3.5 x 0.9 cm, Spine2_M 84; off-skin median 1.95 mm, thickness share 0.833"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#09",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 120,
+        "centroid_cm": [
+          0,
+          123,
+          -13
+        ]
+      },
+      "name": "lacing cord crossings, front, two runs in one shell",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "120 triangles, 3.5 x 3.2 x 0.9 cm, Spine2_M 84; off-skin median 5.42 mm, thickness share 0.75"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#10",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 120,
+        "centroid_cm": [
+          0,
+          120,
+          -12
+        ]
+      },
+      "name": "lacing cord crossings, front, two runs in one shell",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "120 triangles, 3.9 x 3.0 x 1.0 cm, Spine1_M 61, Spine2_M 23; off-skin median 6.69 mm, thickness share 0.69"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#11",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 120,
+        "centroid_cm": [
+          0,
+          117,
+          -13
+        ]
+      },
+      "name": "lacing cord crossings, front, two runs in one shell",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "120 triangles, 4.2 x 2.9 x 1.1 cm, Spine1_M 84; off-skin median 10.61 mm, thickness share 0.798"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_Courtesan_A#12",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_Courtesan_A_Mesh",
+        "triangles": 120,
+        "centroid_cm": [
+          0,
+          115,
+          -13
+        ]
+      },
+      "name": "lacing at the bottom: one crossing and the straight start bar",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "flattened cord with a quilted weave in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the front opening; ends tuck into the two front edges",
+        "edges": "flattened tube, ends rounded",
+        "ends": "buried in the bodice edges",
+        "closure": null,
+        "modelled": "cord",
+        "in_normal_map": "weave",
+        "in_colour_only": null
+      },
+      "notes": "Part of the front lacing; each crossing a separate shell.",
+      "reference_value": 1,
+      "technique": [
+        "120 triangles, 4.8 x 1.6 x 0.9 cm, Spine1_M 84; off-skin median 11.12 mm, thickness share 0.857"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

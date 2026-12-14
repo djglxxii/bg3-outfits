@@ -1,0 +1,164 @@
+{
+ "visual": "HUM_F_CLT_Blacksmith_Pouch",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Blacksmith_Pouch#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Pouch_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     -12,
+     117,
+     2
+    ]
+   },
+   "name": "whip-stitched hanging loop on the back of the pouch, first of two",
+   "type": "belt loop",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "seam",
+     "note": "whip-stitched edges in the normal map"
+    },
+    {
+     "type": "belt loop",
+     "note": "rises from the pouch back, top folds over the belt"
+    }
+   ],
+   "construction": {
+    "held_by": "from the pouch back up over the work belt, Root_M",
+    "edges": "closed strap (0.17)",
+    "ends": "pointed lower end on the pouch back; top folded over the belt",
+    "closure": "none",
+    "modelled": "strap and the fold over the belt",
+    "in_normal_map": "whip stitching",
+    "in_colour_only": "leather"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "224 triangles, 8 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Pouch#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Pouch_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     -8,
+     117,
+     5
+    ]
+   },
+   "name": "whip-stitched hanging loop on the back of the pouch, second of two",
+   "type": "belt loop",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "seam",
+     "note": "whip-stitched edges"
+    }
+   ],
+   "construction": {
+    "held_by": "from the pouch back up over the work belt, Root_M",
+    "edges": "closed strap (0.19)",
+    "ends": "top folded over the belt",
+    "closure": "none",
+    "modelled": "strap",
+    "in_normal_map": "stitching",
+    "in_colour_only": "leather"
+   },
+   "notes": "Same shape as #01.",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Pouch#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Pouch_Mesh",
+    "triangles": 342,
+    "centroid_cm": [
+     -15,
+     108,
+     8
+    ]
+   },
+   "name": "braided band wrapped round the pouch holding the flap shut",
+   "type": "hair",
+   "also": [
+    "strap",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "closed braided band, 12 cm loop, round the pouch top to bottom over the flap"
+    }
+   ],
+   "construction": {
+    "held_by": "round the pouch body #04, Root_M",
+    "edges": "closed (0.54)",
+    "ends": "closed loop, no ends",
+    "closure": "holds the flap down",
+    "modelled": "flat band loop",
+    "in_normal_map": "the braid",
+    "in_colour_only": "leather secondary"
+   },
+   "notes": "The pouch hangs by loops #01/#02, not by this band.",
+   "reference_value": 2,
+   "technique": [
+    "342 triangles, 12 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Pouch#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Pouch_Mesh",
+    "triangles": 418,
+    "centroid_cm": [
+     -15,
+     108,
+     8
+    ]
+   },
+   "name": "flapped leather belt pouch, back of her left hip",
+   "type": "pouch",
+   "also": [
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "fold-over flap modelled as a stepped layer, no fastener"
+    }
+   ],
+   "construction": {
+    "held_by": "hung on the belt by loops #01/#02, rigid to Root_M (measured)",
+    "edges": "closed body (thin shell, share 0.04), rounded box",
+    "ends": "flap over the front, two-lobed lower edge",
+    "closure": "flap held down by the braided band #03",
+    "modelled": "box, flap step, dents",
+    "in_normal_map": "grain, creases",
+    "in_colour_only": "leather"
+   },
+   "notes": "Term wanted: pouch.",
+   "reference_value": 2,
+   "technique": [
+    "418 triangles, 11.5 cm cube",
+    "single bone, no cloth"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

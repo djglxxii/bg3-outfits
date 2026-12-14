@@ -1,0 +1,39 @@
+{
+ "visual": "HUM_F_ARM_Githyanki_HalfPlate_B_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Gloves_Mesh",
+    "triangles": 1866,
+    "centroid_cm": [
+     0,
+     127,
+     2
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1866 triangles, 122.6 x 20.5 x 16.0 cm, off skin median 12.15 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.03, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

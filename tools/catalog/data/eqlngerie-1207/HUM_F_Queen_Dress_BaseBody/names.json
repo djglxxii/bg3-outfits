@@ -1,0 +1,1566 @@
+{
+ "visual": "HUM_F_Queen_Dress_BaseBody",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#01",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 3108,
+    "centroid_cm": [
+     5,
+     155,
+     2
+    ]
+   },
+   "name": "braided neck cord, her right half: three intertwined round strands from the nape round to the front",
+   "type": "hair",
+   "also": [
+    "necklace",
+    "cord",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "three-strand plait of round tubes, the three strands modelled separately (group intertwined, 1,008 / 1,008 / 1,092 triangles, measured)"
+    },
+    {
+     "type": "necklace",
+     "note": "worn as a collar-height neck cord; the halter neck strap runs just above it"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M with a little Neck_M (1,502 / 70 vertices, measured); lies on the neck base, off skin median 11 mm (measured)",
+    "edges": "closed round tubes (thickness share 1.0, measured)",
+    "ends": "the three strands taper and splay apart at the front end (from the pictures); at the back it meets #02",
+    "closure": "none visible; no clasp at the nape (from the pictures)",
+    "modelled": "every strand as its own tube",
+    "in_normal_map": null,
+    "in_colour_only": "one tan dye, metal-primary channel (measured)"
+   },
+   "technique": [
+    "3,108 triangles for 10 x 8 x 15 cm: about 1,000 per strand",
+    "3 strands, max 3 influences, texel density 4,036/m"
+   ],
+   "notes": "The strands are real intertwined geometry, not a normal-mapped tube. The open front ends sit under the pendant #03.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-neck",
+    "what": "braided neck cord in two halves (#01, #02) carrying the interlace pendant (#03)",
+    "role": "right half of the cord"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#02",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 2808,
+    "centroid_cm": [
+     -5,
+     155,
+     1
+    ]
+   },
+   "name": "braided neck cord, her left half: three intertwined round strands",
+   "type": "hair",
+   "also": [
+    "necklace",
+    "cord",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "three-strand plait, strands modelled separately (936 triangles each on average, measured group of 3)"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M / Neck_M (1,349 / 73, measured); off skin median 11 mm (measured)",
+    "edges": "closed round tubes (thickness share 1.0, measured)",
+    "ends": "strands unravel into loose tips at the front (from the pictures)",
+    "closure": "none visible (from the pictures)",
+    "modelled": "every strand",
+    "in_normal_map": null,
+    "in_colour_only": "tan dye"
+   },
+   "technique": [
+    "2,808 triangles, 8 x 8 x 15 cm, max 3 influences"
+   ],
+   "notes": "Mirror of #01 with 300 fewer triangles.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-neck",
+    "what": "braided neck cord in two halves (#01, #02) carrying the interlace pendant (#03)",
+    "role": "left half of the cord"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#03",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 1872,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "pendant of interlaced cords at the throat: two arcs interlaced into a triangle, bound with a wrap into a hanging twig drop",
+   "type": "pendant",
+   "also": [
+    "necklace",
+    "cord",
+    "wrap"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "drop about 6 cm below the interlace, from the pictures"
+    },
+    {
+     "type": "interlace",
+     "note": "two cords cross and interweave into a Celtic-style triangle; decorative, not tied"
+    },
+    {
+     "type": "wrap",
+     "note": "a few modelled turns bind the cords where they gather into the drop"
+    }
+   ],
+   "construction": {
+    "held_by": "joined to the ends of the neck cord #01 / #02 (touches, measured); skinned to Chest_M only (983 vertices, measured)",
+    "edges": "closed tubes (thickness share 0.99, measured)",
+    "ends": "the drop ends in two split twig tips (from the pictures)",
+    "closure": null,
+    "modelled": "cords, binding wrap and drop",
+    "in_normal_map": "wood-like grain",
+    "in_colour_only": "tan dye"
+   },
+   "technique": [
+    "1,872 triangles, 8 x 10 x 4 cm, 5 intertwined pieces, texel density 5,315/m"
+   ],
+   "notes": "Reads as a carved or wire interlace pendant; the gathering wrap is the detail that makes the cords look joined.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-neck",
+    "what": "braided neck cord in two halves (#01, #02) carrying the interlace pendant (#03)",
+    "role": "pendant"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#04",
+   "match": {
+    "mesh": "Body.Dress.Outer",
+    "triangles": 1662,
+    "centroid_cm": [
+     0,
+     145,
+     -4
+    ]
+   },
+   "name": "halter panel, outer layer: a long narrow drape from a thin neck strap over each breast to the belt, leaving a deep V to the waist",
+   "type": "halter",
+   "also": [
+    "panel",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "thin round neck strap at the top of each panel, modelled in the same mesh (from the pictures)"
+    },
+    {
+     "type": "panel",
+     "note": "one panel per side, 25 x 46 cm pair (measured); vine sprig printed at the hem (colour)"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the neck strap; Chest_M, Neck_M, Spine2_M, Spine1_M (503 / 195 / 124 / 65, measured); lower end under the belt band #12 (touches #07, measured); off skin median 11 mm (measured)",
+    "edges": "open sheet with thickness share 0.97 (measured): the outer layer alone is near a closed shell; hem cut straight, no turned edge visible (from the pictures)",
+    "ends": "lower end tucked under the belt",
+    "closure": "none: pulled on over the head (from the pictures)",
+    "modelled": "drape with soft folds",
+    "in_normal_map": "fine weave and folds",
+    "in_colour_only": "black cloth, tan vine sprig (dyed)"
+   },
+   "technique": [
+    "1,662 triangles for the pair, cloth flag on (mesh Body.Dress.Outer, measured); the Outer mesh also has a ClothPhysics proxy (6,182 triangles, measured)",
+    "max 4 influences, texel density 1,636/m"
+   ],
+   "notes": "Cloth-simulated in game (cloth flag + ClothPhysics proxy, measured). The two sides are separate panels joined only by the neck strap.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-halter",
+    "what": "halter panels: outer (#04) over inner (#05), hung from a neck strap, ends under the belt",
+    "role": "outer layer"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#05",
+   "match": {
+    "mesh": "Body.Dress.Inner",
+    "triangles": 1106,
+    "centroid_cm": [
+     0,
+     140,
+     -8
+    ]
+   },
+   "name": "halter panel, inner layer (lining) under each outer panel",
+   "type": "halter",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "lining sheet one step inside the outer panel, own material ..._Body_02 (measured)"
+    }
+   ],
+   "construction": {
+    "held_by": "same bones as #04 (Chest_M, Spine2_M, Neck_M, Spine1_M, measured); off skin median 10 mm (measured)",
+    "edges": "open sheet, thickness share 0.82 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lining sheet",
+    "in_normal_map": "folds",
+    "in_colour_only": "brown texture with an oval mesh patch (from the pictures)"
+   },
+   "technique": [
+    "1,106 triangles for the pair, cloth flag on (Body.Dress.Inner, measured)",
+    "texel density 924/m: half the outer layer's"
+   ],
+   "notes": "Doubles the halter so its inside shows a lining. The colour map on this layer looks like a reused texture region (an oval mesh patch); only seen from inside.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-halter",
+    "what": "halter panels: outer (#04) over inner (#05), hung from a neck strap, ends under the belt",
+    "role": "inner layer"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#06",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     117,
+     -1
+    ]
+   },
+   "name": "belt discs, small, three each side round the hips: plain domed discs with a moulded leaf rim",
+   "type": "medallion",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "domed centre in a raised rim with leaf relief, 6 pieces, about 320 triangles each (estimate)"
+    }
+   ],
+   "construction": {
+    "held_by": "sit on the belt band #12 (touches, measured); Spine1_M only (measured)",
+    "edges": "closed solid discs (thickness share 0.90, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "dome and rim",
+    "in_normal_map": "leaf relief on the rim",
+    "in_colour_only": "tan metal dye"
+   },
+   "technique": [
+    "1,920 triangles for 6 discs: about 320 each (estimate)",
+    "texel density 7,326/m"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "small side discs"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#07",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1680,
+    "centroid_cm": [
+     0,
+     117,
+     -3
+    ]
+   },
+   "name": "belt discs, large, three each side: domed discs with a white textile centre in a leaf-moulded rim",
+   "type": "medallion",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "6 pieces, about 280 triangles each (estimate); centre reads as fabric-covered"
+    }
+   ],
+   "construction": {
+    "held_by": "on the belt band #12; Spine1_M only (measured)",
+    "edges": "closed solid discs (thickness share 0.92, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "dome and rim",
+    "in_normal_map": "leaf rim, fine twill on the centre",
+    "in_colour_only": "white centre, tan rim"
+   },
+   "technique": [
+    "1,680 triangles for 6 discs (about 280 each, estimate)"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "large side discs"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#08",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1200,
+    "centroid_cm": [
+     0,
+     117,
+     7
+    ]
+   },
+   "name": "back belt discs: one large textile-centred and one small plain disc each side of the centre back",
+   "type": "medallion",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "4 pieces, about 300 triangles each (estimate)"
+    }
+   ],
+   "construction": {
+    "held_by": "on the belt band #12 at the back; Spine1_M (measured)",
+    "edges": "closed solid (thickness share 0.91, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "leaf rim, twill centre",
+    "in_colour_only": "white / tan"
+   },
+   "technique": [
+    "1,200 triangles for 4 discs"
+   ],
+   "notes": "Measured facing 'all round'; the locator shows them at the back.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "back discs"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#09",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 880,
+    "centroid_cm": [
+     0,
+     116,
+     9
+    ]
+   },
+   "name": "centre-back disc and a half disc, the pair of discs at the back middle of the belt",
+   "type": "medallion",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "one large disc and one half disc cut where it meets its neighbour"
+    }
+   ],
+   "construction": {
+    "held_by": "on the belt band; Spine1_M with a little Root_M (measured)",
+    "edges": "closed solid (thickness share 0.91, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "leaf rim, twill",
+    "in_colour_only": "white / tan"
+   },
+   "technique": [
+    "880 triangles, 9 x 4 x 1 cm"
+   ],
+   "notes": "The half disc is a segmentation cut, not a design piece.",
+   "reference_value": 1,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "back centre discs"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#10",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     114,
+     7
+    ]
+   },
+   "name": "drop disc on a ball at the back of the belt, one each side",
+   "type": "pendant",
+   "also": [
+    "medallion",
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "disc hung below a ball bead, the ball on a short tab from the disc above (from the pictures)"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from back disc #08 (hangs_from, measured); Root_M with a little Spine1_M (measured)",
+    "edges": "closed solid (thickness share 0.94, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball and disc",
+    "in_normal_map": "twisted rope rim",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "840 triangles for 2 drops"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "back drops"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#11",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1200,
+    "centroid_cm": [
+     0,
+     112,
+     -13
+    ]
+   },
+   "name": "front belt discs beside the medallion: one large textile-centred and one small disc each side",
+   "type": "medallion",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "4 pieces; same disc designs as #06/#07"
+    }
+   ],
+   "construction": {
+    "held_by": "on the belt band #12 at the front; Spine1_M (measured)",
+    "edges": "closed solid (thickness share 0.94, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "leaf rim, twill centre",
+    "in_colour_only": "white / tan"
+   },
+   "technique": [
+    "1,200 triangles for 4 discs"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "front discs"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#12",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1776,
+    "centroid_cm": [
+     0,
+     112,
+     -11
+    ]
+   },
+   "name": "disc belt band: two narrow interlace bands round the hips, a square-framed rose window plate at centre front and two oval cabochons",
+   "type": "belt",
+   "also": [
+    "interlace",
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "each band is a modelled twisted double strand, open-work (from the pictures)"
+    },
+    {
+     "type": "medallion",
+     "note": "square plate with a pierced eight-petal rose window behind the tree medallion #13"
+    },
+    {
+     "type": "medallion",
+     "note": "two oval cabochons on the bands at the sides of the front"
+    },
+    {
+     "type": "pendant",
+     "note": "a small flower disc under the plate starts the left strand"
+    }
+   ],
+   "construction": {
+    "held_by": "rests on the hips; Spine1_M and Root_M (664 / 305, measured); off skin median 22 mm (measured); no buckle: a closed ring (from the pictures)",
+    "edges": "open sheet, thickness share 0.89 (measured)",
+    "ends": "the bands run unbroken round the back (from the pictures)",
+    "closure": "none modelled: no clasp, put on over the hips or head",
+    "modelled": "bands, plate, cabochons",
+    "in_normal_map": "strand twist",
+    "in_colour_only": "tan metal dye"
+   },
+   "technique": [
+    "1,776 triangles, 27 x 11 x 22 cm, max 3 influences",
+    "the whole belt mesh is 18,046 triangles (Body.Dress.Belt, measured), skinned, no cloth flag"
+   ],
+   "notes": "The carrier for all the discs and both strands. The front and back panel tops sit under it, which is what holds them.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "band carrying the discs"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#13",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 2296,
+    "centroid_cm": [
+     0,
+     111,
+     -14
+    ]
+   },
+   "name": "tree of life medallion with four leaf clusters, the centre-front piece of the belt",
+   "type": "medallion",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "round plaque with a tree in raised relief inside an interlace border; four leaf pairs at the corners"
+    }
+   ],
+   "construction": {
+    "held_by": "set in the rose plate of #12 (hangs_from #12, measured); Spine1_M (measured)",
+    "edges": "solid, thickness share 0.98 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plaque and leaves",
+    "in_normal_map": "the tree and border are normal-map relief on a near-flat plaque (from the pictures)",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "2,296 triangles for 4 x 4 x 1 cm: the densest piece of the belt",
+    "texel density 5,615/m"
+   ],
+   "notes": "Leaves are modelled; the tree is drawn in the normal map. 2,296 triangles on a 4 cm plaque is mostly the leaves.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "centre medallion"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#14",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     110,
+     -13
+    ]
+   },
+   "name": "front drop disc on a ball, one each side below the front discs",
+   "type": "pendant",
+   "also": [
+    "medallion",
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "ball bead then a rope-rimmed disc"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from front disc #11 (measured); Root_M / Spine1_M (measured)",
+    "edges": "closed solid (0.95, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball and disc",
+    "in_normal_map": "rope rim",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "840 triangles for 2"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "front drops"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#15",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1628,
+    "centroid_cm": [
+     2,
+     105,
+     -13
+    ]
+   },
+   "name": "hanging disc strand, right column: alternating flower and spiral discs",
+   "type": "bead strand",
+   "also": [
+    "medallion",
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "flower discs with swirled petals and spiral discs, alternating, about 400 triangles per disc (estimate)"
+    }
+   ],
+   "construction": {
+    "held_by": "strung on the twisted cord #19 below the medallion; Root_M only (measured): rigid with the pelvis, not simulated",
+    "edges": "closed solid (0.96, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "petal and spiral relief",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "1,628 triangles, 2 x 8 x 1 cm, 4 discs"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "discs of the right strand"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#16",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 814,
+    "centroid_cm": [
+     -2,
+     105,
+     -13
+    ]
+   },
+   "name": "hanging disc strand, left column, upper spiral and flower discs",
+   "type": "bead strand",
+   "also": [
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "spiral disc over a flower disc"
+    }
+   ],
+   "construction": {
+    "held_by": "on cord #19, hangs from #12 (measured); Root_M (measured)",
+    "edges": "closed solid (0.95, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "relief",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "814 triangles for 2 discs"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "discs of the left strand"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#17",
+   "match": {
+    "mesh": "Body.Dress.Panties",
+    "triangles": 2672,
+    "centroid_cm": [
+     0,
+     105,
+     0
+    ]
+   },
+   "name": "thong with chain straps: a small black pouch and two pairs of twisted-chain side straps over the hips",
+   "type": "briefs",
+   "also": [
+    "chain",
+    "interlace",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "two twisted-chain straps each side, rising over the hip bone (from the pictures)"
+    },
+    {
+     "type": "briefs",
+     "note": "small textile pouch, ribbed"
+    }
+   ],
+   "construction": {
+    "held_by": "worn on the hips; Root_M with Hip twist bones (1,432 / 39 / 35, measured); off skin median 5.5 mm (measured)",
+    "edges": "open sheet, thickness share 0.78 (measured)",
+    "ends": "straps meet the pouch at small beads (from the pictures)",
+    "closure": "none modelled",
+    "modelled": "pouch and chain straps",
+    "in_normal_map": "rib on the pouch",
+    "in_colour_only": "black / tan"
+   },
+   "technique": [
+    "2,672 triangles, 9 intertwined pieces (measured)"
+   ],
+   "notes": "Its own mesh Body.Dress.Panties; under the front panel.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#18",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1150,
+    "centroid_cm": [
+     -2,
+     101,
+     -13
+    ]
+   },
+   "name": "hanging disc strand, left column, lower discs: spiral, flower, spiral",
+   "type": "bead strand",
+   "also": [
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "three discs"
+    }
+   ],
+   "construction": {
+    "held_by": "on cord #19 below #16 (hangs_from #16, measured); Root_M (measured)",
+    "edges": "closed solid (0.95, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "relief",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "1,150 triangles for 3 discs"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "discs of the left strand"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#19",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 866,
+    "centroid_cm": [
+     2,
+     100,
+     -13
+    ]
+   },
+   "name": "two hanging twisted cords from the belt medallion, with a flower and a spiral disc on the right one",
+   "type": "bead strand",
+   "also": [
+    "cord",
+    "interlace",
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "each cord a modelled two-strand twist, open between twists"
+    },
+    {
+     "type": "medallion",
+     "note": "flower disc and spiral disc on the right cord"
+    }
+   ],
+   "construction": {
+    "held_by": "hang from the medallion plate (#12 / #13, touches); Root_M only (measured): rigid with the pelvis, no cloth flag",
+    "edges": "open, thickness share 0.89 (measured)",
+    "ends": "cord tips end straight below the last disc (from the pictures)",
+    "closure": null,
+    "modelled": "twisted cords",
+    "in_normal_map": "twist shading",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "866 triangles, 5 x 12 x 1 cm, 3 pieces",
+    "the strands are skinned, not simulated: they do not swing"
+   ],
+   "notes": "The discs #15, #16, #18, #20 sit along these cords; nothing in the mesh threads them.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "strand cords"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#20",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 956,
+    "centroid_cm": [
+     0,
+     98,
+     -13
+    ]
+   },
+   "name": "flower discs at the foot of the hanging strands, one per strand",
+   "type": "medallion",
+   "also": [
+    "bead strand"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "swirled petal disc, about 480 triangles each (estimate)"
+    }
+   ],
+   "construction": {
+    "held_by": "end of the strands (touches #18 / #19, measured); Root_M (measured)",
+    "edges": "closed solid (0.97, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "disc",
+    "in_normal_map": "petals",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "956 triangles for 2"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-belt",
+    "what": "disc belt: twin interlace bands (#12) with discs (#06-#11, #14) and the tree medallion (#13), two hanging disc strands (#15, #16, #18-#20)",
+    "role": "strand ends"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#21",
+   "match": {
+    "mesh": "Body.Dress.Thigh",
+    "triangles": 3276,
+    "centroid_cm": [
+     -10,
+     81,
+     0
+    ]
+   },
+   "name": "braided thigh band on her left thigh: a closed ring plait of round strands",
+   "type": "hair",
+   "also": [
+    "garter",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "plaited round strands, 2 intertwined pieces of 1,638 triangles (measured)"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight round the thigh, off skin median 4 mm (measured); Hip_L_Twist_01 only (measured)",
+    "edges": "closed tubes (0.92, measured)",
+    "ends": "closed ring, no ends (from the pictures)",
+    "closure": "none: a closed ring, slid up over the foot",
+    "modelled": "the plait strands",
+    "in_normal_map": "fibre grain",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "3,276 triangles, 17 x 3 x 18 cm, max 3 influences",
+    "texel density 1,850/m"
+   ],
+   "notes": "Real modelled plait, like the neck cord. A closed ring could only go on over the foot.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#22",
+   "match": {
+    "mesh": "Body.Dress.Outer",
+    "triangles": 2560,
+    "centroid_cm": [
+     0,
+     77,
+     12
+    ]
+   },
+   "name": "long back panel, outer layer: one strip from the back waist to the calves, V-cut at the top",
+   "type": "panel",
+   "also": [
+    "panel skirt",
+    "loincloth"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "26 x 110 cm (measured); vine pattern in tan (colour)"
+    }
+   ],
+   "construction": {
+    "held_by": "top edge sits under the belt at the back; Knee_L, Root_M, Knee_R, Hip_L_Twist_02 (302 / 283 / 174 / 161, measured); off skin median 56 mm (measured)",
+    "edges": "open sheet, thickness share 0.90 (measured); hem cut straight",
+    "ends": "free hem at 18 cm above the floor (measured z 0.18 m)",
+    "closure": "none",
+    "modelled": "the strip with a draped cowl at the top",
+    "in_normal_map": "vine relief, folds",
+    "in_colour_only": "black, tan vine"
+   },
+   "technique": [
+    "2,560 triangles, cloth flag on (Body.Dress.Outer, measured); has a ClothPhysics proxy in the same mesh family (measured)"
+   ],
+   "notes": "Weighted partly to the knees so it follows the legs before simulation.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-panels",
+    "what": "long front (#24/#25) and back (#22/#23) panels, each an outer sheet over an inner sheet, tucked under the belt",
+    "role": "back panel, outer"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#23",
+   "match": {
+    "mesh": "Body.Dress.Inner",
+    "triangles": 2560,
+    "centroid_cm": [
+     0,
+     77,
+     12
+    ]
+   },
+   "name": "long back panel, inner layer behind #22",
+   "type": "panel",
+   "also": [
+    "panel skirt"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "same outline as #22, own lining material ..._Body_02 (measured)"
+    }
+   ],
+   "construction": {
+    "held_by": "same weights as #22 (measured); off skin 56 mm (measured)",
+    "edges": "open sheet, thickness share 0.96 (measured)",
+    "ends": "free hem",
+    "closure": null,
+    "modelled": "lining sheet",
+    "in_normal_map": "folds",
+    "in_colour_only": "a mixed texture region, brown patch at the top (from the pictures)"
+   },
+   "technique": [
+    "2,560 triangles, cloth flag on (Body.Dress.Inner, measured)",
+    "texel density 976/m"
+   ],
+   "notes": "Outer + inner make the panel doubled: two sheets back to back.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-panels",
+    "what": "long front (#24/#25) and back (#22/#23) panels, each an outer sheet over an inner sheet, tucked under the belt",
+    "role": "back panel, inner"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#24",
+   "match": {
+    "mesh": "Body.Dress.Outer",
+    "triangles": 1960,
+    "centroid_cm": [
+     0,
+     67,
+     -10
+    ]
+   },
+   "name": "long front panel, outer layer: a straight strip from the belt to the shins, curved top under the medallion",
+   "type": "panel",
+   "also": [
+    "panel skirt",
+    "loincloth"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "26 x 102 cm (measured); vine pattern in tan"
+    }
+   ],
+   "construction": {
+    "held_by": "top under the belt band and the hanging strands (touches #12, #19, measured); Root_M with a little Spine1_M (997 / 68, measured); off skin median 67 mm (measured)",
+    "edges": "open sheet, thickness share 0.89 (measured); hem cut straight",
+    "ends": "free hem at 17 cm (measured)",
+    "closure": "none",
+    "modelled": "strip",
+    "in_normal_map": "vine relief, folds",
+    "in_colour_only": "black, tan vine"
+   },
+   "technique": [
+    "1,960 triangles, cloth flag on (measured)"
+   ],
+   "notes": "Weighted to the pelvis only, so without simulation it would not follow the thighs.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-panels",
+    "what": "long front (#24/#25) and back (#22/#23) panels, each an outer sheet over an inner sheet, tucked under the belt",
+    "role": "front panel, outer"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#25",
+   "match": {
+    "mesh": "Body.Dress.Inner",
+    "triangles": 1960,
+    "centroid_cm": [
+     0,
+     67,
+     -10
+    ]
+   },
+   "name": "long front panel, inner layer behind #24",
+   "type": "panel",
+   "also": [
+    "panel skirt",
+    "loincloth"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "26 x 102 cm (measured); vine pattern in tan"
+    }
+   ],
+   "construction": {
+    "held_by": "top under the belt band and the hanging strands (touches #12, #19, measured); Root_M with a little Spine1_M (997 / 68, measured); off skin median 67 mm (measured)",
+    "edges": "open sheet, thickness share 0.89 (measured); hem cut straight",
+    "ends": "free hem at 17 cm (measured)",
+    "closure": "none",
+    "modelled": "strip",
+    "in_normal_map": "vine relief, folds",
+    "in_colour_only": "black, tan vine"
+   },
+   "technique": [
+    "1,960 triangles, cloth flag on (measured)"
+   ],
+   "notes": "Same outline as #24 in the lining material ..._Body_02; thickness share 0.97 (measured).",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-panels",
+    "what": "long front (#24/#25) and back (#22/#23) panels, each an outer sheet over an inner sheet, tucked under the belt",
+    "role": "front panel, inner"
+   },
+   "named_from": "part picture"
+  }
+ ],
+ "retired": [
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#01",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 1008,
+    "centroid_cm": [
+     5,
+     155,
+     2
+    ]
+   },
+   "name": "strand of the braided neck collar, strand 1",
+   "type": "necklace",
+   "also": [
+    "braid",
+    "collar"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "braided with the other strands round the neck",
+    "edges": "closed tube, open at ends",
+    "ends": null,
+    "closure": null,
+    "modelled": "one twisted strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact: one strand of a three-strand braid.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#02",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 1092,
+    "centroid_cm": [
+     5,
+     155,
+     2
+    ]
+   },
+   "name": "strand of the braided neck collar, strand 2",
+   "type": "necklace",
+   "also": [
+    "braid",
+    "collar"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "braided with the other strands round the neck",
+    "edges": "closed tube, open at ends",
+    "ends": null,
+    "closure": null,
+    "modelled": "one twisted strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact: one strand of a three-strand braid.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#03",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 1008,
+    "centroid_cm": [
+     5,
+     155,
+     1
+    ]
+   },
+   "name": "strand of the braided neck collar, strand 3",
+   "type": "necklace",
+   "also": [
+    "braid",
+    "collar"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "braided with the other strands round the neck",
+    "edges": "closed tube, open at ends",
+    "ends": null,
+    "closure": null,
+    "modelled": "one twisted strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact: one strand of a three-strand braid.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#04",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 3096,
+    "centroid_cm": [
+     -5,
+     154,
+     0
+    ]
+   },
+   "name": "braided neck collar, three strands",
+   "type": "necklace",
+   "also": [
+    "braid",
+    "collar",
+    "halter"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "lies round the neck; the halter panels hang from it",
+    "edges": "closed tubes",
+    "ends": "meets the centre knot (#05)",
+    "closure": "none visible",
+    "modelled": "three twisted strands",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "The neck braid that holds the halter.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#05",
+   "match": {
+    "mesh": "Body.Dress.Acc",
+    "triangles": 1584,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "knotwork pendant with hanging cords, centre front",
+   "type": "pendant",
+   "also": [
+    "cord",
+    "necklace"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the neck braid",
+    "edges": "tubes",
+    "ends": "cords hang free with tapered ends",
+    "closure": null,
+    "modelled": "knot and cords",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Celtic-style knot drop from the collar.",
+   "reference_value": 3,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#10",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 2920,
+    "centroid_cm": [
+     0,
+     116,
+     8
+    ]
+   },
+   "name": "belt disc cluster with a hanging drop disc",
+   "type": "medallion",
+   "also": [
+    "belt",
+    "pendant"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the belt",
+    "edges": "single sheets",
+    "ends": "drop disc hangs below",
+    "closure": null,
+    "modelled": "discs and drop",
+    "in_normal_map": "rim relief",
+    "in_colour_only": null
+   },
+   "notes": "Belt disc cluster.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#12",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 2040,
+    "centroid_cm": [
+     0,
+     111,
+     -13
+    ]
+   },
+   "name": "belt disc cluster with a hanging drop disc, her right",
+   "type": "medallion",
+   "also": [
+    "belt",
+    "pendant"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the belt",
+    "edges": "single sheets",
+    "ends": "drop disc hangs below",
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "rim relief",
+    "in_colour_only": null
+   },
+   "notes": "Pair to #10.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#14",
+   "match": {
+    "mesh": "Body.Dress.Panties",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     109,
+     6
+    ]
+   },
+   "name": "thong waist straps, braided double",
+   "type": "briefs",
+   "also": [
+    "strap"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the hips",
+    "edges": "single sheets",
+    "ends": null,
+    "closure": null,
+    "modelled": "straps",
+    "in_normal_map": "braid relief",
+    "in_colour_only": null
+   },
+   "notes": "Braided thong straps.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#16",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1964,
+    "centroid_cm": [
+     -2,
+     103,
+     -13
+    ]
+   },
+   "name": "hanging strand of plain and rosette discs",
+   "type": "bead strand",
+   "also": [
+    "medallion"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the belt",
+    "edges": "closed solid",
+    "ends": "hangs free",
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": "relief",
+    "in_colour_only": null
+   },
+   "notes": "Disc strand.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#17",
+   "match": {
+    "mesh": "Body.Dress.Panties",
+    "triangles": 1740,
+    "centroid_cm": [
+     0,
+     102,
+     -4
+    ]
+   },
+   "name": "thong front panel with braided cord top",
+   "type": "briefs",
+   "also": [
+    "cord"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the hips",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "weave texture",
+    "in_colour_only": null
+   },
+   "notes": "Thong front.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#18",
+   "match": {
+    "mesh": "Body.Dress.Belt",
+    "triangles": 1822,
+    "centroid_cm": [
+     1,
+     99,
+     -13
+    ]
+   },
+   "name": "long braided cord drops ending in a rosette disc",
+   "type": "cord",
+   "also": [
+    "bead strand",
+    "medallion"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the belt",
+    "edges": "single sheet",
+    "ends": "ends in a rosette disc",
+    "closure": null,
+    "modelled": "cords and discs",
+    "in_normal_map": "braid relief",
+    "in_colour_only": null
+   },
+   "notes": "Hanging cord with disc end.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#19",
+   "match": {
+    "mesh": "Body.Dress.Thigh",
+    "triangles": 1092,
+    "centroid_cm": [
+     -10,
+     82,
+     0
+    ]
+   },
+   "name": "strand of the braided thigh garter",
+   "type": "garter",
+   "also": [
+    "braid"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "braided round the thigh",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the garter.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#20",
+   "match": {
+    "mesh": "Body.Dress.Thigh",
+    "triangles": 1092,
+    "centroid_cm": [
+     -10,
+     82,
+     0
+    ]
+   },
+   "name": "braided thigh garter, her left",
+   "type": "garter",
+   "also": [
+    "braid"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "skin tight on the thigh",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "strands",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Braided garter.",
+   "reference_value": 3,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_BaseBody#21",
+   "match": {
+    "mesh": "Body.Dress.Thigh",
+    "triangles": 1092,
+    "centroid_cm": [
+     -10,
+     81,
+     0
+    ]
+   },
+   "name": "strand of the braided thigh garter",
+   "type": "garter",
+   "also": [
+    "braid"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "braided round the thigh",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the garter.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+Same dress for a larger-bust body with physics. Differences from BaseBody (measured): the halter is one piece (#04 2,030 outer, #05 1,474 lining) in its own Upper meshes, with a ClothPhysics proxy of BendingStiffness 5 against 1 on the skirt; the long panels are separate Bottom meshes (#22/#23 2,248, #24/#25 1,904), the back panel 9 cm shorter with a straight top; the body skin piece (4,834) carries the cloth flag and its own ClothPhysics proxy, so the bust moves. Belt, cords, thigh band and thong are the BaseBody objects, re-split (#11-#13, #16, #20). Off-skin numbers are against the standard body.
+
+Lesson: split bodice and panels into separate cloth meshes to give each its own stiffness.

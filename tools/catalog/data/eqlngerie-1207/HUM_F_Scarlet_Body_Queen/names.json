@@ -1,0 +1,943 @@
+{
+ "visual": "HUM_F_Scarlet_Body_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#01",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     154,
+     2
+    ]
+   },
+   "name": "under-collar / collar stand at the back neck",
+   "type": "collar",
+   "also": null,
+   "features": [
+    {
+     "type": "seam",
+     "note": "one modelled ridge down the length, the roll line"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Scapula_L/R, Neck_M, 4 influences; cloth flag on Body.A.Main",
+    "edges": "raw single-face edges (open sheet, 66 boundary edges)",
+    "ends": null,
+    "closure": null,
+    "modelled": "stand 10 cm tall, mirrored pair of 140 tris each",
+    "in_normal_map": "creases and grain",
+    "in_colour_only": null
+   },
+   "notes": "Bones vote upper back/shoulders; the measured zone 'neck' is right. same construction as HUM_F_Scarlet_Body_Princess#01",
+   "reference_value": 2,
+   "technique": [
+    "Under-collar as its own 280-tri mirrored pair under the fall: 24 x 10 x 16 cm, z 1.49-1.59 m.",
+    "Sits close: off the neck 1.5 / 5.7 / 14.8 mm (p10/median/p90).",
+    "Thickness share 1.0: something lies behind it everywhere (the collar fall #02)."
+   ],
+   "assembly": {
+    "id": "scarlet-collar",
+    "what": "turned-down collar, lapels and collar tips",
+    "role": "under-collar"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#02",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 1400,
+    "centroid_cm": [
+     0,
+     153,
+     0
+    ]
+   },
+   "name": "turned-down collar (fall) round the neck",
+   "type": "collar",
+   "also": [
+    "lapel"
+   ],
+   "features": [
+    {
+     "type": "seam",
+     "note": "modelled roll line where the stand turns into the fall"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M 325, Neck_M 196, Scapula_R/L, 4 influences; cloth flag on Body.A.Main",
+    "edges": "folded sheet: two faces meet at a sharp outer edge, no separate binding",
+    "ends": null,
+    "closure": null,
+    "modelled": "stand and fall as one folded sheet of 2 intertwined pieces, 1,400 tris",
+    "in_normal_map": "creases and leather grain",
+    "in_colour_only": "dye Cloth_Primary"
+   },
+   "notes": "Whether it meets the lapel with a notch: the lapels #07 sit below the collar points with a step; a close-up of the meeting point would settle it. same construction as HUM_F_Scarlet_Body_Princess#02",
+   "reference_value": 3,
+   "technique": [
+    "Build the collar as a folded sheet (2 intertwined pieces, 1,400 tris) with the roll line as a modelled ridge.",
+    "Off the neck 6.9 / 17.0 / 37.4 mm: the fall stands clear of the shoulders.",
+    "Thickness share 0.97: doubled almost everywhere.",
+    "The fall ends in points at z 1.44 m on the chest, where the collar tips #06 cap it."
+   ],
+   "assembly": {
+    "id": "scarlet-collar",
+    "what": "turned-down collar, lapels and collar tips",
+    "role": "collar fall"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#03",
+   "match": {
+    "mesh": "Body.B.Acc",
+    "triangles": 68,
+    "centroid_cm": [
+     0,
+     152,
+     -3
+    ]
+   },
+   "name": "fine neck chain of the necklace",
+   "type": "necklace",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "links only in the colour map and normal map on a flat strip"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Neck_M, 3 influences; rigid=no, no cloth",
+    "edges": "flat strip",
+    "ends": null,
+    "closure": null,
+    "modelled": "V strip 68 tris, 14 x 7 x 11 cm",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links in alpha/colour"
+   },
+   "notes": "same construction as HUM_F_Scarlet_Body_Princess#03",
+   "reference_value": 2,
+   "technique": [
+    "Fine chain as a 68-tri strip with links painted in colour and normal map; texel density 55,050/m."
+   ],
+   "assembly": {
+    "id": "scarlet-necklace",
+    "what": "necklace, pendant drop, teardrop gem",
+    "role": "chain"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#04",
+   "match": {
+    "mesh": "Body.A.Acc",
+    "triangles": 756,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "pendant drop: bail, small links, round set stone and cap",
+   "type": "pendant",
+   "also": [
+    "link",
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "link",
+     "note": "three small modelled jump links"
+    },
+    {
+     "type": "gem",
+     "note": "faceted round stone in a bezel"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only, 2 influences",
+    "edges": "closed shells",
+    "ends": null,
+    "closure": null,
+    "modelled": "bail, links, bezel stone and cap modelled, 756 tris in 1 x 2 x 3 cm",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. Sits in the cleavage. same construction as HUM_F_Scarlet_Body_Princess#04",
+   "reference_value": 2,
+   "technique": [
+    "756 tris for a 3 cm drop: links and bezel modelled at full resolution.",
+    "Off the skin 12 / 14 / 16 mm, held to Chest_M only."
+   ],
+   "assembly": {
+    "id": "scarlet-necklace",
+    "what": "necklace, pendant drop, teardrop gem",
+    "role": "drop"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#05",
+   "match": {
+    "mesh": "Body.A.Acc",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     146,
+     -10
+    ]
+   },
+   "name": "faceted teardrop gem at the end of the pendant",
+   "type": "gem",
+   "also": [
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted teardrop, 96 tris"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, 2 influences",
+    "edges": "closed faceted shell",
+    "ends": null,
+    "closure": null,
+    "modelled": "facets modelled",
+    "in_normal_map": null,
+    "in_colour_only": "red colour, dye Cloth_Primary"
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#05",
+   "reference_value": 1,
+   "technique": [
+    "A faceted teardrop costs 96 tris at 2.3 x 2.2 x 2.5 cm."
+   ],
+   "assembly": {
+    "id": "scarlet-necklace",
+    "what": "necklace, pendant drop, teardrop gem",
+    "role": "gem"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#06",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     145,
+     -14
+    ]
+   },
+   "name": "collar point tips, a metal-edged scalloped cap at each collar point",
+   "type": "trim",
+   "also": [
+    "collar",
+    "plaque"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "metal-coloured rolled edge round a dark inset"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, 3 influences; cloth flag on Body.A.Main",
+    "edges": "rolled border, scalloped outline",
+    "ends": null,
+    "closure": null,
+    "modelled": "cap folded over the collar point, 320 tris for the pair",
+    "in_normal_map": "inset border and a small round boss",
+    "in_colour_only": "dye 61% Cloth_Secondary inset, 39% Metal_Primary border"
+   },
+   "notes": "The brief guessed shoulder or sleeve caps; the picture shows a cap folded over each collar point at z 1.44-1.46 m, 21 cm apart. cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#06",
+   "reference_value": 2,
+   "technique": [
+    "Cap each collar point with a 160-tri folded tip with a metal border."
+   ],
+   "assembly": {
+    "id": "scarlet-collar",
+    "what": "turned-down collar, lapels and collar tips",
+    "role": "collar point tip"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#07",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 1009,
+    "centroid_cm": [
+     0,
+     137,
+     -17
+    ]
+   },
+   "name": "lapels (revers) of the waistcoat fronts, crossing at the centre front",
+   "type": "lapel",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "tooled motif near each lapel top, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M 521, Spine2_M 30, 3 influences; cloth flag",
+    "edges": "folded edge at the lapel crease; raw back edge",
+    "ends": null,
+    "closure": "lapels cross at the bottom of the V",
+    "modelled": "3 intertwined pieces, 1,009 tris",
+    "in_normal_map": "tooled motif, creases",
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#07",
+   "reference_value": 3,
+   "technique": [
+    "Lapels as a separate folded layer of 1,009 tris laid over the fronts, 25 / 36 / 42 mm off the skin.",
+    "Thickness share 0.89: doubled.",
+    "They cross at the bottom of the V at z 1.29 m."
+   ],
+   "assembly": {
+    "id": "scarlet-collar",
+    "what": "turned-down collar, lapels and collar tips",
+    "role": "lapel"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#08",
+   "match": {
+    "mesh": "Body.B.Main",
+    "triangles": 226,
+    "centroid_cm": [
+     0,
+     137,
+     -18
+    ]
+   },
+   "name": "lace-edged facing inside the lapels",
+   "type": "lace",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped lace edge, alpha in the colour map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, 3 influences; no cloth",
+    "edges": "lace scallops in alpha",
+    "ends": null,
+    "closure": null,
+    "modelled": "V strip 226 tris",
+    "in_normal_map": null,
+    "in_colour_only": "lace pattern and scallops, dye Cloth_Secondary"
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#08",
+   "reference_value": 2,
+   "technique": [
+    "Lace edging as a 226-tri V strip on Body.B (second material) with alpha scallops."
+   ],
+   "assembly": {
+    "id": "scarlet-neckline",
+    "what": "neckline insert: V panel, lace panel, bow",
+    "role": "lace facing"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#09",
+   "match": {
+    "mesh": "Body.B.Main",
+    "triangles": 22,
+    "centroid_cm": [
+     0,
+     133,
+     -16
+    ]
+   },
+   "name": "small lace panel filling the top of the neckline V",
+   "type": "lace",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped lace, alpha cut"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, 3 influences",
+    "edges": "alpha-cut scallops",
+    "ends": null,
+    "closure": null,
+    "modelled": "one flat 22-tri sheet",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace motif"
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#09",
+   "reference_value": 1,
+   "technique": [
+    "A 22-tri single sheet (thickness 0.0) with lace in alpha and normal map."
+   ],
+   "assembly": {
+    "id": "scarlet-neckline",
+    "what": "neckline insert: V panel, lace panel, bow",
+    "role": "lace panel"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#10",
+   "match": {
+    "mesh": "Body.B.Main",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     132,
+     -16
+    ]
+   },
+   "name": "V-shaped modesty panel behind the bow",
+   "type": "panel",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "skinned to Chest_M, 3 influences",
+    "edges": "raw",
+    "ends": null,
+    "closure": null,
+    "modelled": "64-tri sheet",
+    "in_normal_map": "fabric texture",
+    "in_colour_only": "dye Cloth_Secondary"
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#10",
+   "reference_value": 1,
+   "technique": [
+    "64-tri V insert, 27 mm off the standard body."
+   ],
+   "assembly": {
+    "id": "scarlet-neckline",
+    "what": "neckline insert: V panel, lace panel, bow",
+    "role": "backing"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#11",
+   "match": {
+    "mesh": "Body.B.Main",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     132,
+     -16
+    ]
+   },
+   "name": "small bow at the bottom of the neckline",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "modelled knot wrap at the centre"
+    },
+    {
+     "type": "ribbon",
+     "note": "two loops and two tails"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, 2 influences; no cloth",
+    "edges": "flat ribbon edges",
+    "ends": "two tails cut straight",
+    "closure": null,
+    "modelled": "loops, knot wrap and tails, 144 tris in 3 x 2 cm",
+    "in_normal_map": "ribbon weave",
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#11",
+   "reference_value": 2,
+   "technique": [
+    "A 3 cm bow in 144 tris: two open loops, a knot wrap and two tails; thickness 0.84."
+   ],
+   "assembly": {
+    "id": "scarlet-neckline",
+    "what": "neckline insert: V panel, lace panel, bow",
+    "role": "bow"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#12",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 909,
+    "centroid_cm": [
+     -9,
+     131,
+     -11
+    ]
+   },
+   "name": "waistcoat left front, pointed at the hem",
+   "type": "waistcoat",
+   "also": [
+    "bodice"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "damask pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M 260, Spine2_M, Spine1_M, Root_M, Scapula_L, 4 influences; cloth flag",
+    "edges": "raw single-face edges at hem and armhole",
+    "ends": "point at the centre-front hem",
+    "closure": "buttons #13, #19, #20 on the front edge",
+    "modelled": "909 tris",
+    "in_normal_map": "damask and wrinkles",
+    "in_colour_only": "dye Cloth_Primary"
+   },
+   "notes": "cut for the larger-bust body: structure only. Which front lies on top at the centre front cannot be told from these pictures. same construction as HUM_F_Scarlet_Body_Princess#12",
+   "reference_value": 3,
+   "technique": [
+    "Each front its own sheet: 909 tris, z 1.05-1.49 m, pointed hem.",
+    "Off the body 11 / 21 / 34 mm; wrinkles in the normal map, not modelled.",
+    "Thickness share 0.46: mostly a single sheet."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "left front"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#13",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 94,
+    "centroid_cm": [
+     1,
+     127,
+     -16
+    ]
+   },
+   "name": "top waistcoat button",
+   "type": "button",
+   "also": null,
+   "features": [
+    {
+     "type": "embossing",
+     "note": "flower in the normal map only; the mesh is a plain dome"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine2_M, 3 influences; cloth flag",
+    "edges": "closed dome",
+    "ends": null,
+    "closure": null,
+    "modelled": "plain 12-sided dome, 94 tris",
+    "in_normal_map": "flower relief",
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#13",
+   "reference_value": 2,
+   "technique": [
+    "Button: 94-tri closed dome, 2.5 cm, flower relief in the normal map; sits on the cloth (no buttonhole modelled)."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "button"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#14",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 1450,
+    "centroid_cm": [
+     12,
+     124,
+     -8
+    ]
+   },
+   "name": "waistcoat right front, pointed at the hem, with the chain's attachment",
+   "type": "waistcoat",
+   "also": [
+    "bodice"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "damask in the normal map"
+    },
+    {
+     "type": "chain",
+     "note": "stub of chain where the hip chain #21 hooks on"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M 323, Chest_M 260, Spine2_M, Spine1_M, Scapula_R, 4 influences; cloth flag",
+    "edges": "raw single-face edges",
+    "ends": "point at the centre-front hem",
+    "closure": "buttoned at the centre front",
+    "modelled": "1,450 tris including a short metal chain stub (6% Metal_Primary)",
+    "in_normal_map": "damask and wrinkles",
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. same construction as HUM_F_Scarlet_Body_Princess#14",
+   "reference_value": 3,
+   "technique": [
+    "1,450 tris; off the body 12 / 20 / 33 mm; thickness share 0.58."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "right front"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#15",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 798,
+    "centroid_cm": [
+     0,
+     124,
+     5
+    ]
+   },
+   "name": "waistcoat back panel",
+   "type": "waistcoat",
+   "also": [
+    "panel"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "skinned to Chest_M, Root_M, Spine2_M, Spine1_M, 4 influences; cloth flag",
+    "edges": "raw top and hem edges",
+    "ends": null,
+    "closure": "back strap #16-#18 across the waist",
+    "modelled": "mirrored pair, 798 tris",
+    "in_normal_map": "wrinkles, wear",
+    "in_colour_only": null
+   },
+   "notes": "Open back above z 1.39 m. same construction as HUM_F_Scarlet_Body_Princess#15",
+   "reference_value": 2,
+   "technique": [
+    "Back as its own sheet: 33 x 33 cm, off the body 0.8 / 11 / 29 mm, thickness share 0.34 (single)."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "back"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#16",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 50,
+    "centroid_cm": [
+     3,
+     122,
+     6
+    ]
+   },
+   "name": "back strap, short tab on her right of the buckle",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "skinned to Spine1_M, Spine2_M, 4 influences; cloth flag",
+    "edges": "folded edges",
+    "ends": null,
+    "closure": "buckle #17",
+    "modelled": "6 cm tab, 50 tris",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_Scarlet_Body_Princess#16",
+   "reference_value": 1,
+   "technique": [
+    "50-tri tab butting the buckle frame."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "strap"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#17",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     122,
+     7
+    ]
+   },
+   "name": "back-strap buckle with a modelled centre bar",
+   "type": "buckle",
+   "also": null,
+   "features": [
+    {
+     "type": "slider",
+     "note": "rectangular frame with a centre bar"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine2_M, Spine1_M, 4 influences; cloth flag",
+    "edges": "rounded frame",
+    "ends": null,
+    "closure": null,
+    "modelled": "frame and bar modelled, 200 tris, 3.4 x 2.7 cm",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_Scarlet_Body_Princess#17",
+   "reference_value": 2,
+   "technique": [
+    "Buckle frame plus bar in 200 tris, 28 mm off the skin; the strap butts the frame and does not wrap the bar."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "buckle"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#18",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 122,
+    "centroid_cm": [
+     1,
+     120,
+     8
+    ]
+   },
+   "name": "back strap end hanging down past the buckle",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "skinned to Spine1_M, Spine2_M, Root_M, 4 influences; cloth flag",
+    "edges": "folded edges",
+    "ends": "free tail hangs about 8 cm",
+    "closure": "buckle #17",
+    "modelled": "122 tris",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_Scarlet_Body_Princess#18",
+   "reference_value": 2,
+   "technique": [
+    "Strap and its hanging tail as one 122-tri piece; tail hangs 55 mm off the back at p90."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "strap end"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#19",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 94,
+    "centroid_cm": [
+     1,
+     120,
+     -15
+    ]
+   },
+   "name": "middle waistcoat button",
+   "type": "button",
+   "also": null,
+   "features": [
+    {
+     "type": "embossing",
+     "note": "flower in the normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M, 3 influences",
+    "edges": "closed dome",
+    "ends": null,
+    "closure": null,
+    "modelled": "94 tris",
+    "in_normal_map": "flower",
+    "in_colour_only": null
+   },
+   "notes": "Touches nothing within 3 mm: floats 27-34 mm off the skin over the front. same construction as HUM_F_Scarlet_Body_Princess#19",
+   "reference_value": 1,
+   "technique": [
+    "Same 94-tri dome as #13."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "button"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#20",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 94,
+    "centroid_cm": [
+     1,
+     114,
+     -13
+    ]
+   },
+   "name": "bottom waistcoat button",
+   "type": "button",
+   "also": null,
+   "features": [
+    {
+     "type": "embossing",
+     "note": "flower in the normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M, 3 influences",
+    "edges": "closed dome",
+    "ends": null,
+    "closure": null,
+    "modelled": "94 tris",
+    "in_normal_map": "flower",
+    "in_colour_only": null
+   },
+   "notes": "Touches nothing within 3 mm. same construction as HUM_F_Scarlet_Body_Princess#20",
+   "reference_value": 1,
+   "technique": [
+    "Same 94-tri dome as #13."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "button"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#21",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 1576,
+    "centroid_cm": [
+     10,
+     112,
+     -11
+    ]
+   },
+   "name": "link chain hanging in a swag from the waistcoat right front over the hip",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [
+    {
+     "type": "link",
+     "note": "rectangular links modelled and interlocked"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M 438, Spine1_M 358, 4 influences; Body.A.Main has the cloth flag",
+    "edges": "closed link shells",
+    "ends": "one end on the waistcoat front, the free end lifts up at her hip",
+    "closure": null,
+    "modelled": "about 40 links (counted roughly from the picture), so about 40 tris a link; 1,576 tris",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Modelled interlocked links; the catalogue's other modder chains found by 'chain' are mostly flat strips, though Secret Therapy's strands (2,187-4,203 tris) were not checked here. The far end is not fixed to anything in the picture. same construction as HUM_F_Scarlet_Body_Princess#21",
+   "reference_value": 3,
+   "technique": [
+    "Modelled interlocked links: 1,576 tris for a 16 x 13 cm swag.",
+    "Weighted to Root_M and Spine1_M, not simulated as its own object; 24 mm off the skin median."
+   ],
+   "assembly": {
+    "id": "scarlet-waistcoat",
+    "what": "waistcoat: fronts, back, back strap and buckle, buttons",
+    "role": "hip chain"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Scarlet_Body_Queen#22",
+   "match": {
+    "mesh": "Body.A.Main",
+    "triangles": 5476,
+    "centroid_cm": [
+     2,
+     67,
+     2
+    ]
+   },
+   "name": "long pencil skirt to the ankle with a side slit",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "pencil skirt"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "straight hem at z 0.13 m"
+    },
+    {
+     "type": "cut-out",
+     "note": "long slit up the side"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Knee_R 339, Knee_L 245, Root_M 228, Hip twists, 4 influences; cloth flag with a 2,570-tri physics proxy (Body.A.Main, not drawn)",
+    "edges": "single-face edges",
+    "ends": "waist tucked under the waistcoat points",
+    "closure": "none modelled",
+    "modelled": "single sheet (thickness share 0.04), 5,476 tris",
+    "in_normal_map": "creases at hip, wear",
+    "in_colour_only": "dye Cloth_Primary"
+   },
+   "notes": "Which side the slit is on: seen in the sheet's right-side view. same construction as HUM_F_Scarlet_Body_Princess#22",
+   "reference_value": 3,
+   "technique": [
+    "Single-sheet column skirt, 41 x 102 cm, 5,476 tris, off the body 14 / 31 / 71 mm (p90 at the hem).",
+    "Cloth-simulated through a 2,570-tri proxy: LinearStiffness 1, BendingStiffness 1, CompressionLimit 0.8, StretchLimit 1.2, Damping 0.04, Drag 0.4, Friction 0.1, Lift 0.01, Tether 1/1, Solver 30 Hz, Stiffness 350 Hz, AnimDrive spring 225 / damping 75, wind off, self-collision off.",
+    "Legs move through the long side slit and the knee-weighted hem."
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

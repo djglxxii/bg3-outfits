@@ -1,0 +1,1056 @@
+{
+ "visual": "HUM_F_Queen_Dress_Physics_02_Boots",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#01",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     47,
+     8
+    ]
+   },
+   "name": "calf strap 1 (top, below the knee), front and side half, behind the shin plate (z 0.47 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "672 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 1 (top, below the knee)"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#02",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     47,
+     7
+    ]
+   },
+   "name": "calf strap 1 (top), back half running to the back strap ring (z 0.47 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "392 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": "Back halves sink into the standard calf (off skin -9 mm, measured).",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 1 (top)"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#03",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 740,
+    "centroid_cm": [
+     0,
+     43,
+     0
+    ]
+   },
+   "name": "V-shaped shin plate 1, front of the shin (z 0.36-0.48 m), with a hooked tab each side",
+   "type": "greave",
+   "also": [
+    "plate",
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "curved V plate with a raised rolled rim, tabs curling round the strap"
+    }
+   ],
+   "construction": {
+    "held_by": "rides on the calf strap at its level; Knee_L / Knee_R only, rigid, 1 influence (measured)",
+    "edges": "closed shell with rolled rim (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and rim",
+    "in_normal_map": null,
+    "in_colour_only": "tan leather or metal"
+   },
+   "technique": [
+    "740 triangles for the pair: about 370 per plate"
+   ],
+   "notes": null,
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "shin plate 1"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#04",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     43,
+     12
+    ]
+   },
+   "name": "vertical back strap, top section, from ring to ring at the back of the calf",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "two-ridge plait relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured); off skin 6 mm (measured)",
+    "edges": "closed strap",
+    "ends": "loops round the rings #05 at each end (from the pictures)",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "plait",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "280 triangles for the pair"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "back strap"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#05",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     39,
+     12
+    ]
+   },
+   "name": "O-ring at the back of the calf joining the strap halves and the back strap",
+   "type": "ring",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "plain torus, 128 triangles each"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured)",
+    "edges": "closed torus",
+    "ends": null,
+    "closure": "joins straps; no opening",
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "256 triangles for the pair"
+   ],
+   "notes": null,
+   "reference_value": 1,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "ring"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#06",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     39,
+     8
+    ]
+   },
+   "name": "calf strap 2, front and side half, behind the shin plate (z 0.39 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "392 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 2"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#07",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     39,
+     8
+    ]
+   },
+   "name": "calf strap 2, back half running to the back strap ring (z 0.39 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "368 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": "Back halves sink into the standard calf (off skin -9 mm, measured).",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 2"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#08",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 740,
+    "centroid_cm": [
+     0,
+     36,
+     0
+    ]
+   },
+   "name": "V-shaped shin plate 2, front of the shin (z 0.29-0.40 m), with a hooked tab each side",
+   "type": "greave",
+   "also": [
+    "plate",
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "curved V plate with a raised rolled rim, tabs curling round the strap"
+    }
+   ],
+   "construction": {
+    "held_by": "rides on the calf strap at its level; Knee_L / Knee_R only, rigid, 1 influence (measured)",
+    "edges": "closed shell with rolled rim (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and rim",
+    "in_normal_map": null,
+    "in_colour_only": "tan leather or metal"
+   },
+   "technique": [
+    "740 triangles for the pair: about 370 per plate"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "shin plate 2"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#09",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 128,
+    "centroid_cm": [
+     -10,
+     31,
+     10
+    ]
+   },
+   "name": "O-ring at the back of her left calf, third level",
+   "type": "ring",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "torus, 128 triangles"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L only, rigid (measured)",
+    "edges": "closed torus",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "128 triangles"
+   ],
+   "notes": "Her right one is part of #13.",
+   "reference_value": 1,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "ring"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#10",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     31,
+     7
+    ]
+   },
+   "name": "calf strap 3, front and side half, behind the shin plate (z 0.31 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "344 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 3"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#11",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     31,
+     7
+    ]
+   },
+   "name": "calf strap 3, back half running to the back strap ring (z 0.30 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "344 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": "Back halves sink into the standard calf (off skin -9 mm, measured).",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 3"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#12",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 740,
+    "centroid_cm": [
+     0,
+     28,
+     1
+    ]
+   },
+   "name": "V-shaped shin plate 3, front of the shin (z 0.22-0.32 m), with a hooked tab each side",
+   "type": "greave",
+   "also": [
+    "plate",
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "curved V plate with a raised rolled rim, tabs curling round the strap"
+    }
+   ],
+   "construction": {
+    "held_by": "rides on the calf strap at its level; Knee_L / Knee_R only, rigid, 1 influence (measured)",
+    "edges": "closed shell with rolled rim (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and rim",
+    "in_normal_map": null,
+    "in_colour_only": "tan leather or metal"
+   },
+   "technique": [
+    "740 triangles for the pair: about 370 per plate"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "shin plate 3"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#13",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 408,
+    "centroid_cm": [
+     10,
+     28,
+     9
+    ]
+   },
+   "name": "back strap with a ring at each end, her right calf, between levels 3 and 4",
+   "type": "strap",
+   "also": [
+    "ring",
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "O-ring at each end"
+    },
+    {
+     "type": "strap",
+     "note": "plait relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_R only, rigid (measured); off skin -15 mm (measured): sinks into the calf",
+    "edges": "closed",
+    "ends": "loops through the rings",
+    "closure": null,
+    "modelled": "strap and rings",
+    "in_normal_map": "plait",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "408 triangles"
+   ],
+   "notes": "Left side is split into #14 + #09: the segmentation differs, the build is the same.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "back strap"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#14",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 280,
+    "centroid_cm": [
+     -10,
+     26,
+     9
+    ]
+   },
+   "name": "back strap with its lower ring, her left calf",
+   "type": "strap",
+   "also": [
+    "ring",
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "one O-ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L only, rigid (measured); off skin -16 mm (measured)",
+    "edges": "closed",
+    "ends": "loops through the ring",
+    "closure": null,
+    "modelled": "strap and ring",
+    "in_normal_map": "plait",
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "280 triangles"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "back strap"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#15",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     24,
+     6
+    ]
+   },
+   "name": "calf strap 4, front and side half, behind the shin plate (z 0.24 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "368 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 4"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#16",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     24,
+     6
+    ]
+   },
+   "name": "calf strap 4, back half running to the back strap ring (z 0.23 m)",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with a plait relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L / Knee_R only, 1 influence (measured)",
+    "edges": "closed flat strap, rounded edges (from the pictures)",
+    "ends": "ends meet the shin plate and a back ring (from the pictures)",
+    "closure": "none modelled: rings, no buckle",
+    "modelled": "the strap",
+    "in_normal_map": "plait relief",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "320 triangles for the pair, rigid, max 1 influence"
+   ],
+   "notes": "Back halves sink into the standard calf (off skin -9 mm, measured).",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "calf strap 4"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#17",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 740,
+    "centroid_cm": [
+     0,
+     21,
+     1
+    ]
+   },
+   "name": "V-shaped shin plate 4, front of the shin (z 0.16-0.25 m), with a hooked tab each side",
+   "type": "greave",
+   "also": [
+    "plate",
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "curved V plate with a raised rolled rim, tabs curling round the strap"
+    }
+   ],
+   "construction": {
+    "held_by": "rides on the calf strap at its level; Knee_L / Knee_R only, rigid, 1 influence (measured)",
+    "edges": "closed shell with rolled rim (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and rim",
+    "in_normal_map": null,
+    "in_colour_only": "tan leather or metal"
+   },
+   "technique": [
+    "740 triangles for the pair: about 370 per plate"
+   ],
+   "notes": null,
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "shin plate 4"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#18",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     18,
+     4
+    ]
+   },
+   "name": "ankle strap, full ring above the ankle bone (z 0.17-0.20 m)",
+   "type": "strap",
+   "also": [
+    "sandal",
+    "anklet"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "plait relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured): the ankle strap is weighted to the knee",
+    "edges": "closed",
+    "ends": "closed ring, no buckle (from the pictures)",
+    "closure": "none",
+    "modelled": "strap",
+    "in_normal_map": "plait",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "552 triangles for the pair"
+   ],
+   "notes": "Measured zone 'shin'; it sits at the ankle.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "ankle strap"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#19",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 532,
+    "centroid_cm": [
+     0,
+     16,
+     1
+    ]
+   },
+   "name": "ankle V-plate over the front of the ankle strap",
+   "type": "plate",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "V-notched curved plate with rolled rim"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured)",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "tan"
+   },
+   "technique": [
+    "532 triangles for the pair"
+   ],
+   "notes": "Measured zone 'shin'; it is at the ankle.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "ankle plate"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#20",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     11,
+     1
+    ]
+   },
+   "name": "diagonal instep strap from the ankle plate down across the foot",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "plait relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured)",
+    "edges": "closed",
+    "ends": "runs under the ankle plate #19 (from the pictures)",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "plait",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "216 triangles for the pair"
+   ],
+   "notes": "Measured zone 'shin'; it is on the foot.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "foot strap"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#21",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     8,
+     1
+    ]
+   },
+   "name": "crossed instep strap: a V over the top of the foot from heel side to the sole edge",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "plait relief, one bent piece"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured)",
+    "edges": "closed",
+    "ends": "ends tuck under the sole edge (from the pictures)",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "plait",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "576 triangles for the pair"
+   ],
+   "notes": "Measured zone 'shin'; foot.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "foot strap"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#22",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 388,
+    "centroid_cm": [
+     0,
+     5,
+     0
+    ]
+   },
+   "name": "toe-post strap from the instep down between the big and second toe, with a tan end cap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "curved, ends in a tube cap"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured)",
+    "edges": "closed",
+    "ends": "capped end at the toe post",
+    "closure": null,
+    "modelled": "strap and cap",
+    "in_normal_map": "plait",
+    "in_colour_only": "black / tan cap"
+   },
+   "technique": [
+    "388 triangles for the pair"
+   ],
+   "notes": "Measured zone 'shin'; at the toes.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "toe post"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#23",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 760,
+    "centroid_cm": [
+     0,
+     4,
+     5
+    ]
+   },
+   "name": "stiletto sole with a high, slim heel: one open shell",
+   "type": "heel",
+   "also": [
+    "sole",
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "heel",
+     "note": "stiletto with a tan top lift"
+    },
+    {
+     "type": "sole",
+     "note": "thin sole, toe to heel seat"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R only, 1 influence, rigid (measured): the sole does not bend at the toes",
+    "edges": "open sheet, thickness share 0.11 (measured): the sole is mostly a single surface (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sole and stiletto",
+    "in_normal_map": null,
+    "in_colour_only": "black, tan lift"
+   },
+   "technique": [
+    "760 triangles for the pair: 380 per shoe",
+    "Boots.Heel mesh total 10,968 triangles (measured); a skin piece (HUM_F_NKD_Body_A_Mesh, 3,392, Knee_L/R only) is in the same visual"
+   ],
+   "notes": "Measured zone 'shin'; it is the foot. With no Ankle or Toe weights the whole shoe moves as one block with the shin.",
+   "reference_value": 3,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "sole and heel"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_02_Boots#24",
+   "match": {
+    "mesh": "Boots.Heel",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     3,
+     -1
+    ]
+   },
+   "name": "toe strap across the base of the toes",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "plait relief, ends tuck under the sole"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L / Knee_R rigid (measured)",
+    "edges": "closed",
+    "ends": "both ends under the sole edge",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "plait",
+    "in_colour_only": "black"
+   },
+   "technique": [
+    "432 triangles for the pair"
+   ],
+   "notes": "Measured zone 'shin'; toes.",
+   "reference_value": 2,
+   "assembly": {
+    "id": "eternal-heel",
+    "what": "strappy stiletto: sole and heel (#23), foot straps (#20-#22, #24), ankle V-plate (#19), four calf strap rings with V shin plates (#01-#18)",
+    "role": "toe strap"
+   },
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

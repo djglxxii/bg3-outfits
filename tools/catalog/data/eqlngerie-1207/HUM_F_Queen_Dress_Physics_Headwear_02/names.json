@@ -1,0 +1,317 @@
+{
+ "visual": "HUM_F_Queen_Dress_Physics_Headwear_02",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#01",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 9974,
+    "centroid_cm": [
+     0,
+     177,
+     0
+    ]
+   },
+   "name": "circlet of interlaced vine strands round the head, a peaked front",
+   "type": "circlet",
+   "also": [
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "several thin round strands interweave round the whole ring, rising to a small peak at the front"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Head_M, 1 influence (measured); sits on the forehead and above the ears",
+    "edges": "closed round strands (thickness share 0.97, measured)",
+    "ends": "strands loop back into each other, no loose ends (from the pictures)",
+    "closure": "none: closed ring",
+    "modelled": "every strand",
+    "in_normal_map": null,
+    "in_colour_only": "one dye, metal"
+   },
+   "technique": [
+    "9,974 triangles for 16 x 4 x 20 cm",
+    "texel density 5,862/m"
+   ],
+   "notes": "Measured off skin 204 mm is against the body, not the head; meaningless here. Costly for its size.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  }
+ ],
+ "retired": [
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#01",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 476,
+    "centroid_cm": [
+     0,
+     177,
+     0
+    ]
+   },
+   "name": "strand of the woven vine circlet",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "woven with the other strands",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the circlet.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#02",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     177,
+     -4
+    ]
+   },
+   "name": "strand of the woven vine circlet",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "woven with the other strands",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the circlet.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#03",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 986,
+    "centroid_cm": [
+     0,
+     177,
+     9
+    ]
+   },
+   "name": "strand of the woven vine circlet",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "woven with the other strands",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the circlet.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#04",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 1948,
+    "centroid_cm": [
+     -4,
+     177,
+     -7
+    ]
+   },
+   "name": "woven vine circlet, side section",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the head",
+    "edges": "tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "branching vines",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Main section of the vine circlet.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#05",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 2050,
+    "centroid_cm": [
+     4,
+     177,
+     -7
+    ]
+   },
+   "name": "woven vine circlet, side section",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the head",
+    "edges": "tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "branching vines",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Main section of the vine circlet.",
+   "reference_value": 2,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#06",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 1724,
+    "centroid_cm": [
+     0,
+     177,
+     1
+    ]
+   },
+   "name": "strand of the woven vine circlet",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "woven with the other strands",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the circlet.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#07",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 162,
+    "centroid_cm": [
+     0,
+     177,
+     4
+    ]
+   },
+   "name": "strand of the woven vine circlet",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "woven with the other strands",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the circlet.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#08",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 1234,
+    "centroid_cm": [
+     0,
+     176,
+     6
+    ]
+   },
+   "name": "strand of the woven vine circlet",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "woven with the other strands",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the circlet.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_Queen_Dress_Physics_Headwear_02#09",
+   "match": {
+    "mesh": "Headwear.Circlet",
+    "triangles": 1206,
+    "centroid_cm": [
+     0,
+     176,
+     8
+    ]
+   },
+   "name": "strand of the woven vine circlet",
+   "type": "circlet",
+   "also": [
+    "headwear"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "woven with the other strands",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "strand",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Split artefact of the circlet.",
+   "reference_value": 1,
+   "retired": "2026-12-11"
+  }
+ ]
+}

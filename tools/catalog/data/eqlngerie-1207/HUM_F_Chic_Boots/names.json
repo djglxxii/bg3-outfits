@@ -1,0 +1,164 @@
+{
+ "visual": "HUM_F_Chic_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Chic_Boots#01",
+   "match": {
+    "mesh": "Boots.Bottom",
+    "triangles": 376,
+    "centroid_cm": [
+     0,
+     17,
+     5
+    ]
+   },
+   "name": "diamond ornament with a stem on the ankle strap, pair",
+   "type": "buckle",
+   "also": [
+    "plaque"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "open square-in-diamond frame with a pointed stem"
+    }
+   ],
+   "construction": {
+    "held_by": "on the ankle strap #02; rigid, Knee_L/R only, 1 influence (measured)",
+    "edges": "closed, thickness share 0.99 (measured)",
+    "ends": "stem ends in a point",
+    "closure": null,
+    "modelled": "frame and stem",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Weighted to the knee bone only, as the mod does.",
+   "reference_value": 1,
+   "technique": [
+    "376 triangles (188 each), 28 x 4 x 3 cm",
+    "rigid: Knee_L/R 92 each, 1 influence"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Boots#02",
+   "match": {
+    "mesh": "Boots.Bottom",
+    "triangles": 1792,
+    "centroid_cm": [
+     0,
+     13,
+     5
+    ]
+   },
+   "name": "flat strap wrapped twice round the ankle, pair",
+   "type": "wrap",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "strap spiralling round the ankle and down to the shoe"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoe #03 up round the ankle (measured touch)",
+    "edges": "closed strip, thickness share 1.00 (measured)",
+    "ends": "lower end runs into the shoe",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": "speckle"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,792 triangles (896 each)",
+    "Knee 336, Ankle 114; max 2"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Boots#03",
+   "match": {
+    "mesh": "Boots.Bottom",
+    "triangles": 2588,
+    "centroid_cm": [
+     0,
+     3,
+     -3
+    ]
+   },
+   "name": "pointed low-heeled pump upper, pair",
+   "type": "shoe",
+   "also": [
+    "heel"
+   ],
+   "features": [
+    {
+     "type": "shoe",
+     "note": "pointed toe, low block heel"
+    }
+   ],
+   "construction": {
+    "held_by": "Ankle ~436, Toes 267; max 2 (measured)",
+    "edges": "open sheet, thickness share 0.43 (measured)",
+    "ends": null,
+    "closure": "slip-on",
+    "modelled": "upper",
+    "in_normal_map": "leather wrinkles",
+    "in_colour_only": null
+   },
+   "notes": "The item is called Chic Heels; the heel is low.",
+   "reference_value": 2,
+   "technique": [
+    "2,588 triangles (1,294 each)"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Boots#04",
+   "match": {
+    "mesh": "Boots.Bottom",
+    "triangles": 3008,
+    "centroid_cm": [
+     0,
+     0,
+     -2
+    ]
+   },
+   "name": "shoe sole, pair",
+   "type": "sole",
+   "also": [
+    "shoe"
+   ],
+   "features": [
+    {
+     "type": "sole",
+     "note": "thin sole"
+    }
+   ],
+   "construction": {
+    "held_by": "Ankle 527, Toes 227; max 2 (measured)",
+    "edges": "closed, thickness share 0.15 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sole",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Many triangles for a flat sole.",
+   "reference_value": 1,
+   "technique": [
+    "3,008 triangles (1,504 each), 4 cm thick zone"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  }
+ ]
+}

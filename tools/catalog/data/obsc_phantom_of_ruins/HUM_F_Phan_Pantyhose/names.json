@@ -1,0 +1,45 @@
+{
+ "visual": "HUM_F_Phan_Pantyhose",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Phan_Pantyhose#01",
+   "match": {
+    "mesh": "HUM_F_Phan_Pantyhose_Mesh_1",
+    "triangles": 2196,
+    "centroid_cm": [
+     0,
+     75,
+     3
+    ]
+   },
+   "name": "footless fishnet tights, waist to ankle, with a back seam line",
+   "type": "stocking",
+   "also": [
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net pattern in the colour and normal maps on a solid skin-tight shell; no modelled holes"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned: Root_M 258, Hip Twist 173 each, Knee ~150 each (measured), 2.6 mm off the skin",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the leg shell",
+    "in_normal_map": "net relief",
+    "in_colour_only": "net and back seam line"
+   },
+   "notes": "Ends at the ankle, z 0.20 m (measured), under the boots.",
+   "reference_value": 2,
+   "technique": [
+    "2,196 triangles (measured)",
+    "shipped in the Helmet slot (from the brief)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

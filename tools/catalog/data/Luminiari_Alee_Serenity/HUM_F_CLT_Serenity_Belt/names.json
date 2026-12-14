@@ -1,0 +1,377 @@
+{
+ "visual": "HUM_F_CLT_Serenity_Belt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#01",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 254,
+    "centroid_cm": [
+     0,
+     124,
+     -13
+    ]
+   },
+   "name": "heart ring buckle, upper arcs: round wire heart at the belt front",
+   "type": "ring",
+   "also": [
+    "buckle",
+    "charm"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "joins the two belt ends at centre front (touches #03, #04); Spine2_M only (measured)",
+    "edges": "round wire, open sheet ends (measured)",
+    "ends": "the V of the heart is part of the band #04 (from the pictures)",
+    "closure": "heart ring stands in for a buckle",
+    "modelled": "wire tube",
+    "in_normal_map": "none visible",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "A ring made of two pieces in two parts: look at #01 with #04 together.",
+   "reference_value": 2,
+   "technique": [
+    "254 triangles for the upper half of the heart, 8.4 x 2.7 cm",
+    "the heart is split: these arcs here, the lower V merged into the band mesh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#02",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 664,
+    "centroid_cm": [
+     0,
+     122,
+     -11
+    ]
+   },
+   "name": "pair of small front belt bows either side of the heart: each two loops, knot and two tails, built from 4 shells",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "separate knot shell over the join"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the belt band each side of the heart (touches #03-#06); Spine2_M 316, Spine1_M 24 (measured)",
+    "edges": "closed shells, thickness share 0.98 (measured)",
+    "ends": "tails #05/#06 fall from the knot",
+    "closure": "none; decorative",
+    "modelled": "loop and knot volumes",
+    "in_normal_map": "fold lines on the loop",
+    "in_colour_only": "Leather_Secondary 0.76, Cloth_Primary 0.24 (measured)"
+   },
+   "notes": "Each shell is a closed puffy volume, not a folded ribbon sheet.",
+   "reference_value": 3,
+   "technique": [
+    "shells per bow: loop + knot #02 (332 tris, ~8.5 cm), second loop #03 (172 tris, ~6 cm), tails #05 and #06 (44 tris each, ~8 x 3.5 cm)",
+    "about 590 triangles per bow, closed shells, 13-15 mm off skin",
+    "texel density 2,840-3,850/m, higher than the dress"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_Serenity_Belt:front-bows",
+    "what": "pair of small front belt bows",
+    "role": "loop and knot"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#03",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     122,
+     -13
+    ]
+   },
+   "name": "part of the front belt bows: the second loop, pair",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "set against the knot of #02 (measured: touches #02)",
+    "edges": "closed shell, thickness share 0.99 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "puffy loop",
+    "in_normal_map": "fold lines",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "344 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_Serenity_Belt:front-bows",
+    "what": "pair of small front belt bows",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#04",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 1954,
+    "centroid_cm": [
+     0,
+     120,
+     -6
+    ]
+   },
+   "name": "belt band: wide white belt with square studs, the heart V at the front",
+   "type": "belt",
+   "also": [
+    "stud",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "band round the waist with raised edge piping"
+    },
+    {
+     "type": "stud",
+     "note": "square studs either side, modelled"
+    },
+    {
+     "type": "ring",
+     "note": "lower V of the heart ring"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned round the waist, Spine1_M 648, Spine2_M 514, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.31 (measured); raised edge rolls",
+    "ends": "band ends meet at the heart ring #01",
+    "closure": "heart ring, decorative (from the pictures)",
+    "modelled": "band, edge rolls, studs",
+    "in_normal_map": "swirl embossing on the band",
+    "in_colour_only": "studs dark by colour; UV share Metal_Primary 0.94, Leather_Primary 0.06 (measured)"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "1,954 triangles, 25 x 8 x 20 cm, 8.6 mm off skin",
+    "studs modelled as small boxes on the band",
+    "embossed pattern in the normal map at 3,378 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#05",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 88,
+    "centroid_cm": [
+     0,
+     120,
+     -11
+    ]
+   },
+   "name": "part of the front belt bows: one tail, pair",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the knot of #02 (measured: touches #02)",
+    "edges": "closed shell, thickness share 0.96 (measured)",
+    "ends": "pointed cut tail",
+    "closure": null,
+    "modelled": "flat tail",
+    "in_normal_map": "edge fold",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "88 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_Serenity_Belt:front-bows",
+    "what": "pair of small front belt bows",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#06",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 88,
+    "centroid_cm": [
+     0,
+     120,
+     -12
+    ]
+   },
+   "name": "part of the front belt bows: the other tail, pair",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the knot of #02",
+    "edges": "closed shell, thickness share 0.98 (measured)",
+    "ends": "pointed cut tail",
+    "closure": null,
+    "modelled": "flat tail",
+    "in_normal_map": "edge fold",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "88 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_Serenity_Belt:front-bows",
+    "what": "pair of small front belt bows",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#07",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     120,
+     7
+    ]
+   },
+   "name": "part of the back bow: the knot wrap",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "separate knot shell over the join"
+    }
+   ],
+   "construction": {
+    "held_by": "centre back of the belt, Spine1_M only (measured)",
+    "edges": "open sheet, thickness share 0.59 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "knot wrap",
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 1.8 x 2.6 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_Serenity_Belt:back-bow",
+    "what": "large back belt bow",
+    "role": "knot"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#08",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 864,
+    "centroid_cm": [
+     0,
+     120,
+     8
+    ]
+   },
+   "name": "large back belt bow: two loops, knot and two tails, built from 3 shells (loops a mirrored pair)",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knot shown as a wrap over the join; nothing is tied"
+    }
+   ],
+   "construction": {
+    "held_by": "sits at centre back of the belt (touches #07, #09); Spine1_M 234, Spine2_M 174, Root_M 82 (measured)",
+    "edges": "open sheets with thickness, share 0.45 (measured); edges rolled",
+    "ends": "tails #09 end in angled cuts",
+    "closure": "none; decorative",
+    "modelled": "loops standing off the back, 25 mm off skin",
+    "in_normal_map": "cloth grain and fold shading",
+    "in_colour_only": "Leather_Primary 1.0 (measured)"
+   },
+   "notes": "Loops are hollow-backed open shells; seen from the side they read as stiff.",
+   "reference_value": 3,
+   "technique": [
+    "shells: loops #08 (864 tris pair, 18 x 12 x 5 cm), knot #07 (192 tris), tails #09 (520 tris pair, 18 x 16 x 8 cm)",
+    "about 1,580 triangles for the whole bow",
+    "Root_M weight on the tails so they swing with the hips",
+    "texel density ~1,350/m, lower than the small front bows"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_Serenity_Belt:back-bow",
+    "what": "large back belt bow",
+    "role": "loops"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Belt#09",
+   "match": {
+    "mesh": "Serenity_Belt",
+    "triangles": 520,
+    "centroid_cm": [
+     0,
+     113,
+     9
+    ]
+   },
+   "name": "part of the back bow: the two tails",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hang from the knot #07 over the skirt; Root_M 154, Spine1_M 144 (measured)",
+    "edges": "open sheet, thickness share 0.56 (measured)",
+    "ends": "angled cut ends",
+    "closure": null,
+    "modelled": "tail shape",
+    "in_normal_map": "fold shading",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "520 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_Serenity_Belt:back-bow",
+    "what": "large back belt bow",
+    "role": "tail"
+   }
+  }
+ ],
+ "retired": []
+}

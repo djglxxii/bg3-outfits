@@ -1,0 +1,188 @@
+{
+ "visual": "HUM_F_FRQ_Frost_Queen_Body_Skirt_Queen_Squished_Ribbed",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_FRQ_Frost_Queen_Body_Skirt_Queen_Squished_Ribbed#01",
+   "match": {
+    "mesh": "Body.Skirt.Side.B",
+    "triangles": 1112,
+    "centroid_cm": [
+     0,
+     80,
+     1
+    ]
+   },
+   "name": "side skirt panels, pair, hanging from the hips with a cowl drape at the top and a ragged ice-cut hem",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "hem",
+    "cut-out",
+    "panel skirt"
+   ],
+   "features": [
+    {
+     "type": "panel skirt",
+     "note": "two long side panels open front and back"
+    },
+    {
+     "type": "panel",
+     "note": "cowl-draped top"
+    },
+    {
+     "type": "hem",
+     "note": "ragged hem with crystal-shaped holes, alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "from the hips; Hip twists 146/144, Root_M 130, Knee 76/74 (measured); cloth-simulated through a proxy (StretchLimit 1.2, CompressionLimit 0.8, Damping 0.02, AnimDriveSpringForce 25, SolverFrequency 30, no wind; facts.json); top edge sits under the hip ornament (from the pictures)",
+    "edges": "doubled sheet: each panel two layers about 3 mm apart (4 members of 278, thickness share 0.81, measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cowl folds at the top, panel flare",
+    "in_normal_map": "fine folds, ice-crack hem pattern",
+    "in_colour_only": "crystal holes near the hem are alpha"
+   },
+   "notes": "Doubled layers give the panels thickness at no shader cost. Proxy-driven cloth on Hip/Knee weights.",
+   "reference_value": 3,
+   "technique": [
+    "1,112 triangles (278 per layer), 68 x 89 x 38 cm, z 0.28-1.17 m",
+    "246-triangle physics proxy drives the 1,112 drawn",
+    "off skin median 38 mm, p90 149 mm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_FRQ_Frost_Queen_Body_Skirt_Queen_Squished_Ribbed#02",
+   "match": {
+    "mesh": "Body.Skirt.Front.Back.B",
+    "triangles": 852,
+    "centroid_cm": [
+     0,
+     78,
+     -11
+    ]
+   },
+   "name": "centre front skirt panel with a cowl at the top and a hanging tassel cord, ragged hem",
+   "type": "loincloth",
+   "also": [
+    "panel",
+    "cord",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "loincloth",
+     "note": "narrow front drape 19 cm wide"
+    },
+    {
+     "type": "cord",
+     "note": "tassel cord hanging from the cowl, modelled relief"
+    },
+    {
+     "type": "hem",
+     "note": "ragged hem, alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "from the front of the hips, Root_M only 498 (measured); cloth-simulated through a proxy (StretchLimit 1.2, CompressionLimit 0.8, Damping 0.02, AnimDriveSpringForce 25, SolverFrequency 30, no wind; facts.json); top under the hip ornament",
+    "edges": "doubled sheet, 2 members of 426, thickness share 0.85 (measured)",
+    "ends": "tassel ends at mid-thigh",
+    "closure": null,
+    "modelled": "cowl, tassel",
+    "in_normal_map": "folds, frost spots",
+    "in_colour_only": "dark spotted pattern in the colour map"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "852 triangles, 19 x 83 x 5 cm, z 0.27-1.10 m",
+    "599-triangle proxy for front+back mesh",
+    "off skin median 48 mm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_FRQ_Frost_Queen_Body_Skirt_Queen_Squished_Ribbed#03",
+   "match": {
+    "mesh": "Body.Skirt.Front.Back.B",
+    "triangles": 173,
+    "centroid_cm": [
+     0,
+     66,
+     16
+    ]
+   },
+   "name": "centre back skirt panel, outer layer",
+   "type": "loincloth",
+   "also": [
+    "panel",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "loincloth",
+     "note": "narrow back drape 17 cm wide"
+    },
+    {
+     "type": "hem",
+     "note": "ragged hem, alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back of the hips; Knee_L 37, Root_M 24, Knee_R 19, Hip twists (measured); cloth-simulated through a proxy (StretchLimit 1.2, CompressionLimit 0.8, Damping 0.02, AnimDriveSpringForce 25, SolverFrequency 30, no wind; facts.json)",
+    "edges": "one of two layers (#04), thickness share 0.71 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat panel with slight folds",
+    "in_normal_map": "folds, ice-crack hem",
+    "in_colour_only": null
+   },
+   "notes": "Pairs with #04 as outer/inner layer.",
+   "reference_value": 2,
+   "technique": [
+    "173 triangles, 17 x 89 x 13 cm, z 0.28-1.16 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_FRQ_Frost_Queen_Body_Skirt_Queen_Squished_Ribbed#04",
+   "match": {
+    "mesh": "Body.Skirt.Front.Back.B",
+    "triangles": 173,
+    "centroid_cm": [
+     0,
+     66,
+     16
+    ]
+   },
+   "name": "centre back skirt panel, inner layer",
+   "type": "loincloth",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "loincloth",
+     "note": "inner layer of the back drape"
+    }
+   ],
+   "construction": {
+    "held_by": "as #03 (measured weights near identical)",
+    "edges": "inner layer, thickness share 0.76 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat panel",
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "Duplicate layer of #03.",
+   "reference_value": 1,
+   "technique": [
+    "173 triangles, 2 mm inside #03"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

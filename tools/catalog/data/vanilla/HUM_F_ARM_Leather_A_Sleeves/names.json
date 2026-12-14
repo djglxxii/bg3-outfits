@@ -1,0 +1,296 @@
+{
+ "visual": "HUM_F_ARM_Leather_A_Sleeves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     151,
+     -1
+    ]
+   },
+   "name": "flat lacing strip zig-zag at the shoulder, pair",
+   "type": "lacing",
+   "also": [
+    "criss-cross",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 36.5 x 4.1 x 4.0 cm, off skin median 8.55 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences",
+    "thickness share 0.708, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     150,
+     7
+    ]
+   },
+   "name": "flat lacing strip zig-zag, second, pair",
+   "type": "lacing",
+   "also": [
+    "criss-cross",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 35.9 x 3.4 x 3.4 cm, off skin median 6.81 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences",
+    "thickness share 0.881, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "lace tie with a knot and two hanging ends at the shoulder, pair",
+   "type": "tie",
+   "also": [
+    "lace",
+    "knot",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 46.0 x 2.4 x 1.8 cm, off skin median 7.05 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.987, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 1056,
+    "centroid_cm": [
+     0,
+     145,
+     4
+    ]
+   },
+   "name": "criss-cross lacing down the upper arm, pair",
+   "type": "lacing",
+   "also": [
+    "criss-cross",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1056 triangles, 63.8 x 9.6 x 5.8 cm, off skin median 8.09 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.978, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 370,
+    "centroid_cm": [
+     0,
+     140,
+     5
+    ]
+   },
+   "name": "lace tie with a knot and two hanging ends at the elbow, pair",
+   "type": "tie",
+   "also": [
+    "lace",
+    "knot",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "370 triangles, 68.5 x 2.4 x 1.7 cm, off skin median 6.78 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.99, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 1040,
+    "centroid_cm": [
+     0,
+     135,
+     4
+    ]
+   },
+   "name": "criss-cross lacing down the forearm, pair",
+   "type": "lacing",
+   "also": [
+    "criss-cross",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1040 triangles, 91.8 x 9.6 x 5.7 cm, off skin median 6.35 mm",
+    "bones Elbow_R, Elbow_L, Shoulder_R; max 4 influences",
+    "thickness share 0.977, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 7604,
+    "centroid_cm": [
+     0,
+     133,
+     2
+    ]
+   },
+   "name": "long fitted leather sleeve with split panels, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "7604 triangles, 127.4 x 36.4 x 17.6 cm, off skin median 6.79 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.402, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Sleeves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Sleeves_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "lace tie with a knot and two hanging ends at the wrist, pair",
+   "type": "tie",
+   "also": [
+    "lace",
+    "knot",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 96.3 x 2.2 x 1.1 cm, off skin median 3.06 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.98, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

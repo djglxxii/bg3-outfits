@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Circlet_B_Ketheric",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_B_Ketheric#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_B_Ketheric_Mesh",
+    "triangles": 526,
+    "centroid_cm": [
+     0,
+     177,
+     -3
+    ]
+   },
+   "name": "circlet band",
+   "type": "circlet",
+   "also": [
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "526 triangles, 15.7 x 2.7 x 20.0 cm, off skin median 227.36 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_B_Ketheric#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_B_Ketheric_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     0,
+     176,
+     -10
+    ]
+   },
+   "name": "front ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1090 triangles, 3.8 x 3.1 x 1.0 cm, off skin median 240.88 mm",
+    "bones ; max None influences",
+    "thickness share 0.649, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

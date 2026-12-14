@@ -1,0 +1,878 @@
+{
+ "visual": "HUM_F_ARM_PlateMail_A_2_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Mesh",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     158,
+     2
+    ]
+   },
+   "name": "raised plate gorget ring",
+   "type": "gorget",
+   "also": [
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "932 triangles, 20.3 x 11.6 x 22.0 cm, off skin median 43.54 mm",
+    "bones Neck_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.88, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Chain_Alpha_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     0,
+     156,
+     0
+    ]
+   },
+   "name": "chain round the neck, flat alpha-cut strip",
+   "type": "chain",
+   "also": [
+    "necklace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 21.8 x 13.0 x 26.1 cm, off skin median 47.62 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Chain_Alpha_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     0,
+     155,
+     0
+    ]
+   },
+   "name": "dark backing ring under the neck chain",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 22.4 x 12.4 x 27.2 cm, off skin median 48.92 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.062, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Mesh",
+    "triangles": 1203,
+    "centroid_cm": [
+     0,
+     155,
+     0
+    ]
+   },
+   "name": "draped cowl over the collar",
+   "type": "cowl",
+   "also": [
+    "hood",
+    "scarf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1203 triangles, 24.5 x 17.9 x 28.5 cm, off skin median 36.34 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.408, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     154,
+     -1
+    ]
+   },
+   "name": "eight-lobed rosette boss on the shoulder, pair",
+   "type": "boss",
+   "also": [
+    "rosette",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 23.3 x 1.9 x 2.9 cm, off skin median 24.28 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.587, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 254,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "padded stand collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "254 triangles, 17.0 x 8.7 x 16.6 cm, off skin median 4.73 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.635, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 270,
+    "centroid_cm": [
+     -11,
+     153,
+     8
+    ]
+   },
+   "name": "eight-lobed rosette boss on the shoulder, her left",
+   "type": "boss",
+   "also": [
+    "rosette",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 3.2 x 2.9 x 2.4 cm, off skin median 15.07 mm",
+    "bones Scapula_L; max 3 influences",
+    "thickness share 0.672, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 342,
+    "centroid_cm": [
+     9,
+     153,
+     7
+    ]
+   },
+   "name": "small strap with rosette, her right",
+   "type": "strap",
+   "also": [
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "342 triangles, 25.7 x 4.5 x 8.0 cm, off skin median 10.19 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.887, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     152,
+     -10
+    ]
+   },
+   "name": "tooled square studs on the gorget, three",
+   "type": "stud",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 23.2 x 9.1 x 9.3 cm, off skin median 65.81 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.194, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     151,
+     -12
+    ]
+   },
+   "name": "tooled square plate with boss at the neck, pair",
+   "type": "plate",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 16.7 x 5.5 x 3.9 cm, off skin median 65.77 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.219, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     0,
+     145,
+     3
+    ]
+   },
+   "name": "mail drop under the arm, pair",
+   "type": "mail",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 37.3 x 14.0 x 14.4 cm, off skin median 4.49 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.047, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Mesh",
+    "triangles": 3184,
+    "centroid_cm": [
+     0,
+     141,
+     0
+    ]
+   },
+   "name": "tooled breastplate with raised scrollwork",
+   "type": "breastplate",
+   "also": [
+    "cuirass",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3184 triangles, 31.7 x 40.5 x 30.4 cm, off skin median 10.09 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.289, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     0,
+     141,
+     2
+    ]
+   },
+   "name": "small strap pieces at the back, four, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 25.9 x 31.1 x 13.9 cm, off skin median 14.63 mm",
+    "bones Spine2_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.958, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 1112,
+    "centroid_cm": [
+     0,
+     141,
+     2
+    ]
+   },
+   "name": "buckles at the back, four, pair",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1112 triangles, 26.4 x 31.8 x 8.2 cm, off skin median 10.71 mm",
+    "bones Spine2_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.956, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 1576,
+    "centroid_cm": [
+     0,
+     140,
+     5
+    ]
+   },
+   "name": "mail sleeve caps, three",
+   "type": "sleeve",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1576 triangles, 69.0 x 24.0 x 15.3 cm, off skin median 8.14 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.377, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     138,
+     -4
+    ]
+   },
+   "name": "eight-lobed rosette boss at the shoulder, second, pair",
+   "type": "boss",
+   "also": [
+    "rosette",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 31.3 x 3.3 x 3.0 cm, off skin median 30.31 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.525, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     137,
+     1
+    ]
+   },
+   "name": "tooled strap with square buckle, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "348 triangles, 31.7 x 3.8 x 8.6 cm, off skin median 23.68 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.978, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     137,
+     1
+    ]
+   },
+   "name": "hook pin at the shoulder, pair",
+   "type": "hook",
+   "also": [
+    "pin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 31.2 x 0.9 x 2.9 cm, off skin median 24.93 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     137,
+     2
+    ]
+   },
+   "name": "hinge plate with two knuckles and a boss, pair",
+   "type": "hinge",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 31.8 x 3.3 x 2.6 cm, off skin median 21.13 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.958, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     136,
+     2
+    ]
+   },
+   "name": "tooled strap end, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 32.0 x 5.6 x 11.4 cm, off skin median 25.39 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.933, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Mesh",
+    "triangles": 1160,
+    "centroid_cm": [
+     0,
+     132,
+     6
+    ]
+   },
+   "name": "tooled couter with scrollwork, pair",
+   "type": "couter",
+   "also": [
+    "elbow cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1160 triangles, 84.3 x 11.1 x 16.9 cm, off skin median 12.24 mm",
+    "bones Shoulder_R, Shoulder_L, Elbow_R; max 2 influences",
+    "thickness share 0.683, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 540,
+    "centroid_cm": [
+     0,
+     128,
+     6
+    ]
+   },
+   "name": "eight-lobed rosette boss at the back, pair",
+   "type": "boss",
+   "also": [
+    "rosette",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "540 triangles, 16.4 x 3.1 x 1.9 cm, off skin median 10.53 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 0.504, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     127,
+     -5
+    ]
+   },
+   "name": "eight-lobed rosette boss on the chest, pair",
+   "type": "boss",
+   "also": [
+    "rosette",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 24.1 x 2.7 x 2.8 cm, off skin median 7.17 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.471, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     127,
+     3
+    ]
+   },
+   "name": "short strap at the back, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 22.1 x 3.2 x 6.4 cm, off skin median 3.54 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 0.95, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Body_Sleeves_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "fitted forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1090 triangles, 117.5 x 21.3 x 14.1 cm, off skin median 4.17 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 4 influences",
+    "thickness share 0.23, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

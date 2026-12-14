@@ -1,0 +1,917 @@
+{
+ "visual": "HUM_F_CLT_Rich_E_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     159,
+     0
+    ]
+   },
+   "name": "stand collar with a corded top edge, open at the front",
+   "type": "collar",
+   "also": [
+    "stand collar",
+    "cord",
+    "piping"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "sheet (0.57) with a modelled cord edge",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "492 triangles, 11.3 x 12.6 x 11.8 cm, off skin median 53.49 mm",
+    "bones Neck_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.568, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 780,
+    "centroid_cm": [
+     0,
+     156,
+     -3
+    ]
+   },
+   "name": "heart-shaped collar ornament with beaded rim and spikes, pair",
+   "type": "ornament",
+   "also": [
+    "collar point",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "beads and spikes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "780 triangles, 8.6 x 2.9 x 1.7 cm, off skin median 33.07 mm",
+    "bones Neck_M; max 2 influences; cloth-simulated",
+    "thickness share 0.897, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 370,
+    "centroid_cm": [
+     -1,
+     151,
+     -6
+    ]
+   },
+   "name": "twisted-cord frog toggle with a curled loop end, at the collar",
+   "type": "closure",
+   "also": [
+    "frog",
+    "toggle",
+    "cord",
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed tube, twist modelled",
+    "ends": null,
+    "closure": "loop over a ball button",
+    "modelled": "twist and curl",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "370 triangles, 5.0 x 1.4 x 1.4 cm, off skin median 18.95 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 2639,
+    "centroid_cm": [
+     0,
+     143,
+     -13
+    ]
+   },
+   "name": "ornate scrollwork bar across the front opening, upper",
+   "type": "clasp",
+   "also": [
+    "frog",
+    "scroll",
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": "decorative bar across the opening",
+    "modelled": "scrolls and bosses",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "2,639 triangles for one bar.",
+   "reference_value": 2,
+   "technique": [
+    "2639 triangles, 12.5 x 2.3 x 1.8 cm, off skin median 19.02 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.95, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 246,
+    "centroid_cm": [
+     -1,
+     141,
+     -14
+    ]
+   },
+   "name": "twisted-cord frog toggle with a curled loop end, upper front",
+   "type": "closure",
+   "also": [
+    "frog",
+    "toggle",
+    "cord",
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed tube, twist modelled",
+    "ends": null,
+    "closure": "loop over a ball button",
+    "modelled": "twist and curl",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "246 triangles, 4.9 x 1.1 x 0.9 cm, off skin median 16.52 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.967, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 2639,
+    "centroid_cm": [
+     0,
+     137,
+     -16
+    ]
+   },
+   "name": "ornate scrollwork bar across the front opening, lower",
+   "type": "clasp",
+   "also": [
+    "frog",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2639 triangles, 13.8 x 2.9 x 1.5 cm, off skin median 7.92 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.933, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 2112,
+    "centroid_cm": [
+     -1,
+     135,
+     -13
+    ]
+   },
+   "name": "twisted-cord frog toggle with a curled loop end, three down the front",
+   "type": "closure",
+   "also": [
+    "frog",
+    "toggle",
+    "cord",
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed tube, twist modelled",
+    "ends": null,
+    "closure": "loop over a ball button",
+    "modelled": "twist and curl",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2112 triangles, 6.3 x 20.9 x 6.4 cm, off skin median 17.97 mm",
+    "bones Chest_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.953, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1250,
+    "centroid_cm": [
+     0,
+     134,
+     -12
+    ]
+   },
+   "name": "small twisted-cord frog toggles, three down the lower front",
+   "type": "closure",
+   "also": [
+    "frog",
+    "toggle",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1250 triangles, 7.0 x 36.9 x 10.1 cm, off skin median 14.49 mm",
+    "bones Chest_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.925, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1542,
+    "centroid_cm": [
+     -5,
+     132,
+     -15
+    ]
+   },
+   "name": "large acanthus scroll clasp ending in a ring, her left breast",
+   "type": "clasp",
+   "also": [
+    "scroll",
+    "ornament",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "leaves and scrolls",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1542 triangles, 7.2 x 3.3 x 1.3 cm, off skin median 19.59 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.925, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 2291,
+    "centroid_cm": [
+     5,
+     131,
+     -15
+    ]
+   },
+   "name": "large acanthus scroll clasp ending in a round boss, her right breast",
+   "type": "clasp",
+   "also": [
+    "scroll",
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2291 triangles, 8.2 x 4.0 x 1.3 cm, off skin median 20.1 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.935, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1612,
+    "centroid_cm": [
+     0,
+     130,
+     1
+    ]
+   },
+   "name": "openwork twisted lattice band down the upper sleeve, pair",
+   "type": "trim",
+   "also": [
+    "interlace",
+    "lattice",
+    "armband"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "closed openwork solid (0.96)",
+    "ends": null,
+    "closure": null,
+    "modelled": "openings as geometry",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1612 triangles, 96.8 x 18.0 x 7.0 cm, off skin median 14.99 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 2 influences; cloth-simulated",
+    "thickness share 0.958, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1604,
+    "centroid_cm": [
+     0,
+     130,
+     8
+    ]
+   },
+   "name": "second openwork lattice band down the sleeve, pair",
+   "type": "trim",
+   "also": [
+    "interlace",
+    "lattice"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the arm",
+    "edges": "closed openwork solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1604 triangles, 97.0 x 18.0 x 6.4 cm, off skin median 16.42 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences; cloth-simulated",
+    "thickness share 0.979, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 5224,
+    "centroid_cm": [
+     0,
+     127,
+     1
+    ]
+   },
+   "name": "fitted frock coat with stand collar, long sleeves and knee-length split skirt",
+   "type": "coat",
+   "also": [
+    "frock coat",
+    "doublet",
+    "skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso, arms and legs, cloth-flagged",
+    "edges": "single sheet (0.47)",
+    "ends": null,
+    "closure": null,
+    "modelled": "skirt flare, split",
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5224 triangles, 107.6 x 97.6 x 35.5 cm, off skin median 17.73 mm",
+    "bones Chest_M, Neck_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.466, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1036,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "diamond-quilted cuffs, pair",
+   "type": "cuff",
+   "also": [
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "closed band (0.53)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "diamond quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1036 triangles, 120.3 x 21.2 x 14.6 cm, off skin median 10.31 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 2 influences; cloth-simulated",
+    "thickness share 0.531, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     123,
+     -14
+    ]
+   },
+   "name": "pair of S-scrolls framing the centre chest ornament",
+   "type": "ornament",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 4.9 x 4.6 x 1.2 cm, off skin median 15.92 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.924, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "quatrefoil stud with a pyramid centre, chest pair",
+   "type": "stud",
+   "also": [
+    "ornament",
+    "quatrefoil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid, faceted",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 25.4 x 2.1 x 2.2 cm, off skin median 19.96 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.946, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     122,
+     -7
+    ]
+   },
+   "name": "quatrefoil stud with a pyramid centre, chest pair",
+   "type": "stud",
+   "also": [
+    "ornament",
+    "quatrefoil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid, faceted",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 24.0 x 2.0 x 2.1 cm, off skin median 15.22 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.942, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     122,
+     -3
+    ]
+   },
+   "name": "belt with a row of diamond studs",
+   "type": "belt",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist",
+    "edges": "closed band (0.85)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stud insets",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 25.0 x 4.8 x 21.7 cm, off skin median 14.2 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.848, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     122,
+     5
+    ]
+   },
+   "name": "quatrefoil stud with a pyramid centre, back pair",
+   "type": "stud",
+   "also": [
+    "ornament",
+    "quatrefoil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid, faceted",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 21.2 x 2.1 x 1.7 cm, off skin median 25.68 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.967, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     122,
+     8
+    ]
+   },
+   "name": "quatrefoil stud with a pyramid centre, centre back",
+   "type": "stud",
+   "also": [
+    "ornament",
+    "quatrefoil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid, faceted",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 2.0 x 2.1 x 0.7 cm, off skin median 39.59 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.959, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     122,
+     7
+    ]
+   },
+   "name": "quatrefoil stud with a pyramid centre, back pair",
+   "type": "stud",
+   "also": [
+    "ornament",
+    "quatrefoil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid, faceted",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 12.4 x 2.1 x 0.8 cm, off skin median 29.93 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.975, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     122,
+     -12
+    ]
+   },
+   "name": "quatrefoil stud with a pyramid centre, lower chest pair",
+   "type": "stud",
+   "also": [
+    "ornament",
+    "quatrefoil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solid, faceted",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 15.4 x 2.0 x 1.1 cm, off skin median 12.33 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.913, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     122,
+     -13
+    ]
+   },
+   "name": "faceted diamond plate at centre chest",
+   "type": "plate",
+   "also": [
+    "diamond",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "open faceted plate",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 4.0 x 5.9 x 1.6 cm, off skin median 13.42 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.274, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     121,
+     -13
+    ]
+   },
+   "name": "scroll frame round the centre diamond",
+   "type": "ornament",
+   "also": [
+    "scroll",
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 5.0 x 6.4 x 1.3 cm, off skin median 12.41 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.915, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_E_Body#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 246,
+    "centroid_cm": [
+     -1,
+     117,
+     -12
+    ]
+   },
+   "name": "twisted-cord frog toggle with a curled loop end, at the waist",
+   "type": "closure",
+   "also": [
+    "frog",
+    "toggle",
+    "cord",
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest bones over the coat, cloth-flagged mesh; no fixing modelled",
+    "edges": "closed tube, twist modelled",
+    "ends": null,
+    "closure": "loop over a ball button",
+    "modelled": "twist and curl",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "246 triangles, 5.0 x 1.4 x 1.0 cm, off skin median 9.33 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.984, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "visual": "HUM_F_CLT_Headwear_I",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_I#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_I_Mesh",
+    "triangles": 1167,
+    "centroid_cm": [
+     5,
+     173,
+     1
+    ]
+   },
+   "name": "cap half",
+   "type": "cap",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1167 triangles, 10.3 x 26.2 x 21.9 cm, off skin median 190.33 mm",
+    "bones ; max None influences",
+    "thickness share 0.293, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_I#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_I_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     -5,
+     173,
+     1
+    ]
+   },
+   "name": "cap half, second",
+   "type": "cap",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1090 triangles, 10.0 x 25.5 x 21.9 cm, off skin median 187.1 mm",
+    "bones ; max None influences",
+    "thickness share 0.302, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_I#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_I_Mesh",
+    "triangles": 174,
+    "centroid_cm": [
+     0,
+     172,
+     -1
+    ]
+   },
+   "name": "inner piece",
+   "type": "cap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "174 triangles, 18.0 x 12.9 x 20.9 cm, off skin median 157.76 mm",
+    "bones ; max None influences",
+    "thickness share 0.618, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_I#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_I_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     -8,
+     165,
+     -2
+    ]
+   },
+   "name": "ear flap",
+   "type": "flap",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 3.0 x 14.3 x 8.6 cm, off skin median 105.9 mm",
+    "bones ; max None influences",
+    "thickness share 0.953, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_I#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_I_Mesh",
+    "triangles": 143,
+    "centroid_cm": [
+     8,
+     164,
+     -2
+    ]
+   },
+   "name": "ear flap, second",
+   "type": "flap",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "143 triangles, 3.3 x 14.1 x 10.8 cm, off skin median 94.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.978, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_I#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_I_Mesh",
+    "triangles": 236,
+    "centroid_cm": [
+     -7,
+     156,
+     -4
+    ]
+   },
+   "name": "tie under the chin",
+   "type": "tie",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "236 triangles, 1.3 x 7.8 x 1.6 cm, off skin median 47.75 mm",
+    "bones ; max None influences",
+    "thickness share 0.983, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_I#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_I_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     7,
+     156,
+     -5
+    ]
+   },
+   "name": "tie under the chin, second",
+   "type": "tie",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 1.7 x 7.1 x 2.2 cm, off skin median 47.04 mm",
+    "bones ; max None influences",
+    "thickness share 0.981, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

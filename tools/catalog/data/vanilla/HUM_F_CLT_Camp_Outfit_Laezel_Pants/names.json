@@ -1,0 +1,173 @@
+{
+ "visual": "HUM_F_CLT_Camp_Outfit_Laezel_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Laezel_Pants#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Laezel_Pants_Mesh",
+    "triangles": 704,
+    "centroid_cm": [
+     0,
+     114,
+     -6
+    ]
+   },
+   "name": "belt band round the waist, back and sides",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "narrow belt, tooled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.859 (measured)",
+    "ends": "ends go into the ring #02",
+    "closure": null,
+    "modelled": "band with thickness (0.86)",
+    "in_normal_map": "tooled edge",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "704 triangles, 30 x 7 x 21 cm",
+    "bones Spine1_M, Root_M, max 4 influences; off skin median 10.72 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Laezel_Pants#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Laezel_Pants_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     113,
+     -12
+    ]
+   },
+   "name": "belt ring at the front",
+   "type": "ring",
+   "also": [
+    "buckle"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "ring joining the belt ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.68 (measured)",
+    "ends": null,
+    "closure": "ring closure",
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 6 x 6 x 1 cm",
+    "bones Spine1_M, max 3 influences; off skin median 8.91 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Laezel_Pants#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Laezel_Pants_Mesh",
+    "triangles": 1012,
+    "centroid_cm": [
+     0,
+     113,
+     -6
+    ]
+   },
+   "name": "belt front with a round medallion plaque and stitched band",
+   "type": "plaque",
+   "also": [
+    "belt",
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "oval swirl medallion"
+    },
+    {
+     "type": "belt",
+     "note": "wide stitched waist band behind it"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured)",
+    "edges": "open sheet, thickness share 0.38 (measured)",
+    "ends": null,
+    "closure": "decorative plaque",
+    "modelled": "band and plaque relief",
+    "in_normal_map": "swirl pattern, stitching",
+    "in_colour_only": "metal"
+   },
+   "notes": "Githyanki-style plaque; useful example of a modelled medallion on a belt.",
+   "reference_value": 2,
+   "technique": [
+    "1,012 triangles, 32 x 17 x 21 cm",
+    "bones Spine1_M, Root_M, max 4 influences; off skin median 7.71 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Laezel_Pants#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Laezel_Pants_Mesh",
+    "triangles": 2781,
+    "centroid_cm": [
+     0,
+     74,
+     1
+    ]
+   },
+   "name": "calf-length trousers with a turned-up hem",
+   "type": "trousers",
+   "also": [
+    "hem",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "trousers",
+     "note": "fitted leg ending at mid calf"
+    },
+    {
+     "type": "hem",
+     "note": "rolled turn-up at the leg end"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Knee (measured)",
+    "edges": "open sheet, thickness share 0.077 (measured)",
+    "ends": "leg end: rolled turn-up modelled",
+    "closure": "no fly, belt covers the waist",
+    "modelled": "leg volume, turn-up",
+    "in_normal_map": "creases, weave",
+    "in_colour_only": null
+   },
+   "notes": "Ends at mid calf so boots cover the rest.",
+   "reference_value": 2,
+   "technique": [
+    "2,781 triangles, 38 x 73 x 25 cm",
+    "bones Root_M, Knee_L, Knee_R, max 4 influences; off skin median 8.49 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

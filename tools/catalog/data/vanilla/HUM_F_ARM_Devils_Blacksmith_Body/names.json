@@ -1,0 +1,917 @@
+{
+ "visual": "HUM_F_ARM_Devils_Blacksmith_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1432,
+    "centroid_cm": [
+     3,
+     157,
+     4
+    ]
+   },
+   "name": "claw necklace on knobbed bone links, her right",
+   "type": "necklace",
+   "also": [
+    "claw",
+    "tooth",
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1432 triangles, 12.4 x 7.9 x 10.0 cm, off skin median 8.8 mm",
+    "bones Chest_M, Neck_M; max 3 influences",
+    "thickness share 0.739, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     -6,
+     157,
+     2
+    ]
+   },
+   "name": "claw necklace on bone links, her left",
+   "type": "necklace",
+   "also": [
+    "claw",
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 3.6 x 4.1 x 6.8 cm, off skin median 7.28 mm",
+    "bones Neck_M, Chest_M; max 3 influences",
+    "thickness share 0.746, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1100,
+    "centroid_cm": [
+     -1,
+     152,
+     -4
+    ]
+   },
+   "name": "claw necklace at the front",
+   "type": "necklace",
+   "also": [
+    "claw",
+    "tooth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1100 triangles, 12.0 x 7.5 x 5.5 cm, off skin median 5.45 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.605, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 598,
+    "centroid_cm": [
+     -17,
+     149,
+     3
+    ]
+   },
+   "name": "spiked arm cuff, her left",
+   "type": "cuff",
+   "also": [
+    "spike",
+    "bracer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "598 triangles, 6.6 x 11.3 x 17.6 cm, off skin median 15.47 mm",
+    "bones Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.339, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 2004,
+    "centroid_cm": [
+     -1,
+     148,
+     6
+    ]
+   },
+   "name": "buckled strap over the shoulder, ten pieces, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2004 triangles, 24.2 x 13.6 x 21.4 cm, off skin median 6.03 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.668, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1126,
+    "centroid_cm": [
+     -20,
+     141,
+     7
+    ]
+   },
+   "name": "buckled arm straps, four pieces, her left",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1126 triangles, 8.5 x 12.7 x 12.3 cm, off skin median 5.22 mm",
+    "bones Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.838, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1538,
+    "centroid_cm": [
+     3,
+     138,
+     -14
+    ]
+   },
+   "name": "pointed leather spikess at the chest, four, her right",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1538 triangles, 27.4 x 18.2 x 32.3 cm, off skin median 16.63 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.867, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1000,
+    "centroid_cm": [
+     -19,
+     137,
+     3
+    ]
+   },
+   "name": "pointed leather spikess on the arm, ten, her left",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1000 triangles, 54.0 x 62.6 x 21.0 cm, off skin median 15.81 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.894, closed, 10 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 2026,
+    "centroid_cm": [
+     -6,
+     137,
+     -6
+    ]
+   },
+   "name": "pointed leather spikess at the chest, nine, her left",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2026 triangles, 46.1 x 26.8 x 31.5 cm, off skin median 14.09 mm",
+    "bones Chest_M, Shoulder_L_Twist_01, Spine2_M; max 4 influences",
+    "thickness share 0.853, closed, 9 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1418,
+    "centroid_cm": [
+     -1,
+     136,
+     -7
+    ]
+   },
+   "name": "pointed leather spikess at the front, six",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1418 triangles, 47.6 x 60.3 x 15.5 cm, off skin median 19.39 mm",
+    "bones Chest_M, Shoulder_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.824, closed, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1288,
+    "centroid_cm": [
+     -4,
+     135,
+     4
+    ]
+   },
+   "name": "pointed leather spikess at the back, ten",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1288 triangles, 47.5 x 47.5 x 29.8 cm, off skin median 16.09 mm",
+    "bones Chest_M, Shoulder_L_Twist_01, Spine2_M; max 4 influences",
+    "thickness share 0.86, closed, 10 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 712,
+    "centroid_cm": [
+     1,
+     134,
+     -13
+    ]
+   },
+   "name": "dagged shoulder plate with chain, pair",
+   "type": "pauldron",
+   "also": [
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "712 triangles, 26.6 x 13.1 x 12.0 cm, off skin median 12.09 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.955, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 2491,
+    "centroid_cm": [
+     -3,
+     127,
+     -13
+    ]
+   },
+   "name": "dagged bust plate with hanging chains, five pieces",
+   "type": "plate",
+   "also": [
+    "dagged",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2491 triangles, 18.7 x 17.5 x 13.8 cm, off skin median 11.0 mm",
+    "bones Spine2_M, Chest_M; max 4 influences",
+    "thickness share 0.958, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 4163,
+    "centroid_cm": [
+     1,
+     126,
+     -2
+    ]
+   },
+   "name": "strapless corset top with wrapped belt and O-ring, eleven pieces",
+   "type": "corset",
+   "also": [
+    "bustier",
+    "belt",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4163 triangles, 28.0 x 38.7 x 28.4 cm, off skin median 8.33 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.595, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1034,
+    "centroid_cm": [
+     2,
+     125,
+     -14
+    ]
+   },
+   "name": "chain swags with claws, three",
+   "type": "chain",
+   "also": [
+    "swag",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1034 triangles, 7.1 x 12.0 x 2.8 cm, off skin median 11.26 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 0.996, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 616,
+    "centroid_cm": [
+     4,
+     114,
+     -3
+    ]
+   },
+   "name": "pointed leather spikess at the hip, eight, her right",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "616 triangles, 37.0 x 25.2 x 19.2 cm, off skin median 16.74 mm",
+    "bones Root_M, Spine1_M, Chest_M; max 4 influences",
+    "thickness share 0.948, closed, 8 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 626,
+    "centroid_cm": [
+     0,
+     109,
+     -1
+    ]
+   },
+   "name": "pointed leather spikess at the hip, four, pair",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "626 triangles, 38.5 x 10.3 x 14.9 cm, off skin median 20.29 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.954, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1668,
+    "centroid_cm": [
+     0,
+     107,
+     -12
+    ]
+   },
+   "name": "front apron with claws and rings, twelve pieces",
+   "type": "apron",
+   "also": [
+    "tabard",
+    "claw",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1668 triangles, 21.4 x 16.4 x 3.2 cm, off skin median 17.75 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.947, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1836,
+    "centroid_cm": [
+     -1,
+     105,
+     -3
+    ]
+   },
+   "name": "pointed leather spikess on the thigh, six, pair",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1836 triangles, 53.3 x 65.7 x 26.1 cm, off skin median 15.51 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Chest_M; max 3 influences",
+    "thickness share 0.889, closed, mirrored pair, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1136,
+    "centroid_cm": [
+     0,
+     103,
+     11
+    ]
+   },
+   "name": "short trousers with rings, five pieces",
+   "type": "shorts",
+   "also": [
+    "trousers"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1136 triangles, 38.0 x 22.3 x 14.3 cm, off skin median 12.85 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.911, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 2908,
+    "centroid_cm": [
+     -3,
+     98,
+     0
+    ]
+   },
+   "name": "pointed leather spikes fringe on the thigh, twelve, pair",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2908 triangles, 51.2 x 67.1 x 22.0 cm, off skin median 16.76 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.886, closed, mirrored pair, 12 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 642,
+    "centroid_cm": [
+     -3,
+     98,
+     -1
+    ]
+   },
+   "name": "pointed leather spikess, four, her left",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "642 triangles, 39.7 x 34.5 x 21.0 cm, off skin median 20.49 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.9, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 854,
+    "centroid_cm": [
+     1,
+     92,
+     -2
+    ]
+   },
+   "name": "pointed leather spikess on the thigh, six, pair",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "854 triangles, 42.4 x 23.4 x 20.0 cm, off skin median 17.03 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 2 influences",
+    "thickness share 0.905, closed, mirrored pair, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 1124,
+    "centroid_cm": [
+     1,
+     85,
+     4
+    ]
+   },
+   "name": "pointed leather spikess at the seat, nine",
+   "type": "spike",
+   "also": [
+    "fringe",
+    "tooth",
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1124 triangles, 33.6 x 12.6 x 22.5 cm, off skin median 16.6 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 2 influences",
+    "thickness share 0.757, closed, 9 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Body_Mesh",
+    "triangles": 694,
+    "centroid_cm": [
+     0,
+     83,
+     -1
+    ]
+   },
+   "name": "ring belt of claws, fourteen pieces, pair",
+   "type": "belt",
+   "also": [
+    "claw",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "694 triangles, 8.0 x 4.3 x 15.0 cm, off skin median 14.22 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 2 influences",
+    "thickness share 0.693, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

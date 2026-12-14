@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Headwear_FlamingFist_A_Accessories",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_FlamingFist_A_Accessories#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_FlamingFist_A_Accessories_Mesh",
+    "triangles": 488,
+    "centroid_cm": [
+     0,
+     180,
+     4
+    ]
+   },
+   "name": "side ornament, pair",
+   "type": "ornament",
+   "also": [
+    "wing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "488 triangles, 14.0 x 4.8 x 20.5 cm, off skin median 236.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.281, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

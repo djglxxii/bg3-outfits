@@ -1,0 +1,873 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Leather_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     187,
+     14
+    ]
+   },
+   "name": "fur card cluster, 1",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 3.2 x 3.8 x 4.2 cm, off skin median 304.7 mm",
+    "bones ; max None influences",
+    "thickness share 0.475, open sheet, 8 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     186,
+     12
+    ]
+   },
+   "name": "small piece, 2",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 3.0 x 3.4 x 4.7 cm, off skin median 294.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.967, closed, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 141,
+    "centroid_cm": [
+     0,
+     186,
+     8
+    ]
+   },
+   "name": "small piece, 3",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "141 triangles, 2.7 x 4.0 x 6.1 cm, off skin median 285.04 mm",
+    "bones ; max None influences",
+    "thickness share 0.316, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 100,
+    "centroid_cm": [
+     0,
+     185,
+     15
+    ]
+   },
+   "name": "small piece, 4",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles, 3.2 x 1.8 x 3.6 cm, off skin median 286.52 mm",
+    "bones ; max None influences",
+    "thickness share 0.94, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 596,
+    "centroid_cm": [
+     0,
+     185,
+     14
+    ]
+   },
+   "name": "fur card cluster, 5",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "596 triangles, 5.6 x 21.9 x 9.8 cm, off skin median 292.12 mm",
+    "bones ; max None influences",
+    "thickness share 0.67, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     183,
+     2
+    ]
+   },
+   "name": "cap shell, layer 6",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 19.3 x 15.7 x 12.5 cm, off skin median 266.12 mm",
+    "bones ; max None influences",
+    "thickness share 0.029, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     182,
+     -2
+    ]
+   },
+   "name": "cap shell, layer 7",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 19.0 x 12.8 x 7.7 cm, off skin median 262.12 mm",
+    "bones ; max None influences",
+    "thickness share 0.006, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 244,
+    "centroid_cm": [
+     0,
+     181,
+     5
+    ]
+   },
+   "name": "cap shell, layer 8",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "244 triangles, 18.4 x 13.0 x 7.4 cm, off skin median 248.94 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     178,
+     16
+    ]
+   },
+   "name": "fur card cluster, 9",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 5.1 x 17.2 x 6.7 cm, off skin median 231.75 mm",
+    "bones ; max None influences",
+    "thickness share 0.492, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 121,
+    "centroid_cm": [
+     2,
+     176,
+     16
+    ]
+   },
+   "name": "fur card cluster, 10",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "121 triangles, 3.4 x 19.8 x 3.8 cm, off skin median 221.97 mm",
+    "bones ; max None influences",
+    "thickness share 0.682, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 794,
+    "centroid_cm": [
+     0,
+     176,
+     -6
+    ]
+   },
+   "name": "cap shell, layer 11",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "794 triangles, 20.4 x 21.5 x 18.0 cm, off skin median 209.69 mm",
+    "bones ; max None influences",
+    "thickness share 0.062, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     2,
+     175,
+     16
+    ]
+   },
+   "name": "fur card cluster, 12",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 6.2 x 21.0 x 4.9 cm, off skin median 200.92 mm",
+    "bones ; max None influences",
+    "thickness share 0.632, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     -2,
+     175,
+     16
+    ]
+   },
+   "name": "fur card cluster, 13",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 4.4 x 35.4 x 4.5 cm, off skin median 223.61 mm",
+    "bones ; max None influences",
+    "thickness share 0.835, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 497,
+    "centroid_cm": [
+     -2,
+     175,
+     16
+    ]
+   },
+   "name": "fur card cluster, 14",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "497 triangles, 7.0 x 27.0 x 6.7 cm, off skin median 212.27 mm",
+    "bones ; max None influences",
+    "thickness share 0.82, open sheet, 5 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 870,
+    "centroid_cm": [
+     0,
+     175,
+     -11
+    ]
+   },
+   "name": "cap shell, layer 15",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "870 triangles, 20.4 x 13.4 x 9.2 cm, off skin median 234.4 mm",
+    "bones ; max None influences",
+    "thickness share 0.226, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 631,
+    "centroid_cm": [
+     0,
+     174,
+     7
+    ]
+   },
+   "name": "cap shell, layer 16",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "631 triangles, 20.1 x 18.2 x 11.6 cm, off skin median 164.65 mm",
+    "bones ; max None influences",
+    "thickness share 0.073, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 227,
+    "centroid_cm": [
+     0,
+     171,
+     15
+    ]
+   },
+   "name": "fur card cluster, 17",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "227 triangles, 5.1 x 39.7 x 3.9 cm, off skin median 185.01 mm",
+    "bones ; max None influences",
+    "thickness share 0.613, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     0,
+     170,
+     -2
+    ]
+   },
+   "name": "cap shell, layer 18",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 19.6 x 16.2 x 24.1 cm, off skin median 169.66 mm",
+    "bones ; max None influences",
+    "thickness share 0.031, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_G_Mesh3",
+    "triangles": 330,
+    "centroid_cm": [
+     0,
+     169,
+     2
+    ]
+   },
+   "name": "leather cheek guard, pair",
+   "type": "cheek guard",
+   "also": [
+    "helmet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "330 triangles, 17.2 x 8.6 x 6.4 cm, off skin median 132.99 mm",
+    "bones ; max None influences",
+    "thickness share 0.842, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     -1,
+     169,
+     17
+    ]
+   },
+   "name": "fur card cluster, 20",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 6.5 x 43.4 x 6.7 cm, off skin median 176.28 mm",
+    "bones ; max None influences",
+    "thickness share 0.838, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 171,
+    "centroid_cm": [
+     0,
+     169,
+     16
+    ]
+   },
+   "name": "fur card cluster, 21",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "171 triangles, 7.2 x 36.3 x 8.7 cm, off skin median 154.15 mm",
+    "bones ; max None influences",
+    "thickness share 0.801, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     0,
+     168,
+     18
+    ]
+   },
+   "name": "fur card cluster, 22",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 5.6 x 42.9 x 5.4 cm, off skin median 170.3 mm",
+    "bones ; max None influences",
+    "thickness share 0.802, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Fur_Mesh",
+    "triangles": 355,
+    "centroid_cm": [
+     0,
+     168,
+     16
+    ]
+   },
+   "name": "fur card cluster, 23",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "355 triangles, 7.6 x 40.8 x 5.8 cm, off skin median 160.3 mm",
+    "bones ; max None influences",
+    "thickness share 0.761, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     167,
+     8
+    ]
+   },
+   "name": "cap shell, layer 24",
+   "type": "helmet",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 20.0 x 6.3 x 9.4 cm, off skin median 102.98 mm",
+    "bones ; max None influences",
+    "thickness share 0.069, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_C#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_C_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     166,
+     -3
+    ]
+   },
+   "name": "neck piece, pair",
+   "type": "neck guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 18.3 x 16.0 x 10.8 cm, off skin median 103.87 mm",
+    "bones ; max None influences",
+    "thickness share 0.115, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

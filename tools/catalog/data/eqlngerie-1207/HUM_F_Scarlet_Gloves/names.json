@@ -1,0 +1,82 @@
+{
+  "visual": "HUM_F_Scarlet_Gloves",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Scarlet_Gloves#01",
+      "match": {
+        "mesh": "Gloves.Body.A",
+        "triangles": 2488,
+        "centroid_cm": [
+          57,
+          121,
+          -2
+        ]
+      },
+      "name": "two-row bracelet of faceted stones on the right wrist",
+      "type": "bracelet",
+      "also": [
+        "gem"
+      ],
+      "features": [
+        {
+          "type": "gem",
+          "note": "octagonal faceted settings"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Wrist_R, Elbow_Twist_R, 3 influences",
+        "edges": null,
+        "ends": null,
+        "closure": null,
+        "modelled": "2,488 tris, every setting modelled",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "Right hand only; no glove in this visual.",
+      "reference_value": 2,
+      "technique": [
+        "2,488 tris for a 5 cm bracelet; 5 mm off the skin."
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Scarlet_Gloves#02",
+      "match": {
+        "mesh": "Gloves.Body.A",
+        "triangles": 1456,
+        "centroid_cm": [
+          68,
+          114,
+          -6
+        ]
+      },
+      "name": "cluster ring on the right middle finger",
+      "type": "finger ring",
+      "also": [
+        "gem"
+      ],
+      "features": [
+        {
+          "type": "gem",
+          "note": "oval centre stone in a halo of 12 small stones"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to MiddleFinger1_R, 2 influences",
+        "edges": null,
+        "ends": null,
+        "closure": null,
+        "modelled": "1,456 tris",
+        "in_normal_map": null,
+        "in_colour_only": "red centre stone"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "1,456 tris for a 3 cm ring."
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

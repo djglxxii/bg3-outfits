@@ -1,0 +1,196 @@
+{
+ "visual": "HUM_F_CLT_Bard_Belts_A_1",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Bard_Belts_A_1#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Belt_A_Mesh",
+    "triangles": 170,
+    "centroid_cm": [
+     -6,
+     143,
+     -11
+    ]
+   },
+   "name": "round embossed boss on the baldric, front of her left shoulder",
+   "type": "plaque",
+   "also": [
+    "medallion",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "triskele swirls in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the strap #02 at the front of her left shoulder, Chest_M",
+    "edges": "closed dome",
+    "ends": "none",
+    "closure": "none",
+    "modelled": "dome disc",
+    "in_normal_map": "swirl relief",
+    "in_colour_only": "metal secondary 1.0"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "170 triangles, 6 cm across"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Belts_A_1#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Belt_A_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     1,
+     135,
+     0
+    ]
+   },
+   "name": "baldric strap from her left shoulder across the body to her right hip",
+   "type": "strap",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat leather strap with holes in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "over the left shoulder, Chest_M, Spine2_M, Scapula_L (measured)",
+    "edges": "open sheet, thickness share 0.13",
+    "ends": "end passes through the buckle #04 and the keeper #05; tip #03",
+    "closure": "buckle at the right hip",
+    "modelled": "strap",
+    "in_normal_map": "punch holes, stitching",
+    "in_colour_only": "leather secondary 1.0"
+   },
+   "notes": "Diagonal sash belt.",
+   "reference_value": 2,
+   "technique": [
+    "732 triangles",
+    "rigid to torso bones only, no shoulder twist"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Belts_A_1#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Belt_A_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     7,
+     130,
+     -13
+    ]
+   },
+   "name": "buckle prong lying across the figure-eight buckle, her right hip",
+   "type": "buckle",
+   "also": [],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "short bent prong, 2 cm, over the centre bar"
+    }
+   ],
+   "construction": {
+    "held_by": "rests over the centre bar of buckle #04, Spine2_M 34, Chest_M 7",
+    "edges": "open sheet, 8 boundary edges, thickness share 0.34",
+    "ends": "free tip lies on the strap",
+    "closure": "prong of buckle #04",
+    "modelled": "bent prong",
+    "in_normal_map": null,
+    "in_colour_only": "metal primary"
+   },
+   "notes": "First pass took this for a strap tip; the part picture shows the prong over the buckle.",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Belts_A_1#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Belt_A_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     7,
+     129,
+     -13
+    ]
+   },
+   "name": "ring buckle with a small side loop and a centre bar, her right hip",
+   "type": "buckle",
+   "also": [
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "round frame with a smaller loop on one side (figure-eight outline) and a straight centre bar; prong #03 over the bar"
+    }
+   ],
+   "construction": {
+    "held_by": "on the baldric #02, Spine2_M 119, Chest_M 39",
+    "edges": "closed tube frame and bar",
+    "ends": "the strap folds round the centre bar; the holed end passes through the frame, under keeper #05",
+    "closure": "prong buckle: prong #03 on the centre bar",
+    "modelled": "frame, side loop and centre bar",
+    "in_normal_map": "none",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": "Has a prong (#03), modelled as a separate piece; not a friction buckle.",
+   "reference_value": 3,
+   "technique": [
+    "320 triangles, 5 x 5.4 cm, plus prong 72"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Belts_A_1#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Belt_A_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     10,
+     126,
+     -10
+    ]
+   },
+   "name": "leather keeper on the baldric below the buckle",
+   "type": "belt loop",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "rounded closed box band, 3.3 cm, round both strap layers"
+    }
+   ],
+   "construction": {
+    "held_by": "round the strap beside #04, Spine2_M",
+    "edges": "closed band (thickness share 0.51), rounded edges modelled",
+    "ends": "none",
+    "closure": "holds the strap's free end flat",
+    "modelled": "band",
+    "in_normal_map": "worn edges, faint stitch line",
+    "in_colour_only": "leather secondary"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "136 triangles, 3.3 cm"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

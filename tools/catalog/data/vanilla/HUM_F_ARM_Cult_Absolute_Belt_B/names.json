@@ -1,0 +1,105 @@
+{
+ "visual": "HUM_F_ARM_Cult_Absolute_Belt_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Belt_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_B_Belt_Mesh",
+    "triangles": 1218,
+    "centroid_cm": [
+     0,
+     119,
+     -5
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1218 triangles, 28.5 x 6.6 x 23.3 cm, off skin median 22.31 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.435, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Belt_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Belt_B_Accessories_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     -3,
+     118,
+     -14
+    ]
+   },
+   "name": "small fitting, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 0.9 x 2.7 x 0.8 cm, off skin median 26.17 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.99, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Belt_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Belt_B_Accessories_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     118,
+     -14
+    ]
+   },
+   "name": "buckle at the front",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 3.2 x 3.3 x 1.3 cm, off skin median 25.65 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.994, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

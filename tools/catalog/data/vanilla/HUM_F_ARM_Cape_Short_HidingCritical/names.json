@@ -1,0 +1,255 @@
+{
+ "visual": "HUM_F_ARM_Cape_Short_HidingCritical",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cape_Short_HidingCritical#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Short_HidingCritical_Mesh",
+    "triangles": 182,
+    "centroid_cm": [
+     10,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the cape, her side",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "182 triangles, 3.5 x 1.3 x 2.6 cm, off skin median 17.82 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 0.634, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Short_HidingCritical#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Short_HidingCritical_Mesh",
+    "triangles": 182,
+    "centroid_cm": [
+     -10,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the cape, second",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "182 triangles, 3.9 x 1.5 x 2.8 cm, off skin median 15.13 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.591, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Short_HidingCritical#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Short_HidingCritical_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     10,
+     154,
+     1
+    ]
+   },
+   "name": "strap tab holding the cape, third",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 2.1 x 1.5 x 3.0 cm, off skin median 16.52 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 0.897, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Short_HidingCritical#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Short_HidingCritical_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     -10,
+     154,
+     1
+    ]
+   },
+   "name": "strap tab holding the cape, fourth",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 2.4 x 1.5 x 3.0 cm, off skin median 14.78 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.887, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Short_HidingCritical#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Short_HidingCritical_Mesh",
+    "triangles": 636,
+    "centroid_cm": [
+     0,
+     151,
+     10
+    ]
+   },
+   "name": "cowl at the neck",
+   "type": "cowl",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "636 triangles, 28.2 x 12.7 x 13.6 cm, off skin median 26.01 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.362, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Short_HidingCritical#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Short_HidingCritical_Mesh",
+    "triangles": 1007,
+    "centroid_cm": [
+     0,
+     127,
+     15
+    ]
+   },
+   "name": "cape, upper",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1007 triangles, 60.0 x 78.9 x 22.2 cm, off skin median 66.27 mm",
+    "bones Chest_M, Root_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.17, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Short_HidingCritical#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Short_HidingCritical_Mesh",
+    "triangles": 743,
+    "centroid_cm": [
+     0,
+     109,
+     18
+    ]
+   },
+   "name": "cape, lower panel",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "743 triangles, 60.3 x 72.8 x 14.1 cm, off skin median 117.44 mm",
+    "bones Root_M, Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.219, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

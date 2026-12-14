@@ -1,0 +1,303 @@
+{
+ "visual": "HUM_F_ARM_Ketheric_Pants_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     85,
+     5
+    ]
+   },
+   "name": "thin thigh strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 37.5 x 2.6 x 5.3 cm, off skin median 10.03 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.992, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 4692,
+    "centroid_cm": [
+     0,
+     76,
+     0
+    ]
+   },
+   "name": "trousers",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4692 triangles, 39.7 x 77.1 x 25.4 cm, off skin median 15.88 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_R_Twist_02; max 4 influences",
+    "thickness share 0.069, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     69,
+     5
+    ]
+   },
+   "name": "thin thigh strap, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 35.4 x 2.5 x 5.2 cm, off skin median 23.69 mm",
+    "bones Hip_R_Twist_02, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.985, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     60,
+     4
+    ]
+   },
+   "name": "thin thigh strap, third, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 33.9 x 2.3 x 5.6 cm, off skin median 22.79 mm",
+    "bones Hip_R, Hip_L; max 2 influences",
+    "thickness share 0.969, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     58,
+     -3
+    ]
+   },
+   "name": "thin buckle tongue, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 32.4 x 1.9 x 3.5 cm, off skin median 32.48 mm",
+    "bones Hip_R, Hip_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 1780,
+    "centroid_cm": [
+     0,
+     54,
+     -9
+    ]
+   },
+   "name": "knee plate, pair",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1780 triangles, 31.6 x 23.0 x 7.9 cm, off skin median 62.97 mm",
+    "bones Knee_R, Knee_L; max 1 influences; rigid",
+    "thickness share 0.139, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 2452,
+    "centroid_cm": [
+     0,
+     54,
+     -5
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2452 triangles, 39.0 x 25.6 x 9.4 cm, off skin median 44.97 mm",
+    "bones Knee_R, Knee_L, Hip_R; max 2 influences",
+    "thickness share 0.185, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 772,
+    "centroid_cm": [
+     0,
+     53,
+     3
+    ]
+   },
+   "name": "knee strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "772 triangles, 34.1 x 2.6 x 8.8 cm, off skin median 28.15 mm",
+    "bones Knee_R, Knee_L; max 1 influences; rigid",
+    "thickness share 0.898, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Pants_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Pants_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     52,
+     -2
+    ]
+   },
+   "name": "thin strap at the knee, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 31.2 x 1.7 x 3.4 cm, off skin median 27.29 mm",
+    "bones Knee_R, Knee_L; max 1 influences; rigid",
+    "thickness share 0.929, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

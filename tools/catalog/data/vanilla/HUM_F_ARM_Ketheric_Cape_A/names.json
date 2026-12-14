@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_ARM_Ketheric_Cape_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Ketheric_Cape_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Cape_A_Mesh",
+    "triangles": 202,
+    "centroid_cm": [
+     -9,
+     155,
+     10
+    ]
+   },
+   "name": "small fitting at the shoulder",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "202 triangles, 1.8 x 1.5 x 2.5 cm, off skin median 33.2 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.914, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Cape_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Cape_A_Mesh",
+    "triangles": 1972,
+    "centroid_cm": [
+     1,
+     145,
+     10
+    ]
+   },
+   "name": "cape, long",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1972 triangles, 56.4 x 147.4 x 28.8 cm, off skin median 23.07 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.623, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

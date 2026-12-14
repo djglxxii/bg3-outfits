@@ -1,0 +1,886 @@
+{
+ "visual": "HUM_F_Spartan_Body_03",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Spartan_Body_03#01",
+   "match": {
+    "mesh": "Body.ArmorChest.Shoulder.L",
+    "triangles": 1854,
+    "centroid_cm": [
+     -13,
+     154,
+     4
+    ]
+   },
+   "name": "layered pauldron lame with a stud",
+   "type": "pauldron",
+   "also": [
+    "shoulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1854 triangles, 9.0 x 9.0 x 16.7 cm, off skin median 37.98 mm",
+    "bones Scapula_L; max 1 influences; rigid",
+    "thickness share 0.553, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#02",
+   "match": {
+    "mesh": "Body.ArmorChest.Shoulder.L",
+    "triangles": 1224,
+    "centroid_cm": [
+     -20,
+     153,
+     5
+    ]
+   },
+   "name": "pauldron top lame with a crest fin",
+   "type": "pauldron",
+   "also": [
+    "shoulder",
+    "crest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1224 triangles, 13.3 x 14.7 x 19.3 cm, off skin median 51.01 mm",
+    "bones Scapula_L; max 1 influences; rigid",
+    "thickness share 0.561, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#03",
+   "match": {
+    "mesh": "Body.ArmorChest.Shoulder.L",
+    "triangles": 2152,
+    "centroid_cm": [
+     -18,
+     153,
+     5
+    ]
+   },
+   "name": "riveted pauldron lames, lower",
+   "type": "pauldron",
+   "also": [
+    "shoulder",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2152 triangles, 16.4 x 15.5 x 20.5 cm, off skin median 49.33 mm",
+    "bones Scapula_L; max 2 influences",
+    "thickness share 0.413, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#04",
+   "match": {
+    "mesh": "Body.ArmorChest.Straps.v2",
+    "triangles": 1520,
+    "centroid_cm": [
+     0,
+     151,
+     -1
+    ]
+   },
+   "name": "shoulder strap with a D-ring",
+   "type": "strap",
+   "also": [
+    "harness",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1520 triangles, 26.4 x 9.5 x 9.6 cm, off skin median 13.0 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.878, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#05",
+   "match": {
+    "mesh": "Body.ArmorChest.Straps.v2",
+    "triangles": 1326,
+    "centroid_cm": [
+     1,
+     148,
+     -6
+    ]
+   },
+   "name": "chest strap with a buckle round the back",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1326 triangles, 28.3 x 4.2 x 6.0 cm, off skin median 11.71 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.899, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#06",
+   "match": {
+    "mesh": "Body.ArmorChest.Straps.v2",
+    "triangles": 3452,
+    "centroid_cm": [
+     0,
+     147,
+     7
+    ]
+   },
+   "name": "shoulder harness yoke with studs and a buckle",
+   "type": "harness",
+   "also": [
+    "strap",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3452 triangles, 27.9 x 15.9 x 20.4 cm, off skin median 11.57 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.87, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#07",
+   "match": {
+    "mesh": "Body.ArmorChest.Straps.v2.Chest",
+    "triangles": 206,
+    "centroid_cm": [
+     1,
+     146,
+     -6
+    ]
+   },
+   "name": "small strap end at the chest",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "206 triangles, 24.8 x 2.9 x 2.2 cm, off skin median 7.18 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 3 influences",
+    "thickness share 0.912, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#08",
+   "match": {
+    "mesh": "Body.ArmorChest.Shoulder.L",
+    "triangles": 864,
+    "centroid_cm": [
+     -25,
+     145,
+     5
+    ]
+   },
+   "name": "riveted pauldron band",
+   "type": "pauldron",
+   "also": [
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "864 triangles, 10.7 x 9.7 x 15.7 cm, off skin median 30.85 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.674, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#09",
+   "match": {
+    "mesh": "Body.Chest.Back",
+    "triangles": 1184,
+    "centroid_cm": [
+     0,
+     142,
+     7
+    ]
+   },
+   "name": "leather crop bodice, back",
+   "type": "bodice",
+   "also": [
+    "crop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1184 triangles, 28.0 x 25.6 x 11.5 cm, off skin median 6.25 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.6, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#10",
+   "match": {
+    "mesh": "Body.ArmorChest.Straps.v2",
+    "triangles": 2028,
+    "centroid_cm": [
+     0,
+     141,
+     -2
+    ]
+   },
+   "name": "under-bust strap with knotwork tooling and a D-ring",
+   "type": "strap",
+   "also": [
+    "harness",
+    "knotwork"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "knotwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2028 triangles, 28.9 x 12.9 x 19.2 cm, off skin median 13.76 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.842, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#11",
+   "match": {
+    "mesh": "Body.ArmorChest.Biceps.L",
+    "triangles": 876,
+    "centroid_cm": [
+     -24,
+     140,
+     5
+    ]
+   },
+   "name": "layered arm band",
+   "type": "band",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "876 triangles, 6.8 x 8.8 x 10.8 cm, off skin median 4.68 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.594, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#12",
+   "match": {
+    "mesh": "Body.ArmorChest.Biceps.R",
+    "triangles": 200,
+    "centroid_cm": [
+     27,
+     139,
+     5
+    ]
+   },
+   "name": "wrapped cloth arm band",
+   "type": "band",
+   "also": [
+    "arm",
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wraps",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "200 triangles, 9.7 x 9.8 x 9.7 cm, off skin median 1.96 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#13",
+   "match": {
+    "mesh": "Body.Chest.Front",
+    "triangles": 1732,
+    "centroid_cm": [
+     0,
+     137,
+     -9
+    ]
+   },
+   "name": "leather bra front, moulded cups",
+   "type": "bra",
+   "also": [
+    "cup"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1732 triangles, 28.8 x 15.9 x 18.6 cm, off skin median 8.97 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.744, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#14",
+   "match": {
+    "mesh": "Body.ArmorChest.Straps.v2.Small",
+    "triangles": 2366,
+    "centroid_cm": [
+     0,
+     132,
+     0
+    ]
+   },
+   "name": "thin strap with a buckle",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2366 triangles, 27.4 x 2.4 x 10.5 cm, off skin median 12.45 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.943, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#15",
+   "match": {
+    "mesh": "Body.WeaponBelt",
+    "triangles": 2688,
+    "centroid_cm": [
+     8,
+     113,
+     0
+    ]
+   },
+   "name": "weapon belt with keepers",
+   "type": "belt",
+   "also": [
+    "keeper"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2688 triangles, 34.2 x 10.5 x 26.3 cm, off skin median 16.16 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.787, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#16",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Belt",
+    "triangles": 2024,
+    "centroid_cm": [
+     0,
+     109,
+     7
+    ]
+   },
+   "name": "wide waist belt with a V front",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2024 triangles, 34.6 x 19.2 x 28.7 cm, off skin median 16.15 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.85, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#17",
+   "match": {
+    "mesh": "Body.WeaponBelt",
+    "triangles": 1250,
+    "centroid_cm": [
+     -13,
+     108,
+     4
+    ]
+   },
+   "name": "sword hanger strap with a frog loop",
+   "type": "strap",
+   "also": [
+    "hanger",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1250 triangles, 17.3 x 12.7 x 27.4 cm, off skin median 32.77 mm",
+    "bones Root_M, Hip_L_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.744, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#18",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Belt",
+    "triangles": 2480,
+    "centroid_cm": [
+     0,
+     107,
+     -11
+    ]
+   },
+   "name": "V-shaped front belt plate",
+   "type": "plate",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2480 triangles, 24.2 x 13.7 x 4.3 cm, off skin median 19.76 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.918, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#19",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Belt",
+    "triangles": 2280,
+    "centroid_cm": [
+     0,
+     107,
+     0
+    ]
+   },
+   "name": "padded hip panel with a ring buckle strap",
+   "type": "tasset",
+   "also": [
+    "hip",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2280 triangles, 41.8 x 24.3 x 27.5 cm, off skin median 14.29 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.516, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#20",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Panties",
+    "triangles": 1684,
+    "centroid_cm": [
+     0,
+     102,
+     2
+    ]
+   },
+   "name": "leather briefs",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1684 triangles, 35.3 x 16.1 x 27.5 cm, off skin median 11.95 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.447, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#21",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Skirt.v2",
+    "triangles": 1048,
+    "centroid_cm": [
+     0,
+     97,
+     -7
+    ]
+   },
+   "name": "short leather skirt, side panel",
+   "type": "skirt",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1048 triangles, 44.2 x 20.9 x 13.5 cm, off skin median 18.65 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.947, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#22",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Skirt.v2",
+    "triangles": 1292,
+    "centroid_cm": [
+     0,
+     96,
+     11
+    ]
+   },
+   "name": "short leather skirt, front and back",
+   "type": "skirt",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1292 triangles, 44.1 x 26.2 x 17.2 cm, off skin median 29.18 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.991, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#23",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Tail",
+    "triangles": 1232,
+    "centroid_cm": [
+     0,
+     91,
+     17
+    ]
+   },
+   "name": "pteruges tabs with studs",
+   "type": "tab",
+   "also": [
+    "pteruges",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1232 triangles, 23.7 x 23.7 x 3.0 cm, off skin median 74.36 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences",
+    "thickness share 0.947, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#24",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Tail.Front",
+    "triangles": 1712,
+    "centroid_cm": [
+     0,
+     88,
+     -13
+    ]
+   },
+   "name": "long hanging cloth tail, front pair",
+   "type": "tail",
+   "also": [
+    "cloth",
+    "pteruges"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1712 triangles, 17.2 x 30.5 x 3.5 cm, off skin median 52.88 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.639, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Body_03#25",
+   "match": {
+    "mesh": "Body.ArmorSkirt.Tail.Front",
+    "triangles": 856,
+    "centroid_cm": [
+     0,
+     88,
+     -13
+    ]
+   },
+   "name": "long hanging cloth tail, centre",
+   "type": "tail",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "856 triangles, 4.6 x 29.3 x 2.7 cm, off skin median 78.28 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.599, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

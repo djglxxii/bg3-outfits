@@ -1,0 +1,272 @@
+{
+ "visual": "HUM_F_ARM_Mindflayer_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Chest_A_Mesh",
+    "triangles": 4400,
+    "centroid_cm": [
+     0,
+     155,
+     3
+    ]
+   },
+   "name": "high neck crest",
+   "type": "collar",
+   "also": [
+    "crest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4400 triangles, 36.5 x 22.4 x 28.9 cm, off skin median 44.48 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.085, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Chest_A_Mesh",
+    "triangles": 912,
+    "centroid_cm": [
+     0,
+     148,
+     3
+    ]
+   },
+   "name": "upper arm plate, pair",
+   "type": "rerebrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "912 triangles, 57.0 x 9.1 x 13.0 cm, off skin median 15.31 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.203, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Chest_A_Mesh",
+    "triangles": 2322,
+    "centroid_cm": [
+     0,
+     147,
+     -2
+    ]
+   },
+   "name": "chest plate",
+   "type": "breastplate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2322 triangles, 38.0 x 23.7 x 29.2 cm, off skin median 16.13 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.165, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Chest_A_Mesh",
+    "triangles": 2026,
+    "centroid_cm": [
+     0,
+     146,
+     0
+    ]
+   },
+   "name": "shoulder plate, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2026 triangles, 51.0 x 25.5 x 28.6 cm, off skin median 17.32 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.134, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Chest_A_Mesh",
+    "triangles": 1486,
+    "centroid_cm": [
+     0,
+     136,
+     -2
+    ]
+   },
+   "name": "chest plate, inner",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1486 triangles, 29.5 x 14.9 x 28.0 cm, off skin median 6.13 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.382, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Body_A_Mesh",
+    "triangles": 1928,
+    "centroid_cm": [
+     0,
+     135,
+     1
+    ]
+   },
+   "name": "organic bodysuit with sleeves",
+   "type": "bodysuit",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1928 triangles, 119.2 x 51.8 x 26.7 cm, off skin median 1.47 mm",
+    "bones Chest_M, Spine1_M, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.053, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Chest_A_Mesh",
+    "triangles": 898,
+    "centroid_cm": [
+     0,
+     134,
+     9
+    ]
+   },
+   "name": "back plate",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "898 triangles, 19.6 x 12.9 x 6.2 cm, off skin median 11.58 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.155, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Body_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Chest_A_Mesh",
+    "triangles": 1498,
+    "centroid_cm": [
+     0,
+     132,
+     -1
+    ]
+   },
+   "name": "chest plate, centre",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1498 triangles, 26.5 x 16.2 x 24.7 cm, off skin median 3.25 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.46, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

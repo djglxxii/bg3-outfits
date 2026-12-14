@@ -1,0 +1,672 @@
+{
+ "visual": "HUM_F_CLT_Camp_Minsc_Pants_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 426,
+    "centroid_cm": [
+     -12,
+     115,
+     4
+    ]
+   },
+   "name": "metal O-ring on the belt, front her left, with binding wraps",
+   "type": "ring",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "thick ring with two small wraps where straps pass"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured), on the belt straps",
+    "edges": "closed shell, thickness share 0.719 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring and wraps",
+    "in_normal_map": "hammered surface",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "426 triangles, 5 x 6 x 6 cm",
+    "bones Spine1_M, Root_M, max 4 influences; off skin median 8.39 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 486,
+    "centroid_cm": [
+     13,
+     115,
+     3
+    ]
+   },
+   "name": "metal O-ring on the belt, front her right, with binding wraps",
+   "type": "ring",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "as #01, belt strap passes through it"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured)",
+    "edges": "closed shell, thickness share 0.691 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring and wraps",
+    "in_normal_map": "hammered surface",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "486 triangles, 5 x 6 x 6 cm",
+    "bones Spine1_M, Root_M, max 4 influences; off skin median 9.87 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     -12,
+     115,
+     5
+    ]
+   },
+   "name": "small O-ring on the belt, her left side",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "smaller ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured)",
+    "edges": "closed shell, thickness share 0.438 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "hammered surface",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 4 x 5 x 4 cm",
+    "bones Spine1_M, Root_M, max 4 influences; off skin median 11.88 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     -4,
+     114,
+     -1
+    ]
+   },
+   "name": "belt strap, back left segment between rings",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "flat closed strap between rings"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 only (measured)",
+    "edges": "closed shell, thickness share 0.984 (measured)",
+    "ends": "ends loop round the rings",
+    "closure": null,
+    "modelled": "strap with thickness (share 0.98)",
+    "in_normal_map": "stitched edges",
+    "in_colour_only": null
+   },
+   "notes": "Belt made of segments joining rings, each a closed solid.",
+   "reference_value": 2,
+   "technique": [
+    "364 triangles, 26 x 6 x 20 cm",
+    "bones Spine1_M, max 4 influences; off skin median 8.34 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 322,
+    "centroid_cm": [
+     13,
+     114,
+     4
+    ]
+   },
+   "name": "O-ring on the belt, her right hip",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "ring with wraps"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.564 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "hammered",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "322 triangles, 4 x 6 x 5 cm",
+    "bones Root_M, Spine1_M, max 4 influences; off skin median 13.13 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     11,
+     113,
+     -6
+    ]
+   },
+   "name": "tooled front belt strap, her right, ending at the hook",
+   "type": "belt",
+   "also": [
+    "strap",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "wide strap"
+    },
+    {
+     "type": "embossing",
+     "note": "tooled pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured)",
+    "edges": "open sheet, thickness share 0.815 (measured)",
+    "ends": "one end in the hook #08, other through a ring",
+    "closure": "hook closure #08",
+    "modelled": "strap",
+    "in_normal_map": "tooled pattern",
+    "in_colour_only": null
+   },
+   "notes": "Belt fastens by a hook rather than a buckle.",
+   "reference_value": 2,
+   "technique": [
+    "640 triangles, 13 x 7 x 16 cm",
+    "bones Spine1_M, Root_M, max 4 influences; off skin median 11.52 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 372,
+    "centroid_cm": [
+     -4,
+     112,
+     -1
+    ]
+   },
+   "name": "belt strap, back right segment between rings",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "as #04"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.978 (measured)",
+    "ends": "loop round rings",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "372 triangles, 28 x 6 x 21 cm",
+    "bones Root_M, Spine1_M, max 4 influences; off skin median 9.67 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 350,
+    "centroid_cm": [
+     11,
+     112,
+     -10
+    ]
+   },
+   "name": "belt hook, curled double hook at the front right",
+   "type": "hook",
+   "also": [
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "hook",
+     "note": "forged hook with two curled ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured)",
+    "edges": "closed shell, thickness share 0.949 (measured)",
+    "ends": "curled ends",
+    "closure": "hooks into a ring",
+    "modelled": "hook",
+    "in_normal_map": null,
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "350 triangles, 6 x 4 x 4 cm",
+    "bones Spine1_M, Root_M, max 4 influences; off skin median 15.98 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 322,
+    "centroid_cm": [
+     1,
+     111,
+     -13
+    ]
+   },
+   "name": "O-ring at centre front of the belt",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "front ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured)",
+    "edges": "closed shell, thickness share 0.436 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "hammered",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "322 triangles, 7 x 8 x 2 cm",
+    "bones Spine1_M, Root_M, max 3 influences; off skin median 13.61 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 486,
+    "centroid_cm": [
+     1,
+     110,
+     -12
+    ]
+   },
+   "name": "O-ring at the lower front of the belt",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "ring with wraps"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.61 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "hammered",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "486 triangles, 10 x 8 x 2 cm",
+    "bones Root_M, Spine1_M, max 3 influences; off skin median 10.41 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 3682,
+    "centroid_cm": [
+     1,
+     61,
+     2
+    ]
+   },
+   "name": "loose trousers, waist to ankle, one piece",
+   "type": "trousers",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "trousers",
+     "note": "loose leg, folds modelled at the knee and shin"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Spine1/Knee (measured)",
+    "edges": "open sheet, thickness share 0.209 (measured)",
+    "ends": "ankle: plain edge gathered under the leg wraps",
+    "closure": "no fly modelled",
+    "modelled": "loose leg volume, folds",
+    "in_normal_map": "seams, creases, cloth wear",
+    "in_colour_only": null
+   },
+   "notes": "3,682 triangles, partly doubled (thickness share 0.21). Shell for loose rough-spun trousers.",
+   "reference_value": 2,
+   "technique": [
+    "3,682 triangles, 39 x 110 x 26 cm",
+    "bones Knee_R, Knee_L, Root_M, max 4 influences; off skin median 6.69 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 1536,
+    "centroid_cm": [
+     10,
+     42,
+     4
+    ]
+   },
+   "name": "cord wrapped round the shin, her right, criss-cross bindings",
+   "type": "cord",
+   "also": [
+    "wrap"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "spiral of thick cord round the lower leg"
+    },
+    {
+     "type": "wrap",
+     "note": "crossing turns"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_R mostly (measured), max 3 influences",
+    "edges": "closed shell, thickness share 0.383 (measured)",
+    "ends": "ends tuck under turns",
+    "closure": null,
+    "modelled": "cord as closed tubes",
+    "in_normal_map": "twisted fibres",
+    "in_colour_only": null
+   },
+   "notes": "Leg bindings as solid tubes, 1,536 triangles for one leg; costly for what shows.",
+   "reference_value": 3,
+   "technique": [
+    "1,536 triangles, 14 x 36 x 18 cm",
+    "bones Knee_R, Hip_R, max 3 influences; off skin median 8.33 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 1524,
+    "centroid_cm": [
+     -10,
+     38,
+     5
+    ]
+   },
+   "name": "cord wrapped round the shin, her left",
+   "type": "cord",
+   "also": [
+    "wrap"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "mirror of #12"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L only (measured)",
+    "edges": "closed shell, thickness share 0.358 (measured)",
+    "ends": "as #12",
+    "closure": null,
+    "modelled": "as #12",
+    "in_normal_map": "as #12",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #12.",
+   "reference_value": 1,
+   "technique": [
+    "1,524 triangles, 14 x 32 x 16 cm",
+    "bones Knee_L, max 2 influences; off skin median 8.1 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     12,
+     5
+    ]
+   },
+   "name": "strap tongue end at the shin bands, pair",
+   "type": "tab",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "tapered strap end"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/Knee_R (measured)",
+    "edges": "closed shell, thickness share 0.875 (measured)",
+    "ends": "tapered end",
+    "closure": null,
+    "modelled": "strap tip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 28 x 1 x 4 cm",
+    "bones Knee_L, Knee_R, max 2 influences; off skin median 14.65 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     12,
+     6
+    ]
+   },
+   "name": "thin ring on the shin straps, pair",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "flat polygonal ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/Knee_R (measured)",
+    "edges": "closed shell, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 28 x 4 x 3 cm",
+    "bones Knee_L, Knee_R, max 2 influences; off skin median 12.31 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     12,
+     6
+    ]
+   },
+   "name": "thin ring on the shin straps, second pair",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "as #15"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/Knee_R (measured)",
+    "edges": "closed shell, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 27 x 5 x 4 cm",
+    "bones Knee_L, Knee_R, max 2 influences; off skin median 11.6 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Pants_A#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Pants_A_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     -11,
+     12,
+     6
+    ]
+   },
+   "name": "tooled leather band below the knee, her left",
+   "type": "garter",
+   "also": [
+    "embossing",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "garter",
+     "note": "wide band round the shin"
+    },
+    {
+     "type": "embossing",
+     "note": "tooled pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L only (measured)",
+    "edges": "closed shell, thickness share 0.844 (measured)",
+    "ends": "overlapping end with a small catch",
+    "closure": null,
+    "modelled": "band with thickness",
+    "in_normal_map": "tooled pattern",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "334 triangles, 9 x 4 x 10 cm",
+    "bones Knee_L, max 2 influences; off skin median 10.61 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

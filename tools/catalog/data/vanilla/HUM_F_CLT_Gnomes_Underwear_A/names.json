@@ -1,0 +1,336 @@
+{
+ "visual": "HUM_F_CLT_Gnomes_Underwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 462,
+    "centroid_cm": [
+     0,
+     132,
+     -14
+    ]
+   },
+   "name": "small piece, 1",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "462 triangles, 8.9 x 24.1 x 4.0 cm, off skin median 6.76 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.794, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 3068,
+    "centroid_cm": [
+     0,
+     130,
+     -9
+    ]
+   },
+   "name": "top",
+   "type": "top",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3068 triangles, 26.6 x 22.3 x 26.0 cm, off skin median 3.78 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     0,
+     128,
+     -14
+    ]
+   },
+   "name": "small piece, 3",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 5.7 x 2.4 x 0.8 cm, off skin median 11.64 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 68,
+    "centroid_cm": [
+     0,
+     128,
+     6
+    ]
+   },
+   "name": "small piece, 4",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "68 triangles, 11.1 x 1.9 x 1.0 cm, off skin median 11.71 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     1,
+     128,
+     7
+    ]
+   },
+   "name": "small piece, 5",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 5.5 x 1.9 x 0.9 cm, off skin median 16.37 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 258,
+    "centroid_cm": [
+     0,
+     128,
+     7
+    ]
+   },
+   "name": "small piece, 6",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "258 triangles, 2.5 x 2.3 x 0.8 cm, off skin median 18.34 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 519,
+    "centroid_cm": [
+     0,
+     128,
+     6
+    ]
+   },
+   "name": "small piece, 7",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "519 triangles, 12.2 x 15.6 x 4.7 cm, off skin median 6.27 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.762, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     0,
+     122,
+     -13
+    ]
+   },
+   "name": "small piece, 8",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 5.7 x 2.4 x 0.7 cm, off skin median 13.32 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 2048,
+    "centroid_cm": [
+     0,
+     105,
+     -4
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2048 triangles, 32.8 x 18.6 x 24.8 cm, off skin median 3.79 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.563, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Gnomes_Underwear_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Gnomes_Underwear_A_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     0,
+     105,
+     -11
+    ]
+   },
+   "name": "small piece, 10",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 5.7 x 2.3 x 1.1 cm, off skin median 11.98 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

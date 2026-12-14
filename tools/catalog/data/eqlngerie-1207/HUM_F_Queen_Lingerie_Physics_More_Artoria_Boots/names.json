@@ -1,0 +1,50 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Boots#01",
+   "match": {
+    "mesh": "Boots.Suit",
+    "triangles": 5080,
+    "centroid_cm": [
+     0,
+     39,
+     2
+    ]
+   },
+   "name": "thigh-high stirrup stockings, pair: skin-tight from mid-thigh to the arch, open heel and toes, beige rim at the top and the stirrup",
+   "type": "stocking",
+   "also": [
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "stocking",
+     "note": "thigh-high, stirrup under the arch, heel and toes bare"
+    },
+    {
+     "type": "piping",
+     "note": "beige rim at the thigh top and the stirrup edge"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight; skinned to Knee_R 491, Knee_L 484, Ankle_L 331, Ankle_R 331, max 3 influences (measured)",
+    "edges": "single sheet, thickness share 0.008 (measured); top edge rolled (from the pictures)",
+    "ends": null,
+    "closure": "pull-on",
+    "modelled": "leg shape, stirrup cut, top rim",
+    "in_normal_map": "fabric grain",
+    "in_colour_only": "navy and beige rim (Cloth_Primary 0.89, measured)"
+   },
+   "notes": "The item is called Artoria Heels, but this mesh has no shoe or heel: it ends at a stirrup under the arch. Skinned to Knee and Ankle bones, unlike shoes in these mods.",
+   "reference_value": 2,
+   "technique": [
+    "5,080 triangles for the pair, 36 x 79 x 18 cm, z -0.01-0.79 m",
+    "off skin median 3.9 mm",
+    "hides the body's shins and knees (vertex mask slots)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

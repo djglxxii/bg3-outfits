@@ -1,0 +1,257 @@
+{
+ "visual": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     109,
+     -13
+    ]
+   },
+   "name": "disc button with a twisted cord loop round it, waist",
+   "type": "button",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "doubled twisted cord, two parallel strands ending in a U round the button"
+    },
+    {
+     "type": "button",
+     "note": "flat disc with an embossed spiral face"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M, Root_M",
+    "edges": "closed",
+    "ends": "the loop's open end runs under the opposite front edge",
+    "closure": "cord loop from one front edge passed over a disc button on the other",
+    "modelled": "disc button and two round cord strands",
+    "in_normal_map": "cord twist, spiral on the button face",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Doublet_Rich_C_Skirt_A_1#01.",
+   "reference_value": 2,
+   "technique": [
+    "380 triangles, 3 x 1 x 1 cm",
+    "cord strands are round tubes with the twist in the normal map"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_Mesh",
+    "triangles": 82,
+    "centroid_cm": [
+     0,
+     104,
+     -13
+    ]
+   },
+   "name": "embroidered front placket panel with buttons",
+   "type": "placket",
+   "also": [
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "Root_M, Spine1_M",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "chain embroidery",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "82 triangles, 19 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     1,
+     102,
+     -13
+    ]
+   },
+   "name": "twisted cord loop without its button, lower front",
+   "type": "cord",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "doubled twisted cord bent into a U"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M",
+    "edges": "closed tubes",
+    "ends": "open end runs under the front edge",
+    "closure": "loop half of a loop-and-button fastening; no button modelled here",
+    "modelled": "two round strands",
+    "in_normal_map": "cord twist",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Doublet_Rich_C_Skirt_A_1#03.",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 3 cm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_Mesh",
+    "triangles": 839,
+    "centroid_cm": [
+     -9,
+     90,
+     -11
+    ]
+   },
+   "name": "knee-length skirt panel, her left front, overlapping",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "panel skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "Root_M, Hip_L bones; not simulated",
+    "edges": "thickness 0.34",
+    "ends": "straight hem at the knee",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "839 triangles, 77 cm",
+    "46 mm off, 116 p90"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_Mesh",
+    "triangles": 658,
+    "centroid_cm": [
+     13,
+     86,
+     -9
+    ]
+   },
+   "name": "knee-length skirt panel, her right front",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "panel skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "Hip_R bones, Spine1_M",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "658 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_Mesh",
+    "triangles": 799,
+    "centroid_cm": [
+     9,
+     83,
+     12
+    ]
+   },
+   "name": "knee-length skirt panel, her right back",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "panel skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "Hip_R bones",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "799 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_1#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_B_Mesh",
+    "triangles": 799,
+    "centroid_cm": [
+     -10,
+     83,
+     11
+    ]
+   },
+   "name": "knee-length skirt panel, her left back",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "panel skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "Hip_L bones",
+    "edges": "single sheet",
+    "ends": "plain straight hem",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "crumple creases, fabric weave",
+    "in_colour_only": null
+   },
+   "notes": "Four skinned panels split by bone side so the legs part them; no cloth sim. Baldur's Gate Robe V1.",
+   "reference_value": 2,
+   "technique": [
+    "799 triangles"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

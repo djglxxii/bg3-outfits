@@ -1,0 +1,90 @@
+{
+ "visual": "HUM_F_Cyber_Bunny_Body_Cuff_v2",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Cuff_v2#01",
+   "match": {
+    "mesh": "Cloak.UV2",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     121,
+     3
+    ]
+   },
+   "name": "oblong button tab with an octagonal stud on the wrist cuff, pair",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "rounded oblong"
+    },
+    {
+     "type": "stud",
+     "note": "octagonal stud, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "on the cuff #02; Elbow_Twist and Wrist bones (measured)",
+    "edges": "thickness share 0.90, open sheet, 12 boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "tab and stud",
+    "in_normal_map": null,
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "328 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Cuff_v2#02",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 1288,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "wrist cuff band with a flat extension flap, pair",
+   "type": "cuff",
+   "also": [
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "straight band round the wrist"
+    },
+    {
+     "type": "tab",
+     "note": "flat flap where the cuff overlaps"
+    }
+   ],
+   "construction": {
+    "held_by": "round the wrist; Elbow_Twist and Wrist 162 each per side, max 4 influences (measured)",
+    "edges": "closed shell, no boundary edges, thickness share 0.96 (measured)",
+    "ends": null,
+    "closure": "the flap stands in for a buttoned overlap",
+    "modelled": "band and flap",
+    "in_normal_map": "woven texture",
+    "in_colour_only": null
+   },
+   "notes": "Shirt-cuff look without a sleeve.",
+   "reference_value": 2,
+   "technique": [
+    "1,288 triangles for the pair, 10.6 mm off the skin (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

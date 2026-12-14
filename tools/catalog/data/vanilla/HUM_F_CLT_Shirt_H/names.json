@@ -1,0 +1,207 @@
+{
+ "visual": "HUM_F_CLT_Shirt_H",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_H#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Mesh",
+    "triangles": 1940,
+    "centroid_cm": [
+     0,
+     152,
+     2
+    ]
+   },
+   "name": "gathered ruffle collar on a narrow neckband, lace-edged, worn low on the shoulders",
+   "type": "ruffle",
+   "also": [
+    "collar",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "falling ruffle, gathers modelled"
+    },
+    {
+     "type": "collar",
+     "note": "narrow gathered band at the scoop neckline with a raised edge"
+    },
+    {
+     "type": "trim",
+     "note": "lace edge by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "sits round the scoop neck on the shoulders; skinned to Chest_M and Scapula, max 3 (measured)",
+    "edges": "two shells, thickness share 0.52 (measured); lace by alpha (AlphaTest_2S_Dither)",
+    "ends": null,
+    "closure": "none: pulls over the head",
+    "modelled": "ruffle gathers, band ridge",
+    "in_normal_map": "fine creases, stitch line",
+    "in_colour_only": "secondary dye on the whole ruffle; lace by alpha"
+   },
+   "notes": "Peasant-blouse ruffle neckline: the band sits low on the shoulders and the frill falls outward. Best cut-from here for a ruffled scoop neck.",
+   "reference_value": 3,
+   "technique": [
+    "1,940 triangles, 32 x 10 x 22 cm, z 1.45-1.55 m: the densest part of the shirt",
+    "off-skin median 12 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_H#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     136,
+     7
+    ]
+   },
+   "name": "blouse back, shirred from neckline to waist",
+   "type": "tunic",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "rows of shirring, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Scapula, Spine, Root_M (measured)",
+    "edges": "open single sheet, thickness share 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "shirring",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Hem loose at about 1.12 m, straight.",
+   "reference_value": 2,
+   "technique": [
+    "380 triangles, 33 x 42 x 11 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_H#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Mesh",
+    "triangles": 592,
+    "centroid_cm": [
+     0,
+     134,
+     -8
+    ]
+   },
+   "name": "blouse front, gathered under the neckline and shirred at the waist, straight hem",
+   "type": "tunic",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "gathers below the neckline, shirring at the waist"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine, Root_M (measured)",
+    "edges": "open single sheet, thickness share 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathers",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Hem worn loose, straight, at the top of the hip.",
+   "reference_value": 2,
+   "technique": [
+    "592 triangles, 33 x 45 x 18 cm, z 1.09-1.54 m"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_H#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Mesh",
+    "triangles": 1640,
+    "centroid_cm": [
+     0,
+     127,
+     1
+    ]
+   },
+   "name": "long fitted sleeve gathered along the arm, pair",
+   "type": "sleeve",
+   "also": [
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "fitted, gathered along the arm, ends in the wrist ruffle #05"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned mostly to Wrist bones and shoulder twists (measured)",
+    "edges": "open sheet, thickness share 0.32",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathers",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Measured zone \"hand\" because the Wrist bones carry the most vertices; it is the whole sleeve.",
+   "reference_value": 2,
+   "technique": [
+    "1,640 triangles for the pair, 129 x 40 x 20 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_H#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Mesh",
+    "triangles": 302,
+    "centroid_cm": [
+     0,
+     117,
+     -3
+    ]
+   },
+   "name": "wrist ruffle, pair",
+   "type": "ruffle",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "gathered frill falling over the back of the hand"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Wrist only, max 2 (measured), at the sleeve end",
+    "edges": "two shells, thickness share 0.995",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill",
+    "in_normal_map": "creases",
+    "in_colour_only": "secondary dye"
+   },
+   "notes": "Wrist-only skinning: it turns with the hand and never stretches.",
+   "reference_value": 3,
+   "technique": [
+    "302 triangles for the pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,398 @@
+{
+ "visual": "HUM_F_ARM_Headwear_DrowLeather_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 488,
+    "centroid_cm": [
+     0,
+     182,
+     -4
+    ]
+   },
+   "name": "flat pointed tooled leather flap, crown, with points",
+   "type": "panel",
+   "also": [
+    "leather",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled vein lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "488 triangles, 12.4 x 13.2 x 23.2 cm, off skin median 270.67 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     0,
+     180,
+     -11
+    ]
+   },
+   "name": "flat pointed tooled leather flap, crown, front",
+   "type": "panel",
+   "also": [
+    "leather",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled vein lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 5.6 x 11.1 x 10.0 cm, off skin median 277.32 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     0,
+     177,
+     -11
+    ]
+   },
+   "name": "flat pointed tooled leather flap, pair",
+   "type": "panel",
+   "also": [
+    "leather",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled vein lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 11.2 x 9.0 x 6.8 cm, off skin median 255.63 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     -6,
+     175,
+     -8
+    ]
+   },
+   "name": "flat pointed tooled leather flap, her left",
+   "type": "panel",
+   "also": [
+    "leather",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled vein lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 4.9 x 17.1 x 12.6 cm, off skin median 225.18 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 244,
+    "centroid_cm": [
+     6,
+     175,
+     -8
+    ]
+   },
+   "name": "flat pointed tooled leather flap, her right",
+   "type": "panel",
+   "also": [
+    "leather",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled vein lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "244 triangles, 4.9 x 17.3 x 11.6 cm, off skin median 220.69 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 236,
+    "centroid_cm": [
+     -8,
+     167,
+     -7
+    ]
+   },
+   "name": "flat pointed tooled leather flap, her left, low",
+   "type": "panel",
+   "also": [
+    "leather",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled vein lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "236 triangles, 4.0 x 16.8 x 9.4 cm, off skin median 151.94 mm",
+    "bones Head_M, Chest_M; max 4 influences",
+    "thickness share 0.983, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     8,
+     167,
+     -7
+    ]
+   },
+   "name": "flat pointed tooled leather flap, her right, low",
+   "type": "panel",
+   "also": [
+    "leather",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled vein lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 4.7 x 15.4 x 9.3 cm, off skin median 142.95 mm",
+    "bones Head_M, Chest_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 5256,
+    "centroid_cm": [
+     1,
+     165,
+     0
+    ]
+   },
+   "name": "draped hood with modelled folds",
+   "type": "hood",
+   "also": [
+    "cowl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5256 triangles, 30.8 x 37.0 x 29.9 cm, off skin median 95.22 mm",
+    "bones Head_M, Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.69, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 418,
+    "centroid_cm": [
+     0,
+     165,
+     -9
+    ]
+   },
+   "name": "pointed face mask, back layer",
+   "type": "mask",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "418 triangles, 14.3 x 15.6 x 11.0 cm, off skin median 126.23 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.981, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 1300,
+    "centroid_cm": [
+     0,
+     164,
+     -9
+    ]
+   },
+   "name": "pointed face mask with tooled edge",
+   "type": "mask",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1300 triangles, 14.4 x 19.9 x 11.9 cm, off skin median 137.3 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.515, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_DrowLeather_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_DrowLeather_A_Mesh",
+    "triangles": 1175,
+    "centroid_cm": [
+     0,
+     160,
+     -1
+    ]
+   },
+   "name": "cowl round the neck",
+   "type": "cowl",
+   "also": [
+    "scarf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1175 triangles, 19.5 x 23.1 x 20.8 cm, off skin median 59.65 mm",
+    "bones Neck_M, Head_M, Chest_M; max 4 influences",
+    "thickness share 0.076, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

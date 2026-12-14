@@ -1,0 +1,389 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Hood_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 261,
+    "centroid_cm": [
+     -7,
+     168,
+     1
+    ]
+   },
+   "name": "lining edge round the face",
+   "type": "lining",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "261 triangles, 10.9 x 29.4 x 26.6 cm, off skin median 120.42 mm",
+    "bones Head_M, Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.916, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     7,
+     168,
+     1
+    ]
+   },
+   "name": "lining edge round the face, second",
+   "type": "lining",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 12.5 x 30.2 x 26.7 cm, off skin median 118.18 mm",
+    "bones Head_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.921, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 916,
+    "centroid_cm": [
+     9,
+     158,
+     -1
+    ]
+   },
+   "name": "hood half with stitched seam and ragged hem",
+   "type": "hood",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "916 triangles, 19.6 x 44.7 x 31.0 cm, off skin median 44.3 mm",
+    "bones Chest_M, Head_M, Scapula_R; max 4 influences",
+    "thickness share 0.866, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 1040,
+    "centroid_cm": [
+     -8,
+     157,
+     2
+    ]
+   },
+   "name": "hood half with stitched seam and ragged hem, second",
+   "type": "hood",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1040 triangles, 19.8 x 44.0 x 31.1 cm, off skin median 45.38 mm",
+    "bones Chest_M, Head_M, Scapula_L; max 4 influences",
+    "thickness share 0.874, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     1,
+     156,
+     -5
+    ]
+   },
+   "name": "cord across the throat",
+   "type": "cord",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 18.0 x 3.9 x 1.6 cm, off skin median 42.63 mm",
+    "bones Head_M; max 4 influences",
+    "thickness share 0.805, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 190,
+    "centroid_cm": [
+     8,
+     153,
+     -7
+    ]
+   },
+   "name": "cord tie down the side",
+   "type": "cord",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "190 triangles, 2.6 x 9.7 x 5.4 cm, off skin median 41.11 mm",
+    "bones Chest_M, Head_M; max 4 influences",
+    "thickness share 0.79, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 238,
+    "centroid_cm": [
+     -7,
+     153,
+     -7
+    ]
+   },
+   "name": "cord tie down the side, second",
+   "type": "cord",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "238 triangles, 2.6 x 10.3 x 4.7 cm, off skin median 39.48 mm",
+    "bones Chest_M, Head_M; max 4 influences",
+    "thickness share 0.798, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     -10,
+     153,
+     -4
+    ]
+   },
+   "name": "zig-zag cord laced across the shoulder",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 3.1 x 2.5 x 1.8 cm, off skin median 28.95 mm",
+    "bones Scapula_L; max 4 influences",
+    "thickness share 0.731, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     -9,
+     152,
+     8
+    ]
+   },
+   "name": "ragged shoulder flap",
+   "type": "flap",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 19.5 x 20.7 x 19.9 cm, off skin median 30.6 mm",
+    "bones Scapula_L, Chest_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 221,
+    "centroid_cm": [
+     11,
+     151,
+     2
+    ]
+   },
+   "name": "ragged shoulder flap, back",
+   "type": "flap",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "221 triangles, 19.4 x 19.3 x 30.1 cm, off skin median 33.31 mm",
+    "bones Scapula_R, Chest_M, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Hood_D#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Hood_D_Mesh",
+    "triangles": 32,
+    "centroid_cm": [
+     -12,
+     151,
+     -4
+    ]
+   },
+   "name": "short cord piece",
+   "type": "cord",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "32 triangles, 0.7 x 2.1 x 2.4 cm, off skin median 29.36 mm",
+    "bones Scapula_L; max 3 influences",
+    "thickness share 0.75, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

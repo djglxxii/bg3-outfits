@@ -1,0 +1,701 @@
+{
+ "visual": "HUM_F_ARM_Devils_Blacksmith_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     -13,
+     42,
+     13
+    ]
+   },
+   "name": "strap or small plate, 1",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 2.2 x 0.3 x 0.9 cm, off skin median 20.29 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.962, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     -12,
+     42,
+     13
+    ]
+   },
+   "name": "strap or small plate, 2",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 2.5 x 3.2 x 1.5 cm, off skin median 18.89 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     -10,
+     42,
+     9
+    ]
+   },
+   "name": "strap or small plate, 3",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 14.9 x 3.5 x 16.2 cm, off skin median 15.91 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.776, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     15,
+     42,
+     10
+    ]
+   },
+   "name": "strap or small plate, 4",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 6.3 x 3.1 x 12.7 cm, off skin median 18.6 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.75, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     15,
+     42,
+     11
+    ]
+   },
+   "name": "strap or small plate, 5",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 2.8 x 3.3 x 2.4 cm, off skin median 18.01 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.98, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 310,
+    "centroid_cm": [
+     10,
+     38,
+     0
+    ]
+   },
+   "name": "strap or small plate, 6",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "310 triangles, 16.4 x 18.6 x 9.6 cm, off skin median 24.11 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.605, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     -2,
+     37,
+     8
+    ]
+   },
+   "name": "strap or small plate, 7",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 2.2 x 12.0 x 5.0 cm, off skin median 21.9 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.745, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     -16,
+     37,
+     9
+    ]
+   },
+   "name": "strap or small plate, 8",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 3.5 x 12.5 x 4.6 cm, off skin median 19.71 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.83, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     -17,
+     36,
+     5
+    ]
+   },
+   "name": "strap or small plate, 9",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 1.4 x 13.6 x 5.1 cm, off skin median 15.58 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.821, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     -7,
+     35,
+     0
+    ]
+   },
+   "name": "strap or small plate, 10",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 4.5 x 14.8 x 3.4 cm, off skin median 19.99 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.744, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -3,
+     35,
+     4
+    ]
+   },
+   "name": "strap or small plate, 11",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 3.0 x 13.9 x 5.0 cm, off skin median 22.51 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.765, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     -11,
+     35,
+     -1
+    ]
+   },
+   "name": "strap or small plate, 12",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 5.1 x 15.3 x 2.6 cm, off skin median 15.44 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.872, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -15,
+     35,
+     1
+    ]
+   },
+   "name": "strap or small plate, 13",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 3.9 x 14.4 x 4.1 cm, off skin median 15.03 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.853, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     9,
+     34,
+     1
+    ]
+   },
+   "name": "strap or small plate, 14",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 16.0 x 18.0 x 8.2 cm, off skin median 19.0 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.715, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 1902,
+    "centroid_cm": [
+     0,
+     14,
+     2
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1902 triangles, 34.1 x 44.5 x 29.2 cm, off skin median 6.75 mm",
+    "bones Knee_R, Knee_L, Ankle_L; max 3 influences",
+    "thickness share 0.032, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     14,
+     6
+    ]
+   },
+   "name": "strap or small plate, 16",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 25.9 x 3.0 x 2.2 cm, off skin median 3.23 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     14,
+     2
+    ]
+   },
+   "name": "strap or small plate, 17",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 26.1 x 7.8 x 5.0 cm, off skin median 10.29 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.963, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     14,
+     6
+    ]
+   },
+   "name": "strap or small plate, 18",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 26.2 x 2.2 x 7.7 cm, off skin median 4.05 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.933, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     10,
+     7
+    ]
+   },
+   "name": "strap or small plate, 19",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 26.4 x 3.0 x 2.1 cm, off skin median 6.54 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     10,
+     6
+    ]
+   },
+   "name": "strap or small plate, 20",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 26.8 x 2.0 x 8.2 cm, off skin median 6.78 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.894, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Footwear#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Footwear_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     9,
+     1
+    ]
+   },
+   "name": "strap or small plate, 21",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 28.9 x 10.7 x 7.0 cm, off skin median 12.03 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.789, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

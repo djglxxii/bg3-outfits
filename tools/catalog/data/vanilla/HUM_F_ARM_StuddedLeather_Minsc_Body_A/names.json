@@ -1,0 +1,483 @@
+{
+ "visual": "HUM_F_ARM_StuddedLeather_Minsc_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     -1,
+     145,
+     -11
+    ]
+   },
+   "name": "buckled strap closure with fleur-de-lis ends on the chest, first",
+   "type": "closure",
+   "also": [
+    "strap",
+    "buckle",
+    "frog",
+    "fleur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and fleur ends",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "334 triangles, 7.7 x 2.5 x 2.4 cm, off skin median 15.37 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.994, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 656,
+    "centroid_cm": [
+     9,
+     145,
+     -9
+    ]
+   },
+   "name": "round brooch with a crescent frame",
+   "type": "brooch",
+   "also": [
+    "medallion",
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "656 triangles, 5.6 x 4.5 x 5.4 cm, off skin median 10.99 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.552, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     0,
+     144,
+     2
+    ]
+   },
+   "name": "ragged hide edge at the shoulder, pair",
+   "type": "trim",
+   "also": [
+    "fur",
+    "ragged edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "608 triangles, 34.5 x 14.5 x 14.7 cm, off skin median 2.73 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.342, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     -2,
+     142,
+     -13
+    ]
+   },
+   "name": "buckled strap closure with fleur-de-lis ends on the chest, second",
+   "type": "closure",
+   "also": [
+    "strap",
+    "buckle",
+    "frog",
+    "fleur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and fleur ends",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "334 triangles, 8.2 x 2.3 x 2.1 cm, off skin median 16.63 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.982, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     -13,
+     130,
+     1
+    ]
+   },
+   "name": "buckled strap closure with fleur-de-lis ends on the back, first",
+   "type": "closure",
+   "also": [
+    "strap",
+    "buckle",
+    "frog",
+    "fleur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and fleur ends",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "334 triangles, 1.6 x 2.5 x 7.5 cm, off skin median 13.85 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.976, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     13,
+     130,
+     0
+    ]
+   },
+   "name": "buckled strap closure with fleur-de-lis ends on the back, second",
+   "type": "closure",
+   "also": [
+    "strap",
+    "buckle",
+    "frog",
+    "fleur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and fleur ends",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "334 triangles, 1.6 x 2.5 x 7.0 cm, off skin median 15.11 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.994, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     12,
+     125,
+     0
+    ]
+   },
+   "name": "buckled strap closure with fleur-de-lis ends on the back, third",
+   "type": "closure",
+   "also": [
+    "strap",
+    "buckle",
+    "frog",
+    "fleur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and fleur ends",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "334 triangles, 2.1 x 2.2 x 7.1 cm, off skin median 21.29 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.988, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     -12,
+     125,
+     0
+    ]
+   },
+   "name": "buckled strap closure with fleur-de-lis ends on the back, fourth",
+   "type": "closure",
+   "also": [
+    "strap",
+    "buckle",
+    "frog",
+    "fleur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and fleur ends",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "334 triangles, 2.1 x 2.3 x 7.3 cm, off skin median 21.62 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.97, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 6160,
+    "centroid_cm": [
+     0,
+     124,
+     -1
+    ]
+   },
+   "name": "long quilted tunic with stand collar, split front hem",
+   "type": "tunic",
+   "also": [
+    "gambeson",
+    "coat"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "6160 triangles, 45.4 x 90.0 x 36.3 cm, off skin median 12.98 mm",
+    "bones Chest_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.077, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 2522,
+    "centroid_cm": [
+     0,
+     118,
+     -6
+    ]
+   },
+   "name": "tooled leather belt with rings",
+   "type": "belt",
+   "also": [
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2522 triangles, 28.9 x 7.1 x 22.6 cm, off skin median 16.14 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.475, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     2,
+     116,
+     -14
+    ]
+   },
+   "name": "buckle pin",
+   "type": "buckle",
+   "also": [
+    "tongue",
+    "pin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 2.0 x 0.5 x 0.3 cm, off skin median 23.26 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.918, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     116,
+     -14
+    ]
+   },
+   "name": "hexagonal buckle frame",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 6.9 x 5.8 x 1.0 cm, off skin median 19.51 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.422, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_Minsc_Body_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_Minsc_Body_A_Mesh",
+    "triangles": 20,
+    "centroid_cm": [
+     0,
+     112,
+     -12
+    ]
+   },
+   "name": "tooled hanging belt end",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "20 triangles, 4.0 x 6.0 x 0.8 cm, off skin median 10.05 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

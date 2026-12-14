@@ -1,0 +1,215 @@
+{
+ "visual": "HUM_F_ARM_Maid_Skirt",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Maid_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Skirt",
+    "triangles": 1622,
+    "centroid_cm": [
+     0,
+     107,
+     8
+    ]
+   },
+   "name": "pleated flared leather mini skirt, back half, with waistband",
+   "type": "skirt",
+   "also": [
+    "pleat",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "back half, flares from the hips"
+    },
+    {
+     "type": "pleat",
+     "note": "box pleats, folds modelled"
+    },
+    {
+     "type": "waistband",
+     "note": "plain raised band"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waistband at the hips (off skin 32 mm, measured)",
+    "edges": "open sheet, thickness share 0.00 (measured); the hem has a turned facing strip (#04)",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "pleats, waistband",
+    "in_normal_map": "soft creases",
+    "in_colour_only": "cloth secondary dye only"
+   },
+   "technique": [
+    "1,622 triangles, 56 x 28 x 27 cm",
+    "skinned Root_M, Spine1 and both Hip_Twist_01, max 4 influences"
+   ],
+   "notes": "Pleats as geometry hold the flare. Front and back are separate halves joined at the side.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Skirt",
+    "triangles": 908,
+    "centroid_cm": [
+     0,
+     106,
+     -10
+    ]
+   },
+   "name": "pleated flared leather mini skirt, front half, with waistband",
+   "type": "skirt",
+   "also": [
+    "pleat",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "front half"
+    },
+    {
+     "type": "pleat",
+     "note": "box pleats, modelled"
+    },
+    {
+     "type": "waistband",
+     "note": "plain band"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waistband at the hips (off skin 25 mm, measured)",
+    "edges": "open sheet, thickness share 0.00 (measured); hem facing strip #05",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "pleats, waistband",
+    "in_normal_map": "soft creases",
+    "in_colour_only": "cloth secondary dye only"
+   },
+   "technique": [
+    "908 triangles, 53 x 33 x 12 cm, max 4 influences"
+   ],
+   "notes": "Front half of #01, with fewer triangles than the back.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Skirt",
+    "triangles": 965,
+    "centroid_cm": [
+     0,
+     105,
+     3
+    ]
+   },
+   "name": "leather briefs with double side straps and slide adjusters",
+   "type": "briefs",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "high-cut"
+    },
+    {
+     "type": "strap",
+     "note": "two thin straps on each side"
+    },
+    {
+     "type": "buckle",
+     "note": "small slide adjusters at centre back and the side"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight on the hips (off skin 4.5 mm, measured)",
+    "edges": "open sheet, thickness share 0.00 (measured)",
+    "ends": "side straps run round to the back",
+    "closure": null,
+    "modelled": "briefs, straps, slide adjusters",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": "leather dye only"
+   },
+   "technique": [
+    "965 triangles, 31 x 20 x 24 cm, Root_M mostly, max 4 influences"
+   ],
+   "notes": "Ordinary briefs; the small modelled sliders are the detail worth noting.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Skirt",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     95,
+     11
+    ]
+   },
+   "name": "turned hem facing strip, back skirt",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "inside the back skirt hem, following the pleat outline",
+    "edges": "narrow strip, thickness share 0.00 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "technique": [
+    "120 triangles, 56 x 4 x 27 cm"
+   ],
+   "notes": "A cheap turned hem: a strip inside the edge gives the single sheet an apparent depth.",
+   "reference_value": 1,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Skirt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Skirt",
+    "triangles": 94,
+    "centroid_cm": [
+     0,
+     91,
+     -12
+    ]
+   },
+   "name": "turned hem facing strip, front skirt",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "inside the front skirt hem",
+    "edges": "narrow strip, thickness share 0.02 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "technique": [
+    "94 triangles, 53 x 10 x 10 cm"
+   ],
+   "notes": "Pair of #04.",
+   "reference_value": 1,
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,285 @@
+{
+ "visual": "HUM_F_CLT_Shirt_J",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_J#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_J_Mesh",
+    "triangles": 94,
+    "centroid_cm": [
+     0,
+     149,
+     -2
+    ]
+   },
+   "name": "neck-hole fill under the collar",
+   "type": "panel",
+   "also": null,
+   "features": [
+    {
+     "type": "panel",
+     "note": "small flat fill inside the neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (measured)",
+    "edges": "open single sheet, thickness 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat plate",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Hides the hidden Torso region through the neck opening.",
+   "reference_value": 1,
+   "technique": [
+    "94 triangles, 18 x 13 x 17 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_J#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_J_Mesh",
+    "triangles": 1142,
+    "centroid_cm": [
+     0,
+     135,
+     -8
+    ]
+   },
+   "name": "shirt front with a laced vest panel, notched neck, split hem",
+   "type": "tunic",
+   "also": [
+    "lacing",
+    "waistcoat"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "cross lacing down the front, modelled"
+    },
+    {
+     "type": "panel",
+     "note": "vest-like front panel"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine, Scapula (measured)",
+    "edges": "open single sheet, thickness share 0.02",
+    "ends": null,
+    "closure": "front lacing",
+    "modelled": "lacing",
+    "in_normal_map": "creases",
+    "in_colour_only": "secondary dye on the vest panel"
+   },
+   "notes": "Hem loose at the hip with a centre-front split.",
+   "reference_value": 3,
+   "technique": [
+    "1,142 triangles, 32 x 52 x 20 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_J#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_J_Mesh",
+    "triangles": 856,
+    "centroid_cm": [
+     0,
+     134,
+     6
+    ]
+   },
+   "name": "shirt back with yoke and split hem",
+   "type": "tunic",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "back with yoke seam"
+    },
+    {
+     "type": "hem",
+     "note": "centre-back split"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine, Scapula (measured)",
+    "edges": "open single sheet, thickness 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "yoke seam",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "856 triangles, 32 x 49 x 16 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_J#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_J_Mesh",
+    "triangles": 2504,
+    "centroid_cm": [
+     0,
+     132,
+     3
+    ]
+   },
+   "name": "long sleeve, gathered at the elbow into a fitted forearm and a split bell cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "fuller upper sleeve gathered above the elbow, folds modelled"
+    },
+    {
+     "type": "cuff",
+     "note": "bell-flared wrist end with a slit on the outer side, turned-back hem"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole of the body panels; skinned to shoulder, twist, elbow and wrist bones, max 4 influences (measured)",
+    "edges": "open sheet; thickness share 0.16 (measured): only the cuff turn-back is doubled",
+    "ends": null,
+    "closure": "none; the slit cuff opens enough for the hand",
+    "modelled": "elbow gathers and the bell flare",
+    "in_normal_map": "small creases and seam lines; on Shirt_E a cross-lacing band round the upper arm is texture only",
+    "in_colour_only": "lacing band colour (Shirt_E)"
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_E#04. The elbow puff is real geometry; the cuff lining is the separate part that follows.",
+   "reference_value": 2,
+   "technique": [
+    "2504 triangles for the pair, 126 x 41 x 19 cm",
+    "off-skin median 10 mm, p90 46 mm at the flare"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_J#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_J_Mesh",
+    "triangles": 350,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "inside lining of the bell cuff, pair",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the flared cuff, a second shell"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_Twist and Wrist bones (measured), inside the sleeve flare",
+    "edges": "open sheet; thickness share 0.57-0.79: it is the back shell that gives the flare thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner shell of the flare",
+    "in_normal_map": "faint fold",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_E#05. Larian doubles only the visible flare, not the whole sleeve: a cheap way to show a cuff from inside.",
+   "reference_value": 2,
+   "technique": [
+    "350 triangles for the pair, off-skin median 24-26 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_J#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_J_Mesh",
+    "triangles": 239,
+    "centroid_cm": [
+     1,
+     107,
+     -12
+    ]
+   },
+   "name": "lacing cord end hanging from the bottom of the front lacing, short",
+   "type": "cord",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "loose end of the lacing, hangs"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1 and Root_M (measured)",
+    "edges": "open tube, thickness share 0.53",
+    "ends": "tip cut flat",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_I#02. Pair with the long end that follows.",
+   "reference_value": 2,
+   "technique": [
+    "239 triangles, 15 cm long"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_J#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_J_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     -1,
+     102,
+     -13
+    ]
+   },
+   "name": "lacing cord end hanging to the thigh, long",
+   "type": "cord",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "longer loose end, hangs"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M, Spine1 and Hip_L_Twist_01 (measured)",
+    "edges": "closed tube (0 boundary edges)",
+    "ends": "tip closed",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_I#03. Hip twist weight swings it with the left leg. Measured zone \"thigh\" is its tip.",
+   "reference_value": 2,
+   "technique": [
+    "284 triangles, 23 cm long"
+   ],
+   "named_from": "copied entry"
+  }
+ ],
+ "retired": []
+}

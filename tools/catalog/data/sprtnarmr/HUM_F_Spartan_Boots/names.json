@@ -1,0 +1,883 @@
+{
+ "visual": "HUM_F_Spartan_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Spartan_Boots#01",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 540,
+    "centroid_cm": [
+     -9,
+     35,
+     7
+    ]
+   },
+   "name": "sandal ankle strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "540 triangles, 12.6 x 4.5 x 13.4 cm, off skin median 5.7 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.897, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#02",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 540,
+    "centroid_cm": [
+     9,
+     35,
+     7
+    ]
+   },
+   "name": "sandal ankle strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "540 triangles, 13.0 x 4.4 x 13.5 cm, off skin median 6.87 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.886, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#03",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L",
+    "triangles": 984,
+    "centroid_cm": [
+     -10,
+     32,
+     6
+    ]
+   },
+   "name": "cloth wrap bands at the knee",
+   "type": "wrap",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "984 triangles, 15.3 x 14.5 x 17.1 cm, off skin median 20.01 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.512, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#04",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R",
+    "triangles": 492,
+    "centroid_cm": [
+     10,
+     28,
+     4
+    ]
+   },
+   "name": "sandal strap or band",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 12.1 x 46.5 x 20.0 cm, off skin median 13.6 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.495, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#05",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R",
+    "triangles": 2186,
+    "centroid_cm": [
+     10,
+     27,
+     4
+    ]
+   },
+   "name": "leather greave with a raised rim",
+   "type": "greave",
+   "also": [
+    "shin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2186 triangles, 14.1 x 48.0 x 21.2 cm, off skin median 18.92 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.278, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#06",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L",
+    "triangles": 2678,
+    "centroid_cm": [
+     -10,
+     27,
+     4
+    ]
+   },
+   "name": "leather greave with a raised rim, with wraps",
+   "type": "greave",
+   "also": [
+    "shin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2678 triangles, 14.1 x 47.4 x 21.0 cm, off skin median 17.24 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.461, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#07",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R",
+    "triangles": 894,
+    "centroid_cm": [
+     9,
+     25,
+     12
+    ]
+   },
+   "name": "strap keepers on the greave, three",
+   "type": "keeper",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "894 triangles, 7.9 x 30.1 x 4.3 cm, off skin median 14.37 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.946, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#08",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 508,
+    "centroid_cm": [
+     9,
+     25,
+     7
+    ]
+   },
+   "name": "sandal strap with a buckle",
+   "type": "strap",
+   "also": [
+    "sandal",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles, 9.9 x 3.5 x 10.9 cm, off skin median 5.67 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.891, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#09",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L",
+    "triangles": 1166,
+    "centroid_cm": [
+     -10,
+     25,
+     12
+    ]
+   },
+   "name": "strap keepers on the greave, three",
+   "type": "keeper",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1166 triangles, 7.8 x 30.2 x 4.4 cm, off skin median 14.19 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.912, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#10",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 508,
+    "centroid_cm": [
+     -9,
+     25,
+     7
+    ]
+   },
+   "name": "sandal strap with a buckle",
+   "type": "strap",
+   "also": [
+    "sandal",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles, 9.5 x 3.4 x 10.7 cm, off skin median 4.42 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.887, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#11",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 792,
+    "centroid_cm": [
+     5,
+     24,
+     6
+    ]
+   },
+   "name": "strap slide rings, three",
+   "type": "ring",
+   "also": [
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "792 triangles, 3.1 x 23.0 x 4.3 cm, off skin median 7.75 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.998, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#12",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 792,
+    "centroid_cm": [
+     -5,
+     24,
+     6
+    ]
+   },
+   "name": "strap slide rings, three",
+   "type": "ring",
+   "also": [
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "792 triangles, 2.9 x 23.3 x 4.0 cm, off skin median 8.61 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#13",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 276,
+    "centroid_cm": [
+     10,
+     19,
+     5
+    ]
+   },
+   "name": "thin sandal strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 7.5 x 3.0 x 11.0 cm, off skin median 8.65 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.993, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#14",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 276,
+    "centroid_cm": [
+     10,
+     17,
+     6
+    ]
+   },
+   "name": "thin sandal strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 6.9 x 1.9 x 10.4 cm, off skin median 8.5 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#15",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L",
+    "triangles": 876,
+    "centroid_cm": [
+     -10,
+     15,
+     5
+    ]
+   },
+   "name": "cloth wrap bands on the shin",
+   "type": "wrap",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "876 triangles, 10.3 x 9.5 x 13.1 cm, off skin median 17.71 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.457, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#16",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 444,
+    "centroid_cm": [
+     9,
+     15,
+     6
+    ]
+   },
+   "name": "sandal ankle band",
+   "type": "band",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "444 triangles, 6.9 x 3.0 x 8.7 cm, off skin median 4.45 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.924, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#17",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 444,
+    "centroid_cm": [
+     -9,
+     15,
+     6
+    ]
+   },
+   "name": "sandal ankle band",
+   "type": "band",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "444 triangles, 6.9 x 3.1 x 8.7 cm, off skin median 4.33 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.924, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#18",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 312,
+    "centroid_cm": [
+     -9,
+     10,
+     5
+    ]
+   },
+   "name": "thin sandal strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 6.5 x 3.0 x 10.7 cm, off skin median 7.49 mm",
+    "bones Knee_L, Ankle_L; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#19",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 720,
+    "centroid_cm": [
+     10,
+     10,
+     7
+    ]
+   },
+   "name": "sandal heel strap and toe loop",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "720 triangles, 7.9 x 37.2 x 13.7 cm, off skin median 5.41 mm",
+    "bones Ankle_R, Knee_R; max 2 influences",
+    "thickness share 0.647, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#20",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 1052,
+    "centroid_cm": [
+     10,
+     10,
+     -4
+    ]
+   },
+   "name": "sandal upper with toe strap",
+   "type": "sandal",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1052 triangles, 10.0 x 36.4 x 13.5 cm, off skin median 9.22 mm",
+    "bones Ankle_R, Knee_R, Toes_R; max 3 influences",
+    "thickness share 0.575, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#21",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 324,
+    "centroid_cm": [
+     -9,
+     10,
+     5
+    ]
+   },
+   "name": "thin sandal strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "324 triangles, 7.1 x 3.2 x 11.9 cm, off skin median 8.97 mm",
+    "bones Knee_L, Ankle_L; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#22",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 1118,
+    "centroid_cm": [
+     -10,
+     10,
+     -4
+    ]
+   },
+   "name": "sandal upper with toe strap",
+   "type": "sandal",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1118 triangles, 9.8 x 36.3 x 13.7 cm, off skin median 7.22 mm",
+    "bones Ankle_L, Knee_L, Toes_L; max 3 influences",
+    "thickness share 0.548, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#23",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 600,
+    "centroid_cm": [
+     -10,
+     9,
+     6
+    ]
+   },
+   "name": "sandal sole",
+   "type": "sole",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 10.3 x 38.3 x 28.1 cm, off skin median 6.35 mm",
+    "bones Ankle_L, Knee_L, Toes_L; max 2 influences",
+    "thickness share 0.417, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#24",
+   "match": {
+    "mesh": "Boots.ArmorLegs.L.Sandal",
+    "triangles": 288,
+    "centroid_cm": [
+     -9,
+     7,
+     4
+    ]
+   },
+   "name": "sandal strap or band",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 7.4 x 7.1 x 8.2 cm, off skin median 4.16 mm",
+    "bones Ankle_L, Knee_L; max 2 influences",
+    "thickness share 0.75, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Boots#25",
+   "match": {
+    "mesh": "Boots.ArmorLegs.R.Sandal",
+    "triangles": 558,
+    "centroid_cm": [
+     11,
+     2,
+     -3
+    ]
+   },
+   "name": "sandal sole",
+   "type": "sole",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "558 triangles, 10.4 x 8.1 x 25.8 cm, off skin median 7.84 mm",
+    "bones Ankle_R, Toes_R; max 3 influences",
+    "thickness share 0.584, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

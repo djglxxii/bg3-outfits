@@ -1,0 +1,501 @@
+{
+ "visual": "HUM_F_ARM_Jaheira_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 1490,
+    "centroid_cm": [
+     0,
+     120,
+     -3
+    ]
+   },
+   "name": "bodice band",
+   "type": "bodice",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1490 triangles, 29.9 x 17.6 x 24.0 cm, off skin median 14.52 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.829, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     0,
+     120,
+     -14
+    ]
+   },
+   "name": "small stud or fitting on the belt, 1",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 3.7 x 3.8 x 0.7 cm, off skin median 21.36 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.875, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -13,
+     119,
+     -6
+    ]
+   },
+   "name": "small stud or fitting on the belt, 2",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 1.8 x 3.8 x 3.7 cm, off skin median 13.18 mm",
+    "bones Spine1_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.706, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     119,
+     -13
+    ]
+   },
+   "name": "belt plaque at the front",
+   "type": "plaque",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 10.9 x 15.3 x 2.9 cm, off skin median 14.23 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.863, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -11,
+     118,
+     -9
+    ]
+   },
+   "name": "small stud or fitting on the belt, 3",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 1.9 x 2.6 x 1.9 cm, off skin median 17.03 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.618, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -8,
+     117,
+     -12
+    ]
+   },
+   "name": "small stud or fitting on the belt, 4",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 3.4 x 3.9 x 2.2 cm, off skin median 22.78 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.853, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -4,
+     116,
+     -14
+    ]
+   },
+   "name": "small stud or fitting on the belt, 5",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 2.7 x 2.8 x 1.0 cm, off skin median 22.93 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.618, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     1,
+     116,
+     -3
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 29.4 x 9.4 x 23.0 cm, off skin median 16.91 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.696, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     115,
+     -14
+    ]
+   },
+   "name": "small stud or fitting on the belt, 6",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 3.9 x 4.0 x 0.7 cm, off skin median 26.85 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.647, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     4,
+     115,
+     -14
+    ]
+   },
+   "name": "small stud or fitting on the belt, 7",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 2.9 x 3.0 x 1.0 cm, off skin median 28.27 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.618, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     8,
+     113,
+     -13
+    ]
+   },
+   "name": "small stud or fitting on the belt, 8",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 3.4 x 3.9 x 2.2 cm, off skin median 32.29 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.559, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     12,
+     113,
+     -11
+    ]
+   },
+   "name": "small stud or fitting on the belt, 9",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 2.2 x 3.0 x 2.3 cm, off skin median 23.44 mm",
+    "bones Spine1_M, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.676, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     14,
+     113,
+     -7
+    ]
+   },
+   "name": "small stud or fitting on the belt, 10",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 2.3 x 3.9 x 3.4 cm, off skin median 17.42 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.853, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     84,
+     -12
+    ]
+   },
+   "name": "front panel",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 21.0 x 68.0 x 6.9 cm, off skin median 62.12 mm",
+    "bones Hip_L_Twist_01, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.04, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Jaheira_Skirt#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 1508,
+    "centroid_cm": [
+     0,
+     73,
+     12
+    ]
+   },
+   "name": "skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1508 triangles, 43.7 x 105.2 x 32.6 cm, off skin median 80.2 mm",
+    "bones Knee_R, Knee_L, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.892, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

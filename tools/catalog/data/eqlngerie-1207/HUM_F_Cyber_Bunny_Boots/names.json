@@ -1,0 +1,54 @@
+{
+ "visual": "HUM_F_Cyber_Bunny_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots#01",
+   "match": {
+    "mesh": "Boots.UV1",
+    "triangles": 2612,
+    "centroid_cm": [
+     0,
+     8,
+     5
+    ]
+   },
+   "name": "stiletto court shoe with a tall heel and a back pull tab, pair",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "shoe",
+     "note": "closed pump upper"
+    },
+    {
+     "type": "heel",
+     "note": "tall stiletto"
+    },
+    {
+     "type": "tab",
+     "note": "pull tab at the heel top with a red light slot"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R only, 1 influence (measured)",
+    "edges": "single sheet, thickness share 0.018, 84 boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "upper, heel, tab",
+    "in_normal_map": "panel line",
+    "in_colour_only": "black, gold sole edge, red slot"
+   },
+   "notes": "The foot inside is the net tights foot (Boots_Net #06/#07).",
+   "reference_value": 2,
+   "technique": [
+    "2,612 triangles for the pair, z 0.00-0.22 m (measured)",
+    "weighted to the knee bone only, as the mod does elsewhere"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

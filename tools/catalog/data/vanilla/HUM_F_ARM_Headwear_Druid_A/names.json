@@ -1,0 +1,138 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Druid_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Mesh",
+    "triangles": 1528,
+    "centroid_cm": [
+     0,
+     182,
+     -9
+    ]
+   },
+   "name": "hood",
+   "type": "hood",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1528 triangles, 26.9 x 24.2 x 13.1 cm, off skin median 267.87 mm",
+    "bones ; max None influences",
+    "thickness share 0.193, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Mesh",
+    "triangles": 374,
+    "centroid_cm": [
+     0,
+     180,
+     -7
+    ]
+   },
+   "name": "crown piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "374 triangles, 18.5 x 14.2 x 10.7 cm, off skin median 262.47 mm",
+    "bones ; max None influences",
+    "thickness share 0.116, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Mesh",
+    "triangles": 374,
+    "centroid_cm": [
+     0,
+     179,
+     -6
+    ]
+   },
+   "name": "crown piece, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "374 triangles, 16.9 x 12.7 x 10.0 cm, off skin median 254.9 mm",
+    "bones ; max None influences",
+    "thickness share 0.254, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     175,
+     4
+    ]
+   },
+   "name": "front band",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 17.9 x 4.7 x 14.8 cm, off skin median 190.34 mm",
+    "bones ; max None influences",
+    "thickness share 0.756, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

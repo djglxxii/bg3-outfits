@@ -1,0 +1,378 @@
+{
+ "visual": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     0,
+     145,
+     4
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: shoulder strap, pair",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     140,
+     -12
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: bra cup top edge band, pair",
+   "type": "bra",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "674 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 686,
+    "centroid_cm": [
+     -1,
+     132,
+     8
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: twisted strap link between back eyelets",
+   "type": "link",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "686 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 6014,
+    "centroid_cm": [
+     0,
+     132,
+     -13
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: bra cups and front band with hook front",
+   "type": "bra",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "6014 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     132,
+     -14
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: twisted link with one ring at centre front",
+   "type": "link",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "674 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 686,
+    "centroid_cm": [
+     1,
+     131,
+     7
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: twisted strap link at the back",
+   "type": "link",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "686 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     130,
+     -14
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: twisted link with one ring",
+   "type": "link",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "674 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 2556,
+    "centroid_cm": [
+     0,
+     129,
+     6
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: back band panel with eyelets, pair",
+   "type": "bra",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "2556 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 430,
+    "centroid_cm": [
+     0,
+     129,
+     6
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: twisted strap link at the back",
+   "type": "link",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "430 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 430,
+    "centroid_cm": [
+     0,
+     127,
+     6
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: twisted strap link at the back",
+   "type": "link",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "430 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 930,
+    "centroid_cm": [
+     0,
+     126,
+     -13
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: twisted link with two rings at centre front",
+   "type": "link",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "930 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Human_Underwear_Cropped#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 1861,
+    "centroid_cm": [
+     0,
+     107,
+     -6
+    ]
+   },
+   "name": "Larian's vanilla human underwear, cropped: briefs",
+   "type": "briefs",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's mesh (HUM_F_CLT_Humans_Underwear_A), trimmed by the mod; not the modder's construction.",
+   "reference_value": 1,
+   "technique": [
+    "1861 triangles"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

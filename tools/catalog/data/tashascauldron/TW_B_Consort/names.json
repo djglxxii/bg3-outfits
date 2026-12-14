@@ -1,0 +1,881 @@
+{
+ "visual": "TW_B_Consort",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Consort#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 3024,
+    "centroid_cm": [
+     5,
+     152,
+     -2
+    ]
+   },
+   "name": "long chain of modelled oval links, her right side of the neck",
+   "type": "chain",
+   "also": [
+    "from Larian's Mizora Necklace A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Mizora_Necklace_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "3024 triangles, 4.5 x 4.7 x 6.7 cm, off skin median 2.61 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.995, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Consort#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 3276,
+    "centroid_cm": [
+     -6,
+     152,
+     -2
+    ]
+   },
+   "name": "long chain of modelled oval links ending at a cabochon plate, her left side",
+   "type": "chain",
+   "also": [
+    "from Larian's Mizora Necklace A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Mizora_Necklace_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "3276 triangles, 5.2 x 5.3 x 7.2 cm, off skin median 2.5 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.961, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Consort#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 1000,
+    "centroid_cm": [
+     -2,
+     149,
+     -6
+    ]
+   },
+   "name": "domed octagonal cabochon plate with link loops at both ends",
+   "type": "plate",
+   "also": [
+    "from Larian's Mizora Necklace A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Mizora_Necklace_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1000 triangles, 2.1 x 1.8 x 1.3 cm, off skin median 2.01 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.832, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Consort#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 1772,
+    "centroid_cm": [
+     1,
+     148,
+     -6
+    ]
+   },
+   "name": "piece from Mizora Necklace A, chest, 1,772 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Mizora Necklace A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Mizora_Necklace_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1772 triangles, 4.3 x 6.6 x 4.9 cm, off skin median 2.96 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.828, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Consort#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 2042,
+    "centroid_cm": [
+     0,
+     143,
+     -13
+    ]
+   },
+   "name": "scroll-and-fleur clasp bar across the front",
+   "type": "clasp",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2042 triangles, 12.4 x 1.9 x 2.0 cm, off skin median 17.12 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.928, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 1588,
+    "centroid_cm": [
+     0,
+     141,
+     -11
+    ]
+   },
+   "name": "hanging figure pendant on a chain from the collar",
+   "type": "pendant",
+   "also": [
+    "from Larian's Mizora Necklace A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Mizora_Necklace_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1588 triangles, 1.3 x 6.8 x 4.5 cm, off skin median 4.15 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.691, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 2042,
+    "centroid_cm": [
+     0,
+     137,
+     -17
+    ]
+   },
+   "name": "scroll-and-fleur clasp bar across the front, lower",
+   "type": "clasp",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2042 triangles, 13.2 x 2.9 x 1.8 cm, off skin median 11.69 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.896, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 945,
+    "centroid_cm": [
+     -5,
+     132,
+     -15
+    ]
+   },
+   "name": "scroll clasp with a dolphin-shaped end, her left",
+   "type": "clasp",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "945 triangles, 6.9 x 3.3 x 1.3 cm, off skin median 19.49 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.909, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1097,
+    "centroid_cm": [
+     4,
+     131,
+     -15
+    ]
+   },
+   "name": "scroll clasp with a dolphin-shaped end, her right",
+   "type": "clasp",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1097 triangles, 7.9 x 4.0 x 1.3 cm, off skin median 19.99 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.92, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1612,
+    "centroid_cm": [
+     0,
+     131,
+     1
+    ]
+   },
+   "name": "openwork lattice band down the upper sleeve",
+   "type": "trim",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1612 triangles, 97.4 x 16.8 x 7.7 cm, off skin median 16.18 mm",
+    "bones Elbow_R, Elbow_L, Shoulder_R; max 4 influences",
+    "thickness share 0.989, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1604,
+    "centroid_cm": [
+     0,
+     130,
+     7
+    ]
+   },
+   "name": "second openwork lattice band down the sleeve",
+   "type": "trim",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1604 triangles, 97.5 x 16.9 x 6.2 cm, off skin median 12.25 mm",
+    "bones Elbow_R, Elbow_L, Shoulder_L; max 4 influences",
+    "thickness share 0.968, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1036,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "sleeve cuff",
+   "type": "cuff",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1036 triangles, 119.7 x 20.7 x 13.8 cm, off skin median 4.08 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 3 influences",
+    "thickness share 0.502, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 8536,
+    "centroid_cm": [
+     0,
+     122,
+     1
+    ]
+   },
+   "name": "long-sleeved coat dress with a split skirt",
+   "type": "dress",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "8536 triangles, 106.1 x 92.1 x 35.6 cm, off skin median 12.83 mm",
+    "bones Spine2_M, Chest_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.276, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 1384,
+    "centroid_cm": [
+     0,
+     122,
+     3
+    ]
+   },
+   "name": "belt with diamond studs",
+   "type": "belt",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1384 triangles, 25.0 x 4.7 x 21.6 cm, off skin median 27.72 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.94, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Body_Mesh",
+    "triangles": 712,
+    "centroid_cm": [
+     0,
+     122,
+     -13
+    ]
+   },
+   "name": "heart-shaped collar ornament with curled horns",
+   "type": "ornament",
+   "also": [
+    "from Larian's Rich D Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Rich_D_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "712 triangles, 4.9 x 7.0 x 1.7 cm, off skin median 13.5 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.808, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1308,
+    "centroid_cm": [
+     59,
+     117,
+     -8
+    ]
+   },
+   "name": "spiked hand plate on the back of the hand",
+   "type": "plate",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1308 triangles, 4.1 x 5.3 x 4.1 cm, off skin median 2.73 mm",
+    "bones ThumbFinger1_R, ThumbFinger2_R, Wrist_R; max 3 influences",
+    "thickness share 0.959, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1304,
+    "centroid_cm": [
+     0,
+     115,
+     -3
+    ]
+   },
+   "name": "tentacle ornament on the back of the hand",
+   "type": "ornament",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1304 triangles, 135.9 x 2.7 x 2.1 cm, off skin median 4.39 mm",
+    "bones RingFinger1_R, RingFinger1_L, RingFinger0_L; max 4 influences",
+    "thickness share 0.991, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1500,
+    "centroid_cm": [
+     -65,
+     115,
+     -7
+    ]
+   },
+   "name": "clawed ring with curled tendrils",
+   "type": "ring",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1500 triangles, 3.0 x 3.4 x 2.7 cm, off skin median 4.21 mm",
+    "bones IndexFinger1_L, Wrist_L, MiddleFinger1_L; max 3 influences",
+    "thickness share 0.978, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Consort#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1910,
+    "centroid_cm": [
+     66,
+     114,
+     -8
+    ]
+   },
+   "name": "tentacle ring with a pointed finger cap",
+   "type": "ring",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1910 triangles, 6.4 x 7.8 x 4.2 cm, off skin median 4.59 mm",
+    "bones IndexFinger1_R, Wrist_R, IndexFinger2_R; max 3 influences",
+    "thickness share 0.983, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     114,
+     -3
+    ]
+   },
+   "name": "clawed ring on the hand",
+   "type": "ring",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "932 triangles, 136.5 x 2.1 x 2.1 cm, off skin median 1.74 mm",
+    "bones RingFinger1_R, RingFinger1_L; max 4 influences",
+    "thickness share 0.979, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1534,
+    "centroid_cm": [
+     33,
+     114,
+     -7
+    ]
+   },
+   "name": "small claw tips on the fingers",
+   "type": "claw",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1534 triangles, 140.8 x 5.6 x 10.0 cm, off skin median 2.02 mm",
+    "bones ThumbFinger3_R, ThumbFinger2_R, RingFinger1_R; max 3 influences",
+    "thickness share 0.979, closed, 3 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1252,
+    "centroid_cm": [
+     0,
+     113,
+     0
+    ]
+   },
+   "name": "pointed finger caps",
+   "type": "claw",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1252 triangles, 140.2 x 5.2 x 1.9 cm, off skin median 2.43 mm",
+    "bones PinkyFinger2_R, PinkyFinger2_L, PinkyFinger1_R; max 3 influences",
+    "thickness share 0.962, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1518,
+    "centroid_cm": [
+     24,
+     111,
+     -4
+    ]
+   },
+   "name": "pointed finger caps, second set",
+   "type": "claw",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1518 triangles, 144.2 x 5.2 x 5.3 cm, off skin median 1.99 mm",
+    "bones RingFinger2_R, MiddleFinger3_R, RingFinger2_L; max 3 influences",
+    "thickness share 0.967, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Consort#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Playsuit_A_Mesh",
+    "triangles": 4580,
+    "centroid_cm": [
+     0,
+     107,
+     -1
+    ]
+   },
+   "name": "loose shorts",
+   "type": "shorts",
+   "also": [
+    "from Larian's Daisy Playsuit A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Daisy_Playsuit_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "4580 triangles, 38.2 x 34.2 x 26.6 cm, off skin median 6.37 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.028, closed, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Consort#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Stocking_Mesh",
+    "triangles": 4678,
+    "centroid_cm": [
+     0,
+     29,
+     -3
+    ]
+   },
+   "name": "full-length stockings with feet, pair",
+   "type": "stocking",
+   "also": [
+    "from Larian's Robe Shar Stocking"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Stocking_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "4678 triangles, 37.4 x 109.9 x 27.6 cm, off skin median 0.55 mm",
+    "bones Toes_L, Toes_R, Ankle_L; max 4 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

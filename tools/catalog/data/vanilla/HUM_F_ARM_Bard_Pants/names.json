@@ -1,0 +1,195 @@
+{
+ "visual": "HUM_F_ARM_Bard_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bard_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Pants_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     93,
+     -5
+    ]
+   },
+   "name": "pane of the paned trunk hose, front, pair",
+   "type": "panel",
+   "also": [
+    "panes",
+    "trunk hose",
+    "strip",
+    "pane"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh over the breeches",
+    "edges": "doubled strip (0.83-0.9) with stitched edges",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave and stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "720 triangles, 43.8 x 21.6 x 8.6 cm, off skin median 22.31 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 3 influences",
+    "thickness share 0.859, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Pants_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     91,
+     -9
+    ]
+   },
+   "name": "pane of the paned trunk hose, side, pair",
+   "type": "panel",
+   "also": [
+    "panes",
+    "trunk hose",
+    "strip",
+    "pane"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh over the breeches",
+    "edges": "doubled strip (0.83-0.9) with stitched edges",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave and stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "720 triangles, 38.4 x 20.8 x 6.3 cm, off skin median 23.02 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 3 influences",
+    "thickness share 0.896, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Pants_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     91,
+     -11
+    ]
+   },
+   "name": "pane of the paned trunk hose, back side, pair",
+   "type": "panel",
+   "also": [
+    "panes",
+    "trunk hose",
+    "strip",
+    "pane"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh over the breeches",
+    "edges": "doubled strip (0.83-0.9) with stitched edges",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave and stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "672 triangles, 26.6 x 20.4 x 5.0 cm, off skin median 31.19 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.878, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Pants_Mesh",
+    "triangles": 676,
+    "centroid_cm": [
+     0,
+     91,
+     -10
+    ]
+   },
+   "name": "pane of the paned trunk hose, back, pair",
+   "type": "panel",
+   "also": [
+    "panes",
+    "trunk hose",
+    "strip",
+    "pane"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh over the breeches",
+    "edges": "doubled strip (0.83-0.9) with stitched edges",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave and stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "676 triangles, 15.4 x 19.6 x 7.6 cm, off skin median 36.55 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.832, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Pants_Mesh",
+    "triangles": 3996,
+    "centroid_cm": [
+     0,
+     67,
+     1
+    ]
+   },
+   "name": "fitted breeches with a short trunk over the hips and a rolled thigh band",
+   "type": "trousers",
+   "also": [
+    "breeches",
+    "trunk hose",
+    "hose"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "paper-thin (0.08)",
+    "ends": null,
+    "closure": null,
+    "modelled": "trunk volume, thigh roll",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3996 triangles, 39.4 x 111.4 x 25.7 cm, off skin median 8.86 mm",
+    "bones Knee_R, Knee_L, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.084, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

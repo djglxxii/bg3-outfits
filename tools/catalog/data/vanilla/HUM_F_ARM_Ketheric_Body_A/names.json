@@ -1,0 +1,890 @@
+{
+ "visual": "HUM_F_ARM_Ketheric_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 2046,
+    "centroid_cm": [
+     0,
+     154,
+     -1
+    ]
+   },
+   "name": "high collar with front button",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2046 triangles, 22.2 x 14.6 x 17.9 cm, off skin median 10.68 mm",
+    "bones Neck_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.544, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 780,
+    "centroid_cm": [
+     0,
+     147,
+     -9
+    ]
+   },
+   "name": "skull medallion in a spiked frame, pair",
+   "type": "medallion",
+   "also": [
+    "skull"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "780 triangles, 26.2 x 4.7 x 3.5 cm, off skin median 36.02 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.843, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Crowncontroller_Mesh",
+    "triangles": 2714,
+    "centroid_cm": [
+     0,
+     146,
+     -15
+    ]
+   },
+   "name": "spined bat-wing plate with skull at the chest",
+   "type": "plate",
+   "also": [
+    "crown",
+    "skull",
+    "wing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2714 triangles, 17.6 x 16.1 x 5.4 cm, off skin median 54.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.654, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 1076,
+    "centroid_cm": [
+     0,
+     145,
+     -11
+    ]
+   },
+   "name": "curved rib bar with hooked ends",
+   "type": "rib",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1076 triangles, 30.4 x 8.2 x 9.4 cm, off skin median 32.2 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.417, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 644,
+    "centroid_cm": [
+     0,
+     142,
+     -11
+    ]
+   },
+   "name": "curved rib bar, second",
+   "type": "rib",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "644 triangles, 30.3 x 6.9 x 10.6 cm, off skin median 24.36 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.401, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     140,
+     -1
+    ]
+   },
+   "name": "tooled strap plate with buckle on the arm, pair",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 53.9 x 4.0 x 1.0 cm, off skin median 8.18 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.954, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 618,
+    "centroid_cm": [
+     0,
+     139,
+     -13
+    ]
+   },
+   "name": "curved rib bar, third",
+   "type": "rib",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "618 triangles, 29.3 x 6.2 x 10.7 cm, off skin median 15.58 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.377, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 14134,
+    "centroid_cm": [
+     0,
+     137,
+     2
+    ]
+   },
+   "name": "long-sleeved armoured doublet",
+   "type": "jacket",
+   "also": [
+    "jacket",
+    "gambeson",
+    "doublet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "14134 triangles, 101.7 x 57.5 x 30.0 cm, off skin median 16.73 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.227, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 594,
+    "centroid_cm": [
+     0,
+     137,
+     -13
+    ]
+   },
+   "name": "curved rib bar, fourth",
+   "type": "rib",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "594 triangles, 27.4 x 6.6 x 10.8 cm, off skin median 9.95 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.184, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 566,
+    "centroid_cm": [
+     0,
+     134,
+     -14
+    ]
+   },
+   "name": "curved rib bar, fifth",
+   "type": "rib",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "566 triangles, 25.6 x 6.2 x 9.7 cm, off skin median 12.18 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.448, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 876,
+    "centroid_cm": [
+     0,
+     133,
+     1
+    ]
+   },
+   "name": "tooled strap with buckle at the back, four pieces, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "876 triangles, 30.5 x 2.5 x 5.4 cm, off skin median 21.97 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.942, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     131,
+     -13
+    ]
+   },
+   "name": "spined rib bar with hooked ends",
+   "type": "rib",
+   "also": [
+    "bar",
+    "spine"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1004 triangles, 23.4 x 8.1 x 9.3 cm, off skin median 19.37 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.663, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 780,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "tooled plates at the back, three, pair",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "780 triangles, 28.0 x 5.4 x 6.7 cm, off skin median 19.12 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.95, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     130,
+     1
+    ]
+   },
+   "name": "tooled strap with buckle at the back, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 28.1 x 2.4 x 4.0 cm, off skin median 22.87 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.969, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 1672,
+    "centroid_cm": [
+     3,
+     125,
+     1
+    ]
+   },
+   "name": "tooled straps with buckles and studs, nine pieces, pair",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1672 triangles, 27.8 x 9.8 x 6.1 cm, off skin median 28.6 mm",
+    "bones Spine2_M, Chest_M; max 4 influences",
+    "thickness share 0.951, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 458,
+    "centroid_cm": [
+     -13,
+     122,
+     0
+    ]
+   },
+   "name": "tooled strap plate and stud at the back, her left",
+   "type": "strap",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "458 triangles, 1.1 x 3.6 x 5.6 cm, off skin median 29.1 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.94, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 2088,
+    "centroid_cm": [
+     1,
+     116,
+     -5
+    ]
+   },
+   "name": "belt with long hanging tongue, three pieces",
+   "type": "belt",
+   "also": [
+    "tongue"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2088 triangles, 28.8 x 18.7 x 21.7 cm, off skin median 18.01 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.817, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 1136,
+    "centroid_cm": [
+     0,
+     115,
+     -2
+    ]
+   },
+   "name": "tooled hanging strap, four pieces, pair",
+   "type": "strap",
+   "also": [
+    "hanger"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1136 triangles, 34.0 x 5.4 x 2.2 cm, off skin median 17.33 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.979, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     0,
+     115,
+     -14
+    ]
+   },
+   "name": "skull on a triangle plate at the waist",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "triangle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 4.3 x 4.0 x 0.9 cm, off skin median 22.83 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.604, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 876,
+    "centroid_cm": [
+     0,
+     115,
+     -6
+    ]
+   },
+   "name": "tooled hanging strap, second, four pieces, pair",
+   "type": "strap",
+   "also": [
+    "hanger"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "876 triangles, 32.5 x 5.0 x 1.9 cm, off skin median 14.89 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.967, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 790,
+    "centroid_cm": [
+     9,
+     114,
+     -11
+    ]
+   },
+   "name": "gnarled buckle frame, her right",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "790 triangles, 3.4 x 4.0 x 1.0 cm, off skin median 22.41 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.935, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_A_Mesh",
+    "triangles": 1012,
+    "centroid_cm": [
+     0,
+     109,
+     -3
+    ]
+   },
+   "name": "shield-shaped carved tasset, pair",
+   "type": "tasset",
+   "also": [
+    "shield"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1012 triangles, 42.9 x 17.5 x 14.6 cm, off skin median 25.38 mm",
+    "bones Spine1_M, Root_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.412, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_Cloth_A_Mesh",
+    "triangles": 3178,
+    "centroid_cm": [
+     0,
+     100,
+     -1
+    ]
+   },
+   "name": "carved cloth panel with tabbed hem, pair",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3178 triangles, 41.6 x 24.4 x 17.7 cm, off skin median 23.47 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.774, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_Cloth_A_Mesh",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     85,
+     13
+    ]
+   },
+   "name": "carved cloth panel with tabbed hem at the front",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1920 triangles, 23.0 x 40.8 x 9.5 cm, off skin median 56.93 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.702, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Body_A#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Body_Cloth_A_Mesh",
+    "triangles": 1998,
+    "centroid_cm": [
+     0,
+     78,
+     -13
+    ]
+   },
+   "name": "carved cloth panel with tabbed hem, back",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1998 triangles, 22.3 x 45.5 x 4.2 cm, off skin median 73.55 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.64, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

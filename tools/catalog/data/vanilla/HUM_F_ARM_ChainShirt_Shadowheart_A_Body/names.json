@@ -1,0 +1,893 @@
+{
+ "visual": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 808,
+    "centroid_cm": [
+     0,
+     155,
+     1
+    ]
+   },
+   "name": "mail stand collar",
+   "type": "collar",
+   "also": [
+    "chainmail",
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "808 triangles, 23.0 x 10.6 x 16.3 cm, off skin median 11.81 mm",
+    "bones Neck_M, Chest_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.896, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 936,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "buckled shoulder strap, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "936 triangles, 29.3 x 3.5 x 10.9 cm, off skin median 8.15 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.888, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 1184,
+    "centroid_cm": [
+     0,
+     151,
+     3
+    ]
+   },
+   "name": "curved horn-like straps from a round boss, pair",
+   "type": "harness",
+   "also": [
+    "strap",
+    "boss",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1184 triangles, 53.2 x 16.0 x 9.0 cm, off skin median 35.92 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.457, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 936,
+    "centroid_cm": [
+     0,
+     149,
+     5
+    ]
+   },
+   "name": "curved strap with a cross bar at the shoulder, pair",
+   "type": "harness",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "936 triangles, 52.0 x 10.3 x 15.5 cm, off skin median 24.67 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.899, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 1244,
+    "centroid_cm": [
+     0,
+     148,
+     5
+    ]
+   },
+   "name": "curved horn-like strap sweeps, three, pair",
+   "type": "harness",
+   "also": [
+    "strap",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1244 triangles, 53.2 x 16.7 x 15.2 cm, off skin median 22.79 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.906, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 696,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "696 triangles, 47.7 x 10.1 x 13.1 cm, off skin median 9.24 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.92, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 984,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "pointed shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "984 triangles, 56.4 x 12.7 x 13.7 cm, off skin median 16.11 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.948, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 728,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "round boss with pointed tail on the shoulder, pair",
+   "type": "boss",
+   "also": [
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "728 triangles, 63.2 x 9.6 x 7.2 cm, off skin median 29.54 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.696, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 412,
+    "centroid_cm": [
+     0,
+     145,
+     10
+    ]
+   },
+   "name": "bent riveted strap on the shoulder, pair",
+   "type": "strap",
+   "also": [
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "412 triangles, 22.2 x 22.8 x 4.4 cm, off skin median 7.6 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.5, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     0,
+     141,
+     -9
+    ]
+   },
+   "name": "curved band across the chest",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 27.7 x 19.9 x 5.2 cm, off skin median 17.8 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.665, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 424,
+    "centroid_cm": [
+     0,
+     140,
+     3
+    ]
+   },
+   "name": "strap on the upper arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "424 triangles, 37.2 x 5.9 x 11.7 cm, off skin median 13.12 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.941, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     140,
+     9
+    ]
+   },
+   "name": "curved riveted back strap with two horns",
+   "type": "harness",
+   "also": [
+    "strap",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 24.5 x 22.7 x 11.2 cm, off skin median 5.73 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.837, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     139,
+     5
+    ]
+   },
+   "name": "rectangular strap slide, pair",
+   "type": "ring",
+   "also": [
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 34.9 x 1.5 x 0.5 cm, off skin median 8.37 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 2454,
+    "centroid_cm": [
+     0,
+     137,
+     0
+    ]
+   },
+   "name": "sleeveless padded vest",
+   "type": "vest",
+   "also": [
+    "gambeson",
+    "bodice"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "padding",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2454 triangles, 37.1 x 44.7 x 27.2 cm, off skin median 9.37 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.379, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 554,
+    "centroid_cm": [
+     0,
+     135,
+     -14
+    ]
+   },
+   "name": "sunburst disc and crescent frame",
+   "type": "boss",
+   "also": [
+    "medallion",
+    "crescent",
+    "sunburst"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "sunburst",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "554 triangles, 11.9 x 19.8 x 4.8 cm, off skin median 10.03 mm",
+    "bones Chest_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.751, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     135,
+     -10
+    ]
+   },
+   "name": "curved shoulder plate with strap, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 29.5 x 14.3 x 11.6 cm, off skin median 5.86 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.33, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 612,
+    "centroid_cm": [
+     0,
+     134,
+     -1
+    ]
+   },
+   "name": "buckled strap at the side, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "612 triangles, 28.9 x 2.2 x 6.8 cm, off skin median 17.76 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.976, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 736,
+    "centroid_cm": [
+     0,
+     133,
+     -12
+    ]
+   },
+   "name": "horn-like straps from a round boss at the chest",
+   "type": "harness",
+   "also": [
+    "strap",
+    "boss",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "736 triangles, 27.7 x 26.4 x 10.2 cm, off skin median 12.07 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.634, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 980,
+    "centroid_cm": [
+     0,
+     129,
+     -3
+    ]
+   },
+   "name": "crescent bust frames and strap pieces, pair",
+   "type": "trim",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "980 triangles, 28.3 x 11.1 x 16.1 cm, off skin median 10.38 mm",
+    "bones Spine2_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.681, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 588,
+    "centroid_cm": [
+     -1,
+     129,
+     5
+    ]
+   },
+   "name": "sunburst back plate with rivets, pair",
+   "type": "plate",
+   "also": [
+    "sunburst",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "sunburst",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "588 triangles, 24.3 x 8.4 x 9.7 cm, off skin median 11.27 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.579, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     0,
+     128,
+     -10
+    ]
+   },
+   "name": "crescent frame under the bust, pair",
+   "type": "trim",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 25.1 x 8.2 x 6.1 cm, off skin median 8.08 mm",
+    "bones Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.978, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 612,
+    "centroid_cm": [
+     0,
+     125,
+     -2
+    ]
+   },
+   "name": "buckled strap, second, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "612 triangles, 25.2 x 2.4 x 6.2 cm, off skin median 17.42 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.946, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 756,
+    "centroid_cm": [
+     0,
+     100,
+     -1
+    ]
+   },
+   "name": "mail skirt",
+   "type": "skirt",
+   "also": [
+    "chainmail",
+    "mail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "756 triangles, 46.0 x 43.5 x 33.5 cm, off skin median 22.51 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.179, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 1056,
+    "centroid_cm": [
+     0,
+     89,
+     1
+    ]
+   },
+   "name": "quilted peplum split at the front",
+   "type": "skirt",
+   "also": [
+    "peplum",
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1056 triangles, 46.0 x 46.5 x 31.4 cm, off skin median 34.17 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.12, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Body_Mesh",
+    "triangles": 652,
+    "centroid_cm": [
+     0,
+     79,
+     -15
+    ]
+   },
+   "name": "front panel with a round boss",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "652 triangles, 22.5 x 67.3 x 8.8 cm, off skin median 99.47 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.747, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

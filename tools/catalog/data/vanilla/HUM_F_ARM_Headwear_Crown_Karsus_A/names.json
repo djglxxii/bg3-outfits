@@ -1,0 +1,649 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Crown_Karsus_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 170,
+    "centroid_cm": [
+     0,
+     199,
+     5
+    ]
+   },
+   "name": "smooth egg-shaped gem",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "170 triangles, 1.4 x 1.5 x 2.6 cm, off skin median 414.98 mm",
+    "bones ; max None influences",
+    "thickness share 0.911, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 170,
+    "centroid_cm": [
+     0,
+     199,
+     -6
+    ]
+   },
+   "name": "smooth egg-shaped gem, second",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "170 triangles, 1.4 x 1.5 x 2.6 cm, off skin median 432.31 mm",
+    "bones ; max None influences",
+    "thickness share 0.911, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     199,
+     0
+    ]
+   },
+   "name": "smooth egg-shaped gem, pair",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 13.6 x 1.5 x 1.5 cm, off skin median 419.55 mm",
+    "bones ; max None influences",
+    "thickness share 0.911, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     196,
+     6
+    ]
+   },
+   "name": "baluster finial on the arch",
+   "type": "finial",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 3.6 x 15.4 x 8.6 cm, off skin median 378.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.09, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     196,
+     -7
+    ]
+   },
+   "name": "baluster finial, second",
+   "type": "finial",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 3.6 x 15.5 x 8.6 cm, off skin median 406.96 mm",
+    "bones ; max None influences",
+    "thickness share 0.09, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 1488,
+    "centroid_cm": [
+     1,
+     196,
+     0
+    ]
+   },
+   "name": "baluster finial, pair",
+   "type": "finial",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1488 triangles, 19.6 x 15.5 x 3.7 cm, off skin median 379.3 mm",
+    "bones ; max None influences",
+    "thickness share 0.176, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     194,
+     5
+    ]
+   },
+   "name": "curved arch bar",
+   "type": "fitting",
+   "also": [
+    "crown",
+    "strip",
+    "arch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 13.4 x 12.5 x 5.5 cm, off skin median 376.82 mm",
+    "bones ; max None influences",
+    "thickness share 0.143, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     194,
+     -5
+    ]
+   },
+   "name": "curved arch bar, second",
+   "type": "fitting",
+   "also": [
+    "crown",
+    "strip",
+    "arch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 13.4 x 12.5 x 5.5 cm, off skin median 391.85 mm",
+    "bones ; max None influences",
+    "thickness share 0.143, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 586,
+    "centroid_cm": [
+     0,
+     194,
+     10
+    ]
+   },
+   "name": "spiky winged mount",
+   "type": "ornament",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "586 triangles, 5.0 x 4.5 x 1.5 cm, off skin median 366.21 mm",
+    "bones ; max None influences",
+    "thickness share 0.841, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 586,
+    "centroid_cm": [
+     0,
+     194,
+     -10
+    ]
+   },
+   "name": "spiky winged mount, second",
+   "type": "ornament",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "586 triangles, 5.0 x 4.5 x 1.5 cm, off skin median 397.17 mm",
+    "bones ; max None influences",
+    "thickness share 0.844, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 1172,
+    "centroid_cm": [
+     0,
+     194,
+     0
+    ]
+   },
+   "name": "spiky winged mount, pair",
+   "type": "ornament",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1172 triangles, 20.9 x 4.5 x 5.2 cm, off skin median 374.02 mm",
+    "bones ; max None influences",
+    "thickness share 0.854, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     188,
+     0
+    ]
+   },
+   "name": "flat disc lid inside the crown",
+   "type": "disc",
+   "also": [
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 17.9 x 5.5 x 18.3 cm, off skin median 313.52 mm",
+    "bones ; max None influences",
+    "thickness share 0.158, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     186,
+     6
+    ]
+   },
+   "name": "smooth egg-shaped gem, pair, low",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 13.8 x 2.1 x 0.9 cm, off skin median 290.27 mm",
+    "bones ; max None influences",
+    "thickness share 0.842, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     186,
+     -7
+    ]
+   },
+   "name": "smooth egg-shaped gem, pair, low, second",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 13.8 x 2.1 x 1.0 cm, off skin median 311.55 mm",
+    "bones ; max None influences",
+    "thickness share 0.856, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 3353,
+    "centroid_cm": [
+     0,
+     186,
+     0
+    ]
+   },
+   "name": "open crown band with spiked rim and studs",
+   "type": "crown",
+   "also": [
+    "circlet",
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3353 triangles, 26.4 x 11.4 x 27.0 cm, off skin median 310.44 mm",
+    "bones ; max None influences",
+    "thickness share 0.734, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 170,
+    "centroid_cm": [
+     0,
+     184,
+     9
+    ]
+   },
+   "name": "smooth egg-shaped gem, low",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "170 triangles, 1.4 x 2.7 x 1.2 cm, off skin median 273.36 mm",
+    "bones ; max None influences",
+    "thickness share 0.832, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 170,
+    "centroid_cm": [
+     0,
+     184,
+     -9
+    ]
+   },
+   "name": "smooth egg-shaped gem, low, second",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "170 triangles, 1.4 x 2.7 x 1.2 cm, off skin median 310.16 mm",
+    "bones ; max None influences",
+    "thickness share 0.802, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Crown_Karsus_A#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Crown_Karsus_A_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     184,
+     0
+    ]
+   },
+   "name": "smooth egg-shaped gem, pair, low, third",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "cabochon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 19.0 x 2.7 x 1.5 cm, off skin median 280.48 mm",
+    "bones ; max None influences",
+    "thickness share 0.817, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

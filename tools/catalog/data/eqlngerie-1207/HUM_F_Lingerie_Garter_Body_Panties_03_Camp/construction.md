@@ -1,0 +1,2 @@
+Camp variant of Larian's human underwear (HUM_F_CLT_Humans_Underwear_A_Mesh, 21,440 triangles) refitted for the larger-bust body: balconette bra, back lacing, high-waisted laced briefs.
+Names copied from HUM_F_Queen_Lingerie_Underwear_Human; the bra and briefs here hold the lacing pieces the source split off (11,786 and 7,178 triangles against 10,588 and 6,504). No garter belt mesh in this visual.

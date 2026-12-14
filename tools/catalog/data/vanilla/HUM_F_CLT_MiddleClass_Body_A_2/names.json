@@ -1,0 +1,694 @@
+{
+ "visual": "HUM_F_CLT_MiddleClass_Body_A_2",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#01",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Collar_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     159,
+     1
+    ]
+   },
+   "name": "neck stock band behind the jabot, collar mesh",
+   "type": "necktie",
+   "also": [
+    "neckband",
+    "cravat",
+    "stock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "paper-thin strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pleats",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 12.4 x 6.0 x 12.0 cm, off skin median 43.21 mm",
+    "bones Chest_M, Neck_M; max 2 influences",
+    "thickness share 0.032, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#02",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 82,
+    "centroid_cm": [
+     -1,
+     157,
+     3
+    ]
+   },
+   "name": "coat collar band behind the neck with a short collar point at the front",
+   "type": "collar",
+   "also": [
+    "collar band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "single strip",
+    "ends": "runs into the lapels",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "82 triangles, 26.1 x 10.2 x 12.4 cm, off skin median 26.69 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.774, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#03",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "folded neck stock wrapped round the collar",
+   "type": "necktie",
+   "also": [
+    "cravat",
+    "neckcloth",
+    "stock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "sheet (0.72)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wrap folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "136 triangles, 12.5 x 7.8 x 11.5 cm, off skin median 21.75 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.721, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#04",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     -10,
+     151,
+     6
+    ]
+   },
+   "name": "brocade shoulder panel on her left shoulder only, laid over the coat",
+   "type": "panel",
+   "also": [
+    "shoulder",
+    "patch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "paper-thin sheet (0.03)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "One-sided; reads as an asymmetric shoulder cape panel.",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 17.7 x 15.9 x 16.2 cm, off skin median 11.32 mm",
+    "bones Scapula_L, Chest_M, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.034, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#05",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Collar_Mesh",
+    "triangles": 394,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "tiered lace jabot: four stacked scalloped ruffles, collar mesh",
+   "type": "jabot",
+   "also": [
+    "ruffle",
+    "lace",
+    "frill"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hangs from the stock, rigid on the chest",
+    "edges": "single sheets (0.56)",
+    "ends": null,
+    "closure": null,
+    "modelled": "four tiers with wavy edges",
+    "in_normal_map": "lace pattern",
+    "in_colour_only": null
+   },
+   "notes": "Tiered jabot as stacked wavy sheets, 394 triangles.",
+   "reference_value": 3,
+   "technique": [
+    "394 triangles, 8.8 x 10.8 x 8.8 cm, off skin median 13.0 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.561, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#06",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     0,
+     145,
+     -8
+    ]
+   },
+   "name": "pleated shirt front (plastron) filling the waistcoat's V",
+   "type": "panel",
+   "also": [
+    "shirt front",
+    "bib",
+    "pleats",
+    "plastron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "vertical pleats",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "172 triangles, 15.6 x 20.7 x 17.4 cm, off skin median 3.07 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.103, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#07",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 638,
+    "centroid_cm": [
+     0,
+     143,
+     5
+    ]
+   },
+   "name": "dagged sleeve caps over the upper arm, pointed jagged hem, pair",
+   "type": "sleeve",
+   "also": [
+    "dagging",
+    "epaulette",
+    "slashed",
+    "sleeve cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm over the sleeve",
+    "edges": "paper-thin sheet (0.07)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "638 triangles, 72.9 x 21.7 x 15.9 cm, off skin median 25.55 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.069, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#08",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     140,
+     -9
+    ]
+   },
+   "name": "notched coat lapels and collar, one piece",
+   "type": "lapel",
+   "also": [
+    "revers",
+    "collar",
+    "notched lapel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "sheet folded over with a visible turn (0.65)",
+    "ends": null,
+    "closure": null,
+    "modelled": "notch and roll",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Lapels as one separate 500-triangle piece laid over the coat front.",
+   "reference_value": 3,
+   "technique": [
+    "500 triangles, 30.2 x 40.7 x 21.4 cm, off skin median 7.79 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.637, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#09",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 261,
+    "centroid_cm": [
+     0,
+     137,
+     11
+    ]
+   },
+   "name": "brocade back yoke panel across the shoulder blades",
+   "type": "yoke",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "261 triangles, 34.6 x 18.6 x 3.8 cm, off skin median 34.88 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.108, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#10",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 810,
+    "centroid_cm": [
+     0,
+     136,
+     4
+    ]
+   },
+   "name": "long coat sleeves, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to arm bones",
+    "edges": "single sheet",
+    "ends": "wrist under the cuff",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "810 triangles, 110.4 x 32.6 x 13.8 cm, off skin median 8.27 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.158, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#11",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 984,
+    "centroid_cm": [
+     0,
+     122,
+     1
+    ]
+   },
+   "name": "deep turned-back cuffs with two buttons on the outer side, pair",
+   "type": "cuff",
+   "also": [
+    "button",
+    "gauntlet cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "closed band with thickness (0.6)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cuff band and buttons",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "984 triangles, 119.0 x 9.4 x 10.4 cm, off skin median 10.37 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_R; max 3 influences; cloth-simulated",
+    "thickness share 0.609, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#12",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     5,
+     122,
+     -7
+    ]
+   },
+   "name": "belt, her right section, ending in a stud",
+   "type": "belt",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist",
+    "edges": "closed slab",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 12.7 x 4.1 x 22.4 cm, off skin median 15.32 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.981, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#13",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 1658,
+    "centroid_cm": [
+     10,
+     121,
+     0
+    ]
+   },
+   "name": "frock coat body, her right half: front, side and back to the thigh with a side vent",
+   "type": "coat",
+   "also": [
+    "frock coat",
+    "skirt",
+    "vent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to spine, pelvis and leg bones, cloth-flagged",
+    "edges": "single sheet (0.12-0.15)",
+    "ends": null,
+    "closure": null,
+    "modelled": "skirt flare and vent",
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1658 triangles, 27.5 x 83.6 x 41.1 cm, off skin median 17.4 mm",
+    "bones Chest_M, Hip_R_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.151, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#14",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -7,
+     121,
+     -5
+    ]
+   },
+   "name": "belt, her left section, with punched holes",
+   "type": "belt",
+   "also": [
+    "holes"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist",
+    "edges": "closed slab",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "holes",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 12.7 x 3.6 x 22.4 cm, off skin median 16.31 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.976, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#15",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -1,
+     121,
+     -15
+    ]
+   },
+   "name": "ornate octagonal frame buckle with a straight prong",
+   "type": "buckle",
+   "also": [
+    "belt",
+    "prong"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt at centre front",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": "prong across the frame; belt end does pass through",
+    "modelled": null,
+    "in_normal_map": "scrolled engraving",
+    "in_colour_only": null
+   },
+   "notes": "A belt buckle in 124 triangles; the scrollwork is all normal map.",
+   "reference_value": 3,
+   "technique": [
+    "124 triangles, 5.9 x 4.6 x 0.7 cm, off skin median 26.59 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#16",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 675,
+    "centroid_cm": [
+     3,
+     121,
+     -13
+    ]
+   },
+   "name": "quilted waistcoat front, her right, with a row of buttons",
+   "type": "waistcoat",
+   "also": [
+    "vest",
+    "button",
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "sheet (0.37-0.46)",
+    "ends": null,
+    "closure": "buttons on the front edge (modelled bumps)",
+    "modelled": null,
+    "in_normal_map": "diamond quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "675 triangles, 20.1 x 51.3 x 15.0 cm, off skin median 11.74 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.459, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#17",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     2,
+     120,
+     -14
+    ]
+   },
+   "name": "belt tongue end with a pointed tip and a keeper stud",
+   "type": "belt",
+   "also": [
+    "strap end",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "laid over the belt front",
+    "edges": "closed slab",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 10.7 x 3.9 x 2.0 cm, off skin median 23.71 mm",
+    "bones Spine2_M, Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#18",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 1403,
+    "centroid_cm": [
+     -11,
+     119,
+     -2
+    ]
+   },
+   "name": "frock coat body, her left half: front, side and back to the thigh with a side vent",
+   "type": "coat",
+   "also": [
+    "frock coat",
+    "skirt",
+    "vent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "as the right half",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1403 triangles, 22.9 x 80.1 x 41.1 cm, off skin median 17.48 mm",
+    "bones Hip_L_Twist_01, Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.174, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_A_2#19",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_A_2_Mesh",
+    "triangles": 355,
+    "centroid_cm": [
+     -7,
+     111,
+     -11
+    ]
+   },
+   "name": "quilted waistcoat front, her left, lower part showing under the belt",
+   "type": "waistcoat",
+   "also": [
+    "vest",
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso bones; the mesh is cloth-flagged",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "diamond quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "355 triangles, 19.5 x 49.6 x 13.9 cm, off skin median 13.32 mm",
+    "bones Hip_L_Twist_01, Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

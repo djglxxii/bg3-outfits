@@ -1,0 +1,113 @@
+{
+ "visual": "HUM_F_ARM_Daisy_Cape",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Daisy_Cape#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Cape_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the capes, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 23.2 x 1.2 x 3.2 cm, off skin median 12.3 mm",
+    "bones Scapula_R, Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.938, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Cape#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Cape_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "strap tab holding the capes, second, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 21.3 x 1.1 x 2.7 cm, off skin median 14.74 mm",
+    "bones Scapula_R, Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.958, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Cape#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Cape_Mesh",
+    "triangles": 1812,
+    "centroid_cm": [
+     0,
+     122,
+     15
+    ]
+   },
+   "name": "cape, long",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1812 triangles, 65.7 x 143.1 x 29.6 cm, off skin median 37.7 mm",
+    "bones Root_M, Chest_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.094, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

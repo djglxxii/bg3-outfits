@@ -1,0 +1,748 @@
+{
+ "visual": "HUM_F_CLT_Humans_Underwear_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 920,
+    "centroid_cm": [
+     0,
+     146,
+     5
+    ]
+   },
+   "name": "ribbed shoulder strap",
+   "type": "strap",
+   "also": [
+    "shoulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "920 triangles, 27.0 x 11.7 x 19.5 cm, off skin median 4.8 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.983, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 940,
+    "centroid_cm": [
+     0,
+     142,
+     -9
+    ]
+   },
+   "name": "cord bow loop with a ball knot, double",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "940 triangles, 23.4 x 3.3 x 3.1 cm, off skin median 5.72 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.988, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     142,
+     -9
+    ]
+   },
+   "name": "cord bow loop with a ball knot",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 24.2 x 2.2 x 1.4 cm, off skin median 6.4 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 82,
+    "centroid_cm": [
+     0,
+     138,
+     -13
+    ]
+   },
+   "name": "cord bow tail",
+   "type": "cord",
+   "also": [
+    "bow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "82 triangles, 0.8 x 3.4 x 0.6 cm, off skin median 10.85 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     0,
+     137,
+     -13
+    ]
+   },
+   "name": "cord bow loop with a ball knot and tail",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 2.6 x 5.2 x 1.3 cm, off skin median 11.46 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.993, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 1704,
+    "centroid_cm": [
+     0,
+     137,
+     -12
+    ]
+   },
+   "name": "ribbed bra with moulded cups",
+   "type": "bra",
+   "also": [
+    "cup"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1704 triangles, 26.1 x 13.7 x 14.6 cm, off skin median 3.12 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.365, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     136,
+     6
+    ]
+   },
+   "name": "ribbed back band",
+   "type": "bra",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 27.4 x 14.9 x 12.0 cm, off skin median 3.0 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.538, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     135,
+     0
+    ]
+   },
+   "name": "cord bow loop with a ball knot, 8",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 27.0 x 2.3 x 1.4 cm, off skin median 6.04 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.994, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 620,
+    "centroid_cm": [
+     0,
+     135,
+     -1
+    ]
+   },
+   "name": "cord bow loop with a ball knot, 9",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "620 triangles, 26.7 x 2.4 x 2.2 cm, off skin median 5.83 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 1052,
+    "centroid_cm": [
+     0,
+     135,
+     -13
+    ]
+   },
+   "name": "front lacing of crossing cords between bars",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1052 triangles, 2.9 x 9.0 x 0.9 cm, off skin median 4.94 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.963, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 1796,
+    "centroid_cm": [
+     0,
+     132,
+     -1
+    ]
+   },
+   "name": "front lacing, second",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1796 triangles, 26.3 x 6.9 x 3.9 cm, off skin median 1.04 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.966, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 562,
+    "centroid_cm": [
+     1,
+     119,
+     -2
+    ]
+   },
+   "name": "cord bow loop with a ball knot, 12",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "562 triangles, 25.7 x 2.3 x 2.3 cm, off skin median 4.25 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.997, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 562,
+    "centroid_cm": [
+     -1,
+     119,
+     -2
+    ]
+   },
+   "name": "cord bow loop with a ball knot, 13",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "562 triangles, 25.7 x 2.3 x 2.3 cm, off skin median 4.29 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.997, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 258,
+    "centroid_cm": [
+     0,
+     117,
+     -12
+    ]
+   },
+   "name": "cord bow loop with a ball knot, 14",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "258 triangles, 1.9 x 3.6 x 1.0 cm, off skin median 7.07 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 82,
+    "centroid_cm": [
+     0,
+     117,
+     -12
+    ]
+   },
+   "name": "cord bow tail, second",
+   "type": "cord",
+   "also": [
+    "bow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "82 triangles, 0.8 x 3.4 x 0.4 cm, off skin median 6.08 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 1124,
+    "centroid_cm": [
+     13,
+     116,
+     -2
+    ]
+   },
+   "name": "side lacing at the waist",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1124 triangles, 3.8 x 9.3 x 4.2 cm, off skin median 0.86 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.978, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 992,
+    "centroid_cm": [
+     -13,
+     116,
+     -2
+    ]
+   },
+   "name": "side lacing at the waist, other side",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "992 triangles, 3.8 x 9.3 x 4.2 cm, off skin median 0.63 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.982, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     116,
+     -13
+    ]
+   },
+   "name": "cord bow tail, third",
+   "type": "cord",
+   "also": [
+    "bow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 0.6 x 5.6 x 0.8 cm, off skin median 9.15 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.964, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 1588,
+    "centroid_cm": [
+     0,
+     113,
+     -12
+    ]
+   },
+   "name": "centre lacing with its bow",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "bow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1588 triangles, 3.1 x 11.9 x 2.1 cm, off skin median 2.73 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.989, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 1700,
+    "centroid_cm": [
+     -1,
+     110,
+     -1
+    ]
+   },
+   "name": "high-cut ribbed briefs",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1700 triangles, 30.4 x 26.6 x 24.9 cm, off skin median 2.72 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.596, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Underwear_C#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_C_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     105,
+     -10
+    ]
+   },
+   "name": "back lacing on the briefs",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 2.9 x 1.6 x 0.6 cm, off skin median 6.11 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

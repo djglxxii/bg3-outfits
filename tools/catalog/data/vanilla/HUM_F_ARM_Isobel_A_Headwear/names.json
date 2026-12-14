@@ -1,0 +1,177 @@
+{
+ "visual": "HUM_F_ARM_Isobel_A_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Isobel_A_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Headwear_Mesh",
+    "triangles": 1770,
+    "centroid_cm": [
+     0,
+     167,
+     -1
+    ]
+   },
+   "name": "hood shell",
+   "type": "hood",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1770 triangles, 23.9 x 32.4 x 25.5 cm, off skin median 109.77 mm",
+    "bones Head_M, Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.749, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Isobel_A_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Headwear_Mesh",
+    "triangles": 1396,
+    "centroid_cm": [
+     0,
+     167,
+     -1
+    ]
+   },
+   "name": "hood inner shell",
+   "type": "hood",
+   "also": [
+    "lining"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1396 triangles, 23.4 x 31.9 x 25.0 cm, off skin median 102.13 mm",
+    "bones Head_M, Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.855, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Isobel_A_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Headwear_Decal_Mesh",
+    "triangles": 141,
+    "centroid_cm": [
+     0,
+     166,
+     -7
+    ]
+   },
+   "name": "decal sheet on the hood",
+   "type": "patch",
+   "also": [
+    "decal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "141 triangles, 23.4 x 28.2 x 7.3 cm, off skin median 112.68 mm",
+    "bones Head_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.986, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Isobel_A_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Headwear_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     152,
+     -8
+    ]
+   },
+   "name": "small clasp at the neck",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 6.5 x 5.0 x 4.5 cm, off skin median 40.58 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.5, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Isobel_A_Headwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Headwear_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     152,
+     -8
+    ]
+   },
+   "name": "small clasp at the neck, second",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 4.0 x 3.1 x 2.8 cm, off skin median 38.71 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

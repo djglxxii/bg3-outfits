@@ -1,0 +1,882 @@
+{
+ "visual": "TW_B_Bhaalist",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Bhaalist#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1444,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "thin collar band",
+   "type": "band",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1444 triangles, 19.9 x 5.4 x 12.4 cm, off skin median 3.0 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.611, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 2608,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "spiked metal shoulder cuff",
+   "type": "cuff",
+   "also": [
+    "from Larian's Bhaal A BodyMetal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_BodyMetal_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2608 triangles, 38.8 x 12.6 x 16.9 cm, off skin median 12.9 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 3 influences",
+    "thickness share 0.49, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2572,
+    "centroid_cm": [
+     0,
+     148,
+     -6
+    ]
+   },
+   "name": "strap with an octagonal ring and studs",
+   "type": "stud",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2572 triangles, 19.7 x 7.2 x 6.3 cm, off skin median 4.18 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.707, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_ShoulderAttach_Mesh",
+    "triangles": 790,
+    "centroid_cm": [
+     21,
+     148,
+     3
+    ]
+   },
+   "name": "domed shoulder cup with a ring",
+   "type": "ring",
+   "also": [
+    "from Larian's Bhaal A ShoulderAttach"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_ShoulderAttach_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "790 triangles, 9.1 x 7.1 x 9.1 cm, off skin median 6.22 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R; max 3 influences",
+    "thickness share 0.385, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 2527,
+    "centroid_cm": [
+     0,
+     144,
+     -9
+    ]
+   },
+   "name": "skull disc chain across the chest",
+   "type": "chain",
+   "also": [
+    "from Larian's Bhaal A BodyMetal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_BodyMetal_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2527 triangles, 28.7 x 9.3 x 12.3 cm, off skin median 8.64 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.759, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 2868,
+    "centroid_cm": [
+     0,
+     143,
+     11
+    ]
+   },
+   "name": "piece from Bhaal A BodyMetal, upper back, 2,868 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Bhaal A BodyMetal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_BodyMetal_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2868 triangles, 28.7 x 13.8 x 2.6 cm, off skin median 7.25 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.666, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1492,
+    "centroid_cm": [
+     1,
+     143,
+     -10
+    ]
+   },
+   "name": "centre strap with octagonal ring and chain",
+   "type": "chain",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1492 triangles, 9.0 x 13.3 x 7.5 cm, off skin median 2.9 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.752, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_ShoulderPlate_Mesh",
+    "triangles": 566,
+    "centroid_cm": [
+     29,
+     142,
+     4
+    ]
+   },
+   "name": "shoulder plate, her right",
+   "type": "pauldron",
+   "also": [
+    "from Larian's Bhaal A ShoulderPlate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_ShoulderPlate_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "566 triangles, 11.1 x 8.0 x 10.2 cm, off skin median 13.67 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.789, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2590,
+    "centroid_cm": [
+     -1,
+     142,
+     -11
+    ]
+   },
+   "name": "two straps from the rings with chain swags",
+   "type": "chain",
+   "also": [
+    "from Larian's Succubus Underwear A",
+    "swags"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2590 triangles, 20.5 x 11.4 x 6.9 cm, off skin median 2.93 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.724, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2870,
+    "centroid_cm": [
+     0,
+     140,
+     -10
+    ]
+   },
+   "name": "underwear cup, pair",
+   "type": "bra",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "2870 triangles, 25.3 x 12.5 x 10.5 cm, off skin median 2.59 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.538, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Shoulder_Mesh",
+    "triangles": 764,
+    "centroid_cm": [
+     29,
+     138,
+     5
+    ]
+   },
+   "name": "creased upper sleeve with a ring",
+   "type": "ring",
+   "also": [
+    "from Larian's Bhaal A Shoulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_Shoulder_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "764 triangles, 13.0 x 14.1 x 11.3 cm, off skin median 4.76 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01, Shoulder_R; max 4 influences",
+    "thickness share 0.549, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Mesh",
+    "triangles": 1096,
+    "centroid_cm": [
+     0,
+     137,
+     -17
+    ]
+   },
+   "name": "spiked thorn cord across the chest",
+   "type": "cord",
+   "also": [
+    "from Larian's Orin Jewelry"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Orin_Jewelry_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1096 triangles, 19.1 x 6.6 x 1.6 cm, off skin median 7.09 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.986, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1792,
+    "centroid_cm": [
+     0,
+     134,
+     -7
+    ]
+   },
+   "name": "curved strap with a ring end",
+   "type": "strap",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1792 triangles, 23.7 x 35.3 x 23.8 cm, off skin median 3.66 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.518, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2056,
+    "centroid_cm": [
+     0,
+     133,
+     2
+    ]
+   },
+   "name": "piece from Succubus Underwear A, upper back, 2,056 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2056 triangles, 26.2 x 15.9 x 13.4 cm, off skin median 3.81 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.542, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 3780,
+    "centroid_cm": [
+     0,
+     124,
+     -3
+    ]
+   },
+   "name": "piece from Succubus Underwear A, chest, 3,780 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3780 triangles, 23.2 x 35.1 x 23.2 cm, off skin median 4.73 mm",
+    "bones Spine1_M, Spine2_M, Chest_M; max 4 influences",
+    "thickness share 0.619, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#16",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Belt_Mesh",
+    "triangles": 1927,
+    "centroid_cm": [
+     1,
+     123,
+     -3
+    ]
+   },
+   "name": "wrapped cloth belt",
+   "type": "belt",
+   "also": [
+    "from Larian's PlateMail A 0 Belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_PlateMail_A_0_Belt_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1927 triangles, 32.7 x 13.9 x 25.8 cm, off skin median 26.78 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.512, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Waist_Mesh",
+    "triangles": 2233,
+    "centroid_cm": [
+     0,
+     122,
+     -4
+    ]
+   },
+   "name": "ragged waist sash",
+   "type": "sash",
+   "also": [
+    "from Larian's Bhaal A Waist"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_Waist_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2233 triangles, 31.7 x 15.1 x 22.0 cm, off skin median 8.92 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.719, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Gloves_Bandages_Mesh2",
+    "triangles": 2586,
+    "centroid_cm": [
+     -58,
+     119,
+     -3
+    ]
+   },
+   "name": "bandaged forearm, her left",
+   "type": "bandage",
+   "also": [
+    "from Larian's Bhaal A Gloves Bandages"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_Gloves_Bandages_Mesh2; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2586 triangles, 29.4 x 20.9 x 17.9 cm, off skin median 2.37 mm",
+    "bones Wrist_L, Elbow_Twist_L, Elbow_L; max 4 influences",
+    "thickness share 0.941, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 1572,
+    "centroid_cm": [
+     0,
+     119,
+     -4
+    ]
+   },
+   "name": "skull medallion discs on the belt",
+   "type": "belt",
+   "also": [
+    "from Larian's Bhaal A BodyMetal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_BodyMetal_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1572 triangles, 30.7 x 9.9 x 24.1 cm, off skin median 34.78 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.481, closed, 3 repeats"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Bhaalist#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 3100,
+    "centroid_cm": [
+     6,
+     116,
+     5
+    ]
+   },
+   "name": "piece from Succubus Underwear A, waist, 3,100 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3100 triangles, 26.3 x 18.6 x 12.5 cm, off skin median 4.74 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.798, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 6260,
+    "centroid_cm": [
+     -6,
+     114,
+     1
+    ]
+   },
+   "name": "piece from Succubus Underwear A, hips, 6,260 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "6260 triangles, 32.1 x 67.1 x 23.2 cm, off skin median 4.1 mm",
+    "bones Root_M, Hip_L_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.576, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1436,
+    "centroid_cm": [
+     10,
+     113,
+     -9
+    ]
+   },
+   "name": "piece from Succubus Underwear A, waist, 1,436 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1436 triangles, 7.0 x 13.4 x 3.7 cm, off skin median 5.51 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.828, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 4850,
+    "centroid_cm": [
+     -3,
+     107,
+     -1
+    ]
+   },
+   "name": "piece from Succubus Underwear A, hips, 4,850 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "4850 triangles, 33.9 x 21.5 x 22.3 cm, off skin median 3.81 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.462, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Waist_Mesh",
+    "triangles": 1800,
+    "centroid_cm": [
+     0,
+     102,
+     -2
+    ]
+   },
+   "name": "ragged short skirt",
+   "type": "skirt",
+   "also": [
+    "from Larian's Bhaal A Waist"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Bhaal_A_Waist_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1800 triangles, 39.4 x 47.0 x 28.0 cm, off skin median 14.83 mm",
+    "bones Hip_R_Twist_01, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.542, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Bhaalist#25",
+   "match": {
+    "mesh": "MMY_HUM_F_ARM_Laces_D_Mesh",
+    "triangles": 3202,
+    "centroid_cm": [
+     2,
+     100,
+     8
+    ]
+   },
+   "name": "piece from Laces D, upper arm, 3,202 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Laces D"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh MMY_HUM_F_ARM_Laces_D_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3202 triangles, 87.4 x 110.1 x 110.6 cm, off skin median 7.72 mm",
+    "bones Shoulder_L_Twist_01, Knee_L, Hip_R_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.192, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

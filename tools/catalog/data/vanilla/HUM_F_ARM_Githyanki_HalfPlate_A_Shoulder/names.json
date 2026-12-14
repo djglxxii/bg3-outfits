@@ -1,0 +1,142 @@
+{
+ "visual": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder_Mesh",
+    "triangles": 3024,
+    "centroid_cm": [
+     0,
+     152,
+     2
+    ]
+   },
+   "name": "pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3024 triangles, 50.3 x 14.7 x 22.4 cm, off skin median 36.13 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.582, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder_Mesh",
+    "triangles": 2600,
+    "centroid_cm": [
+     0,
+     151,
+     3
+    ]
+   },
+   "name": "under-pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2600 triangles, 51.4 x 16.0 x 22.2 cm, off skin median 28.57 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.508, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder_Mesh",
+    "triangles": 534,
+    "centroid_cm": [
+     24,
+     147,
+     4
+    ]
+   },
+   "name": "small plate on the upper arm, her right",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "534 triangles, 10.9 x 8.5 x 9.4 cm, off skin median 11.44 mm",
+    "bones Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.264, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Shoulder_Mesh",
+    "triangles": 534,
+    "centroid_cm": [
+     -24,
+     146,
+     4
+    ]
+   },
+   "name": "small plate, second, her right",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "534 triangles, 11.5 x 8.5 x 9.5 cm, off skin median 12.69 mm",
+    "bones Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.335, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "visual": "HUM_F_ARM_Bard_BodyTop",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bard_BodyTop#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyTop_Mesh",
+    "triangles": 8437,
+    "centroid_cm": [
+     0,
+     141,
+     -4
+    ]
+   },
+   "name": "blouse with stand collar, ruffled jabot front, puffed cap sleeves",
+   "type": "shirt",
+   "also": [
+    "jabot",
+    "ruffle",
+    "puff sleeve",
+    "stand collar",
+    "blouse"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso and upper arms",
+    "edges": "sheet (0.61)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ruffles and puffs",
+    "in_normal_map": "buttons, creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "8437 triangles, 104.3 x 40.1 x 27.5 cm, off skin median 10.48 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences",
+    "thickness share 0.612, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyTop#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyTop_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     7,
+     140,
+     -14
+    ]
+   },
+   "name": "knotted ring link on the breast, upper",
+   "type": "ring",
+   "also": [
+    "knot",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tori",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 2.2 x 1.3 x 1.3 cm, off skin median -5.55 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.985, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyTop#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyTop_Mesh",
+    "triangles": 342,
+    "centroid_cm": [
+     5,
+     136,
+     -15
+    ]
+   },
+   "name": "knotted ring link on the breast, lower",
+   "type": "ring",
+   "also": [
+    "knot",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tori",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "342 triangles, 2.1 x 1.5 x 1.3 cm, off skin median -2.42 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyTop#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyTop_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     -1,
+     131,
+     -14
+    ]
+   },
+   "name": "lace-embossed round disc with a knotted cloth rosette",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "rosette",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "sheet (0.52)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lace pattern",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "364 triangles, 2.4 x 2.7 x 1.2 cm, off skin median 9.95 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.522, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyTop#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyTop_Mesh",
+    "triangles": 2157,
+    "centroid_cm": [
+     0,
+     105,
+     -12
+    ]
+   },
+   "name": "scatter of tiny buttons and rings at the hips",
+   "type": "button",
+   "also": [
+    "bead",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2157 triangles, 30.9 x 11.5 x 6.5 cm, off skin median 24.97 mm",
+    "bones Root_M, Spine1_M; max 3 influences",
+    "thickness share 0.98, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

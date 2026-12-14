@@ -1,0 +1,72 @@
+{
+ "visual": "HUM_F_CLT_Elves_Underwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Elves_Underwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Elves_Underwear_A_Mesh",
+    "triangles": 1860,
+    "centroid_cm": [
+     0,
+     138,
+     -7
+    ]
+   },
+   "name": "top",
+   "type": "top",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1860 triangles, 27.5 x 34.3 x 27.3 cm, off skin median 2.64 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Elves_Underwear_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Elves_Underwear_A_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     104,
+     -1
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 30.5 x 18.0 x 18.4 cm, off skin median 2.37 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

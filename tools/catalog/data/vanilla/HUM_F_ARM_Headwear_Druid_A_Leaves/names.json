@@ -1,0 +1,222 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Druid_A_Leaves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A_Leaves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Leaves_Mesh",
+    "triangles": 24,
+    "centroid_cm": [
+     -9,
+     177,
+     -2
+    ]
+   },
+   "name": "flat leaf card",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "24 triangles, 3.1 x 3.7 x 6.3 cm, off skin median 212.42 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A_Leaves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Leaves_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     176,
+     -5
+    ]
+   },
+   "name": "flat leaf card, pair, 2",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 18.5 x 3.9 x 3.5 cm, off skin median 216.29 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A_Leaves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Leaves_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     176,
+     -1
+    ]
+   },
+   "name": "flat leaf card, pair, 3",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 19.8 x 2.3 x 4.3 cm, off skin median 201.11 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A_Leaves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Leaves_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     176,
+     -6
+    ]
+   },
+   "name": "flat leaf card, pair, 4",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 18.5 x 4.9 x 3.2 cm, off skin median 212.57 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A_Leaves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Leaves_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     175,
+     -2
+    ]
+   },
+   "name": "flat leaf card, pair, 5",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 19.4 x 7.2 x 6.4 cm, off skin median 192.61 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Druid_A_Leaves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Druid_A_Leaves_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     174,
+     -7
+    ]
+   },
+   "name": "flat leaf card, pair, 6",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 17.6 x 5.5 x 3.3 cm, off skin median 210.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_ChainShirt_A_2_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainShirt_A_2_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_A_2_Shoulderpads_Mesh",
+    "triangles": 722,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "shoulder pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "722 triangles, 47.3 x 12.0 x 23.6 cm, off skin median 29.41 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.201, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

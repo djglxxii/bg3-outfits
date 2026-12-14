@@ -1,0 +1,224 @@
+{
+ "visual": "HUM_F_ARM_Monk_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Monk_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     13,
+     86,
+     10
+    ]
+   },
+   "name": "notched rectangular patch frame on the thigh, her right",
+   "type": "patch",
+   "also": [
+    "frame",
+    "pocket"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 2.2 x 2.1 x 1.0 cm, off skin median 11.92 mm",
+    "bones Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.837, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     -11,
+     86,
+     10
+    ]
+   },
+   "name": "notched rectangular patch frame on the thigh, her left",
+   "type": "patch",
+   "also": [
+    "frame",
+    "pocket"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 2.1 x 1.9 x 1.0 cm, off skin median 10.68 mm",
+    "bones Hip_L_Twist_01; max 2 influences",
+    "thickness share 0.837, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 1019,
+    "centroid_cm": [
+     9,
+     83,
+     0
+    ]
+   },
+   "name": "knee-length trouser leg, her right",
+   "type": "trousers",
+   "also": [
+    "breeches",
+    "culottes"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and leg",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1019 triangles, 33.5 x 59.1 x 25.2 cm, off skin median 11.89 mm",
+    "bones Hip_R_Twist_01, Hip_R, Hip_R_Twist_02; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 1020,
+    "centroid_cm": [
+     -9,
+     81,
+     0
+    ]
+   },
+   "name": "knee-length trouser leg, her left",
+   "type": "trousers",
+   "also": [
+    "breeches",
+    "culottes"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1020 triangles, 20.8 x 58.3 x 25.0 cm, off skin median 11.72 mm",
+    "bones Hip_L_Twist_01, Hip_L, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.002, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 804,
+    "centroid_cm": [
+     -10,
+     30,
+     4
+    ]
+   },
+   "name": "bandage-wrapped shin, her left",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "leg wrap",
+    "puttee"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shin",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wrap lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "804 triangles, 12.5 x 51.7 x 17.4 cm, off skin median 5.3 mm",
+    "bones Knee_L, Ankle_L, Hip_L; max 2 influences",
+    "thickness share 0.148, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 857,
+    "centroid_cm": [
+     10,
+     29,
+     5
+    ]
+   },
+   "name": "bandage-wrapped shin, her right",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "leg wrap",
+    "puttee"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "857 triangles, 13.2 x 50.7 x 17.9 cm, off skin median 5.32 mm",
+    "bones Knee_R, Ankle_R, Hip_R; max 2 influences",
+    "thickness share 0.123, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

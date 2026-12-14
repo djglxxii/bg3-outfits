@@ -1,0 +1,869 @@
+{
+ "visual": "HUM_F_ARM_Splint_A_1_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 1812,
+    "centroid_cm": [
+     -1,
+     156,
+     3
+    ]
+   },
+   "name": "high gorget",
+   "type": "gorget",
+   "also": [
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1812 triangles, 20.5 x 15.3 x 21.2 cm, off skin median 30.89 mm",
+    "bones Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.22, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 1812,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "large shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1812 triangles, 52.8 x 12.4 x 19.2 cm, off skin median 31.41 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences",
+    "thickness share 0.421, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 1236,
+    "centroid_cm": [
+     0,
+     149,
+     -7
+    ]
+   },
+   "name": "chest plate, pair",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1236 triangles, 32.2 x 10.3 x 11.4 cm, off skin median 24.63 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.598, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "laced splint plate on the upper arm, pair",
+   "type": "rerebrace",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 60.1 x 13.6 x 16.3 cm, off skin median 20.89 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.112, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 988,
+    "centroid_cm": [
+     0,
+     144,
+     -8
+    ]
+   },
+   "name": "scroll ornament at the chest, pair",
+   "type": "ornament",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "988 triangles, 32.0 x 5.8 x 4.9 cm, off skin median 27.69 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.348, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     141,
+     5
+    ]
+   },
+   "name": "plate cuff at the upper arm, pair",
+   "type": "rerebrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "768 triangles, 63.2 x 9.0 x 13.6 cm, off skin median 19.48 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.591, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 2263,
+    "centroid_cm": [
+     0,
+     141,
+     -4
+    ]
+   },
+   "name": "breastplate frame",
+   "type": "breastplate",
+   "also": [
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2263 triangles, 29.4 x 42.0 x 24.8 cm, off skin median 7.32 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.251, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 1066,
+    "centroid_cm": [
+     0,
+     141,
+     4
+    ]
+   },
+   "name": "wrapped upper sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1066 triangles, 66.6 x 21.3 x 15.7 cm, off skin median 3.37 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.151, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     140,
+     8
+    ]
+   },
+   "name": "strap with a buckle on the arm, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 46.6 x 6.5 x 5.3 cm, off skin median 2.58 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.914, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 1532,
+    "centroid_cm": [
+     0,
+     140,
+     4
+    ]
+   },
+   "name": "laced splint back plate",
+   "type": "plate",
+   "also": [
+    "splint",
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1532 triangles, 40.1 x 37.1 x 24.1 cm, off skin median 6.81 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.36, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 2280,
+    "centroid_cm": [
+     0,
+     140,
+     4
+    ]
+   },
+   "name": "punched strap, pair",
+   "type": "strap",
+   "also": [
+    "punched"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2280 triangles, 48.3 x 11.3 x 13.4 cm, off skin median 8.18 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.81, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 772,
+    "centroid_cm": [
+     0,
+     139,
+     3
+    ]
+   },
+   "name": "strap on the upper arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "772 triangles, 54.6 x 8.4 x 11.0 cm, off skin median 9.3 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.737, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 846,
+    "centroid_cm": [
+     0,
+     136,
+     2
+    ]
+   },
+   "name": "band round the upper arm, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "846 triangles, 61.6 x 8.4 x 11.1 cm, off skin median 12.7 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 2 influences",
+    "thickness share 0.819, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 818,
+    "centroid_cm": [
+     0,
+     135,
+     -14
+    ]
+   },
+   "name": "tooled front plate",
+   "type": "plate",
+   "also": [
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "818 triangles, 17.6 x 31.4 x 6.5 cm, off skin median 24.37 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.173, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 972,
+    "centroid_cm": [
+     0,
+     131,
+     -1
+    ]
+   },
+   "name": "buckled strap, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "972 triangles, 28.5 x 8.5 x 18.4 cm, off skin median 9.84 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.696, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Body_Mesh",
+    "triangles": 704,
+    "centroid_cm": [
+     0,
+     129,
+     1
+    ]
+   },
+   "name": "punched strap at the back, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "704 triangles, 27.6 x 6.4 x 12.4 cm, off skin median 16.64 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.842, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Belt_Mesh",
+    "triangles": 2154,
+    "centroid_cm": [
+     3,
+     122,
+     -2
+    ]
+   },
+   "name": "wrapped sash, her right",
+   "type": "sash",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2154 triangles, 27.6 x 9.4 x 26.9 cm, off skin median 24.64 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.492, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Belt_Mesh",
+    "triangles": 1104,
+    "centroid_cm": [
+     2,
+     120,
+     -4
+    ]
+   },
+   "name": "belt with ring and studs",
+   "type": "belt",
+   "also": [
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1104 triangles, 27.9 x 7.5 x 22.4 cm, off skin median 25.03 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.577, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Belt_Mesh",
+    "triangles": 590,
+    "centroid_cm": [
+     0,
+     119,
+     -8
+    ]
+   },
+   "name": "round dome studs on the belt, five",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "590 triangles, 25.6 x 6.3 x 24.4 cm, off skin median 29.6 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.544, closed, 5 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Belt_Mesh",
+    "triangles": 1403,
+    "centroid_cm": [
+     -3,
+     117,
+     -2
+    ]
+   },
+   "name": "wrapped sash with tied end",
+   "type": "sash",
+   "also": [
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1403 triangles, 28.0 x 16.2 x 30.2 cm, off skin median 22.07 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.352, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Belt_Mesh",
+    "triangles": 1564,
+    "centroid_cm": [
+     14,
+     110,
+     1
+    ]
+   },
+   "name": "waist drape, her right",
+   "type": "wrap",
+   "also": [
+    "drape"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1564 triangles, 35.9 x 43.6 x 39.4 cm, off skin median 29.31 mm",
+    "bones Spine1_M, Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.896, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Apron_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     0,
+     110,
+     9
+    ]
+   },
+   "name": "splint apron top",
+   "type": "tabard",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 24.0 x 26.6 x 11.8 cm, off skin median 7.6 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.196, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Apron_Mesh",
+    "triangles": 1140,
+    "centroid_cm": [
+     0,
+     93,
+     -5
+    ]
+   },
+   "name": "splint tasset, pair",
+   "type": "tasset",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1140 triangles, 50.1 x 54.4 x 24.4 cm, off skin median 37.43 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.239, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Apron_Mesh",
+    "triangles": 1372,
+    "centroid_cm": [
+     0,
+     89,
+     9
+    ]
+   },
+   "name": "splint thigh panel, pair",
+   "type": "tasset",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1372 triangles, 53.2 x 59.2 x 18.4 cm, off skin median 40.24 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.099, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_1_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_1_Apron_Mesh",
+    "triangles": 1334,
+    "centroid_cm": [
+     0,
+     79,
+     -15
+    ]
+   },
+   "name": "pointed splint apron front",
+   "type": "tabard",
+   "also": [
+    "splint",
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1334 triangles, 24.7 x 51.9 x 6.6 cm, off skin median 89.4 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.546, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

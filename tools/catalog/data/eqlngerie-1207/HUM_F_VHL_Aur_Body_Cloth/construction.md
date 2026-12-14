@@ -1,0 +1,3 @@
+# Aur Body_Cloth: construction
+
+A simulated plate loincloth. Drawn: Cloth.Body.Acc.CL (1,630: back hip plate #01, a tail of four small back lames #02-#04, #06-#07, front plate #05) and Cloth.Body.Top.BD (784: front and back scale panels #08, #09, 36-40 cm long, doubled, thickness 0.95-0.98). Proxies, not drawn: 1,130 and 448 triangles (measured). Both proxies: Linear and BendingStiffness 1, Compression 0.8, Stretch 1.2, Damping 0.02, Drag 0.4, Friction 0.1, Solver 30, StiffnessFrequency 200, AnimDriveSpring 25, AnimDriveDamping 0, VirtualParticles off, wind off. Hangs from Root_M at the waist.

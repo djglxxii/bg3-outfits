@@ -1,0 +1,407 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Pillar_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#01",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 1504,
+    "centroid_cm": [
+     0,
+     42,
+     6
+    ]
+   },
+   "name": "upper calf strap below the knee, wide band with an overlapping tongue",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "band 4 cm tall round the leg; overlapping end tongue modelled"
+    },
+    {
+     "type": "seam",
+     "note": "edge stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "round the top of the shin plate #05 just below the knee; rigid on Knee_L/R, 1 influence (measured)",
+    "edges": "closed, thickness share 0.82 (measured)",
+    "ends": "end tongue lies over the strap and runs into the buckle #02 (from the pictures)",
+    "closure": "buckle #02 at the outside",
+    "modelled": "band, tongue",
+    "in_normal_map": "leather grain, stitching",
+    "in_colour_only": "leather 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,504 triangles for the pair, off skin 6.3 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "top strap"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#02",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 760,
+    "centroid_cm": [
+     0,
+     42,
+     5
+    ]
+   },
+   "name": "open buckle frame with prong on the upper calf strap",
+   "type": "buckle",
+   "also": null,
+   "features": [
+    {
+     "type": "buckle",
+     "note": "C-shaped frame with a centre prong, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "on the strap #01 tongue, Knee_* rigid (measured)",
+    "edges": "open frame, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": "buckle",
+    "modelled": "frame and prong",
+    "in_normal_map": "bead texture",
+    "in_colour_only": "metal 1.0 (measured)"
+   },
+   "notes": "Frame has no back bar: the strap would not pass through it.",
+   "reference_value": 1,
+   "technique": [
+    "760 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "buckle"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#03",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 1312,
+    "centroid_cm": [
+     0,
+     32,
+     5
+    ]
+   },
+   "name": "mid-shin strap, band with an overlapping tongue",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "band 3.3 cm tall with an end tongue"
+    }
+   ],
+   "construction": {
+    "held_by": "round the shin plate #05; rigid Knee_*, 1 influence (measured)",
+    "edges": "closed, thickness share 0.82 (measured)",
+    "ends": "tongue into buckle #04",
+    "closure": "buckle #04",
+    "modelled": "band, tongue",
+    "in_normal_map": "grain, stitching",
+    "in_colour_only": "leather 1.0"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,312 triangles for the pair, off skin -9.6 mm (inside the body: the leg skin is replaced by the shoe's leg piece)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "middle strap"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#04",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 760,
+    "centroid_cm": [
+     0,
+     31,
+     5
+    ]
+   },
+   "name": "open buckle frame with prong on the mid-shin strap",
+   "type": "buckle",
+   "also": null,
+   "features": [
+    {
+     "type": "buckle",
+     "note": "C-frame and prong, as #02"
+    }
+   ],
+   "construction": {
+    "held_by": "on strap #03, rigid (measured)",
+    "edges": "open frame",
+    "ends": null,
+    "closure": "buckle",
+    "modelled": "frame, prong",
+    "in_normal_map": "bead texture",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "760 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "buckle"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#05",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 1312,
+    "centroid_cm": [
+     0,
+     28,
+     0
+    ]
+   },
+   "name": "long padded shin plate down the front of the leg, knee to instep",
+   "type": "greave",
+   "also": [
+    "boot"
+   ],
+   "features": [
+    {
+     "type": "greave",
+     "note": "rounded padded panel 36 cm long, narrowing to the foot"
+    },
+    {
+     "type": "stud",
+     "note": "rivets along both sides, normal map"
+    },
+    {
+     "type": "seam",
+     "note": "edge welt"
+    }
+   ],
+   "construction": {
+    "held_by": "held on by the three straps #01, #03, #06; rigid Knee_* (measured)",
+    "edges": "closed, thickness share 0.74 (measured)",
+    "ends": "lower end tucks under the toe strap #08 (from the pictures)",
+    "closure": null,
+    "modelled": "panel, welt",
+    "in_normal_map": "rivets, grain",
+    "in_colour_only": "leather 1.0"
+   },
+   "notes": "The spine of the heel: everything is fixed to it.",
+   "reference_value": 2,
+   "technique": [
+    "1,312 triangles for the pair, z 0.10-0.46 m, off skin 12 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "shin plate"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#06",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     22,
+     5
+    ]
+   },
+   "name": "ankle strap, plain band above the ankle",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "band 3 cm tall, no buckle"
+    }
+   ],
+   "construction": {
+    "held_by": "round the ankle over the shin plate; rigid (measured)",
+    "edges": "closed, thickness share 0.83",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "band",
+    "in_normal_map": "stitching",
+    "in_colour_only": "leather 1.0"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "960 triangles for the pair, off skin 0.7 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "ankle strap"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#07",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 520,
+    "centroid_cm": [
+     0,
+     17,
+     10
+    ]
+   },
+   "name": "heel counter, back panel from the ankle strap down to the heel",
+   "type": "shoe",
+   "also": [
+    "heel"
+   ],
+   "features": [
+    {
+     "type": "shoe",
+     "note": "flared back panel 8.5 cm tall over the heel"
+    }
+   ],
+   "construction": {
+    "held_by": "from the ankle strap #06 to the sole #09 (touches both, measured); rigid",
+    "edges": "open panel, thickness share 0.89",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": "leather 1.0"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "520 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "heel counter"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#08",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 880,
+    "centroid_cm": [
+     0,
+     8,
+     1
+    ]
+   },
+   "name": "wide toe strap across the open toes",
+   "type": "strap",
+   "also": [
+    "shoe"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "folded band 8 cm wide over the forefoot, doubled edge"
+    },
+    {
+     "type": "stud",
+     "note": "small stud"
+    }
+   ],
+   "construction": {
+    "held_by": "across the forefoot to the sole #09; rigid (measured)",
+    "edges": "closed, thickness share 0.85",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": "grain, stud",
+    "in_colour_only": "leather 1.0"
+   },
+   "notes": "Open toe: the toes show beyond it.",
+   "reference_value": 2,
+   "technique": [
+    "880 triangles for the pair, off skin 11 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "toe strap"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Boots#09",
+   "match": {
+    "mesh": "Boots",
+    "triangles": 1744,
+    "centroid_cm": [
+     0,
+     6,
+     6
+    ]
+   },
+   "name": "stiletto sole with heel and metal heel tip",
+   "type": "heel",
+   "also": [
+    "sole"
+   ],
+   "features": [
+    {
+     "type": "heel",
+     "note": "slim stiletto, metal-coloured top lift"
+    },
+    {
+     "type": "sole",
+     "note": "thin sole, tread pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "under the foot, joined to heel counter #07 and toe strap #08; rigid (measured)",
+    "edges": "single closed solid, thickness share 0.04 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sole, heel, tip",
+    "in_normal_map": "tread",
+    "in_colour_only": "leather 0.81 / metal 0.19"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "1,744 triangles for the pair, 18 cm long, z 0.01-0.13 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-heels",
+    "what": "sole, heel, shin plate, straps and buckles",
+    "role": "sole and heel"
+   }
+  }
+ ]
+}

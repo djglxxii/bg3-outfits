@@ -1,0 +1,107 @@
+{
+ "visual": "HUM_F_ARM_Bhaal_Rags_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bhaal_Rags_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_Rags_Headwear_Mesh",
+    "triangles": 547,
+    "centroid_cm": [
+     0,
+     161,
+     -3
+    ]
+   },
+   "name": "hood",
+   "type": "hood",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "547 triangles, 16.9 x 21.7 x 20.1 cm, off skin median 65.63 mm",
+    "bones Head_M, Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.024, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_Rags_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_Rags_Headwear_Mesh",
+    "triangles": 1958,
+    "centroid_cm": [
+     0,
+     158,
+     -1
+    ]
+   },
+   "name": "wrapped neck scarf",
+   "type": "scarf",
+   "also": [
+    "cowl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1958 triangles, 55.4 x 47.7 x 28.5 cm, off skin median 36.84 mm",
+    "bones Head_M, Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.24, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_Rags_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_Rags_Headwear_Mesh",
+    "triangles": 493,
+    "centroid_cm": [
+     0,
+     147,
+     -10
+    ]
+   },
+   "name": "small chest piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "493 triangles, 2.8 x 7.1 x 5.2 cm, off skin median 22.13 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.467, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

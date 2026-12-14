@@ -1,0 +1,48 @@
+{
+ "visual": "HUM_F_EQL_DeluxeBunny_Body_Cuffs",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Cuffs#01",
+   "match": {
+    "mesh": "Body.Cuffs.Bunny",
+    "triangles": 1400,
+    "centroid_cm": [
+     0,
+     122,
+     2
+    ]
+   },
+   "name": "shirt cuff with a flat overlap tab and a diamond cufflink, pair",
+   "type": "cuff",
+   "also": [
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "band round the wrist"
+    },
+    {
+     "type": "gem",
+     "note": "diamond cufflink, modelled shallow, gold rim by colour"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist only, max 2 influences (measured)",
+    "edges": "thickness share 0.93, open sheet, 16 boundary edges (measured); turned edges modelled",
+    "ends": null,
+    "closure": "the cufflink on the overlap tab",
+    "modelled": "band, tab, cufflink",
+    "in_normal_map": "seam lines",
+    "in_colour_only": "gold rim"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,400 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

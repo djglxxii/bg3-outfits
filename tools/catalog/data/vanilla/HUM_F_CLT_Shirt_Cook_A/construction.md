@@ -1,0 +1,3 @@
+Shirt under a laced leather jerkin with belt (Yenna; FearTaylor's Shorts). 8,021 triangles, one mesh, 2 LODs, 2K maps. No apron and no apron ties in this visual. The torso (#05, 4,237) is shirt collar plus jerkin in one shell; the shirt under the jerkin is not modelled (thickness 0.39). Front X-lacing is 12 separate closed-tube spans of 80-112 triangles laid over the edges, eyelets painted. Belt band modelled, buckle frame + bar (#11/#12). Forearm bracers are texture on the sleeve (#08).
+
+Lesson: cut the under-shirt away entirely where the outer layer covers it; build crossings as separate tubes.

@@ -1,0 +1,180 @@
+{
+ "visual": "HUM_F_CLT_Shirt_H_Corset_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_H_Corset_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Corset_Mesh",
+    "triangles": 1940,
+    "centroid_cm": [
+     0,
+     151,
+     2
+    ]
+   },
+   "name": "gathered ruffle collar on a narrow neckband, lace-edged, worn low on the shoulders",
+   "type": "ruffle",
+   "also": [
+    "collar",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "falling ruffle, gathers modelled"
+    },
+    {
+     "type": "collar",
+     "note": "narrow gathered band at the scoop neckline with a raised edge"
+    },
+    {
+     "type": "trim",
+     "note": "lace edge by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "sits round the scoop neck on the shoulders; skinned to Chest_M and Scapula, max 3 (measured)",
+    "edges": "two shells, thickness share 0.52 (measured); lace by alpha (AlphaTest_2S_Dither)",
+    "ends": null,
+    "closure": "none: pulls over the head",
+    "modelled": "ruffle gathers, band ridge",
+    "in_normal_map": "fine creases, stitch line",
+    "in_colour_only": "secondary dye on the whole ruffle; lace by alpha"
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_H#01. Peasant-blouse ruffle neckline: the band sits low on the shoulders and the frill falls outward. Best cut-from here for a ruffled scoop neck.",
+   "reference_value": 2,
+   "technique": [
+    "1,940 triangles, 32 x 10 x 22 cm, z 1.45-1.55 m: the densest part of the shirt",
+    "off-skin median 12 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_H_Corset_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Corset_Mesh",
+    "triangles": 2692,
+    "centroid_cm": [
+     0,
+     130,
+     0
+    ]
+   },
+   "name": "Shirt H bodice and both sleeves in one piece, cropped inside the corset",
+   "type": "tunic",
+   "also": [
+    "sleeve",
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "tunic",
+     "note": "bodice above the corset joined with both sleeves and wrist ruffles"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Wrist, Chest_M, shoulder and elbow bones, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.30",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathers",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "The shirt body ends just inside the corset top. Measured zone \"hand\" is wrong.",
+   "reference_value": 2,
+   "technique": [
+    "2,692 triangles, z 1.13-1.54 m"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_H_Corset_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_B_Shirt_H_Mesh",
+    "triangles": 1576,
+    "centroid_cm": [
+     0,
+     124,
+     -4
+    ]
+   },
+   "name": "underbust corset with front lacing, pointed at centre front top and bottom",
+   "type": "corset",
+   "also": [
+    "lacing",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "corset",
+     "note": "waist corset from under the bust to the hip"
+    },
+    {
+     "type": "lacing",
+     "note": "cross lacing down the centre front, relief only"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll pattern on the side panels"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1, Chest_M, Spine2, max 4 (measured)",
+    "edges": "shell with thickness share 0.28-0.33 (measured), bound rim",
+    "ends": null,
+    "closure": "front lacing (normal map only)",
+    "modelled": "body shape and the shaped top and bottom edges",
+    "in_normal_map": "lacing, boning channels, scroll embossing",
+    "in_colour_only": "leather primary/secondary dyes, metal 0.008"
+   },
+   "notes": "Lacing is not modelled. The shirt under it is cut away (see the peplum part).",
+   "reference_value": 3,
+   "technique": [
+    "1,576 triangles, 29 x 25 x 24 cm, z 1.11-1.36 m",
+    "off-skin median 4 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_H_Corset_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_H_Corset_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     0,
+     115,
+     -2
+    ]
+   },
+   "name": "shirt peplum below the corset",
+   "type": "tunic",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "short loose band of the shirt showing below the corset, folds modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1, Root_M (measured), hangs from the corset bottom edge",
+    "edges": "open single sheet, thickness 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Only the strip that shows below the corset is kept: how Larian cuts a shirt away under a corset.",
+   "reference_value": 3,
+   "technique": [
+    "140 triangles, 32 x 14 x 23 cm, z 1.09-1.23 m"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,78 @@
+{
+ "visual": "HUM_F_ARM_Robe_Shar_Pants_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Pants_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Panties",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     105,
+     1
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [
+    "panties",
+    "underwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the pelvis",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "674 triangles, 33.5 x 19.2 x 24.4 cm, off skin median 3.26 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.245, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Pants_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Stocking_Mesh",
+    "triangles": 4678,
+    "centroid_cm": [
+     0,
+     29,
+     -3
+    ]
+   },
+   "name": "full-length stockings with feet, pair",
+   "type": "stocking",
+   "also": [
+    "hose",
+    "tights"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the legs and feet",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4678 triangles, 37.4 x 109.9 x 27.6 cm, off skin median 0.55 mm",
+    "bones Toes_L, Toes_R, Ankle_L; max 4 influences",
+    "thickness share 0.001, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

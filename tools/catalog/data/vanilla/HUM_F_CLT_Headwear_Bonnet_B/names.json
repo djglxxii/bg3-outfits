@@ -1,0 +1,147 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Bonnet_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Bonnet_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bonnet_B_Mesh",
+    "triangles": 2170,
+    "centroid_cm": [
+     0,
+     176,
+     4
+    ]
+   },
+   "name": "bonnet shell",
+   "type": "hat",
+   "also": [
+    "hat",
+    "bonnet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2170 triangles, 24.4 x 22.1 x 21.1 cm, off skin median 214.1 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bonnet_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bonnet_B_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     172,
+     -2
+    ]
+   },
+   "name": "inner piece",
+   "type": "hat",
+   "also": [
+    "bonnet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "368 triangles, 18.7 x 19.1 x 17.5 cm, off skin median 164.33 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.207, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bonnet_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bonnet_B_Mesh",
+    "triangles": 802,
+    "centroid_cm": [
+     0,
+     170,
+     -4
+    ]
+   },
+   "name": "brim",
+   "type": "brim",
+   "also": [
+    "bonnet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "802 triangles, 19.1 x 20.1 x 20.0 cm, off skin median 154.15 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.737, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bonnet_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bonnet_B_Mesh",
+    "triangles": 454,
+    "centroid_cm": [
+     0,
+     170,
+     -4
+    ]
+   },
+   "name": "brim lining",
+   "type": "brim",
+   "also": [
+    "bonnet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "454 triangles, 18.8 x 19.9 x 19.7 cm, off skin median 148.49 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.655, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

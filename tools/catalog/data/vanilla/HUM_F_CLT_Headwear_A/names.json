@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_CLT_Headwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_A_Mesh",
+    "triangles": 2584,
+    "centroid_cm": [
+     0,
+     171,
+     0
+    ]
+   },
+   "name": "short cloth hood",
+   "type": "hood",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2584 triangles, 18.1 x 28.3 x 21.0 cm, off skin median 153.47 mm",
+    "bones ; max None influences",
+    "thickness share 0.273, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

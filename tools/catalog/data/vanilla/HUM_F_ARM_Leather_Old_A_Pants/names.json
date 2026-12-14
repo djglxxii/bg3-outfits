@@ -1,0 +1,680 @@
+{
+ "visual": "HUM_F_ARM_Leather_Old_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 1888,
+    "centroid_cm": [
+     -10,
+     76,
+     0
+    ]
+   },
+   "name": "slashed puffed thigh band, her left",
+   "type": "band",
+   "also": [
+    "pane",
+    "slash",
+    "puff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1888 triangles, 19.8 x 16.5 x 22.6 cm, off skin median 15.1 mm",
+    "bones Hip_L_Twist_02, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.779, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 2200,
+    "centroid_cm": [
+     -1,
+     63,
+     3
+    ]
+   },
+   "name": "fitted leather trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2200 triangles, 38.1 x 106.6 x 25.1 cm, off skin median 5.43 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 4 influences",
+    "thickness share 0.083, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     9,
+     55,
+     -3
+    ]
+   },
+   "name": "pointed leather knee plate, her right",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 12.1 x 9.6 x 9.1 cm, off skin median 18.59 mm",
+    "bones Knee_R, Hip_R; max 2 influences",
+    "thickness share 0.138, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 146,
+    "centroid_cm": [
+     -9,
+     55,
+     -3
+    ]
+   },
+   "name": "pointed leather knee plate, her left",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "146 triangles, 14.1 x 10.9 x 10.2 cm, off skin median 21.92 mm",
+    "bones Knee_L, Hip_L; max 2 influences",
+    "thickness share 0.147, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     -4,
+     53,
+     4
+    ]
+   },
+   "name": "punched strap tongue, her left",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 1.2 x 1.9 x 5.3 cm, off skin median 8.53 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 66,
+    "centroid_cm": [
+     -4,
+     53,
+     6
+    ]
+   },
+   "name": "pointed strap keeper plate, her left",
+   "type": "keeper",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "66 triangles, 0.7 x 2.0 x 2.7 cm, off skin median 7.57 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 0.943, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     -4,
+     53,
+     4
+    ]
+   },
+   "name": "T-shaped buckle pin, her left",
+   "type": "buckle",
+   "also": [
+    "pin",
+    "tongue"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 1.2 x 2.7 x 2.3 cm, off skin median 5.65 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 0.986, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     -4,
+     53,
+     3
+    ]
+   },
+   "name": "U-shaped buckle frame, her left",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 1.0 x 2.8 x 2.9 cm, off skin median 10.88 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     9,
+     51,
+     -2
+    ]
+   },
+   "name": "pointed leather knee plate, small, her right",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 9.4 x 7.6 x 7.1 cm, off skin median 11.45 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.65, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     -4,
+     50,
+     5
+    ]
+   },
+   "name": "punched strap tongue, second, her left",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 1.2 x 1.8 x 5.3 cm, off skin median 7.58 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.955, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 62,
+    "centroid_cm": [
+     -5,
+     50,
+     7
+    ]
+   },
+   "name": "pointed strap keeper plate, second, her left",
+   "type": "keeper",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "62 triangles, 0.7 x 2.0 x 2.7 cm, off skin median 4.85 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 142,
+    "centroid_cm": [
+     -4,
+     50,
+     4
+    ]
+   },
+   "name": "T-shaped buckle pin, second, her left",
+   "type": "buckle",
+   "also": [
+    "pin",
+    "tongue"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "142 triangles, 1.3 x 2.6 x 2.3 cm, off skin median 4.8 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.959, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 130,
+    "centroid_cm": [
+     -4,
+     50,
+     3
+    ]
+   },
+   "name": "U-shaped buckle frame, second, her left",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "130 triangles, 1.0 x 2.8 x 3.0 cm, off skin median 10.82 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.97, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     -10,
+     49,
+     -4
+    ]
+   },
+   "name": "pointed leather knee plate, lower, her left",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 9.0 x 8.1 x 6.8 cm, off skin median 25.93 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 0.315, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 146,
+    "centroid_cm": [
+     9,
+     49,
+     -2
+    ]
+   },
+   "name": "pointed leather knee plate, lower, her right",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "146 triangles, 10.8 x 8.4 x 8.5 cm, off skin median 21.64 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.76, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -15,
+     47,
+     0
+    ]
+   },
+   "name": "small triangular leather point, her left",
+   "type": "trim",
+   "also": [
+    "point"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 6.1 x 5.7 x 5.6 cm, off skin median 14.6 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.033, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 20,
+    "centroid_cm": [
+     6,
+     47,
+     1
+    ]
+   },
+   "name": "small triangular leather point, her right",
+   "type": "trim",
+   "also": [
+    "point"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "20 triangles, 4.0 x 4.8 x 3.4 cm, off skin median 10.94 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.533, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 37,
+    "centroid_cm": [
+     -5,
+     47,
+     0
+    ]
+   },
+   "name": "small triangular leather point, second, her left",
+   "type": "trim",
+   "also": [
+    "point"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "37 triangles, 5.9 x 6.6 x 5.0 cm, off skin median 21.69 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.136, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_Old_A_Pants#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_Old_A_Pants_Mesh",
+    "triangles": 18,
+    "centroid_cm": [
+     14,
+     47,
+     0
+    ]
+   },
+   "name": "small triangular leather point, second, her right",
+   "type": "trim",
+   "also": [
+    "point"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "18 triangles, 4.0 x 4.5 x 3.5 cm, off skin median 8.44 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.692, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

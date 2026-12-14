@@ -1,0 +1,437 @@
+{
+ "visual": "HUM_F_ARM_Bandit_B_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Shirt_Mesh",
+    "triangles": 946,
+    "centroid_cm": [
+     1,
+     153,
+     1
+    ]
+   },
+   "name": "shirt collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "946 triangles, 23.1 x 11.5 x 17.1 cm, off skin median 3.96 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.853, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Shirt_Mesh",
+    "triangles": 1297,
+    "centroid_cm": [
+     0,
+     143,
+     0
+    ]
+   },
+   "name": "shirt body",
+   "type": "shirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1297 triangles, 35.9 x 31.0 x 28.0 cm, off skin median 7.66 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.208, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Body_Accessories_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     0,
+     141,
+     -15
+    ]
+   },
+   "name": "small fitting at the chest",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 1.6 x 2.4 x 1.5 cm, off skin median 24.99 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.971, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Shirt_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     1,
+     140,
+     -15
+    ]
+   },
+   "name": "stud at the chest",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 6.1 x 1.7 x 1.7 cm, off skin median 16.39 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.778, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Shirt_Mesh",
+    "triangles": 2500,
+    "centroid_cm": [
+     0,
+     139,
+     4
+    ]
+   },
+   "name": "long sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2500 triangles, 90.8 x 27.4 x 14.4 cm, off skin median 7.21 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.086, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Body_Accessories_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     -13,
+     125,
+     -2
+    ]
+   },
+   "name": "small fitting at the chest, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 1.7 x 3.0 x 2.0 cm, off skin median 25.43 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.986, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Body_Accessories_Mesh",
+    "triangles": 236,
+    "centroid_cm": [
+     13,
+     125,
+     -2
+    ]
+   },
+   "name": "small fitting, second, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "236 triangles, 1.9 x 3.1 x 2.6 cm, off skin median 21.88 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.992, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Body_Accessories_Mesh",
+    "triangles": 44,
+    "centroid_cm": [
+     13,
+     125,
+     -2
+    ]
+   },
+   "name": "tiny fitting, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "44 triangles, 1.1 x 0.3 x 2.5 cm, off skin median 23.55 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.917, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Chest_Mesh",
+    "triangles": 1838,
+    "centroid_cm": [
+     0,
+     124,
+     -3
+    ]
+   },
+   "name": "leather jerkin front",
+   "type": "jerkin",
+   "also": [
+    "vest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1838 triangles, 28.2 x 25.8 x 29.1 cm, off skin median 21.32 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.155, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Chest_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     1,
+     121,
+     -8
+    ]
+   },
+   "name": "chest strap piece",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 25.1 x 11.8 x 24.0 cm, off skin median 24.5 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.715, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Skirt_Mesh",
+    "triangles": 1338,
+    "centroid_cm": [
+     1,
+     117,
+     8
+    ]
+   },
+   "name": "skirt back panel",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1338 triangles, 35.1 x 38.2 x 14.7 cm, off skin median 17.31 mm",
+    "bones Root_M, Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.915, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Skirt_Mesh",
+    "triangles": 1248,
+    "centroid_cm": [
+     0,
+     114,
+     -9
+    ]
+   },
+   "name": "skirt side panels, pair",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1248 triangles, 39.3 x 37.5 x 13.0 cm, off skin median 12.98 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.742, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_B_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_B_Skirt_Mesh",
+    "triangles": 1746,
+    "centroid_cm": [
+     0,
+     101,
+     -1
+    ]
+   },
+   "name": "skirt front",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1746 triangles, 42.1 x 39.3 x 30.4 cm, off skin median 17.31 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.567, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

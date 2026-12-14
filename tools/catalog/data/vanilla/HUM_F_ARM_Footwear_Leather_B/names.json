@@ -1,0 +1,206 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Leather_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_B_Mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     -9,
+     44,
+     4
+    ]
+   },
+   "name": "knee piece",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "500 triangles, 13.5 x 7.2 x 14.2 cm, off skin median 11.48 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.29, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_B_Mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     9,
+     44,
+     4
+    ]
+   },
+   "name": "knee piece, other side",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "500 triangles, 14.1 x 7.7 x 14.2 cm, off skin median 12.41 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.286, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_B_Mesh",
+    "triangles": 182,
+    "centroid_cm": [
+     -4,
+     38,
+     1
+    ]
+   },
+   "name": "thin knee strip",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "182 triangles, 1.6 x 8.3 x 1.6 cm, off skin median 24.96 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.615, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_B_Mesh",
+    "triangles": 182,
+    "centroid_cm": [
+     5,
+     38,
+     1
+    ]
+   },
+   "name": "thin knee strip, other side",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "182 triangles, 1.2 x 7.6 x 1.6 cm, off skin median 26.99 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.615, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_B_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     36,
+     0
+    ]
+   },
+   "name": "knee flap, pair",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 13.0 x 13.1 x 2.7 cm, off skin median 26.18 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.592, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_B_Mesh",
+    "triangles": 3824,
+    "centroid_cm": [
+     0,
+     22,
+     2
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3824 triangles, 37.2 x 51.7 x 30.5 cm, off skin median 13.17 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.047, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "visual": "HUM_F_ARM_Leather_A_1_Kneepad",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Leather_A_1_Kneepad#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_1_Kneepad_Mesh",
+    "triangles": 494,
+    "centroid_cm": [
+     -6,
+     58,
+     2
+    ]
+   },
+   "name": "strap round the thigh above the knee",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "494 triangles, 13.2 x 3.1 x 13.6 cm, off skin median 13.05 mm",
+    "bones Hip_L; max 3 influences",
+    "thickness share 0.695, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_1_Kneepad#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_1_Kneepad_Mesh",
+    "triangles": 830,
+    "centroid_cm": [
+     -9,
+     55,
+     -4
+    ]
+   },
+   "name": "tooled leather knee plate",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the knee",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "830 triangles, 11.7 x 13.0 x 7.1 cm, off skin median 26.1 mm",
+    "bones Hip_L, Knee_L, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.415, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_1_Kneepad#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_1_Kneepad_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     -8,
+     53,
+     2
+    ]
+   },
+   "name": "strap round the leg below the knee",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 12.4 x 4.3 x 13.2 cm, off skin median 14.2 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 0.612, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_1_Kneepad#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_1_Kneepad_Mesh",
+    "triangles": 190,
+    "centroid_cm": [
+     -4,
+     52,
+     2
+    ]
+   },
+   "name": "roller buckle frame",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "190 triangles, 1.6 x 2.4 x 1.7 cm, off skin median 15.93 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 0.969, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

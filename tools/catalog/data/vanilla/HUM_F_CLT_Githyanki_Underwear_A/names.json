@@ -1,0 +1,809 @@
+{
+ "visual": "HUM_F_CLT_Githyanki_Underwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 2052,
+    "centroid_cm": [
+     3,
+     153,
+     3
+    ]
+   },
+   "name": "collar band, side",
+   "type": "collar",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2052 triangles, 10.6 x 6.9 x 15.4 cm, off skin median 4.73 mm",
+    "bones Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.915, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1716,
+    "centroid_cm": [
+     -3,
+     153,
+     1
+    ]
+   },
+   "name": "collar band, other side",
+   "type": "collar",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1716 triangles, 8.6 x 6.6 x 15.2 cm, off skin median 4.42 mm",
+    "bones Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.9, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 2136,
+    "centroid_cm": [
+     0,
+     150,
+     1
+    ]
+   },
+   "name": "collar band, front",
+   "type": "collar",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2136 triangles, 28.6 x 7.1 x 18.0 cm, off skin median 3.23 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.914, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 129,
+    "centroid_cm": [
+     0,
+     150,
+     -5
+    ]
+   },
+   "name": "small pebbled patch",
+   "type": "patch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "129 triangles, 11.9 x 3.0 x 2.4 cm, off skin median 3.17 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.494, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1824,
+    "centroid_cm": [
+     0,
+     143,
+     8
+    ]
+   },
+   "name": "strap down the back",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1824 triangles, 1.9 x 20.7 x 3.8 cm, off skin median 6.82 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.888, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 946,
+    "centroid_cm": [
+     0,
+     139,
+     -12
+    ]
+   },
+   "name": "padded bra cup with stitched edge",
+   "type": "bra",
+   "also": [
+    "cup"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "946 triangles, 25.1 x 17.3 x 12.1 cm, off skin median 1.99 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.466, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1508,
+    "centroid_cm": [
+     0,
+     136,
+     0
+    ]
+   },
+   "name": "strap round the back",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1508 triangles, 26.9 x 11.1 x 22.8 cm, off skin median 2.05 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.747, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 3654,
+    "centroid_cm": [
+     0,
+     133,
+     -11
+    ]
+   },
+   "name": "front strap with three O-rings",
+   "type": "strap",
+   "also": [
+    "harness",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3654 triangles, 3.2 x 37.7 x 9.1 cm, off skin median 4.44 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.933, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1670,
+    "centroid_cm": [
+     4,
+     132,
+     -3
+    ]
+   },
+   "name": "under-bust strap",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1670 triangles, 11.8 x 4.9 x 20.6 cm, off skin median 4.07 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.905, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 3432,
+    "centroid_cm": [
+     -2,
+     129,
+     1
+    ]
+   },
+   "name": "back strap with an O-ring",
+   "type": "strap",
+   "also": [
+    "harness",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3432 triangles, 13.9 x 18.7 x 20.6 cm, off skin median 4.7 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.91, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     115,
+     7
+    ]
+   },
+   "name": "O-ring at the waist",
+   "type": "ring",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 3.3 x 2.7 x 1.8 cm, off skin median 3.62 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 3166,
+    "centroid_cm": [
+     -7,
+     115,
+     -3
+    ]
+   },
+   "name": "belt strap",
+   "type": "strap",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3166 triangles, 9.7 x 9.1 x 19.8 cm, off skin median 3.63 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.921, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 506,
+    "centroid_cm": [
+     2,
+     114,
+     7
+    ]
+   },
+   "name": "padded strap slide through the O-ring",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "506 triangles, 3.1 x 2.3 x 1.5 cm, off skin median 4.26 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.898, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 530,
+    "centroid_cm": [
+     -2,
+     114,
+     7
+    ]
+   },
+   "name": "padded strap slide through the O-ring, second",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "530 triangles, 3.5 x 2.3 x 1.8 cm, off skin median 4.88 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.884, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 690,
+    "centroid_cm": [
+     -2,
+     114,
+     -12
+    ]
+   },
+   "name": "padded strap slide through the O-ring, third",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "690 triangles, 3.1 x 2.4 x 1.1 cm, off skin median 3.11 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.899, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     113,
+     7
+    ]
+   },
+   "name": "O-ring at the hip",
+   "type": "ring",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 12.3 x 2.9 x 1.8 cm, off skin median 2.8 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     -4,
+     113,
+     -11
+    ]
+   },
+   "name": "O-ring, third",
+   "type": "ring",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 3.2 x 3.2 x 1.3 cm, off skin median 2.41 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 6546,
+    "centroid_cm": [
+     4,
+     112,
+     -5
+    ]
+   },
+   "name": "hip straps crossing the buttocks",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "6546 triangles, 34.4 x 29.8 x 22.9 cm, off skin median 3.49 mm",
+    "bones Spine1_M, Root_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.912, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1648,
+    "centroid_cm": [
+     0,
+     110,
+     10
+    ]
+   },
+   "name": "tab with studs and a pointed end",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1648 triangles, 10.6 x 7.7 x 4.6 cm, off skin median 6.71 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.943, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1636,
+    "centroid_cm": [
+     0,
+     108,
+     -11
+    ]
+   },
+   "name": "tab with studs and a pointed end, second",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1636 triangles, 9.6 x 9.6 x 2.6 cm, off skin median 4.85 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.947, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1344,
+    "centroid_cm": [
+     0,
+     108,
+     2
+    ]
+   },
+   "name": "hip strap, front",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1344 triangles, 25.8 x 23.3 x 22.5 cm, off skin median 2.03 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.865, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1524,
+    "centroid_cm": [
+     0,
+     103,
+     3
+    ]
+   },
+   "name": "hip strap, back",
+   "type": "strap",
+   "also": [
+    "harness"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1524 triangles, 31.6 x 15.2 x 22.3 cm, off skin median 2.44 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.783, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Githyanki_Underwear_A#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     0,
+     101,
+     4
+    ]
+   },
+   "name": "brief with stitched edge",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "664 triangles, 8.7 x 15.8 x 22.9 cm, off skin median 4.22 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.439, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

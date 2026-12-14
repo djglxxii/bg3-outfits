@@ -1,0 +1,281 @@
+{
+  "visual": "HUM_F_Dark_Knight_Boots",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Dark_Knight_Boots#01",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 1100,
+        "centroid_cm": [
+          0,
+          41,
+          2
+        ]
+      },
+      "name": "knee cuff plates, pair: flared wing plate at the boot top with scroll relief",
+      "type": "greave",
+      "also": [
+        "plate",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "embossing",
+          "note": "scroll horns, partly modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L/R only, 1 influence, rigid (measured)",
+        "edges": "open sheet, thickness share 0.10 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "flare and broad scrolls",
+        "in_normal_map": "fine relief",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "1,100 triangles for the pair, z 0.33-0.51 m, 16 mm median off skin"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Boots#02",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 736,
+        "centroid_cm": [
+          0,
+          35,
+          10
+        ]
+      },
+      "name": "calf plates, pair: rounded plate on the back of the calf with a scroll mask",
+      "type": "greave",
+      "also": [
+        "plate",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "embossing",
+          "note": "double scroll, modelled relief"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L/R only, 1 influence, rigid (measured)",
+        "edges": "open sheet, thickness share 0.05 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "shape and scrolls",
+        "in_normal_map": "fine detail",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Placed at the back from the locator; measured zone shin.",
+      "reference_value": 2,
+      "technique": [
+        "736 triangles for the pair, z 0.28-0.44 m"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Boots#03",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 1598,
+        "centroid_cm": [
+          0,
+          14,
+          2
+        ]
+      },
+      "name": "knee-high heeled boots, pair: leather shaft with a seam, block heel, creased vamp",
+      "type": "boot",
+      "also": [
+        "heel",
+        "seam"
+      ],
+      "features": [
+        {
+          "type": "heel",
+          "note": "modelled block heel, wood colour"
+        },
+        {
+          "type": "seam",
+          "note": "front seam line, normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee (208), Ankle (162), Toes (39) per side, max 3 (measured)",
+        "edges": "open shaft top, thickness share 0.02 (measured)",
+        "ends": null,
+        "closure": "none visible",
+        "modelled": "shaft, heel, toe",
+        "in_normal_map": "seam, vamp creases",
+        "in_colour_only": "heel by colour (Metal_Primary share 0.13, measured)"
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "1,598 triangles for the pair, 47 cm tall"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Boots#04",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 538,
+        "centroid_cm": [
+          0,
+          13,
+          5
+        ]
+      },
+      "name": "ankle band plates, pair: shaped band with a peak at the outer side",
+      "type": "plate",
+      "also": [
+        "greave"
+      ],
+      "features": [
+        {
+          "type": "plate",
+          "note": "rim moulding"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee (142) and Ankle (15) per side, max 2 (measured)",
+        "edges": "turned edges, thickness share 0.63 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "band and peak",
+        "in_normal_map": "rim",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "538 triangles for the pair, z 0.10-0.16 m"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Boots#05",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 472,
+        "centroid_cm": [
+          0,
+          10,
+          0
+        ]
+      },
+      "name": "upper instep plates, pair: shield over the instep with a round boss",
+      "type": "sabaton",
+      "also": [
+        "plate",
+        "stud"
+      ],
+      "features": [
+        {
+          "type": "stud",
+          "note": "boss, normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee (~75) and Ankle (~60) per side, max 2 (measured)",
+        "edges": "rolled rim, thickness share 0.26 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "plate and rim",
+        "in_normal_map": "boss",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Overlaps #06 like a lame.",
+      "reference_value": 2,
+      "technique": [
+        "472 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Boots#06",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 372,
+        "centroid_cm": [
+          0,
+          6,
+          -3
+        ]
+      },
+      "name": "lower instep plates, pair: pointed toe lame with a boss and a fleur engraving",
+      "type": "sabaton",
+      "also": [
+        "plate",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "embossing",
+          "note": "fleur, normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Ankle (103), Toes (4) per side, max 3 (measured)",
+        "edges": "rolled rim, thickness share 0.22 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "plate and rim",
+        "in_normal_map": "boss and fleur",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "372 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Boots#07",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 264,
+        "centroid_cm": [
+          0,
+          5,
+          2
+        ]
+      },
+      "name": "leather vamp flaps, pair: folded leather flap under the instep plates",
+      "type": "tab",
+      "also": [
+        "boot"
+      ],
+      "features": [
+        {
+          "type": "tab",
+          "note": "two-layer folded flap"
+        }
+      ],
+      "construction": {
+        "held_by": "Ankle (82), Knee (2) per side, max 3 (measured)",
+        "edges": "doubled flap, thickness share 0.75 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "flap layers",
+        "in_normal_map": null,
+        "in_colour_only": "Leather_Primary 1.0 (measured)"
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "264 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

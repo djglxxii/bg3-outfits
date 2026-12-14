@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Bandit_A_Collar",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bandit_A_Collar#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_A_Collar_Mesh",
+    "triangles": 1236,
+    "centroid_cm": [
+     0,
+     152,
+     0
+    ]
+   },
+   "name": "cowl collar",
+   "type": "collar",
+   "also": [
+    "cowl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1236 triangles, 33.3 x 17.1 x 24.3 cm, off skin median 16.29 mm",
+    "bones Chest_M, Neck_M, Scapula_L; max 4 influences",
+    "thickness share 0.081, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

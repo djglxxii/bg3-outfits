@@ -1,0 +1,249 @@
+{
+ "visual": "HUM_F_ARM_The_Cursed_Apron_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 818,
+    "centroid_cm": [
+     0,
+     149,
+     -4
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 2968,
+    "centroid_cm": [
+     -2,
+     117,
+     -10
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 72,
+    "centroid_cm": [
+     -1,
+     112,
+     6
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     110,
+     0
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 184,
+    "centroid_cm": [
+     -12,
+     104,
+     -10
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 454,
+    "centroid_cm": [
+     13,
+     103,
+     -10
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 52,
+    "centroid_cm": [
+     1,
+     101,
+     -11
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 92,
+    "centroid_cm": [
+     -18,
+     99,
+     -4
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 352,
+    "centroid_cm": [
+     -14,
+     93,
+     -10
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  }
+ ]
+}

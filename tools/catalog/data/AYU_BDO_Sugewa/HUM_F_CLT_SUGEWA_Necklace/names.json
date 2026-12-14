@@ -1,0 +1,49 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_Necklace",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_Necklace#01",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     150,
+     -4
+    ]
+   },
+   "name": "bead necklace with a drop pendant",
+   "type": "necklace",
+   "also": [
+    "pendant",
+    "bead strand"
+   ],
+   "features": [
+    {
+     "type": "bead strand",
+     "note": "beads in alpha and normal map on a thin flat band"
+    },
+    {
+     "type": "pendant",
+     "note": "modelled teardrop stone"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck to the breastbone; Chest_M/Neck_M (measured)",
+    "edges": "flat band, thickness share 0.37 (measured)",
+    "ends": "pendant hangs at the V",
+    "closure": "none",
+    "modelled": "band and stone",
+    "in_normal_map": "bead relief",
+    "in_colour_only": "beads via alpha, blue stone"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "188 triangles"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

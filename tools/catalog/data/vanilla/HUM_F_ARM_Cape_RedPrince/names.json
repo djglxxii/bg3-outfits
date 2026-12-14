@@ -1,0 +1,561 @@
+{
+ "visual": "HUM_F_ARM_Cape_RedPrince",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 230,
+    "centroid_cm": [
+     -10,
+     156,
+     5
+    ]
+   },
+   "name": "strap tab holding the cape",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "230 triangles, 3.0 x 1.4 x 2.7 cm, off skin median 16.66 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.991, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     155,
+     4
+    ]
+   },
+   "name": "strap tab holding the capes, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 23.0 x 1.1 x 3.2 cm, off skin median 13.02 mm",
+    "bones Scapula_R, Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.961, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     155,
+     2
+    ]
+   },
+   "name": "strap tab holding the capes, second, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 21.5 x 1.3 x 3.1 cm, off skin median 14.09 mm",
+    "bones Scapula_R, Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.721, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 324,
+    "centroid_cm": [
+     -2,
+     151,
+     11
+    ]
+   },
+   "name": "collar band",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "324 triangles, 20.8 x 8.7 x 10.1 cm, off skin median 30.23 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.994, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 880,
+    "centroid_cm": [
+     -2,
+     151,
+     13
+    ]
+   },
+   "name": "high collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "880 triangles, 21.1 x 7.0 x 10.5 cm, off skin median 37.25 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.959, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     3,
+     150,
+     13
+    ]
+   },
+   "name": "shoulder piece, her side",
+   "type": "mantle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 20.3 x 8.7 x 10.6 cm, off skin median 38.9 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.961, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -7,
+     147,
+     14
+    ]
+   },
+   "name": "small fitting at the back",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.0 x 2.0 x 0.9 cm, off skin median 39.04 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.811, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Mesh",
+    "triangles": 4358,
+    "centroid_cm": [
+     0,
+     117,
+     15
+    ]
+   },
+   "name": "cape, long",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4358 triangles, 74.7 x 118.4 x 31.3 cm, off skin median 42.46 mm",
+    "bones Chest_M, Root_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.571, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 18,
+    "centroid_cm": [
+     -35,
+     46,
+     22
+    ]
+   },
+   "name": "small fringe card at the hem, 1",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "18 triangles, 7.8 x 11.2 x 6.6 cm, off skin median 255.73 mm",
+    "bones Root_M; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.95, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 18,
+    "centroid_cm": [
+     33,
+     45,
+     20
+    ]
+   },
+   "name": "small fringe card at the hem, 2",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "18 triangles, 8.6 x 13.4 x 7.6 cm, off skin median 227.98 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.95, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     -3,
+     42,
+     30
+    ]
+   },
+   "name": "small fringe card at the hem, 3",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 13.4 x 14.5 x 5.1 cm, off skin median 190.18 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.444, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     0,
+     40,
+     27
+    ]
+   },
+   "name": "small fringe card at the hem, 4",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 73.8 x 20.1 x 18.1 cm, off skin median 209.77 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.34, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 24,
+    "centroid_cm": [
+     -24,
+     39,
+     28
+    ]
+   },
+   "name": "small fringe card at the hem, 5",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "24 triangles, 12.3 x 14.3 x 8.0 cm, off skin median 208.23 mm",
+    "bones Root_M; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.857, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 22,
+    "centroid_cm": [
+     -11,
+     38,
+     32
+    ]
+   },
+   "name": "small fringe card at the hem, 6",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "22 triangles, 19.4 x 13.5 x 4.1 cm, off skin median 206.98 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.542, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 24,
+    "centroid_cm": [
+     10,
+     38,
+     33
+    ]
+   },
+   "name": "small fringe card at the hem, 7",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "24 triangles, 18.0 x 14.3 x 5.2 cm, off skin median 219.72 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.846, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_RedPrince#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_RedPrince_Fringe_Mesh",
+    "triangles": 22,
+    "centroid_cm": [
+     24,
+     38,
+     28
+    ]
+   },
+   "name": "small fringe card at the hem, 8",
+   "type": "fringe",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "22 triangles, 11.4 x 13.0 x 9.5 cm, off skin median 212.26 mm",
+    "bones Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.923, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

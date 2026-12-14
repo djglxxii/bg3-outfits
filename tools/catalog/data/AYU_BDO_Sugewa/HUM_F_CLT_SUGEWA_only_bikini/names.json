@@ -1,0 +1,681 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_only_bikini",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#01",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 192,
+    "centroid_cm": [
+     1,
+     159,
+     7
+    ]
+   },
+   "name": "nape bow knot wrap with one loop, halter string bow at the back of the neck",
+   "type": "bow",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "wrapped lump about 2 cm, one shell with the left loop; nothing is tied"
+    },
+    {
+     "type": "bow",
+     "note": "loop is a flattened strip, crumples in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "sits where the halter string (#04) ends at the nape; skinned Neck_M/Chest_M, max 4 influences (measured)",
+    "edges": "open sheet, thickness share 0.63 (measured)",
+    "ends": "loop end runs into the wrap; second loop (#02) and tails (#03) are separate shells pushed into the wrap, not welded (from the pictures)",
+    "closure": "decorative tie; the halter cannot be untied",
+    "modelled": "knot wrap, one loop",
+    "in_normal_map": "cloth crumples and folds",
+    "in_colour_only": "dark crease lines painted in colour"
+   },
+   "notes": "Game-studio bow at about 650 triangles; compare with modders' single-shell bows (Maid Dress #16, 590). Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "nape bow total 648 triangles in 3 shells: knot+loop 192, loop 114, two tails 342",
+    "loops and tails end inside the knot wrap; no welding needed",
+    "bow sits 18-24 mm off the skin (median, measured), so it clears the neck"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:nape-bow",
+    "what": "halter string bow tied at the nape: knot + loop, second loop, two tails (648 triangles)",
+    "role": "main: knot and loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#02",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 114,
+    "centroid_cm": [
+     -2,
+     159,
+     8
+    ]
+   },
+   "name": "nape bow second loop",
+   "type": "bow",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "single loop, ends pushed into the knot wrap"
+    }
+   ],
+   "construction": {
+    "held_by": "ends inside the knot wrap (#01); Chest_M/Neck_M, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.19 (measured); flattened strip",
+    "ends": "both ends open, hidden in the knot",
+    "closure": "none",
+    "modelled": "loop",
+    "in_normal_map": "crumples",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Member of the nape bow; see #01.",
+   "reference_value": 2,
+   "technique": [
+    "114 triangles, 3 x 2 x 2 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:nape-bow",
+    "what": "halter string bow tied at the nape: knot + loop, second loop, two tails (648 triangles)",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#03",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 342,
+    "centroid_cm": [
+     0,
+     158,
+     8
+    ]
+   },
+   "name": "nape bow tails, two short ends hanging from the knot",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "two tails in one part (the bra_TMTS refit splits them into 104 and 238 triangles), curled top end"
+    }
+   ],
+   "construction": {
+    "held_by": "start inside the knot wrap (#01); Neck_M/Chest_M, max 4 (measured)",
+    "edges": "thickness share 0.98 (measured): a flattened closed strip",
+    "ends": "cut straight, hang to about 9 cm below the knot",
+    "closure": "none",
+    "modelled": "two tails",
+    "in_normal_map": "crumples",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Member of the nape bow; see #01.",
+   "reference_value": 2,
+   "technique": [
+    "342 triangles for both tails; hang 18-23 mm off the skin (median-p90, measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:nape-bow",
+    "what": "halter string bow tied at the nape: knot + loop, second loop, two tails (648 triangles)",
+    "role": "tails"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#04",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     154,
+     0
+    ]
+   },
+   "name": "halter neck string, from the cup tips round the back of the neck to the nape bow",
+   "type": "cord",
+   "also": [
+    "halter",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "thin flattened string, about 5 mm wide (from the pictures)"
+    }
+   ],
+   "construction": {
+    "held_by": "runs from the top of each cup (#05) over the shoulders to the nape knot; Neck_M/Chest_M with a little Scapula (measured)",
+    "edges": "open sheet, thickness share 0.37 (measured)",
+    "ends": "front ends butt the cup tips; back ends meet the nape knot (touches #01, #03; measured)",
+    "closure": "tied at the nape (decorative)",
+    "modelled": "string",
+    "in_normal_map": "faint texture",
+    "in_colour_only": "dye colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "180 triangles for the whole halter string, 19 x 14 x 15 cm",
+    "lies 5 mm off the skin over the shoulders (median), up to 14 mm at the neck (p90)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#05",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 776,
+    "centroid_cm": [
+     0,
+     138,
+     -12
+    ]
+   },
+   "name": "crochet triangle bikini cups, pair",
+   "type": "bikini",
+   "also": [
+    "bodice",
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "crochet",
+     "note": "stitch texture in the normal map over a plain smooth shell"
+    },
+    {
+     "type": "lace",
+     "note": "openwork holes along the upper edge: alpha cut-outs (AlphaTest_2S); the clay shows them only as relief"
+    },
+    {
+     "type": "trim",
+     "note": "scalloped upper edge: alpha (textured silhouette scalloped, clay silhouette plain)"
+    }
+   ],
+   "construction": {
+    "held_by": "halter string (#04) at the tips, back band (#07) at the sides, centre ring (#06) between the cups; Chest_M only, max 4 (measured)",
+    "edges": "single sheet, thickness share 0.04 (measured); edges finished only in the texture",
+    "ends": "inner points wrap round the centre ring",
+    "closure": "back bow (#08) and nape bow (decorative)",
+    "modelled": "two plain triangular shells",
+    "in_normal_map": "crochet stitches, openwork relief",
+    "in_colour_only": "openwork via alpha, cream dye"
+   },
+   "notes": "Paper-thin shell; the crochet look comes entirely from the maps. Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "776 triangles for both cups, 26 x 14 x 9 cm",
+    "crochet and openwork are texture only: normal map + alpha on a plain shell",
+    "6.6 mm off the skin (median), 10.8 mm (p90; measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#06",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     135,
+     -15
+    ]
+   },
+   "name": "centre ring between the bikini cups, with the two cup ends wrapped round it",
+   "type": "ring",
+   "also": [
+    "link"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "small gold torus about 2 cm"
+    },
+    {
+     "type": "wrap",
+     "note": "two short fabric sleeves, the cup ends folded round the ring"
+    }
+   ],
+   "construction": {
+    "held_by": "joins the two cups at the centre front; Chest_M, max 3 (measured)",
+    "edges": "ring closed; fabric sleeves open tubes, thickness share 0.92 (measured)",
+    "ends": "sleeves butt the cups' inner points; not welded",
+    "closure": "none",
+    "modelled": "ring and two fabric sleeves",
+    "in_normal_map": "creases on the sleeves",
+    "in_colour_only": "gold ring colour"
+   },
+   "notes": "The 0 cm depth in the header is rounding (0.5 cm, measured).",
+   "reference_value": 3,
+   "technique": [
+    "192 triangles: torus plus two short wraps",
+    "the cups do not pass through the ring: separate sleeve shells sell the join"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#07",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     130,
+     1
+    ]
+   },
+   "name": "bikini top back band, string round the ribs from cup to cup",
+   "type": "cord",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "flattened string with stitch relief"
+    }
+   ],
+   "construction": {
+    "held_by": "from the outer edge of each cup round the back to the back bow; Chest_M (measured)",
+    "edges": "open sheet, thickness share 0.5 (measured)",
+    "ends": "ends meet the back knot (#08), butted",
+    "closure": "back bow (decorative)",
+    "modelled": "string",
+    "in_normal_map": "stitch relief",
+    "in_colour_only": "dye"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "144 triangles, 24 x 4 x 16 cm",
+    "7.7 mm off skin (median, measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#08",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 618,
+    "centroid_cm": [
+     0,
+     129,
+     7
+    ]
+   },
+   "name": "back bow knot with both loops, on the bikini back band",
+   "type": "bow",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "wrapped lump about 2 cm, one shell with both loops"
+    },
+    {
+     "type": "bow",
+     "note": "two loops, flattened strips"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back band (#07) at the spine; Chest_M/Spine2_M, max 3 (measured)",
+    "edges": "open sheet, thickness share 0.57 (measured)",
+    "ends": "loops end inside the wrap; tails #09 and #10 separate shells pushed into it",
+    "closure": "decorative tie",
+    "modelled": "knot wrap and two loops",
+    "in_normal_map": "crumples",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Game-studio bow; compare with modders' single-shell bows. Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "back bow 850 triangles in 3 shells: knot+loops 618, tails 104 and 128",
+    "band butts into the knot; it does not pass through it",
+    "tails hang 28-30 mm off the back (median, measured), clear of the skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:back-bow",
+    "what": "back band bow between the shoulder blades: knot with both loops, two tails (850 triangles)",
+    "role": "main: knot and loops"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#09",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 104,
+    "centroid_cm": [
+     1,
+     127,
+     8
+    ]
+   },
+   "name": "back bow short tail",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "flattened tail with a half twist"
+    }
+   ],
+   "construction": {
+    "held_by": "from inside the back knot (#08); Spine2_M/Chest_M, max 3 (measured)",
+    "edges": "thickness share 0.96 (measured)",
+    "ends": "cut straight, 6 cm long",
+    "closure": "none",
+    "modelled": "tail",
+    "in_normal_map": "crumples",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Member of the back bow; see #08.",
+   "reference_value": 2,
+   "technique": [
+    "104 triangles; 27 mm off the skin (median, measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:back-bow",
+    "what": "back band bow between the shoulder blades: knot with both loops, two tails (850 triangles)",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#10",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     126,
+     7
+    ]
+   },
+   "name": "back bow long tail",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "flattened tail with a half twist"
+    }
+   ],
+   "construction": {
+    "held_by": "from inside the back knot (#08); Spine2_M/Chest_M/Spine1_M, max 4 (measured)",
+    "edges": "thickness share 0.99 (measured)",
+    "ends": "cut straight, 9 cm long",
+    "closure": "none",
+    "modelled": "tail",
+    "in_normal_map": "crumples",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Member of the back bow; see #08.",
+   "reference_value": 2,
+   "technique": [
+    "128 triangles; 30 mm off the skin (median, measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:back-bow",
+    "what": "back band bow between the shoulder blades: knot with both loops, two tails (850 triangles)",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#11",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     117,
+     -1
+    ]
+   },
+   "name": "bikini bottom side tie knot with one loop, both hips",
+   "type": "bow",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "wrapped lump about 2 cm at each hip, one shell with a loop; nothing is tied"
+    },
+    {
+     "type": "bow",
+     "note": "long loop, flattened strip with crochet relief"
+    }
+   ],
+   "construction": {
+    "held_by": "at the side points of the bottom (#15); Spine1_M/Root_M, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.46 (measured)",
+    "ends": "loop ends in the wrap; second loop and tails are separate shells",
+    "closure": "side ties (decorative; the bottom cannot be untied)",
+    "modelled": "knot wraps, loops",
+    "in_normal_map": "crochet-like relief",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Measured zone 'waist'; they sit at the hip bone. Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "both hip bows 1,556 triangles (about 780 per side) in 4 parts: knot+loop 528, loop 516, tails 208 and 304",
+    "loops hang 9 mm (median) to 39 mm (p90) off the hip, measured"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:hip-ties",
+    "what": "pair of side string bows on the bikini bottom: knot + loop, loop, two tails per side (1,556 triangles for both)",
+    "role": "main: knot and loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#12",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 516,
+    "centroid_cm": [
+     0,
+     116,
+     -5
+    ]
+   },
+   "name": "bikini bottom side tie second loop, both hips",
+   "type": "bow",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "long loop hanging down the hip"
+    }
+   ],
+   "construction": {
+    "held_by": "ends in the hip knot (#11); Spine1_M/Root_M (measured)",
+    "edges": "thickness share 0.45 (measured)",
+    "ends": "ends hidden in the knot",
+    "closure": "none",
+    "modelled": "loop",
+    "in_normal_map": "relief",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Member of the hip ties; see #11.",
+   "reference_value": 2,
+   "technique": [
+    "516 triangles for both sides"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:hip-ties",
+    "what": "pair of side string bows on the bikini bottom: knot + loop, loop, two tails per side (1,556 triangles for both)",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#13",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     114,
+     -4
+    ]
+   },
+   "name": "bikini bottom side tie short tail, both hips",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "flattened tail"
+    }
+   ],
+   "construction": {
+    "held_by": "from inside the hip knot (#11); Spine1_M/Root_M (measured)",
+    "edges": "thickness share 0.96 (measured)",
+    "ends": "cut straight, about 12 cm",
+    "closure": "none",
+    "modelled": "tail",
+    "in_normal_map": "relief",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Member of the hip ties; see #11.",
+   "reference_value": 2,
+   "technique": [
+    "208 triangles for both sides; 11 mm off the skin (median, measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:hip-ties",
+    "what": "pair of side string bows on the bikini bottom: knot + loop, loop, two tails per side (1,556 triangles for both)",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#14",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     111,
+     -2
+    ]
+   },
+   "name": "bikini bottom side tie long tail, both hips",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "long flattened tail down the thigh"
+    }
+   ],
+   "construction": {
+    "held_by": "from inside the hip knot (#11); Root_M/Spine1_M with Hip twist (measured)",
+    "edges": "thickness share 0.98 (measured)",
+    "ends": "cut straight, about 16 cm",
+    "closure": "none",
+    "modelled": "tail",
+    "in_normal_map": "relief",
+    "in_colour_only": "crease lines"
+   },
+   "notes": "Member of the hip ties; see #11.",
+   "reference_value": 2,
+   "technique": [
+    "304 triangles for both sides; 15 mm (median) to 26 mm (p90) off the thigh, measured; a little Hip_*_Twist_01 weight lets it follow the leg"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_only_bikini:hip-ties",
+    "what": "pair of side string bows on the bikini bottom: knot + loop, loop, two tails per side (1,556 triangles for both)",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bikini#15",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 1213,
+    "centroid_cm": [
+     0,
+     109,
+     -1
+    ]
+   },
+   "name": "crochet string bikini bottom with a bead row at the back waist",
+   "type": "bikini",
+   "also": [
+    "briefs",
+    "lace",
+    "bead strand"
+   ],
+   "features": [
+    {
+     "type": "crochet",
+     "note": "stitches in the normal map over a plain shell"
+    },
+    {
+     "type": "lace",
+     "note": "openwork band at the top: alpha cut-outs"
+    },
+    {
+     "type": "bead strand",
+     "note": "row of small round beads along the back waist, modelled"
+    },
+    {
+     "type": "cord",
+     "note": "doubled string along the top edge to the hip points"
+    }
+   ],
+   "construction": {
+    "held_by": "side strings to the hip knots (#11); Root_M/Spine1_M, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.33 (measured)",
+    "ends": "side points end at the knots",
+    "closure": "side ties (decorative)",
+    "modelled": "shell, top strings, beads",
+    "in_normal_map": "crochet stitches, openwork relief",
+    "in_colour_only": "openwork via alpha, gold beads, cream dye"
+   },
+   "notes": "Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "1,213 triangles, 26 x 24 x 23 cm",
+    "4.6 mm off the skin (median, measured): skin tight",
+    "beads are small modelled bumps on the shell; openwork and scallops are alpha"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

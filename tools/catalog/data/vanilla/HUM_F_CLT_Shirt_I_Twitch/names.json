@@ -1,0 +1,130 @@
+{
+ "visual": "HUM_F_CLT_Shirt_I_Twitch",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_I_Twitch#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_I_Twitch_Mesh",
+    "triangles": 2308,
+    "centroid_cm": [
+     0,
+     136,
+     -1
+    ]
+   },
+   "name": "laced waistcoat, sleeveless, pointed front hem, split at centre back",
+   "type": "waistcoat",
+   "also": [
+    "lacing",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "waistcoat",
+     "note": "fitted sleeveless vest with a high round neck"
+    },
+    {
+     "type": "lacing",
+     "note": "cross lacing over the front opening, modelled"
+    },
+    {
+     "type": "hem",
+     "note": "pointed front hem, centre-back split"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine, Scapula, Root_M, max 3 (measured)",
+    "edges": "open single sheet, thickness share 0.02",
+    "ends": null,
+    "closure": "front lacing",
+    "modelled": "lacing and front opening",
+    "in_normal_map": "creases",
+    "in_colour_only": "three cloth dyes"
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_I#01. Twitch uses CHAR_BASE_VertCut_VT with leather and metal dye zones. Worn alone (Vest Shorts item); hem ends at the hip, not tucked.",
+   "reference_value": 2,
+   "technique": [
+    "2,308 triangles, 31 x 54 x 28 cm, z 1.02-1.56 m"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_I_Twitch#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_I_Twitch_Mesh",
+    "triangles": 239,
+    "centroid_cm": [
+     1,
+     107,
+     -14
+    ]
+   },
+   "name": "lacing cord end hanging from the bottom of the front lacing, short",
+   "type": "cord",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "loose end of the lacing, hangs"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1 and Root_M (measured)",
+    "edges": "open tube, thickness share 0.53",
+    "ends": "tip cut flat",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_I#02. Twitch uses CHAR_BASE_VertCut_VT with leather and metal dye zones. Pair with the long end that follows.",
+   "reference_value": 2,
+   "technique": [
+    "239 triangles, 15 cm long"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_I_Twitch#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_I_Twitch_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     -1,
+     102,
+     -14
+    ]
+   },
+   "name": "lacing cord end hanging to the thigh, long",
+   "type": "cord",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "longer loose end, hangs"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M, Spine1 and Hip_L_Twist_01 (measured)",
+    "edges": "closed tube (0 boundary edges)",
+    "ends": "tip closed",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_I#03. Twitch uses CHAR_BASE_VertCut_VT with leather and metal dye zones. Hip twist weight swings it with the left leg. Measured zone \"thigh\" is its tip.",
+   "reference_value": 2,
+   "technique": [
+    "284 triangles, 23 cm long"
+   ],
+   "named_from": "copied entry"
+  }
+ ],
+ "retired": []
+}

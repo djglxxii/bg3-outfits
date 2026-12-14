@@ -1,0 +1,79 @@
+{
+ "visual": "HUM_F_ARM_Magic_Monk_Pants_Scarf",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Pants_Scarf#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Pants_Scarf_Mesh",
+    "triangles": 1379,
+    "centroid_cm": [
+     -9,
+     108,
+     -6
+    ]
+   },
+   "name": "hip sash knotted at the side",
+   "type": "sash",
+   "also": [
+    "belt",
+    "waist sash",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the hips",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "knot",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "1379 triangles, 34.7 x 31.3 x 25.5 cm, off skin median 23.92 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.24, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Pants_Scarf#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Pants_Scarf_Mesh",
+    "triangles": 733,
+    "centroid_cm": [
+     -15,
+     95,
+     -13
+    ]
+   },
+   "name": "long sash tail hanging down the thigh",
+   "type": "sash",
+   "also": [
+    "tail",
+    "streamer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the knot",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "733 triangles, 8.5 x 36.2 x 8.6 cm, off skin median 52.87 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.166, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

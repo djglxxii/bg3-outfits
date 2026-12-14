@@ -1,0 +1,193 @@
+{
+ "visual": "HUM_F_Cyber_Bunny_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Cyber_Bunny_Gloves#01",
+   "match": {
+    "mesh": "Gloves.Buttons.UV1",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     116,
+     -8
+    ]
+   },
+   "name": "two-tone knuckle plate on the index finger, pair",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "gold base, black raised top"
+    }
+   ],
+   "construction": {
+    "held_by": "on the index finger's first joint (measured)",
+    "edges": "closed shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "gold and black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "344 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Gloves#02",
+   "match": {
+    "mesh": "Gloves.Buttons.UV1",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     116,
+     -5
+    ]
+   },
+   "name": "two-tone knuckle plate on the middle finger, pair",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "gold base, black raised top"
+    }
+   ],
+   "construction": {
+    "held_by": "on the middle finger's first joint (measured)",
+    "edges": "closed shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "gold and black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "344 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Gloves#03",
+   "match": {
+    "mesh": "Gloves.Buttons.UV1",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     115,
+     -3
+    ]
+   },
+   "name": "two-tone knuckle plate on the ring finger, pair",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "gold base, black raised top"
+    }
+   ],
+   "construction": {
+    "held_by": "on the ring finger's first joint (measured)",
+    "edges": "closed shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "gold and black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "344 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Gloves#04",
+   "match": {
+    "mesh": "Gloves.Buttons.UV1",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     115,
+     0
+    ]
+   },
+   "name": "two-tone knuckle plate on the little finger, pair",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "gold base, black raised top"
+    }
+   ],
+   "construction": {
+    "held_by": "on the little finger's first joint (measured)",
+    "edges": "closed shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "gold and black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "344 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Gloves#05",
+   "match": {
+    "mesh": "Gloves.Hands.UV1",
+    "triangles": 5996,
+    "centroid_cm": [
+     0,
+     113,
+     -5
+    ]
+   },
+   "name": "full-finger glove with panel lines, a wrist seam and grey fingertips",
+   "type": "glove",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "glove",
+     "note": "skin-tight glove"
+    },
+    {
+     "type": "seam",
+     "note": "wrist seam and panel lines, modelled grooves"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the hand and finger bones, max 4 influences (measured)",
+    "edges": "single sheet 1 mm off the skin, thickness share 0.027 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel lines",
+    "in_normal_map": "panel lines",
+    "in_colour_only": "orange lines, grey tips"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "5,996 triangles for the pair (measured)",
+    "hand body region 95 hidden (facts)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

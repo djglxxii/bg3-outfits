@@ -1,0 +1,204 @@
+{
+ "visual": "HUM_F_ARM_Bandit_D_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Mesh",
+    "triangles": 183,
+    "centroid_cm": [
+     0,
+     155,
+     1
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "183 triangles, 14.5 x 8.0 x 13.2 cm, off skin median 3.76 mm",
+    "bones Chest_M, Neck_M; max 3 influences; cloth-simulated",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Mesh",
+    "triangles": 2172,
+    "centroid_cm": [
+     0,
+     135,
+     3
+    ]
+   },
+   "name": "long sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2172 triangles, 115.6 x 33.9 x 14.8 cm, off skin median 6.26 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Elbow_Twist_L; max 4 influences; cloth-simulated",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Mesh",
+    "triangles": 1114,
+    "centroid_cm": [
+     0,
+     121,
+     7
+    ]
+   },
+   "name": "shirt back",
+   "type": "shirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1114 triangles, 44.2 x 77.4 x 21.4 cm, off skin median 11.83 mm",
+    "bones Chest_M, Root_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Mesh",
+    "triangles": 1627,
+    "centroid_cm": [
+     0,
+     120,
+     -8
+    ]
+   },
+   "name": "shirt front",
+   "type": "shirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1627 triangles, 45.0 x 81.3 x 19.7 cm, off skin median 11.9 mm",
+    "bones Chest_M, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.003, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "cuff, pair",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 125.0 x 5.9 x 7.5 cm, off skin median 5.38 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 3 influences; cloth-simulated",
+    "thickness share 0.693, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Mesh",
+    "triangles": 278,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "cuff band, pair",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "278 triangles, 125.0 x 4.5 x 7.5 cm, off skin median 4.54 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences; cloth-simulated",
+    "thickness share 0.773, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

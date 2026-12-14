@@ -1,0 +1,3 @@
+# Lady Haeril Birch dress (HUM_F_CLT_Rich_Dress_A_Body)
+A floor-length dress: quilted stomacher, open bodice, flared sleeves, studded belt and a long collar-and-front trim. 8,142 triangles drawn: body 6,826 and Trim_A 1,316 (its own material, VertCut shader). One 660-tri proxy (97 mm off the skin, spring 50, damping 0.025) drives both meshes. The skirt (1,596 tris) is closed with 0 boundary edges, but its thickness share is only 0.045: an inner and an outer surface joined at the hem, not a doubled cloth. The belt spends 2,488 tris on modelled studs.
+Lesson: keep the trim on its own mesh so variants (Trim_B) can swap it while sharing one proxy.

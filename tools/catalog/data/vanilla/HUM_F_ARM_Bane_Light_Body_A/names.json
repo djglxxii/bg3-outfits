@@ -1,0 +1,891 @@
+{
+ "visual": "HUM_F_ARM_Bane_Light_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 520,
+    "centroid_cm": [
+     0,
+     154,
+     2
+    ]
+   },
+   "name": "roller buckle with strap end, six pieces, pair",
+   "type": "buckle",
+   "also": [
+    "roller",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "520 triangles, 31.9 x 1.5 x 2.4 cm, off skin median 10.61 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.959, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 1404,
+    "centroid_cm": [
+     0,
+     151,
+     -3
+    ]
+   },
+   "name": "arrow-pointed strap tab with boss, three, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "boss",
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1404 triangles, 28.7 x 6.2 x 6.7 cm, off skin median 13.38 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.724, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 1028,
+    "centroid_cm": [
+     1,
+     151,
+     -6
+    ]
+   },
+   "name": "strap with round boss at the neck, three",
+   "type": "strap",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1028 triangles, 5.4 x 7.3 x 5.1 cm, off skin median 11.27 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.962, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 2768,
+    "centroid_cm": [
+     0,
+     150,
+     -2
+    ]
+   },
+   "name": "high padded collar with V front and pawprint medallion",
+   "type": "collar",
+   "also": [
+    "gorget",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2768 triangles, 24.6 x 26.7 x 31.0 cm, off skin median 16.79 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.567, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 848,
+    "centroid_cm": [
+     0,
+     149,
+     3
+    ]
+   },
+   "name": "strap with ring end, four pieces, pair",
+   "type": "strap",
+   "also": [
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "848 triangles, 54.9 x 10.3 x 4.1 cm, off skin median 16.58 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.947, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 2192,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "tooled shoulder shield with scroll edge, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2192 triangles, 62.8 x 8.9 x 11.2 cm, off skin median 21.3 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.795, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     148,
+     -7
+    ]
+   },
+   "name": "arrow-pointed strap tab with boss, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "boss",
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 22.1 x 3.3 x 2.7 cm, off skin median 13.7 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.761, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     146,
+     -9
+    ]
+   },
+   "name": "arrow-pointed strap tab with boss, second, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "boss",
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 19.7 x 3.6 x 3.3 cm, off skin median 13.64 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.739, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     144,
+     -11
+    ]
+   },
+   "name": "arrow-pointed strap tab with boss, third, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "boss",
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 16.9 x 3.9 x 4.0 cm, off skin median 12.56 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.807, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     142,
+     -14
+    ]
+   },
+   "name": "arrow-pointed strap tab with boss, fourth, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "boss",
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 13.5 x 4.0 x 4.1 cm, off skin median 12.64 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.84, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 2230,
+    "centroid_cm": [
+     0,
+     138,
+     0
+    ]
+   },
+   "name": "sleeveless crumpled tunic",
+   "type": "tunic",
+   "also": [
+    "shirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2230 triangles, 32.6 x 40.7 x 28.5 cm, off skin median 11.02 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.377, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 5250,
+    "centroid_cm": [
+     0,
+     133,
+     3
+    ]
+   },
+   "name": "long quilted sleeve with ribbed cuff, eight pieces, pair",
+   "type": "sleeve",
+   "also": [
+    "quilting",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5250 triangles, 121.5 x 35.3 x 19.2 cm, off skin median 8.18 mm",
+    "bones Shoulder_R, Shoulder_L, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.414, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 2410,
+    "centroid_cm": [
+     3,
+     118,
+     -3
+    ]
+   },
+   "name": "studded belt with buckle, five pieces",
+   "type": "belt",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2410 triangles, 29.2 x 6.2 x 22.3 cm, off skin median 17.89 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.672, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     -5,
+     118,
+     -2
+    ]
+   },
+   "name": "round studs on the belt, seven",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 28.1 x 4.7 x 21.4 cm, off skin median 16.62 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.904, open sheet, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 996,
+    "centroid_cm": [
+     3,
+     117,
+     -13
+    ]
+   },
+   "name": "gnarled rectangular double-tongue buckle, three pieces",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "996 triangles, 5.4 x 6.2 x 1.3 cm, off skin median 14.56 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.767, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 1160,
+    "centroid_cm": [
+     -2,
+     114,
+     -5
+    ]
+   },
+   "name": "narrow studded belt, two pieces",
+   "type": "belt",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1160 triangles, 31.2 x 5.2 x 23.3 cm, off skin median 17.59 mm",
+    "bones Spine1_M, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.807, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 1376,
+    "centroid_cm": [
+     3,
+     109,
+     -4
+    ]
+   },
+   "name": "hip belt with hanging tasselled pendants, four pieces",
+   "type": "belt",
+   "also": [
+    "tassel",
+    "pendant"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1376 triangles, 35.4 x 16.5 x 27.7 cm, off skin median 32.25 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.694, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 486,
+    "centroid_cm": [
+     8,
+     109,
+     -7
+    ]
+   },
+   "name": "round dished studs at the hip, four",
+   "type": "stud",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "486 triangles, 34.6 x 10.4 x 11.8 cm, off skin median 23.38 mm",
+    "bones Root_M, Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.968, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 746,
+    "centroid_cm": [
+     3,
+     96,
+     -12
+    ]
+   },
+   "name": "crumpled hip apron panel, two pieces",
+   "type": "tabard",
+   "also": [
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "746 triangles, 30.4 x 54.8 x 10.3 cm, off skin median 34.21 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.118, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     96,
+     9
+    ]
+   },
+   "name": "crumpled front skirt",
+   "type": "skirt",
+   "also": [
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "896 triangles, 42.1 x 57.5 x 18.6 cm, off skin median 24.36 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.129, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 1628,
+    "centroid_cm": [
+     0,
+     89,
+     -4
+    ]
+   },
+   "name": "studded leaf-shaped tasset, pair",
+   "type": "tasset",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1628 triangles, 41.7 x 48.1 x 15.7 cm, off skin median 22.27 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 2 influences; cloth-simulated",
+    "thickness share 0.527, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 1024,
+    "centroid_cm": [
+     0,
+     89,
+     3
+    ]
+   },
+   "name": "small hidden pieces at the thigh, three, pair",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1024 triangles, 32.1 x 98.9 x 13.7 cm, off skin median 11.59 mm",
+    "bones Hip_L, Knee_L, Hip_R; max 3 influences; cloth-simulated",
+    "thickness share 0.985, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 452,
+    "centroid_cm": [
+     0,
+     58,
+     3
+    ]
+   },
+   "name": "round thigh disc, pair",
+   "type": "plate",
+   "also": [
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "452 triangles, 33.8 x 8.7 x 9.0 cm, off skin median 26.53 mm",
+    "bones Hip_L, Hip_R; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.765, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 452,
+    "centroid_cm": [
+     0,
+     58,
+     3
+    ]
+   },
+   "name": "round thigh disc, second, pair",
+   "type": "plate",
+   "also": [
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "452 triangles, 8.5 x 8.7 x 9.4 cm, off skin median 13.15 mm",
+    "bones Hip_L, Hip_R; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.809, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Body_A#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Body_A_Mesh",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     56,
+     -6
+    ]
+   },
+   "name": "pointed cup plate at the thigh, pair",
+   "type": "plate",
+   "also": [
+    "cup"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "836 triangles, 31.3 x 14.0 x 12.9 cm, off skin median 25.47 mm",
+    "bones Hip_L, Hip_R; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.512, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

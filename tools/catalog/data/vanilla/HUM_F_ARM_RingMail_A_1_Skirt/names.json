@@ -1,0 +1,247 @@
+{
+ "visual": "HUM_F_ARM_RingMail_A_1_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_RingMail_A_1_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_1_Skirt_Mesh",
+    "triangles": 2838,
+    "centroid_cm": [
+     0,
+     90,
+     9
+    ]
+   },
+   "name": "long skirt panel, front",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2838 triangles, 56.1 x 48.5 x 22.8 cm, off skin median 58.3 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.335, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_1_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_1_Skirt_Mesh",
+    "triangles": 4215,
+    "centroid_cm": [
+     0,
+     88,
+     -14
+    ]
+   },
+   "name": "long skirt panel, pair",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4215 triangles, 52.3 x 62.2 x 19.6 cm, off skin median 75.83 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.376, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_1_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_1_Skirt_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     87,
+     -6
+    ]
+   },
+   "name": "thin trim strip across the skirt, 1, pair",
+   "type": "trim",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 46.1 x 2.1 x 2.1 cm, off skin median 55.07 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_1_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_1_Skirt_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     86,
+     -6
+    ]
+   },
+   "name": "thin trim strip across the skirt, 2, pair",
+   "type": "trim",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 47.7 x 2.6 x 1.7 cm, off skin median 61.08 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_1_Skirt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_1_Skirt_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     83,
+     -11
+    ]
+   },
+   "name": "thin trim strip across the skirt, 3, pair",
+   "type": "trim",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 42.1 x 2.2 x 1.9 cm, off skin median 66.56 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_1_Skirt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_1_Skirt_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     82,
+     -11
+    ]
+   },
+   "name": "thin trim strip across the skirt, 4, pair",
+   "type": "trim",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 43.5 x 2.6 x 1.6 cm, off skin median 71.39 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_1_Skirt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_1_Skirt_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     78,
+     -16
+    ]
+   },
+   "name": "thin trim strip across the skirt, 5, pair",
+   "type": "trim",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 36.4 x 3.5 x 1.6 cm, off skin median 91.33 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

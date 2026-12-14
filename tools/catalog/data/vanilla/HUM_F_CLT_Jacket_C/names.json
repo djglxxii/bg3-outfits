@@ -1,0 +1,828 @@
+{
+ "visual": "HUM_F_CLT_Jacket_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Jacket_C#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 540,
+    "centroid_cm": [
+     -7,
+     153,
+     -1
+    ]
+   },
+   "name": "notched collar and lapel, her left",
+   "type": "collar",
+   "also": [
+    "lapel"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand and fall collar"
+    },
+    {
+     "type": "lapel",
+     "note": "notched lapel below the collar"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Scapula/Neck (measured)",
+    "edges": "open sheet, thickness share 0.595 (measured)",
+    "ends": null,
+    "closure": "open front",
+    "modelled": "collar and lapel with rolled edges",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": null
+   },
+   "notes": "Collar and lapel are one surface with the notch cut in; edges rolled for thickness. Worth cutting from.",
+   "reference_value": 3,
+   "technique": [
+    "540 triangles, 13 x 17 x 22 cm",
+    "bones Chest_M, Scapula_L, Neck_M, max 4 influences; off skin median 24.54 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 548,
+    "centroid_cm": [
+     7,
+     153,
+     -1
+    ]
+   },
+   "name": "notched collar and lapel, her right",
+   "type": "collar",
+   "also": [
+    "lapel"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "mirror of #01"
+    }
+   ],
+   "construction": {
+    "held_by": "as #01, right",
+    "edges": "open sheet, thickness share 0.778 (measured)",
+    "ends": null,
+    "closure": "open front",
+    "modelled": "as #01",
+    "in_normal_map": "as #01",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #01.",
+   "reference_value": 2,
+   "technique": [
+    "548 triangles, 14 x 18 x 23 cm",
+    "bones Chest_M, Scapula_R, Neck_M, max 4 influences; off skin median 21.12 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Shirt_A_Mesh",
+    "triangles": 2123,
+    "centroid_cm": [
+     0,
+     151,
+     -1
+    ]
+   },
+   "name": "sleeveless shirt under the coat with a laced V neck and banded hem",
+   "type": "tunic",
+   "also": [
+    "collar",
+    "lacing",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "small soft collar"
+    },
+    {
+     "type": "lacing",
+     "note": "V neck lacing #04/#05"
+    },
+    {
+     "type": "hem",
+     "note": "ribbed band hem"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Neck/Spine1 (measured)",
+    "edges": "open sheet, thickness share 0.648 (measured)",
+    "ends": "hem: ribbed band",
+    "closure": "V neck, laced",
+    "modelled": "body, collar, hem band",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Shirt cut sleeveless because the coat sleeves cover the arms: own mesh and material, 2,123 triangles.",
+   "reference_value": 3,
+   "technique": [
+    "2,123 triangles, 23 x 48 x 22 cm",
+    "bones Chest_M, Neck_M, Spine1_M, max 4 influences; off skin median 8.23 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Shirt_A_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     -1,
+     146,
+     -8
+    ]
+   },
+   "name": "lacing cord at the V neck, upper",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "cord crossing the V"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest (measured)",
+    "edges": "closed shell, thickness share 0.94 (measured)",
+    "ends": "loose ends",
+    "closure": "lacing",
+    "modelled": "cord tubes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "228 triangles, 8 x 5 x 5 cm",
+    "bones Chest_M, max 3 influences; off skin median 4.55 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Shirt_A_Mesh",
+    "triangles": 282,
+    "centroid_cm": [
+     1,
+     146,
+     -9
+    ]
+   },
+   "name": "lacing cord at the V neck, lower with hanging ends",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "cord with hanging ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest (measured)",
+    "edges": "closed shell, thickness share 0.993 (measured)",
+    "ends": "hanging ends",
+    "closure": "lacing",
+    "modelled": "cord tubes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "282 triangles, 8 x 5 x 5 cm",
+    "bones Chest_M, max 3 influences; off skin median 5.59 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 775,
+    "centroid_cm": [
+     0,
+     138,
+     -2
+    ]
+   },
+   "name": "collar stand and back neck facing, both sides",
+   "type": "collar",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner back neck"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.722 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "facing",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "775 triangles, 35 x 44 x 25 cm",
+    "bones Chest_M, Scapula_R, Scapula_L, max 4 influences; off skin median 9.5 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 760,
+    "centroid_cm": [
+     36,
+     133,
+     3
+    ]
+   },
+   "name": "coat sleeve, her right, shoulder to cuff",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "long sleeve"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow/Shoulder twist (measured)",
+    "edges": "open sheet, thickness share 0.119 (measured)",
+    "ends": "into the cuff #10",
+    "closure": null,
+    "modelled": "sleeve",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Thin (thickness 0.12).",
+   "reference_value": 2,
+   "technique": [
+    "760 triangles, 42 x 34 x 17 cm",
+    "bones Elbow_R, Shoulder_R_Twist_01, Elbow_Twist_R, max 4 influences; off skin median 12.04 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 760,
+    "centroid_cm": [
+     -36,
+     133,
+     3
+    ]
+   },
+   "name": "coat sleeve, her left",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "mirror of #07"
+    }
+   ],
+   "construction": {
+    "held_by": "as #07, left",
+    "edges": "open sheet, thickness share 0.126 (measured)",
+    "ends": "into cuff",
+    "closure": null,
+    "modelled": "sleeve",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "760 triangles, 42 x 34 x 16 cm",
+    "bones Elbow_L, Shoulder_L_Twist_01, Elbow_Twist_L, max 4 influences; off skin median 11.11 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 444,
+    "centroid_cm": [
+     0,
+     126,
+     2
+    ]
+   },
+   "name": "turned-back cuff inner face, both sleeves",
+   "type": "cuff",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "inner face of the turn-back"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow twist (measured)",
+    "edges": "open sheet, thickness share 0.729 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cuff face",
+    "in_normal_map": "texture",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "444 triangles, 116 x 13 x 12 cm",
+    "bones Elbow_Twist_L, Elbow_Twist_R, Elbow_R, max 3 influences; off skin median 20.17 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 738,
+    "centroid_cm": [
+     0,
+     124,
+     0
+    ]
+   },
+   "name": "deep turned-back cuffs with a button, both sleeves",
+   "type": "cuff",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "deep turn-back cuff"
+    },
+    {
+     "type": "button",
+     "note": "one button on the cuff"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow twist (measured)",
+    "edges": "open sheet, thickness share 0.586 (measured)",
+    "ends": null,
+    "closure": "button",
+    "modelled": "cuff with thickness",
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "Worth cutting from.",
+   "reference_value": 3,
+   "technique": [
+    "738 triangles, 119 x 14 x 13 cm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R, max 3 influences; off skin median 19.01 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 306,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "sleeve lining inside the cuffs, both",
+   "type": "lining",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner sleeve"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow twist (measured)",
+    "edges": "open sheet, thickness share 0.308 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lining",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "306 triangles, 119 x 11 x 9 cm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_L, max 3 influences; off skin median 9.5 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     10,
+     104,
+     -12
+    ]
+   },
+   "name": "woven leather button, front, her right",
+   "type": "button",
+   "also": [],
+   "features": [
+    {
+     "type": "button",
+     "note": "woven round button"
+    }
+   ],
+   "construction": {
+    "held_by": "Root (measured)",
+    "edges": "open sheet, thickness share 0.659 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "button",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Six identical buttons (70 triangles each).",
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 2 x 2 x 1 cm",
+    "bones Root_M, max 4 influences; off skin median 35.44 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     11,
+     97,
+     -12
+    ]
+   },
+   "name": "woven leather button, front, her right",
+   "type": "button",
+   "also": [],
+   "features": [
+    {
+     "type": "button",
+     "note": "as #12"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.636 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "button",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 2 x 2 x 1 cm",
+    "bones Hip_R_Twist_01, max 4 influences; off skin median 35.21 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 1541,
+    "centroid_cm": [
+     15,
+     94,
+     -7
+    ]
+   },
+   "name": "coat front panel, her right, collar to hem, with the buttons",
+   "type": "jacket",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "long coat front"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee/Hip twist/Chest (measured)",
+    "edges": "open sheet, thickness share 0.747 (measured)",
+    "ends": "hem: thick edge",
+    "closure": "button front, worn open",
+    "modelled": "panel",
+    "in_normal_map": "creases, seams",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,541 triangles, 24 x 120 x 23 cm",
+    "bones Knee_R, Hip_R_Twist_01, Chest_M, max 4 influences; off skin median 27.97 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     13,
+     88,
+     -12
+    ]
+   },
+   "name": "woven leather button, front, her right",
+   "type": "button",
+   "also": [],
+   "features": [
+    {
+     "type": "button",
+     "note": "as #12"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.591 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "button",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 2 x 2 x 1 cm",
+    "bones Hip_R_Twist_01, max 4 influences; off skin median 35.8 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 1009,
+    "centroid_cm": [
+     12,
+     84,
+     14
+    ]
+   },
+   "name": "coat back panel, her right, flared skirt",
+   "type": "jacket",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "back with flare"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee/Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.687 (measured)",
+    "ends": "hem: thick edge",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Off skin median 76 mm: flared skirt held clear of the legs, skinned not simulated.",
+   "reference_value": 2,
+   "technique": [
+    "1,009 triangles, 27 x 123 x 29 cm",
+    "bones Knee_R, Hip_R_Twist_01, Hip_R, max 4 influences; off skin median 75.65 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 1325,
+    "centroid_cm": [
+     -18,
+     83,
+     -6
+    ]
+   },
+   "name": "coat front panel, her left",
+   "type": "jacket",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "long coat front"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee/Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.827 (measured)",
+    "ends": "hem: thick edge",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,325 triangles, 25 x 119 x 23 cm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L, max 4 influences; off skin median 46.11 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 916,
+    "centroid_cm": [
+     -11,
+     83,
+     14
+    ]
+   },
+   "name": "coat back panel, her left",
+   "type": "jacket",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "back with flare"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee/Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.653 (measured)",
+    "ends": "hem thick",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "916 triangles, 25 x 123 x 25 cm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L, max 4 influences; off skin median 82.06 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     14,
+     78,
+     -12
+    ]
+   },
+   "name": "woven leather button, front, her right",
+   "type": "button",
+   "also": [],
+   "features": [
+    {
+     "type": "button",
+     "note": "as #12"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.636 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "button",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 2 x 2 x 1 cm",
+    "bones Hip_R_Twist_01, max 4 influences; off skin median 45.59 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     15,
+     65,
+     -12
+    ]
+   },
+   "name": "woven leather button, front, her right",
+   "type": "button",
+   "also": [],
+   "features": [
+    {
+     "type": "button",
+     "note": "as #12"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R (measured)",
+    "edges": "open sheet, thickness share 0.636 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "button",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 2 x 2 x 1 cm",
+    "bones Hip_R, max 4 influences; off skin median 81.53 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_C#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_C_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     17,
+     57,
+     -12
+    ]
+   },
+   "name": "woven leather button, front, her right",
+   "type": "button",
+   "also": [],
+   "features": [
+    {
+     "type": "button",
+     "note": "as #12"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R (measured)",
+    "edges": "open sheet, thickness share 0.636 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "button",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 2 x 2 x 1 cm",
+    "bones Hip_R, max 4 influences; off skin median 105.57 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,876 @@
+{
+ "visual": "HUM_F_ARM_Splint_Adamantine_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 1052,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "tooled collar ring of plates, four pieces, pair",
+   "type": "gorget",
+   "also": [
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "knot-work",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1052 triangles, 43.0 x 17.3 x 24.1 cm, off skin median 45.82 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.597, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     152,
+     -6
+    ]
+   },
+   "name": "tooled front collar plate",
+   "type": "gorget",
+   "also": [
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "knot-work",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 14.9 x 7.7 x 7.8 cm, off skin median 22.74 mm",
+    "bones Chest_M; max 1 influences; rigid",
+    "thickness share 0.123, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     150,
+     1
+    ]
+   },
+   "name": "curved shoulder strip, pair",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 29.5 x 10.2 x 17.4 cm, off skin median 4.29 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.339, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     150,
+     -4
+    ]
+   },
+   "name": "crumpled cloth at the shoulder, pair",
+   "type": "pad",
+   "also": [
+    "padding"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 24.9 x 3.7 x 3.4 cm, off skin median 15.09 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.374, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 704,
+    "centroid_cm": [
+     0,
+     149,
+     4
+    ]
+   },
+   "name": "tooled shoulder lames, four pieces, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "knot-work",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "704 triangles, 51.1 x 11.6 x 19.9 cm, off skin median 38.8 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.745, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     149,
+     -6
+    ]
+   },
+   "name": "sculpted scroll ornament at the shoulder, pair",
+   "type": "ornament",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 24.4 x 5.2 x 3.5 cm, off skin median 12.16 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.273, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Accessories_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     148,
+     -5
+    ]
+   },
+   "name": "knot-work square studs, four, pair",
+   "type": "stud",
+   "also": [
+    "knot-work"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "knot-work",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 32.3 x 9.5 x 5.6 cm, off skin median 26.55 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.392, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 314,
+    "centroid_cm": [
+     0,
+     147,
+     0
+    ]
+   },
+   "name": "curved arm straps, four pieces, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "314 triangles, 50.7 x 14.5 x 21.4 cm, off skin median 22.26 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.17, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 490,
+    "centroid_cm": [
+     0,
+     145,
+     9
+    ]
+   },
+   "name": "stacked shoulder lames, eight pieces, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "490 triangles, 60.0 x 10.6 x 6.6 cm, off skin median 30.39 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.329, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 356,
+    "centroid_cm": [
+     0,
+     145,
+     -7
+    ]
+   },
+   "name": "crumpled cloth at the chest, pair",
+   "type": "pad",
+   "also": [
+    "padding"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "356 triangles, 31.4 x 4.1 x 2.6 cm, off skin median 25.25 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.544, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 537,
+    "centroid_cm": [
+     0,
+     145,
+     -1
+    ]
+   },
+   "name": "stacked arm lames, four pieces, pair",
+   "type": "rerebrace",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "537 triangles, 61.2 x 9.5 x 8.9 cm, off skin median 34.28 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.294, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     144,
+     5
+    ]
+   },
+   "name": "mail patch on the upper arm, pair",
+   "type": "mail",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 65.9 x 15.0 x 16.8 cm, off skin median 27.12 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.196, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     143,
+     -8
+    ]
+   },
+   "name": "sculpted scroll ornament at the chest, pair",
+   "type": "ornament",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 29.5 x 5.9 x 3.5 cm, off skin median 20.61 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.375, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 1986,
+    "centroid_cm": [
+     1,
+     142,
+     2
+    ]
+   },
+   "name": "long-sleeved under-tunic, five pieces",
+   "type": "tunic",
+   "also": [
+    "gambeson"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1986 triangles, 74.7 x 41.5 x 22.9 cm, off skin median 13.57 mm",
+    "bones Chest_M, Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.164, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 444,
+    "centroid_cm": [
+     0,
+     142,
+     7
+    ]
+   },
+   "name": "mail patch with strap on the arm, four pieces, pair",
+   "type": "mail",
+   "also": [
+    "chainmail",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "444 triangles, 69.1 x 10.0 x 14.9 cm, off skin median 26.67 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.5, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 186,
+    "centroid_cm": [
+     0,
+     141,
+     0
+    ]
+   },
+   "name": "thin curved trim on the arm, pair",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "186 triangles, 64.6 x 6.0 x 7.9 cm, off skin median 32.87 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.464, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     139,
+     9
+    ]
+   },
+   "name": "strap end on the arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 50.2 x 6.6 x 5.7 cm, off skin median 13.3 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.775, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 1264,
+    "centroid_cm": [
+     0,
+     138,
+     5
+    ]
+   },
+   "name": "punched strap with buckle at the shoulder, pair",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "punched"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1264 triangles, 52.2 x 12.1 x 15.3 cm, off skin median 18.58 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.904, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 838,
+    "centroid_cm": [
+     0,
+     138,
+     7
+    ]
+   },
+   "name": "knot-tooled back plate",
+   "type": "plate",
+   "also": [
+    "backplate",
+    "knot-work"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "knot-work",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "838 triangles, 28.8 x 35.2 x 14.5 cm, off skin median 11.5 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.2, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 854,
+    "centroid_cm": [
+     0,
+     137,
+     5
+    ]
+   },
+   "name": "large double-bar buckle frame, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "854 triangles, 42.5 x 2.6 x 2.7 cm, off skin median 15.67 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.977, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 1454,
+    "centroid_cm": [
+     0,
+     135,
+     -11
+    ]
+   },
+   "name": "tooled breastplate with knot-work panel",
+   "type": "breastplate",
+   "also": [
+    "cuirass",
+    "knot-work"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "knot-work",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1454 triangles, 27.6 x 34.2 x 10.5 cm, off skin median 10.27 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.131, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Accessories_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     134,
+     2
+    ]
+   },
+   "name": "small diamond studs on the arm, four",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 58.1 x 5.7 x 4.6 cm, off skin median 21.09 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.774, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 446,
+    "centroid_cm": [
+     0,
+     132,
+     -6
+    ]
+   },
+   "name": "strap with pyramid stud, six pieces, pair",
+   "type": "strap",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "446 triangles, 28.4 x 13.5 x 16.0 cm, off skin median 14.08 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.424, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 776,
+    "centroid_cm": [
+     0,
+     130,
+     1
+    ]
+   },
+   "name": "punched strap with buckle at the back, four pieces, pair",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "punched"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "776 triangles, 27.9 x 4.0 x 7.6 cm, off skin median 18.61 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.802, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Body_Mesh",
+    "triangles": 668,
+    "centroid_cm": [
+     0,
+     129,
+     1
+    ]
+   },
+   "name": "punched strap end at the back, pair",
+   "type": "strap",
+   "also": [
+    "punched"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "668 triangles, 30.5 x 6.9 x 11.9 cm, off skin median 24.13 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.963, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

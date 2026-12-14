@@ -1,0 +1,475 @@
+{
+ "visual": "HUM_F_CLT_MiddleClass_Body_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#01",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 570,
+    "centroid_cm": [
+     0,
+     151,
+     -3
+    ]
+   },
+   "name": "shirt stand collar with deep V placket",
+   "type": "collar",
+   "also": [
+    "placket",
+    "stand collar",
+    "shirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and chest",
+    "edges": "sheet with a turned edge (0.48)",
+    "ends": null,
+    "closure": "laced V (cords separate)",
+    "modelled": null,
+    "in_normal_map": "rib texture",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "570 triangles, 22.8 x 22.7 x 22.2 cm, off skin median 6.71 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.482, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#02",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     150,
+     -5
+    ]
+   },
+   "name": "lacing cord crossing the shirt's V placket, top",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lies across the opening, rigid on the chest",
+    "edges": "flattened tube, 64 triangles",
+    "ends": "ends bend down into the placket edge (no eyelets modelled)",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "64 triangles, 6.2 x 2.1 x 2.3 cm, off skin median 7.42 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.889, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#03",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     1,
+     150,
+     -5
+    ]
+   },
+   "name": "lacing cord crossing the shirt's V placket, second",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lies across the opening, rigid on the chest",
+    "edges": "flattened tube, 64 triangles",
+    "ends": "ends bend down into the placket edge (no eyelets modelled)",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "64 triangles, 6.1 x 2.1 x 2.3 cm, off skin median 7.43 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.889, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#04",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     149,
+     -6
+    ]
+   },
+   "name": "lacing cord crossing the shirt's V placket, third",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lies across the opening, rigid on the chest",
+    "edges": "flattened tube, 64 triangles",
+    "ends": "ends bend down into the placket edge (no eyelets modelled)",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "64 triangles, 5.0 x 1.9 x 2.3 cm, off skin median 8.12 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.889, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#05",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     149,
+     -6
+    ]
+   },
+   "name": "lacing cord crossing the shirt's V placket, fourth",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lies across the opening, rigid on the chest",
+    "edges": "flattened tube, 64 triangles",
+    "ends": "ends bend down into the placket edge (no eyelets modelled)",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "64 triangles, 5.1 x 2.0 x 2.3 cm, off skin median 8.11 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.889, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#06",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     149,
+     -9
+    ]
+   },
+   "name": "long diagonal lacing cords running down the placket sides, pair",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "flattened tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 10.4 x 7.9 x 8.5 cm, off skin median 22.8 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.9, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#07",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     148,
+     -7
+    ]
+   },
+   "name": "lacing cord crossing the shirt's V placket, fifth",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lies across the opening, rigid on the chest",
+    "edges": "flattened tube, 64 triangles",
+    "ends": "ends bend down into the placket edge (no eyelets modelled)",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "64 triangles, 3.8 x 2.0 x 2.3 cm, off skin median 6.25 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.944, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#08",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     148,
+     -7
+    ]
+   },
+   "name": "lacing cord crossing the shirt's V placket, sixth",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lies across the opening, rigid on the chest",
+    "edges": "flattened tube, 64 triangles",
+    "ends": "ends bend down into the placket edge (no eyelets modelled)",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "64 triangles, 3.8 x 2.0 x 2.3 cm, off skin median 6.24 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.944, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#09",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "lacing cord crossing the shirt's V placket, bottom, short crossing at the base of the V",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lies across the opening, rigid on the chest",
+    "edges": "flattened tube, 64 triangles",
+    "ends": "ends bend down into the placket edge (no eyelets modelled)",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "64 triangles, 3.2 x 0.8 x 0.9 cm, off skin median 12.56 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.944, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#10",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 1758,
+    "centroid_cm": [
+     0,
+     134,
+     2
+    ]
+   },
+   "name": "full shirt sleeves gathered into a buttoned cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to arm bones",
+    "edges": "paper-thin sheet (0.02)",
+    "ends": null,
+    "closure": null,
+    "modelled": "volume and cuff",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1758 triangles, 119.7 x 33.8 x 16.9 cm, off skin median 7.32 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.024, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#11",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 4773,
+    "centroid_cm": [
+     0,
+     133,
+     -1
+    ]
+   },
+   "name": "sleeveless jerkin with stand collar, cap sleeves, laced front and short peplum",
+   "type": "bodice",
+   "also": [
+    "jerkin",
+    "vest",
+    "peplum",
+    "cap sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to spine and chest bones",
+    "edges": "single sheet (0.33)",
+    "ends": null,
+    "closure": "front lacing in the normal map",
+    "modelled": "collar, caps, peplum flare",
+    "in_normal_map": "lacing, seams, piping",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4773 triangles, 46.7 x 57.1 x 29.0 cm, off skin median 14.6 mm",
+    "bones Chest_M, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.332, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#12",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 158,
+    "centroid_cm": [
+     -12,
+     116,
+     -10
+    ]
+   },
+   "name": "horseshoe belt hanger with a short strap, her left hip",
+   "type": "hanger",
+   "also": [
+    "frog",
+    "hook",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hooked on the belt",
+    "edges": "open curved band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "engraving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "158 triangles, 4.8 x 5.4 x 2.7 cm, off skin median 23.9 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.881, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_MiddleClass_Body_C#13",
+   "match": {
+    "mesh": "HUM_F_CLT_MiddleClass_Body_C_Mesh",
+    "triangles": 434,
+    "centroid_cm": [
+     -4,
+     115,
+     -6
+    ]
+   },
+   "name": "belt with a long hanging pointed strap end",
+   "type": "belt",
+   "also": [
+    "strap end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist",
+    "edges": "closed band (0.56)",
+    "ends": "strap end hangs at her left front",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "434 triangles, 30.7 x 18.3 x 21.9 cm, off skin median 20.22 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.562, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

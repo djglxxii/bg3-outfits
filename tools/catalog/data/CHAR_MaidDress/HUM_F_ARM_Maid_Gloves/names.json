@@ -1,0 +1,60 @@
+{
+ "visual": "HUM_F_ARM_Maid_Gloves",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Maid_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Glove",
+    "triangles": 8852,
+    "centroid_cm": [
+     0,
+     118,
+     -3
+    ]
+   },
+   "name": "elbow-length leather gloves with a flared wrist frill, a wrist button and clawed fingertips, pair",
+   "type": "glove",
+   "also": [
+    "ruffle",
+    "cuff",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "glove",
+     "note": "elbow length, skin tight"
+    },
+    {
+     "type": "ruffle",
+     "note": "flared frill at the wrist, standing off the arm"
+    },
+    {
+     "type": "stud",
+     "note": "small button at the wrist"
+    },
+    {
+     "type": "seam",
+     "note": "seam line down the forearm"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight on hand and forearm (off skin 0.8 mm, measured)",
+    "edges": "open sheet, thickness share 0.07 (measured); top edge turned, frill single sheet",
+    "ends": "fingers end in pointed claws",
+    "closure": "none; pulls on (from the pictures)",
+    "modelled": "glove, frill, claws, wrist button",
+    "in_normal_map": "forearm seam, creases at the wrist",
+    "in_colour_only": "three dyes (measured): cloth secondary 0.43, leather 0.35, cloth primary 0.22"
+   },
+   "technique": [
+    "8,852 triangles for the pair, the densest part of the outfit",
+    "skinned to wrist, elbow twist and finger bones, max 4 influences"
+   ],
+   "notes": "The frill gives a costume read for few triangles; the claws make it a creature glove, not a maid's.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

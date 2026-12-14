@@ -1,0 +1,45 @@
+{
+  "visual": "HUM_F_Loveless_Gloves",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Loveless_Gloves#01",
+      "match": {
+        "mesh": "Gloves.BodyA",
+        "triangles": 7264,
+        "centroid_cm": [
+          0,
+          116,
+          -4
+        ]
+      },
+      "name": "long opera gloves to above the elbow, pair (item 'Loveless Sleeves')",
+      "type": "glove",
+      "also": [
+        "sleeve"
+      ],
+      "features": [
+        {
+          "type": "glove",
+          "note": "full fingers, top at z 1.44 m above the elbow"
+        }
+      ],
+      "construction": {
+        "held_by": "skin tight: off skin 2.0 mm flat (measured); weighted to fingers, wrist, elbow and shoulder twists, max 4 (measured)",
+        "edges": "open sheet, 48 boundary edges, thickness share 0.01 (measured); top edge cut straight, no band (from the pictures)",
+        "ends": null,
+        "closure": "none; pulled on",
+        "modelled": "shape only",
+        "in_normal_map": "none visible",
+        "in_colour_only": null
+      },
+      "notes": "Gloves, not detached sleeves. Top edge stays up by skinning only.",
+      "reference_value": 2,
+      "technique": [
+        "7,264 triangles for the pair, 3,632 each; most vertices on the hand (2,968 of 3,658)",
+        "offset 2 mm off the skin everywhere: a shrink-wrapped skin copy"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

@@ -1,0 +1,561 @@
+{
+ "visual": "HUM_F_ARM_Witching_Hour_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#01",
+   "match": {
+    "mesh": "Witching_Hour_Body",
+    "triangles": 1694,
+    "centroid_cm": [
+     0,
+     142,
+     5
+    ]
+   },
+   "name": "frilled lace arm bands, a narrow band with a ruffle row above and below, pair, round the upper arms",
+   "type": "armband",
+   "also": [
+    "ruffle",
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "two frill rows either side of a flat band, waves modelled"
+    },
+    {
+     "type": "lace",
+     "note": "lace pattern in the normal and colour maps, ragged lace edge in the outline"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_*_Twist_01 only (516 vertices each, measured); a closed ring round the arm (from the pictures)",
+    "edges": "single open sheet, thickness share 0.0 (measured); frill edges cut to a lace scallop",
+    "ends": null,
+    "closure": "none; a real band would be elastic and pull on over the hand",
+    "modelled": "band and both frill rows as waved geometry",
+    "in_normal_map": "lace relief, small creases",
+    "in_colour_only": "lace openwork by colour (Metal_Primary dye slot 1.0, measured)"
+   },
+   "notes": "Dye slot is Metal_Primary although it is cloth (measured), so it dyes with the metal colour.",
+   "reference_value": 3,
+   "technique": [
+    "1,694 triangles for the pair (847 each), 57 x 12 x 14 cm overall",
+    "frills 3-23 mm off the skin (p10-p90, measured)",
+    "single-sided sheet: frill waves carry the volume, lace only in the maps at 4,309 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#02",
+   "match": {
+    "mesh": "Witching_Hour_Body",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     140,
+     -11
+    ]
+   },
+   "name": "lace trim along the top edge of the bust cups, sweetheart V at centre front",
+   "type": "lace",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped lace edge in the colour map and outline; pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "sewn to the cup top edge of #05 (touches #03, #05; Chest_M, measured)",
+    "edges": "single open sheet with a raised top edge, thickness share 0.09 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "a narrow strip following the cup edge",
+    "in_normal_map": "lace pattern",
+    "in_colour_only": "scallop openwork by colour/alpha (from the pictures)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "280 triangles, 26 x 6 x 14 cm, 2-18 mm off the skin (measured)",
+    "lace as a separate thin strip over the cup edge: cheap way to finish a strapless top"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#03",
+   "match": {
+    "mesh": "Witching_Hour_Body",
+    "triangles": 226,
+    "centroid_cm": [
+     0,
+     136,
+     -16
+    ]
+   },
+   "name": "centre-front gusset between the bust cups, ivory panel with stitched seams",
+   "type": "panel",
+   "also": [
+    "corset",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "seam",
+     "note": "stitched centre and top seams in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "sits in the cleavage between the cups of #05, under the lace #02 (hangs_from #02, measured)",
+    "edges": "open sheet, thickness share 0.79 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the panel shape",
+    "in_normal_map": "seam stitching",
+    "in_colour_only": "ivory by Cloth_Secondary (0.94, measured)"
+   },
+   "notes": "A modesty filler: bridges the hollow between the cups on the tape line.",
+   "reference_value": 2,
+   "technique": [
+    "226 triangles, 10 x 7 x 3 cm, 12-32 mm off the skin (measured): bridges the cleavage rather than following it"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#04",
+   "match": {
+    "mesh": "Witching_Hour_Body",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     132,
+     -16
+    ]
+   },
+   "name": "lace ribbons down each edge of the front lacing panel, pair",
+   "type": "lace",
+   "also": [
+    "trim",
+    "corset"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "lace pattern in the normal map, wavy lace edge by colour"
+    }
+   ],
+   "construction": {
+    "held_by": "laid over the front of the corset #05 either side of the crossed laces (touches #05 only, measured)",
+    "edges": "open strip, thickness share 0.71 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat strip",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace openwork by colour (Metal_Primary dye slot, measured)"
+   },
+   "notes": "Measured off-skin 7-30 mm is from the bust; it lies on the corset surface.",
+   "reference_value": 2,
+   "technique": [
+    "272 triangles for the pair (136 each), 20 x 26 x 6 cm overall, Chest_M with Spine1/2 (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#05",
+   "match": {
+    "mesh": "Witching_Hour_Body",
+    "triangles": 3552,
+    "centroid_cm": [
+     0,
+     132,
+     -13
+    ]
+   },
+   "name": "strapless corset front with moulded ivory bust cups, crossed front lacing and boning seams",
+   "type": "corset",
+   "also": [
+    "bodice",
+    "lacing",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "crossed front laces modelled as raised cords, about 4 crosses (from the pictures)"
+    },
+    {
+     "type": "seam",
+     "note": "boning channels as stitched lines in the normal map, not modelled"
+    },
+    {
+     "type": "piping",
+     "note": "rolled top edge round the cups"
+    }
+   ],
+   "construction": {
+    "held_by": "tight round the torso, skinned to Chest_M (1,291), Spine2 (314), Spine1 (240), max 4 influences (measured)",
+    "edges": "open sheet with a rolled top edge, thickness share 0.19 (measured)",
+    "ends": null,
+    "closure": "decorative front lacing; the working opening is the back lacing of #06 (from the pictures)",
+    "modelled": "cups, body, front crossed laces, top roll",
+    "in_normal_map": "boning channels, seam stitching, leather grain",
+    "in_colour_only": "ivory cups vs red body by dye (Cloth_Primary 0.67, Secondary 0.33, measured)"
+   },
+   "notes": "Front and back are separate parts (#05, #06) meeting at the side seams.",
+   "reference_value": 3,
+   "technique": [
+    "3,552 triangles, 27 x 28 x 20 cm; median 19 mm off the skin, 4 mm at p10 (measured)",
+    "front laces are modelled and share this part; their triangle count is not split out",
+    "boning as normal-map lines at 3,677 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#06",
+   "match": {
+    "mesh": "Witching_Hour_Body",
+    "triangles": 1134,
+    "centroid_cm": [
+     0,
+     122,
+     5
+    ]
+   },
+   "name": "corset back with modelled eyelet lacing at centre back",
+   "type": "corset",
+   "also": [
+    "lacing",
+    "eyelet",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "crossed lace cords through eyelets, modelled, with a gap showing #07 behind"
+    },
+    {
+     "type": "eyelet",
+     "note": "round eyelets modelled along both edges"
+    },
+    {
+     "type": "seam",
+     "note": "boning channels as raised double lines"
+    }
+   ],
+   "construction": {
+    "held_by": "tight, Spine1 (295), Spine2 (236), Chest_M (73) (measured)",
+    "edges": "open sheet with a thickened top edge, thickness share 0.47 (measured)",
+    "ends": null,
+    "closure": "centre-back lacing: loosen and step in (from the pictures)",
+    "modelled": "panel, eyelets, laces, boning ridges",
+    "in_normal_map": "stitching",
+    "in_colour_only": "red by Cloth_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "1,134 triangles, 26 x 20 x 10 cm, 4-14 mm off the skin (measured)",
+    "low back curved V, top edge shows a visible rolled thickness"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#07",
+   "match": {
+    "mesh": "Witching_Hour_Body",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     116,
+     -3
+    ]
+   },
+   "name": "inner lining: modesty panel behind the back lacing gap and a waist facing under the skirt",
+   "type": "panel",
+   "also": [
+    "corset"
+   ],
+   "features": [
+    {
+     "type": "seam",
+     "note": "stitched top seam in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "behind the back lacing #06 and round the waist under the skirts (hangs_from #05, measured)",
+    "edges": "open sheet, thickness share 0.25 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel, drape folds at the waist",
+    "in_normal_map": "stitching",
+    "in_colour_only": "ivory at the top, red below (from the pictures)"
+   },
+   "notes": "Hidden filler; most of it sits under the skirt waist.",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 30 x 20 x 22 cm, -1 to 16 mm off the skin (measured)",
+    "fills the lacing gap so the skin never shows through"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#08",
+   "match": {
+    "mesh": "Witching_Hour_Pants",
+    "triangles": 1667,
+    "centroid_cm": [
+     1,
+     110,
+     11
+    ]
+   },
+   "name": "top skirt tier, gathered at a narrow waistband, deep modelled folds",
+   "type": "skirt",
+   "also": [
+    "ruffle",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "gathered folds as modelled waves"
+    },
+    {
+     "type": "waistband",
+     "note": "narrow raised waistband"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the corset waist, skinned to Root_M (625), Spine1 (174), hip twists (measured); not cloth-simulated (measured)",
+    "edges": "single sheet, thickness share 0.10 (measured); plain hem, no lace",
+    "ends": null,
+    "closure": "none modelled; would need a waist opening",
+    "modelled": "waistband, gathers, hem waves",
+    "in_normal_map": "small creases",
+    "in_colour_only": "red by Cloth_Primary (measured)"
+   },
+   "notes": "Outermost tier from the pictures; layer name Witching_Hour_Pants.",
+   "reference_value": 3,
+   "technique": [
+    "1,667 triangles, 62 x 23 x 27 cm; 6-119 mm off the skin (measured)",
+    "hem roughly 145 cm round, estimated from the 62 x 27 cm ellipse"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#09",
+   "match": {
+    "mesh": "Witching_Hour_Pants",
+    "triangles": 1749,
+    "centroid_cm": [
+     0,
+     109,
+     -11
+    ]
+   },
+   "name": "second skirt tier under the top tier, gathered, deeper waved hem",
+   "type": "skirt",
+   "also": [
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "deep waved hem modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waist under #08, Root_M (605), Spine1 (278) (measured); skinned, not cloth",
+    "edges": "single sheet, thickness share 0.13 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "waist band, waves",
+    "in_normal_map": "creases",
+    "in_colour_only": "red"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,749 triangles, 64 x 24 x 29 cm, 16-123 mm off the skin (measured)",
+    "hem roughly 150 cm round, estimated from size"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#10",
+   "match": {
+    "mesh": "Witching_Hour_Pants",
+    "triangles": 1850,
+    "centroid_cm": [
+     0,
+     107,
+     2
+    ]
+   },
+   "name": "briefs with a gathered frill across the seat and front, group of 2 (briefs and frill)",
+   "type": "briefs",
+   "also": [
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "two frill rows round the hips, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, Root_M (840), Spine1 (174) (measured), 2-13 mm off the skin",
+    "edges": "open sheets, thickness share 0.24 (measured)",
+    "ends": null,
+    "closure": "none; pulls on",
+    "modelled": "brief and frill",
+    "in_normal_map": "creases",
+    "in_colour_only": "red"
+   },
+   "notes": "The small bow #13 sits on its front.",
+   "reference_value": 2,
+   "technique": [
+    "1,850 triangles: 214 brief + 1,636 frill (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#11",
+   "match": {
+    "mesh": "Witching_Hour_Pants",
+    "triangles": 863,
+    "centroid_cm": [
+     -1,
+     106,
+     10
+    ]
+   },
+   "name": "petticoat, gathered underskirt with a lace border at the hem",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "lace",
+    "petticoat"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "lace border by colour/alpha, pattern in the normal map"
+    },
+    {
+     "type": "ruffle",
+     "note": "gathered folds modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waist under the red tiers, Root_M (246), hip twists (measured); skinned",
+    "edges": "single sheet, thickness share 0.15 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathers and hem",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace openwork by colour"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "863 triangles, 58 x 26 x 24 cm, 5-95 mm off the skin (measured)",
+    "lace as a colour/alpha band on a plain hem, no extra geometry"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#12",
+   "match": {
+    "mesh": "Witching_Hour_Pants",
+    "triangles": 962,
+    "centroid_cm": [
+     1,
+     104,
+     -10
+    ]
+   },
+   "name": "lowest petticoat tier with a lace hem, peeping below the skirt",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "lace",
+    "ruffle",
+    "petticoat"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "lace border by colour, normal-map pattern"
+    },
+    {
+     "type": "ruffle",
+     "note": "gathered folds modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waist, Root_M (323), Spine1 (137) (measured); skinned",
+    "edges": "single sheet, thickness share 0.14 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathers and hem",
+    "in_normal_map": "lace",
+    "in_colour_only": "lace openwork by colour"
+   },
+   "notes": "Measured height 117 cm and z from 0.01 m come from stray vertices near the floor; the tier itself is about 25 cm deep (from the pictures).",
+   "reference_value": 2,
+   "technique": [
+    "962 triangles, 58 cm wide, 13-95 mm off the skin (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Witching_Hour_Body#13",
+   "match": {
+    "mesh": "Witching_Hour_Pants",
+    "triangles": 226,
+    "centroid_cm": [
+     0,
+     102,
+     -10
+    ]
+   },
+   "name": "tiny ribbon bow on the front of the briefs waistband",
+   "type": "bow",
+   "also": [
+    "knot",
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "two loops and two tails"
+    },
+    {
+     "type": "knot",
+     "note": "wrapped centre knot, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front of the briefs #10 (touches #10 only, z 1.01-1.03 m, measured)",
+    "edges": "closed shells, thickness share 0.87 (measured); loop ends open",
+    "ends": "tails cut at an angle",
+    "closure": null,
+    "modelled": "loops, knot, tails",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": "red"
+   },
+   "notes": "Hidden under the skirt in place; its picture shows nothing.",
+   "reference_value": 2,
+   "technique": [
+    "226 triangles, 3 x 2 x 1 cm (measured) against about 500-600 for the Maid Dress sash bow",
+    "one piece: loops, wrap and tails"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

@@ -1,0 +1,861 @@
+{
+ "visual": "HUM_F_ARM_Karlach_Epilogue_Player_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 1136,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "buckled shoulder strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1136 triangles, 25.1 x 11.7 x 20.7 cm, off skin median 13.2 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 3 influences",
+    "thickness share 0.839, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_innershirt_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     12,
+     151,
+     3
+    ]
+   },
+   "name": "undershirt shoulder, her right",
+   "type": "shirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 14.8 x 9.0 x 17.3 cm, off skin median 5.87 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.406, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_innershirt_Mesh",
+    "triangles": 916,
+    "centroid_cm": [
+     -11,
+     151,
+     3
+    ]
+   },
+   "name": "undershirt shoulder, second",
+   "type": "shirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "916 triangles, 16.5 x 11.1 x 17.4 cm, off skin median 4.52 mm",
+    "bones Scapula_L, Chest_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.526, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_innershirt_Mesh",
+    "triangles": 2377,
+    "centroid_cm": [
+     0,
+     145,
+     3
+    ]
+   },
+   "name": "undershirt with sleeves",
+   "type": "shirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2377 triangles, 53.4 x 26.4 x 19.9 cm, off skin median 5.15 mm",
+    "bones Chest_M, Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.15, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 930,
+    "centroid_cm": [
+     2,
+     137,
+     -16
+    ]
+   },
+   "name": "bust plate, pair",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "930 triangles, 18.5 x 11.9 x 8.4 cm, off skin median 14.67 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.9, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 1466,
+    "centroid_cm": [
+     -1,
+     137,
+     -7
+    ]
+   },
+   "name": "pointed leather spikes, cluster 1",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1466 triangles, 32.6 x 23.3 x 32.4 cm, off skin median 16.47 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.821, closed, 7 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 856,
+    "centroid_cm": [
+     -4,
+     135,
+     -3
+    ]
+   },
+   "name": "pointed leather spikes, cluster 2",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "856 triangles, 33.7 x 41.9 x 30.1 cm, off skin median 16.42 mm",
+    "bones Chest_M, Root_M, Spine2_M; max 3 influences",
+    "thickness share 0.841, closed, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 1080,
+    "centroid_cm": [
+     4,
+     135,
+     -8
+    ]
+   },
+   "name": "pointed leather spikes, cluster 3",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1080 triangles, 32.9 x 21.6 x 27.6 cm, off skin median 15.16 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.829, closed, 8 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Attachments_Mesh",
+    "triangles": 2048,
+    "centroid_cm": [
+     2,
+     133,
+     3
+    ]
+   },
+   "name": "pointed leather spikes, cluster 4",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2048 triangles, 21.0 x 33.5 x 27.8 cm, off skin median 9.74 mm",
+    "bones Chest_M, Spine1_M; max 4 influences",
+    "thickness share 0.965, closed, 5 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 558,
+    "centroid_cm": [
+     -1,
+     132,
+     -3
+    ]
+   },
+   "name": "strap at the chest, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "558 triangles, 28.0 x 11.3 x 4.4 cm, off skin median 12.19 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.887, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 1418,
+    "centroid_cm": [
+     0,
+     131,
+     -15
+    ]
+   },
+   "name": "chain at the chest, pair",
+   "type": "chain",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1418 triangles, 14.2 x 7.3 x 1.9 cm, off skin median 14.45 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.978, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 1163,
+    "centroid_cm": [
+     4,
+     131,
+     -11
+    ]
+   },
+   "name": "dagged plate at the chest",
+   "type": "plate",
+   "also": [
+    "dagged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1163 triangles, 26.9 x 20.8 x 14.4 cm, off skin median 10.79 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.901, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     0,
+     131,
+     7
+    ]
+   },
+   "name": "pointed leather spikes, cluster 5",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 26.2 x 14.0 x 12.1 cm, off skin median 14.24 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.823, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 628,
+    "centroid_cm": [
+     3,
+     129,
+     -7
+    ]
+   },
+   "name": "pointed leather spikes, cluster 6",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "628 triangles, 36.9 x 49.7 x 12.0 cm, off skin median 21.76 mm",
+    "bones Chest_M, Hip_R_Twist_01, Spine2_M; max 3 influences",
+    "thickness share 0.875, closed, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 2808,
+    "centroid_cm": [
+     1,
+     124,
+     -3
+    ]
+   },
+   "name": "corset top",
+   "type": "corset",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2808 triangles, 28.0 x 39.1 x 27.8 cm, off skin median 8.18 mm",
+    "bones Spine1_M, Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.468, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 2107,
+    "centroid_cm": [
+     -2,
+     124,
+     -12
+    ]
+   },
+   "name": "pointed leather spikes, cluster 7",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2107 triangles, 18.7 x 18.1 x 13.8 cm, off skin median 9.95 mm",
+    "bones Spine2_M, Chest_M; max 4 influences",
+    "thickness share 0.959, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Attachments_Mesh",
+    "triangles": 3190,
+    "centroid_cm": [
+     -3,
+     120,
+     -6
+    ]
+   },
+   "name": "pointed leather spikes, cluster 8",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3190 triangles, 21.3 x 39.8 x 29.3 cm, off skin median 18.15 mm",
+    "bones Spine1_M, Chest_M, Root_M; max 4 influences",
+    "thickness share 0.916, closed, 9 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Attachments_Mesh",
+    "triangles": 1792,
+    "centroid_cm": [
+     -3,
+     115,
+     -9
+    ]
+   },
+   "name": "pointed leather spikes, cluster 9",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1792 triangles, 39.2 x 50.6 x 15.3 cm, off skin median 16.54 mm",
+    "bones Spine1_M, Chest_M, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.901, closed, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 616,
+    "centroid_cm": [
+     4,
+     114,
+     -3
+    ]
+   },
+   "name": "pointed leather spikes, cluster 10",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "616 triangles, 37.0 x 25.2 x 19.2 cm, off skin median 16.74 mm",
+    "bones Root_M, Spine1_M, Chest_M; max 4 influences",
+    "thickness share 0.975, closed, 7 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Belt_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     3,
+     110,
+     -6
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 32.9 x 25.9 x 23.1 cm, off skin median 23.14 mm",
+    "bones Spine1_M, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.694, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 626,
+    "centroid_cm": [
+     0,
+     109,
+     -1
+    ]
+   },
+   "name": "pointed leather spikes, cluster 11",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "626 triangles, 38.5 x 10.3 x 14.9 cm, off skin median 20.29 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.954, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     -4,
+     109,
+     -4
+    ]
+   },
+   "name": "short trousers, pair",
+   "type": "shorts",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 37.0 x 20.7 x 21.4 cm, off skin median 13.98 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.874, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 1006,
+    "centroid_cm": [
+     0,
+     101,
+     3
+    ]
+   },
+   "name": "pointed leather spikes, cluster 12",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1006 triangles, 42.3 x 29.4 x 18.7 cm, off skin median 23.3 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.931, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 724,
+    "centroid_cm": [
+     2,
+     97,
+     1
+    ]
+   },
+   "name": "pointed leather spikes, cluster 13",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "724 triangles, 42.7 x 29.2 x 14.9 cm, off skin median 19.96 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.916, closed, mirrored pair, 5 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Karlach_Epilogue_Player_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Karlach_Epilogue_Player_Body_Mesh",
+    "triangles": 1196,
+    "centroid_cm": [
+     -2,
+     97,
+     0
+    ]
+   },
+   "name": "pointed leather spikes, cluster 14",
+   "type": "spike",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1196 triangles, 41.8 x 32.0 x 17.7 cm, off skin median 16.89 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.906, closed, mirrored pair, 9 repeats"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Cloth_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 784,
+    "centroid_cm": [
+     0,
+     41,
+     6
+    ]
+   },
+   "name": "rolled boot top",
+   "type": "cuff",
+   "also": [
+    "boot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "crinkle",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "784 triangles, 32.6 x 12.3 x 14.5 cm, off skin median 4.5 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.15, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 1104,
+    "centroid_cm": [
+     0,
+     37,
+     6
+    ]
+   },
+   "name": "pointed quilted knee flap with a pyramid stud",
+   "type": "flap",
+   "also": [
+    "knee",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1104 triangles, 35.1 x 17.0 x 17.3 cm, off skin median 14.87 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.52, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 1084,
+    "centroid_cm": [
+     0,
+     26,
+     6
+    ]
+   },
+   "name": "quilted side panel with pointed toggles",
+   "type": "panel",
+   "also": [
+    "toggle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1084 triangles, 32.9 x 20.3 x 12.5 cm, off skin median 14.15 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.821, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     25,
+     1
+    ]
+   },
+   "name": "double-pointed arrow strap",
+   "type": "strap",
+   "also": [
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 27.6 x 1.6 x 2.2 cm, off skin median 8.99 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.959, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     22,
+     1
+    ]
+   },
+   "name": "double-pointed arrow strap, second",
+   "type": "strap",
+   "also": [
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 27.4 x 1.5 x 2.4 cm, off skin median 9.85 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.838, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     19,
+     1
+    ]
+   },
+   "name": "double-pointed arrow strap, third",
+   "type": "strap",
+   "also": [
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 27.5 x 1.5 x 2.4 cm, off skin median 13.33 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.811, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 2390,
+    "centroid_cm": [
+     0,
+     18,
+     6
+    ]
+   },
+   "name": "quilted boot shaft",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2390 triangles, 31.9 x 33.1 x 14.8 cm, off skin median 12.18 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.907, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 882,
+    "centroid_cm": [
+     0,
+     8,
+     1
+    ]
+   },
+   "name": "creased shoe",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "882 triangles, 31.9 x 24.7 x 29.5 cm, off skin median 12.99 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 3 influences",
+    "thickness share 0.096, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     8,
+     -4
+    ]
+   },
+   "name": "double-pointed arrow strap over the foot",
+   "type": "strap",
+   "also": [
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 25.0 x 1.4 x 1.6 cm, off skin median 20.66 mm",
+    "bones Ankle_L, Ankle_R; max 3 influences",
+    "thickness share 0.662, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_D#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_D_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     7,
+     -6
+    ]
+   },
+   "name": "double-pointed arrow strap over the foot, second",
+   "type": "strap",
+   "also": [
+    "arrow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 25.2 x 1.4 x 1.6 cm, off skin median 23.34 mm",
+    "bones Ankle_L, Ankle_R; max 3 influences",
+    "thickness share 0.662, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

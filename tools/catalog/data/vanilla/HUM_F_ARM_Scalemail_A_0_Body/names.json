@@ -1,0 +1,793 @@
+{
+ "visual": "HUM_F_ARM_Scalemail_A_0_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 1126,
+    "centroid_cm": [
+     0,
+     154,
+     0
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1126 triangles, 20.5 x 11.2 x 15.2 cm, off skin median 11.72 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.8, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 1284,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "shoulder pieces at the neck, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1284 triangles, 35.9 x 14.6 x 22.9 cm, off skin median 30.1 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.676, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 1014,
+    "centroid_cm": [
+     0,
+     151,
+     3
+    ]
+   },
+   "name": "high collar plate",
+   "type": "gorget",
+   "also": [
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1014 triangles, 38.8 x 18.2 x 23.9 cm, off skin median 22.3 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.597, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     -2,
+     149,
+     -8
+    ]
+   },
+   "name": "small fitting at the chest, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 4.3 x 2.7 x 2.6 cm, off skin median 22.59 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.95, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 730,
+    "centroid_cm": [
+     2,
+     149,
+     -8
+    ]
+   },
+   "name": "buckle at the chest",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "730 triangles, 7.7 x 4.6 x 4.2 cm, off skin median 22.84 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.895, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 587,
+    "centroid_cm": [
+     0,
+     147,
+     -9
+    ]
+   },
+   "name": "clasp at the chest",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "587 triangles, 13.7 x 8.2 x 9.6 cm, off skin median 14.35 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.688, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Sleeves_Mesh",
+    "triangles": 580,
+    "centroid_cm": [
+     0,
+     143,
+     3
+    ]
+   },
+   "name": "short upper sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "580 triangles, 62.3 x 19.7 x 19.7 cm, off skin median 2.65 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.049, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 1396,
+    "centroid_cm": [
+     0,
+     139,
+     -4
+    ]
+   },
+   "name": "scale cuirass",
+   "type": "breastplate",
+   "also": [
+    "scale",
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1396 triangles, 33.9 x 37.9 x 29.4 cm, off skin median 11.64 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.196, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 1819,
+    "centroid_cm": [
+     0,
+     138,
+     11
+    ]
+   },
+   "name": "scale back panel",
+   "type": "plate",
+   "also": [
+    "scale",
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1819 triangles, 9.6 x 29.5 x 9.2 cm, off skin median 25.62 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.171, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 258,
+    "centroid_cm": [
+     0,
+     135,
+     -12
+    ]
+   },
+   "name": "strap across the chest, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "258 triangles, 27.5 x 29.8 x 10.8 cm, off skin median 8.9 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.47, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Sleeves_Mesh",
+    "triangles": 1266,
+    "centroid_cm": [
+     0,
+     128,
+     2
+    ]
+   },
+   "name": "long sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1266 triangles, 124.0 x 24.1 x 15.5 cm, off skin median 5.37 mm",
+    "bones Wrist_R, Wrist_L, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.105, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     4,
+     120,
+     8
+    ]
+   },
+   "name": "small belt fitting, 1",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 3.5 x 2.7 x 1.3 cm, off skin median 33.88 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.941, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     -5,
+     120,
+     8
+    ]
+   },
+   "name": "small belt fitting, 2",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 3.2 x 2.8 x 1.6 cm, off skin median 32.76 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.985, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     11,
+     120,
+     4
+    ]
+   },
+   "name": "small belt fitting, 3",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 2.6 x 2.8 x 2.1 cm, off skin median 24.12 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.963, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     120,
+     -5
+    ]
+   },
+   "name": "thin strap at the waist, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 26.6 x 3.0 x 3.1 cm, off skin median 12.09 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.985, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 644,
+    "centroid_cm": [
+     0,
+     120,
+     -1
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "644 triangles, 27.9 x 9.8 x 23.7 cm, off skin median 15.5 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.314, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     -9,
+     119,
+     -11
+    ]
+   },
+   "name": "small belt fitting, 4",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 2.5 x 3.0 x 2.0 cm, off skin median 21.48 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.985, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     -2,
+     119,
+     -13
+    ]
+   },
+   "name": "small belt fitting, 5",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 3.4 x 2.9 x 0.7 cm, off skin median 17.96 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.985, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     5,
+     118,
+     -13
+    ]
+   },
+   "name": "small belt fitting, 6",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 3.4 x 3.4 x 2.0 cm, off skin median 21.63 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.754, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 1232,
+    "centroid_cm": [
+     0,
+     118,
+     -4
+    ]
+   },
+   "name": "waist plate",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1232 triangles, 27.4 x 28.2 x 23.3 cm, off skin median 22.47 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.635, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     0,
+     104,
+     -9
+    ]
+   },
+   "name": "hip plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles, 40.1 x 31.7 x 14.3 cm, off skin median 17.12 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.095, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 362,
+    "centroid_cm": [
+     0,
+     103,
+     7
+    ]
+   },
+   "name": "scaled skirt",
+   "type": "skirt",
+   "also": [
+    "scale"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "362 triangles, 42.6 x 42.3 x 17.3 cm, off skin median 19.36 mm",
+    "bones Root_M, Hip_L_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_0_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_0_Body_Mesh",
+    "triangles": 374,
+    "centroid_cm": [
+     0,
+     100,
+     -14
+    ]
+   },
+   "name": "front tab",
+   "type": "tab",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "374 triangles, 16.2 x 34.1 x 4.9 cm, off skin median 66.12 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.789, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

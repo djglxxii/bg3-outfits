@@ -1,0 +1,39 @@
+{
+ "visual": "HUM_F_CLT_Headwear_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_B_Mesh",
+    "triangles": 2092,
+    "centroid_cm": [
+     0,
+     180,
+     2
+    ]
+   },
+   "name": "commoner hat",
+   "type": "hat",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2092 triangles, 19.5 x 14.0 x 23.7 cm, off skin median 246.08 mm",
+    "bones ; max None influences",
+    "thickness share 0.08, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

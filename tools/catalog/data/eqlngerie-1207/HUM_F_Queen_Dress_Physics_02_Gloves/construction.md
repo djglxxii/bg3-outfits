@@ -1,0 +1,1 @@
+Two pieces (measured): plain arm band on each upper arm (#01, 384 triangles each, Shoulder twist bones), and a three-turn coil bracelet on each wrist (#02, 1,404 each, Elbow_Twist and Wrist). No closures: both slide on.

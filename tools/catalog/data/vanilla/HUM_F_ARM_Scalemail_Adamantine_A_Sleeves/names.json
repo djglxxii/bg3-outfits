@@ -1,0 +1,241 @@
+{
+ "visual": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves_Mesh",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     150,
+     6
+    ]
+   },
+   "name": "strap on the upper arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "528 triangles, 56.0 x 6.5 x 5.4 cm, off skin median 50.12 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.746, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     146,
+     1
+    ]
+   },
+   "name": "thin band on the upper arm, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 56.8 x 3.0 x 2.6 cm, off skin median 32.28 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.643, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     146,
+     9
+    ]
+   },
+   "name": "thin band, second, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 55.5 x 2.9 x 2.1 cm, off skin median 32.33 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.619, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves_Mesh",
+    "triangles": 1224,
+    "centroid_cm": [
+     0,
+     143,
+     5
+    ]
+   },
+   "name": "upper arm plate, pair",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1224 triangles, 78.6 x 17.4 x 13.4 cm, off skin median 27.6 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R; max 4 influences",
+    "thickness share 0.351, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves_Mesh",
+    "triangles": 860,
+    "centroid_cm": [
+     0,
+     140,
+     4
+    ]
+   },
+   "name": "upper arm plate, lower, pair",
+   "type": "rerebrace",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "860 triangles, 71.1 x 16.4 x 12.8 cm, off skin median 10.71 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R; max 3 influences",
+    "thickness share 0.552, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves_Mesh",
+    "triangles": 814,
+    "centroid_cm": [
+     0,
+     138,
+     4
+    ]
+   },
+   "name": "upper sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "814 triangles, 82.7 x 24.8 x 18.3 cm, off skin median 8.25 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_L; max 4 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Sleeves_Mesh",
+    "triangles": 1278,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1278 triangles, 125.3 x 16.8 x 14.6 cm, off skin median 3.42 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.128, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

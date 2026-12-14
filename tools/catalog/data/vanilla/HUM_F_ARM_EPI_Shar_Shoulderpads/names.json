@@ -1,0 +1,877 @@
+{
+ "visual": "HUM_F_ARM_EPI_Shar_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     155,
+     4
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 1",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 29.2 x 1.1 x 3.1 cm, off skin median 25.3 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     -3,
+     155,
+     3
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 2",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "744 triangles, 30.0 x 1.6 x 2.9 cm, off skin median 26.91 mm",
+    "bones Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.452, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     -1,
+     155,
+     6
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 3",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 23.2 x 2.6 x 3.9 cm, off skin median 13.89 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.157, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     155,
+     3
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 4",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 36.0 x 2.8 x 4.0 cm, off skin median 30.95 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.833, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     155,
+     4
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 5",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 36.8 x 3.5 x 4.1 cm, off skin median 30.29 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.233, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     155,
+     5
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 6",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 27.6 x 2.0 x 2.4 cm, off skin median 19.24 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     -3,
+     155,
+     1
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 7",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 31.3 x 2.0 x 3.2 cm, off skin median 25.78 mm",
+    "bones Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.473, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1736,
+    "centroid_cm": [
+     -1,
+     154,
+     3
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 8",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1736 triangles, 27.6 x 5.1 x 12.2 cm, off skin median 15.08 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.082, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1200,
+    "centroid_cm": [
+     0,
+     154,
+     4
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 9",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1200 triangles, 38.9 x 4.1 x 3.4 cm, off skin median 23.89 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.415, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 956,
+    "centroid_cm": [
+     -2,
+     153,
+     1
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 10",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "956 triangles, 37.3 x 3.6 x 4.8 cm, off skin median 18.58 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.464, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1276,
+    "centroid_cm": [
+     -1,
+     153,
+     2
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 11",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1276 triangles, 38.2 x 5.5 x 8.0 cm, off skin median 20.1 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.479, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     153,
+     7
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 12",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 33.5 x 3.2 x 2.2 cm, off skin median 14.65 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#13",
+   "match": {
+    "mesh": "HUM_F_ARM_EPI_Robe_Shar_Body_A_Mesh2",
+    "triangles": 248,
+    "centroid_cm": [
+     -11,
+     152,
+     8
+    ]
+   },
+   "name": "small fitting at the shoulder",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "248 triangles, 1.8 x 3.0 x 3.4 cm, off skin median 6.59 mm",
+    "bones Scapula_L; max 3 influences",
+    "thickness share 0.892, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     152,
+     5
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 14",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "960 triangles, 42.6 x 3.9 x 7.5 cm, off skin median 17.54 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.0, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     -14,
+     151,
+     8
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 15",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 5.4 x 3.5 x 3.7 cm, off skin median 10.13 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     14,
+     151,
+     8
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 16",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 5.2 x 3.5 x 3.3 cm, off skin median 9.51 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.154, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     -2,
+     151,
+     -2
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 17",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 33.4 x 5.2 x 4.6 cm, off skin median 10.12 mm",
+    "bones Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.108, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     -7,
+     150,
+     1
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 18",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 42.5 x 2.9 x 3.3 cm, off skin median 11.52 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.19, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#19",
+   "match": {
+    "mesh": "HUM_F_ARM_EPI_Robe_Shar_Body_A_Mesh2",
+    "triangles": 1218,
+    "centroid_cm": [
+     2,
+     150,
+     10
+    ]
+   },
+   "name": "shoulder plate, her right",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1218 triangles, 23.0 x 9.9 x 8.4 cm, off skin median 9.87 mm",
+    "bones Scapula_R, Chest_M, Scapula_L; max 3 influences",
+    "thickness share 0.854, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1336,
+    "centroid_cm": [
+     -5,
+     150,
+     6
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 20",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1336 triangles, 47.1 x 3.5 x 4.3 cm, off skin median 17.74 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.104, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     -5,
+     149,
+     3
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 21",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 45.7 x 3.3 x 2.8 cm, off skin median 13.48 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.331, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     1,
+     149,
+     -2
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 22",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 39.6 x 5.2 x 4.4 cm, off skin median 6.12 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.225, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     -1,
+     148,
+     9
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 23",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 39.8 x 5.2 x 3.2 cm, off skin median 10.29 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.173, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1756,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 24",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1756 triangles, 52.2 x 7.2 x 12.5 cm, off skin median 9.9 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.047, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_EPI_Shar_Shoulderpads#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     147,
+     7
+    ]
+   },
+   "name": "thin band over the shoulder or arm, 25",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 50.3 x 4.5 x 4.1 cm, off skin median 13.41 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,469 @@
+{
+ "visual": "HUM_F_ARM_DrowLeather_A_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 860,
+    "centroid_cm": [
+     20,
+     152,
+     4
+    ]
+   },
+   "name": "curved tooled shoulder plate, top, her right",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "shoulder guard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "860 triangles, 9.9 x 14.5 x 20.6 cm, off skin median 52.46 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.766, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     18,
+     150,
+     3
+    ]
+   },
+   "name": "curved tooled shoulder plate, second, her right",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "shoulder guard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1090 triangles, 22.8 x 14.8 x 21.6 cm, off skin median 42.23 mm",
+    "bones Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.653, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#03",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 748,
+    "centroid_cm": [
+     26,
+     148,
+     4
+    ]
+   },
+   "name": "pointed tooled pauldron lame with pointed hem, her right",
+   "type": "pauldron",
+   "also": [
+    "lame",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "748 triangles, 14.2 x 11.0 x 16.0 cm, off skin median 45.86 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.723, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#04",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 944,
+    "centroid_cm": [
+     21,
+     148,
+     4
+    ]
+   },
+   "name": "curved tooled shoulder plate, back, her right",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "shoulder guard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "944 triangles, 18.3 x 14.7 x 17.3 cm, off skin median 28.94 mm",
+    "bones Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.821, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#05",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     28,
+     146,
+     5
+    ]
+   },
+   "name": "plain shield-shaped plate under the pauldron, her right",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 10.4 x 7.8 x 10.7 cm, off skin median 31.84 mm",
+    "bones Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.856, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#06",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 794,
+    "centroid_cm": [
+     -26,
+     145,
+     6
+    ]
+   },
+   "name": "flared feather-tooled pauldron plate, her left",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "794 triangles, 14.3 x 18.5 x 15.3 cm, off skin median 24.51 mm",
+    "bones Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.799, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#07",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     24,
+     145,
+     4
+    ]
+   },
+   "name": "pointed tooled pauldron lame with rivets, her right",
+   "type": "pauldron",
+   "also": [
+    "lame",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "720 triangles, 25.9 x 17.3 x 16.5 cm, off skin median 20.15 mm",
+    "bones Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.423, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#08",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 604,
+    "centroid_cm": [
+     -29,
+     142,
+     5
+    ]
+   },
+   "name": "flared feather-tooled pauldron plate, outer, her left",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "604 triangles, 17.7 x 17.5 x 15.2 cm, off skin median 28.92 mm",
+    "bones Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.701, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#09",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 68,
+    "centroid_cm": [
+     23,
+     138,
+     3
+    ]
+   },
+   "name": "hanging leather strip, her right",
+   "type": "strap",
+   "also": [
+    "tail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "68 triangles, 5.7 x 6.8 x 13.2 cm, off skin median 20.4 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#10",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     -29,
+     137,
+     4
+    ]
+   },
+   "name": "leather arm cuff with pointed hem, her left",
+   "type": "cuff",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 16.6 x 16.0 x 12.5 cm, off skin median 13.87 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.776, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#11",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 441,
+    "centroid_cm": [
+     22,
+     136,
+     3
+    ]
+   },
+   "name": "blade-shaped spiked strap, her right",
+   "type": "strap",
+   "also": [
+    "spike",
+    "blade"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "441 triangles, 5.4 x 6.3 x 14.0 cm, off skin median 25.95 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.7, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#12",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 441,
+    "centroid_cm": [
+     -24,
+     135,
+     2
+    ]
+   },
+   "name": "blade-shaped spiked strap, her left",
+   "type": "strap",
+   "also": [
+    "spike",
+    "blade"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "441 triangles, 4.0 x 5.2 x 13.2 cm, off skin median 25.91 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.771, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Shoulderpads#13",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Shoulderpads_Mesh",
+    "triangles": 441,
+    "centroid_cm": [
+     -27,
+     133,
+     2
+    ]
+   },
+   "name": "blade-shaped spiked strap, her left, second",
+   "type": "strap",
+   "also": [
+    "spike",
+    "blade"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "441 triangles, 3.8 x 5.1 x 12.9 cm, off skin median 23.5 mm",
+    "bones Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.749, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

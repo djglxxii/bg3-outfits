@@ -1,0 +1,177 @@
+{
+ "visual": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear_Mesh",
+    "triangles": 626,
+    "centroid_cm": [
+     0,
+     38,
+     9
+    ]
+   },
+   "name": "knee piece",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "626 triangles, 33.4 x 17.8 x 15.0 cm, off skin median 9.72 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.29, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     0,
+     32,
+     6
+    ]
+   },
+   "name": "boot shaft, upper",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 35.7 x 27.9 x 15.2 cm, off skin median 15.52 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.073, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear_Mesh",
+    "triangles": 1428,
+    "centroid_cm": [
+     0,
+     17,
+     5
+    ]
+   },
+   "name": "boot shaft, lower",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1428 triangles, 29.5 x 30.4 x 13.7 cm, off skin median 10.5 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.191, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear_Mesh",
+    "triangles": 1104,
+    "centroid_cm": [
+     0,
+     4,
+     -1
+    ]
+   },
+   "name": "shoe or foot, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1104 triangles, 30.4 x 10.6 x 22.7 cm, off skin median 3.97 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 3 influences",
+    "thickness share 0.141, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Footwear_Mesh",
+    "triangles": 356,
+    "centroid_cm": [
+     0,
+     0,
+     -4
+    ]
+   },
+   "name": "sole",
+   "type": "sole",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "356 triangles, 30.5 x 1.3 x 26.1 cm, off skin median 8.57 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 2 influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

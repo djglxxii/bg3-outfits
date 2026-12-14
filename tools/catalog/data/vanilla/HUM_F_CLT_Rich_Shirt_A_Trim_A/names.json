@@ -1,0 +1,56 @@
+{
+ "visual": "HUM_F_CLT_Rich_Shirt_A_Trim_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_Shirt_A_Trim_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Shirt_A_Trim_A_Mesh",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     138,
+     -5
+    ]
+   },
+   "name": "wide collar with long front bands, overlay trim A",
+   "type": "trim",
+   "also": [
+    "collar",
+    "lapel"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "wide collar with long front bands, overlay trim A"
+    },
+    {
+     "type": "collar",
+     "note": "wide flat collar"
+    },
+    {
+     "type": "lapel",
+     "note": "long front bands"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Scapulas, Spine1_M",
+    "edges": "closed shell, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": "open front",
+    "modelled": "closed double shell (1.0)",
+    "in_normal_map": "damask, beaded edge",
+    "in_colour_only": null
+   },
+   "notes": "Separate overlay mesh on its own material.",
+   "reference_value": 3,
+   "technique": [
+    "932 triangles, 39.9 x 54.2 x 30.4 cm",
+    "skinned, bones Chest_M (184), Scapula_R (78), Scapula_L (78), max 4 influences",
+    "off the skin median 16.45 mm"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

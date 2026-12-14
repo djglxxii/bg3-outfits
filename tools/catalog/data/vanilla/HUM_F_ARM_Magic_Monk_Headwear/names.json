@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Magic_Monk_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Headwear_Mesh",
+    "triangles": 2849,
+    "centroid_cm": [
+     0,
+     166,
+     0
+    ]
+   },
+   "name": "hood",
+   "type": "hood",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2849 triangles, 22.0 x 39.8 x 22.5 cm, off skin median 109.54 mm",
+    "bones Head_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.124, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

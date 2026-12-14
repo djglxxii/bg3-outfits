@@ -1,0 +1,411 @@
+{
+ "visual": "HUM_F_Loveless_Body_v2_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#01",
+   "match": {
+    "mesh": "Body.A.Dress.Queen.Ribbons",
+    "triangles": 100,
+    "centroid_cm": [
+     -3,
+     119,
+     8
+    ]
+   },
+   "name": "bow wing, her left, short angled flap above the knot at the back waist",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "upper short wing of the back bow"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03 against the back waist; skinned Spine1_M/Spine2_M (measured)",
+    "edges": "open sheet, 16 boundary edges, thickness share 0.74 (measured): two sides with a thin rolled edge (from the pictures)",
+    "ends": "cut square, tucked into the knot",
+    "closure": null,
+    "modelled": "flat angled flap",
+    "in_normal_map": "light fabric grain",
+    "in_colour_only": null
+   },
+   "notes": "Small upper flap; the main loops are #04/#05. Same construction as HUM_F_Loveless_Body_Princess#01.",
+   "reference_value": 2,
+   "technique": [
+    "100 triangles, 6 x 6 x 6 cm",
+    "Spine1_M 50 / Spine2_M 8 vertices, max 4 influences",
+    "off skin median 39 mm"
+   ],
+   "assembly": {
+    "id": "loveless-back-bow",
+    "what": "big ribbon bow at the back waist: 2 wings, knot wrap, 2 loops, 2 long tails; 2,269 triangles drawn, 1,360-triangle physics proxy",
+    "role": "upper wing, left"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#02",
+   "match": {
+    "mesh": "Body.A.Dress.Queen.Ribbons",
+    "triangles": 101,
+    "centroid_cm": [
+     3,
+     119,
+     8
+    ]
+   },
+   "name": "bow wing, her right, short angled flap above the knot at the back waist",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "upper short wing of the back bow"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03 against the back waist; skinned Spine1_M/Spine2_M (measured)",
+    "edges": "open sheet, 17 boundary edges, thickness share 0.66 (measured)",
+    "ends": "cut square, tucked into the knot",
+    "closure": null,
+    "modelled": "flat angled flap",
+    "in_normal_map": "light fabric grain",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #01. Same construction as HUM_F_Loveless_Body_Princess#02.",
+   "reference_value": 1,
+   "technique": [
+    "101 triangles, 6 x 7 x 6 cm",
+    "mirror of #01"
+   ],
+   "assembly": {
+    "id": "loveless-back-bow",
+    "what": "big ribbon bow at the back waist: 2 wings, knot wrap, 2 loops, 2 long tails; 2,269 triangles drawn, 1,360-triangle physics proxy",
+    "role": "upper wing, right"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#03",
+   "match": {
+    "mesh": "Body.A.Dress.Queen.Ribbons",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     119,
+     11
+    ]
+   },
+   "name": "bow knot wrap, centre back waist",
+   "type": "knot",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "short closed band wrapped round the gathered ribbon, stands in for the knot"
+    }
+   ],
+   "construction": {
+    "held_by": "centre back on Spine1_M only (measured), 54 mm off the skin",
+    "edges": "closed shell, 0 boundary edges, thickness share 0.30 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "a closed rounded band, octagonal in section",
+    "in_normal_map": "small creases",
+    "in_colour_only": null
+   },
+   "notes": "The whole bow hangs from this wrap. Same construction as HUM_F_Loveless_Body_Princess#03.",
+   "reference_value": 3,
+   "technique": [
+    "188 triangles, 4 x 4 x 4 cm",
+    "a closed band covers where wings, loops and tails meet, so their cut ends never show"
+   ],
+   "assembly": {
+    "id": "loveless-back-bow",
+    "what": "big ribbon bow at the back waist: 2 wings, knot wrap, 2 loops, 2 long tails; 2,269 triangles drawn, 1,360-triangle physics proxy",
+    "role": "knot"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#04",
+   "match": {
+    "mesh": "Body.A.Dress.Queen.Ribbons",
+    "triangles": 252,
+    "centroid_cm": [
+     -5,
+     114,
+     14
+    ]
+   },
+   "name": "bow loop, her left, folded ribbon loop below the knot",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "folded loop with a centre crease"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03; Root_M 87, Spine1_M 46 vertices (measured)",
+    "edges": "open sheet, 14 boundary edges, thickness share 0.53 (measured): folded so both faces show, rolled edge (from the pictures)",
+    "ends": "tucked into the knot",
+    "closure": null,
+    "modelled": "loop with its centre fold",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_Loveless_Body_Princess#04.",
+   "reference_value": 2,
+   "technique": [
+    "252 triangles, 10 x 13 x 9 cm",
+    "off skin median 61 mm: stands proud of the skirt"
+   ],
+   "assembly": {
+    "id": "loveless-back-bow",
+    "what": "big ribbon bow at the back waist: 2 wings, knot wrap, 2 loops, 2 long tails; 2,269 triangles drawn, 1,360-triangle physics proxy",
+    "role": "loop, left"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#05",
+   "match": {
+    "mesh": "Body.A.Dress.Queen.Ribbons",
+    "triangles": 268,
+    "centroid_cm": [
+     5,
+     114,
+     13
+    ]
+   },
+   "name": "bow loop, her right, folded ribbon loop below the knot",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "folded loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03; Root_M 89, Spine1_M 52 vertices (measured)",
+    "edges": "open sheet, 14 boundary edges, thickness share 0.65 (measured)",
+    "ends": "tucked into the knot",
+    "closure": null,
+    "modelled": "loop with its fold and rolled edge",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #04. Same construction as HUM_F_Loveless_Body_Princess#05.",
+   "reference_value": 1,
+   "technique": [
+    "268 triangles, 10 x 12 x 8 cm",
+    "mirror of #04"
+   ],
+   "assembly": {
+    "id": "loveless-back-bow",
+    "what": "big ribbon bow at the back waist: 2 wings, knot wrap, 2 loops, 2 long tails; 2,269 triangles drawn, 1,360-triangle physics proxy",
+    "role": "loop, right"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#06",
+   "match": {
+    "mesh": "Body.A.Dress.Queen.Ribbons",
+    "triangles": 704,
+    "centroid_cm": [
+     -5,
+     90,
+     19
+    ]
+   },
+   "name": "long wavy bow tail, her left, from the back waist to the back of the knee",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "77 cm tail with modelled waves, angled cut end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03; Hip_L_Twist_01 340 of 354 vertices (measured), simulated through the 1,360-triangle Ribbons proxy",
+    "edges": "closed shell, 0 boundary edges, thickness share 0.99 (measured): a thin two-sided strip",
+    "ends": "angled cut at z 0.43 m (from the pictures)",
+    "closure": null,
+    "modelled": "waves along the tail",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "Weighted to one thigh twist bone, so the tail follows that leg before the sim. Same construction as HUM_F_Loveless_Body_Princess#06.",
+   "reference_value": 3,
+   "technique": [
+    "704 triangles, 10 x 77 x 22 cm, z 0.43-1.20 m",
+    "proxy settings: Damping 0.02, StiffnessFrequency 200, AnimDriveSpringForce 25, AnimDriveDampingForce 0 (much looser than the gown's 225/75), Compression 0.8, Stretch 1.2",
+    "vertex red non-zero on 66% (measured)",
+    "off skin median 88 mm, p90 182 mm"
+   ],
+   "assembly": {
+    "id": "loveless-back-bow",
+    "what": "big ribbon bow at the back waist: 2 wings, knot wrap, 2 loops, 2 long tails; 2,269 triangles drawn, 1,360-triangle physics proxy",
+    "role": "tail, left"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#07",
+   "match": {
+    "mesh": "Body.A.Dress.Queen.Ribbons",
+    "triangles": 656,
+    "centroid_cm": [
+     4,
+     88,
+     20
+    ]
+   },
+   "name": "long wavy bow tail, her right, from the back waist to the back of the knee",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "76 cm tail, waves modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03; Hip_R_Twist_01 317 of 330 vertices (measured), simulated through the Ribbons proxy",
+    "edges": "closed shell, thickness share 0.98 (measured)",
+    "ends": "angled cut at z 0.44 m",
+    "closure": null,
+    "modelled": "waves",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #06. Same construction as HUM_F_Loveless_Body_Princess#07.",
+   "reference_value": 2,
+   "technique": [
+    "656 triangles, 10 x 76 x 20 cm, z 0.44-1.20 m",
+    "mirror of #06"
+   ],
+   "assembly": {
+    "id": "loveless-back-bow",
+    "what": "big ribbon bow at the back waist: 2 wings, knot wrap, 2 loops, 2 long tails; 2,269 triangles drawn, 1,360-triangle physics proxy",
+    "role": "tail, right"
+   },
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#08",
+   "match": {
+    "mesh": "Body.A.Dress.Queen",
+    "triangles": 5240,
+    "centroid_cm": [
+     0,
+     84,
+     1
+    ]
+   },
+   "name": "strapless mermaid gown with a gathered sweetheart bodice and back train, drawn layer A",
+   "type": "dress",
+   "also": [
+    "dress",
+    "bodice",
+    "ruching",
+    "hem",
+    "mermaid gown"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "gathers under the sweetheart cups, modelled as folds"
+    },
+    {
+     "type": "lace",
+     "note": "thin lace edge on the sweetheart top, colour and normal map"
+    },
+    {
+     "type": "mermaid gown",
+     "note": "tight to the knee, flares to a floor hem with a short train"
+    }
+   ],
+   "construction": {
+    "held_by": "strapless: held by the fit alone; bodice weighted to Chest_M/Spine2_M, skirt to hip twists and knees (measured)",
+    "edges": "open sheet, 206 boundary edges, thickness share 0.08 (measured); top edge and hem single sheet, no turned edge (from the pictures)",
+    "ends": null,
+    "closure": "none modelled; no zip or lacing",
+    "modelled": "silhouette, cup shape, gathers under the bust, flare folds",
+    "in_normal_map": "fine creases, lace edge relief, lace panels low on the skirt",
+    "in_colour_only": "lace edge colour (Metal_Primary dye share 0.013, measured)"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust are against the standard body and mean little there. Same geometry as #09 (identical bbox, vertices, weights); both are drawn objects (.0 and .1) driven by the same proxy; which is the outer face and which a second layer the numbers cannot tell (thickness 0.08 here, 0.01 on #09). Same construction as HUM_F_Loveless_Body_Princess#08.",
+   "reference_value": 3,
+   "technique": [
+    "5,240 triangles each, 74.5 x 145.1 x 90.2 cm, z 0.00-1.45 m; hem bbox 74.5 cm wide, 90.2 cm deep with the train behind (z to +0.59 m back, -0.31 m front): roughly 2.6 m round the hem, estimated from the bbox",
+    "skinned, max 4 influences: Chest_M 757, Knee_R 464, Knee_L 454, Hip twists 292/256, Spine2_M 277 vertices (measured)",
+    "off skin median 34 mm, p10 8 mm, p90 200 mm (measured): tight to the bodice and hips, far off only in the flare",
+    "simulated through a 2,982-triangle ClothPhysics proxy covering z 0.00-1.10 m only (below the hips): Damping 0.04, StiffnessFrequency 350, AnimDriveSpringForce 225, AnimDriveDampingForce 75, Compression 0.8, Stretch 1.2, SolverFrequency 30, no wind",
+    "vertex colour red graded 0-255 (47 distinct values, 33% of vertices non-zero), which reads as the cloth pin/sim weight gradient (measured values; meaning from BG3 convention)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Loveless_Body_v2_Queen#09",
+   "match": {
+    "mesh": "Body.A.Dress.Queen",
+    "triangles": 5240,
+    "centroid_cm": [
+     0,
+     84,
+     1
+    ]
+   },
+   "name": "strapless mermaid gown, second drawn copy of the same mesh",
+   "type": "dress",
+   "also": [
+    "dress",
+    "lining",
+    "mermaid gown"
+   ],
+   "features": [
+    {
+     "type": "mermaid gown",
+     "note": "duplicate of #08, same geometry"
+    }
+   ],
+   "construction": {
+    "held_by": "as #08 (measured: same weights)",
+    "edges": "open sheet, thickness share 0.01 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "as #08",
+    "in_normal_map": "as #08",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust are against the standard body and mean little there. Probably a second layer (inside face or a duplicate for shading); the pictures show no difference from #08. Same construction as HUM_F_Loveless_Body_Princess#09.",
+   "reference_value": 1,
+   "technique": [
+    "5,240 triangles, identical to #08; drawn as object .1; ClothProxyMapping maps both .0 and .1 to the one proxy (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

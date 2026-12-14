@@ -1,0 +1,79 @@
+{
+ "visual": "HUM_F_ARM_Cloth_Magic_A_Pieces",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pieces#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pieces_Mesh",
+    "triangles": 2704,
+    "centroid_cm": [
+     0,
+     92,
+     14
+    ]
+   },
+   "name": "front hanging panel: hip yoke splitting into two long tails",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "loincloth",
+    "tails"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the waist, simulated",
+    "edges": "doubled sheet (0.83)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll ornament",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2704 triangles, 45.3 x 118.2 x 9.8 cm, off skin median 69.74 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.831, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pieces#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pieces_Mesh",
+    "triangles": 2700,
+    "centroid_cm": [
+     0,
+     91,
+     -16
+    ]
+   },
+   "name": "back hanging panel: hip yoke splitting into two long tails, with roundels",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "tails"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the waist, simulated",
+    "edges": "doubled sheet (0.81)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll ornament, roundels",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2700 triangles, 46.2 x 113.7 x 8.5 cm, off skin median 77.58 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.81, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

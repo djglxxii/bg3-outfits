@@ -1,0 +1,634 @@
+{
+ "visual": "HUM_F_CLT_Jacket_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Jacket_D#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh1",
+    "triangles": 19,
+    "centroid_cm": [
+     3,
+     150,
+     -6
+    ]
+   },
+   "name": "button loop on the shirt placket, top, her right",
+   "type": "closure",
+   "also": [],
+   "features": [
+    {
+     "type": "closure",
+     "note": "button loop on the shirt placket, top, her right"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M on the shirt layer",
+    "edges": "open sheet, thickness share 0.632 (measured)",
+    "ends": null,
+    "closure": "loop over a ball button on the other placket",
+    "modelled": "flat loop strip with a hole",
+    "in_normal_map": "stitched edges",
+    "in_colour_only": null
+   },
+   "notes": "19 triangles each; four identical loops #01-03,#06 make a loop-and-button front on the under-shirt.",
+   "reference_value": 1,
+   "technique": [
+    "19 triangles, 3.4 x 1.2 x 1.1 cm",
+    "cloth-flagged mesh, bones Chest_M (19), max 3 influences",
+    "off the skin median 9.91 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh1",
+    "triangles": 19,
+    "centroid_cm": [
+     2,
+     145,
+     -11
+    ]
+   },
+   "name": "button loop on the shirt placket, second",
+   "type": "closure",
+   "also": [],
+   "features": [
+    {
+     "type": "closure",
+     "note": "button loop on the shirt placket, second"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M on the shirt layer",
+    "edges": "open sheet, thickness share 0.526 (measured)",
+    "ends": null,
+    "closure": "loop over a ball button",
+    "modelled": "flat loop strip",
+    "in_normal_map": "stitched edges",
+    "in_colour_only": null
+   },
+   "notes": "Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "19 triangles, 3.1 x 1.2 x 1.0 cm",
+    "cloth-flagged mesh, bones Chest_M (19), max 2 influences",
+    "off the skin median 19.06 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh1",
+    "triangles": 19,
+    "centroid_cm": [
+     1,
+     141,
+     -14
+    ]
+   },
+   "name": "button loop on the shirt placket, third",
+   "type": "closure",
+   "also": [],
+   "features": [
+    {
+     "type": "closure",
+     "note": "button loop on the shirt placket, third"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M on the shirt layer",
+    "edges": "open sheet, thickness share 0.526 (measured)",
+    "ends": null,
+    "closure": "loop over a ball button",
+    "modelled": "flat loop strip",
+    "in_normal_map": "stitched edges",
+    "in_colour_only": null
+   },
+   "notes": "Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "19 triangles, 2.9 x 1.2 x 0.7 cm",
+    "cloth-flagged mesh, bones Chest_M (19), max 2 influences",
+    "off the skin median 18.73 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 919,
+    "centroid_cm": [
+     0,
+     140,
+     -2
+    ]
+   },
+   "name": "standing collar and front facings of the longcoat",
+   "type": "collar",
+   "also": [
+    "collar",
+    "lapel"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "standing collar and front facings of the longcoat"
+    },
+    {
+     "type": "collar",
+     "note": "mandarin stand, turned edge"
+    },
+    {
+     "type": "lapel",
+     "note": "narrow front facings running down both fronts"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Scapula_L/R, Spine1_M",
+    "edges": "open sheet, thickness share 0.595 (measured)",
+    "ends": null,
+    "closure": "coat hangs open; no closure on the coat itself",
+    "modelled": "stand collar and turned facing edge",
+    "in_normal_map": "stitching, leather grain",
+    "in_colour_only": null
+   },
+   "notes": "Read as the collar band plus the inner facing strips; it ties the front panels to the neck.",
+   "reference_value": 3,
+   "technique": [
+    "919 triangles, 35.0 x 43.0 x 26.0 cm",
+    "cloth-flagged mesh, bones Chest_M (232), Scapula_R (92), Scapula_L (63), max 4 influences",
+    "off the skin median 9.62 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh1",
+    "triangles": 1468,
+    "centroid_cm": [
+     0,
+     138,
+     -6
+    ]
+   },
+   "name": "under-shirt / waistcoat front, sleeveless, with stand collar and button placket",
+   "type": "waistcoat",
+   "also": [
+    "collar",
+    "button",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "waistcoat",
+     "note": "under-shirt / waistcoat front, sleeveless, with stand collar and button placket"
+    },
+    {
+     "type": "collar",
+     "note": "small stand collar"
+    },
+    {
+     "type": "button",
+     "note": "loops #01-03 close over ball buttons"
+    },
+    {
+     "type": "hem",
+     "note": "hem ends at 0.93 m, cut away under the coat"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned mostly to Chest_M (538), Root_M, Spine1_M, Hip twists",
+    "edges": "open sheet, thickness share 0.471 (measured)",
+    "ends": null,
+    "closure": "loop-and-button placket",
+    "modelled": "body, collar, placket edge",
+    "in_normal_map": "gathers and creases in the NM (CHAR_BASE_VertCut_VT shader)",
+    "in_colour_only": null
+   },
+   "notes": "Separate mesh HUM_F_CLT_Shirt_C_Mesh1 (1,544 tris) on its own material; only the front shows, so the back is not built where the coat covers it.",
+   "reference_value": 3,
+   "technique": [
+    "1,468 triangles, 31.9 x 67.4 x 22.6 cm",
+    "cloth-flagged mesh, bones Chest_M (538), Root_M (60), Spine1_M (54), max 4 influences",
+    "off the skin median 12.96 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh1",
+    "triangles": 19,
+    "centroid_cm": [
+     1,
+     136,
+     -15
+    ]
+   },
+   "name": "button loop on the shirt placket, lowest",
+   "type": "closure",
+   "also": [],
+   "features": [
+    {
+     "type": "closure",
+     "note": "button loop on the shirt placket, lowest"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M",
+    "edges": "open sheet, thickness share 0.842 (measured)",
+    "ends": null,
+    "closure": "loop over a ball button",
+    "modelled": "flat loop strip",
+    "in_normal_map": "stitched edges",
+    "in_colour_only": null
+   },
+   "notes": "Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "19 triangles, 2.6 x 1.1 x 0.1 cm",
+    "cloth-flagged mesh, bones Chest_M (19), max 2 influences",
+    "off the skin median 15.67 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 2084,
+    "centroid_cm": [
+     0,
+     131,
+     3
+    ]
+   },
+   "name": "longcoat sleeves with turned-back cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "longcoat sleeves with turned-back cuff, pair"
+    },
+    {
+     "type": "sleeve",
+     "note": "set-in, slightly full at the elbow"
+    },
+    {
+     "type": "cuff",
+     "note": "deep cuff band at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder, Elbow and Elbow_Twist bones",
+    "edges": "open sheet, thickness share 0.119 (measured)",
+    "ends": null,
+    "closure": "none; pulls on",
+    "modelled": "sleeve tube and cuff edge",
+    "in_normal_map": "folds at the elbow, seam lines",
+    "in_colour_only": null
+   },
+   "notes": "Thickness share 0.12: the sleeve is a single sheet; the cuff (#08) is the only doubled part.",
+   "reference_value": 2,
+   "technique": [
+    "2,084 triangles, 117.0 x 35.5 x 16.8 cm",
+    "cloth-flagged mesh, bones Elbow_Twist_L (208), Elbow_Twist_R (169), Elbow_R (167), max 3 influences",
+    "off the skin median 10.91 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 372,
+    "centroid_cm": [
+     0,
+     122,
+     0
+    ]
+   },
+   "name": "turned-back cuff facings inside the sleeve ends, pair",
+   "type": "cuff",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "turned-back cuff facings inside the sleeve ends, pair"
+    },
+    {
+     "type": "cuff",
+     "note": "inner facing that shows where the sleeve turns back"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_Twist bones",
+    "edges": "open sheet, thickness share 0.276 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "cuff turn-back as a second shell",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "A short inner shell gives the open sleeve end a visible inside; the cheap way to give a sleeve edge thickness.",
+   "reference_value": 2,
+   "technique": [
+    "372 triangles, 116.9 x 10.2 x 9.9 cm",
+    "cloth-flagged mesh, bones Elbow_Twist_L (105), Elbow_Twist_R (100), Elbow_R (5), max 3 influences",
+    "off the skin median 7.58 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     12,
+     113,
+     -9
+    ]
+   },
+   "name": "front panel, her right, with the button row, to the knee",
+   "type": "panel",
+   "also": [
+    "button",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "front panel, her right, with the button row, to the knee"
+    },
+    {
+     "type": "button",
+     "note": "row of round buttons in relief"
+    },
+    {
+     "type": "hem",
+     "note": "flared skirt hem at 0.64 m"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Hip_R_Twist_01 (216), Chest_M, Spine1/2; cloth-proxy driven below the waist",
+    "edges": "open sheet, thickness share 0.648 (measured)",
+    "ends": null,
+    "closure": "coat hangs open",
+    "modelled": "panel, buttons",
+    "in_normal_map": "panel seams, stitching",
+    "in_colour_only": null
+   },
+   "notes": "The measured zone says chest: it runs from shoulder to knee. Skirt part follows the 792-tri proxy.",
+   "reference_value": 2,
+   "technique": [
+    "1,008 triangles, 20.7 x 91.8 x 19.9 cm",
+    "cloth-flagged mesh, bones Hip_R_Twist_01 (216), Chest_M (173), Spine1_M (85), max 3 influences",
+    "off the skin median 20.89 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     10,
+     107,
+     -13
+    ]
+   },
+   "name": "woven ball button",
+   "type": "button",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "button",
+     "note": "woven ball button"
+    },
+    {
+     "type": "button",
+     "note": "woven ball button, interlaced strips in the NM"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M, off the coat",
+    "edges": "open sheet, thickness share 0.614 (measured)",
+    "ends": null,
+    "closure": "fastens a loop",
+    "modelled": "sphere, 70 triangles",
+    "in_normal_map": "woven pattern in the NM",
+    "in_colour_only": null
+   },
+   "notes": "Sits 37 mm off the skin; possibly a lost lower button of the waistcoat placket.",
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 1.8 x 2.0 x 1.2 cm",
+    "cloth-flagged mesh, bones Root_M (44), max 3 influences",
+    "off the skin median 37.4 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 926,
+    "centroid_cm": [
+     11,
+     103,
+     10
+    ]
+   },
+   "name": "side-back panel, her right, shoulder to knee",
+   "type": "panel",
+   "also": [
+    "panel",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "side-back panel, her right, shoulder to knee"
+    },
+    {
+     "type": "panel",
+     "note": "princess-line side panel"
+    },
+    {
+     "type": "hem",
+     "note": "flared skirt hem"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01 (275), Spine1_M, Chest_M, Scapula_R; proxy-driven skirt",
+    "edges": "open sheet, thickness share 0.553 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "panel",
+    "in_normal_map": "seam lines",
+    "in_colour_only": null
+   },
+   "notes": "Measured zone thigh; it is a full-length side panel. Pair of #12.",
+   "reference_value": 2,
+   "technique": [
+    "926 triangles, 23.8 x 91.3 x 23.6 cm",
+    "cloth-flagged mesh, bones Hip_R_Twist_01 (275), Spine1_M (73), Chest_M (67), max 4 influences",
+    "off the skin median 25.21 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 862,
+    "centroid_cm": [
+     -10,
+     103,
+     11
+    ]
+   },
+   "name": "side-back panel, her left, shoulder to knee",
+   "type": "panel",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "side-back panel, her left, shoulder to knee"
+    },
+    {
+     "type": "panel",
+     "note": "princess-line side panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L_Twist_01 (290), Chest_M, Spine1_M",
+    "edges": "open sheet, thickness share 0.579 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "panel",
+    "in_normal_map": "seam lines",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #11.",
+   "reference_value": 2,
+   "technique": [
+    "862 triangles, 22.4 x 91.3 x 21.0 cm",
+    "cloth-flagged mesh, bones Hip_L_Twist_01 (290), Chest_M (62), Spine1_M (60), max 4 influences",
+    "off the skin median 28.7 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 1108,
+    "centroid_cm": [
+     -15,
+     102,
+     -6
+    ]
+   },
+   "name": "front panel, her left, shoulder to knee",
+   "type": "panel",
+   "also": [
+    "panel",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "front panel, her left, shoulder to knee"
+    },
+    {
+     "type": "panel",
+     "note": "front panel with buttonholes side"
+    },
+    {
+     "type": "hem",
+     "note": "flared skirt hem"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L_Twist_01 (346), Chest_M, Spine1_M",
+    "edges": "open sheet, thickness share 0.598 (measured)",
+    "ends": null,
+    "closure": "coat hangs open",
+    "modelled": "panel",
+    "in_normal_map": "seams, stitching",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #09.",
+   "reference_value": 2,
+   "technique": [
+    "1,108 triangles, 21.5 x 92.0 x 22.0 cm",
+    "cloth-flagged mesh, bones Hip_L_Twist_01 (346), Chest_M (83), Spine1_M (67), max 3 influences",
+    "off the skin median 28.05 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_D#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_D_Mesh",
+    "triangles": 451,
+    "centroid_cm": [
+     16,
+     90,
+     -8
+    ]
+   },
+   "name": "back skirt flap, her right, waist to knee",
+   "type": "skirt",
+   "also": [
+    "skirt"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "back skirt flap, her right, waist to knee"
+    },
+    {
+     "type": "skirt",
+     "note": "back vent flap under the coat skirt"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01 (216), Spine1_M, Root_M; proxy-driven",
+    "edges": "open sheet, thickness share 0.682 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "flap",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Sits 44 mm off the skin; the under-lap of the back vent.",
+   "reference_value": 1,
+   "technique": [
+    "451 triangles, 19.8 x 54.0 x 19.5 cm",
+    "cloth-flagged mesh, bones Hip_R_Twist_01 (216), Spine1_M (31), Root_M (20), max 3 influences",
+    "off the skin median 44.42 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

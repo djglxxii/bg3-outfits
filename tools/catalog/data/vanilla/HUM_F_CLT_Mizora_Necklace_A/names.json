@@ -1,0 +1,223 @@
+{
+ "visual": "HUM_F_CLT_Mizora_Necklace_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Mizora_Necklace_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 3024,
+    "centroid_cm": [
+     5,
+     152,
+     -2
+    ]
+   },
+   "name": "long chain of modelled oval links, her right side of the neck",
+   "type": "chain",
+   "also": [
+    "link",
+    "necklace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and chest bones",
+    "edges": "closed links",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Each link modelled, about 3,000 triangles a strand.",
+   "reference_value": 2,
+   "technique": [
+    "3024 triangles, 4.5 x 4.7 x 6.7 cm, off skin median 2.61 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.995, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Necklace_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 3276,
+    "centroid_cm": [
+     -6,
+     152,
+     -2
+    ]
+   },
+   "name": "long chain of modelled oval links ending at a cabochon plate, her left side",
+   "type": "chain",
+   "also": [
+    "link",
+    "necklace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed links",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3276 triangles, 5.2 x 5.3 x 7.2 cm, off skin median 2.5 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.957, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Necklace_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 1000,
+    "centroid_cm": [
+     -2,
+     149,
+     -6
+    ]
+   },
+   "name": "domed octagonal cabochon plate with link loops at both ends",
+   "type": "plate",
+   "also": [
+    "cabochon",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "dome and rim",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1000 triangles, 2.1 x 1.8 x 1.3 cm, off skin median 2.01 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.83, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Necklace_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 1456,
+    "centroid_cm": [
+     1,
+     149,
+     -6
+    ]
+   },
+   "name": "two cabochon plates joined by links forking into a Y to the pendant mount",
+   "type": "plate",
+   "also": [
+    "cabochon",
+    "chain",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1456 triangles, 4.3 x 4.1 x 3.1 cm, off skin median 3.0 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.801, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Necklace_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 2644,
+    "centroid_cm": [
+     0,
+     145,
+     -9
+    ]
+   },
+   "name": "large round medallion with a cross-banded oval boss and raised drops",
+   "type": "medallion",
+   "also": [
+    "pendant",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "boss, bands, drops",
+    "in_normal_map": "engraving round the rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "2644 triangles, 4.4 x 3.7 x 3.1 cm, off skin median 4.98 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.665, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Necklace_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Necklace_A_Mesh",
+    "triangles": 1344,
+    "centroid_cm": [
+     0,
+     142,
+     -11
+    ]
+   },
+   "name": "sculpted hanging human figure pendant on a loop",
+   "type": "pendant",
+   "also": [
+    "figure",
+    "charm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hung from the medallion by a loop, rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "full figure",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1344 triangles, 1.1 x 4.2 x 2.6 cm, off skin median 4.63 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.759, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

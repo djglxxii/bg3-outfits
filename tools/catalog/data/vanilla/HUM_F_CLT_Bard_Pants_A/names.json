@@ -1,0 +1,328 @@
+{
+ "visual": "HUM_F_CLT_Bard_Pants_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 652,
+    "centroid_cm": [
+     9,
+     68,
+     -3
+    ]
+   },
+   "name": "trouser leg front and side panel, her right, waist to ankle, slim knee breeches cut",
+   "type": "trousers",
+   "also": [
+    "panel",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "trousers",
+     "note": "slim leg, fullness above the knee, tight shin"
+    },
+    {
+     "type": "seam",
+     "note": "vertical stripe seams in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1/Root at the waist and Hip/Knee down the leg (measured)",
+    "edges": "open sheet, thickness share 0.003 (measured)",
+    "ends": "ankle: plain edge with a narrow frilled band in colour only",
+    "closure": "front fly lacing painted in colour and normal map only, not modelled",
+    "modelled": "leg shape, gathers above the knee",
+    "in_normal_map": "stripe seams, fly lacing, ankle frill, wrapped shin bands",
+    "in_colour_only": "red/blue stripes, ruffled garter band and cross-wrapped shin bindings are colour only"
+   },
+   "notes": "Split into three pieces by UV seams, not by construction: one mesh, one material.",
+   "reference_value": 2,
+   "technique": [
+    "652 triangles, 32 x 110 x 22 cm",
+    "bones Knee_R, Hip_R_Twist_01, Spine1_M, max 4 influences; off skin median 7.35 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 1195,
+    "centroid_cm": [
+     0,
+     65,
+     7
+    ]
+   },
+   "name": "trouser back panels, both legs, waist to ankle",
+   "type": "trousers",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "trousers",
+     "note": "back of both legs, seat seam in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Knee/Hip twist/Spine1 (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "ankle: plain edge",
+    "closure": null,
+    "modelled": "seat and leg shape, crease above knee",
+    "in_normal_map": "centre back seam, stripe seams, creases",
+    "in_colour_only": "stripes"
+   },
+   "notes": "Back half of the same single-layer leg shell as #01/#03.",
+   "reference_value": 2,
+   "technique": [
+    "1,195 triangles, 38 x 110 x 17 cm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01, max 4 influences; off skin median 8.41 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 621,
+    "centroid_cm": [
+     -9,
+     65,
+     -3
+    ]
+   },
+   "name": "trouser leg front and side panel, her left, waist to ankle",
+   "type": "trousers",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "trousers",
+     "note": "mirror of #01"
+    }
+   ],
+   "construction": {
+    "held_by": "as #01, left bones",
+    "edges": "open sheet, thickness share 0.003 (measured)",
+    "ends": "as #01",
+    "closure": null,
+    "modelled": "as #01",
+    "in_normal_map": "as #01",
+    "in_colour_only": "as #01"
+   },
+   "notes": "Mirror of #01.",
+   "reference_value": 1,
+   "technique": [
+    "621 triangles, 19 x 109 x 23 cm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L, max 4 influences; off skin median 8.88 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 378,
+    "centroid_cm": [
+     15,
+     52,
+     4
+    ]
+   },
+   "name": "ribbon bow loop and tail at the knee garter, her right",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "single loop with a tapering tail, solid closed shape"
+    },
+    {
+     "type": "ribbon",
+     "note": "grey ribbon in colour"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_R only, rigid-like (measured); sits on the outer knee band #06",
+    "edges": "closed shell, thickness share 0.561 (measured)",
+    "ends": "tail ends in a point, not a cut ribbon end",
+    "closure": "decorative; the knee lacing is colour only",
+    "modelled": "loop and tail as a closed tube",
+    "in_normal_map": "slight creasing",
+    "in_colour_only": "grey ribbon colour"
+   },
+   "notes": "A bow made as a closed solid (thickness share 0.56) rather than a folded ribbon sheet; reads at game distance.",
+   "reference_value": 3,
+   "technique": [
+    "378 triangles, 3 x 5 x 5 cm",
+    "bones Knee_R, max 2 influences; off skin median 14.41 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 378,
+    "centroid_cm": [
+     -16,
+     52,
+     3
+    ]
+   },
+   "name": "ribbon bow loop and tail at the knee garter, her left",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "mirror of #04"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L only (measured)",
+    "edges": "closed shell, thickness share 0.571 (measured)",
+    "ends": "as #04",
+    "closure": null,
+    "modelled": "as #04",
+    "in_normal_map": "as #04",
+    "in_colour_only": "as #04"
+   },
+   "notes": "Pair of #04.",
+   "reference_value": 1,
+   "technique": [
+    "378 triangles, 5 x 5 x 5 cm",
+    "bones Knee_L, max 2 influences; off skin median 19.14 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     51,
+     2
+    ]
+   },
+   "name": "small knee garter band pieces under the bows, pair",
+   "type": "garter",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "garter",
+     "note": "short raised strip on the outer knee where the bow sits"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/Knee_R (measured)",
+    "edges": "open sheet, thickness share 0.521 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "short raised band",
+    "in_normal_map": null,
+    "in_colour_only": "white frill band round the knee is colour only"
+   },
+   "notes": "Only the bit under the bow is modelled; the rest of the garter is painted.",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 30 x 3 x 2 cm",
+    "bones Knee_L, Knee_R, max 2 influences; off skin median 8.49 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     15,
+     50,
+     4
+    ]
+   },
+   "name": "bow centre wrap at the knee, her right",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "flattened ring that wraps the bow centre"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_R only, 1 influence (measured)",
+    "edges": "closed shell, thickness share 0.662 (measured)",
+    "ends": "closed ring",
+    "closure": null,
+    "modelled": "closed ring",
+    "in_normal_map": null,
+    "in_colour_only": "grey"
+   },
+   "notes": "Ring stands in for the tie of the bow; it is not a tied knot.",
+   "reference_value": 2,
+   "technique": [
+    "284 triangles, 2 x 2 x 4 cm",
+    "bones Knee_R, max 1 influences; off skin median 10.22 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Pants_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Pants_A_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     -15,
+     50,
+     4
+    ]
+   },
+   "name": "bow centre wrap at the knee, her left",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "mirror of #07"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L only (measured)",
+    "edges": "closed shell, thickness share 0.542 (measured)",
+    "ends": "closed ring",
+    "closure": null,
+    "modelled": "closed ring",
+    "in_normal_map": null,
+    "in_colour_only": "grey"
+   },
+   "notes": "Pair of #07.",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 2 x 2 x 4 cm",
+    "bones Knee_L, max 1 influences; off skin median 11.98 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

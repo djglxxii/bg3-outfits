@@ -1,0 +1,173 @@
+{
+ "visual": "HUM_F_ARM_Bandit_A_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bandit_A_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_A_Shoulderpads_Mesh",
+    "triangles": 1812,
+    "centroid_cm": [
+     0,
+     145,
+     4
+    ]
+   },
+   "name": "shoulder pad, pair",
+   "type": "pauldron",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1812 triangles, 72.5 x 19.5 x 17.0 cm, off skin median 19.46 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.125, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_A_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_A_Shoulderpads_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     -23,
+     138,
+     3
+    ]
+   },
+   "name": "buckle on the arm strap, her right",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 4.3 x 8.7 x 10.9 cm, off skin median 10.48 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.884, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_A_Shoulderpads#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_A_Shoulderpads_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     22,
+     138,
+     3
+    ]
+   },
+   "name": "buckle on the arm strap, second, her right",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 4.6 x 8.0 x 11.2 cm, off skin median 10.05 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.884, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_A_Shoulderpads#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_A_Shoulderpads_Mesh",
+    "triangles": 912,
+    "centroid_cm": [
+     0,
+     137,
+     4
+    ]
+   },
+   "name": "strap round the arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "912 triangles, 53.4 x 7.6 x 11.1 cm, off skin median 10.74 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.888, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_A_Shoulderpads#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_A_Shoulderpads_Mesh",
+    "triangles": 912,
+    "centroid_cm": [
+     0,
+     135,
+     3
+    ]
+   },
+   "name": "strap round the arm, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "912 triangles, 58.9 x 6.3 x 10.9 cm, off skin median 11.97 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 2 influences",
+    "thickness share 0.897, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

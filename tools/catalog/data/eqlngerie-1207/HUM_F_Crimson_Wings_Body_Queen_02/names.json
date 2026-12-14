@@ -1,0 +1,1228 @@
+{
+ "visual": "HUM_F_Crimson_Wings_Body_Queen_02",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#01",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 3733,
+    "centroid_cm": [
+     0,
+     141,
+     -11
+    ]
+   },
+   "name": "halter cups with the neck band, pair, floral sheer fabric with a piped edge",
+   "type": "halter",
+   "also": [
+    "bra",
+    "qipao",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "halter",
+     "note": "plunge cups rising to a band round the back of the neck"
+    },
+    {
+     "type": "piping",
+     "note": "rolled edge along the neckline, modelled as a raised rim"
+    }
+   ],
+   "construction": {
+    "held_by": "halter band round the neck (member at z 1.55, 771 tris); cups stitched to the side panels #11/#09 and the front strip #15 (touching, measured)",
+    "edges": "single sheet: thickness share 0.009 (measured); the rim reads as a raised rolled edge (from the pictures)",
+    "ends": null,
+    "closure": "none of its own; she steps in and ties the halter (from the pictures, no clasp visible)",
+    "modelled": "cup shape, rim, halter band",
+    "in_normal_map": "floral relief of the print",
+    "in_colour_only": "floral print, sheer red; dye areas"
+   },
+   "notes": "Cut for the larger-bust body: structure only. Off-skin 26 mm median means little here. A single sheet where the rest of the dress is doubled.",
+   "reference_value": 2,
+   "technique": [
+    "3,733 tris for both cups and the band: 1,481 per cup, 771 band",
+    "Chest_M 1,853 votes, Scapula_R/L 65, Neck_M 64; max 4 influences",
+    "on the cloth-flagged mesh Body.Dress.UV2",
+    "texel density 2,357/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#02",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 1364,
+    "centroid_cm": [
+     -2,
+     134,
+     -16
+    ]
+   },
+   "name": "trefoil frog rosette on the front opening at the bust, her left, red braided cord",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "the rosette half: one cord laid in three petal loops plus a tail loop"
+    },
+    {
+     "type": "knot",
+     "note": "loops cross over one another at the centre like a pan-chang lay"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the dress over the left cup edge, rigid to Chest_M (721 votes, measured); separable (measured), so it floats on the dress",
+    "edges": "round tube, smooth outline of about 8 sides (from the pictures); thickness share 0.994 is the closed tube",
+    "ends": "ends tuck under the centre crossing (from the pictures)",
+    "closure": "decorative; pairs with the knot button half #03 across the opening (from the pictures)",
+    "modelled": "the cord path in 3D, loops overlapping at the centre",
+    "in_normal_map": "rope twist (herringbone braid)",
+    "in_colour_only": "red"
+   },
+   "notes": "Cut for the larger-bust body: structure only. The crossings look laid over one another and touching; whether a strand truly passes under cannot be told at this size. The best reference here for laying a frog rosette as one tube.",
+   "reference_value": 3,
+   "technique": [
+    "1,364 tris for one rosette, 4.5 x 4.9 x 2.8 cm",
+    "Chest_M only, max 3 influences, not on the cloth mesh (UV1)",
+    "off the skin 29 mm median (on the bust)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "rosette half"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#03",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 1316,
+    "centroid_cm": [
+     2,
+     133,
+     -16
+    ]
+   },
+   "name": "half frog closure with a knot button at the bust, centre front, red",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "four-petal rosette leading to a ball button"
+    },
+    {
+     "type": "knot",
+     "note": "knot button: a ball on a doubled stem; in plain clay a smooth lump, weave in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the centre front, Chest_M 691 (measured); separable (measured)",
+    "edges": "tube about 8 sides (from the pictures)",
+    "ends": "doubled stem runs past the ball and is cut flat (from the pictures)",
+    "closure": "ball button of this half meets the loop of the next rosette (#02) across the opening (from the pictures)",
+    "modelled": "rosette tube, button as a closed lump",
+    "in_normal_map": "button weave and rope twist",
+    "in_colour_only": "red"
+   },
+   "notes": "Cut for the larger-bust body: structure only. Unlike the UV2 frogs (#13), this UV1 button is a sculpted lump: the strands show only in the normal map.",
+   "reference_value": 2,
+   "technique": [
+    "1,316 tris for rosette + button, 7.2 x 3.5 x 2.4 cm",
+    "Chest_M only, max 3 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "button half"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#04",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 1819,
+    "centroid_cm": [
+     0,
+     130,
+     -15
+    ]
+   },
+   "name": "Chinese knot pendant hanging from the front frogs, square pan-chang panel with side loops",
+   "type": "knot",
+   "also": [
+    "knot",
+    "cord",
+    "pendant",
+    "Chinese knot"
+   ],
+   "features": [
+    {
+     "type": "Chinese knot",
+     "note": "square woven panel with two side ear loops and a cord above and below"
+    },
+    {
+     "type": "knot",
+     "note": "small wrapped knots on the cords above and below the panel"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the frog at the bust (#03) to the padded ornament #06, Spine2_M 551 / Chest_M 385 (measured)",
+    "edges": "panel is a closed pillow of thickness share 0.894 (measured)",
+    "ends": "cords end in wrapped knots into the frogs and ornament (from the pictures)",
+    "closure": null,
+    "modelled": "ear loops and cords as tubes; the panel as a puffed plate",
+    "in_normal_map": "the woven lattice of the panel and the rope twist",
+    "in_colour_only": "red"
+   },
+   "notes": "Relief plate, not a woven lattice of tubes: in plain clay the centre is a smooth pillow; the weave is entirely normal map. Fixed, not simulated.",
+   "reference_value": 3,
+   "technique": [
+    "1,819 tris, 5.2 x 7.3 x 1.4 cm",
+    "max 3 influences, not on the cloth mesh",
+    "off the skin 24 mm median"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#05",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 2879,
+    "centroid_cm": [
+     11,
+     129,
+     -12
+    ]
+   },
+   "name": "whole frog closure on the front opening below the bust, her right, gold cord",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "two four-petal rosettes joined by a woven knot button"
+    },
+    {
+     "type": "knot",
+     "note": "knot button with modelled crossing strands (visible in plain clay)"
+    }
+   ],
+   "construction": {
+    "held_by": "on the overlap of the front panels, Chest_M 765 / Spine2_M 686; on the cloth-flagged mesh UV2; separable (measured)",
+    "edges": "tube about 6 sides, faceted (from the pictures); thickness share 0.958",
+    "ends": "tails tucked under the rosettes (from the pictures)",
+    "closure": "button of one half passes into the loop of the other (from the pictures)",
+    "modelled": "both rosettes, button strands",
+    "in_normal_map": "fine cord texture",
+    "in_colour_only": "gold"
+   },
+   "notes": "Cut for the larger-bust body: structure only. Same design as #07, built at the lower density of the UV2 family.",
+   "reference_value": 2,
+   "technique": [
+    "2,879 tris for a whole closure, 3.6 x 3.6 x 7.6 cm",
+    "max 4 influences, cloth mesh (UV2)",
+    "off the skin 24 mm median (on the bust)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "closure"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#06",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 1508,
+    "centroid_cm": [
+     0,
+     124,
+     -14
+    ]
+   },
+   "name": "padded six-petal flower ornament with a cord cage and twin tassel caps, centre front",
+   "type": "medallion",
+   "also": [
+    "tassel",
+    "cord",
+    "Chinese knot"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "six puffed scalloped petals round a domed centre"
+    },
+    {
+     "type": "cord",
+     "note": "a hexagon of cord with a centre bar laid over the petals"
+    },
+    {
+     "type": "tassel",
+     "note": "two banded tassel caps below a wrapped knot; the tassel skirts are elsewhere"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs below the Chinese knot #04, Spine2_M 773 (measured)",
+    "edges": "petals closed and padded, thickness share 0.946",
+    "ends": "cord ends in a wrapped knot above twin caps (from the pictures)",
+    "closure": null,
+    "modelled": "petals, cord cage, knot, caps",
+    "in_normal_map": "cord twist",
+    "in_colour_only": "jade green petals, red cord, red-white bands on caps"
+   },
+   "notes": "The tassel skirts hang in the cloth mesh below; caps are modelled bands. Twin of #20 at the back.",
+   "reference_value": 3,
+   "technique": [
+    "1,508 tris, 2.7 x 4.5 x 1.6 cm",
+    "Spine2_M only, max 3, fixed (not cloth)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#07",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 2817,
+    "centroid_cm": [
+     6,
+     122,
+     -11
+    ]
+   },
+   "name": "whole frog closure at the waist on the front opening, her right, gold cord",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "two four-petal rosettes joined across the opening"
+    },
+    {
+     "type": "knot",
+     "note": "knot button with modelled strands crossing over and under (visible in plain clay)"
+    }
+   ],
+   "construction": {
+    "held_by": "on the panel overlap, Spine1_M 740 / Spine2_M 677; cloth mesh, not separable: same mesh piece as the panel, split by UV (measured)",
+    "edges": "tube about 6 sides (from the pictures); thickness share 0.917",
+    "ends": "tails tucked (from the pictures)",
+    "closure": "button through the opposite loop (from the pictures)",
+    "modelled": "rosettes, button strands",
+    "in_normal_map": "cord texture",
+    "in_colour_only": "gold"
+   },
+   "notes": "The clearest whole frog. The button reads as a real woven ball from its geometry, not from the normal map.",
+   "reference_value": 3,
+   "technique": [
+    "2,817 tris for one closure; about 1,550 per half (compare #13, #18)",
+    "off the skin 6.7 mm median: lies on the dress",
+    "max 4 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "closure"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#08",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 5148,
+    "centroid_cm": [
+     0,
+     120,
+     4
+    ]
+   },
+   "name": "back bodice with the deep V, floral print, rings at the side edges",
+   "type": "dress",
+   "also": [
+    "panel",
+    "ring",
+    "eyelet",
+    "qipao"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "two back panels meeting in a deep V to the waist"
+    },
+    {
+     "type": "ring",
+     "note": "gold rings on the side edges for the lacing #10"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the halter at the neck (thin straps up the back) and wraps to the side panels; skinned Spine1_M 874 / Root_M 838 / Spine2_M 507",
+    "edges": "partly doubled: thickness share 0.462 (measured); edges finished with a rolled rim and gold piping lines (from the pictures)",
+    "ends": null,
+    "closure": "open back; the side lacing through its rings sets the fit (from the pictures)",
+    "modelled": "panel, rims, rings",
+    "in_normal_map": "fabric folds, floral relief",
+    "in_colour_only": "floral print; piping gold"
+   },
+   "notes": "Closures #14 and the knot #16 sit on the V as ornament, not across it.",
+   "reference_value": 2,
+   "technique": [
+    "5,148 tris, 27.7 x 32.2 x 19.4 cm",
+    "cloth mesh UV2; off the skin 8.3 mm median at the back"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#09",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 1957,
+    "centroid_cm": [
+     10,
+     119,
+     -8
+    ]
+   },
+   "name": "side panel with a torn lower edge, her right, rings on the edge and a strap to the hip",
+   "type": "panel",
+   "also": [
+    "qipao",
+    "ring",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "side panel from underarm to hip, torn jagged hem"
+    },
+    {
+     "type": "ring",
+     "note": "four gold rings on the open edge for the lacing"
+    },
+    {
+     "type": "strap",
+     "note": "a thin black strap curving to the hip"
+    }
+   ],
+   "construction": {
+    "held_by": "sewn to the cup and front panels; Spine1_M 430 / Root_M 318 / Spine2_M 178 (measured)",
+    "edges": "doubled: thickness share 0.765; torn edge is geometry (jagged outline in plain clay, from the pictures)",
+    "ends": null,
+    "closure": "laced to the back panel through its rings (#10)",
+    "modelled": "panel, torn outline, rings",
+    "in_normal_map": "floral relief",
+    "in_colour_only": "dark red floral"
+   },
+   "notes": "Torn edges by outline, not by alpha.",
+   "reference_value": 3,
+   "technique": [
+    "1,957 tris, 14.3 x 30.8 x 15.6 cm",
+    "off the skin 3.8 mm median at the waist: skin tight"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-side-lacing",
+    "what": "side lacing cords through rings on the panel edges",
+    "role": "laced panel"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#10",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 5400,
+    "centroid_cm": [
+     0,
+     118,
+     -2
+    ]
+   },
+   "name": "side lacing cords, pair, criss-cross through rings, tied in a bow at the hip",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "bow",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "cord zig-zags through the rings of the side and back panels"
+    },
+    {
+     "type": "knot",
+     "note": "small wrapped knots at each crossing"
+    },
+    {
+     "type": "bow",
+     "note": "bow with hanging tails at the hip"
+    }
+   ],
+   "construction": {
+    "held_by": "threaded through rings on #08, #09, #11; Root_M 1,217 / Spine1_M 612 / Chest_M 420",
+    "edges": "thin tube, thickness share 0.848",
+    "ends": "tails hang free below the bow (from the pictures)",
+    "closure": "the lacing closes the side seam (from the pictures)",
+    "modelled": "cords, wraps, bow, tails",
+    "in_normal_map": "nothing visible",
+    "in_colour_only": "dark brown"
+   },
+   "notes": "A real lacing: the cord meets each ring. A stray strip from the panel rim is included in the part picture.",
+   "reference_value": 3,
+   "technique": [
+    "5,400 tris for the pair (2,700 per side), 37.9 x 34.6 x 15.4 cm",
+    "not on the cloth mesh: tails are skinned, not simulated",
+    "off the skin 9 mm median"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-side-lacing",
+    "what": "side lacing cords through rings on the panel edges",
+    "role": "cord"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#11",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 3132,
+    "centroid_cm": [
+     -8,
+     117,
+     -9
+    ]
+   },
+   "name": "side and front-left skirt panel, her left, floral, torn hem with rings on the side edge",
+   "type": "dress",
+   "also": [
+    "panel",
+    "ring",
+    "qipao"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "front panel from bust to mid-thigh, overlapping the front strip"
+    },
+    {
+     "type": "ring",
+     "note": "four gold rings on the side edge"
+    }
+   ],
+   "construction": {
+    "held_by": "sewn to the cups and back; Spine1_M 610 / Root_M 598 (measured)",
+    "edges": "partly doubled: thickness share 0.619; torn jagged edge is geometry (from the pictures)",
+    "ends": null,
+    "closure": "laced at the side through #10",
+    "modelled": "panel, torn edges, rings",
+    "in_normal_map": "folds, floral relief",
+    "in_colour_only": "floral print red"
+   },
+   "notes": "Measured zone 'waist' is fair; it runs to mid-thigh.",
+   "reference_value": 2,
+   "technique": [
+    "3,132 tris, 22.9 x 56.5 x 19.8 cm, z 0.79-1.35",
+    "off the skin 4.9 mm median: tight at the waist",
+    "cloth mesh UV2"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-side-lacing",
+    "what": "side lacing cords through rings on the panel edges",
+    "role": "laced panel"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#12",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 1609,
+    "centroid_cm": [
+     0,
+     116,
+     7
+    ]
+   },
+   "name": "Chinese knot connector at the back waist, flat with flower loops and ring ends",
+   "type": "knot",
+   "also": [
+    "knot",
+    "cord",
+    "Chinese knot"
+   ],
+   "features": [
+    {
+     "type": "Chinese knot",
+     "note": "square woven centre with six petal loops"
+    },
+    {
+     "type": "knot",
+     "note": "wrapped ends to the rings either side"
+    }
+   ],
+   "construction": {
+    "held_by": "across the back V at the waist, Spine1_M 849 (measured)",
+    "edges": "centre a closed pillow, thickness share 0.882",
+    "ends": "wrapped round two rings (from the pictures)",
+    "closure": "bridges the back V (from the pictures)",
+    "modelled": "petal loops as tubes, centre as a puffed plate",
+    "in_normal_map": "weave of the centre and rope twist",
+    "in_colour_only": "gold-brown"
+   },
+   "notes": "Relief plate centre again: smooth pillow in plain clay, weave in the normal map.",
+   "reference_value": 2,
+   "technique": [
+    "1,609 tris, 4.8 x 3.4 x 1.8 cm",
+    "off the skin 11 mm median"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-back-frogs",
+    "what": "frogs and knot pendant down the back V",
+    "role": "connector"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#13",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 1593,
+    "centroid_cm": [
+     1,
+     114,
+     -12
+    ]
+   },
+   "name": "half frog closure with a woven knot button on the front opening at the waist, gold",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "four-petal rosette ending in a ball button on a doubled stem"
+    },
+    {
+     "type": "knot",
+     "note": "knot button: modelled strands crossing round the ball, visible in plain clay"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front panel, Spine1_M 804; cloth mesh, not separable (UV split from the panel, measured)",
+    "edges": "tube about 6 sides (from the pictures)",
+    "ends": "doubled stem cut square past the button (from the pictures)",
+    "closure": "button through the loop of the opposite half (from the pictures)",
+    "modelled": "rosette, button strands",
+    "in_normal_map": "cord texture",
+    "in_colour_only": "gold"
+   },
+   "notes": "The best knot button in the catalogue: the strands are geometry, with the ends of each band showing. Look here before building a knot.",
+   "reference_value": 3,
+   "technique": [
+    "1,593 tris for one half incl. the button (rosette about 1,000 and button about 500 by eye)",
+    "off the skin 3 mm median: lies on the dress",
+    "max 3 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "button half"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#14",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 2864,
+    "centroid_cm": [
+     0,
+     111,
+     10
+    ]
+   },
+   "name": "whole frog closure on the back skirt below the V, red braided cord",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "two four-petal rosettes and a button"
+    },
+    {
+     "type": "knot",
+     "note": "knot button as a lump, weave in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back, Root_M 1,444; separable (measured)",
+    "edges": "tube about 8 sides (from the pictures)",
+    "ends": "tucked (from the pictures)",
+    "closure": "decorative on the back",
+    "modelled": "rosettes, button lump",
+    "in_normal_map": "rope twist and button weave",
+    "in_colour_only": "red"
+   },
+   "notes": "Same design as #07 but built as the UV1 family: smoother tubes, the button weave faked in the normal map.",
+   "reference_value": 2,
+   "technique": [
+    "2,864 tris, 10.6 x 3.7 x 2.5 cm",
+    "off the skin 21 mm median",
+    "UV1, not cloth"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-back-frogs",
+    "what": "frogs and knot pendant down the back V",
+    "role": "closure"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#15",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 2581,
+    "centroid_cm": [
+     -1,
+     110,
+     -12
+    ]
+   },
+   "name": "front skirt strip, her left of the opening, torn upper edge",
+   "type": "dress",
+   "also": [
+    "panel",
+    "qipao"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "narrow strip from bust to calf carrying the frog halves of the opening"
+    }
+   ],
+   "construction": {
+    "held_by": "from the cup edge down the front; Spine1_M 575 / Spine2_M 508 / Root_M 475 (measured)",
+    "edges": "doubled: thickness share 0.802; torn upper edge as geometry",
+    "ends": null,
+    "closure": "the diagonal front opening's under side: frogs join it to #23 (from the pictures)",
+    "modelled": "strip, torn edge",
+    "in_normal_map": "folds",
+    "in_colour_only": "red"
+   },
+   "notes": "Measured zone 'hips, centre' is the centroid; it runs bust to calf on her left of the opening.",
+   "reference_value": 2,
+   "technique": [
+    "2,581 tris, 23.8 x 98.7 x 7.6 cm, z 0.36-1.34",
+    "cloth mesh UV2; off the skin 17 mm median"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "under panel"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#16",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 2740,
+    "centroid_cm": [
+     0,
+     110,
+     9
+    ]
+   },
+   "name": "back Chinese knot pendant below the back frogs, with a small halter loop at the neck",
+   "type": "knot",
+   "also": [
+    "knot",
+    "pendant",
+    "cord",
+    "Chinese knot"
+   ],
+   "features": [
+    {
+     "type": "Chinese knot",
+     "note": "square woven panel with ear loops, as #04"
+    },
+    {
+     "type": "knot",
+     "note": "wrapped knots on the cords"
+    },
+    {
+     "type": "ring",
+     "note": "small cord loop at the back neck"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the back frogs to the ornament #20; Root_M 1,197 / Chest_M 219",
+    "edges": "thickness share 0.759",
+    "ends": "into the ornament below (from the pictures)",
+    "closure": null,
+    "modelled": "loops, cords, panel",
+    "in_normal_map": "weave and rope twist",
+    "in_colour_only": "red"
+   },
+   "notes": "A copy of the front knot #04 plus a stray neck loop grouped with it.",
+   "reference_value": 2,
+   "technique": [
+    "2,740 tris, two members far apart (knot at the back waist, loop at the neck)",
+    "off the skin 32 mm median"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-back-frogs",
+    "what": "frogs and knot pendant down the back V",
+    "role": "pendant"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#17",
+   "match": {
+    "mesh": "Body.Panties.UV2",
+    "triangles": 1766,
+    "centroid_cm": [
+     0,
+     104,
+     11
+    ]
+   },
+   "name": "thong back of the panties, lace",
+   "type": "briefs",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "narrow V back"
+    },
+    {
+     "type": "lace",
+     "note": "rose lace in relief and colour"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hips, Root_M 942",
+    "edges": "single sheet: thickness share 0.017; edge band in relief (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "shape only",
+    "in_normal_map": "lace relief, edge band",
+    "in_colour_only": "black lace over skin tone"
+   },
+   "notes": "Measured 'centre' and front-facing; it is the back.",
+   "reference_value": 1,
+   "technique": [
+    "1,766 tris, 14.1 x 16.2 x 4.9 cm",
+    "off the skin 11 mm median",
+    "separate mesh Body.Panties.UV2, not cloth"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#18",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 1561,
+    "centroid_cm": [
+     -3,
+     103,
+     -11
+    ]
+   },
+   "name": "half frog closure with a woven knot button on the front opening, hip, her left, gold",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "four-petal rosette with a ball button"
+    },
+    {
+     "type": "knot",
+     "note": "modelled woven ball, as #13"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front panel, Root_M 788; cloth mesh, not separable (UV split, measured)",
+    "edges": "tube about 6 sides",
+    "ends": "doubled stem cut square",
+    "closure": "button through the opposite loop",
+    "modelled": "rosette, button strands",
+    "in_normal_map": "cord texture",
+    "in_colour_only": "gold"
+   },
+   "notes": "Copy of #13.",
+   "reference_value": 2,
+   "technique": [
+    "1,561 tris for one half",
+    "off the skin 22 mm median (sits on the overlapping panel)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "button half"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#19",
+   "match": {
+    "mesh": "Body.Panties.UV2",
+    "triangles": 1898,
+    "centroid_cm": [
+     0,
+     99,
+     -5
+    ]
+   },
+   "name": "front of the panties, lace with a scalloped top",
+   "type": "briefs",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "front V panel"
+    },
+    {
+     "type": "lace",
+     "note": "rose lace relief"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hips, Root_M 633, Hip_R/L_Twist_01 about 200 each",
+    "edges": "single sheet: thickness share 0.007",
+    "ends": null,
+    "closure": null,
+    "modelled": "shape",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "black lace"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,898 tris, 19.9 x 15.2 x 18.5 cm",
+    "off the skin 6.2 mm median"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#20",
+   "match": {
+    "mesh": "Body.Dress.UV1",
+    "triangles": 1816,
+    "centroid_cm": [
+     0,
+     97,
+     16
+    ]
+   },
+   "name": "padded six-petal flower ornament with a cord cage and twin tassel caps, back",
+   "type": "medallion",
+   "also": [
+    "tassel",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "puffed scalloped petals"
+    },
+    {
+     "type": "cord",
+     "note": "hexagon cord cage"
+    },
+    {
+     "type": "tassel",
+     "note": "twin banded caps"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs below the back knot #16, Root_M 930",
+    "edges": "closed, thickness share 0.728",
+    "ends": "knot above the caps",
+    "closure": null,
+    "modelled": "petals, cage, caps",
+    "in_normal_map": "cord twist",
+    "in_colour_only": "jade green, red cord"
+   },
+   "notes": "Twin of #06. Tassel skirts below belong to the back panel #21.",
+   "reference_value": 2,
+   "technique": [
+    "1,816 tris, 4.3 x 7.4 x 0.8 cm",
+    "off the skin 55 mm median: hangs clear of the back"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#21",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 4619,
+    "centroid_cm": [
+     0,
+     87,
+     16
+    ]
+   },
+   "name": "back skirt panel, long, with the tassel skirts of the back ornament",
+   "type": "dress",
+   "also": [
+    "panel",
+    "tassel",
+    "qipao"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "long back panel from the waist to the calf, hems curved in at the sides"
+    },
+    {
+     "type": "tassel",
+     "note": "short modelled tassel skirt hanging at the top centre"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back waist; Root_M 1,176, Hip_L_Twist_01 725, Hip_R_Twist_01 247",
+    "edges": "doubled: thickness share 0.939; hem a modelled rim",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel, rim, tassel strands as a solid shape",
+    "in_normal_map": "folds",
+    "in_colour_only": "red"
+   },
+   "notes": "The hanging part of the dress: it falls from the waist and bridges between the legs.",
+   "reference_value": 2,
+   "technique": [
+    "4,619 tris, 23.3 x 75.3 x 10.4 cm",
+    "off the skin 63.5 mm median: hangs clear of the thighs",
+    "cloth mesh, driven by the 448-tri proxy"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#22",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 4606,
+    "centroid_cm": [
+     -2,
+     87,
+     -11
+    ]
+   },
+   "name": "small frog halves down the front opening, four copies",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "four rosette halves facing the button halves across the opening"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front strip, Root_M 1,715 / Spine1_M 586; cloth mesh",
+    "edges": "tube about 6 sides; thickness share 1.0",
+    "ends": null,
+    "closure": "loop halves receive the buttons of #13/#18/#24/#25 (from the pictures)",
+    "modelled": "rosettes",
+    "in_normal_map": "cord texture",
+    "in_colour_only": "gold"
+   },
+   "notes": "The loop halves of the lower frogs; the counterparts are #13, #18, #24, #25.",
+   "reference_value": 2,
+   "technique": [
+    "4,606 tris for four copies, about 1,150 each",
+    "z 0.49-1.14"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "loop halves"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#23",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 2021,
+    "centroid_cm": [
+     3,
+     82,
+     -11
+    ]
+   },
+   "name": "front skirt panel, her right, the over side of the diagonal opening",
+   "type": "dress",
+   "also": [
+    "panel",
+    "piping",
+    "qipao"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "long panel from the waist to the calf"
+    },
+    {
+     "type": "piping",
+     "note": "the opening's edge runs up to the neck as a thin bound strip"
+    }
+   ],
+   "construction": {
+    "held_by": "from the waist, Root_M 911",
+    "edges": "doubled: thickness share 0.918; red rim",
+    "ends": null,
+    "closure": "frogs join it to #15 along the opening",
+    "modelled": "panel, rim, bound edge strip",
+    "in_normal_map": "folds",
+    "in_colour_only": "dark red"
+   },
+   "notes": "The slit: this panel and #15 part above the knee, so the leg shows between them.",
+   "reference_value": 2,
+   "technique": [
+    "2,021 tris, 19.8 x 97.5 x 4.2 cm",
+    "off the skin 40 mm median: hangs",
+    "cloth mesh"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "over panel"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#24",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 1547,
+    "centroid_cm": [
+     -5,
+     81,
+     -11
+    ]
+   },
+   "name": "half frog closure with a woven knot button, thigh, her left, gold",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "rosette with ball button"
+    },
+    {
+     "type": "knot",
+     "note": "modelled woven ball"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front strip, Root_M 778; separable (measured)",
+    "edges": "tube about 6 sides",
+    "ends": "doubled stem cut square",
+    "closure": "button through the opposite loop",
+    "modelled": "rosette, button strands",
+    "in_normal_map": "cord texture",
+    "in_colour_only": "gold"
+   },
+   "notes": "Copy of #13.",
+   "reference_value": 2,
+   "technique": [
+    "1,547 tris",
+    "off the skin 43 mm median: on the hanging panel"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "button half"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Body_Queen_02#25",
+   "match": {
+    "mesh": "Body.Dress.UV2",
+    "triangles": 1535,
+    "centroid_cm": [
+     -8,
+     51,
+     -9
+    ]
+   },
+   "name": "half frog closure with a woven knot button, knee, her left, gold",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "rosette with ball button"
+    },
+    {
+     "type": "knot",
+     "note": "modelled woven ball"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front strip, Root_M 774; separable (measured)",
+    "edges": "tube about 6 sides",
+    "ends": "stem cut square",
+    "closure": "button through the opposite loop",
+    "modelled": "rosette, button strands",
+    "in_normal_map": "cord texture",
+    "in_colour_only": "gold"
+   },
+   "notes": "Lowest frog; measured zone 'knee' is right.",
+   "reference_value": 2,
+   "technique": [
+    "1,535 tris",
+    "off the skin 68 mm median: on the hanging panel"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dress-front-frogs",
+    "what": "diagonal front opening of the qipao closed by frog closures, neck to knee",
+    "role": "button half"
+   }
+  }
+ ]
+}

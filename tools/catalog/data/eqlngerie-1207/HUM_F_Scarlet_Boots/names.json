@@ -1,0 +1,77 @@
+{
+  "visual": "HUM_F_Scarlet_Boots",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Scarlet_Boots#01",
+      "match": {
+        "mesh": "Boots.HighHeels.Leg.Stocking",
+        "triangles": 4042,
+        "centroid_cm": [
+          0,
+          22,
+          1
+        ]
+      },
+      "name": "thigh-high stocking with lace top",
+      "type": "stocking",
+      "also": [
+        "lace"
+      ],
+      "features": [
+        {
+          "type": "lace",
+          "note": "lace band and scalloped top in colour"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Knee_R 870, Knee_L 867, Hip_L/R, 3 influences",
+        "edges": "scallop top in alpha",
+        "ends": null,
+        "closure": null,
+        "modelled": "pair 4,042 tris, foot included",
+        "in_normal_map": "lace",
+        "in_colour_only": "lace band"
+      },
+      "notes": "Name 'Scarlet Heels'.",
+      "reference_value": 2,
+      "technique": [
+        "Stocking as a second skin: off the skin -14 / 3 / 12 mm."
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Scarlet_Boots#02",
+      "match": {
+        "mesh": "Boots.HighHeels.Leg.Heels",
+        "triangles": 2180,
+        "centroid_cm": [
+          0,
+          6,
+          2
+        ]
+      },
+      "name": "platform court shoe with stiletto heel",
+      "type": "heel",
+      "also": [
+        "shoe"
+      ],
+      "features": null,
+      "construction": {
+        "held_by": "rigid, weighted to Knee_L/Knee_R only with 1 influence",
+        "edges": null,
+        "ends": null,
+        "closure": null,
+        "modelled": "pair 2,180 tris, platform and stiletto modelled",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "Rigid shoe on the knee bone, 1 influence, as this mod does for heels."
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

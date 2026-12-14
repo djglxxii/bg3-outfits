@@ -1,0 +1,1 @@
+Same dress as BaseBody cut for the larger-bust body (measured: 48,424 drawn triangles). The cords, belt, thigh band and thong match Split_02; halter and long panels are the BaseBody shapes (Outer/Inner meshes, cloth flag, one ClothPhysics proxy on Outer). The skin piece (4,834) has no cloth flag here (measured).

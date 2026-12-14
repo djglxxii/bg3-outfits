@@ -1,0 +1,355 @@
+{
+ "visual": "HUM_F_CLT_Refugees_Shirt_A_1",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "lacing cross strip, top, one diagonal",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing cross strip, top, one diagonal"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.417 (measured)",
+    "ends": null,
+    "closure": "laced V neckline",
+    "modelled": "flat strip",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#01. 30 tris each; eight flat strips #01-08 form the crossed lacing.",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.7 x 2.3 x 2.6 cm",
+    "skinned, bones Chest_M (24), max 2 influences",
+    "off the skin median 7.98 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "lacing cross strip, top, other diagonal",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing cross strip, top, other diagonal"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.333 (measured)",
+    "ends": null,
+    "closure": "laced V",
+    "modelled": "flat strip",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#02. Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.7 x 2.2 x 2.4 cm",
+    "skinned, bones Chest_M (24), max 2 influences",
+    "off the skin median 6.15 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 50,
+    "centroid_cm": [
+     -2,
+     147,
+     -9
+    ]
+   },
+   "name": "lacing tail, her left, hanging",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing tail, her left, hanging"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.8 (measured)",
+    "ends": null,
+    "closure": "free end",
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#03. Loose end of the lace.",
+   "reference_value": 1,
+   "technique": [
+    "50 triangles, 1.8 x 4.0 x 4.7 cm",
+    "skinned, bones Chest_M (30), max 3 influences",
+    "off the skin median 11.82 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     2,
+     147,
+     -9
+    ]
+   },
+   "name": "lacing tail, her right, hanging",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing tail, her right, hanging"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.881 (measured)",
+    "ends": null,
+    "closure": "free end",
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#04. Loose end of the lace.",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 1.4 x 5.3 x 6.0 cm",
+    "skinned, bones Chest_M (42), max 3 influences",
+    "off the skin median 13.45 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     145,
+     -9
+    ]
+   },
+   "name": "lacing cross strip, middle",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing cross strip, middle"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.375 (measured)",
+    "ends": null,
+    "closure": "laced V",
+    "modelled": "flat strip",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#05. Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.6 x 2.3 x 2.6 cm",
+    "skinned, bones Chest_M (24), max 3 influences",
+    "off the skin median 8.57 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     145,
+     -10
+    ]
+   },
+   "name": "lacing cross strip, middle, other diagonal",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing cross strip, middle, other diagonal"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.375 (measured)",
+    "ends": null,
+    "closure": "laced V",
+    "modelled": "flat strip",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#06. Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.5 x 1.9 x 2.3 cm",
+    "skinned, bones Chest_M (24), max 3 influences",
+    "off the skin median 8.3 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     143,
+     -11
+    ]
+   },
+   "name": "lacing cross strip, low",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing cross strip, low"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.458 (measured)",
+    "ends": null,
+    "closure": "laced V",
+    "modelled": "flat strip",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#07. Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.1 x 2.1 x 2.2 cm",
+    "skinned, bones Chest_M (24), max 3 influences",
+    "off the skin median 10.78 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     143,
+     -11
+    ]
+   },
+   "name": "lacing cross strip, low, other diagonal",
+   "type": "lacing",
+   "also": [],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "lacing cross strip, low, other diagonal"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.375 (measured)",
+    "ends": null,
+    "closure": "laced V",
+    "modelled": "flat strip",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Refugees_Shirt_A#08. Same as #01.",
+   "reference_value": 1,
+   "technique": [
+    "30 triangles, 2.2 x 1.7 x 2.9 cm",
+    "skinned, bones Chest_M (24), max 3 influences",
+    "off the skin median 11.61 mm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_A_1#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_1_Mesh",
+    "triangles": 2636,
+    "centroid_cm": [
+     0,
+     136,
+     0
+    ]
+   },
+   "name": "laced tunic shirt, body and long sleeves as one piece",
+   "type": "tunic",
+   "also": [
+    "sleeve",
+    "lacing"
+   ],
+   "features": [
+    {
+     "type": "tunic",
+     "note": "front, back and sleeves merged in one part"
+    },
+    {
+     "type": "lacing",
+     "note": "crossed strips #01-08"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (423), Spine1_M, Shoulder twists",
+    "edges": "open sheet, thickness share 0.008 (measured)",
+    "ends": null,
+    "closure": "laced slit",
+    "modelled": "body and sleeves",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Variant of HUM_F_CLT_Refugees_Shirt_A (#09-11 there), z from 1.09 m: shorter hem; some lacing strips rigid here.",
+   "reference_value": 2,
+   "technique": [
+    "2,636 triangles, 118 x 47 x 28 cm",
+    "single LOD only (no LOD1-4, unlike Refugees_Shirt_A)"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

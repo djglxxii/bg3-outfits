@@ -1,0 +1,237 @@
+{
+ "visual": "HUM_F_ARM_BG_Watch_C_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BG_Watch_C_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Pants_Mesh",
+    "triangles": 346,
+    "centroid_cm": [
+     7,
+     99,
+     0
+    ]
+   },
+   "name": "thigh pouch, her right",
+   "type": "pouch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "346 triangles, 33.7 x 30.6 x 24.3 cm, off skin median 4.85 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_C_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Pants_Mesh",
+    "triangles": 324,
+    "centroid_cm": [
+     -8,
+     98,
+     0
+    ]
+   },
+   "name": "thigh patch, her right",
+   "type": "patch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "324 triangles, 19.1 x 30.5 x 24.3 cm, off skin median 5.68 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_C_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Pants_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     72,
+     -6
+    ]
+   },
+   "name": "strap on the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 11.9 x 3.0 x 3.8 cm, off skin median 18.23 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.978, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_C_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Pants_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     6,
+     64,
+     -5
+    ]
+   },
+   "name": "tiny rivet",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 0.6 x 2.4 x 0.2 cm, off skin median 9.11 mm",
+    "bones Hip_R; max 3 influences",
+    "thickness share 0.875, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_C_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Pants_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     -6,
+     64,
+     -5
+    ]
+   },
+   "name": "tiny rivet, second",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 0.6 x 2.3 x 0.2 cm, off skin median 14.17 mm",
+    "bones Hip_L; max 3 influences",
+    "thickness share 0.75, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_C_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Pants_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     64,
+     -6
+    ]
+   },
+   "name": "buckle on the thigh, pair",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 14.1 x 3.8 x 4.2 cm, off skin median 15.44 mm",
+    "bones Hip_L, Hip_R; max 3 influences",
+    "thickness share 0.963, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_C_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Pants_Mesh",
+    "triangles": 1596,
+    "centroid_cm": [
+     0,
+     55,
+     2
+    ]
+   },
+   "name": "fitted trousers, pair",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1596 triangles, 39.4 x 87.2 x 22.8 cm, off skin median 7.79 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.021, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

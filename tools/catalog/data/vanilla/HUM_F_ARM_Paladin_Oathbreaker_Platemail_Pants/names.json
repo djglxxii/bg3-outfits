@@ -1,0 +1,418 @@
+{
+ "visual": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 502,
+    "centroid_cm": [
+     0,
+     100,
+     1
+    ]
+   },
+   "name": "breeches",
+   "type": "trousers",
+   "also": [
+    "breeches"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "502 triangles, 40.0 x 28.8 x 25.3 cm, off skin median 6.99 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.095, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     92,
+     -8
+    ]
+   },
+   "name": "front hip plate",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 43.2 x 20.0 x 13.4 cm, off skin median 26.47 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.187, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     86,
+     -6
+    ]
+   },
+   "name": "front hip plate, second",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 41.5 x 19.2 x 13.0 cm, off skin median 20.7 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.394, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 2680,
+    "centroid_cm": [
+     0,
+     68,
+     2
+    ]
+   },
+   "name": "fitted thigh leg, pair",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2680 triangles, 41.9 x 60.9 x 24.2 cm, off skin median 12.46 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L; max 3 influences",
+    "thickness share 0.339, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     60,
+     9
+    ]
+   },
+   "name": "strap round the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 18.6 x 3.0 x 0.9 cm, off skin median 18.05 mm",
+    "bones Hip_L, Hip_R; max 2 influences",
+    "thickness share 0.889, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     60,
+     8
+    ]
+   },
+   "name": "strap round the thigh, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 23.0 x 3.5 x 1.4 cm, off skin median 14.43 mm",
+    "bones Hip_L, Hip_R; max 2 influences",
+    "thickness share 0.989, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     60,
+     9
+    ]
+   },
+   "name": "thin strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 23.3 x 0.4 x 1.0 cm, off skin median 16.59 mm",
+    "bones Hip_L, Hip_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     60,
+     7
+    ]
+   },
+   "name": "buckle strap, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 29.0 x 2.9 x 5.7 cm, off skin median 11.95 mm",
+    "bones Hip_L, Hip_R; max 2 influences",
+    "thickness share 0.731, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     60,
+     7
+    ]
+   },
+   "name": "small buckle, pair",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 18.2 x 3.2 x 3.5 cm, off skin median 15.53 mm",
+    "bones Hip_L, Hip_R; max 2 influences",
+    "thickness share 0.806, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 684,
+    "centroid_cm": [
+     0,
+     60,
+     -1
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "684 triangles, 34.9 x 24.3 x 19.0 cm, off skin median 21.59 mm",
+    "bones Knee_L, Knee_R; max 4 influences",
+    "thickness share 0.11, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 920,
+    "centroid_cm": [
+     0,
+     59,
+     2
+    ]
+   },
+   "name": "knee wing, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "920 triangles, 42.1 x 32.4 x 10.2 cm, off skin median 42.05 mm",
+    "bones Knee_L, Knee_R; max 3 influences",
+    "thickness share 0.422, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_Pants_Mesh",
+    "triangles": 382,
+    "centroid_cm": [
+     0,
+     23,
+     5
+    ]
+   },
+   "name": "lower leg, pair",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "382 triangles, 31.3 x 40.6 x 12.2 cm, off skin median 0.57 mm",
+    "bones Knee_L, Knee_R, Ankle_R; max 2 influences",
+    "thickness share 0.184, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

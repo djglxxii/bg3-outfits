@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_ARM_Demon_A_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Demon_A_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Gloves_Mesh",
+    "triangles": 3216,
+    "centroid_cm": [
+     0,
+     127,
+     2
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3216 triangles, 123.9 x 19.1 x 15.9 cm, off skin median 14.59 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.115, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Gloves_Mesh",
+    "triangles": 4036,
+    "centroid_cm": [
+     0,
+     113,
+     -5
+    ]
+   },
+   "name": "glove, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4036 triangles, 143.9 x 13.9 x 12.3 cm, off skin median 1.26 mm",
+    "bones Wrist_R, Wrist_L, MiddleFinger3_L; max 4 influences",
+    "thickness share 0.012, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

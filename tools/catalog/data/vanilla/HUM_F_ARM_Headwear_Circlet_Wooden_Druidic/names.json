@@ -1,0 +1,186 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic_Leaves_Mesh",
+    "triangles": 66,
+    "centroid_cm": [
+     -7,
+     177,
+     -6
+    ]
+   },
+   "name": "flat leaf card, 1",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "66 triangles, 1.6 x 2.1 x 1.3 cm, off skin median 226.98 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic_Leaves_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     -3,
+     177,
+     -9
+    ]
+   },
+   "name": "flat leaf card, 2",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 3.4 x 2.6 x 1.8 cm, off skin median 239.09 mm",
+    "bones ; max None influences",
+    "thickness share 0.091, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic_Leaves_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     5,
+     176,
+     -8
+    ]
+   },
+   "name": "flat leaf card, 3",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 4.5 x 2.6 x 4.4 cm, off skin median 227.3 mm",
+    "bones ; max None influences",
+    "thickness share 0.082, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic_Mesh",
+    "triangles": 4130,
+    "centroid_cm": [
+     0,
+     176,
+     -7
+    ]
+   },
+   "name": "carved wooden circlet band",
+   "type": "circlet",
+   "also": [
+    "crown",
+    "wood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4130 triangles, 16.6 x 4.5 x 20.5 cm, off skin median 227.44 mm",
+    "bones ; max None influences",
+    "thickness share 0.919, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_Wooden_Druidic_Leaves_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     0,
+     175,
+     -5
+    ]
+   },
+   "name": "flat leaf card, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 16.0 x 0.9 x 4.1 cm, off skin median 203.97 mm",
+    "bones ; max None influences",
+    "thickness share 0.176, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

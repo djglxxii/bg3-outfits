@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Circlet_Shadowheart",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_Shadowheart#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_Shadowheart_Mesh",
+    "triangles": 1770,
+    "centroid_cm": [
+     0,
+     176,
+     -6
+    ]
+   },
+   "name": "circlet band",
+   "type": "circlet",
+   "also": [
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1770 triangles, 15.9 x 1.6 x 21.2 cm, off skin median 238.14 mm",
+    "bones ; max None influences",
+    "thickness share 0.951, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Circlet_Shadowheart#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Circlet_Shadowheart_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     176,
+     -10
+    ]
+   },
+   "name": "small front gem",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 2.3 x 3.2 x 0.9 cm, off skin median 241.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.965, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

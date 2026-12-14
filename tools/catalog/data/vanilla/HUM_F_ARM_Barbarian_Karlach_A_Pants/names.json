@@ -1,0 +1,274 @@
+{
+ "visual": "HUM_F_ARM_Barbarian_Karlach_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 984,
+    "centroid_cm": [
+     0,
+     106,
+     8
+    ]
+   },
+   "name": "hip panel",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "984 triangles, 38.3 x 26.1 x 15.9 cm, off skin median 7.21 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 774,
+    "centroid_cm": [
+     -1,
+     105,
+     -8
+    ]
+   },
+   "name": "hip panel, second",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "774 triangles, 38.3 x 24.5 x 11.9 cm, off skin median 7.19 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.009, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     -9,
+     97,
+     -9
+    ]
+   },
+   "name": "small strap on the thigh",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 5.5 x 9.9 x 2.1 cm, off skin median 9.35 mm",
+    "bones Hip_L_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.043, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     0,
+     96,
+     -1
+    ]
+   },
+   "name": "crotch panel",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 6.6 x 4.9 x 17.6 cm, off skin median 5.93 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 1841,
+    "centroid_cm": [
+     -9,
+     70,
+     1
+    ]
+   },
+   "name": "trouser leg, outer",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1841 triangles, 19.1 x 86.8 x 22.4 cm, off skin median 6.37 mm",
+    "bones Hip_L_Twist_01, Knee_L, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.004, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 1839,
+    "centroid_cm": [
+     10,
+     65,
+     2
+    ]
+   },
+   "name": "trouser leg, inner",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1839 triangles, 18.8 x 86.8 x 21.8 cm, off skin median 6.97 mm",
+    "bones Hip_R_Twist_02, Hip_R_Twist_01, Knee_R; max 4 influences",
+    "thickness share 0.038, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 355,
+    "centroid_cm": [
+     -11,
+     53,
+     -4
+    ]
+   },
+   "name": "knee wrap",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "355 triangles, 15.5 x 13.1 x 7.3 cm, off skin median 28.75 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Pants_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     -9,
+     52,
+     3
+    ]
+   },
+   "name": "small fitting at the knee",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 11.4 x 4.5 x 12.4 cm, off skin median 7.87 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 0.703, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

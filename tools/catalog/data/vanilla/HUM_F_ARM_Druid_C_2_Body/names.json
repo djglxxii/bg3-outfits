@@ -1,0 +1,905 @@
+{
+ "visual": "HUM_F_ARM_Druid_C_2_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     153,
+     -4
+    ]
+   },
+   "name": "neck tie cord at the collar",
+   "type": "cord",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "closed thin tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 2.3 x 2.3 x 0.7 cm, off skin median 13.21 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.728, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     3,
+     149,
+     -7
+    ]
+   },
+   "name": "twisted rope wrap binding, chest straps, pair",
+   "type": "rope",
+   "also": [
+    "cord",
+    "binding",
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "twist as geometry",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "216 triangles, 18.1 x 3.4 x 3.4 cm, off skin median 16.15 mm",
+    "bones Chest_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.813, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     2,
+     147,
+     -9
+    ]
+   },
+   "name": "twisted rope wrap binding, chest strap, her right, three turns",
+   "type": "rope",
+   "also": [
+    "cord",
+    "binding",
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "twist as geometry",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "272 triangles, 3.6 x 2.7 x 2.7 cm, off skin median 20.58 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.586, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     147,
+     11
+    ]
+   },
+   "name": "riveted strap end, shoulders, pair",
+   "type": "strap",
+   "also": [
+    "rivet",
+    "strap end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "rivets",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 24.8 x 4.0 x 1.0 cm, off skin median 9.8 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.788, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 1028,
+    "centroid_cm": [
+     0,
+     146,
+     0
+    ]
+   },
+   "name": "pointed bib collar over the chest",
+   "type": "collar",
+   "also": [
+    "bib",
+    "yoke"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to neck and chest",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "leaf tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1028 triangles, 33.8 x 31.0 x 27.3 cm, off skin median 6.87 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.886, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 1886,
+    "centroid_cm": [
+     -1,
+     144,
+     0
+    ]
+   },
+   "name": "crossed harness straps with feather tooling",
+   "type": "harness",
+   "also": [
+    "strap",
+    "cross strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed straps",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1886 triangles, 32.9 x 22.8 x 27.0 cm, off skin median 12.87 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.574, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 824,
+    "centroid_cm": [
+     1,
+     144,
+     -12
+    ]
+   },
+   "name": "short rope wraps binding the ring to the harness, four",
+   "type": "rope",
+   "also": [
+    "binding",
+    "lashing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "824 triangles, 14.9 x 9.0 x 7.5 cm, off skin median 13.06 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.9, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     -5,
+     144,
+     -12
+    ]
+   },
+   "name": "twisted rope wrap binding, chest, her left",
+   "type": "rope",
+   "also": [
+    "cord",
+    "binding",
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "twist as geometry",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "176 triangles, 2.3 x 1.6 x 1.6 cm, off skin median 14.34 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.72, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     1,
+     143,
+     -13
+    ]
+   },
+   "name": "round tree-of-life medallion",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "boss",
+    "tree"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed disc",
+    "ends": null,
+    "closure": null,
+    "modelled": "raised beads and rim tabs",
+    "in_normal_map": "tree relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "360 triangles, 9.5 x 8.8 x 6.1 cm, off skin median 17.23 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.246, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     143,
+     12
+    ]
+   },
+   "name": "riveted strap end, upper back, pair",
+   "type": "strap",
+   "also": [
+    "rivet",
+    "strap end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "rivets",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 15.3 x 4.3 x 0.7 cm, off skin median 14.27 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.72, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 700,
+    "centroid_cm": [
+     -1,
+     142,
+     -13
+    ]
+   },
+   "name": "braided rope ring framing the medallion",
+   "type": "ring",
+   "also": [
+    "rope",
+    "braid",
+    "wreath"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed braided tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "braid",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "700 triangles, 12.1 x 10.4 x 7.9 cm, off skin median 16.69 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.442, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     -1,
+     138,
+     -12
+    ]
+   },
+   "name": "short rope lashings round the ring, eight",
+   "type": "rope",
+   "also": [
+    "lashing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 25.4 x 21.7 x 8.1 cm, off skin median 8.93 mm",
+    "bones Chest_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.869, open sheet, 8 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     -8,
+     135,
+     -2
+    ]
+   },
+   "name": "long hanging sash tail, her left",
+   "type": "sash",
+   "also": [
+    "tail",
+    "streamer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 21.6 x 42.9 x 25.7 cm, off skin median 6.43 mm",
+    "bones Chest_M, Scapula_L, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.966, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 652,
+    "centroid_cm": [
+     8,
+     135,
+     -1
+    ]
+   },
+   "name": "long hanging sash tail, her right",
+   "type": "sash",
+   "also": [
+    "tail",
+    "streamer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "652 triangles, 21.5 x 42.9 x 25.9 cm, off skin median 7.72 mm",
+    "bones Chest_M, Scapula_R, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.96, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 688,
+    "centroid_cm": [
+     2,
+     132,
+     -14
+    ]
+   },
+   "name": "short rope lashings on the lower harness, five",
+   "type": "rope",
+   "also": [
+    "lashing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "688 triangles, 16.5 x 14.2 x 2.8 cm, off skin median 9.79 mm",
+    "bones Spine2_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.902, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     7,
+     129,
+     -13
+    ]
+   },
+   "name": "twisted rope wrap binding, chest, her right",
+   "type": "rope",
+   "also": [
+    "cord",
+    "binding",
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "twist as geometry",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "168 triangles, 1.9 x 2.9 x 1.6 cm, off skin median 12.12 mm",
+    "bones Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.867, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     1,
+     128,
+     -7
+    ]
+   },
+   "name": "tooled leather band round the chest",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the chest",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "leaf tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 24.5 x 5.3 x 21.7 cm, off skin median 10.46 mm",
+    "bones Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.842, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 6953,
+    "centroid_cm": [
+     0,
+     115,
+     0
+    ]
+   },
+   "name": "sleeveless tunic with stand collar and a split dagged skirt",
+   "type": "tunic",
+   "also": [
+    "dress",
+    "dagging",
+    "skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "dagged hem",
+    "in_normal_map": "seams and leaf tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "6953 triangles, 47.9 x 130.5 x 32.0 cm, off skin median 10.88 mm",
+    "bones Chest_M, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.332, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     112,
+     8
+    ]
+   },
+   "name": "riveted strap end, hips, pair",
+   "type": "strap",
+   "also": [
+    "rivet",
+    "strap end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "rivets",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 23.5 x 5.2 x 3.0 cm, off skin median 9.09 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.72, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 648,
+    "centroid_cm": [
+     1,
+     110,
+     -5
+    ]
+   },
+   "name": "keeper loop on the hip belt, six repeats",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt",
+    "edges": "closed strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "648 triangles, 32.7 x 9.1 x 24.2 cm, off skin median 15.66 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.765, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 923,
+    "centroid_cm": [
+     -5,
+     110,
+     -6
+    ]
+   },
+   "name": "tooled hip belt with a ring",
+   "type": "belt",
+   "also": [
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "923 triangles, 32.1 x 6.5 x 23.9 cm, off skin median 16.52 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.584, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     8,
+     109,
+     -12
+    ]
+   },
+   "name": "shaped buckle frame with a bar",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt",
+    "edges": "closed tube with a bar",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 4.4 x 3.8 x 1.1 cm, off skin median 21.2 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.582, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 1868,
+    "centroid_cm": [
+     -1,
+     95,
+     -11
+    ]
+   },
+   "name": "front hanging ornament: a ring on a cord over two feather-tooled tabs",
+   "type": "pendant",
+   "also": [
+    "ring",
+    "cord",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hangs from the belt",
+    "edges": "closed solids and strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1868 triangles, 34.4 x 47.0 x 26.5 cm, off skin median 68.44 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.351, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     71,
+     -11
+    ]
+   },
+   "name": "narrow pointed hanging tab, pair",
+   "type": "tab",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hangs from the belt",
+    "edges": "thin closed strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "368 triangles, 13.1 x 66.2 x 2.2 cm, off skin median 58.24 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.34, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_C_2_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_C_2_Body_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     69,
+     -11
+    ]
+   },
+   "name": "narrow pointed hanging tab, centre",
+   "type": "tab",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hangs from the belt",
+    "edges": "thin closed strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 5.4 x 68.6 x 1.8 cm, off skin median 78.05 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

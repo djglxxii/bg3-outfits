@@ -1,0 +1,140 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Leather_G",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_G#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_G_Mesh",
+    "triangles": 2648,
+    "centroid_cm": [
+     0,
+     178,
+     0
+    ]
+   },
+   "name": "helm shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2648 triangles, 19.3 x 14.9 x 23.4 cm, off skin median 226.52 mm",
+    "bones ; max None influences",
+    "thickness share 0.311, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_G#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_G_Mesh",
+    "triangles": 2824,
+    "centroid_cm": [
+     0,
+     172,
+     -10
+    ]
+   },
+   "name": "helm front shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2824 triangles, 15.6 x 20.2 x 6.7 cm, off skin median 206.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.527, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_G#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_G_Mesh",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     171,
+     7
+    ]
+   },
+   "name": "front piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "932 triangles, 18.1 x 11.5 x 7.8 cm, off skin median 151.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.938, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_G#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_G_Mesh",
+    "triangles": 2222,
+    "centroid_cm": [
+     0,
+     171,
+     -2
+    ]
+   },
+   "name": "leather cheek guard, pair",
+   "type": "cheek guard",
+   "also": [
+    "helmet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2222 triangles, 19.0 x 14.3 x 14.6 cm, off skin median 162.32 mm",
+    "bones ; max None influences",
+    "thickness share 0.922, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

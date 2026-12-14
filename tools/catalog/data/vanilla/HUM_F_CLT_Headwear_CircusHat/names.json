@@ -1,0 +1,72 @@
+{
+ "visual": "HUM_F_CLT_Headwear_CircusHat",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_CircusHat#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_CircusHat_Mesh",
+    "triangles": 322,
+    "centroid_cm": [
+     3,
+     179,
+     -9
+    ]
+   },
+   "name": "side ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "322 triangles, 5.9 x 3.3 x 3.9 cm, off skin median 255.07 mm",
+    "bones ; max None influences",
+    "thickness share 0.589, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_CircusHat#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_CircusHat_Mesh",
+    "triangles": 922,
+    "centroid_cm": [
+     0,
+     177,
+     0
+    ]
+   },
+   "name": "small hat",
+   "type": "hat",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "922 triangles, 20.8 x 14.4 x 26.1 cm, off skin median 215.08 mm",
+    "bones ; max None influences",
+    "thickness share 0.468, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

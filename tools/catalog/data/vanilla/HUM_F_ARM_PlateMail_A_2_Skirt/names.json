@@ -1,0 +1,542 @@
+{
+ "visual": "HUM_F_ARM_PlateMail_A_2_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     115,
+     -9
+    ]
+   },
+   "name": "waist band",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 30.3 x 23.4 x 14.7 cm, off skin median 0.38 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.779, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Plate_Mesh",
+    "triangles": 268,
+    "centroid_cm": [
+     -12,
+     108,
+     0
+    ]
+   },
+   "name": "hip plate, her right",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "268 triangles, 24.0 x 17.0 x 30.3 cm, off skin median 32.74 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.633, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Plate_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     -13,
+     104,
+     1
+    ]
+   },
+   "name": "thigh plate, her right",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 25.6 x 27.0 x 31.0 cm, off skin median 29.47 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Plate_Mesh",
+    "triangles": 353,
+    "centroid_cm": [
+     -13,
+     99,
+     1
+    ]
+   },
+   "name": "thigh plate, second, her right",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "353 triangles, 26.1 x 29.6 x 31.5 cm, off skin median 33.84 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.492, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 82,
+    "centroid_cm": [
+     -17,
+     95,
+     13
+    ]
+   },
+   "name": "long hanging strip, 1",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "82 triangles, 16.1 x 38.9 x 14.8 cm, off skin median 47.46 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.205, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     -19,
+     92,
+     -11
+    ]
+   },
+   "name": "long hanging strip, 2",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 13.5 x 40.6 x 9.7 cm, off skin median 61.22 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.1, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 98,
+    "centroid_cm": [
+     5,
+     92,
+     -14
+    ]
+   },
+   "name": "long hanging strip, 3",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "98 triangles, 10.6 x 55.0 x 8.3 cm, off skin median 56.07 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.25, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#08",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 98,
+    "centroid_cm": [
+     13,
+     87,
+     -13
+    ]
+   },
+   "name": "long hanging strip, 4",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "98 triangles, 15.0 x 57.0 x 8.7 cm, off skin median 64.31 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.192, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#09",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     -23,
+     83,
+     -2
+    ]
+   },
+   "name": "long hanging strip, 5",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 12.8 x 43.4 x 7.7 cm, off skin median 61.05 mm",
+    "bones Hip_L_Twist_01, Hip_L_Twist_02, Hip_L; max 3 influences; cloth-simulated",
+    "thickness share 0.125, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#10",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     20,
+     82,
+     -8
+    ]
+   },
+   "name": "long hanging strip, 6",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 16.5 x 69.3 x 10.9 cm, off skin median 60.65 mm",
+    "bones Hip_R_Twist_01, Root_M, Hip_R; max 4 influences; cloth-simulated",
+    "thickness share 0.117, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#11",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 130,
+    "centroid_cm": [
+     21,
+     82,
+     0
+    ]
+   },
+   "name": "long hanging strip, 7",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "130 triangles, 16.5 x 81.7 x 11.0 cm, off skin median 52.13 mm",
+    "bones Hip_R_Twist_01, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.103, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#12",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 82,
+    "centroid_cm": [
+     -21,
+     81,
+     6
+    ]
+   },
+   "name": "long hanging strip, 8",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "82 triangles, 11.1 x 47.0 x 12.3 cm, off skin median 48.54 mm",
+    "bones Hip_L_Twist_01, Hip_L, Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.205, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#13",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 146,
+    "centroid_cm": [
+     19,
+     76,
+     9
+    ]
+   },
+   "name": "long hanging strip, 9",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "146 triangles, 19.3 x 90.9 x 15.9 cm, off skin median 71.9 mm",
+    "bones Hip_R_Twist_01, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.132, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#14",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     2,
+     74,
+     17
+    ]
+   },
+   "name": "long hanging strip, 10",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 9.8 x 90.2 x 18.7 cm, off skin median 97.58 mm",
+    "bones Hip_R_Twist_01, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.056, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Skirt#15",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Skirt_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     12,
+     74,
+     15
+    ]
+   },
+   "name": "long hanging strip, 11",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 17.7 x 94.8 x 19.7 cm, off skin median 86.11 mm",
+    "bones Hip_R_Twist_01, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.042, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

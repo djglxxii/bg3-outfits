@@ -1,0 +1,840 @@
+{
+ "visual": "HUM_F_ARM_Splint_Adamantine_Belt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     121,
+     8
+    ]
+   },
+   "name": "small belt or apron fitting, 1",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 2.3 x 3.5 x 1.1 cm, off skin median 41.51 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.839, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     121,
+     7
+    ]
+   },
+   "name": "small belt or apron fitting, 2",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 17.0 x 3.7 x 1.7 cm, off skin median 36.49 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.645, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     121,
+     2
+    ]
+   },
+   "name": "small belt or apron fitting, 3",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 27.3 x 3.8 x 2.8 cm, off skin median 26.54 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.806, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 1139,
+    "centroid_cm": [
+     2,
+     120,
+     -4
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1139 triangles, 30.4 x 11.5 x 27.3 cm, off skin median 20.93 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.241, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     14,
+     119,
+     -5
+    ]
+   },
+   "name": "small belt or apron fitting, 4",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 1.5 x 3.6 x 2.5 cm, off skin median 19.7 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.548, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     -12,
+     119,
+     -7
+    ]
+   },
+   "name": "small belt or apron fitting, 5",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 1.7 x 3.6 x 2.4 cm, off skin median 15.34 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.839, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     8,
+     119,
+     -11
+    ]
+   },
+   "name": "belt buckle",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 4.0 x 5.8 x 3.1 cm, off skin median 16.77 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.528, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     -6,
+     118,
+     -13
+    ]
+   },
+   "name": "small belt or apron fitting, 6",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 2.7 x 3.6 x 1.3 cm, off skin median 20.24 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.839, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     2,
+     118,
+     -13
+    ]
+   },
+   "name": "small belt or apron fitting, 7",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 2.7 x 3.6 x 0.8 cm, off skin median 18.34 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.935, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     0,
+     114,
+     11
+    ]
+   },
+   "name": "small belt or apron fitting, 8",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 16.8 x 7.4 x 6.2 cm, off skin median 37.82 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.143, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 39,
+    "centroid_cm": [
+     -12,
+     114,
+     0
+    ]
+   },
+   "name": "small belt or apron fitting, 9",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "39 triangles, 16.7 x 7.7 x 26.4 cm, off skin median 21.64 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.641, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     10,
+     111,
+     -9
+    ]
+   },
+   "name": "small belt or apron fitting, 10",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 22.9 x 13.8 x 18.8 cm, off skin median 24.38 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.364, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     0,
+     104,
+     11
+    ]
+   },
+   "name": "apron front panel",
+   "type": "tabard",
+   "also": [
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 26.9 x 26.3 x 10.4 cm, off skin median 11.32 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.163, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     19,
+     102,
+     6
+    ]
+   },
+   "name": "small belt or apron fitting, 11",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 11.6 x 29.9 x 11.9 cm, off skin median 37.04 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.225, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     100,
+     -13
+    ]
+   },
+   "name": "apron strip at the front",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "200 triangles, 22.3 x 38.9 x 6.7 cm, off skin median 42.15 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.15, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 996,
+    "centroid_cm": [
+     0,
+     94,
+     -4
+    ]
+   },
+   "name": "splint thigh plate, pair",
+   "type": "tasset",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "996 triangles, 51.0 x 52.5 x 23.5 cm, off skin median 26.95 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.098, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Belt_Mesh",
+    "triangles": 87,
+    "centroid_cm": [
+     18,
+     93,
+     12
+    ]
+   },
+   "name": "small belt or apron fitting, 12",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "87 triangles, 16.2 x 46.4 x 16.0 cm, off skin median 62.32 mm",
+    "bones Hip_R_Twist_01, Root_M, Hip_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.136, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 1032,
+    "centroid_cm": [
+     0,
+     91,
+     11
+    ]
+   },
+   "name": "splint thigh plate, lower, pair",
+   "type": "tasset",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1032 triangles, 52.1 x 64.3 x 17.9 cm, off skin median 51.02 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.095, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Accessories_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     82,
+     -13
+    ]
+   },
+   "name": "small belt or apron fitting, 13",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 22.6 x 4.0 x 1.4 cm, off skin median 53.17 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.952, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     0,
+     79,
+     -14
+    ]
+   },
+   "name": "small belt or apron fitting, 14",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 22.9 x 11.9 x 2.6 cm, off skin median 70.58 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.821, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 238,
+    "centroid_cm": [
+     0,
+     79,
+     -13
+    ]
+   },
+   "name": "small belt or apron fitting, 15",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "238 triangles, 23.8 x 10.6 x 2.0 cm, off skin median 56.39 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.618, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Accessories_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     77,
+     -15
+    ]
+   },
+   "name": "small belt or apron fitting, 16",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 2.8 x 4.2 x 0.9 cm, off skin median 104.2 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.806, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 286,
+    "centroid_cm": [
+     -1,
+     75,
+     -14
+    ]
+   },
+   "name": "small belt or apron fitting, 17",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "286 triangles, 15.0 x 10.2 x 1.5 cm, off skin median 81.34 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.769, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Belt#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Apron_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     74,
+     -14
+    ]
+   },
+   "name": "small belt or apron fitting, 18",
+   "type": "fitting",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 4.9 x 10.9 x 0.8 cm, off skin median 92.28 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.685, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

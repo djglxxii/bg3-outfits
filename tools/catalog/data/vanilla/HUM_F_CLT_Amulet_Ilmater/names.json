@@ -1,0 +1,99 @@
+{
+ "visual": "HUM_F_CLT_Amulet_Ilmater",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Amulet_Ilmater#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Amulet_Ilmater_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     0,
+     150,
+     -6
+    ]
+   },
+   "name": "closed neck cord of the Ilmater amulet with a jump ring at the bottom",
+   "type": "necklace",
+   "also": [
+    "cord",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "one continuous loop, no clasp or knot"
+    },
+    {
+     "type": "ring",
+     "note": "small jump ring at the bottom carries the medallion's bail"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck, Chest_M 200, Neck_M 104 (measured); sits 25 mm off the skin (median)",
+    "edges": "closed tube, no boundary edges",
+    "ends": "no ends: a closed loop through the jump ring",
+    "closure": "none behind the neck; slips over the head",
+    "modelled": "round cord tube and jump ring",
+    "in_normal_map": "none",
+    "in_colour_only": "cloth secondary 0.65, Custom_1 0.35"
+   },
+   "notes": "A plain round cord, not linked chain. Nothing closes it at the back.",
+   "reference_value": 2,
+   "technique": [
+    "608 triangles, drops 20 cm from the neck"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Amulet_Ilmater#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Amulet_Ilmater_Mesh",
+    "triangles": 650,
+    "centroid_cm": [
+     0,
+     141,
+     -15
+    ]
+   },
+   "name": "oval Ilmater medallion with bound hands, lettered rim and four bound holes",
+   "type": "pendant",
+   "also": [
+    "medallion",
+    "embossing",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "bound hands and lettered rim in the normal map"
+    },
+    {
+     "type": "cord",
+     "note": "four holes in the rim (top, bottom, sides) each with a cord binding drawn in the normal map"
+    },
+    {
+     "type": "pendant",
+     "note": "bound bail at the top through the cord's jump ring"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the jump ring of cord #01, rigid to Chest_M",
+    "edges": "closed solid, raised rolled rim",
+    "ends": "bail at the top",
+    "closure": "none",
+    "modelled": "oval disc, raised rim, four through-holes, bail",
+    "in_normal_map": "hands symbol, lettering, the wrapped cord bindings at the four holes",
+    "in_colour_only": "Custom_1 0.87; bindings dyed Cloth_Secondary"
+   },
+   "notes": "Detail is all normal map on a simple disc.",
+   "reference_value": 2,
+   "technique": [
+    "650 triangles, 5.9 x 6.4 x 4 cm",
+    "texel density 4,567/m, nearly twice the cord's",
+    "holes modelled, bindings round them only painted"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

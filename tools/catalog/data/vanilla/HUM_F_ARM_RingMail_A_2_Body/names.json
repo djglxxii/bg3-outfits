@@ -1,0 +1,892 @@
+{
+ "visual": "HUM_F_ARM_RingMail_A_2_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "square buckle frame with tongue, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 31.5 x 1.8 x 4.0 cm, off skin median 10.45 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.98, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     152,
+     2
+    ]
+   },
+   "name": "buckled strap over the shoulder, four, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "528 triangles, 33.6 x 8.2 x 14.6 cm, off skin median 8.06 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.906, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 539,
+    "centroid_cm": [
+     0,
+     151,
+     0
+    ]
+   },
+   "name": "padded high collar with front opening",
+   "type": "collar",
+   "also": [
+    "stand collar",
+    "gorget"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "539 triangles, 27.7 x 25.3 x 25.0 cm, off skin median 5.09 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.065, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     150,
+     3
+    ]
+   },
+   "name": "whip-stitched strap on the upper arm, pair",
+   "type": "strap",
+   "also": [
+    "whip stitch",
+    "stitched edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 42.2 x 9.5 x 14.3 cm, off skin median 22.55 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.975, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     150,
+     -4
+    ]
+   },
+   "name": "tooled round boss on the shoulder, pair",
+   "type": "boss",
+   "also": [
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 31.9 x 3.4 x 3.0 cm, off skin median 24.93 mm",
+    "bones Scapula_R, Scapula_L; max 2 influences",
+    "thickness share 0.922, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     149,
+     2
+    ]
+   },
+   "name": "whip-stitched strap, second, pair",
+   "type": "strap",
+   "also": [
+    "whip stitch",
+    "stitched edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 48.3 x 9.1 x 9.9 cm, off skin median 24.49 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.959, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "riveted angled shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rivets",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 58.6 x 18.4 x 16.5 cm, off skin median 24.14 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.916, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     148,
+     5
+    ]
+   },
+   "name": "whip-stitched strap, third, pair",
+   "type": "strap",
+   "also": [
+    "whip stitch",
+    "stitched edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 54.5 x 8.6 x 11.5 cm, off skin median 29.08 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.972, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     148,
+     5
+    ]
+   },
+   "name": "whip-stitched strap over the shoulder, pair",
+   "type": "strap",
+   "also": [
+    "whip stitch",
+    "stitched edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 48.9 x 10.4 x 13.1 cm, off skin median 21.36 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.901, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     146,
+     4
+    ]
+   },
+   "name": "whip-stitched strap, fourth, pair",
+   "type": "strap",
+   "also": [
+    "whip stitch",
+    "stitched edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 55.7 x 8.5 x 13.4 cm, off skin median 25.0 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.927, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     146,
+     4
+    ]
+   },
+   "name": "upper arm cuff plate, pair",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 64.6 x 17.1 x 17.3 cm, off skin median 18.02 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.937, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     144,
+     5
+    ]
+   },
+   "name": "pointed shoulder cop with stud, pair",
+   "type": "pauldron",
+   "also": [
+    "cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 65.2 x 11.1 x 11.8 cm, off skin median 31.43 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.93, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 1264,
+    "centroid_cm": [
+     0,
+     142,
+     5
+    ]
+   },
+   "name": "crossed whip-stitched straps round the arm, three, pair",
+   "type": "strap",
+   "also": [
+    "whip stitch",
+    "stitched edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1264 triangles, 65.1 x 14.1 x 12.9 cm, off skin median 21.42 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.945, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     0,
+     142,
+     -13
+    ]
+   },
+   "name": "strap with a round boss and pointed ends at the chest",
+   "type": "strap",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 11.0 x 2.7 x 1.9 cm, off skin median 16.71 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.892, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 824,
+    "centroid_cm": [
+     0,
+     138,
+     5
+    ]
+   },
+   "name": "pointed elbow cop, pair",
+   "type": "couter",
+   "also": [
+    "elbow cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "824 triangles, 81.2 x 9.6 x 11.2 cm, off skin median 21.25 mm",
+    "bones Shoulder_L, Shoulder_R, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.966, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 1086,
+    "centroid_cm": [
+     0,
+     136,
+     7
+    ]
+   },
+   "name": "ring-mail back panel",
+   "type": "panel",
+   "also": [
+    "ring mail",
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1086 triangles, 33.5 x 37.7 x 11.7 cm, off skin median 16.18 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences",
+    "thickness share 0.591, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 1128,
+    "centroid_cm": [
+     0,
+     136,
+     5
+    ]
+   },
+   "name": "V-shaped strap with a buckle at the arm, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1128 triangles, 76.8 x 14.7 x 11.9 cm, off skin median 19.22 mm",
+    "bones Shoulder_R, Shoulder_L, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.889, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     135,
+     -1
+    ]
+   },
+   "name": "curved padded strap at the shoulder, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 67.3 x 3.5 x 1.3 cm, off skin median 17.52 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R; max 4 influences",
+    "thickness share 0.475, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 2172,
+    "centroid_cm": [
+     0,
+     134,
+     -8
+    ]
+   },
+   "name": "tooled vest with four front toggles",
+   "type": "vest",
+   "also": [
+    "cuirass",
+    "ring mail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2172 triangles, 33.9 x 37.9 x 18.0 cm, off skin median 14.66 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.415, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 2256,
+    "centroid_cm": [
+     0,
+     132,
+     2
+    ]
+   },
+   "name": "fitted forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2256 triangles, 120.1 x 34.8 x 20.1 cm, off skin median 9.57 mm",
+    "bones Elbow_R, Elbow_L, Chest_M; max 4 influences",
+    "thickness share 0.173, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 1084,
+    "centroid_cm": [
+     1,
+     130,
+     -14
+    ]
+   },
+   "name": "toggle straps with round bosses down the front, three",
+   "type": "toggle",
+   "also": [
+    "frog",
+    "boss",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1084 triangles, 12.0 x 20.4 x 3.5 cm, off skin median 18.34 mm",
+    "bones Spine2_M, Chest_M; max 4 influences",
+    "thickness share 0.961, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 524,
+    "centroid_cm": [
+     0,
+     120,
+     -2
+    ]
+   },
+   "name": "open-ended fingerless glove band, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "524 triangles, 129.7 x 4.2 x 8.2 cm, off skin median 7.38 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.784, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 342,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "glove over the back of the hand, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "342 triangles, 121.5 x 5.8 x 7.1 cm, off skin median 4.24 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.646, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 1112,
+    "centroid_cm": [
+     0,
+     116,
+     -5
+    ]
+   },
+   "name": "belt with keepers and studs",
+   "type": "belt",
+   "also": [
+    "keeper"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1112 triangles, 31.5 x 7.6 x 21.1 cm, off skin median 13.64 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.598, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_2_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_2_Body_Mesh",
+    "triangles": 948,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "tooled round boss with crossed rope loops at the belt, pair",
+   "type": "clasp",
+   "also": [
+    "medallion",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "948 triangles, 15.5 x 8.6 x 3.1 cm, off skin median 20.79 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.603, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,897 @@
+{
+ "visual": "HUM_F_ARM_Barbarian_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 704,
+    "centroid_cm": [
+     -11,
+     153,
+     3
+    ]
+   },
+   "name": "fur tuft cards, twelve, at the shoulder",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "704 triangles, 22.7 x 16.4 x 22.5 cm, off skin median 26.03 mm",
+    "bones Scapula_L, Chest_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.709, open sheet, 12 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Shoulderpad_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     -15,
+     153,
+     3
+    ]
+   },
+   "name": "leather shoulderpad with fringed edge, two pieces",
+   "type": "pauldron",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 15.9 x 10.4 x 18.0 cm, off skin median 29.61 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.721, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Accessories_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     -5,
+     152,
+     3
+    ]
+   },
+   "name": "twisted rope over the shoulder, her left",
+   "type": "rope",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 9.7 x 10.7 x 21.1 cm, off skin median 11.93 mm",
+    "bones Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.214, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 466,
+    "centroid_cm": [
+     -12,
+     152,
+     3
+    ]
+   },
+   "name": "fur tuft cards, three, at the shoulder",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "466 triangles, 22.6 x 16.4 x 19.8 cm, off skin median 20.82 mm",
+    "bones Scapula_L, Chest_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.71, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Accessories_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     4,
+     151,
+     3
+    ]
+   },
+   "name": "twisted rope over the shoulder, her right",
+   "type": "rope",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 10.4 x 9.5 x 19.3 cm, off skin median 7.19 mm",
+    "bones Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.149, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     -14,
+     151,
+     2
+    ]
+   },
+   "name": "fur tuft cards, sixteen, collar ring",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1008 triangles, 22.6 x 16.9 x 21.1 cm, off skin median 24.73 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.741, open sheet, 16 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 424,
+    "centroid_cm": [
+     -13,
+     151,
+     8
+    ]
+   },
+   "name": "fur tuft cards, nine, at the shoulder",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "424 triangles, 21.4 x 12.6 x 22.5 cm, off skin median 24.36 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.685, open sheet, 9 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Accessories_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     5,
+     150,
+     1
+    ]
+   },
+   "name": "twisted rope over the back with tied rag ends, seven pieces",
+   "type": "rope",
+   "also": [
+    "cord",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 19.7 x 13.0 x 28.0 cm, off skin median 8.64 mm",
+    "bones Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.289, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 568,
+    "centroid_cm": [
+     -14,
+     150,
+     0
+    ]
+   },
+   "name": "fur tuft cards, seven",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "568 triangles, 22.7 x 13.4 x 20.8 cm, off skin median 22.35 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.818, open sheet, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     -17,
+     150,
+     3
+    ]
+   },
+   "name": "fur tuft cards, nineteen, at the shoulder",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 20.5 x 10.2 x 20.8 cm, off skin median 24.88 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.862, open sheet, 19 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 694,
+    "centroid_cm": [
+     -17,
+     150,
+     3
+    ]
+   },
+   "name": "fur tuft cards, ten, on the arm",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "694 triangles, 22.9 x 14.3 x 21.8 cm, off skin median 24.31 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.774, open sheet, 10 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 326,
+    "centroid_cm": [
+     -17,
+     150,
+     8
+    ]
+   },
+   "name": "fur tuft cards, six, on the arm",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "326 triangles, 19.8 x 13.1 x 19.8 cm, off skin median 23.04 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.732, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Accessories_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     0,
+     143,
+     -12
+    ]
+   },
+   "name": "hanging tie with pointed end, five pieces",
+   "type": "tie",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "334 triangles, 4.5 x 12.4 x 6.8 cm, off skin median 23.25 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.895, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Accessories_Mesh",
+    "triangles": 725,
+    "centroid_cm": [
+     6,
+     142,
+     -5
+    ]
+   },
+   "name": "braided cord with knot, four pieces",
+   "type": "cord",
+   "also": [
+    "braid",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "braid",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "725 triangles, 16.3 x 16.9 x 26.9 cm, off skin median 11.16 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.801, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 556,
+    "centroid_cm": [
+     9,
+     140,
+     -9
+    ]
+   },
+   "name": "curved horn plate at the bust",
+   "type": "plate",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "556 triangles, 15.5 x 16.0 x 21.5 cm, off skin median 3.31 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.671, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 727,
+    "centroid_cm": [
+     29,
+     137,
+     5
+    ]
+   },
+   "name": "upper-arm sleeve",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "727 triangles, 23.4 x 20.3 x 12.7 cm, off skin median 6.8 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02, Elbow_R; max 4 influences",
+    "thickness share 0.22, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 2377,
+    "centroid_cm": [
+     -2,
+     137,
+     -2
+    ]
+   },
+   "name": "wrap-front blouse with one short sleeve, three pieces",
+   "type": "shirt",
+   "also": [
+    "shirt",
+    "wrap",
+    "blouse"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2377 triangles, 39.1 x 39.5 x 29.0 cm, off skin median 5.69 mm",
+    "bones Chest_M, Spine2_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.29, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 406,
+    "centroid_cm": [
+     0,
+     130,
+     -14
+    ]
+   },
+   "name": "rope harness knotted at the chest, five pieces",
+   "type": "rope",
+   "also": [
+    "harness",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "406 triangles, 15.4 x 12.1 x 4.9 cm, off skin median 13.05 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.297, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 412,
+    "centroid_cm": [
+     -1,
+     125,
+     -1
+    ]
+   },
+   "name": "rope knots, four",
+   "type": "knot",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "412 triangles, 11.4 x 11.8 x 26.1 cm, off skin median 17.4 mm",
+    "bones Spine2_M, Spine1_M, Chest_M; max 4 influences",
+    "thickness share 0.248, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 1038,
+    "centroid_cm": [
+     -2,
+     123,
+     -6
+    ]
+   },
+   "name": "knotted rope belt round the chest, eight pieces",
+   "type": "rope",
+   "also": [
+    "belt",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1038 triangles, 23.6 x 14.8 x 21.7 cm, off skin median 10.3 mm",
+    "bones Spine2_M, Spine1_M, Chest_M; max 4 influences",
+    "thickness share 0.38, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 1236,
+    "centroid_cm": [
+     4,
+     116,
+     -1
+    ]
+   },
+   "name": "twisted rope hip belt with knots, twelve pieces",
+   "type": "rope",
+   "also": [
+    "belt",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1236 triangles, 35.5 x 15.0 x 27.4 cm, off skin median 21.86 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.27, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 1244,
+    "centroid_cm": [
+     2,
+     112,
+     -4
+    ]
+   },
+   "name": "hip wrap with hanging cords, nine pieces",
+   "type": "skirt",
+   "also": [
+    "wrap",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1244 triangles, 35.3 x 33.2 x 34.3 cm, off skin median 22.07 mm",
+    "bones Root_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.309, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     5,
+     108,
+     -14
+    ]
+   },
+   "name": "rope coil with a hanging end, four pieces",
+   "type": "rope",
+   "also": [
+    "coil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 10.5 x 24.4 x 4.0 cm, off skin median 39.24 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.331, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 736,
+    "centroid_cm": [
+     11,
+     106,
+     -8
+    ]
+   },
+   "name": "fur tuft cards, seven, at the hip",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "736 triangles, 27.3 x 26.0 x 18.3 cm, off skin median 11.67 mm",
+    "bones Root_M, Hip_R_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.768, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     15,
+     95,
+     -10
+    ]
+   },
+   "name": "fur tuft cards, four, at the thigh",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 22.2 x 17.5 x 11.3 cm, off skin median 30.18 mm",
+    "bones Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.64, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,1087 @@
+{
+  "visual": "HUM_F_Modokawa_Dress_v6_Princess",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#01",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 1024,
+        "centroid_cm": [
+          0,
+          157,
+          7
+        ]
+      },
+      "name": "body chain: from the collar ring down the back of the neck",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "1024 triangles, about 16 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#02",
+      "match": {
+        "mesh": "Body.Neck",
+        "triangles": 1040,
+        "centroid_cm": [
+          0,
+          157,
+          0
+        ]
+      },
+      "name": "collar with a heart-shaped ring at the front",
+      "type": "choker",
+      "also": [
+        "ring"
+      ],
+      "features": [
+        {
+          "type": "choker",
+          "note": "band"
+        },
+        {
+          "type": "ring",
+          "note": "heart ring"
+        }
+      ],
+      "construction": {
+        "held_by": "Chest_M, Neck_M",
+        "edges": "closed band with thickness",
+        "ends": null,
+        "closure": "none visible",
+        "modelled": "band, heart",
+        "in_normal_map": null,
+        "in_colour_only": "gold heart"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "1,040 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#03",
+      "match": {
+        "mesh": "Body.Neck",
+        "triangles": 656,
+        "centroid_cm": [
+          0,
+          156,
+          -1
+        ]
+      },
+      "name": "strap loops with O-rings at the collar sides, pair: they hold the dress halter",
+      "type": "d-ring",
+      "also": [
+        "strap",
+        "ring"
+      ],
+      "features": [
+        {
+          "type": "ring",
+          "note": "O-ring"
+        }
+      ],
+      "construction": {
+        "held_by": "Neck_M",
+        "edges": "solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "loop and ring",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "656 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#04",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 512,
+        "centroid_cm": [
+          0,
+          154,
+          -4
+        ]
+      },
+      "name": "body chain: short drop from the heart ring",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "512 triangles, about 8 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#05",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 704,
+        "centroid_cm": [
+          0,
+          148,
+          -8
+        ]
+      },
+      "name": "body chain: chest drop, upper",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "704 triangles, about 11 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#06",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 640,
+        "centroid_cm": [
+          -1,
+          145,
+          -12
+        ]
+      },
+      "name": "body chain: chest drop",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "640 triangles, about 10 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#07",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 768,
+        "centroid_cm": [
+          1,
+          145,
+          -13
+        ]
+      },
+      "name": "body chain: chest drop",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "768 triangles, about 12 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#08",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 1984,
+        "centroid_cm": [
+          1,
+          144,
+          -11
+        ]
+      },
+      "name": "body chain: strands down the cleavage, 4 pieces",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 3,
+      "technique": [
+        "1984 triangles, about 31 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#09",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 3072,
+        "centroid_cm": [
+          3,
+          141,
+          6
+        ]
+      },
+      "name": "body chain: strands over the back, her right, 6 pieces",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "3072 triangles, about 48 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#10",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 3008,
+        "centroid_cm": [
+          3,
+          140,
+          6
+        ]
+      },
+      "name": "body chain: strands over the back, 11 pieces",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "3008 triangles, about 47 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#11",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 1664,
+        "centroid_cm": [
+          -1,
+          137,
+          -16
+        ]
+      },
+      "name": "body chain: long cleavage strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 2,
+      "technique": [
+        "1664 triangles, about 26 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#12",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 896,
+        "centroid_cm": [
+          0,
+          133,
+          8
+        ]
+      },
+      "name": "body chain: back strand at the waist, pair",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "896 triangles, about 14 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#13",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 1024,
+        "centroid_cm": [
+          0,
+          130,
+          5
+        ]
+      },
+      "name": "body chain: back strand under the shoulder blades, pair",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "1024 triangles, about 16 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#14",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 448,
+        "centroid_cm": [
+          -11,
+          130,
+          -10
+        ]
+      },
+      "name": "body chain: side strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "448 triangles, about 7 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#15",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 512,
+        "centroid_cm": [
+          -6,
+          130,
+          -14
+        ]
+      },
+      "name": "body chain: side strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "512 triangles, about 8 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#16",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 576,
+        "centroid_cm": [
+          -12,
+          129,
+          -6
+        ]
+      },
+      "name": "body chain: side strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "576 triangles, about 9 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#17",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 704,
+        "centroid_cm": [
+          -11,
+          129,
+          1
+        ]
+      },
+      "name": "body chain: back strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "704 triangles, about 11 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#18",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 1344,
+        "centroid_cm": [
+          7,
+          128,
+          -12
+        ]
+      },
+      "name": "body chain: side strand under the bust",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "1344 triangles, about 21 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#19",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 704,
+        "centroid_cm": [
+          -8,
+          127,
+          -11
+        ]
+      },
+      "name": "body chain: side strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "704 triangles, about 11 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#20",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 1024,
+        "centroid_cm": [
+          -9,
+          126,
+          -5
+        ]
+      },
+      "name": "body chain: underbust strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "1024 triangles, about 16 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#21",
+      "match": {
+        "mesh": "Body.Chains",
+        "triangles": 896,
+        "centroid_cm": [
+          9,
+          126,
+          -4
+        ]
+      },
+      "name": "body chain: underbust strand",
+      "type": "chain",
+      "also": [
+        "link"
+      ],
+      "features": [
+        {
+          "type": "chain",
+          "note": "modelled open links, about 64 triangles each"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to Chest_M (and Spine2_M), not simulated",
+        "edges": "closed solids",
+        "ends": null,
+        "closure": null,
+        "modelled": "links",
+        "in_normal_map": null,
+        "in_colour_only": "gold"
+      },
+      "notes": "Two drawn Body.Chains meshes (10,752 triangles each) overlap as twin strands; both counted here.",
+      "reference_value": 1,
+      "technique": [
+        "896 triangles, about 14 links per mesh copy"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#22",
+      "match": {
+        "mesh": "Body.Panties",
+        "triangles": 2672,
+        "centroid_cm": [
+          0,
+          104,
+          1
+        ]
+      },
+      "name": "briefs with triple chain-pattern side straps",
+      "type": "briefs",
+      "also": [
+        "strap"
+      ],
+      "features": [
+        {
+          "type": "strap",
+          "note": "chain pattern in normal and colour maps"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M, skin tight",
+        "edges": "panel with straps",
+        "ends": null,
+        "closure": null,
+        "modelled": "panel, straps",
+        "in_normal_map": "chain pattern",
+        "in_colour_only": "gold"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "2,672 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#23",
+      "match": {
+        "mesh": "Body.Dress.3.Main.v3",
+        "triangles": 4324,
+        "centroid_cm": [
+          0,
+          94,
+          -12
+        ]
+      },
+      "name": "halter column dress, front: deep V neckline, ankle length, cloth-simulated",
+      "type": "dress",
+      "also": [
+        "halter"
+      ],
+      "features": [
+        {
+          "type": "halter",
+          "note": "straps to the collar rings"
+        }
+      ],
+      "construction": {
+        "held_by": "from the collar rings #03; Root_M, Chest_M; cloth with full-copy proxy",
+        "edges": "closed double sheet (thickness 0.99)",
+        "ends": "hem at z 0.30 m",
+        "closure": "none visible",
+        "modelled": "panel",
+        "in_normal_map": "fabric",
+        "in_colour_only": null
+      },
+      "notes": "Cut for the larger-bust body: structure only. The dress is two separate panels front and back; the sides are open.",
+      "reference_value": 3,
+      "technique": [
+        "4,324 triangles, 127 cm long",
+        "cloth: StretchLimit 1.2, Damping 0.02, StiffnessFrequency 200, AnimDriveSpringForce 25, wind off"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#24",
+      "match": {
+        "mesh": "Body.Dress.3.Main.v3",
+        "triangles": 3172,
+        "centroid_cm": [
+          1,
+          80,
+          13
+        ]
+      },
+      "name": "back panel of the column dress, from the lower back to the ankle",
+      "type": "dress",
+      "also": [
+        "panel"
+      ],
+      "features": [
+        {
+          "type": "panel",
+          "note": "back panel"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M, Knee_L, Hip_L_Twist_02; cloth",
+        "edges": "closed double sheet",
+        "ends": "hem",
+        "closure": null,
+        "modelled": "panel",
+        "in_normal_map": "fabric",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "3,172 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_Modokawa_Dress_v6_Princess#25",
+      "match": {
+        "mesh": "Body.Panties.Chains.Thigh",
+        "triangles": 480,
+        "centroid_cm": [
+          -10,
+          79,
+          1
+        ]
+      },
+      "name": "chain-pattern garter band on the left thigh with a round stud",
+      "type": "garter",
+      "also": [
+        "stud"
+      ],
+      "features": [
+        {
+          "type": "garter",
+          "note": "band, chain pattern by map"
+        }
+      ],
+      "construction": {
+        "held_by": "Hip_L_Twist_01 only, max 2",
+        "edges": "band",
+        "ends": null,
+        "closure": null,
+        "modelled": "band, stud",
+        "in_normal_map": "chain pattern",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "480 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "crimson-monarch",
+        "what": "halter column dress with body chains",
+        "role": null
+      }
+    }
+  ]
+}

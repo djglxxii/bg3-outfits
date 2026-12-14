@@ -1,0 +1,48 @@
+{
+ "visual": "HUM_F_SLG_Lingerie_Pack_04_Stocking_Queen_Squished_Ribbed_02",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Stocking_Queen_Squished_Ribbed_02#01",
+   "match": {
+    "mesh": "HUM_F_NKD_Body_A_Mesh.002",
+    "triangles": 3980,
+    "centroid_cm": [
+     0,
+     17,
+     -4
+    ]
+   },
+   "name": "thigh-high stockings with a scalloped lace top, made from a copy of the body's legs",
+   "type": "stocking",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "stocking",
+     "note": "body leg copy"
+    },
+    {
+     "type": "lace",
+     "note": "lace top with scalloped edge, alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "on the skin, 3.0 mm off (median, measured); mesh named HUM_F_NKD_Body_A_Mesh but skin_piece false in facts.json; skinned leg bones to the toes",
+    "edges": "single sheet, thickness share 0.03 (measured)",
+    "ends": "top edge scalloped by the alpha",
+    "closure": null,
+    "modelled": "leg shell incl. feet",
+    "in_normal_map": "lace and knit relief",
+    "in_colour_only": "sheer by alpha dither (CHAR_BASE_AlphaTest_2S_Dither)"
+   },
+   "notes": "Body copy pushed 3 mm out: the standard way to make stockings. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Stocking#01; this fit is for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "3,980 triangles, 1,133 texels/m"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

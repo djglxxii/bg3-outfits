@@ -1,0 +1,93 @@
+{
+ "visual": "HUM_F_CLT_Serenity_Stockings",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Serenity_Stockings#01",
+   "match": {
+    "mesh": "Serenity_Stockings",
+    "triangles": 2328,
+    "centroid_cm": [
+     0,
+     74,
+     -8
+    ]
+   },
+   "name": "stocking top bow, pair: two loops, knot and two tails in one shell",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knot shown as a wrap over the join; nothing is tied"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front of the stocking band; Hip_*_Twist_02 only (measured)",
+    "edges": "open sheet with thickness, 0.30 (measured)",
+    "ends": "angled tail ends",
+    "closure": null,
+    "modelled": "whole bow",
+    "in_normal_map": "fold lines",
+    "in_colour_only": "Leather_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,328 triangles for the pair (1,164 per bow), 15 mm off skin",
+    "one shell, 5,141 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Stockings#02",
+   "match": {
+    "mesh": "Serenity_Stockings",
+    "triangles": 3608,
+    "centroid_cm": [
+     0,
+     58,
+     2
+    ]
+   },
+   "name": "thigh-high stocking, pair: sheer leg with deep lace top and studded band",
+   "type": "stocking",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "stocking",
+     "note": "sheer leg, knee to thigh"
+    },
+    {
+     "type": "lace",
+     "note": "deep lace top, relief and alpha"
+    },
+    {
+     "type": "stud",
+     "note": "row of studs on a coloured band under the lace"
+    }
+   ],
+   "construction": {
+    "held_by": "skin-tight, 4 mm off skin; Knee_* 408, Hip_*_Twist_02 342, Hip_* 173 (measured)",
+    "edges": "single sheet, thickness share 0.08 (measured)",
+    "ends": "ends at the ankle; the foot is the Feet visual",
+    "closure": "none; pulled on",
+    "modelled": "leg, lace top band edge, studs",
+    "in_normal_map": "lace motif",
+    "in_colour_only": "sheerness and band colour; Metal_Primary 0.79 of UV (measured)"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "3,608 triangles for the pair, 60 cm tall",
+    "leg stops at the ankle (z 0.22 m) so the shoe visual covers the foot"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

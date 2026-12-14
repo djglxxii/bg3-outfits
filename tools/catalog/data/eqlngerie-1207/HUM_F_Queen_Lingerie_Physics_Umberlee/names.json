@@ -1,0 +1,781 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_Umberlee",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper",
+    "triangles": 2189,
+    "centroid_cm": [
+     0,
+     154,
+     -4
+    ]
+   },
+   "name": "Umberlee ornate sculpted collar with pendant ring (outer face)",
+   "type": "collar",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#01. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,189 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface",
+    "triangles": 2189,
+    "centroid_cm": [
+     0,
+     154,
+     -4
+    ]
+   },
+   "name": "Umberlee ornate sculpted collar with pendant ring (backface layer)",
+   "type": "collar",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#01. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,189 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper",
+    "triangles": 2748,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "Umberlee shoulder cape yoke (outer face)",
+   "type": "cape",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#03. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,748 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface",
+    "triangles": 2748,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "Umberlee shoulder cape yoke (backface layer)",
+   "type": "cape",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#03. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,748 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper",
+    "triangles": 1136,
+    "centroid_cm": [
+     0,
+     144,
+     4
+    ]
+   },
+   "name": "Umberlee open shoulder cap (outer face)",
+   "type": "sleeve",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#05. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,136 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface",
+    "triangles": 1136,
+    "centroid_cm": [
+     0,
+     144,
+     4
+    ]
+   },
+   "name": "Umberlee open shoulder cap (backface layer)",
+   "type": "sleeve",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#05. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,136 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     142,
+     4
+    ]
+   },
+   "name": "Umberlee ragged sleeve wrap, outer (outer face)",
+   "type": "wrap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#09. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,220 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper.back",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     142,
+     4
+    ]
+   },
+   "name": "Umberlee ragged sleeve wrap, outer (backface layer)",
+   "type": "wrap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#09. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,220 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper.back"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper",
+    "triangles": 2073,
+    "centroid_cm": [
+     0,
+     139,
+     -6
+    ]
+   },
+   "name": "Umberlee bodice, sleeveless upper (outer face)",
+   "type": "bodice",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,073 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface",
+    "triangles": 2073,
+    "centroid_cm": [
+     0,
+     139,
+     -6
+    ]
+   },
+   "name": "Umberlee bodice, sleeveless upper (backface layer)",
+   "type": "bodice",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,073 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper",
+    "triangles": 1604,
+    "centroid_cm": [
+     0,
+     138,
+     -6
+    ]
+   },
+   "name": "Umberlee crossed neckline trim straps (outer face)",
+   "type": "trim",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#13. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,604 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper.back",
+    "triangles": 1604,
+    "centroid_cm": [
+     0,
+     138,
+     -6
+    ]
+   },
+   "name": "Umberlee crossed neckline trim straps (backface layer)",
+   "type": "trim",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#13. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,604 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Upper.back"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper",
+    "triangles": 842,
+    "centroid_cm": [
+     0,
+     135,
+     -17
+    ]
+   },
+   "name": "Umberlee chest strap with knot end (outer face)",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#11. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "842 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface",
+    "triangles": 842,
+    "centroid_cm": [
+     0,
+     135,
+     -17
+    ]
+   },
+   "name": "Umberlee chest strap with knot end (backface layer)",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#11. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "842 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper",
+    "triangles": 2548,
+    "centroid_cm": [
+     0,
+     130,
+     1
+    ]
+   },
+   "name": "Umberlee long fitted sleeve (outer face)",
+   "type": "sleeve",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#15. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,548 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface",
+    "triangles": 2548,
+    "centroid_cm": [
+     0,
+     130,
+     1
+    ]
+   },
+   "name": "Umberlee long fitted sleeve (backface layer)",
+   "type": "sleeve",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#15. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,548 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Upper.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower.backface",
+    "triangles": 1586,
+    "centroid_cm": [
+     0,
+     97,
+     -9
+    ]
+   },
+   "name": "Umberlee robe skirt, front centre panel (backface layer)",
+   "type": "dress",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,586 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Underwear_A_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     97,
+     -2
+    ]
+   },
+   "name": "Umberlee underwear panel",
+   "type": "briefs",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#21. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 9 x 10 x 21 cm, mesh HUM_F_ARM_Robe_Umberlee_A_Underwear_A_Mesh"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower",
+    "triangles": 1482,
+    "centroid_cm": [
+     0,
+     96,
+     -9
+    ]
+   },
+   "name": "Umberlee robe skirt, front centre panel (outer face)",
+   "type": "dress",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,482 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower",
+    "triangles": 1586,
+    "centroid_cm": [
+     0,
+     75,
+     10
+    ]
+   },
+   "name": "Umberlee robe skirt, back (outer face)",
+   "type": "dress",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,586 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower",
+    "triangles": 1772,
+    "centroid_cm": [
+     0,
+     75,
+     -9
+    ]
+   },
+   "name": "Umberlee robe front edge trim (outer face)",
+   "type": "trim",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#22. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,772 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower.back",
+    "triangles": 1772,
+    "centroid_cm": [
+     0,
+     75,
+     -9
+    ]
+   },
+   "name": "Umberlee robe front edge trim (backface layer)",
+   "type": "trim",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#22. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,772 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower.back"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower.backface",
+    "triangles": 1482,
+    "centroid_cm": [
+     0,
+     72,
+     12
+    ]
+   },
+   "name": "Umberlee robe skirt, back (backface layer)",
+   "type": "dress",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie and split into Upper/Lower meshes with separate backface copies; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Princess#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,482 triangles, cloth-simulated, mesh HUM_F_ARM_Robe_Umberlee_A_Body_Mesh.Queen.Lower.backface"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower",
+    "triangles": 1208,
+    "centroid_cm": [
+     0,
+     59,
+     8
+    ]
+   },
+   "name": "Umberlee robe hem and side border (outer face)",
+   "type": "hem",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#24. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,208 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Umberlee#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower.back",
+    "triangles": 1208,
+    "centroid_cm": [
+     0,
+     59,
+     8
+    ]
+   },
+   "name": "Umberlee robe hem and side border (backface layer)",
+   "type": "hem",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Umberlee robe mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Umberlee_Body_Queen#24. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,208 triangles, mesh HUM_F_ARM_Robe_Umberlee_A_Accessories_Mesh.Queen.Lower.back"
+   ]
+  }
+ ]
+}

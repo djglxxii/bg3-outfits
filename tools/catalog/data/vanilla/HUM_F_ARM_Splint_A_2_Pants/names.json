@@ -1,0 +1,544 @@
+{
+ "visual": "HUM_F_ARM_Splint_A_2_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 1504,
+    "centroid_cm": [
+     0,
+     60,
+     2
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1504 triangles, 38.3 x 102.0 x 24.9 cm, off skin median 9.79 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.036, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     54,
+     4
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 1",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 30.0 x 2.6 x 11.5 cm, off skin median 10.59 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.952, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     54,
+     4
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 2",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 9.2 x 1.8 x 5.2 cm, off skin median 6.29 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     0,
+     54,
+     6
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 3",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 9.3 x 1.9 x 2.7 cm, off skin median 7.82 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.929, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     54,
+     4
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 4",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 8.7 x 2.6 x 2.3 cm, off skin median 4.28 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     0,
+     54,
+     3
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 5",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 8.3 x 2.7 x 2.9 cm, off skin median 9.23 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     53,
+     -3
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "500 triangles, 32.5 x 15.4 x 10.2 cm, off skin median 20.92 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.236, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     50,
+     6
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 6",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 31.4 x 2.3 x 12.5 cm, off skin median 10.52 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.953, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     0,
+     50,
+     7
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 7",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 10.1 x 1.9 x 2.7 cm, off skin median 7.24 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     50,
+     5
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 8",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 10.0 x 1.8 x 5.1 cm, off skin median 6.71 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     0,
+     50,
+     4
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 9",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 9.6 x 2.7 x 2.3 cm, off skin median 4.67 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.973, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     50,
+     3
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 10",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 9.3 x 2.8 x 3.0 cm, off skin median 9.93 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.985, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     15,
+     48,
+     2
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 11",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 5.5 x 4.9 x 7.3 cm, off skin median 15.01 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.3, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     -15,
+     48,
+     2
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 12",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 5.9 x 5.4 x 7.3 cm, off skin median 16.45 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.167, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_A_2_Pants#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_A_2_Pants_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     0,
+     48,
+     1
+    ]
+   },
+   "name": "strap or buckle piece at the knee, 13",
+   "type": "fitting",
+   "also": [
+    "strap",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 17.8 x 6.2 x 7.0 cm, off skin median 14.11 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.364, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

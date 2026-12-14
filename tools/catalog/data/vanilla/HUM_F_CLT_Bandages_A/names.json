@@ -1,0 +1,84 @@
+{
+ "visual": "HUM_F_CLT_Bandages_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Bandages_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Bandages_A_Mesh",
+    "triangles": 351,
+    "centroid_cm": [
+     -26,
+     139,
+     5
+    ]
+   },
+   "name": "bandage band round the upper arm, her left",
+   "type": "wrap",
+   "also": [
+    "patch"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "single wide band with frayed edges"
+    }
+   ],
+   "construction": {
+    "held_by": "wrapped round the upper arm, Shoulder_L_Twist_01/02 (measured)",
+    "edges": "open single sheet, thickness share 0 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "one cylinder band",
+    "in_normal_map": "frayed edges and creases",
+    "in_colour_only": "mask by vertex colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "351 triangles, 3.2 mm off the skin",
+    "double-sided shader CHAR_BASE_2S_VertCut"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bandages_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Bandages_A_Mesh",
+    "triangles": 1550,
+    "centroid_cm": [
+     -2,
+     133,
+     -3
+    ]
+   },
+   "name": "bandage wrapping round the ribs and over her left shoulder",
+   "type": "wrap",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "overlapping turns round the chest, one band over the shoulder"
+    }
+   ],
+   "construction": {
+    "held_by": "wrapped round the chest, Chest_M, Spine2_M, Scapula_L (measured)",
+    "edges": "open single sheet, thickness share 0.064; overlaps modelled as stepped bands",
+    "ends": "no loose tails modelled",
+    "closure": "none",
+    "modelled": "layered turns",
+    "in_normal_map": "fibres, creases",
+    "in_colour_only": "none"
+   },
+   "notes": "Skin-tight wrap; a chest binding example.",
+   "reference_value": 2,
+   "technique": [
+    "1,550 triangles, 2 mm off the skin",
+    "2-sided shader so one sheet reads from both sides"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

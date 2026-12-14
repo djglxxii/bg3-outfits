@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CATALOG, read_json  # noqa: E402
+import names as NAMES  # noqa: E402
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Garment catalogue</title>
@@ -39,6 +40,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:
 <select id="mod"><option value="">any mod</option></select>
 <select id="kind"><option value="">rigid / skinned / cloth</option><option>rigid</option><option>skinned</option><option>cloth</option></select>
 <label><input id="sep" type="checkbox"> separable only</label>
+<label><input id="seen" type="checkbox"> hide names from measurements</label>
 <label><input id="all" type="checkbox"> show duplicates</label>
 <span id="count"></span>
 </header>
@@ -58,7 +60,7 @@ function card(p){
     .concat(p.outfit_sheets.map((o,i)=>`<a href="${o}">outfit sheet${p.outfit_sheets.length>1?' '+(i+1):''}</a>`)).join('');
   return `<div class="card"><a href="${p.image}"><img loading="lazy" src="${p.image}" alt=""></a><div class="t">
   <div class="id">${esc(p.id)}</div>
-  <div>${p.name?esc(p.name):'<span class="null">unnamed</span>'} &middot; ${p.type?esc(p.type):'<span class="null">no type</span>'}</div>
+  <div>${p.name?esc(p.name):'<span class="null">unnamed</span>'} &middot; ${p.type?esc(p.type):'<span class="null">no type</span>'}${p.seen?'':' &middot; <span class="null">named from measurements</span>'}</div>
   <div class="f">${esc(p.zone)} &middot; ${esc(p.side)} &middot; layer ${esc(p.layer)} &middot; ${p.tris.toLocaleString()} tris &middot; ${esc(p.size)} cm &middot; ${esc(p.kind)} &middot; ${p.separable?'separable':'not separable'}${p.group?' &middot; group of '+p.members:''}</div>
   <div class="f">${esc(p.author||p.mod)} &middot; ${esc(p.visual)} &middot; ${esc(p.items)}</div>
   ${p.also_in.length?`<div class="f">also in: ${esc(p.also_in.join(', '))}</div>`:''}
@@ -66,16 +68,22 @@ function card(p){
 }
 function matches(p, words){
   if (!words.length) return true;
-  return words.every(w => p.hay.includes(w) || [...(syn[w]||[])].some(t => p.terms.includes(t)));
+  return words.every(w => new RegExp('(^|[^a-z0-9])'+w+'(e?s)?([^a-z0-9]|$)').test(p.hay) || [...(syn[w]||[])].some(t => p.terms.includes(t)));
+}
+function rank(p, words){
+  let s = 0; const nm=(p.name||'').toLowerCase();
+  for (const w of words) s += p.type===w ? 8 : p.terms.includes(w) ? 5 : nm.includes(w) ? 3 : 1;
+  return p.seen ? s : s/2;
 }
 function render(){
   const words = $('q').value.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   const z=$('zone').value, fam=$('family').value, t=$('type').value, m=$('mod').value, k=$('kind').value, s=$('sep').checked;
-  const hits = PARTS.filter(p => (!z||p.zone===z)&&(!fam||p.family===fam)&&(!t||p.type===t)&&(!m||p.mod===m)&&(!k||p.kind===k)&&(!s||p.separable)&&($('all').checked||p.primary)&&matches(p, words));
+  const hits = PARTS.filter(p => (!z||p.zone===z)&&(!fam||p.family===fam)&&(!t||p.type===t)&&(!m||p.mod===m)&&(!k||p.kind===k)&&(!s||p.separable)&&(!$('seen').checked||p.seen)&&($('all').checked||p.primary)&&matches(p, words));
+  if (words.length) hits.sort((a,b)=>rank(b,words)-rank(a,words));
   $('grid').innerHTML = hits.map(card).join('');
   $('count').textContent = `${hits.length} of ${PARTS.length} parts`;
 }
-for (const id of ['q','zone','family','type','mod','kind','sep','all']) $(id).addEventListener('input', render);
+for (const id of ['q','zone','family','type','mod','kind','sep','seen','all']) $(id).addEventListener('input', render);
 render();
 </script></body></html>
 """
@@ -109,7 +117,7 @@ def main():
                      "image": rel(p.get("image")), "visual_sheet": rel(p.get("visual_sheet")),
                      "parts_sheet": rel(p.get("parts_sheet")), "outfit_sheets": [rel(o) for o in p.get("outfit_sheets") or []],
                      "primary": bool(p.get("primary", True)), "also_in": p.get("also_in") or [],
-                     "facing": p.get("facing"), "terms": terms, "hay": hay})
+                     "facing": p.get("facing"), "seen": NAMES.seen(n), "terms": terms, "hay": hay})
     html = PAGE.replace("__DATA__", json.dumps(rows).replace("</", "<\\/")).replace("__VOCAB__", json.dumps(vocab))
     out = CATALOG / "index.html"
     out.write_text(html, encoding="utf-8")

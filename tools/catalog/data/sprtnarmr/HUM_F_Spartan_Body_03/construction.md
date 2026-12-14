@@ -1,0 +1,3 @@
+Spartan Armour: a leather bra front (#13) and crop bodice back (#09), a shoulder harness of yoke plates with studs and buckles (#06), straps with D-rings and buckles (#04, #05, #10 with knotwork tooling, #14), a layered pauldron on her left only (#01-03, #08) and arm bands (#11, #12). Below: a wide waist belt with a V front (#16) and V plate (#18), a weapon belt (#15) with a sword hanger (#17), padded hip panels with ring buckle straps (#19), leather briefs (#20), a short split leather skirt (#21, #22), studded pteruges tabs (#23) and long simulated cloth tails hanging at the front (#24, #25). Sheet read.
+
+Lesson: pteruges as a few studded tabs over a short skirt, plus long cloth tails simulated on their own.

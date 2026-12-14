@@ -1,0 +1,107 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Cloth_H",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_H#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_H_Mesh",
+    "triangles": 262,
+    "centroid_cm": [
+     0,
+     41,
+     6
+    ]
+   },
+   "name": "knee band",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "262 triangles, 32.8 x 10.6 x 14.7 cm, off skin median 8.48 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.281, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_H#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_H_Mesh",
+    "triangles": 894,
+    "centroid_cm": [
+     0,
+     40,
+     5
+    ]
+   },
+   "name": "knee piece",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "894 triangles, 36.9 x 11.6 x 19.1 cm, off skin median 19.0 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.568, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_H#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_H_Mesh",
+    "triangles": 2774,
+    "centroid_cm": [
+     0,
+     11,
+     0
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2774 triangles, 34.9 x 43.4 x 31.2 cm, off skin median 13.09 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.426, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

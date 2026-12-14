@@ -1,0 +1,375 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Dark_Justiciar_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 246,
+    "centroid_cm": [
+     0,
+     183,
+     -2
+    ]
+   },
+   "name": "flat crest fan card",
+   "type": "crest",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "246 triangles, 31.4 x 25.6 x 0.9 cm, off skin median 275.43 mm",
+    "bones ; max None influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 130,
+    "centroid_cm": [
+     0,
+     183,
+     -1
+    ]
+   },
+   "name": "flat crest fan card, second",
+   "type": "crest",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "130 triangles, 31.4 x 25.6 x 0.7 cm, off skin median 271.12 mm",
+    "bones ; max None influences",
+    "thickness share 0.563, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 1116,
+    "centroid_cm": [
+     0,
+     180,
+     0
+    ]
+   },
+   "name": "helm piece, 3",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1116 triangles, 20.4 x 18.3 x 25.6 cm, off skin median 255.1 mm",
+    "bones ; max None influences",
+    "thickness share 0.056, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 506,
+    "centroid_cm": [
+     0,
+     175,
+     -11
+    ]
+   },
+   "name": "helm piece, 4",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "506 triangles, 9.9 x 12.6 x 4.3 cm, off skin median 239.4 mm",
+    "bones ; max None influences",
+    "thickness share 0.107, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     173,
+     -6
+    ]
+   },
+   "name": "helm piece, 5",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 22.9 x 7.5 x 9.5 cm, off skin median 194.51 mm",
+    "bones ; max None influences",
+    "thickness share 0.144, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 314,
+    "centroid_cm": [
+     0,
+     171,
+     6
+    ]
+   },
+   "name": "helm piece, 6",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "314 triangles, 20.2 x 10.7 x 15.7 cm, off skin median 150.68 mm",
+    "bones ; max None influences",
+    "thickness share 0.568, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Hood_Mesh",
+    "triangles": 1608,
+    "centroid_cm": [
+     0,
+     170,
+     -1
+    ]
+   },
+   "name": "cloth hood under the helm",
+   "type": "hood",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1608 triangles, 16.3 x 27.8 x 19.9 cm, off skin median 144.44 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.319, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     169,
+     7
+    ]
+   },
+   "name": "helm piece, 8",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 19.0 x 9.0 x 16.0 cm, off skin median 133.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.718, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     0,
+     169,
+     -1
+    ]
+   },
+   "name": "helm piece, 9",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 18.8 x 1.6 x 2.2 cm, off skin median 133.23 mm",
+    "bones ; max None influences",
+    "thickness share 0.87, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 444,
+    "centroid_cm": [
+     0,
+     168,
+     -7
+    ]
+   },
+   "name": "helm piece, 10",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "444 triangles, 19.5 x 9.9 x 13.0 cm, off skin median 147.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.852, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Dark_Justiciar_B#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Dark_Justiciar_B_Mesh",
+    "triangles": 786,
+    "centroid_cm": [
+     0,
+     167,
+     -7
+    ]
+   },
+   "name": "helm piece, 11",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "786 triangles, 20.1 x 9.8 x 11.2 cm, off skin median 153.61 mm",
+    "bones ; max None influences",
+    "thickness share 0.779, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

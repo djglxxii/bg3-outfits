@@ -1,0 +1,902 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_B_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     120,
+     5
+    ]
+   },
+   "name": "spiral-carved disc with rings, pair",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 21.5 x 4.8 x 2.6 cm, off skin median 15.68 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.8, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     120,
+     2
+    ]
+   },
+   "name": "spiral-carved disc with rings, second, pair",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 26.6 x 4.5 x 4.2 cm, off skin median 16.13 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.821, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     120,
+     6
+    ]
+   },
+   "name": "spiral-carved disc with rings, third, pair",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 14.1 x 4.9 x 1.6 cm, off skin median 17.4 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.814, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 382,
+    "centroid_cm": [
+     0,
+     120,
+     7
+    ]
+   },
+   "name": "spiral-carved disc with rings at the front",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "382 triangles, 5.5 x 5.0 x 1.5 cm, off skin median 21.57 mm",
+    "bones Spine1_M, Spine2_M; max 3 influences",
+    "thickness share 0.813, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "spiral-carved disc with rings, fourth, pair",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 27.8 x 4.8 x 4.8 cm, off skin median 13.4 mm",
+    "bones Spine1_M, Spine2_M; max 3 influences",
+    "thickness share 0.728, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     118,
+     -7
+    ]
+   },
+   "name": "spiral-carved disc with rings, fifth, pair",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "752 triangles, 26.5 x 4.5 x 5.1 cm, off skin median 11.32 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.9, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     117,
+     -11
+    ]
+   },
+   "name": "spiral-carved disc with rings, sixth, pair",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 22.1 x 4.7 x 3.1 cm, off skin median 16.1 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.793, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     117,
+     -12
+    ]
+   },
+   "name": "spiral-carved disc with rings, seventh, pair",
+   "type": "disc",
+   "also": [
+    "spiral",
+    "medallion",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 14.9 x 4.8 x 2.1 cm, off skin median 16.38 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.711, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "open ring, pair",
+   "type": "ring",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 7.0 x 2.1 x 1.5 cm, off skin median 15.93 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.991, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 464,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "horseshoe ring with knob ends",
+   "type": "ring",
+   "also": [
+    "horseshoe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "464 triangles, 6.0 x 6.5 x 1.2 cm, off skin median 15.66 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.017, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 1030,
+    "centroid_cm": [
+     0,
+     108,
+     -2
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1030 triangles, 30.3 x 33.6 x 27.1 cm, off skin median 6.68 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.098, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 1152,
+    "centroid_cm": [
+     0,
+     106,
+     -1
+    ]
+   },
+   "name": "hide hip wrap open at the back",
+   "type": "skirt",
+   "also": [
+    "hide",
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "hide wrinkles",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1152 triangles, 39.2 x 32.9 x 26.5 cm, off skin median 8.66 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.365, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     102,
+     -9
+    ]
+   },
+   "name": "rough bone plate on the thigh, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 32.3 x 9.1 x 3.7 cm, off skin median 11.86 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.564, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     95,
+     -11
+    ]
+   },
+   "name": "rough bone plate on the thigh, second, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 22.0 x 8.0 x 1.0 cm, off skin median 29.91 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.487, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 912,
+    "centroid_cm": [
+     0,
+     95,
+     2
+    ]
+   },
+   "name": "rough bone plates on the thigh, three, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "912 triangles, 40.4 x 16.0 x 16.2 cm, off skin median 13.69 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.701, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     92,
+     -10
+    ]
+   },
+   "name": "rough bone plate on the thigh, third, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 32.4 x 8.3 x 2.6 cm, off skin median 16.04 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.487, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     89,
+     -5
+    ]
+   },
+   "name": "rough bone plate on the thigh, fourth, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 39.3 x 8.3 x 4.6 cm, off skin median 12.84 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.733, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     88,
+     0
+    ]
+   },
+   "name": "hide band round the thigh with studs, pair",
+   "type": "band",
+   "also": [
+    "hide",
+    "garter"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "752 triangles, 39.4 x 22.1 x 21.1 cm, off skin median 8.3 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.397, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     87,
+     -10
+    ]
+   },
+   "name": "rough bone plate on the thigh, fifth, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 18.8 x 7.7 x 2.7 cm, off skin median 27.78 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.389, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     84,
+     -9
+    ]
+   },
+   "name": "rough bone plate on the thigh, sixth, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 31.8 x 8.6 x 1.6 cm, off skin median 11.88 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.444, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 1132,
+    "centroid_cm": [
+     0,
+     82,
+     5
+    ]
+   },
+   "name": "rough bone plates, three, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1132 triangles, 39.4 x 14.6 x 10.2 cm, off skin median 13.53 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.64, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     81,
+     -4
+    ]
+   },
+   "name": "rough bone plate on the thigh, seventh, pair",
+   "type": "bone",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 38.8 x 8.2 x 4.3 cm, off skin median 9.72 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.483, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 1429,
+    "centroid_cm": [
+     0,
+     71,
+     0
+    ]
+   },
+   "name": "hide leg wrap, pair",
+   "type": "wrap",
+   "also": [
+    "hide",
+    "legging"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1429 triangles, 38.0 x 47.4 x 20.4 cm, off skin median 9.47 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L; max 4 influences",
+    "thickness share 0.357, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 361,
+    "centroid_cm": [
+     3,
+     60,
+     1
+    ]
+   },
+   "name": "hanging ribbon loops with a knot, her right",
+   "type": "ribbon",
+   "also": [
+    "loop",
+    "knot",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "361 triangles, 1.7 x 8.3 x 2.9 cm, off skin median 11.25 mm",
+    "bones Hip_R, Knee_R; max 3 influences",
+    "thickness share 0.924, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Pants#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Pants_Mesh",
+    "triangles": 361,
+    "centroid_cm": [
+     -3,
+     59,
+     1
+    ]
+   },
+   "name": "hanging ribbon loops with a knot, her left",
+   "type": "ribbon",
+   "also": [
+    "loop",
+    "knot",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "361 triangles, 1.9 x 7.8 x 3.2 cm, off skin median 11.03 mm",
+    "bones Hip_L, Knee_L; max 3 influences",
+    "thickness share 0.929, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

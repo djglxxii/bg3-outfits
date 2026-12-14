@@ -1,0 +1,438 @@
+{
+ "visual": "HUM_F_CLT_Shirt_G",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_G#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     -1,
+     158,
+     1
+    ]
+   },
+   "name": "standing frill on top of the high collar",
+   "type": "ruffle",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "upright frilled edge rising from the stand collar"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M and Neck_M (measured), on top of the collar band #02",
+    "edges": "two shells, thickness share 0.75 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill waves",
+    "in_normal_map": "fine weave",
+    "in_colour_only": "tertiary dye"
+   },
+   "notes": "Off-skin median 42 mm is measured to the hidden neck surface; it stands clear of the throat.",
+   "reference_value": 3,
+   "technique": [
+    "288 triangles, 17 x 7 x 17 cm, z 1.54-1.61 m"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     -1,
+     158,
+     1
+    ]
+   },
+   "name": "high stand collar band, open at centre front",
+   "type": "collar",
+   "also": [
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand band round the neck with a centre-front gap"
+    },
+    {
+     "type": "ruffle",
+     "note": "folded frill relief round the band"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M and Neck_M, max 3 (measured)",
+    "edges": "two shells, thickness share 0.70 (measured)",
+    "ends": null,
+    "closure": "centre-front gap fastened by the loop and button #03/#04",
+    "modelled": "band and coarse frill folds",
+    "in_normal_map": "weave and fold creases",
+    "in_colour_only": "dark tertiary dye"
+   },
+   "notes": "High collar made of a band plus a separate frill: copyable for a Victorian stand collar.",
+   "reference_value": 3,
+   "technique": [
+    "336 triangles, 17 x 9 x 17 cm, z 1.52-1.61 m",
+    "UV-split from #01; not separable"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 42,
+    "centroid_cm": [
+     1,
+     154,
+     -4
+    ]
+   },
+   "name": "collar fastening loop, a short cord across the front gap",
+   "type": "cord",
+   "also": [
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "short cord tube, the loop of the collar fastening"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (measured), runs to the collar button #04",
+    "edges": "tube, thickness share 1.0",
+    "ends": "both ends buried in the collar",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "42 triangles, 2 cm long"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 62,
+    "centroid_cm": [
+     0,
+     153,
+     -4
+    ]
+   },
+   "name": "collar button on a short shank",
+   "type": "button",
+   "also": [
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "button",
+     "note": "faceted ball button on a short shank"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (measured), on the collar front",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": "button and loop #03",
+    "modelled": "ball and shank",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 0.67 of its UV"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "62 triangles, 2.6 x 1.4 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 1189,
+    "centroid_cm": [
+     0,
+     142,
+     -2
+    ]
+   },
+   "name": "blouse body: bust gathered under a yoke, centre-front placket",
+   "type": "tunic",
+   "also": [
+    "panel",
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "bust gathered under a yoke, modelled"
+    },
+    {
+     "type": "panel",
+     "note": "front placket strip"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine2, Scapula, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.06",
+    "ends": null,
+    "closure": "buttoned front (buttons #06)",
+    "modelled": "bust gathers",
+    "in_normal_map": "creases, placket stitching",
+    "in_colour_only": null
+   },
+   "notes": "Body stops at 1.23 m: the lower part is the separate peplum #11.",
+   "reference_value": 3,
+   "technique": [
+    "1,189 triangles, 33 x 34 x 26 cm, z 1.23-1.57 m"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     138,
+     -11
+    ]
+   },
+   "name": "front buttons, nine, down the placket",
+   "type": "button",
+   "also": null,
+   "features": [
+    {
+     "type": "button",
+     "note": "small round buttons, repeat x9"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine (measured)",
+    "edges": "closed solids, thickness share 0.87",
+    "ends": null,
+    "closure": "buttons through the loops #08",
+    "modelled": "button heads",
+    "in_normal_map": null,
+    "in_colour_only": "metal and leather dye"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "468 triangles for 9 (52 each)"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 644,
+    "centroid_cm": [
+     -2,
+     135,
+     -12
+    ]
+   },
+   "name": "frill strip down the placket, her left",
+   "type": "ruffle",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "narrow jabot-like frill strip beside the buttons"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine (measured), laid on the placket",
+    "edges": "closed shell (0 boundary edges), thickness share 0.95",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill waves",
+    "in_normal_map": "creases",
+    "in_colour_only": "tertiary dye"
+   },
+   "notes": "Closed volume, unlike the open body sheet: a good cut-from frill strip.",
+   "reference_value": 3,
+   "technique": [
+    "644 triangles, 3.4 x 37 x 11 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     1,
+     135,
+     -12
+    ]
+   },
+   "name": "button loops, eleven, across the placket",
+   "type": "cord",
+   "also": [
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "small cord loops, repeat x11"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine (measured)",
+    "edges": "small open shells, thickness share 0.86",
+    "ends": null,
+    "closure": "a loop over each button",
+    "modelled": "loops",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Eleven loops for nine placket buttons.",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles for 11 (32 each)"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 618,
+    "centroid_cm": [
+     2,
+     134,
+     -12
+    ]
+   },
+   "name": "frill strip down the placket, her right",
+   "type": "ruffle",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "narrow jabot-like frill strip beside the buttons"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine (measured), laid on the placket",
+    "edges": "closed shell (0 boundary edges), thickness share 0.95",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill waves",
+    "in_normal_map": "creases",
+    "in_colour_only": "tertiary dye"
+   },
+   "notes": "Closed volume, unlike the open body sheet: a good cut-from frill strip.",
+   "reference_value": 3,
+   "technique": [
+    "618 triangles, 3.6 x 38 x 11 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 2507,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "long sleeve, puffed at the shoulder and gathered at the elbow into a band cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "puff sleeve",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "shoulder puff, gathers modelled"
+    },
+    {
+     "type": "cuff",
+     "note": "gathered band cuff at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to shoulder, twists, elbow twist and wrist (measured)",
+    "edges": "open sheet, thickness share 0.14",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff and elbow gathers",
+    "in_normal_map": "creases",
+    "in_colour_only": "leather share 0.09 at the cuff"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,507 triangles for the pair, 127 x 37 x 19 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_G#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_G_Mesh",
+    "triangles": 733,
+    "centroid_cm": [
+     0,
+     113,
+     -3
+    ]
+   },
+   "name": "flared peplum below the waist, split at centre front",
+   "type": "tunic",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "short flared skirt of the blouse, gathered to the waist, split at centre front"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M, Spine1, Spine2 (measured), from the body #05",
+    "edges": "open sheet, thickness share 0.24",
+    "ends": null,
+    "closure": "buttoned at centre front",
+    "modelled": "flare and waist gathers",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Flares out over the trousers instead of tucking in.",
+   "reference_value": 3,
+   "technique": [
+    "733 triangles, 32 x 20 x 26 cm, z 1.04-1.24 m"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

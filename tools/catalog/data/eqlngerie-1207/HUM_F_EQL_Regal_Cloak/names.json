@@ -1,0 +1,1110 @@
+{
+  "visual": "HUM_F_EQL_Regal_Cloak",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#01",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 1010,
+        "centroid_cm": [
+          0,
+          159,
+          11
+        ]
+      },
+      "name": "fur mantle top layer over the back of the neck and shoulders: jagged alpha fur sheet",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "one sheet with a spiky outline cut by geometry and alpha"
+        }
+      ],
+      "construction": {
+        "held_by": "rigid on Head_M (298), Scapula_L/R; not simulated",
+        "edges": "single sheet, outline cut into spikes",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet with spiky outline",
+        "in_normal_map": "fur strands",
+        "in_colour_only": "fur colour"
+      },
+      "notes": "Not hair cards: each fur layer is one tufted sheet with a cut-out spiky edge.",
+      "reference_value": 3,
+      "technique": [
+        "1,010 triangles in 3 pieces, 36 x 17 x 30 cm",
+        "89 mm median off the skin"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#02",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 1010,
+        "centroid_cm": [
+          0,
+          159,
+          11
+        ]
+      },
+      "name": "fur mantle top layer over the back of the neck and shoulders: jagged alpha fur sheet",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "one sheet with a spiky outline cut by geometry and alpha"
+        }
+      ],
+      "construction": {
+        "held_by": "rigid on Head_M (298), Scapula_L/R; not simulated",
+        "edges": "single sheet, outline cut into spikes",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet with spiky outline",
+        "in_normal_map": "fur strands",
+        "in_colour_only": "fur colour"
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#01: the shader draws one side only. Not hair cards: each fur layer is one tufted sheet with a cut-out spiky edge.",
+      "reference_value": 1,
+      "technique": [
+        "1,010 triangles in 3 pieces, 36 x 17 x 30 cm",
+        "89 mm median off the skin"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#03",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 176,
+        "centroid_cm": [
+          0,
+          157,
+          6
+        ]
+      },
+      "name": "small fur tufts at the shoulder tips, 4 per side",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "small layered tuft cards"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist_01, Scapula",
+        "edges": "single sheets",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "176 triangles, about 22 per tuft"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#04",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 176,
+        "centroid_cm": [
+          0,
+          157,
+          6
+        ]
+      },
+      "name": "small fur tufts at the shoulder tips, 4 per side",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "small layered tuft cards"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist_01, Scapula",
+        "edges": "single sheets",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#03: the shader draws one side only.",
+      "reference_value": 1,
+      "technique": [
+        "176 triangles, about 22 per tuft"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#05",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 298,
+        "centroid_cm": [
+          0,
+          154,
+          7
+        ]
+      },
+      "name": "fur mantle shoulder layer, pair: jagged fur sheet over each shoulder",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula_L/R",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "298 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#06",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 298,
+        "centroid_cm": [
+          0,
+          154,
+          7
+        ]
+      },
+      "name": "fur mantle shoulder layer, pair: jagged fur sheet over each shoulder",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula_L/R",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#05: the shader draws one side only.",
+      "reference_value": 1,
+      "technique": [
+        "298 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#07",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 394,
+        "centroid_cm": [
+          0,
+          149,
+          6
+        ]
+      },
+      "name": "fur mantle front ring: horseshoe of jagged fur round the neck opening",
+      "type": "fur",
+      "also": [
+        "mantle",
+        "collar"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "horseshoe sheet with spikes outward"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula, Shoulder_Twist",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "394 triangles, 56 x 23 x 40 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#08",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 394,
+        "centroid_cm": [
+          0,
+          149,
+          6
+        ]
+      },
+      "name": "fur mantle front ring: horseshoe of jagged fur round the neck opening",
+      "type": "fur",
+      "also": [
+        "mantle",
+        "collar"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "horseshoe sheet with spikes outward"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula, Shoulder_Twist",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#07: the shader draws one side only.",
+      "reference_value": 1,
+      "technique": [
+        "394 triangles, 56 x 23 x 40 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#09",
+      "match": {
+        "mesh": "Cloak.Fur.OrnamentsLG.002",
+        "triangles": 792,
+        "centroid_cm": [
+          0,
+          147,
+          5
+        ]
+      },
+      "name": "gold twisted cord swag across the back of the mantle, upper",
+      "type": "cord",
+      "also": [
+        "trim"
+      ],
+      "features": [
+        {
+          "type": "cord",
+          "note": "twisted rope by normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "rides on the fur from brooch to brooch; Shoulder_Twist_01, Scapula",
+        "edges": "tube",
+        "ends": "both ends curl into the shoulder brooches",
+        "closure": null,
+        "modelled": "tube",
+        "in_normal_map": "twist",
+        "in_colour_only": "gold"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "792 triangles, 53 cm across"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#10",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 515,
+        "centroid_cm": [
+          1,
+          146,
+          4
+        ]
+      },
+      "name": "fur mantle lower front edge over the chest, pair, with a thin wire edge",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist_01",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "Cut for the larger-bust body: structure only.",
+      "reference_value": 2,
+      "technique": [
+        "515 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#11",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 515,
+        "centroid_cm": [
+          1,
+          146,
+          4
+        ]
+      },
+      "name": "fur mantle lower front edge over the chest, pair, with a thin wire edge",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist_01",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#10: the shader draws one side only. Cut for the larger-bust body: structure only.",
+      "reference_value": 1,
+      "technique": [
+        "515 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#12",
+      "match": {
+        "mesh": "Cloak.Fur.Buttons.LG",
+        "triangles": 1792,
+        "centroid_cm": [
+          0,
+          145,
+          -15
+        ]
+      },
+      "name": "round embossed brooches on the chest, pair: a disc with a cross, spirals and a beaded rim",
+      "type": "brooch",
+      "also": [
+        "medallion",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "brooch",
+          "note": "domed disc 8 cm"
+        },
+        {
+          "type": "embossing",
+          "note": "modelled cross and studs, spirals in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Chest_M only, max 4",
+        "edges": "solid disc with rim",
+        "ends": null,
+        "closure": "brooches mark where the cape would fasten",
+        "modelled": "disc, cross, studs",
+        "in_normal_map": "spirals",
+        "in_colour_only": "gold"
+      },
+      "notes": "Heavy for its size.",
+      "reference_value": 2,
+      "technique": [
+        "1,792 triangles for the pair, 896 each"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#13",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 383,
+        "centroid_cm": [
+          -2,
+          145,
+          5
+        ]
+      },
+      "name": "domed fur cap under the mantle: a fur-textured base shell at the back of the neck",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "smooth dome with fur colour, the opaque base under the jagged layers"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula_L, Chest_M",
+        "edges": "single shell, thickness share 0.03",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": "fur",
+        "in_colour_only": "fur"
+      },
+      "notes": "The base that hides the body between the spiky fur sheets.",
+      "reference_value": 3,
+      "technique": [
+        "383 triangles, 54 x 33 x 38 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#14",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 383,
+        "centroid_cm": [
+          -2,
+          145,
+          5
+        ]
+      },
+      "name": "domed fur cap under the mantle: a fur-textured base shell at the back of the neck",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "smooth dome with fur colour, the opaque base under the jagged layers"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula_L, Chest_M",
+        "edges": "single shell, thickness share 0.03",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": "fur",
+        "in_colour_only": "fur"
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#13: the shader draws one side only. The base that hides the body between the spiky fur sheets.",
+      "reference_value": 1,
+      "technique": [
+        "383 triangles, 54 x 33 x 38 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#15",
+      "match": {
+        "mesh": "Cloak.Fur.OrnamentsLG.002",
+        "triangles": 882,
+        "centroid_cm": [
+          0,
+          145,
+          26
+        ]
+      },
+      "name": "back clasp: round embossed boss between two short pillars under an arch",
+      "type": "brooch",
+      "also": [
+        "clasp",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "brooch",
+          "note": "domed boss with rosette"
+        },
+        {
+          "type": "clasp",
+          "note": "pillars and arch"
+        }
+      ],
+      "construction": {
+        "held_by": "at the back of the mantle, Scapula_R only",
+        "edges": "solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "boss and pillars",
+        "in_normal_map": "rosette relief",
+        "in_colour_only": "gold"
+      },
+      "notes": "Zone 'shoulders' correct; it sits at the centre back, 160 mm off the skin over the fur.",
+      "reference_value": 2,
+      "technique": [
+        "882 triangles, 4 x 4 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#16",
+      "match": {
+        "mesh": "Cloak.Fur.OrnamentsLG.002",
+        "triangles": 864,
+        "centroid_cm": [
+          0,
+          143,
+          6
+        ]
+      },
+      "name": "gold twisted cord swag across the back of the mantle, lower",
+      "type": "cord",
+      "also": [
+        "trim"
+      ],
+      "features": [
+        {
+          "type": "cord",
+          "note": "twisted rope"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist_01, Scapula",
+        "edges": "tube",
+        "ends": "ends at the brooches",
+        "closure": null,
+        "modelled": "tube",
+        "in_normal_map": "twist",
+        "in_colour_only": "gold"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "864 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#17",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 156,
+        "centroid_cm": [
+          0,
+          143,
+          11
+        ]
+      },
+      "name": "fur fringe layer at the upper arm, pair",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "156 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#18",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 156,
+        "centroid_cm": [
+          0,
+          143,
+          11
+        ]
+      },
+      "name": "fur fringe layer at the upper arm, pair",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#17: the shader draws one side only.",
+      "reference_value": 1,
+      "technique": [
+        "156 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#19",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 156,
+        "centroid_cm": [
+          0,
+          143,
+          -7
+        ]
+      },
+      "name": "fur fringe layer at the front shoulder, pair",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist_01, Chest_M",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "156 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#20",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 156,
+        "centroid_cm": [
+          0,
+          143,
+          -7
+        ]
+      },
+      "name": "fur fringe layer at the front shoulder, pair",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Shoulder_Twist_01, Chest_M",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#19: the shader draws one side only.",
+      "reference_value": 1,
+      "technique": [
+        "156 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#21",
+      "match": {
+        "mesh": "Cloak.Fur.OrnamentsLG.002",
+        "triangles": 1152,
+        "centroid_cm": [
+          0,
+          142,
+          26
+        ]
+      },
+      "name": "ornamental back clasp below the boss: interlace of plaited strands and a figure-eight loop on two axe-shaped plates",
+      "type": "clasp",
+      "also": [
+        "interlace",
+        "braid",
+        "filigree"
+      ],
+      "features": [
+        {
+          "type": "interlace",
+          "note": "figure-eight strand loop"
+        },
+        {
+          "type": "braid",
+          "note": "plaited strands"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula_R only",
+        "edges": "solid",
+        "ends": "loop end",
+        "closure": null,
+        "modelled": "plates, strands",
+        "in_normal_map": "interlace relief",
+        "in_colour_only": "gold"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "1,152 triangles, 6 x 10 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#22",
+      "match": {
+        "mesh": "Cloak.Fur.LG",
+        "triangles": 130,
+        "centroid_cm": [
+          0,
+          135,
+          23
+        ]
+      },
+      "name": "fur back layer, pair: jagged fur sheet at the lower back of the mantle",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula_L, Shoulder_Twist",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "130 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#23",
+      "match": {
+        "mesh": "Cloak.Fur.LG.backface",
+        "triangles": 130,
+        "centroid_cm": [
+          0,
+          135,
+          23
+        ]
+      },
+      "name": "fur back layer, pair: jagged fur sheet at the lower back of the mantle",
+      "type": "fur",
+      "also": [
+        "mantle"
+      ],
+      "features": [
+        {
+          "type": "fur",
+          "note": "spiky sheet"
+        }
+      ],
+      "construction": {
+        "held_by": "Scapula_L, Shoulder_Twist",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": "sheet",
+        "in_normal_map": "fur",
+        "in_colour_only": null
+      },
+      "notes": "backface duplicate of HUM_F_EQL_Regal_Cloak#22: the shader draws one side only.",
+      "reference_value": 1,
+      "technique": [
+        "130 triangles"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#24",
+      "match": {
+        "mesh": "Cloak.Acc.CL",
+        "triangles": 244,
+        "centroid_cm": [
+          0,
+          108,
+          22
+        ]
+      },
+      "name": "back strap across the cape: a short band with two rosette buttons",
+      "type": "strap",
+      "also": [
+        "button"
+      ],
+      "features": [
+        {
+          "type": "strap",
+          "note": "band"
+        },
+        {
+          "type": "button",
+          "note": "rosette ends"
+        }
+      ],
+      "construction": {
+        "held_by": "on the cape at the waist, Root_M; cloth (Cloak.Acc.CL) driven by the cape proxy",
+        "edges": "closed band, thickness 0.99",
+        "ends": "buttons",
+        "closure": null,
+        "modelled": "band",
+        "in_normal_map": "rosettes",
+        "in_colour_only": "gold, navy"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "244 triangles, 34 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    },
+    {
+      "id": "HUM_F_EQL_Regal_Cloak#25",
+      "match": {
+        "mesh": "Cloak.CL",
+        "triangles": 2374,
+        "centroid_cm": [
+          0,
+          80,
+          26
+        ]
+      },
+      "name": "split back cape with gold frogging and hem stripes, cloth-simulated",
+      "type": "cape",
+      "also": [
+        "trim"
+      ],
+      "features": [
+        {
+          "type": "cape",
+          "note": "split at centre back, long side panels"
+        },
+        {
+          "type": "trim",
+          "note": "gold cords and stripes by colour"
+        }
+      ],
+      "construction": {
+        "held_by": "from the shoulders under the mantle; Root_M (932), Chest_M; cloth with a full-copy proxy Cloak.CL.001",
+        "edges": "single sheet, thickness 0.08",
+        "ends": "hem stripes",
+        "closure": "none",
+        "modelled": "drape",
+        "in_normal_map": "cord relief",
+        "in_colour_only": "gold, navy"
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "2,374 triangles, 131 cm long",
+        "cloth: StretchLimit 1.2, Damping 0.02, AnimDriveSpringForce 25, wind off"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "regal-cloak",
+        "what": "fur mantle and split cape",
+        "role": null
+      }
+    }
+  ]
+}

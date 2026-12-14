@@ -1,0 +1,320 @@
+{
+ "visual": "HUM_F_VHL_Aur_Boots_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Aur_Boots_Queen#01",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 176,
+    "centroid_cm": [
+     0,
+     80,
+     -9
+    ]
+   },
+   "name": "pointed engraved crest plate at the top front of the boot, pair",
+   "type": "plate",
+   "also": [
+    "cuisse"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "leaf-shaped plate with centre ridge"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twist bones, max 3 (measured)",
+    "edges": "open sheet, thickness 0.44 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "engraving",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "176 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-boots",
+    "what": "thigh-high heeled boots with knee plate and a crest at the top",
+    "role": "crest"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Boots_Queen#02",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     77,
+     -10
+    ]
+   },
+   "name": "winged beaded ornament below the crest at the boot top, pair",
+   "type": "medallion",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "winged drop ornament with beaded border"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twist bones (measured)",
+    "edges": "closed solid (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ornament",
+    "in_normal_map": "beads",
+    "in_colour_only": null
+   },
+   "notes": "Beads are relief, not separate geometry.",
+   "reference_value": 2,
+   "technique": [
+    "768 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-boots",
+    "what": "thigh-high heeled boots with knee plate and a crest at the top",
+    "role": "ornament"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Boots_Queen#03",
+   "match": {
+    "mesh": "Boots.Acc.CL",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     72,
+     -7
+    ]
+   },
+   "name": "braided band from the ornament round the outer thigh, pair",
+   "type": "hair",
+   "also": [
+    "garter",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "chunky twist"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_*_Twist_02 44 each (measured)",
+    "edges": "open sheet (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "120 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-boots",
+    "what": "thigh-high heeled boots with knee plate and a crest at the top",
+    "role": "garter"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Boots_Queen#04",
+   "match": {
+    "mesh": "Boots.Acc.CL",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     72,
+     -7
+    ]
+   },
+   "name": "braided band from the ornament round the inner thigh, pair",
+   "type": "hair",
+   "also": [
+    "garter",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "chunky twist"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_*_Twist_02 44 each (measured)",
+    "edges": "open sheet (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "120 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-boots",
+    "what": "thigh-high heeled boots with knee plate and a crest at the top",
+    "role": "garter"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Boots_Queen#05",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 1044,
+    "centroid_cm": [
+     0,
+     57,
+     -4
+    ]
+   },
+   "name": "knee plate with feather engraving and a pointed top, pair",
+   "type": "knee guard",
+   "also": [
+    "plate",
+    "poleyn"
+   ],
+   "features": [
+    {
+     "type": "poleyn",
+     "note": "shield-shaped plate over the knee"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L/R and Knee_L/R about half each, max 3 (measured)",
+    "edges": "open sheet, thickness 0.34 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "feathers, knot",
+    "in_colour_only": null
+   },
+   "notes": "Split weights hip/knee make it bend with the knee.",
+   "reference_value": 3,
+   "technique": [
+    "1,044 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-boots",
+    "what": "thigh-high heeled boots with knee plate and a crest at the top",
+    "role": "knee"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Boots_Queen#06",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     46,
+     3
+    ]
+   },
+   "name": "thigh-high boot leg, engraved plates over a dark mesh, pair",
+   "type": "boot",
+   "also": [
+    "greave",
+    "stocking"
+   ],
+   "features": [
+    {
+     "type": "boot",
+     "note": "leg from foot to upper thigh"
+    },
+    {
+     "type": "embossing",
+     "note": "plate lines and scale panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee 190, Hip twists, Hip, max 3 (measured)",
+    "edges": "open sheet, thickness 0.20 (measured)",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "leg tube, flared top",
+    "in_normal_map": "plates, scales",
+    "in_colour_only": "dark mesh window at the thigh"
+   },
+   "notes": "Skin tight; plates are only in the maps.",
+   "reference_value": 2,
+   "technique": [
+    "1,220 triangles for the pair, off skin median 10 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-boots",
+    "what": "thigh-high heeled boots with knee plate and a crest at the top",
+    "role": "leg"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Boots_Queen#07",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 812,
+    "centroid_cm": [
+     0,
+     9,
+     4
+    ]
+   },
+   "name": "pointed heeled shoe, plated vamp, pair",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "sabaton"
+   ],
+   "features": [
+    {
+     "type": "heel",
+     "note": "stiletto heel modelled"
+    },
+    {
+     "type": "sabaton",
+     "note": "engraved toe plate in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Ankle 115, Knee 97 per side, max 2 (measured)",
+    "edges": "single sheet, thickness 0.01 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "shoe, heel",
+    "in_normal_map": "plate lines",
+    "in_colour_only": null
+   },
+   "notes": "Weighted partly to the knee, as this mod often does.",
+   "reference_value": 2,
+   "technique": [
+    "812 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-boots",
+    "what": "thigh-high heeled boots with knee plate and a crest at the top",
+    "role": "shoe"
+   }
+  }
+ ]
+}

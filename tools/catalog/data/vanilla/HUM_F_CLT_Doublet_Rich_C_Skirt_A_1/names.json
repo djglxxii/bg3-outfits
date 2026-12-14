@@ -1,0 +1,126 @@
+{
+  "visual": "HUM_F_CLT_Doublet_Rich_C_Skirt_A_1",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_A_1#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_A_Mesh",
+        "triangles": 380,
+        "centroid_cm": [
+          0,
+          109,
+          -13
+        ]
+      },
+      "name": "disc button with a twisted cord loop round it, waist",
+      "type": "button",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "cord",
+          "note": "doubled twisted cord, two parallel strands ending in a U round the button"
+        },
+        {
+          "type": "button",
+          "note": "flat disc with an embossed spiral face"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M, Root_M",
+        "edges": "closed",
+        "ends": "the loop's open end runs under the opposite front edge",
+        "closure": "cord loop from one front edge passed over a disc button on the other",
+        "modelled": "disc button and two round cord strands",
+        "in_normal_map": "cord twist, spiral on the button face",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "380 triangles, 3 x 1 x 1 cm",
+        "cord strands are round tubes with the twist in the normal map"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_A_1#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_A_Mesh",
+        "triangles": 1142,
+        "centroid_cm": [
+          0,
+          105,
+          -4
+        ]
+      },
+      "name": "short flared doublet skirt (peplum) open at centre front",
+      "type": "peplum",
+      "also": [
+        "skirt"
+      ],
+      "features": [
+        {
+          "type": "placket",
+          "note": "buttoned front edges"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M, Spine1_M, Hip twists; not simulated",
+        "edges": "open sheet, thickness 0.22",
+        "ends": null,
+        "closure": "toggle button and loops #01/#03",
+        "modelled": "flare",
+        "in_normal_map": "embroidered front border",
+        "in_colour_only": null
+      },
+      "notes": "Irenya. Skirt of a doublet, worn with it.",
+      "reference_value": 2,
+      "technique": [
+        "1,142 triangles, 28 cm deep",
+        "off the hips 22 mm, 54 p90"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_Rich_C_Skirt_A_1#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_Rich_C_Skirt_A_Mesh",
+        "triangles": 180,
+        "centroid_cm": [
+          1,
+          102,
+          -13
+        ]
+      },
+      "name": "twisted cord loop without its button, lower front",
+      "type": "cord",
+      "also": [
+        "button"
+      ],
+      "features": [
+        {
+          "type": "cord",
+          "note": "doubled twisted cord bent into a U"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M",
+        "edges": "closed tubes",
+        "ends": "open end runs under the front edge",
+        "closure": "loop half of a loop-and-button fastening; no button modelled here",
+        "modelled": "two round strands",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "180 triangles, 3 cm"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

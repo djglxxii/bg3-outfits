@@ -1,0 +1,781 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Underwear_Succ",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#01",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1444,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "succubus harness shoulder strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,444 triangles, skinned, bones Chest_M, Scapula_R, Scapula_L, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#02",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 952,
+    "centroid_cm": [
+     0,
+     149,
+     -8
+    ]
+   },
+   "name": "succubus harness riveted chest band segment",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "952 triangles, skinned, bones Chest_M, Scapula_R, Scapula_L, off skin median 25 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#03",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1620,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "succubus harness O-ring with riveted strap",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,620 triangles, skinned, bones Chest_M, Scapula_L, Scapula_R, off skin median 25 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#04",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 740,
+    "centroid_cm": [
+     2,
+     146,
+     -12
+    ]
+   },
+   "name": "succubus harness O-ring with hanging chain",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "740 triangles, skinned, bones Chest_M, off skin median 31 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#05",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1333,
+    "centroid_cm": [
+     3,
+     143,
+     -14
+    ]
+   },
+   "name": "succubus harness short strap with rings",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,333 triangles, skinned, bones Chest_M, off skin median 31 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#06",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1257,
+    "centroid_cm": [
+     -5,
+     143,
+     -14
+    ]
+   },
+   "name": "succubus harness cup-edge strap with chain",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,257 triangles, skinned, bones Chest_M, off skin median 32 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#07",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     142,
+     9
+    ]
+   },
+   "name": "succubus harness back shoulder strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,004 triangles, skinned, bones Scapula_R, Scapula_L, Chest_M, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#08",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     141,
+     -14
+    ]
+   },
+   "name": "succubus harness centre gore strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "752 triangles, skinned, bones Chest_M, off skin median 31 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#09",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 2870,
+    "centroid_cm": [
+     0,
+     141,
+     -14
+    ]
+   },
+   "name": "succubus harness bra cups with side strap",
+   "type": "bra",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "2,870 triangles, skinned, bones Chest_M, off skin median 29 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#10",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 900,
+    "centroid_cm": [
+     0,
+     137,
+     8
+    ]
+   },
+   "name": "succubus harness back spine strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "900 triangles, skinned, bones Chest_M, Spine2_M, off skin median 10 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#11",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     135,
+     -1
+    ]
+   },
+   "name": "succubus harness side band segment",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,220 triangles, skinned, bones Chest_M, Scapula_L, Scapula_R, off skin median 10 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#12",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1792,
+    "centroid_cm": [
+     0,
+     134,
+     -10
+    ]
+   },
+   "name": "succubus harness small rings and underwire",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,792 triangles, skinned, bones Chest_M, Spine2_M, Spine1_M, off skin median 19 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#13",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     131,
+     5
+    ]
+   },
+   "name": "succubus harness back vertical strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "836 triangles, skinned, bones Chest_M, Spine2_M, Spine1_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#14",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1388,
+    "centroid_cm": [
+     0,
+     121,
+     -10
+    ]
+   },
+   "name": "succubus harness waist vertical strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,388 triangles, skinned, bones Spine1_M, Spine2_M, Chest_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#15",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1492,
+    "centroid_cm": [
+     1,
+     121,
+     -3
+    ]
+   },
+   "name": "succubus harness waist belt with buckle",
+   "type": "belt",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,492 triangles, skinned, bones Spine1_M, Spine2_M, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#16",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1436,
+    "centroid_cm": [
+     0,
+     120,
+     4
+    ]
+   },
+   "name": "succubus harness belt hanger tab with toggle and loop",
+   "type": "tab",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,436 triangles, skinned, bones Spine1_M, Spine2_M, off skin median 9 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#17",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1600,
+    "centroid_cm": [
+     0,
+     119,
+     0
+    ]
+   },
+   "name": "succubus harness hip rings",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,600 triangles, skinned, bones Chest_M, Root_M, Hip_L_Twist_01, off skin median 12 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#18",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1328,
+    "centroid_cm": [
+     9,
+     113,
+     -9
+    ]
+   },
+   "name": "succubus harness hip strap with chain, her right",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,328 triangles, skinned, bones Spine1_M, Root_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#19",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1004,
+    "centroid_cm": [
+     -9,
+     113,
+     -10
+    ]
+   },
+   "name": "succubus harness hip strap, her left",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,004 triangles, skinned, bones Spine1_M, Root_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#20",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1900,
+    "centroid_cm": [
+     10,
+     113,
+     6
+    ]
+   },
+   "name": "succubus harness hip strap with D-ring and chain",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,900 triangles, skinned, bones Root_M, Spine1_M, off skin median 16 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#21",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 636,
+    "centroid_cm": [
+     -10,
+     111,
+     9
+    ]
+   },
+   "name": "succubus harness short hip strap, her left",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "636 triangles, skinned, bones Root_M, Spine1_M, off skin median 19 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#22",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 5034,
+    "centroid_cm": [
+     -3,
+     107,
+     0
+    ]
+   },
+   "name": "succubus harness strappy thong with hip chain",
+   "type": "briefs",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "5,034 triangles, skinned, bones Root_M, Spine1_M, Hip_L_Twist_01, off skin median 10 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#23",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 760,
+    "centroid_cm": [
+     0,
+     99,
+     -10
+    ]
+   },
+   "name": "succubus harness short garter drop strap",
+   "type": "garter strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "760 triangles, skinned, bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01, off skin median 14 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#24",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 764,
+    "centroid_cm": [
+     0,
+     98,
+     14
+    ]
+   },
+   "name": "succubus harness garter drop strap, thigh",
+   "type": "garter strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "764 triangles, skinned, bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M, off skin median 24 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Succ#25",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1892,
+    "centroid_cm": [
+     0,
+     90,
+     -2
+    ]
+   },
+   "name": "succubus harness thigh band with buckle",
+   "type": "garter",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,892 triangles, skinned, bones Hip_L_Twist_01, Hip_R_Twist_01, off skin median 9 mm"
+   ]
+  }
+ ]
+}

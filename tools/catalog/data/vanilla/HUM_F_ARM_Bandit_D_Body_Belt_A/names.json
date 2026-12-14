@@ -1,0 +1,138 @@
+{
+ "visual": "HUM_F_ARM_Bandit_D_Body_Belt_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_A_Mesh",
+    "triangles": 777,
+    "centroid_cm": [
+     3,
+     117,
+     -6
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "777 triangles, 27.8 x 10.3 x 19.7 cm, off skin median 11.56 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.273, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_A_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     -2,
+     117,
+     -12
+    ]
+   },
+   "name": "stud at the front",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 0.8 x 2.5 x 1.5 cm, off skin median 6.05 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.97, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_A_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     3,
+     117,
+     -13
+    ]
+   },
+   "name": "small fitting",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 2.3 x 0.5 x 1.3 cm, off skin median 13.71 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_A_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     2,
+     117,
+     -13
+    ]
+   },
+   "name": "belt buckle",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 2.8 x 3.0 x 1.3 cm, off skin median 10.75 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.981, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

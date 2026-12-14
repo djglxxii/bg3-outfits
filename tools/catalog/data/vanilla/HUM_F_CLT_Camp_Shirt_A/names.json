@@ -1,0 +1,484 @@
+{
+ "visual": "HUM_F_CLT_Camp_Shirt_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     -1,
+     156,
+     5
+    ]
+   },
+   "name": "front neckline band strip",
+   "type": "trim",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "narrow band along the front neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Neck (measured)",
+    "edges": "open sheet, thickness share 0.533 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 14 x 2 x 5 cm",
+    "bones Chest_M, Neck_M, max 3 influences; off skin median 1.8 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     154,
+     -1
+    ]
+   },
+   "name": "neckline binding round the crew neck",
+   "type": "trim",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "narrow binding ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Neck (measured)",
+    "edges": "open sheet, thickness share 0.516 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "binding",
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "212 triangles, 14 x 6 x 11 cm",
+    "bones Chest_M, Neck_M, max 4 influences; off skin median 5.15 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 956,
+    "centroid_cm": [
+     -33,
+     135,
+     3
+    ]
+   },
+   "name": "long sleeve, her left, shoulder to wrist",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "loose sleeve, folds modelled at the elbow"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder twist/Elbow (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "ends inside the cuff #08",
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Single sheet (thickness 0.0).",
+   "reference_value": 2,
+   "technique": [
+    "956 triangles, 42 x 32 x 16 cm",
+    "bones Shoulder_L_Twist_01, Elbow_L, Shoulder_L, max 4 influences; off skin median 13.12 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 747,
+    "centroid_cm": [
+     33,
+     134,
+     3
+    ]
+   },
+   "name": "long sleeve, her right",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "mirror of #03"
+    }
+   ],
+   "construction": {
+    "held_by": "as #03, right",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "ends inside cuff #07",
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "747 triangles, 40 x 29 x 14 cm",
+    "bones Shoulder_R_Twist_01, Elbow_R, Shoulder_R, max 4 influences; off skin median 12.03 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 1898,
+    "centroid_cm": [
+     1,
+     127,
+     -7
+    ]
+   },
+   "name": "tunic front with a waistband and short peplum skirt",
+   "type": "tunic",
+   "also": [
+    "waistband",
+    "skirt"
+   ],
+   "features": [
+    {
+     "type": "tunic",
+     "note": "crew neck, blouson above the waist"
+    },
+    {
+     "type": "waistband",
+     "note": "embossed band"
+    },
+    {
+     "type": "skirt",
+     "note": "peplum flare below the waist"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Spine (measured)",
+    "edges": "open sheet, thickness share 0.002 (measured)",
+    "ends": "hem: finished by bands #09-#12",
+    "closure": null,
+    "modelled": "body, peplum flare",
+    "in_normal_map": "waistband pattern, creases",
+    "in_colour_only": null
+   },
+   "notes": "Single sheet; off skin median 17.6 mm.",
+   "reference_value": 2,
+   "technique": [
+    "1,898 triangles, 44 x 62 x 25 cm",
+    "bones Chest_M, Spine1_M, Spine2_M, max 4 influences; off skin median 17.55 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 1669,
+    "centroid_cm": [
+     0,
+     126,
+     8
+    ]
+   },
+   "name": "tunic back with peplum",
+   "type": "tunic",
+   "also": [
+    "skirt"
+   ],
+   "features": [
+    {
+     "type": "tunic",
+     "note": "back of the tunic"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Root/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "hem bands",
+    "closure": null,
+    "modelled": "body",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,669 triangles, 44 x 60 x 18 cm",
+    "bones Chest_M, Root_M, Spine2_M, max 4 influences; off skin median 20.88 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 308,
+    "centroid_cm": [
+     57,
+     121,
+     -2
+    ]
+   },
+   "name": "wide embossed cuff, her right wrist",
+   "type": "cuff",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "deep band cuff"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist_R (measured)",
+    "edges": "open sheet, thickness share 0.636 (measured)",
+    "ends": "closed band",
+    "closure": null,
+    "modelled": "cuff with thickness",
+    "in_normal_map": "scroll pattern",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "308 triangles, 8 x 8 x 9 cm",
+    "bones Wrist_R, Elbow_Twist_R, max 3 influences; off skin median 10.95 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 308,
+    "centroid_cm": [
+     -57,
+     120,
+     -2
+    ]
+   },
+   "name": "wide embossed cuff, her left wrist",
+   "type": "cuff",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "mirror of #07"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist_L (measured)",
+    "edges": "open sheet, thickness share 0.827 (measured)",
+    "ends": "closed band",
+    "closure": null,
+    "modelled": "cuff",
+    "in_normal_map": "scroll",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "308 triangles, 5 x 6 x 8 cm",
+    "bones Wrist_L, Elbow_Twist_L, max 3 influences; off skin median 10.62 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     -1,
+     95,
+     13
+    ]
+   },
+   "name": "hem band, front outer strip",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "flat band along the peplum hem"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twists (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band strip",
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "Hem made as four closed strips (#09-#12) standing off the skirt edge; gives the edge visible thickness.",
+   "reference_value": 2,
+   "technique": [
+    "148 triangles, 42 x 3 x 16 cm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M, max 3 influences; off skin median 38.4 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     0,
+     94,
+     -11
+    ]
+   },
+   "name": "hem band, back outer strip",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "as #09"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twists (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 44 x 3 x 22 cm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M, max 4 influences; off skin median 51.79 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     -2,
+     93,
+     13
+    ]
+   },
+   "name": "hem band, front inner strip",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "as #09"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twists (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 43 x 2 x 16 cm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, max 3 influences; off skin median 46.21 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Shirt_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shirt_A_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     1,
+     92,
+     -11
+    ]
+   },
+   "name": "hem band, back inner strip",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "as #09"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twists (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 45 x 2 x 22 cm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M, max 4 influences; off skin median 52.2 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

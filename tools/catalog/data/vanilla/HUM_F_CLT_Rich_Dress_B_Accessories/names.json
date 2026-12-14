@@ -1,0 +1,986 @@
+{
+ "visual": "HUM_F_CLT_Rich_Dress_B_Accessories",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     181,
+     4
+    ]
+   },
+   "name": "round gem stud of the headdress, pair",
+   "type": "gem",
+   "also": [],
+   "features": [
+    {
+     "type": "gem",
+     "note": "round gem stud of the headdress, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M (rigid)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "disc",
+    "in_normal_map": "facets",
+    "in_colour_only": null
+   },
+   "notes": "Accessories ride Head_M rigidly.",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 16.6 x 3.6 x 4.0 cm",
+    "rigid, bones Head_M (100), max 1 influences",
+    "off the skin median 241.18 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     0,
+     178,
+     11
+    ]
+   },
+   "name": "faceted round gem, headdress centre",
+   "type": "gem",
+   "also": [],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted round gem, headdress centre"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M",
+    "edges": "open sheet, thickness share 0.374 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "faceted disc",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 3.4 x 3.0 x 1.9 cm",
+    "rigid, bones Head_M (99), max 1 influences",
+    "off the skin median 214.53 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     -2,
+     177,
+     -8
+    ]
+   },
+   "name": "headdress centre wire with ring",
+   "type": "circlet",
+   "also": [
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "headdress centre wire with ring"
+    },
+    {
+     "type": "ring",
+     "note": "small ring at the centre"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M",
+    "edges": "open sheet, thickness share 0.801 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "wire",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "272 triangles, 13.9 x 4.8 x 5.3 cm",
+    "rigid, bones Head_M (151), max 1 influences",
+    "off the skin median 233.9 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     177,
+     4
+    ]
+   },
+   "name": "headband arc",
+   "type": "circlet",
+   "also": [],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "headband arc"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M",
+    "edges": "open sheet, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "272 triangles, 19.2 x 6.7 x 14.7 cm",
+    "rigid, bones Head_M (140), max 1 influences",
+    "off the skin median 200.75 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 234,
+    "centroid_cm": [
+     0,
+     176,
+     11
+    ]
+   },
+   "name": "fan ornament with round stud, headdress, pair",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "fan ornament with round stud, headdress, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M",
+    "edges": "open sheet, thickness share 0.636 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "fan plates and stud",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "234 triangles, 8.6 x 6.2 x 2.3 cm",
+    "rigid, bones Head_M (129), max 1 influences",
+    "off the skin median 198.53 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     1,
+     175,
+     -9
+    ]
+   },
+   "name": "curved headdress wire",
+   "type": "circlet",
+   "also": [],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "curved headdress wire"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M",
+    "edges": "open sheet, thickness share 0.556 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "wire",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "364 triangles, 14.0 x 4.0 x 6.1 cm",
+    "rigid, bones Head_M (198), max 1 influences",
+    "off the skin median 222.91 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     175,
+     12
+    ]
+   },
+   "name": "marquise gem in a setting, headdress",
+   "type": "gem",
+   "also": [],
+   "features": [
+    {
+     "type": "gem",
+     "note": "marquise gem in a setting, headdress"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M",
+    "edges": "open sheet, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "faceted gem",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 2.3 x 3.4 x 1.1 cm",
+    "rigid, bones Head_M (89), max 1 influences",
+    "off the skin median 182.29 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     175,
+     11
+    ]
+   },
+   "name": "round plate stud, headdress, pair",
+   "type": "stud",
+   "also": [],
+   "features": [
+    {
+     "type": "stud",
+     "note": "round plate stud, headdress, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M",
+    "edges": "closed shell, thickness share 0.62 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "disc",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 7.9 x 2.9 x 1.3 cm",
+    "rigid, bones Head_M (100), max 1 influences",
+    "off the skin median 180.32 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 656,
+    "centroid_cm": [
+     0,
+     174,
+     11
+    ]
+   },
+   "name": "ring pendant with drop gem, headdress centre",
+   "type": "pendant",
+   "also": [
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "ring pendant with drop gem, headdress centre"
+    },
+    {
+     "type": "gem",
+     "note": "drop gem"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M (skinned)",
+    "edges": "closed shell, thickness share 0.933 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "ring and drop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "656 triangles, 4.1 x 8.2 x 2.0 cm",
+    "skinned, bones Head_M (330), max 2 influences",
+    "off the skin median 166.38 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 748,
+    "centroid_cm": [
+     0,
+     172,
+     -1
+    ]
+   },
+   "name": "long hanging wires from the headdress, four",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "long hanging wires from the headdress, four"
+    }
+   ],
+   "construction": {
+    "held_by": "Head_M, Chest_M, Neck_M",
+    "edges": "open sheet, thickness share 0.635 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "wires",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Skinned across head and chest.",
+   "reference_value": 2,
+   "technique": [
+    "748 triangles, 14.7 x 32.3 x 20.9 cm",
+    "skinned, bones Head_M (292), Chest_M (101), Neck_M (29), max 3 influences",
+    "off the skin median 233.73 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     153,
+     -4
+    ]
+   },
+   "name": "round stud at the neckline, pair",
+   "type": "stud",
+   "also": [],
+   "features": [
+    {
+     "type": "stud",
+     "note": "round stud at the neckline, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "closed shell, thickness share 0.84 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "disc",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 6.6 x 1.9 x 1.0 cm",
+    "skinned, bones Chest_M (100), max 2 influences",
+    "off the skin median 17.06 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 1204,
+    "centroid_cm": [
+     0,
+     138,
+     -8
+    ]
+   },
+   "name": "triple-bead clasp at the neckline with chest drop",
+   "type": "clasp",
+   "also": [],
+   "features": [
+    {
+     "type": "clasp",
+     "note": "triple-bead clasp at the neckline with chest drop"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine1_M",
+    "edges": "open sheet, thickness share 0.952 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "beads and line",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "1,204 tris.",
+   "reference_value": 2,
+   "technique": [
+    "1,204 triangles, 4.7 x 37.5 x 9.8 cm",
+    "skinned, bones Chest_M (362), Spine1_M (260), max 4 influences",
+    "off the skin median 17.23 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     11,
+     126,
+     -8
+    ]
+   },
+   "name": "long side chain drops, her right, three",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "long side chain drops, her right, three"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01, Head_M",
+    "edges": "closed shell, thickness share 0.667 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "links",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Measured zone waist; spans 82 cm.",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 18.6 x 81.8 x 6.5 cm",
+    "skinned, bones Hip_R_Twist_01 (100), Head_M (50), max 3 influences",
+    "off the skin median 11.48 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 472,
+    "centroid_cm": [
+     0,
+     119,
+     -11
+    ]
+   },
+   "name": "marquise gem on the girdle, pair",
+   "type": "gem",
+   "also": [],
+   "features": [
+    {
+     "type": "gem",
+     "note": "marquise gem on the girdle, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M",
+    "edges": "closed shell, thickness share 0.867 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "gem",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "472 triangles, 18.8 x 2.1 x 1.4 cm",
+    "skinned, bones Spine1_M (240), max 4 influences",
+    "off the skin median 16.9 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 596,
+    "centroid_cm": [
+     0,
+     119,
+     -10
+    ]
+   },
+   "name": "braided girdle with looped swag and gem",
+   "type": "belt",
+   "also": [
+    "braid",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "braided girdle with looped swag and gem"
+    },
+    {
+     "type": "braid",
+     "note": "braided cord"
+    },
+    {
+     "type": "chain",
+     "note": "swag"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M",
+    "edges": "open sheet, thickness share 0.558 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "braid",
+    "in_normal_map": "braid relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "596 triangles, 25.2 x 7.3 x 19.3 cm",
+    "skinned, bones Spine1_M (352), Spine2_M (26), max 4 influences",
+    "off the skin median 16.65 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 452,
+    "centroid_cm": [
+     0,
+     118,
+     -13
+    ]
+   },
+   "name": "marquise gem on the girdle front, pair",
+   "type": "gem",
+   "also": [],
+   "features": [
+    {
+     "type": "gem",
+     "note": "marquise gem on the girdle front, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M",
+    "edges": "closed shell, thickness share 0.861 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "gem",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "452 triangles, 8.4 x 2.5 x 1.5 cm",
+    "skinned, bones Spine1_M (230), max 4 influences",
+    "off the skin median 17.41 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 210,
+    "centroid_cm": [
+     14,
+     102,
+     -8
+    ]
+   },
+   "name": "triangular hip plaque with crescent, her right",
+   "type": "plaque",
+   "also": [],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "triangular hip plaque with crescent, her right"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "open sheet, thickness share 0.932 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "plaque",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "210 triangles, 4.5 x 5.6 x 6.1 cm",
+    "skinned, bones Hip_R_Twist_01 (86), Root_M (31), max 3 influences",
+    "off the skin median 9.34 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 122,
+    "centroid_cm": [
+     17,
+     102,
+     -5
+    ]
+   },
+   "name": "crescent hip ornament, her right",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "crescent hip ornament, her right"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "open sheet, thickness share 0.97 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "crescent",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "122 triangles, 1.3 x 3.8 x 2.6 cm",
+    "skinned, bones Hip_R_Twist_01 (66), max 3 influences",
+    "off the skin median 3.31 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 190,
+    "centroid_cm": [
+     15,
+     96,
+     -4
+    ]
+   },
+   "name": "thigh garter bands with plaque, her right",
+   "type": "garter",
+   "also": [],
+   "features": [
+    {
+     "type": "garter",
+     "note": "thigh garter bands with plaque, her right"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "open sheet, thickness share 0.318 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "bands",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "190 triangles, 16.2 x 30.7 x 15.3 cm",
+    "skinned, bones Hip_R_Twist_01 (107), Root_M (33), Spine1_M (8), max 4 influences",
+    "off the skin median 8.75 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 210,
+    "centroid_cm": [
+     16,
+     95,
+     -7
+    ]
+   },
+   "name": "triangular plaque on the thigh garter",
+   "type": "plaque",
+   "also": [],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "triangular plaque on the thigh garter"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "open sheet, thickness share 0.932 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "plaque",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "210 triangles, 5.6 x 6.6 x 7.6 cm",
+    "skinned, bones Hip_R_Twist_01 (117), max 3 influences",
+    "off the skin median 7.15 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 122,
+    "centroid_cm": [
+     18,
+     95,
+     -4
+    ]
+   },
+   "name": "crescent on the thigh garter",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "crescent on the thigh garter"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "open sheet, thickness share 0.985 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "crescent",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "122 triangles, 0.9 x 5.1 x 3.2 cm",
+    "skinned, bones Hip_R_Twist_01 (66), max 3 influences",
+    "off the skin median 10.04 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     19,
+     93,
+     -3
+    ]
+   },
+   "name": "round stud on the garter",
+   "type": "stud",
+   "also": [],
+   "features": [
+    {
+     "type": "stud",
+     "note": "round stud on the garter"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "closed shell, thickness share 0.8 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "disc",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 0.9 x 2.6 x 2.5 cm",
+    "skinned, bones Hip_R_Twist_01 (50), max 3 influences",
+    "off the skin median 11.63 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     15,
+     92,
+     -9
+    ]
+   },
+   "name": "round stud on the garter, second",
+   "type": "stud",
+   "also": [],
+   "features": [
+    {
+     "type": "stud",
+     "note": "round stud on the garter, second"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "closed shell, thickness share 0.8 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "disc",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 2.3 x 2.6 x 1.5 cm",
+    "skinned, bones Hip_R_Twist_01 (50), max 2 influences",
+    "off the skin median 11.97 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     16,
+     88,
+     -7
+    ]
+   },
+   "name": "double-triangle ornament with stud on the garter",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "double-triangle ornament with stud on the garter"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01",
+    "edges": "open sheet, thickness share 0.748 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "plates",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 5.9 x 8.3 x 10.2 cm",
+    "skinned, bones Hip_R_Twist_01 (107), max 2 influences",
+    "off the skin median 9.54 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Accessories#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Accessories_Mesh",
+    "triangles": 102,
+    "centroid_cm": [
+     17,
+     75,
+     -4
+    ]
+   },
+   "name": "chain drop with round medallion, thigh",
+   "type": "medallion",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "chain drop with round medallion, thigh"
+    },
+    {
+     "type": "chain",
+     "note": "short chain"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_02",
+    "edges": "open sheet, thickness share 0.052 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "chain and disc",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "102 triangles, 2.4 x 11.7 x 4.1 cm",
+    "skinned, bones Hip_R_Twist_02 (52), Hip_R_Twist_01 (6), max 3 influences",
+    "off the skin median 13.14 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

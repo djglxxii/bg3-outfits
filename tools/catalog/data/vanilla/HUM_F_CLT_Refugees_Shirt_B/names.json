@@ -1,0 +1,61 @@
+{
+ "visual": "HUM_F_CLT_Refugees_Shirt_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Refugees_Shirt_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_B_Mesh",
+    "triangles": 1189,
+    "centroid_cm": [
+     -3,
+     135,
+     -3
+    ]
+   },
+   "name": "one-shoulder draped top with wrapped band",
+   "type": "bodice",
+   "also": [
+    "wrap",
+    "ruching",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "one-shoulder draped top with wrapped band"
+    },
+    {
+     "type": "wrap",
+     "note": "band wrapped round the ribs"
+    },
+    {
+     "type": "ruching",
+     "note": "gathered folds at the shoulder"
+    },
+    {
+     "type": "hem",
+     "note": "raw frayed hem"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (313), Scapula_L, Spine1/2_M",
+    "edges": "open sheet, thickness share 0.044 (measured)",
+    "ends": null,
+    "closure": "none; pulls on",
+    "modelled": "body and band step",
+    "in_normal_map": "drape folds, fray",
+    "in_colour_only": null
+   },
+   "notes": "Skin-tight (4 mm) single sheet (0.04); the second colour is a separate dye zone, not a second layer.",
+   "reference_value": 3,
+   "technique": [
+    "1,189 triangles, 27.9 x 40.1 x 27.3 cm",
+    "skinned, bones Chest_M (313), Scapula_L (125), Spine1_M (109), max 4 influences",
+    "off the skin median 3.95 mm"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

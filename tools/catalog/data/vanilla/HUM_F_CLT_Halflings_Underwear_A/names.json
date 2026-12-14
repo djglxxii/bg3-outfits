@@ -1,0 +1,435 @@
+{
+ "visual": "HUM_F_CLT_Halflings_Underwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 3100,
+    "centroid_cm": [
+     0,
+     139,
+     -2
+    ]
+   },
+   "name": "top",
+   "type": "top",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3100 triangles, 34.4 x 31.0 x 28.4 cm, off skin median 6.6 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.536, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     139,
+     -15
+    ]
+   },
+   "name": "small piece on the front, 2",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 3.1 x 1.6 x 1.1 cm, off skin median 25.49 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.922, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     137,
+     -16
+    ]
+   },
+   "name": "small piece on the front, 3",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 2.8 x 1.5 x 0.8 cm, off skin median 28.14 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.889, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 62,
+    "centroid_cm": [
+     0,
+     136,
+     -16
+    ]
+   },
+   "name": "small piece on the front, 4",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "62 triangles, 2.1 x 1.4 x 0.6 cm, off skin median 27.57 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.917, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     136,
+     -16
+    ]
+   },
+   "name": "small piece on the front, 5",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 2.0 x 1.5 x 0.7 cm, off skin median 29.15 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.9, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 62,
+    "centroid_cm": [
+     0,
+     134,
+     -16
+    ]
+   },
+   "name": "small piece on the front, 6",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "62 triangles, 2.1 x 1.9 x 0.8 cm, off skin median 28.58 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.941, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     132,
+     -15
+    ]
+   },
+   "name": "small piece on the front, 7",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 2.1 x 2.0 x 1.5 cm, off skin median 23.15 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.875, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     132,
+     -15
+    ]
+   },
+   "name": "small piece on the front, 8",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 2.2 x 2.1 x 1.4 cm, off skin median 22.38 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.906, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     131,
+     -14
+    ]
+   },
+   "name": "small piece on the front, 9",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 2.2 x 1.5 x 1.1 cm, off skin median 13.48 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.912, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     131,
+     -14
+    ]
+   },
+   "name": "small piece on the front, 10",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 2.2 x 1.5 x 1.2 cm, off skin median 14.73 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.912, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 525,
+    "centroid_cm": [
+     0,
+     129,
+     -14
+    ]
+   },
+   "name": "small piece on the front, 11",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "525 triangles, 6.5 x 3.8 x 2.0 cm, off skin median 12.24 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.893, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 1042,
+    "centroid_cm": [
+     0,
+     110,
+     -6
+    ]
+   },
+   "name": "hip band",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1042 triangles, 33.9 x 3.6 x 6.4 cm, off skin median 9.52 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.784, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Halflings_Underwear_A#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Halflings_Underwear_A_Mesh",
+    "triangles": 1960,
+    "centroid_cm": [
+     0,
+     105,
+     0
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1960 triangles, 35.7 x 20.9 x 25.4 cm, off skin median 6.24 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.493, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

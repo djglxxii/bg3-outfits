@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Leather_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Leather_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Pants_Mesh",
+    "triangles": 2536,
+    "centroid_cm": [
+     0,
+     67,
+     3
+    ]
+   },
+   "name": "fitted leather trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2536 triangles, 37.9 x 113.7 x 25.2 cm, off skin median 4.76 mm",
+    "bones Knee_L, Knee_R, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "part counts, matched to FlamingFist_Leather_Pants#12"
+  }
+ ]
+}

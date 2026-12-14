@@ -1,0 +1,604 @@
+{
+ "visual": "HUM_F_ARM_Demon_A_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -17,
+     35,
+     10
+    ]
+   },
+   "name": "tiny spike or strap, 1",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 1.4 x 2.4 x 1.5 cm, off skin median 24.45 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 44,
+    "centroid_cm": [
+     15,
+     35,
+     12
+    ]
+   },
+   "name": "tiny spike or strap, 2",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "44 triangles, 1.1 x 2.0 x 1.3 cm, off skin median 22.99 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -16,
+     30,
+     7
+    ]
+   },
+   "name": "tiny spike or strap, 3",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 1.6 x 1.6 x 2.3 cm, off skin median 15.16 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 44,
+    "centroid_cm": [
+     5,
+     30,
+     4
+    ]
+   },
+   "name": "tiny spike or strap, 4",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "44 triangles, 1.3 x 2.6 x 0.8 cm, off skin median 13.26 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 44,
+    "centroid_cm": [
+     -6,
+     28,
+     3
+    ]
+   },
+   "name": "tiny spike or strap, 5",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "44 triangles, 1.3 x 2.6 x 1.2 cm, off skin median 9.48 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.958, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 44,
+    "centroid_cm": [
+     -15,
+     27,
+     4
+    ]
+   },
+   "name": "tiny spike or strap, 6",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "44 triangles, 1.1 x 2.5 x 1.5 cm, off skin median 11.58 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     4,
+     27,
+     7
+    ]
+   },
+   "name": "tiny spike or strap, 7",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 1.4 x 0.6 x 2.7 cm, off skin median 13.38 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 1840,
+    "centroid_cm": [
+     0,
+     27,
+     6
+    ]
+   },
+   "name": "boot shaft, pair",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1840 triangles, 34.5 x 37.4 x 16.5 cm, off skin median 14.21 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.116, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 44,
+    "centroid_cm": [
+     16,
+     27,
+     7
+    ]
+   },
+   "name": "tiny spike or strap, 9",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "44 triangles, 1.5 x 2.1 x 1.4 cm, off skin median 14.95 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -5,
+     23,
+     7
+    ]
+   },
+   "name": "tiny spike or strap, 10",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 1.5 x 2.2 x 2.2 cm, off skin median 12.63 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     9,
+     8
+    ]
+   },
+   "name": "tiny spike or strap, 11",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 27.3 x 2.9 x 2.4 cm, off skin median 17.27 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.974, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     9,
+     4
+    ]
+   },
+   "name": "tiny spike or strap, 12",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 27.9 x 2.8 x 2.6 cm, off skin median 9.05 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.974, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     9,
+     3
+    ]
+   },
+   "name": "tiny spike or strap, 13",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 14.6 x 2.6 x 2.4 cm, off skin median 1.9 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.968, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     9,
+     8
+    ]
+   },
+   "name": "tiny spike or strap, 14",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 14.3 x 2.7 x 2.6 cm, off skin median 11.06 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.968, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 1164,
+    "centroid_cm": [
+     0,
+     5,
+     2
+    ]
+   },
+   "name": "shoe or foot, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1164 triangles, 32.8 x 12.4 x 33.6 cm, off skin median 13.45 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.073, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     2,
+     9
+    ]
+   },
+   "name": "tiny spike or strap, 16",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 29.9 x 1.3 x 4.0 cm, off skin median 20.97 mm",
+    "bones Ankle_L, Ankle_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     2,
+     6
+    ]
+   },
+   "name": "tiny spike or strap, 17",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 30.6 x 1.9 x 2.1 cm, off skin median 23.11 mm",
+    "bones Ankle_L, Ankle_R; max 1 influences; rigid",
+    "thickness share 0.981, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Footwear#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Footwear_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     2,
+     6
+    ]
+   },
+   "name": "tiny spike or strap, 18",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 30.5 x 1.5 x 8.4 cm, off skin median 21.17 mm",
+    "bones Ankle_L, Ankle_R; max 1 influences; rigid",
+    "thickness share 0.92, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

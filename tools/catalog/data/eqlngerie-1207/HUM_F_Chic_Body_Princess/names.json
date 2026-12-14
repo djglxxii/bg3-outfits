@@ -1,0 +1,1141 @@
+{
+ "visual": "HUM_F_Chic_Body_Princess",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Chic_Body_Princess#01",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 848,
+    "centroid_cm": [
+     0,
+     158,
+     2
+    ]
+   },
+   "name": "ribbed stand collar round the neck, rolled top and bottom edges",
+   "type": "collar",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "tall stand collar, 9 cm high"
+    },
+    {
+     "type": "trim",
+     "note": "rolled rim at top and bottom"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Neck_M (334) and Chest_M (126), a little Head_M; sits inside the stone ring #05 (measured)",
+    "edges": "open sheet, thickness share 0.56 (measured); top and bottom rims turned over as rolled edges (from the pictures)",
+    "ends": null,
+    "closure": "none modelled; a real one would need a back opening",
+    "modelled": "tube, rolled rims",
+    "in_normal_map": "vertical ribs",
+    "in_colour_only": "speckle in the colour map"
+   },
+   "notes": "Plain tube with turned rims; the ribs are normal-map only and still read.",
+   "reference_value": 2,
+   "technique": [
+    "848 triangles, 14 x 9 x 13 cm, z 1.53-1.62 m",
+    "Neck_M 334, Chest_M 126, Head_M 10; max 3 influences",
+    "ribs only in the normal map at 1,866 texels/m (twice the colour density)",
+    "off skin median 27 mm, p90 51 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#02",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 1128,
+    "centroid_cm": [
+     0,
+     156,
+     6
+    ]
+   },
+   "name": "pair of wide flat stone tablets at the sides of the neck, under the ring",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "under the ring #05, touching #03, #04, #08 (measured); skinned, not rigid",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Measured zone neck; they lie at the side-back of the neck ring.",
+   "reference_value": 2,
+   "technique": [
+    "1,128 triangles for the pair (564 each), 20 x 2 x 4 cm",
+    "Chest_M 398, Scapula_R 86, Scapula_L 84; max 4 influences",
+    "thickness share 0.94, closed; off skin median 12 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "side tablet"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#03",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 1332,
+    "centroid_cm": [
+     -10,
+     155,
+     2
+    ]
+   },
+   "name": "fan of three overlapping stone tablets on the shoulder, her left",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "under the ring #05 (measured touch); skinned across chest and shoulder blade",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Tablets overlap like shingles, each lying on the next, fanning outward from the ring.",
+   "reference_value": 3,
+   "technique": [
+    "1,332 triangles in 2 pieces (1,008 + 324), 6 x 3 x 5 cm",
+    "Scapula_L 397, Chest_M 276; max 4 influences",
+    "thickness share 0.65, closed; off skin median 14 mm, p90 19 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "shoulder fan"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#04",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 1368,
+    "centroid_cm": [
+     0,
+     155,
+     8
+    ]
+   },
+   "name": "long stone tablets in overlapping pairs at the back of the neck, both sides",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "touches ring #05 and collar #01 (measured)",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Measured zone neck, side pair; faces the back.",
+   "reference_value": 2,
+   "technique": [
+    "1,368 triangles: 2 x 360 + 2 x 324, 19 x 6 x 4 cm",
+    "Chest_M only (692), max 3 influences",
+    "thickness share 0.45, closed; off skin median 11 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "back tablets"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#05",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 2848,
+    "centroid_cm": [
+     0,
+     155,
+     0
+    ]
+   },
+   "name": "stone neck ring with two tapered bars running down the front",
+   "type": "collar",
+   "also": [
+    "plaque",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "flat oval ring round the stand collar, ribbed face"
+    },
+    {
+     "type": "plaque",
+     "note": "two tapered bars from the ring down the chest"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the shoulders over the tablets, skinned to Chest_M 995 and Neck_M 410 (measured)",
+    "edges": "closed solid, 0 boundary edges, thickness share 0.60 (measured); bevelled rims (from the pictures)",
+    "ends": "bars end square, cut flat",
+    "closure": "none; a closed ring would not pass the head in reality",
+    "modelled": "ring, bars, bevelled rims",
+    "in_normal_map": "fine radial ribbing on the ring face",
+    "in_colour_only": "dark ribbed band in the colour map"
+   },
+   "notes": "The hub of the stone collar: tablets are separate closed slabs laid against it; nothing modelled joins them.",
+   "reference_value": 3,
+   "technique": [
+    "2,848 triangles: ring 2,128 + bars 360 each; 24 x 10 x 19 cm, z 1.48-1.58 m",
+    "Chest_M 995, Neck_M 410, a little Scapula; max 3 influences",
+    "touches 14 of the 25 parts: every tablet group meets it"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "hub ring"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#06",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 1536,
+    "centroid_cm": [
+     2,
+     155,
+     9
+    ]
+   },
+   "name": "back-of-neck tablets with a dark engraved inset panel between two bars",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "touches ring #05 and collar #01 (measured)",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": "diamond engraving on the inset panel",
+    "in_colour_only": "inset panel dark grey, bars light"
+   },
+   "notes": "Inset panel sits a step back between two raised bars; the diamond on it is normal-map relief.",
+   "reference_value": 2,
+   "technique": [
+    "1,536 triangles: 564 + 3 x 324, 14 x 5 x 4 cm",
+    "Chest_M only (776), max 3 influences",
+    "thickness share 0.82, closed; off skin median 14 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "back tablets"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#07",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 888,
+    "centroid_cm": [
+     -3,
+     155,
+     9
+    ]
+   },
+   "name": "single back tablet with an engraved dark inset panel, her left",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "touches #05, #06 (measured)",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": "stitched diamond engraving",
+    "in_colour_only": "inset dark"
+   },
+   "notes": "Same bar-plus-inset build as #06; one side only (the other is inside #06).",
+   "reference_value": 2,
+   "technique": [
+    "888 triangles, 4 x 5 x 3 cm",
+    "Chest_M only (448)",
+    "thickness share 0.89, closed"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "back tablets"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#08",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 2748,
+    "centroid_cm": [
+     7,
+     154,
+     0
+    ]
+   },
+   "name": "shoulder fan of tablets on her right, plus one front tablet on her left",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "under ring #05; skinned to shoulder blade and chest",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": null,
+    "in_colour_only": "one dark inset panel"
+   },
+   "notes": "Grouping mixes the right shoulder fan with a lone tablet at x -7.4 (her left front); the right side is busier than #03 on the left.",
+   "reference_value": 3,
+   "technique": [
+    "2,748 triangles in 7 pieces (324-648 each), 23 x 7 x 11 cm",
+    "Scapula_R 656, Chest_M 499, Neck_M 151, Scapula_L 84; max 4 influences",
+    "thickness share 0.69, closed; off skin median 15 mm, p90 20 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "shoulder fan"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#09",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 960,
+    "centroid_cm": [
+     -8,
+     154,
+     -1
+    ]
+   },
+   "name": "small shoulder tablet with a dark inset panel, her left",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "touches #03, #05, #08 (measured)",
+    "edges": "bar closed, inset panel open sheet (16 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": null,
+    "in_colour_only": "inset dark"
+   },
+   "notes": "Inset panel is a single open sheet; the bar beside it is closed.",
+   "reference_value": 2,
+   "technique": [
+    "960 triangles, 5 x 3 x 4 cm",
+    "Chest_M 220, Scapula_L 199, Neck_M 60; max 4",
+    "16 boundary edges: the inset is an open sheet set against the closed bar"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "shoulder fan"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#10",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 1008,
+    "centroid_cm": [
+     0,
+     153,
+     11
+    ]
+   },
+   "name": "centre-back pendant tablet: three bars, the middle one longer with an engraved diamond",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from ring #05 at centre back (measured touch)",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": "small diamond on the middle bar",
+    "in_colour_only": null
+   },
+   "notes": "Middle bar drops below the outer two.",
+   "reference_value": 2,
+   "technique": [
+    "1,008 triangles, 5 x 8 x 5 cm, z 1.48-1.57 m",
+    "Chest_M only (510)",
+    "thickness share 0.50, closed; off skin median 21 mm, p90 28 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "centre back"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#11",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 1776,
+    "centroid_cm": [
+     0,
+     152,
+     -5
+    ]
+   },
+   "name": "front tablets in pairs, a bar with an engraved dark inset beside it, both sides",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "touches #05, #12 (measured)",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": "diamond stitch engraving on the inset",
+    "in_colour_only": "inset dark"
+   },
+   "notes": "Front of the fan, under the ring bars.",
+   "reference_value": 2,
+   "technique": [
+    "1,776 triangles: 2 x 564 + 2 x 324, 16 x 5 x 6 cm",
+    "Chest_M only (896)",
+    "thickness share 0.82, closed; off skin median 16 mm, p90 23 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "front tablets"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#12",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     150,
+     -8
+    ]
+   },
+   "name": "long tapered front tablet, both sides",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "touches #05, #11, #13 (measured)",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Tablet cost: 360 triangles for one bevelled slab.",
+   "reference_value": 1,
+   "technique": [
+    "720 triangles: 360 each, 10 x 7 x 8 cm",
+    "Chest_M only (364)",
+    "thickness share 0.76, closed"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "front tablets"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#13",
+   "match": {
+    "mesh": "Body.Stone.Chest",
+    "triangles": 1224,
+    "centroid_cm": [
+     0,
+     148,
+     -10
+    ]
+   },
+   "name": "longest centre-front tablets falling onto the chest, pair plus a centre one",
+   "type": "plaque",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "plaque",
+     "note": "flat stone tablets with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "touches #05, #12 and the cups #16 (measured)",
+    "edges": "closed slabs (0 boundary edges, measured)",
+    "ends": null,
+    "closure": "none; part of the pull-on collar",
+    "modelled": "tablets as closed bevelled slabs",
+    "in_normal_map": "small diamond engraving",
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. Longest tablets, standing off over the bust.",
+   "reference_value": 2,
+   "technique": [
+    "1,224 triangles: 2 x 360 + 504, 8 x 12 x 14 cm, z 1.42-1.53 m",
+    "Chest_M only (618)",
+    "off skin median 33 mm, p90 50 mm (stands off over the bust)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "chic-stone-collar",
+    "what": "Art-Deco stone collar: about 40 flat tablets fanned round a neck ring",
+    "role": "front tablets"
+   }
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#14",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 1164,
+    "centroid_cm": [
+     0,
+     146,
+     8
+    ]
+   },
+   "name": "thin back straps from the collar down the shoulder blades to a curved band",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "narrow straps running down from the stand collar"
+    },
+    {
+     "type": "piping",
+     "note": "light edge line on the band"
+    }
+   ],
+   "construction": {
+    "held_by": "from the stand collar #01 down the back; skinned to Chest_M with a little Scapula (measured)",
+    "edges": "open sheet, thickness share 0.96 (measured): doubled",
+    "ends": "lower ends taper to points (from the pictures)",
+    "closure": null,
+    "modelled": "straps and band",
+    "in_normal_map": "weave texture",
+    "in_colour_only": null
+   },
+   "notes": "Measured zone upper back is right.",
+   "reference_value": 2,
+   "technique": [
+    "1,164 triangles in 9 pieces (100-152 each), 29 x 27 x 13 cm",
+    "Chest_M 578, Scapula 56-59; max 4",
+    "off skin median 5 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#15",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 2362,
+    "centroid_cm": [
+     0,
+     144,
+     7
+    ]
+   },
+   "name": "cropped shoulder panels with a V lapel front, pair",
+   "type": "bolero",
+   "also": [
+    "panel",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "bolero",
+     "note": "short shoulder cover ending above the bust"
+    },
+    {
+     "type": "piping",
+     "note": "raised double edge line"
+    },
+    {
+     "type": "seam",
+     "note": "small diamond motif"
+    }
+   ],
+   "construction": {
+    "held_by": "over the shoulders under the stone collar; sleeves #18 tuck under its armhole edge (measured touch, from the pictures)",
+    "edges": "open sheet, thickness share 0.57 (measured); edge lines in normal and colour maps",
+    "ends": null,
+    "closure": "open front, worn like a bolero",
+    "modelled": "panel and lapel shape",
+    "in_normal_map": "piping lines, diamond motif, cloth weave",
+    "in_colour_only": "piping light against the panel"
+   },
+   "notes": "cut for the larger-bust body: structure only. Off skin median 7 mm, p90 16 mm.",
+   "reference_value": 2,
+   "technique": [
+    "2,362 triangles (1,180 + 1,182), 37 x 27 x 13 cm",
+    "Chest_M 528, Scapula 283-290, Shoulder_*_Twist_01 ~107; max 4",
+    "normal map 2,090 texels/m, colour 1,045"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#16",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 3188,
+    "centroid_cm": [
+     0,
+     142,
+     -9
+    ]
+   },
+   "name": "bust cups with a centre seam and a strap rising to the neck, pair",
+   "type": "bra",
+   "also": [
+    "bodice",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "shaped cup panels"
+    },
+    {
+     "type": "seam",
+     "note": "vertical seam line down each cup"
+    },
+    {
+     "type": "piping",
+     "note": "edge binding line"
+    }
+   ],
+   "construction": {
+    "held_by": "strap up to the collar #01; lower edge meets the underbust band #17 (measured)",
+    "edges": "open sheet, thickness share 0.72 (measured); bound edge line in the maps",
+    "ends": "strap ends under the collar",
+    "closure": null,
+    "modelled": "cup shape and strap",
+    "in_normal_map": "cup seam, binding, weave",
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. Off-skin numbers mean little here.",
+   "reference_value": 2,
+   "technique": [
+    "3,188 triangles (1,594 each), 37 x 25 x 22 cm",
+    "Chest_M 1,274, Scapula ~190; max 4",
+    "off skin median 25 mm, p90 34 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#17",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 1044,
+    "centroid_cm": [
+     0,
+     138,
+     -12
+    ]
+   },
+   "name": "underbust band with a strap rising at centre front between the cups",
+   "type": "strap",
+   "also": [
+    "bodice"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "band under each cup, strap up the centre front"
+    }
+   ],
+   "construction": {
+    "held_by": "under the cups #16; Chest_M only (measured)",
+    "edges": "open sheet, thickness share 1.00 (measured): doubled layer",
+    "ends": null,
+    "closure": null,
+    "modelled": "band and strap",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "cut for the larger-bust body: structure only. Measured zone chest is right.",
+   "reference_value": 1,
+   "technique": [
+    "1,044 triangles in 4 pieces (340 x 2, 182 x 2), 27 x 24 x 18 cm",
+    "Chest_M 621; max 4"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#18",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 5872,
+    "centroid_cm": [
+     0,
+     133,
+     2
+    ]
+   },
+   "name": "long fitted sleeves with modelled ruched folds and a buttoned cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "ruching",
+    "button",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "shoulder to wrist, pointed peak at the shoulder"
+    },
+    {
+     "type": "ruching",
+     "note": "modelled wrinkles along the whole arm"
+    },
+    {
+     "type": "button",
+     "note": "three small buttons at the wrist"
+    },
+    {
+     "type": "cuff",
+     "note": "split cuff at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "tucked under the shoulder panel #15 at the top (measured touch); skinned along the arm",
+    "edges": "open sheet, thickness share 0.35 (measured); lined by #19 inside (from the pictures)",
+    "ends": null,
+    "closure": "wrist slit with buttons (from the pictures)",
+    "modelled": "ruched folds, cuff slit, buttons",
+    "in_normal_map": "fine creases, diagonal panel lines on the forearm",
+    "in_colour_only": "line pattern on the forearm"
+   },
+   "notes": "The creases are not concentrated at the elbow; they run the full length (from the pictures).",
+   "reference_value": 3,
+   "technique": [
+    "5,872 triangles (2,934 per sleeve), 123 x 38 x 16 cm, z 1.17-1.54 m",
+    "Shoulder_*_Twist_01 323-369, Elbow_Twist ~310; max 4",
+    "off skin median 12 mm, p90 24 mm",
+    "folds are geometry along the whole arm, so the elbow creases without a special rig"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#19",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 2952,
+    "centroid_cm": [
+     0,
+     127,
+     3
+    ]
+   },
+   "name": "sleeve inner layer and turned-back cuff band, pair",
+   "type": "lining",
+   "also": [
+    "sleeve",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the sleeve"
+    },
+    {
+     "type": "cuff",
+     "note": "band at the wrist, 312 triangles each"
+    }
+   ],
+   "construction": {
+    "held_by": "inside #18, intertwined with it (measured)",
+    "edges": "open sheet, thickness share 0.48 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner sleeve, cuff band",
+    "in_normal_map": "creases",
+    "in_colour_only": "speckle"
+   },
+   "notes": "Gives the sleeve its second layer; a real sleeve would have a lining here.",
+   "reference_value": 1,
+   "technique": [
+    "2,952 triangles: 1,170 + 312 per side",
+    "Elbow 188, Shoulder twist ~170; max 4"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#20",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 1436,
+    "centroid_cm": [
+     0,
+     126,
+     -7
+    ]
+   },
+   "name": "crossed straps over the midriff from the cups to a V point at the waist",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "four straps crossing over the midriff, meeting at a point at the front waist"
+    }
+   ],
+   "construction": {
+    "held_by": "from the underbust band #17 down to the hip piece #22 (measured touch)",
+    "edges": "closed strips, 0 boundary edges, thickness share 0.99 (measured)",
+    "ends": "lower ends meet at a V point; upper ends tuck under the band",
+    "closure": null,
+    "modelled": "straps",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Strap edges at the bottom stand off from the body (p90 31 mm).",
+   "reference_value": 2,
+   "technique": [
+    "1,436 triangles in 3 pieces (844 + 296 x 2), 21 x 42 x 30 cm",
+    "Spine1_M 260, Chest_M 256, Spine2_M 206; max 4",
+    "off skin median 7 mm, p10 -3 mm (dips into the skin), p90 31 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#21",
+   "match": {
+    "mesh": "Body.Top",
+    "triangles": 1240,
+    "centroid_cm": [
+     0,
+     123,
+     -1
+    ]
+   },
+   "name": "wrist cuff tube under the sleeve end, pair",
+   "type": "cuff",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "short tube round the wrist with a rolled open edge"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the sleeve end #18/#19 (measured)",
+    "edges": "open sheet, thickness share 1.00 (measured): doubled",
+    "ends": null,
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": "weave",
+    "in_colour_only": "speckle"
+   },
+   "notes": "Measured zone forearm; it sits at the wrist.",
+   "reference_value": 1,
+   "technique": [
+    "1,240 triangles (620 each), z 1.17-1.29 m",
+    "Elbow_Twist 188, Wrist 113; max 4"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#22",
+   "match": {
+    "mesh": "Body.Bottom.Skirt",
+    "triangles": 1088,
+    "centroid_cm": [
+     0,
+     114,
+     -2
+    ]
+   },
+   "name": "fan-pleated half-disc panels at the waist, front and back, where the skirt meets the straps",
+   "type": "panel",
+   "also": [
+    "pleat"
+   ],
+   "features": [
+    {
+     "type": "pleat",
+     "note": "fan of pleats radiating from a point, mostly in the maps"
+    }
+   ],
+   "construction": {
+    "held_by": "touches the straps #20, the panties #23 and both skirt panels (measured); part of the cloth mesh",
+    "edges": "open sheet, thickness share 0.45 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "half-dome shape",
+    "in_normal_map": "radial fan pleats",
+    "in_colour_only": "fan shading"
+   },
+   "notes": "Fan pleats are painted relief on a smooth shape, not real folds (from the pictures).",
+   "reference_value": 1,
+   "technique": [
+    "1,088 triangles in 7 pieces (96-352 each), 25 x 10 x 21 cm, z 1.09-1.20 m",
+    "Spine1_M 410, Root_M 167; max 4",
+    "off skin median -3 mm, p10 -65 mm (partly inside the body at rest)",
+    "texture only 589 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#23",
+   "match": {
+    "mesh": "Body.Bottom.Panties",
+    "triangles": 4664,
+    "centroid_cm": [
+     0,
+     103,
+     1
+    ]
+   },
+   "name": "briefs under the skirt: closed shell, two leg halves with front and back pieces",
+   "type": "briefs",
+   "also": null,
+   "features": [
+    {
+     "type": "briefs",
+     "note": "closed modelled briefs"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 1,776, Hip twists ~270 (measured)",
+    "edges": "closed, 0 boundary edges, thickness share 0.98 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "briefs shell with thickness",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "The triangle count is in two dense leg halves (2,104 each); the colour map on it shows skirt art, so it is probably hidden or reused UVs (from the pictures).",
+   "reference_value": 1,
+   "technique": [
+    "4,664 triangles: 2 x 2,104 + 240 + 216, 34 x 22 x 27 cm",
+    "max 3 influences",
+    "texture 628 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#24",
+   "match": {
+    "mesh": "Body.Bottom.Skirt",
+    "triangles": 3664,
+    "centroid_cm": [
+     -7,
+     69,
+     -6
+    ]
+   },
+   "name": "front wrap panel of the long ruched skirt, gathered at her left hip, slit open over her right leg",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "ruching",
+    "wrap skirt"
+   ],
+   "features": [
+    {
+     "type": "wrap skirt",
+     "note": "front panel crossing from her right edge to her left hip"
+    },
+    {
+     "type": "ruching",
+     "note": "diagonal gathers at the left hip, modelled"
+    },
+    {
+     "type": "skirt",
+     "note": "slit: open edge over the right leg from the hem to the upper thigh"
+    }
+   ],
+   "construction": {
+    "held_by": "no waistband: top edge V dips at front under the fan piece #22; skinned to Root_M and hips (measured)",
+    "edges": "single sheet, thickness share 0.10 (measured); edges plain with a light line in the colour map",
+    "ends": null,
+    "closure": "wrap overlap, nothing fastens it",
+    "modelled": "drape folds and gathers",
+    "in_normal_map": "fine creases, line pattern",
+    "in_colour_only": "circuit-like lines"
+   },
+   "notes": "Measured side her left: the panel's mass is on her left, the slit on her right.",
+   "reference_value": 3,
+   "technique": [
+    "3,664 triangles, 42 x 110 x 18 cm, hem at z 0.07 m",
+    "Knee_L 564, Root_M 352, Hip twists ~245; max 4",
+    "off skin median 37 mm, p90 82 mm",
+    "Simulated: cloth flag on, ClothPhysics proxy is a same-size copy (9,184 triangles, 4,667 vertices, same bounding box), LinearStiffness 1, BendingStiffness 1, Compression 0.8, Stretch 1.2, Damping 0.04, StiffnessFrequency 350, SolverFrequency 30, AnimDriveSpring 225, AnimDriveDamping 75, no wind (measured)."
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  },
+  {
+   "id": "HUM_F_Chic_Body_Princess#25",
+   "match": {
+    "mesh": "Body.Bottom.Skirt",
+    "triangles": 4432,
+    "centroid_cm": [
+     -3,
+     63,
+     10
+    ]
+   },
+   "name": "back and under panel of the long ruched wrap skirt, ankle length",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "ruching",
+    "wrap skirt"
+   ],
+   "features": [
+    {
+     "type": "wrap skirt",
+     "note": "under panel wrapping the back and left side"
+    },
+    {
+     "type": "ruching",
+     "note": "shallow modelled gathers at the hips"
+    }
+   ],
+   "construction": {
+    "held_by": "no waistband; touches #22 and #24 (measured); skinned to knees and hips",
+    "edges": "single sheet, thickness share 0.10 (measured); hem plain with a light line in the colour map",
+    "ends": null,
+    "closure": "open at her right front under #24",
+    "modelled": "drape folds",
+    "in_normal_map": "creases",
+    "in_colour_only": "line pattern"
+   },
+   "notes": "Measured side her left is skewed by the open right side.",
+   "reference_value": 3,
+   "technique": [
+    "4,432 triangles, 42 x 110 x 19 cm, hem at z 0.07 m",
+    "Knee_L 596, Knee_R 391, Root_M 355; max 4",
+    "off skin median 30 mm, p90 67 mm",
+    "Simulated: cloth flag on, ClothPhysics proxy is a same-size copy (9,184 triangles, 4,667 vertices, same bounding box), LinearStiffness 1, BendingStiffness 1, Compression 0.8, Stretch 1.2, Damping 0.04, StiffnessFrequency 350, SolverFrequency 30, AnimDriveSpring 225, AnimDriveDamping 75, no wind (measured)."
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  }
+ ]
+}

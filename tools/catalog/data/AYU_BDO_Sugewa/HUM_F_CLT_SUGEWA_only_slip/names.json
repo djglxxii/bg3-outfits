@@ -1,0 +1,141 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_only_slip",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_slip#01",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     117,
+     -1
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_slip#02",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 516,
+    "centroid_cm": [
+     0,
+     116,
+     -5
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_slip#03",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     114,
+     -4
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_slip#04",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     111,
+     -2
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_slip#05",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 1213,
+    "centroid_cm": [
+     0,
+     109,
+     -1
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  }
+ ]
+}

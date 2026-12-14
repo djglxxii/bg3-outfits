@@ -1,0 +1,39 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Leather_D_Sleeve",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_D_Sleeve#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_D_Sleeve_Mesh",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     129,
+     3
+    ]
+   },
+   "name": "forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "932 triangles, 102.2 x 13.4 x 12.8 cm, off skin median 11.81 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.004, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

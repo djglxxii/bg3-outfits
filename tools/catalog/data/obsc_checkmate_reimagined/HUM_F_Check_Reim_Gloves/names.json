@@ -1,0 +1,161 @@
+{
+ "visual": "HUM_F_Check_Reim_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Check_Reim_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Gloves_1",
+    "triangles": 2416,
+    "centroid_cm": [
+     -31,
+     139,
+     4
+    ]
+   },
+   "name": "upper-arm glove crest, her left: openwork scroll cuff at the glove top",
+   "type": "cuff",
+   "also": [
+    "filigree",
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "scroll openwork"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_L and twists (measured)",
+    "edges": "thickness share 0.46 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cuff",
+    "in_normal_map": "scrolls",
+    "in_colour_only": "openings via alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,416 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Gloves_1",
+    "triangles": 2416,
+    "centroid_cm": [
+     32,
+     138,
+     5
+    ]
+   },
+   "name": "upper-arm glove crest, her right: same openwork cuff",
+   "type": "cuff",
+   "also": [
+    "filigree",
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "scroll openwork"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_R and twists (measured)",
+    "edges": "thickness share 0.62 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cuff",
+    "in_normal_map": "scrolls",
+    "in_colour_only": "openings via alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,416 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Gloves_1",
+    "triangles": 8832,
+    "centroid_cm": [
+     0,
+     124,
+     0
+    ]
+   },
+   "name": "opera gloves, pair: elbow-length gloves, one black one white",
+   "type": "glove",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "glove",
+     "note": "elbow length"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to arm and finger bones (measured)",
+    "edges": "single shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "glove",
+    "in_normal_map": "creases",
+    "in_colour_only": "black/white in one texture"
+   },
+   "notes": "Two colours from one Hand texture (measured).",
+   "reference_value": 2,
+   "technique": [
+    "8,832 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Gloves_1",
+    "triangles": 1744,
+    "centroid_cm": [
+     0,
+     118,
+     -3
+    ]
+   },
+   "name": "hand jewellery plate, pair: filigree plate across the back of the hand",
+   "type": "filigree",
+   "also": [
+    "finger ring",
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "scroll openwork"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to wrist and finger bones (measured)",
+    "edges": "thickness share 0.80 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "scrolls",
+    "in_colour_only": "openings via alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,744 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

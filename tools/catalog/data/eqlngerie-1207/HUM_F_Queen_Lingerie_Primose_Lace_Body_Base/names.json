@@ -1,0 +1,810 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#01",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 1100,
+    "centroid_cm": [
+     0,
+     145,
+     -6
+    ]
+   },
+   "name": "front shoulder straps and the centre gore of the bra, with sliders",
+   "type": "strap",
+   "also": [
+    "slider",
+    "bra"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "thin straps from the shoulders down to the cups, joined at the centre gore"
+    },
+    {
+     "type": "slider",
+     "note": "strap adjuster"
+    }
+   ],
+   "construction": {
+    "held_by": "over the shoulders to the cup tops and gore",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "straps, gore, sliders",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "1,100 triangles, 21 x 20 x 26 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#02",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 1492,
+    "centroid_cm": [
+     0,
+     143,
+     11
+    ]
+   },
+   "name": "back shoulder straps and back band of the bra, with sliders",
+   "type": "strap",
+   "also": [
+    "slider",
+    "bra"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "straps run down the back into a U band"
+    },
+    {
+     "type": "slider",
+     "note": "adjusters at the shoulder blades"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulders to the back band and the hook panel",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "straps, band, sliders",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "1,492 triangles, 20 x 16 x 3 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#03",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     140,
+     -13
+    ]
+   },
+   "name": "lace trim along the cup top, pair",
+   "type": "lace",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "lace band on the cup edge, in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lace pattern",
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#02 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "160 triangles, 16 x 8 x 5 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#04",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 212,
+    "centroid_cm": [
+     11,
+     139,
+     -12
+    ]
+   },
+   "name": "cup side frame with lace edge, her right",
+   "type": "bra",
+   "also": [
+    "lace",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "side wing of the cup frame"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lace",
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "212 triangles, 5 x 10 x 4 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#05",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 52,
+    "centroid_cm": [
+     -11,
+     139,
+     -11
+    ]
+   },
+   "name": "narrow cup side lace strip, her left",
+   "type": "lace",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "lace strip at the cup side"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lace",
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "52 triangles, 4 x 9 x 3 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#06",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 1278,
+    "centroid_cm": [
+     0,
+     138,
+     -15
+    ]
+   },
+   "name": "bra cups with a vertical seam, pair",
+   "type": "bra",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "moulded cup"
+    },
+    {
+     "type": "seam",
+     "note": "vertical cup seam, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "set in the band frame #04",
+    "edges": "single sheet, thickness 0.09 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cups",
+    "in_normal_map": "cup seam, lace band at top",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#03 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 3,
+   "technique": [
+    "1,278 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-bra",
+    "what": "underwired lace bra: lace edge #02, cups #03, band and straps #04, back hook-and-eye #05",
+    "role": "cups"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#07",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 152,
+    "centroid_cm": [
+     -11,
+     138,
+     -12
+    ]
+   },
+   "name": "cup side frame, her left",
+   "type": "bra",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "side wing of the cup frame"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "152 triangles, 4 x 9 x 4 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#08",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     136,
+     2
+    ]
+   },
+   "name": "side bands of the bra under the arms, pair",
+   "type": "strap",
+   "also": [
+    "bra"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "band from the cups round to the back"
+    }
+   ],
+   "construction": {
+    "held_by": "round the ribs from the cups to the hook panel",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "224 triangles, 27 x 3 x 20 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#09",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     134,
+     9
+    ]
+   },
+   "name": "back hook-and-eye panel of the bra",
+   "type": "hook-and-eye",
+   "also": [
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "hook-and-eye",
+     "note": "two overlapping tabs"
+    },
+    {
+     "type": "closure",
+     "note": "flower hook relief"
+    }
+   ],
+   "construction": {
+    "held_by": "at centre back on the band (touches #04)",
+    "edges": "thickness 0.68 (measured)",
+    "ends": null,
+    "closure": "hook-and-eye",
+    "modelled": "two tab plates",
+    "in_normal_map": "flowers and hook rows",
+    "in_colour_only": null
+   },
+   "notes": "Back closure as two plates with relief: real opening shown cheaply. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#05 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 3,
+   "technique": [
+    "96 triangles, 3.5 x 3.3 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-bra",
+    "what": "underwired lace bra: lace edge #02, cups #03, band and straps #04, back hook-and-eye #05",
+    "role": "closure"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#10",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     133,
+     -13
+    ]
+   },
+   "name": "underwire channels under the cups, pair",
+   "type": "bra",
+   "also": [
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "curved underwire casing"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "raised channel",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "304 triangles, 23 x 3 x 4 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#11",
+   "match": {
+    "mesh": "Body.Bra",
+    "triangles": 892,
+    "centroid_cm": [
+     0,
+     132,
+     -5
+    ]
+   },
+   "name": "lace underbust band, front",
+   "type": "bra",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "lace band under the cups"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lace",
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "892 triangles, 26 x 6 x 23 cm, skinned, mesh Body.Bra"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#12",
+   "match": {
+    "mesh": "Body.Wrist",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     121,
+     -2
+    ]
+   },
+   "name": "lace wrist cuffs, pair",
+   "type": "cuff",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "band"
+    },
+    {
+     "type": "lace",
+     "note": "alpha scallops"
+    }
+   ],
+   "construction": {
+    "held_by": "round the wrists",
+    "edges": "single sheet, 0.0",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring band",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#06 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#13",
+   "match": {
+    "mesh": "Body.Garter",
+    "triangles": 1944,
+    "centroid_cm": [
+     0,
+     112,
+     -1
+    ]
+   },
+   "name": "lace garter belt with bound top edge and strap tabs",
+   "type": "garter belt",
+   "also": [
+    "lace",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "garter belt",
+     "note": "lace belt, pointed at the front sides"
+    },
+    {
+     "type": "lace",
+     "note": "floral lace relief"
+    }
+   ],
+   "construction": {
+    "held_by": "round the waist/hips, 8.7 mm off (measured); Root_M/Spine1_M",
+    "edges": "bound top edge, thickness 0.15 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "belt with binding",
+    "in_normal_map": "lace",
+    "in_colour_only": "sheer by alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#07 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 3,
+   "technique": [
+    "1,944 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-garter-system",
+    "what": "garter belt #07, front straps #12, back straps #13, stocking top band #14",
+    "role": "belt"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#14",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 416,
+    "centroid_cm": [
+     -10,
+     109,
+     -1
+    ]
+   },
+   "name": "panties side string with an end ring, her left",
+   "type": "briefs",
+   "also": [
+    "cord",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "string over the hip"
+    },
+    {
+     "type": "ring",
+     "note": "small ring at the panel"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": "ring at the panel corner",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#08 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "416 triangles, 12 x 9 x 19 cm, skinned, mesh Body.Panties"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#15",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 704,
+    "centroid_cm": [
+     8,
+     108,
+     -1
+    ]
+   },
+   "name": "panties side string with end rings, her right",
+   "type": "briefs",
+   "also": [
+    "cord",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "string over the hip"
+    },
+    {
+     "type": "ring",
+     "note": "rings at both ends"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": "rings at the panel corners",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#08 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "704 triangles, 12 x 9 x 19 cm, skinned, mesh Body.Panties"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#16",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 32,
+    "centroid_cm": [
+     0,
+     103,
+     -10
+    ]
+   },
+   "name": "lace appliqué at the front waist of the panties",
+   "type": "lace",
+   "also": null,
+   "features": [
+    {
+     "type": "lace",
+     "note": "alpha appliqué"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front panel",
+    "edges": "0.67",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "lace",
+    "in_colour_only": "alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#10 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 1,
+   "technique": [
+    "32 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-panties",
+    "what": "string panties: side strings #08, front and back panels with rings #09, appliqué #10, leg lace #11",
+    "role": "appliqué"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#17",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 1336,
+    "centroid_cm": [
+     -1,
+     102,
+     1
+    ]
+   },
+   "name": "string panties: lace front panel and thong back, with corner rings",
+   "type": "briefs",
+   "also": [
+    "lace",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "lace front, thong back"
+    },
+    {
+     "type": "ring",
+     "note": "modelled corner rings"
+    }
+   ],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": "ties at the rings (Comfy Clothie, from the pictures)",
+    "modelled": null,
+    "in_normal_map": "lace",
+    "in_colour_only": null
+   },
+   "notes": "Corresponds to HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#09 (same object, split finer here). Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "named_from": "parts sheet and the Comfy Clothie entry",
+   "technique": [
+    "1,336 triangles, 13 x 16 x 20 cm, skinned, mesh Body.Panties"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#18",
+   "match": {
+    "mesh": "Body.Garter",
+    "triangles": 2184,
+    "centroid_cm": [
+     0,
+     90,
+     -9
+    ]
+   },
+   "name": "front suspender straps with slider and clip, pair",
+   "type": "garter strap",
+   "also": [
+    "slider",
+    "clasp",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "slider",
+     "note": "modelled"
+    },
+    {
+     "type": "clasp",
+     "note": "clip at the end, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the belt to the stocking band, skinned Hip twist_01 520 each, Root_M 60, twist_02 7",
+    "edges": "thickness 1.0 (measured)",
+    "ends": "clip over the stocking band",
+    "closure": null,
+    "modelled": "strap, slider, clip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Stretches with the thigh. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#12 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 3,
+   "technique": [
+    "2,184 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-garter-system",
+    "what": "garter belt #07, front straps #12, back straps #13, stocking top band #14",
+    "role": "front straps"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Body_Base#19",
+   "match": {
+    "mesh": "Body.Garter",
+    "triangles": 2232,
+    "centroid_cm": [
+     0,
+     87,
+     10
+    ]
+   },
+   "name": "back suspender straps with slider and clip, pair",
+   "type": "garter strap",
+   "also": [
+    "slider",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "slider",
+     "note": "modelled"
+    },
+    {
+     "type": "clasp",
+     "note": "modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the belt #07 down the back thigh (measured hangs_from)",
+    "edges": "1.0",
+    "ends": "clip at band",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#13 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 2,
+   "technique": [
+    "2,232 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-garter-system",
+    "what": "garter belt #07, front straps #12, back straps #13, stocking top band #14",
+    "role": "back straps"
+   }
+  }
+ ]
+}

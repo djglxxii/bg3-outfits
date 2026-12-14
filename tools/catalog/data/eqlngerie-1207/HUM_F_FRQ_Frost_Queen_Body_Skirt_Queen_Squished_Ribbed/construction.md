@@ -1,0 +1,3 @@
+# Frost Queen skirt - construction
+
+Four hanging panels, open between them: two side panels with a cowl drape at the top (278 tris per layer), a 19 cm centre front drape with a tassel cord, and a 17 cm centre back drape. Every panel is a doubled sheet (two layers about 2-3 mm apart, thickness share 0.71-0.85, measured), 83-89 cm long, z 0.27-1.17 m. Cloth flag on both drawn meshes, driven by proxies of 599 and 246 tris (StretchLimit 1.2, CompressionLimit 0.8, Damping 0.02, AnimDriveSpringForce 25, no wind; facts.json). Weights: side panels Hip twists and Knee; front Root_M only (measured). Off skin 38-74 mm median. Top edges hide under the hip girdle (from the pictures). Ragged hems and crystal holes are alpha.

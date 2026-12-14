@@ -1,0 +1,829 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 882,
+    "centroid_cm": [
+     0,
+     153,
+     -1
+    ]
+   },
+   "name": "soft cowl at the neck",
+   "type": "cowl",
+   "also": [
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "882 triangles, 21.6 x 12.7 x 18.5 cm, off skin median 12.53 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.063, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 828,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "ring with strap tab, pair",
+   "type": "ring",
+   "also": [
+    "o-ring",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "828 triangles, 41.6 x 2.0 x 3.5 cm, off skin median 14.05 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.895, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 3102,
+    "centroid_cm": [
+     0,
+     150,
+     3
+    ]
+   },
+   "name": "wrinkled hide mantle over the shoulders, pair",
+   "type": "mantle",
+   "also": [
+    "hide",
+    "pauldron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "hide wrinkles",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3102 triangles, 51.6 x 9.9 x 19.5 cm, off skin median 11.54 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.265, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 924,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "shield plate at the chest with flared base, pair",
+   "type": "plate",
+   "also": [
+    "shield"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "924 triangles, 51.5 x 5.8 x 7.9 cm, off skin median 15.19 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.421, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 556,
+    "centroid_cm": [
+     0,
+     147,
+     11
+    ]
+   },
+   "name": "leather patch at the back, pair",
+   "type": "patch",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "556 triangles, 16.7 x 5.2 x 1.2 cm, off skin median 11.25 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.777, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     146,
+     9
+    ]
+   },
+   "name": "carved tooth or claw on the arm, pair",
+   "type": "fang",
+   "also": [
+    "tooth",
+    "claw",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 43.0 x 2.1 x 1.9 cm, off skin median 16.75 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.23, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 194,
+    "centroid_cm": [
+     0,
+     146,
+     10
+    ]
+   },
+   "name": "hide back panel",
+   "type": "panel",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "hide wrinkles",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "194 triangles, 17.3 x 19.1 x 6.9 cm, off skin median 4.95 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.143, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1144,
+    "centroid_cm": [
+     0,
+     146,
+     5
+    ]
+   },
+   "name": "ring with two strap tabs, pair",
+   "type": "ring",
+   "also": [
+    "o-ring",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1144 triangles, 55.1 x 2.8 x 2.7 cm, off skin median 17.9 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.997, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     146,
+     11
+    ]
+   },
+   "name": "carved tooth or claw, second, pair",
+   "type": "fang",
+   "also": [
+    "tooth",
+    "claw",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 37.6 x 2.8 x 2.0 cm, off skin median 28.95 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.324, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     146,
+     -1
+    ]
+   },
+   "name": "carved tooth or claw, third, pair",
+   "type": "fang",
+   "also": [
+    "tooth",
+    "claw",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 43.5 x 2.0 x 1.4 cm, off skin median 9.48 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.135, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     146,
+     0
+    ]
+   },
+   "name": "carved tooth or claw, fourth, pair",
+   "type": "fang",
+   "also": [
+    "tooth",
+    "claw",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 45.9 x 2.3 x 1.6 cm, off skin median 6.71 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.236, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     146,
+     4
+    ]
+   },
+   "name": "textured leather patch, pair",
+   "type": "patch",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 55.1 x 5.0 x 6.4 cm, off skin median 6.46 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.687, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     145,
+     -3
+    ]
+   },
+   "name": "carved tooth or claw, fifth, pair",
+   "type": "fang",
+   "also": [
+    "tooth",
+    "claw",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 41.4 x 3.0 x 1.7 cm, off skin median 14.26 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.345, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     144,
+     9
+    ]
+   },
+   "name": "curved hide flap, pair",
+   "type": "flap",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 38.3 x 9.8 x 3.9 cm, off skin median 12.61 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.738, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 121,
+    "centroid_cm": [
+     19,
+     144,
+     -1
+    ]
+   },
+   "name": "hide flap, her right",
+   "type": "flap",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "121 triangles, 4.1 x 8.3 x 3.8 cm, off skin median 4.72 mm",
+    "bones Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.587, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 121,
+    "centroid_cm": [
+     -19,
+     144,
+     -1
+    ]
+   },
+   "name": "hide flap, her left",
+   "type": "flap",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "121 triangles, 4.1 x 9.1 x 3.8 cm, off skin median 5.52 mm",
+    "bones Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.627, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1006,
+    "centroid_cm": [
+     0,
+     144,
+     10
+    ]
+   },
+   "name": "wrinkled hide shoulder panel at the back, pair",
+   "type": "mantle",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "hide wrinkles",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1006 triangles, 28.8 x 20.0 x 8.4 cm, off skin median 9.16 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.371, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     0,
+     142,
+     5
+    ]
+   },
+   "name": "shield plate with ring loops, pair",
+   "type": "plate",
+   "also": [
+    "shield",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 66.2 x 4.9 x 7.8 cm, off skin median 14.32 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.682, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 828,
+    "centroid_cm": [
+     0,
+     141,
+     9
+    ]
+   },
+   "name": "ring with strap tab, second, pair",
+   "type": "ring",
+   "also": [
+    "o-ring",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "828 triangles, 59.3 x 1.9 x 2.1 cm, off skin median 12.02 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 828,
+    "centroid_cm": [
+     0,
+     141,
+     2
+    ]
+   },
+   "name": "ring with strap tab, third, pair",
+   "type": "ring",
+   "also": [
+    "o-ring",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "828 triangles, 60.1 x 1.8 x 2.3 cm, off skin median 9.55 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1280,
+    "centroid_cm": [
+     -1,
+     139,
+     5
+    ]
+   },
+   "name": "hide sleeve with ragged hem, pair",
+   "type": "sleeve",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1280 triangles, 72.6 x 15.6 x 13.0 cm, off skin median 7.72 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.559, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 696,
+    "centroid_cm": [
+     0,
+     137,
+     5
+    ]
+   },
+   "name": "thin hoop round the arm, pair",
+   "type": "ring",
+   "also": [
+    "hoop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "696 triangles, 58.6 x 5.6 x 10.5 cm, off skin median 5.26 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 2 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Bra_Mesh",
+    "triangles": 1782,
+    "centroid_cm": [
+     0,
+     137,
+     -5
+    ]
+   },
+   "name": "bandeau top with carved swirls",
+   "type": "top",
+   "also": [
+    "top",
+    "bra",
+    "bandeau"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1782 triangles, 29.0 x 12.2 x 26.7 cm, off skin median 3.46 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.405, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

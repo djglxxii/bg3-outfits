@@ -1,0 +1,891 @@
+{
+ "visual": "HUM_F_ARM_ChainMail_A_1_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainmail_A_1_Gorget_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     155,
+     0
+    ]
+   },
+   "name": "D-ring on the shoulder strap, pair",
+   "type": "ring",
+   "also": [
+    "D-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 21.8 x 1.4 x 1.5 cm, off skin median 22.52 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.993, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainmail_A_1_Gorget_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     155,
+     3
+    ]
+   },
+   "name": "leather pad under the shoulder strap, pair",
+   "type": "pad",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 22.3 x 1.5 x 3.3 cm, off skin median 10.96 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.692, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainmail_A_1_Gorget_Mesh",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     155,
+     -1
+    ]
+   },
+   "name": "rectangular strap slide, pair",
+   "type": "ring",
+   "also": [
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "768 triangles, 22.0 x 1.7 x 1.5 cm, off skin median 28.07 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainmail_A_1_Gorget_Mesh",
+    "triangles": 1288,
+    "centroid_cm": [
+     1,
+     155,
+     -1
+    ]
+   },
+   "name": "buckled shoulder strap, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1288 triangles, 21.6 x 3.2 x 7.6 cm, off skin median 24.7 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.952, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainmail_A_1_Gorget_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     -3,
+     154,
+     -3
+    ]
+   },
+   "name": "strap keeper at the neck, pair",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "364 triangles, 20.9 x 2.2 x 3.5 cm, off skin median 28.17 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.918, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainmail_A_1_Gorget_Mesh",
+    "triangles": 1006,
+    "centroid_cm": [
+     0,
+     152,
+     -6
+    ]
+   },
+   "name": "tooled pointed gorget bib",
+   "type": "gorget",
+   "also": [
+    "bib",
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll tooling and ribs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1006 triangles, 25.0 x 10.5 x 11.2 cm, off skin median 24.82 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.545, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 6998,
+    "centroid_cm": [
+     1,
+     132,
+     -1
+    ]
+   },
+   "name": "long-sleeved mail shirt with stand collar and dagged hem",
+   "type": "shirt",
+   "also": [
+    "hauberk",
+    "chainmail",
+    "mail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and arms, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "6998 triangles, 119.3 x 63.4 x 30.4 cm, off skin median 14.81 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.255, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 1304,
+    "centroid_cm": [
+     1,
+     126,
+     -6
+    ]
+   },
+   "name": "folded cloth sash at the waist",
+   "type": "sash",
+   "also": [
+    "cummerbund"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1304 triangles, 28.7 x 10.8 x 24.6 cm, off skin median 26.51 mm",
+    "bones Spine2_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.65, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 386,
+    "centroid_cm": [
+     3,
+     124,
+     -14
+    ]
+   },
+   "name": "tooled double-prong buckle frame on the chest",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "two prongs",
+    "in_normal_map": "scroll tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "386 triangles, 5.7 x 5.4 x 1.2 cm, off skin median 17.36 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.905, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 1296,
+    "centroid_cm": [
+     0,
+     124,
+     -7
+    ]
+   },
+   "name": "cloth belt with a knotted hanging end",
+   "type": "belt",
+   "also": [
+    "sash",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1296 triangles, 25.9 x 13.3 x 24.1 cm, off skin median 17.45 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.592, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 386,
+    "centroid_cm": [
+     -12,
+     122,
+     -9
+    ]
+   },
+   "name": "tooled double-prong buckle frame at the waist",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "two prongs",
+    "in_normal_map": "scroll tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "386 triangles, 2.6 x 3.9 x 3.6 cm, off skin median 31.47 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.87, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 1387,
+    "centroid_cm": [
+     -4,
+     119,
+     -7
+    ]
+   },
+   "name": "belt with hanging tongue",
+   "type": "belt",
+   "also": [
+    "baldric"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1387 triangles, 26.7 x 24.2 x 22.0 cm, off skin median 21.4 mm",
+    "bones Spine1_M, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.504, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 993,
+    "centroid_cm": [
+     15,
+     111,
+     3
+    ]
+   },
+   "name": "knotted cloth tie with hanging tail, her right",
+   "type": "tie",
+   "also": [
+    "sash",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "993 triangles, 14.2 x 28.2 x 8.7 cm, off skin median 24.15 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.896, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 993,
+    "centroid_cm": [
+     -14,
+     111,
+     5
+    ]
+   },
+   "name": "knotted cloth tie with hanging tail, her left",
+   "type": "tie",
+   "also": [
+    "sash",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "993 triangles, 14.1 x 25.6 x 10.5 cm, off skin median 22.7 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.886, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 1048,
+    "centroid_cm": [
+     -13,
+     107,
+     -7
+    ]
+   },
+   "name": "tied bow with hanging tail at the hip",
+   "type": "bow",
+   "also": [
+    "tie",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1048 triangles, 15.6 x 10.6 x 12.2 cm, off skin median 14.26 mm",
+    "bones Root_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.783, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 888,
+    "centroid_cm": [
+     15,
+     107,
+     -6
+    ]
+   },
+   "name": "draped cloth swag with tail, her right",
+   "type": "sash",
+   "also": [
+    "swag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "888 triangles, 14.8 x 10.5 x 11.0 cm, off skin median 23.99 mm",
+    "bones Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.895, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 660,
+    "centroid_cm": [
+     -14,
+     106,
+     -8
+    ]
+   },
+   "name": "draped cloth swag, her left",
+   "type": "sash",
+   "also": [
+    "swag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "660 triangles, 10.7 x 7.4 x 11.3 cm, off skin median 21.81 mm",
+    "bones Root_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.982, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 945,
+    "centroid_cm": [
+     13,
+     105,
+     -9
+    ]
+   },
+   "name": "knotted cloth tie with hanging tail, second, her right",
+   "type": "tie",
+   "also": [
+    "sash",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "945 triangles, 13.4 x 31.3 x 15.0 cm, off skin median 24.71 mm",
+    "bones Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.883, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 976,
+    "centroid_cm": [
+     0,
+     87,
+     14
+    ]
+   },
+   "name": "pointed front apron panel",
+   "type": "tabard",
+   "also": [
+    "apron",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "976 triangles, 35.3 x 77.6 x 20.7 cm, off skin median 49.67 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.918, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 526,
+    "centroid_cm": [
+     15,
+     84,
+     -11
+    ]
+   },
+   "name": "mail side panel, her right",
+   "type": "skirt",
+   "also": [
+    "chainmail",
+    "faulds"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "526 triangles, 19.0 x 64.4 x 15.0 cm, off skin median 60.98 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.46, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 1052,
+    "centroid_cm": [
+     0,
+     84,
+     11
+    ]
+   },
+   "name": "mail side panel, pair",
+   "type": "skirt",
+   "also": [
+    "chainmail",
+    "faulds"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1052 triangles, 50.4 x 64.9 x 23.0 cm, off skin median 56.49 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.496, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 526,
+    "centroid_cm": [
+     -15,
+     83,
+     -11
+    ]
+   },
+   "name": "mail side panel, her left",
+   "type": "skirt",
+   "also": [
+    "chainmail",
+    "faulds"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "526 triangles, 19.1 x 64.0 x 14.6 cm, off skin median 60.49 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.912, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 834,
+    "centroid_cm": [
+     -1,
+     81,
+     -15
+    ]
+   },
+   "name": "long back tabard panel with dagged top",
+   "type": "tabard",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "834 triangles, 27.7 x 83.3 x 15.3 cm, off skin median 90.0 mm",
+    "bones Spine1_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.696, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 1636,
+    "centroid_cm": [
+     0,
+     72,
+     10
+    ]
+   },
+   "name": "long split cloth skirt, pair",
+   "type": "skirt",
+   "also": [
+    "coat tails"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1636 triangles, 56.8 x 88.6 x 27.2 cm, off skin median 70.88 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.034, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_1_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_1_Body_Mesh",
+    "triangles": 1636,
+    "centroid_cm": [
+     0,
+     71,
+     -9
+    ]
+   },
+   "name": "long split cloth skirt, back, pair",
+   "type": "skirt",
+   "also": [
+    "coat tails"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1636 triangles, 59.7 x 91.8 x 17.3 cm, off skin median 73.11 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.049, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

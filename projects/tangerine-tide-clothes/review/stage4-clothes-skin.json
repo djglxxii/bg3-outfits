@@ -1,0 +1,4 @@
+{
+ "tee": "TT_Tee: 40313 verts, influences {1: 20, 2: 8125, 3: 29507, 4: 2661}, Chest_M 0.35, Spine2_M 0.21, Scapula_L 0.10, Scapula_R 0.10, Spine1_M 0.09, Shoulder_L_Twist_01 0.06, Shoulder_R_Twist_01 0.06, Shoulder_R_Twist_02 0.01, Shoulder_L_Twist_02 0.01, Root_M 0.01, Neck_M 0.00",
+ "skirt": "TT_Skirt: 6144 verts, influences {2: 1824, 3: 2866, 4: 1454}, Root_M 0.36, Hip_R_Twist_01 0.24, Hip_L_Twist_01 0.24, Spine1_M 0.15, Spine2_M 0.01, Hip_L_Twist_02 0.01, Hip_R_Twist_02 0.01"
+}

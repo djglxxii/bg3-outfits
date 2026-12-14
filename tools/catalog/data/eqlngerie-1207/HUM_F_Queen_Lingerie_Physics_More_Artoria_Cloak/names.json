@@ -1,0 +1,990 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#01",
+   "match": {
+    "mesh": "Cloak.Cape.Fur",
+    "triangles": 1000,
+    "centroid_cm": [
+     0,
+     158,
+     2
+    ]
+   },
+   "name": "inner neck band of the fur collar: a stand band round the neck inside the fur, alpha-textured fur on its face",
+   "type": "collar",
+   "also": [
+    "fur"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand band 8 cm high round the neck"
+    },
+    {
+     "type": "fur",
+     "note": "same alpha fur texture, so mostly see-through"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Neck_M 239, Chest_M 107, Scapula_L/R 78 (measured); the hair cards sit round it",
+    "edges": "closed band, thickness share 0.51 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band with soft folds",
+    "in_normal_map": "fur strands",
+    "in_colour_only": "white fur, alpha-tested (CHAR_BASE_AlphaTest)"
+   },
+   "notes": "Part of Cloak.Cape.Fur (2,088) with the base roll #05.",
+   "reference_value": 2,
+   "technique": [
+    "1,000 triangles, 24 x 8 x 20 cm, z 1.54-1.62 m",
+    "702 texels/m: the fur texture is stretched on it"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "neck band"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#02",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 20,
+    "centroid_cm": [
+     18,
+     158,
+     12
+    ]
+   },
+   "name": "single fur hair card, her right shoulder",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "one or two alpha strand cards"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula or Chest_M bones (measured); rooted in the base roll #05",
+    "edges": "open sheet, strand tips by alpha",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat card",
+    "in_normal_map": "strand relief",
+    "in_colour_only": "white fur, alpha"
+   },
+   "notes": "A stray card the splitter could not group with a repeat set.",
+   "reference_value": 1,
+   "technique": [
+    "20 triangles (1 card(s) of 20)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair card"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#03",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 5960,
+    "centroid_cm": [
+     0,
+     156,
+     8
+    ]
+   },
+   "name": "fur hair cards of the collar, middle ring all round: 298 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "298 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "5,960 triangles = 298 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#04",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 1280,
+    "centroid_cm": [
+     0,
+     156,
+     4
+    ]
+   },
+   "name": "fur hair cards of the collar, over each shoulder top: 64 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "64 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "1,280 triangles = 64 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#05",
+   "match": {
+    "mesh": "Cloak.Cape.Fur",
+    "triangles": 1088,
+    "centroid_cm": [
+     0,
+     155,
+     4
+    ]
+   },
+   "name": "base roll of the fur collar: a horseshoe tube over the shoulders and round the back of the neck, open at the front, fur-textured",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "solid roll the hair cards grow from"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_L/R 200 each, Chest_M 128, Neck_M 18 (measured); the cape #21/#22 hangs under it",
+    "edges": "closed tube, thickness share 0.53 (measured)",
+    "ends": "ends rounded at the front",
+    "closure": "open front, no fastening",
+    "modelled": "roll with strand relief",
+    "in_normal_map": "strand relief",
+    "in_colour_only": "white fur colour, alpha at the edges"
+   },
+   "notes": "This is the 'skin' under the cards: without it the gaps between cards would show the body.",
+   "reference_value": 3,
+   "technique": [
+    "1,088 triangles, 31 x 10 x 26 cm, z 1.50-1.61 m",
+    "694 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "base roll"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#06",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 200,
+    "centroid_cm": [
+     3,
+     155,
+     -1
+    ]
+   },
+   "name": "fur hair cards of the collar, her right shoulder: 5 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "5 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "200 triangles = 5 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#07",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     155,
+     -3
+    ]
+   },
+   "name": "fur hair cards of the collar, both shoulders: 20 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "20 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "400 triangles = 20 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#08",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 15980,
+    "centroid_cm": [
+     0,
+     155,
+     6
+    ]
+   },
+   "name": "fur hair cards of the collar, outer layer all round: 799 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "799 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "One of the two big layers (15,980 + 15,280) that carry most of the 48,220-triangle fur.",
+   "reference_value": 3,
+   "technique": [
+    "15,980 triangles = 799 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#09",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 15280,
+    "centroid_cm": [
+     0,
+     155,
+     7
+    ]
+   },
+   "name": "fur hair cards of the collar, inner layer all round: 764 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "764 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "One of the two big layers (15,980 + 15,280) that carry most of the 48,220-triangle fur.",
+   "reference_value": 3,
+   "technique": [
+    "15,280 triangles = 764 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#10",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 320,
+    "centroid_cm": [
+     -2,
+     154,
+     8
+    ]
+   },
+   "name": "fur hair cards of the collar, back of the neck: 9 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "9 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "320 triangles = 9 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#11",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 5580,
+    "centroid_cm": [
+     0,
+     154,
+     3
+    ]
+   },
+   "name": "fur hair cards of the collar, front opening and rim: 279 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "279 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "5,580 triangles = 279 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#12",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     154,
+     17
+    ]
+   },
+   "name": "fur hair cards of the collar, back of the neck: 10 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "10 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "200 triangles = 10 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#13",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 1080,
+    "centroid_cm": [
+     0,
+     153,
+     0
+    ]
+   },
+   "name": "fur hair cards of the collar, shoulder fronts: 54 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "54 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "1,080 triangles = 54 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#14",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 860,
+    "centroid_cm": [
+     -2,
+     153,
+     1
+    ]
+   },
+   "name": "fur hair cards of the collar, scattered round the ring: 43 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "43 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "860 triangles = 43 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#15",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 20,
+    "centroid_cm": [
+     -11,
+     153,
+     -7
+    ]
+   },
+   "name": "single fur hair card, her left shoulder",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "one or two alpha strand cards"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula or Chest_M bones (measured); rooted in the base roll #05",
+    "edges": "open sheet, strand tips by alpha",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat card",
+    "in_normal_map": "strand relief",
+    "in_colour_only": "white fur, alpha"
+   },
+   "notes": "A stray card the splitter could not group with a repeat set.",
+   "reference_value": 1,
+   "technique": [
+    "20 triangles (1 card(s) of 20)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair card"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#16",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     152,
+     11
+    ]
+   },
+   "name": "fur hair cards of the collar, centre back: 10 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "10 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "200 triangles = 10 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#17",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 40,
+    "centroid_cm": [
+     -1,
+     152,
+     10
+    ]
+   },
+   "name": "single fur hair card, back of the neck, pair",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "one or two alpha strand cards"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula or Chest_M bones (measured); rooted in the base roll #05",
+    "edges": "open sheet, strand tips by alpha",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat card",
+    "in_normal_map": "strand relief",
+    "in_colour_only": "white fur, alpha"
+   },
+   "notes": "A stray card the splitter could not group with a repeat set.",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles (2 card(s) of 20)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair card"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#18",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 40,
+    "centroid_cm": [
+     12,
+     151,
+     -3
+    ]
+   },
+   "name": "single fur hair card, her right shoulder",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "one or two alpha strand cards"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula or Chest_M bones (measured); rooted in the base roll #05",
+    "edges": "open sheet, strand tips by alpha",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat card",
+    "in_normal_map": "strand relief",
+    "in_colour_only": "white fur, alpha"
+   },
+   "notes": "A stray card the splitter could not group with a repeat set.",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles (2 card(s) of 20)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair card"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#19",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     151,
+     0
+    ]
+   },
+   "name": "fur hair cards of the collar, lower edge over the shoulders: 36 small alpha-textured cards",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "36 cards of about 20 triangles each, strand texture with alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula, Chest_M and Neck_M bones, 4 influences (measured); rooted in the base roll #05",
+    "edges": "each card an open sheet; edges are the alpha strand tips",
+    "ends": null,
+    "closure": null,
+    "modelled": "cards placed at angles to build volume",
+    "in_normal_map": "strand relief per card",
+    "in_colour_only": "white fur strands and transparency (CHAR_BASE_AlphaTest, 1024 texture)"
+   },
+   "notes": "Grouped by the splitter as a repeat set of loose cards.",
+   "reference_value": 2,
+   "technique": [
+    "720 triangles = 36 cards x 20 (measured counts)",
+    "cards 2-5 cm wide (estimate from the picture), about 6,300-9,400 texels/m",
+    "alpha test, no simulation"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair cards"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#20",
+   "match": {
+    "mesh": "Cloak.Fur",
+    "triangles": 40,
+    "centroid_cm": [
+     11,
+     150,
+     8
+    ]
+   },
+   "name": "single fur hair card, her right shoulder",
+   "type": "fur",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "fur",
+     "note": "one or two alpha strand cards"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the Scapula or Chest_M bones (measured); rooted in the base roll #05",
+    "edges": "open sheet, strand tips by alpha",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat card",
+    "in_normal_map": "strand relief",
+    "in_colour_only": "white fur, alpha"
+   },
+   "notes": "A stray card the splitter could not group with a repeat set.",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles (2 card(s) of 20)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-fur-collar",
+    "what": "fur collar: base roll + neck band (Cloak.Cape.Fur 2,088) and alpha hair cards (Cloak.Fur 48,220)",
+    "role": "hair card"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#21",
+   "match": {
+    "mesh": "Cloak.Cape",
+    "triangles": 2240,
+    "centroid_cm": [
+     0,
+     103,
+     20
+    ]
+   },
+   "name": "floor-length cape hanging from the shoulders beneath the collar roll #05, open at the front and split up the back to the waist (drawn copy 1 of 2)",
+   "type": "cape",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "one sheet from the neck to the ankles, flaring to 146 cm wide; back slit from the hem to about the waist"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders, top edge under the fur base roll (touches fur cards #04, #14); Cloth-flagged and driven by a third Cloak.Cape mesh, the ClothPhysics proxy (not drawn); skinned to Root_M 632, Chest_M 327, Spine2_M 156, Scapula_L 51 (measured)",
+    "edges": "single sheet, thickness share 0.06 (measured); edges unfinished in geometry, no hem",
+    "ends": null,
+    "closure": "none: the cape has no clasp; it is held only by the collar",
+    "modelled": "cape shape and drape folds",
+    "in_normal_map": "soft folds",
+    "in_colour_only": "navy (Cloth_Primary 1.0, measured)"
+   },
+   "notes": "The two drawn copies share a shape key; from the pictures they are the outer and inner faces of one sheet. A real cape would need a hem and a clasp or ties at the neck.",
+   "reference_value": 3,
+   "technique": [
+    "2,240 triangles per copy, 146 x 134 x 54 cm, z 0.22-1.56 m (134 cm long)",
+    "3 meshes named Cloak.Cape: 2 drawn (Cloth flag) + 1 ClothPhysics proxy",
+    "proxy: LinearStiffness 1, BendingStiffness 1, StretchLimit 1.2, CompressionLimit 0.8, wind off",
+    "off skin median 176 mm, p90 357 mm; 731 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-cape",
+    "what": "floor-length cape, Cloak.Cape 2,240 x2 drawn + 1 ClothPhysics proxy",
+    "role": "cape"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Cloak#22",
+   "match": {
+    "mesh": "Cloak.Cape",
+    "triangles": 2240,
+    "centroid_cm": [
+     0,
+     103,
+     20
+    ]
+   },
+   "name": "floor-length cape hanging from the shoulders beneath the collar roll #05, open at the front and split up the back to the waist (drawn copy 2 of 2)",
+   "type": "cape",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "one sheet from the neck to the ankles, flaring to 146 cm wide; back slit from the hem to about the waist"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders, top edge under the fur base roll (touches fur cards #04, #14); Cloth-flagged and driven by a third Cloak.Cape mesh, the ClothPhysics proxy (not drawn); skinned to Root_M 632, Chest_M 327, Spine2_M 156, Scapula_L 51 (measured)",
+    "edges": "single sheet, thickness share 0.06 (measured); edges unfinished in geometry, no hem",
+    "ends": null,
+    "closure": "none: the cape has no clasp; it is held only by the collar",
+    "modelled": "cape shape and drape folds",
+    "in_normal_map": "soft folds",
+    "in_colour_only": "navy (Cloth_Primary 1.0, measured)"
+   },
+   "notes": "The two drawn copies share a shape key; from the pictures they are the outer and inner faces of one sheet. A real cape would need a hem and a clasp or ties at the neck.",
+   "reference_value": 2,
+   "technique": [
+    "2,240 triangles per copy, 146 x 134 x 54 cm, z 0.22-1.56 m (134 cm long)",
+    "3 meshes named Cloak.Cape: 2 drawn (Cloth flag) + 1 ClothPhysics proxy",
+    "proxy: LinearStiffness 1, BendingStiffness 1, StretchLimit 1.2, CompressionLimit 0.8, wind off",
+    "off skin median 176 mm, p90 357 mm; 731 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-cape",
+    "what": "floor-length cape, Cloak.Cape 2,240 x2 drawn + 1 ClothPhysics proxy",
+    "role": "cape"
+   }
+  }
+ ]
+}

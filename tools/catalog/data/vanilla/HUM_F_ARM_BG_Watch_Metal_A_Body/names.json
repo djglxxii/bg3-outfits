@@ -1,0 +1,879 @@
+{
+ "visual": "HUM_F_ARM_BG_Watch_Metal_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 948,
+    "centroid_cm": [
+     -17,
+     152,
+     3
+    ]
+   },
+   "name": "oval shoulder plate with rope-trimmed rim, her left",
+   "type": "pauldron",
+   "also": [
+    "spaulder",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "rope rim",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "948 triangles, 18.9 x 12.2 x 16.7 cm, off skin median 26.61 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.8, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 678,
+    "centroid_cm": [
+     12,
+     150,
+     3
+    ]
+   },
+   "name": "tooled pauldron with rope edge, her right",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rope edge",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "678 triangles, 15.9 x 15.9 x 23.6 cm, off skin median 27.4 mm",
+    "bones Scapula_R, Chest_M, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.836, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -22,
+     148,
+     3
+    ]
+   },
+   "name": "crescent edge piece under the shoulder plate, her left",
+   "type": "trim",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 9.7 x 3.4 x 11.8 cm, off skin median 20.6 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.953, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     21,
+     146,
+     4
+    ]
+   },
+   "name": "riveted lamed upper arm guard, four lames, her right",
+   "type": "rerebrace",
+   "also": [
+    "lame",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "672 triangles, 13.0 x 10.8 x 14.7 cm, off skin median 12.84 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.988, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -25,
+     146,
+     4
+    ]
+   },
+   "name": "crescent edge piece, second, her left",
+   "type": "trim",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 8.4 x 3.4 x 11.2 cm, off skin median 20.26 mm",
+    "bones Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.953, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     -23,
+     146,
+     4
+    ]
+   },
+   "name": "tooled upper arm plate, her left",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 14.4 x 12.0 x 14.6 cm, off skin median 16.11 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02, Scapula_L; max 4 influences",
+    "thickness share 0.988, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     25,
+     143,
+     5
+    ]
+   },
+   "name": "riveted arm band lame, her right",
+   "type": "band",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 8.1 x 6.3 x 11.6 cm, off skin median 12.11 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     27,
+     142,
+     5
+    ]
+   },
+   "name": "riveted arm band lame, second, her right",
+   "type": "band",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 7.9 x 6.3 x 10.5 cm, off skin median 11.5 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 5226,
+    "centroid_cm": [
+     0,
+     133,
+     -1
+    ]
+   },
+   "name": "long-sleeved jacket with short skirt",
+   "type": "jacket",
+   "also": [
+    "doublet",
+    "gambeson"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and arms",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5226 triangles, 120.5 x 61.2 x 28.4 cm, off skin median 12.17 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.297, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     132,
+     1
+    ]
+   },
+   "name": "spiky hexagonal buckle frame with tongue on the forearm, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "512 triangles, 81.6 x 3.6 x 1.5 cm, off skin median 4.27 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.986, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 630,
+    "centroid_cm": [
+     38,
+     132,
+     8
+    ]
+   },
+   "name": "sculpted elbow cop with scalloped rim, her right",
+   "type": "couter",
+   "also": [
+    "elbow",
+    "cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "dots",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "630 triangles, 14.3 x 13.0 x 7.3 cm, off skin median 11.85 mm",
+    "bones Shoulder_R, Elbow_R; max 4 influences",
+    "thickness share 0.918, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 630,
+    "centroid_cm": [
+     -38,
+     132,
+     8
+    ]
+   },
+   "name": "sculpted elbow cop with scalloped rim, her left",
+   "type": "couter",
+   "also": [
+    "elbow",
+    "cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "dots",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "630 triangles, 15.0 x 13.8 x 8.6 cm, off skin median 9.85 mm",
+    "bones Elbow_L, Shoulder_L; max 4 influences",
+    "thickness share 0.9, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     39,
+     131,
+     3
+    ]
+   },
+   "name": "strap with a pointed end on the forearm, her right",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 5.9 x 8.2 x 5.7 cm, off skin median 2.45 mm",
+    "bones Elbow_R; max 3 influences",
+    "thickness share 0.513, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     -39,
+     131,
+     3
+    ]
+   },
+   "name": "strap with a pointed end on the forearm, her left",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 5.8 x 8.2 x 5.3 cm, off skin median 1.88 mm",
+    "bones Elbow_L; max 3 influences",
+    "thickness share 0.551, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 345,
+    "centroid_cm": [
+     46,
+     128,
+     -1
+    ]
+   },
+   "name": "spiky hexagonal buckle frame with tongue with strap ends, her right",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "345 triangles, 5.7 x 7.7 x 4.1 cm, off skin median 8.82 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.815, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 345,
+    "centroid_cm": [
+     -47,
+     127,
+     -2
+    ]
+   },
+   "name": "spiky hexagonal buckle frame with tongue with strap, her left",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "345 triangles, 5.3 x 7.3 x 3.9 cm, off skin median 9.19 mm",
+    "bones Elbow_L, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.815, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     124,
+     -4
+    ]
+   },
+   "name": "spiky hexagonal buckle frame with tongue, second, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "512 triangles, 110.9 x 3.4 x 1.2 cm, off skin median 12.05 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.964, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 118,
+    "centroid_cm": [
+     0,
+     123,
+     -3
+    ]
+   },
+   "name": "strap with a pointed end end, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "118 triangles, 111.7 x 5.1 x 1.9 cm, off skin median 10.11 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.436, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 450,
+    "centroid_cm": [
+     -1,
+     118,
+     -7
+    ]
+   },
+   "name": "tooled belt with hanging tongue",
+   "type": "belt",
+   "also": [
+    "baldric"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "450 triangles, 24.7 x 18.1 x 20.7 cm, off skin median 5.27 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.917, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 450,
+    "centroid_cm": [
+     0,
+     116,
+     -8
+    ]
+   },
+   "name": "hanging belt strap with spiky buckle, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "450 triangles, 29.5 x 7.9 x 2.5 cm, off skin median 13.79 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.762, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 142,
+    "centroid_cm": [
+     0,
+     116,
+     -13
+    ]
+   },
+   "name": "short strap ends, pair",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "142 triangles, 18.9 x 10.4 x 2.5 cm, off skin median 19.94 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.602, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     115,
+     -7
+    ]
+   },
+   "name": "strap with a pointed end at the waist, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 29.7 x 5.4 x 1.7 cm, off skin median 10.33 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.1, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 376,
+    "centroid_cm": [
+     0,
+     114,
+     -12
+    ]
+   },
+   "name": "spiky hexagonal buckle frame with tongue at the waist, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "376 triangles, 17.7 x 2.5 x 1.5 cm, off skin median 20.72 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.88, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     112,
+     -12
+    ]
+   },
+   "name": "studded strap end, pair",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 20.0 x 5.6 x 0.9 cm, off skin median 19.99 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.233, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Metal_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Metal_A_Body_Mesh",
+    "triangles": 1324,
+    "centroid_cm": [
+     0,
+     111,
+     -1
+    ]
+   },
+   "name": "ribbed peplum skirt split at the back",
+   "type": "skirt",
+   "also": [
+    "peplum",
+    "basque"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1324 triangles, 41.7 x 39.3 x 28.2 cm, off skin median 13.55 mm",
+    "bones Root_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.032, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

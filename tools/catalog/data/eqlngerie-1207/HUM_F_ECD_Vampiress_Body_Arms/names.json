@@ -1,0 +1,503 @@
+{
+ "visual": "HUM_F_ECD_Vampiress_Body_Arms",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#01",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     142,
+     3
+    ]
+   },
+   "name": "star medallion with a black dome on the outside of each upper arm",
+   "type": "medallion",
+   "also": [
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "eight-point star with a domed centre"
+    }
+   ],
+   "construction": {
+    "held_by": "on the upper arm, rigid on Shoulder_*_Twist_01, 1 influence (measured)",
+    "edges": "open sheet, thickness 0.45 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "star and dome",
+    "in_normal_map": "petal outlines",
+    "in_colour_only": "brown star, black dome"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "392 triangles for the pair",
+    "rigid: every vertex one bone"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "medallion"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#02",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 784,
+    "centroid_cm": [
+     0,
+     142,
+     3
+    ]
+   },
+   "name": "openwork star frame round the upper-arm medallion",
+   "type": "medallion",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "six-point pointed frame, open centre"
+    }
+   ],
+   "construction": {
+    "held_by": "round #01, rigid Shoulder_*_Twist_01 (measured)",
+    "edges": "open sheet, thickness 0.56, 542 boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "openwork frame",
+    "in_normal_map": "bevel",
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "784 triangles for the pair, off-skin 23 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "frame"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#03",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 736,
+    "centroid_cm": [
+     0,
+     139,
+     3
+    ]
+   },
+   "name": "pointed bat-wing flap at the top of the upper arm, under the medallion",
+   "type": "tab",
+   "also": [
+    "pauldron"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "scalloped pointed flap"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the medallion #01 (measured), rigid Shoulder_*_Twist_01",
+    "edges": "closed solid, thickness 0.85 (measured)",
+    "ends": "pointed tips",
+    "closure": null,
+    "modelled": "flap",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "736 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "flap"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#04",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 1572,
+    "centroid_cm": [
+     0,
+     138,
+     5
+    ]
+   },
+   "name": "lace upper-arm sleeve with a ribbed band and jagged lace edges top and bottom",
+   "type": "sleeve",
+   "also": [
+    "lace",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "short tube round the upper arm"
+    },
+    {
+     "type": "lace",
+     "note": "jagged lace flares by alpha"
+    },
+    {
+     "type": "cuff",
+     "note": "ribbed band in the middle"
+    }
+   ],
+   "construction": {
+    "held_by": "round the upper arm, rigid Shoulder_*_Twist_01 only (measured)",
+    "edges": "open sheet, thickness 0.59 (measured)",
+    "ends": "jagged lace both ends",
+    "closure": "none: pulls on",
+    "modelled": "tube, band",
+    "in_normal_map": "lace and rib",
+    "in_colour_only": "jagged lace by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,572 triangles for the pair, z 1.22-1.56",
+    "one twist bone for the whole sleeve: it cannot bend at the shoulder or elbow"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "sleeve"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#05",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     137,
+     5
+    ]
+   },
+   "name": "lace armband card round the upper arm",
+   "type": "armband",
+   "also": [
+    "lace",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "armband",
+     "note": "flat band"
+    },
+    {
+     "type": "interlace",
+     "note": "openwork knot pattern by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "over the sleeve #04 (touches it; measured), rigid twist bone",
+    "edges": "open sheet, thickness 0.67",
+    "ends": null,
+    "closure": null,
+    "modelled": "a flat band",
+    "in_normal_map": "relief",
+    "in_colour_only": "openwork by alpha"
+   },
+   "notes": "Alpha card band: the pattern is all texture.",
+   "reference_value": 2,
+   "technique": [
+    "96 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "band"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#06",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 112,
+    "centroid_cm": [
+     29,
+     136,
+     5
+    ]
+   },
+   "name": "chain loop round the upper arm, her right",
+   "type": "chain",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "closed ring strip, links by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "round the sleeve, rigid Shoulder_R_Twist_01 (measured)",
+    "edges": "open sheet, thickness 0.59",
+    "ends": "closed loop",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "112 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "chain"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#07",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 224,
+    "centroid_cm": [
+     -29,
+     136,
+     4
+    ]
+   },
+   "name": "two chain loops round the upper arm, her left",
+   "type": "chain",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "two ring strips, links by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid Shoulder_L_Twist_01 (measured)",
+    "edges": "open sheet, thickness 0.60",
+    "ends": "closed loops",
+    "closure": null,
+    "modelled": "strips",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links by alpha"
+   },
+   "notes": "Her right has the same two loops as separate parts #06 and #08.",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles (two loops of 112)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "chain"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#08",
+   "match": {
+    "mesh": "Body.Arms.A",
+    "triangles": 112,
+    "centroid_cm": [
+     30,
+     136,
+     5
+    ]
+   },
+   "name": "second chain loop round the upper arm, her right",
+   "type": "chain",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "ring strip, links by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid Shoulder_R_Twist_01 (measured)",
+    "edges": "open sheet",
+    "ends": "closed loop",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": "links by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "112 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "chain"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#09",
+   "match": {
+    "mesh": "Body.Wrist.A",
+    "triangles": 3950,
+    "centroid_cm": [
+     0,
+     127,
+     2
+    ]
+   },
+   "name": "openwork filigree bracer from the elbow over the forearm to a plate on the back of the hand",
+   "type": "vambrace",
+   "also": [
+    "filigree"
+   ],
+   "features": [
+    {
+     "type": "vambrace",
+     "note": "forearm guard"
+    },
+    {
+     "type": "filigree",
+     "note": "flame-like openwork struts, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned Elbow 643 / Elbow_Twist 308 plus Wrist and finger bones, max 3 (measured)",
+    "edges": "open sheet, thickness 0.72 (measured)",
+    "ends": "spikes toward the elbow, hand plate at the knuckles",
+    "closure": null,
+    "modelled": "openwork struts and hand plate",
+    "in_normal_map": "surface grain",
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "3,950 triangles for the pair, off-skin 5.7 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "bracer"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#10",
+   "match": {
+    "mesh": "Body.Wrist.A",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     120,
+     -3
+    ]
+   },
+   "name": "snake bracelet with a raised head, at the wrist",
+   "type": "bracelet",
+   "also": [
+    "charm"
+   ],
+   "features": [
+    {
+     "type": "bracelet",
+     "note": "coiled snake body"
+    },
+    {
+     "type": "charm",
+     "note": "snake head modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "round the wrist, Wrist 124 / Elbow_Twist 25, max 4 (measured)",
+    "edges": "closed solid",
+    "ends": "head over the tail",
+    "closure": null,
+    "modelled": "body and head",
+    "in_normal_map": "scales",
+    "in_colour_only": "brown"
+   },
+   "notes": "Measured zone 'hand'; it sits at the wrist.",
+   "reference_value": 2,
+   "technique": [
+    "600 triangles for the pair, 6.4 mm off skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "bracelet"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_Arms#11",
+   "match": {
+    "mesh": "Body.Wrist.A",
+    "triangles": 292,
+    "centroid_cm": [
+     0,
+     120,
+     -2
+    ]
+   },
+   "name": "plain coiled snake bangle at the wrist",
+   "type": "bangle",
+   "also": [
+    "bracelet"
+   ],
+   "features": [
+    {
+     "type": "bangle",
+     "note": "closed ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist 61 / Elbow_Twist 12, max 3 (measured)",
+    "edges": "closed solid",
+    "ends": "closed ring",
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "scales",
+    "in_colour_only": "brown"
+   },
+   "notes": "Measured zone 'hand'; it sits at the wrist.",
+   "reference_value": 1,
+   "technique": [
+    "292 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-arms",
+    "what": "upper-arm lace sleeves with star medallions and chain loops, filigree bracers and snake bracelets",
+    "role": "bangle"
+   }
+  }
+ ]
+}

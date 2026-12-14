@@ -1,0 +1,171 @@
+{
+  "visual": "HUM_F_CLT_Skirt_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Skirt_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_A_Mesh",
+        "triangles": 238,
+        "centroid_cm": [
+          1,
+          114,
+          -3
+        ]
+      },
+      "name": "flat cap across the waist opening, inside the waistband",
+      "type": "lining",
+      "also": [
+        "waistband"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "Spine1_M only (measured)",
+        "edges": "flat oval plate 30 x 22 cm, open sheet, 34 boundary edges",
+        "ends": null,
+        "closure": null,
+        "modelled": "flat oval cap",
+        "in_normal_map": "fine weave",
+        "in_colour_only": "lining colour"
+      },
+      "notes": "Not a facing: a solid oval lid across the top of the skirt so a camera above never sees inside or the body below. Same trick on Rich_D_Pants#02.",
+      "reference_value": 1,
+      "technique": [
+        "238 triangles"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_A_Mesh",
+        "triangles": 384,
+        "centroid_cm": [
+          -2,
+          110,
+          -15
+        ]
+      },
+      "name": "waist bow at centre front, her-left half: loop and tail",
+      "type": "bow",
+      "also": [
+        "knot",
+        "ribbon"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "one long flat loop and one tail"
+        },
+        {
+          "type": "ribbon",
+          "note": "flat doubled strip, square-cut end"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M, Root_M (measured); cloth flag on the mesh",
+        "edges": "closed doubled strip, thickness share 0.74",
+        "ends": "square-cut tail; the inner end tucks into the knot wrap of #03",
+        "closure": null,
+        "modelled": "loop, tail",
+        "in_normal_map": "crumple",
+        "in_colour_only": null
+      },
+      "notes": "The bow is two meshes: this half has no knot; the knot wrap is on #03.",
+      "reference_value": 3,
+      "technique": [
+        "384 triangles, 18 x 11 x 5 cm",
+        "stands 43 mm off the skirt"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_A#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_A_Mesh",
+        "triangles": 454,
+        "centroid_cm": [
+          0,
+          110,
+          -15
+        ]
+      },
+      "name": "waist bow at centre front, her-right half: knot wrap, loop and tail",
+      "type": "bow",
+      "also": [
+        "knot",
+        "ribbon"
+      ],
+      "features": [
+        {
+          "type": "knot",
+          "note": "modelled knot wrap round the centre"
+        },
+        {
+          "type": "bow",
+          "note": "one flat loop and one tail"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M, Root_M (measured); cloth flag on the mesh",
+        "edges": "closed doubled strip, thickness share 0.76",
+        "ends": "square-cut tail",
+        "closure": null,
+        "modelled": "knot wrap, loop, tail",
+        "in_normal_map": "crumple",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "454 triangles, 16 x 11 x 5 cm",
+        "bow total 838 triangles in two halves joined at the knot"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_A#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_A_Mesh",
+        "triangles": 2427,
+        "centroid_cm": [
+          3,
+          67,
+          0
+        ]
+      },
+      "name": "long full skirt with a hem band and laced centre back",
+      "type": "skirt",
+      "also": [
+        "hem",
+        "lacing"
+      ],
+      "features": [
+        {
+          "type": "hem",
+          "note": "deep contrast band from below the knee, joined by a modelled seam ridge"
+        },
+        {
+          "type": "lacing",
+          "note": "criss-cross lacing down the centre back, painted in colour and normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M at the waist; cloth flag plus 1,080-triangle proxy",
+        "edges": "open sheet, thickness share 0.08",
+        "ends": "hem band with a turned edge",
+        "closure": "centre back lacing, painted only",
+        "modelled": "flare, seam ridge at the band, narrow waistband",
+        "in_normal_map": "lacing, seams, soft folds",
+        "in_colour_only": "light waistband, darker hem band"
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "2,427 triangles, floor length",
+        "hangs 135 mm median, 253 p90"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+ "visual": "HUM_F_Lingerie_Pack_SLG_Dolphin_03",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#01",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     149,
+     5
+    ]
+   },
+   "name": "crossed shoulder straps of the camisole, crossing at the upper back, pair",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "thin strap, crosses at the back"
+    }
+   ],
+   "construction": {
+    "held_by": "front neckline to the back top (touches #02, #04, #05)",
+    "edges": "thin folded strip, thickness share 1.0 (measured)",
+    "ends": "ends run into the bindings",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": "dark binding colour"
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#01; this fit is for Custom BT1.",
+   "reference_value": 2,
+   "technique": [
+    "352 triangles, Chest_M/Scapulas"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "crossed shoulder straps of the camisole, crossing at the upper back, pair"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#02",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 146,
+    "centroid_cm": [
+     0,
+     144,
+     -11
+    ]
+   },
+   "name": "front neckline binding of the camisole",
+   "type": "piping",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "narrow binding along the scoop"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front top edge (touches #01, #03, #05)",
+    "edges": "thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "binding strip",
+    "in_normal_map": null,
+    "in_colour_only": "contrast colour"
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#02; this fit is for Custom BT1.",
+   "reference_value": 1,
+   "technique": [
+    "146 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "front neckline binding of the camisole"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#03",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 330,
+    "centroid_cm": [
+     0,
+     140,
+     -10
+    ]
+   },
+   "name": "inner face of the camisole top, shown through the neckline and armholes",
+   "type": "panel",
+   "also": null,
+   "features": [
+    {
+     "type": "panel",
+     "note": "inside lining layer"
+    }
+   ],
+   "construction": {
+    "held_by": "behind #05 and #06 (measured touches)",
+    "edges": "thickness share 0.68 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner layer",
+    "in_normal_map": null,
+    "in_colour_only": "dyed as the main cloth"
+   },
+   "notes": "Gives the top a visible inside: the thickness is a second layer, not a modelled edge. Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#03; this fit is for Custom BT1.",
+   "reference_value": 1,
+   "technique": [
+    "330 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "inner face of the camisole top, shown through the neckline and armholes"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#04",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 238,
+    "centroid_cm": [
+     0,
+     137,
+     7
+    ]
+   },
+   "name": "back top binding of the camisole",
+   "type": "piping",
+   "also": null,
+   "features": [
+    {
+     "type": "piping",
+     "note": "binding along the back top edge"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back top edge",
+    "edges": "thickness share 0.84 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "binding",
+    "in_normal_map": null,
+    "in_colour_only": "contrast colour"
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#04; this fit is for Custom BT1.",
+   "reference_value": 1,
+   "technique": [
+    "238 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "back top binding of the camisole"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#05",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 2800,
+    "centroid_cm": [
+     0,
+     137,
+     -13
+    ]
+   },
+   "name": "camisole front: cropped scoop-neck body over the bust",
+   "type": "camisole",
+   "also": null,
+   "features": [
+    {
+     "type": "camisole",
+     "note": "cropped to the lower ribs"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the straps over the bust, 10 mm off the skin (median, measured)",
+    "edges": "thickness share 0.16 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "front body",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Bridges under the bust rather than following the skin in. Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#05; this fit is for Custom BT1.",
+   "reference_value": 2,
+   "technique": [
+    "2,800 triangles, Chest_M"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "camisole front: cropped scoop-neck body over the bust"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#06",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 190,
+    "centroid_cm": [
+     0,
+     133,
+     6
+    ]
+   },
+   "name": "camisole back panel",
+   "type": "camisole",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "round the back, 6.9 mm off (measured)",
+    "edges": "thickness share 0.30 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "back body",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#06; this fit is for Custom BT1.",
+   "reference_value": 1,
+   "technique": [
+    "190 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "camisole back panel"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#07",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 126,
+    "centroid_cm": [
+     0,
+     126,
+     -10
+    ]
+   },
+   "name": "front hem band of the camisole",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "narrow turned hem band"
+    }
+   ],
+   "construction": {
+    "held_by": "at the bottom edge of #05",
+    "edges": "thickness share 0.48 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": "contrast colour"
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#07; this fit is for Custom BT1.",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, Spine2_M"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "front hem band of the camisole"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#08",
+   "match": {
+    "mesh": "camisole",
+    "triangles": 132,
+    "centroid_cm": [
+     0,
+     126,
+     3
+    ]
+   },
+   "name": "back hem band of the camisole",
+   "type": "hem",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "narrow hem band"
+    }
+   ],
+   "construction": {
+    "held_by": "bottom of #06",
+    "edges": "thickness share 0.50 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": "contrast colour"
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#08; this fit is for Custom BT1.",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dolphin-camisole",
+    "what": "camisole of the Camisole + Dolphin Shorts set (#01-#08)",
+    "role": "back hem band of the camisole"
+   }
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#09",
+   "match": {
+    "mesh": "dolphin",
+    "triangles": 382,
+    "centroid_cm": [
+     0,
+     102,
+     3
+    ]
+   },
+   "name": "inner seat layer of the dolphin shorts",
+   "type": "panel",
+   "also": [
+    "shorts"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "inside of the seat"
+    }
+   ],
+   "construction": {
+    "held_by": "inside #10 (touch measured)",
+    "edges": "thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner layer",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "An inside face so the shorts are not see-through from below. Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#09; this fit is for Custom BT1.",
+   "reference_value": 1,
+   "technique": [
+    "382 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_SLG_Dolphin_03#10",
+   "match": {
+    "mesh": "dolphin",
+    "triangles": 2384,
+    "centroid_cm": [
+     0,
+     98,
+     2
+    ]
+   },
+   "name": "dolphin shorts with curved split side hems and contrast binding round the legs and waistband",
+   "type": "shorts",
+   "also": [
+    "piping",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "shorts",
+     "note": "dolphin cut, curved hem split at the side"
+    },
+    {
+     "type": "piping",
+     "note": "contrast binding round leg openings, colour and normal map"
+    },
+    {
+     "type": "waistband",
+     "note": "elastic band, colour"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hips, 8.1 mm off (median, measured); skinned Root_M/Hip twist_01",
+    "edges": "thickness share 0.34 (measured)",
+    "ends": null,
+    "closure": "pull-on; no drawstring or bow",
+    "modelled": "shorts shell",
+    "in_normal_map": "binding edge, creases",
+    "in_colour_only": "contrast binding colour"
+   },
+   "notes": "Binding is colour only; Camisole_v2 models it as a tube. Same construction as HUM_F_Lingerie_Pack_No_BT1_SLG_Dolphin#10; this fit is for Custom BT1.",
+   "reference_value": 2,
+   "technique": [
+    "2,384 triangles"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

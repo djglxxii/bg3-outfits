@@ -1,0 +1,210 @@
+{
+ "visual": "HUM_F_ARM_Platemail_B_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Platemail_B_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Footwear_Mesh",
+    "triangles": 660,
+    "centroid_cm": [
+     0,
+     37,
+     14
+    ]
+   },
+   "name": "strap at the knee",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "660 triangles, 27.3 x 2.8 x 2.0 cm, off skin median 18.3 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.85, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Footwear_Mesh",
+    "triangles": 2748,
+    "centroid_cm": [
+     0,
+     30,
+     5
+    ]
+   },
+   "name": "boot shaft, pair",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2748 triangles, 36.4 x 36.1 x 16.6 cm, off skin median 16.39 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.313, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Footwear_Mesh",
+    "triangles": 660,
+    "centroid_cm": [
+     0,
+     17,
+     11
+    ]
+   },
+   "name": "strap on the shin",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "660 triangles, 27.2 x 3.4 x 2.8 cm, off skin median 17.24 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.893, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Footwear_Mesh",
+    "triangles": 476,
+    "centroid_cm": [
+     0,
+     8,
+     0
+    ]
+   },
+   "name": "plate on the foot",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "476 triangles, 30.4 x 8.4 x 10.0 cm, off skin median 20.18 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 3 influences",
+    "thickness share 0.894, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Footwear_Mesh",
+    "triangles": 1308,
+    "centroid_cm": [
+     0,
+     5,
+     -3
+    ]
+   },
+   "name": "shoe or foot, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1308 triangles, 30.9 x 18.5 x 30.4 cm, off skin median 14.85 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 3 influences",
+    "thickness share 0.024, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Platemail_B_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Platemail_B_Footwear_Mesh",
+    "triangles": 860,
+    "centroid_cm": [
+     0,
+     5,
+     -7
+    ]
+   },
+   "name": "toe plate",
+   "type": "plate",
+   "also": [
+    "toe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "860 triangles, 32.2 x 10.1 x 13.3 cm, off skin median 21.57 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 2 influences",
+    "thickness share 0.803, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

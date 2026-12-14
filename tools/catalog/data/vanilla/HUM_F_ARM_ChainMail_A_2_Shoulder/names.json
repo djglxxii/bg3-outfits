@@ -1,0 +1,208 @@
+{
+ "visual": "HUM_F_ARM_ChainMail_A_2_Shoulder",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainMail_A_2_Shoulder#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_2_Shoulder_Mesh",
+    "triangles": 1122,
+    "centroid_cm": [
+     22,
+     148,
+     4
+    ]
+   },
+   "name": "inner shoulder cap, her right",
+   "type": "pauldron",
+   "also": [
+    "shoulder cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1122 triangles, 16.2 x 11.4 x 15.3 cm, off skin median 22.43 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R; max 2 influences",
+    "thickness share 0.016, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_2_Shoulder#02",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_2_Shoulder_Mesh",
+    "triangles": 2584,
+    "centroid_cm": [
+     24,
+     148,
+     5
+    ]
+   },
+   "name": "large pauldron, her right",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2584 triangles, 16.2 x 17.5 x 20.5 cm, off skin median 45.25 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.366, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_2_Shoulder#03",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_2_Shoulder_Mesh",
+    "triangles": 175,
+    "centroid_cm": [
+     20,
+     143,
+     4
+    ]
+   },
+   "name": "small plate under the pauldron, her right",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "175 triangles, 6.6 x 11.0 x 12.4 cm, off skin median 10.98 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.114, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_2_Shoulder#04",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_2_Shoulder_Mesh",
+    "triangles": 788,
+    "centroid_cm": [
+     30,
+     141,
+     5
+    ]
+   },
+   "name": "strap round the upper arm, her right",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "788 triangles, 14.6 x 11.9 x 11.3 cm, off skin median 15.77 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.831, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_2_Shoulder#05",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_2_Shoulder_Mesh",
+    "triangles": 247,
+    "centroid_cm": [
+     19,
+     141,
+     -1
+    ]
+   },
+   "name": "small fitting, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "247 triangles, 3.6 x 2.5 x 2.2 cm, off skin median 6.5 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.828, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_2_Shoulder#06",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_2_Shoulder_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     18,
+     139,
+     1
+    ]
+   },
+   "name": "small fitting, second, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 2.1 x 2.2 x 1.5 cm, off skin median 15.1 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.615, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

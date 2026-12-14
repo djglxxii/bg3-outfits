@@ -1,0 +1,303 @@
+{
+ "visual": "HUM_F_ECD_Vampiress_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#01",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 32,
+    "centroid_cm": [
+     0,
+     117,
+     -5
+    ]
+   },
+   "name": "hand chain from the wrist to the middle-finger ring, flat alpha strip",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "one flat strip, links by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist 12 / MiddleFinger1 6, max 3 (measured); touches rings #03/#04",
+    "edges": "open sheet, thickness 0 (measured)",
+    "ends": "wrist end free, finger end at the ring",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": "links by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "32 triangles for the pair (16 each)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#02",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 754,
+    "centroid_cm": [
+     0,
+     114,
+     -9
+    ]
+   },
+   "name": "thumb claw with a short chain strip",
+   "type": "claw",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "claw",
+     "note": "pointed sheath over the thumb tip"
+    },
+    {
+     "type": "chain",
+     "note": "short alpha strip running back from it"
+    }
+   ],
+   "construction": {
+    "held_by": "ThumbFinger2 113 / ThumbFinger3 94, max 4 (measured)",
+    "edges": "open sheet, thickness 0.61",
+    "ends": "claw point",
+    "closure": null,
+    "modelled": "claw sheath",
+    "in_normal_map": "plate edges",
+    "in_colour_only": "chain by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "754 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#03",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 332,
+    "centroid_cm": [
+     9,
+     114,
+     -5
+    ]
+   },
+   "name": "plain ring on the middle finger",
+   "type": "finger ring",
+   "also": [],
+   "features": [
+    {
+     "type": "finger ring",
+     "note": "plain band"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid MiddleFinger1, 1 influence (measured)",
+    "edges": "open (4 boundary edges), thickness 0.94",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "332 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#04",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 332,
+    "centroid_cm": [
+     -9,
+     114,
+     -5
+    ]
+   },
+   "name": "diamond-shaped black stone set on the middle-finger ring",
+   "type": "gem",
+   "also": [
+    "finger ring"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "lozenge stone in a frame with four knobs"
+    }
+   ],
+   "construction": {
+    "held_by": "on ring #03, rigid MiddleFinger1 (measured)",
+    "edges": "thickness 0.94",
+    "ends": null,
+    "closure": null,
+    "modelled": "setting and stone",
+    "in_normal_map": "setting rim",
+    "in_colour_only": "black stone, brown setting"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "332 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#05",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 174,
+    "centroid_cm": [
+     0,
+     112,
+     0
+    ]
+   },
+   "name": "claw tip on the little finger",
+   "type": "claw",
+   "also": [],
+   "features": [
+    {
+     "type": "claw",
+     "note": "pointed sheath"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid PinkyFinger3 (measured)",
+    "edges": "open sheet, thickness 0.23",
+    "ends": "point",
+    "closure": null,
+    "modelled": "sheath",
+    "in_normal_map": null,
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "174 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#06",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     111,
+     -9
+    ]
+   },
+   "name": "two-segment claw on the index finger",
+   "type": "claw",
+   "also": [],
+   "features": [
+    {
+     "type": "claw",
+     "note": "jointed sheath, two plates"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid IndexFinger2/3, each vertex one bone (measured)",
+    "edges": "open sheet, thickness 0.01",
+    "ends": "point",
+    "closure": null,
+    "modelled": "two plates",
+    "in_normal_map": null,
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "276 triangles for the pair",
+    "split at the joint so it bends with the finger"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#07",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 174,
+    "centroid_cm": [
+     0,
+     111,
+     -3
+    ]
+   },
+   "name": "claw tip on the ring finger",
+   "type": "claw",
+   "also": [],
+   "features": [
+    {
+     "type": "claw",
+     "note": "pointed sheath"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid RingFinger3 (measured)",
+    "edges": "open sheet, thickness 0.15",
+    "ends": "point",
+    "closure": null,
+    "modelled": "sheath",
+    "in_normal_map": null,
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "174 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Gloves#08",
+   "match": {
+    "mesh": "Gloves.A",
+    "triangles": 174,
+    "centroid_cm": [
+     0,
+     110,
+     -6
+    ]
+   },
+   "name": "claw tip on the middle finger",
+   "type": "claw",
+   "also": [],
+   "features": [
+    {
+     "type": "claw",
+     "note": "pointed sheath"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid MiddleFinger3 (measured)",
+    "edges": "open sheet, thickness 0.15",
+    "ends": "point",
+    "closure": null,
+    "modelled": "sheath",
+    "in_normal_map": null,
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "174 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

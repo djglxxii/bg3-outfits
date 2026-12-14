@@ -1,0 +1,696 @@
+{
+ "visual": "HUM_F_Spartan_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Spartan_Gloves#01",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 864,
+    "centroid_cm": [
+     49,
+     129,
+     2
+    ]
+   },
+   "name": "tooled leather bracer plate",
+   "type": "bracer",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "864 triangles, 17.2 x 16.7 x 14.0 cm, off skin median 11.83 mm",
+    "bones Elbow_R, Elbow_Twist_R, Wrist_R; max 3 influences",
+    "thickness share 0.348, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#02",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.L",
+    "triangles": 864,
+    "centroid_cm": [
+     -49,
+     128,
+     2
+    ]
+   },
+   "name": "tooled leather bracer plate",
+   "type": "bracer",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "864 triangles, 17.1 x 16.6 x 13.7 cm, off skin median 10.66 mm",
+    "bones Elbow_L, Elbow_Twist_L, Wrist_L; max 3 influences",
+    "thickness share 0.371, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#03",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 276,
+    "centroid_cm": [
+     47,
+     126,
+     3
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 6.9 x 8.9 x 10.3 cm, off skin median 11.86 mm",
+    "bones Elbow_R, Elbow_Twist_R; max 2 influences",
+    "thickness share 0.71, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#04",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 252,
+    "centroid_cm": [
+     49,
+     126,
+     2
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 8.4 x 9.3 x 8.4 cm, off skin median 12.12 mm",
+    "bones Elbow_R, Elbow_Twist_R; max 2 influences",
+    "thickness share 0.794, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#05",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 348,
+    "centroid_cm": [
+     49,
+     125,
+     -1
+    ]
+   },
+   "name": "leather wrist cuff",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "348 triangles, 17.7 x 14.7 x 6.6 cm, off skin median 6.3 mm",
+    "bones Elbow_R, Elbow_Twist_R, Wrist_R; max 3 influences",
+    "thickness share 0.677, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#06",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 144,
+    "centroid_cm": [
+     42,
+     125,
+     3
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.2 x 2.0 x 4.0 cm, off skin median 4.32 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#07",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 150,
+    "centroid_cm": [
+     42,
+     124,
+     3
+    ]
+   },
+   "name": "buckle frame",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 2.0 x 1.5 x 1.8 cm, off skin median 4.66 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#08",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.L",
+    "triangles": 348,
+    "centroid_cm": [
+     -49,
+     124,
+     -2
+    ]
+   },
+   "name": "leather wrist cuff",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "348 triangles, 17.8 x 14.6 x 5.9 cm, off skin median 7.95 mm",
+    "bones Elbow_L, Elbow_Twist_L, Wrist_L; max 3 influences",
+    "thickness share 0.688, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#09",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 228,
+    "centroid_cm": [
+     51,
+     124,
+     1
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 6.3 x 7.3 x 8.2 cm, off skin median 9.99 mm",
+    "bones Elbow_Twist_R, Elbow_R; max 2 influences",
+    "thickness share 0.833, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#10",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.L",
+    "triangles": 294,
+    "centroid_cm": [
+     -42,
+     124,
+     2
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "294 triangles, 2.2 x 2.2 x 3.9 cm, off skin median 8.92 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#11",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 216,
+    "centroid_cm": [
+     53,
+     123,
+     0
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 5.5 x 7.5 x 7.6 cm, off skin median 10.85 mm",
+    "bones Elbow_Twist_R; max 3 influences",
+    "thickness share 0.796, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#12",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 216,
+    "centroid_cm": [
+     54,
+     122,
+     0
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 6.4 x 6.6 x 6.8 cm, off skin median 9.58 mm",
+    "bones Elbow_Twist_R; max 3 influences",
+    "thickness share 0.806, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#13",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 314,
+    "centroid_cm": [
+     48,
+     122,
+     1
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "314 triangles, 2.4 x 1.8 x 3.2 cm, off skin median 4.51 mm",
+    "bones Elbow_Twist_R, Elbow_R; max 2 influences",
+    "thickness share 0.994, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#14",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 498,
+    "centroid_cm": [
+     51,
+     122,
+     2
+    ]
+   },
+   "name": "leather forearm cuff",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "498 triangles, 18.6 x 12.3 x 11.0 cm, off skin median 8.14 mm",
+    "bones Elbow_Twist_R, Elbow_R, Wrist_R; max 3 influences",
+    "thickness share 0.695, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#15",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.L",
+    "triangles": 314,
+    "centroid_cm": [
+     -49,
+     122,
+     0
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "314 triangles, 2.3 x 1.8 x 3.2 cm, off skin median 6.16 mm",
+    "bones Elbow_Twist_L, Elbow_L; max 2 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#16",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.L",
+    "triangles": 498,
+    "centroid_cm": [
+     -51,
+     122,
+     2
+    ]
+   },
+   "name": "leather forearm cuff",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "498 triangles, 18.4 x 11.8 x 11.0 cm, off skin median 8.49 mm",
+    "bones Elbow_Twist_L, Elbow_L, Wrist_L; max 3 influences",
+    "thickness share 0.706, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#17",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.R",
+    "triangles": 144,
+    "centroid_cm": [
+     54,
+     119,
+     -1
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.1 x 1.4 x 3.1 cm, off skin median 5.92 mm",
+    "bones Elbow_Twist_R; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#18",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Big.L",
+    "triangles": 144,
+    "centroid_cm": [
+     -54,
+     119,
+     -1
+    ]
+   },
+   "name": "strap, band or buckle on the forearm",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.0 x 1.5 x 3.1 cm, off skin median 7.01 mm",
+    "bones Elbow_Twist_L, Wrist_L; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#19",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Hand.R",
+    "triangles": 1184,
+    "centroid_cm": [
+     62,
+     117,
+     -3
+    ]
+   },
+   "name": "fingerless wrapped hand glove",
+   "type": "glove",
+   "also": [
+    "wrap",
+    "fingerless"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wraps",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1184 triangles, 12.1 x 9.6 x 10.4 cm, off skin median 2.51 mm",
+    "bones Wrist_R, RingFinger0_R, PinkyFinger0_R; max 4 influences",
+    "thickness share 0.034, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_Spartan_Gloves#20",
+   "match": {
+    "mesh": "Gloves.Armor.Arm.Hand.L",
+    "triangles": 1184,
+    "centroid_cm": [
+     -62,
+     117,
+     -3
+    ]
+   },
+   "name": "fingerless wrapped hand glove",
+   "type": "glove",
+   "also": [
+    "wrap",
+    "fingerless"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wraps",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1184 triangles, 12.2 x 9.9 x 10.4 cm, off skin median 2.79 mm",
+    "bones Wrist_L, PinkyFinger0_L, RingFinger0_L; max 4 influences",
+    "thickness share 0.037, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "visual": "HUM_F_FRQ_Frost_Queen_Boots",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Boots#01",
+      "match": {
+        "mesh": "Boots.A",
+        "triangles": 4088,
+        "centroid_cm": [
+          0,
+          17,
+          3
+        ]
+      },
+      "name": "open-toe high-heeled boots to below the knee, shattered-ice upper cut by alpha",
+      "type": "boot",
+      "also": [
+        "heel",
+        "crystal",
+        "cut-out"
+      ],
+      "features": [
+        {
+          "type": "boot",
+          "note": "shin-length shell"
+        },
+        {
+          "type": "cut-out",
+          "note": "upper broken into ice shards by alpha, thinning to scattered flakes at the top"
+        }
+      ],
+      "construction": {
+        "held_by": "rigid on Knee_L/R, one influence (measured); skin tight, off skin median 3 mm (measured)",
+        "edges": "single sheet, thickness share 0.08 (measured)",
+        "ends": null,
+        "closure": "none",
+        "modelled": "shell and heel shape",
+        "in_normal_map": "ice-shard relief",
+        "in_colour_only": "the shard pattern is alpha in FRQ_A_BMA"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "4,088 triangles for the pair, 32 x 54 x 17 cm, z 0.01-0.54 m",
+        "Knee-only rigid skin: the foot does not flex"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Boots#02",
+      "match": {
+        "mesh": "Boots.B",
+        "triangles": 312,
+        "centroid_cm": [
+          0,
+          4,
+          6
+        ]
+      },
+      "name": "stiletto sole and heel, pair",
+      "type": "heel",
+      "also": [
+        "sole"
+      ],
+      "features": [
+        {
+          "type": "heel",
+          "note": "stiletto with a slim sole"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L/R only (measured)",
+        "edges": "closed solid (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "sole and heel",
+        "in_normal_map": "edge bevel",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "312 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

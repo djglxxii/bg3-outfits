@@ -1,0 +1,883 @@
+{
+ "visual": "TW_B_Ragged",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Ragged#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Collar_Mesh",
+    "triangles": 2016,
+    "centroid_cm": [
+     0,
+     157,
+     0
+    ]
+   },
+   "name": "draped cowl collar",
+   "type": "collar",
+   "also": [
+    "from Larian's Myrkul A Collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Myrkul_A_Collar_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2016 triangles, 16.1 x 13.1 x 15.0 cm, off skin median 24.3 mm",
+    "bones Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.134, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 1664,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "leaf-shaped cloth tabs on the shoulder mantle",
+   "type": "mantle",
+   "also": [
+    "from Larian's Cloth Magic A Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Chest_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1664 triangles, 20.4 x 5.5 x 15.3 cm, off skin median 12.64 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.853, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 3328,
+    "centroid_cm": [
+     0,
+     152,
+     2
+    ]
+   },
+   "name": "row of leaf-shaped tabs on the shoulders",
+   "type": "tab",
+   "also": [
+    "from Larian's Cloth Magic A Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Chest_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3328 triangles, 29.3 x 9.6 x 17.9 cm, off skin median 16.29 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.842, closed, mirrored pair, 8 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 2496,
+    "centroid_cm": [
+     0,
+     152,
+     0
+    ]
+   },
+   "name": "row of leaf-shaped tabs, second",
+   "type": "tab",
+   "also": [
+    "from Larian's Cloth Magic A Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Chest_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2496 triangles, 36.4 x 7.1 x 14.4 cm, off skin median 19.5 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.821, closed, mirrored pair, 6 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 2080,
+    "centroid_cm": [
+     0,
+     152,
+     2
+    ]
+   },
+   "name": "leaf-shaped tabs on the upper arm",
+   "type": "tab",
+   "also": [
+    "from Larian's Cloth Magic A Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Chest_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "2080 triangles, 43.7 x 5.0 x 10.4 cm, off skin median 26.02 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.808, closed, mirrored pair, 5 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 1664,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "leaf-shaped tabs at the neck",
+   "type": "tab",
+   "also": [
+    "from Larian's Cloth Magic A Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Chest_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1664 triangles, 16.9 x 8.5 x 19.4 cm, off skin median 12.7 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.814, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 2080,
+    "centroid_cm": [
+     0,
+     151,
+     0
+    ]
+   },
+   "name": "leaf-shaped tabs on the shoulder, outer row",
+   "type": "tab",
+   "also": [
+    "from Larian's Cloth Magic A Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Chest_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "2080 triangles, 24.0 x 8.7 x 19.3 cm, off skin median 13.0 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.846, closed, mirrored pair, 5 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 4014,
+    "centroid_cm": [
+     0,
+     150,
+     6
+    ]
+   },
+   "name": "round shoulder mantle with spikes and a neck hole",
+   "type": "mantle",
+   "also": [
+    "from Larian's Cloth Magic A Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Chest_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "4014 triangles, 45.9 x 27.1 x 23.0 cm, off skin median 14.87 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.795, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 1484,
+    "centroid_cm": [
+     0,
+     149,
+     4
+    ]
+   },
+   "name": "strap with an O-ring and studs",
+   "type": "stud",
+   "also": [
+    "from Larian's Myrkul A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Myrkul_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1484 triangles, 52.8 x 10.8 x 3.5 cm, off skin median 3.05 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.921, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 2572,
+    "centroid_cm": [
+     0,
+     148,
+     -5
+    ]
+   },
+   "name": "strap with an octagonal ring and studs",
+   "type": "stud",
+   "also": [
+    "from Larian's Succubus Underwear C"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2572 triangles, 20.4 x 6.8 x 6.3 cm, off skin median -1.06 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.704, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 2544,
+    "centroid_cm": [
+     0,
+     147,
+     5
+    ]
+   },
+   "name": "thin strap down the back",
+   "type": "strap",
+   "also": [
+    "from Larian's Succubus Underwear C"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2544 triangles, 20.7 x 31.9 x 12.8 cm, off skin median -3.32 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.545, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 1492,
+    "centroid_cm": [
+     1,
+     143,
+     -10
+    ]
+   },
+   "name": "centre strap with octagonal ring and chain",
+   "type": "chain",
+   "also": [
+    "from Larian's Succubus Underwear C"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1492 triangles, 9.4 x 13.3 x 7.3 cm, off skin median 2.87 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.736, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 1493,
+    "centroid_cm": [
+     -5,
+     142,
+     -10
+    ]
+   },
+   "name": "curved strap with a ring and chain, her left",
+   "type": "chain",
+   "also": [
+    "from Larian's Succubus Underwear C"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1493 triangles, 10.0 x 11.5 x 7.8 cm, off skin median 0.54 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.776, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 1097,
+    "centroid_cm": [
+     5,
+     141,
+     -11
+    ]
+   },
+   "name": "curved strap with a ring, her right",
+   "type": "ring",
+   "also": [
+    "from Larian's Succubus Underwear C"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1097 triangles, 10.0 x 11.1 x 7.8 cm, off skin median 0.07 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.699, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 1622,
+    "centroid_cm": [
+     0,
+     140,
+     -11
+    ]
+   },
+   "name": "bra cup",
+   "type": "bra",
+   "also": [
+    "from Larian's Succubus Underwear C",
+    "cup"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1622 triangles, 23.1 x 11.9 x 7.9 cm, off skin median -1.28 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.474, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 2472,
+    "centroid_cm": [
+     0,
+     136,
+     3
+    ]
+   },
+   "name": "studded arm band and a small blade",
+   "type": "knife",
+   "also": [
+    "from Larian's Myrkul A Body",
+    "blade"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Myrkul_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2472 triangles, 72.6 x 51.8 x 23.1 cm, off skin median 10.02 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.823, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 4612,
+    "centroid_cm": [
+     0,
+     135,
+     -7
+    ]
+   },
+   "name": "harness of straps meeting at a ring under the bust",
+   "type": "harness",
+   "also": [
+    "from Larian's Succubus Underwear C"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "4612 triangles, 25.9 x 26.2 x 19.3 cm, off skin median 0.83 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.605, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_B_Mesh",
+    "triangles": 2680,
+    "centroid_cm": [
+     0,
+     133,
+     -3
+    ]
+   },
+   "name": "plunging V bodice",
+   "type": "bodice",
+   "also": [
+    "from Larian's Robe Shar Body B"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Body_B_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2680 triangles, 31.8 x 42.9 x 28.2 cm, off skin median 5.95 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.293, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_C_Mesh",
+    "triangles": 3148,
+    "centroid_cm": [
+     0,
+     132,
+     5
+    ]
+   },
+   "name": "curved back strap with a ring",
+   "type": "ring",
+   "also": [
+    "from Larian's Succubus Underwear C"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_C_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3148 triangles, 25.6 x 34.6 x 8.4 cm, off skin median -4.96 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.481, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 5414,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "long arm guard with studs",
+   "type": "stud",
+   "also": [
+    "from Larian's Myrkul A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Myrkul_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "5414 triangles, 131.2 x 32.8 x 18.3 cm, off skin median 5.8 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.572, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_B_Mesh",
+    "triangles": 1222,
+    "centroid_cm": [
+     0,
+     106,
+     -7
+    ]
+   },
+   "name": "pointed hip panels",
+   "type": "panel",
+   "also": [
+    "from Larian's Robe Shar Body B"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Body_B_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1222 triangles, 32.1 x 28.6 x 22.5 cm, off skin median 14.72 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.679, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Karlach_A_Pants_Mesh",
+    "triangles": 1181,
+    "centroid_cm": [
+     0,
+     105,
+     0
+    ]
+   },
+   "name": "fitted shorts",
+   "type": "shorts",
+   "also": [
+    "from Larian's Camp Karlach A Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Camp_Karlach_A_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1181 triangles, 38.5 x 25.9 x 25.7 cm, off skin median 6.61 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.169, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pieces_Mesh",
+    "triangles": 2704,
+    "centroid_cm": [
+     0,
+     92,
+     14
+    ]
+   },
+   "name": "long front and back loincloth panels",
+   "type": "panel",
+   "also": [
+    "from Larian's Cloth Magic A Pieces"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Cloth_Magic_A_Pieces_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "2704 triangles, 34.4 x 118.2 x 9.7 cm, off skin median 63.43 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.844, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Karlach_A_Pants_Mesh",
+    "triangles": 1107,
+    "centroid_cm": [
+     -9,
+     66,
+     2
+    ]
+   },
+   "name": "thigh-high legging, her left",
+   "type": "legging",
+   "also": [
+    "from Larian's Camp Karlach A Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Camp_Karlach_A_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1107 triangles, 19.2 x 92.9 x 22.8 cm, off skin median 6.12 mm",
+    "bones Hip_L_Twist_01, Knee_L, Hip_L; max 4 influences",
+    "thickness share 0.014, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Ragged#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Karlach_A_Pants_Mesh",
+    "triangles": 1113,
+    "centroid_cm": [
+     10,
+     62,
+     2
+    ]
+   },
+   "name": "thigh-high legging with a band, her right",
+   "type": "band",
+   "also": [
+    "from Larian's Camp Karlach A Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Camp_Karlach_A_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1113 triangles, 18.8 x 86.8 x 21.9 cm, off skin median 6.54 mm",
+    "bones Knee_R, Hip_R_Twist_02, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.028, open sheet"
+   ],
+   "named_from": "parts sheet"
+  }
+ ]
+}

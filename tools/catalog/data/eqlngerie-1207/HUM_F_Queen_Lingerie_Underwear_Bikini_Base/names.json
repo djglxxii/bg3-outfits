@@ -1,0 +1,762 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#01",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     1,
+     157,
+     8
+    ]
+   },
+   "name": "neck bow, loop on her right",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "folded ribbon loop, open-ended"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03 at the back of the neck; Chest_M (measured)",
+    "edges": "folded open sheet, thickness share 1.0 (measured)",
+    "ends": "both ends tucked into the knot wrap #03",
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Loops are open shells pushed into a knot block, not a tied path.",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "neck bow loop"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#02",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     -1,
+     157,
+     8
+    ]
+   },
+   "name": "neck bow, loop on her left",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "folded ribbon loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knot #03",
+    "edges": "open sheet, thickness share 1.0",
+    "ends": "ends tucked into the knot",
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "352 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "neck bow loop"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#03",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     156,
+     8
+    ]
+   },
+   "name": "neck bow knot wrap with two hanging tails",
+   "type": "knot",
+   "also": [
+    "ribbon",
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "rounded block wrapping the halter string at the nape"
+    },
+    {
+     "type": "ribbon",
+     "note": "two flat tails 6 cm, cut ends"
+    }
+   ],
+   "construction": {
+    "held_by": "on the halter string #04 at the back of the neck (touches #01, #02, #04, measured)",
+    "edges": "open sheet, thickness share 0.98",
+    "ends": "tails cut square",
+    "closure": "the bow is the halter's closure",
+    "modelled": "knot block, tails",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Bow = knot block + 2 loops + 2 tails.",
+   "reference_value": 2,
+   "technique": [
+    "468 triangles; whole neck bow 352 + 352 + 468 = 1,172"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "neck bow knot"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#04",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 972,
+    "centroid_cm": [
+     0,
+     152,
+     -2
+    ]
+   },
+   "name": "halter string, one loop over the neck from cup tip to cup tip",
+   "type": "halter",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "round string, single continuous loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from both cup tips #05 round the neck; Chest_M 342, Neck_M 146 (measured)",
+    "edges": "closed tube, thickness share 0.89",
+    "ends": "runs straight into the cup point; no ring",
+    "closure": "neck bow #01-#03",
+    "modelled": "string",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "972 triangles, off skin 7.8 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "halter"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#05",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 3200,
+    "centroid_cm": [
+     0,
+     138,
+     -14
+    ]
+   },
+   "name": "triangle bikini cups, pair, gathered at the point",
+   "type": "bikini",
+   "also": [
+    "bra"
+   ],
+   "features": [
+    {
+     "type": "bikini",
+     "note": "triangle cups with point gathers and a fine edge"
+    },
+    {
+     "type": "trim",
+     "note": "fine rolled edge"
+    }
+   ],
+   "construction": {
+    "held_by": "point on the halter #04, centre on the connector #07; Chest_M (measured)",
+    "edges": "closed, thickness share 0.94",
+    "ends": null,
+    "closure": "back band bow",
+    "modelled": "cup volume, gathers",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "3,200 triangles for the pair: the largest share with the bottoms"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "cups"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#06",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 1300,
+    "centroid_cm": [
+     0,
+     135,
+     3
+    ]
+   },
+   "name": "back band string round the ribcage, with the back knot",
+   "type": "cord",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "round string from cup side to cup side"
+    },
+    {
+     "type": "knot",
+     "note": "knot block at the centre back where loops #08/#09 and tails #10/#11 meet"
+    }
+   ],
+   "construction": {
+    "held_by": "runs behind the lower cup edges to the back; Chest_M (measured); does not share vertices with the cups (touches only the bow pieces, measured)",
+    "edges": "closed tube, thickness share 0.77",
+    "ends": "turned-down ends at the cup sides",
+    "closure": "back bow",
+    "modelled": "string, knot",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,300 triangles, off skin 7.5 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "back band"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#07",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     0,
+     134,
+     -14
+    ]
+   },
+   "name": "centre-front figure-eight connector between the cups",
+   "type": "link",
+   "also": [
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "link",
+     "note": "figure-eight metal link 2 cm"
+    },
+    {
+     "type": "strap",
+     "note": "short tapered strip each side into the cups"
+    }
+   ],
+   "construction": {
+    "held_by": "between the cups #05 (touches #05, measured)",
+    "edges": "closed, thickness share 0.99",
+    "ends": "strips butt the loops",
+    "closure": null,
+    "modelled": "link and strips",
+    "in_normal_map": "texture on the metal",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "664 triangles, 6 x 1 cm, off skin 12 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "centre connector"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#08",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     -1,
+     132,
+     9
+    ]
+   },
+   "name": "back bow, loop on her left",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "folded ribbon loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back knot on #06",
+    "edges": "open sheet, thickness share 1.0",
+    "ends": "tucked into the knot",
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, off skin 25 mm (stands off the back)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "back bow loop"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#09",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     1,
+     132,
+     9
+    ]
+   },
+   "name": "back bow, loop on her right",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "folded ribbon loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back knot on #06",
+    "edges": "open sheet",
+    "ends": "tucked into the knot",
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "352 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "back bow loop"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#10",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     -1,
+     130,
+     8
+    ]
+   },
+   "name": "back bow tail, her left",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "flat tail 9 cm, pointed end"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the back knot (hangs_from #06, measured)",
+    "edges": "open sheet, thickness share 1.0",
+    "ends": "cut point",
+    "closure": null,
+    "modelled": "tail",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "166 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "back bow tail"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#11",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     1,
+     130,
+     8
+    ]
+   },
+   "name": "back bow tail, her right",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "flat tail 9 cm"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the back knot",
+    "edges": "open sheet",
+    "ends": "cut point",
+    "closure": null,
+    "modelled": "tail",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "166 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "back bow tail"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#12",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     0,
+     113,
+     1
+    ]
+   },
+   "name": "hip tie knot with its first loop, pair",
+   "type": "knot",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "block knot at each hip"
+    },
+    {
+     "type": "bow",
+     "note": "one folded loop attached"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hip string #14 at the side; Root_M (measured)",
+    "edges": "closed, thickness share 0.98",
+    "ends": "loop tucked into the knot",
+    "closure": "tie-side bottoms",
+    "modelled": "knot, loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "928 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "hip tie knot"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#13",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     112,
+     -1
+    ]
+   },
+   "name": "hip tie second loop, pair",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "folded loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the hip knot #12",
+    "edges": "open sheet, thickness share 0.99",
+    "ends": "tucked into the knot",
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "672 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "hip tie loop"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#14",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 1112,
+    "centroid_cm": [
+     0,
+     111,
+     0
+    ]
+   },
+   "name": "hip string from the front bottom over the hip to the back, pair",
+   "type": "cord",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "round string arcing over the hip bone"
+    }
+   ],
+   "construction": {
+    "held_by": "from the bottoms #17 corners round the hip; Root_M (measured)",
+    "edges": "closed tube, thickness share 0.78",
+    "ends": "flows straight out of the bottoms' corners",
+    "closure": "hip bows",
+    "modelled": "string",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,112 triangles for the pair, off skin 4.6 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "hip string"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#15",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     0,
+     110,
+     -1
+    ]
+   },
+   "name": "hip tie tail, front one, pair",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "flat pointed tail 9 cm"
+    }
+   ],
+   "construction": {
+    "held_by": "from the hip knot",
+    "edges": "open sheet, thickness share 0.97",
+    "ends": "cut point",
+    "closure": null,
+    "modelled": "tail",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "332 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "hip tie tail"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#16",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     0,
+     110,
+     1
+    ]
+   },
+   "name": "hip tie tail, back one, pair",
+   "type": "ribbon",
+   "also": [
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "flat pointed tail 9 cm"
+    }
+   ],
+   "construction": {
+    "held_by": "from the hip knot",
+    "edges": "open sheet, thickness share 0.99",
+    "ends": "cut point",
+    "closure": null,
+    "modelled": "tail",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "332 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "hip tie tail"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Underwear_Bikini_Base#17",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 3176,
+    "centroid_cm": [
+     0,
+     100,
+     2
+    ]
+   },
+   "name": "bikini bottoms, front triangle and cheeky back, rolled top edge",
+   "type": "briefs",
+   "also": [
+    "bikini"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "front triangle, narrow back through the crotch"
+    },
+    {
+     "type": "hem",
+     "note": "rolled top edge"
+    }
+   ],
+   "construction": {
+    "held_by": "held by the hip strings #14; Root_M 1,415, hip twists 175 (measured)",
+    "edges": "closed, thickness share 0.92",
+    "ends": null,
+    "closure": "untie the hip bows",
+    "modelled": "pouch, rolled edge",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "3,176 triangles, off skin 4.6 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bikini-strings",
+    "what": "halter, cups, back band, bows and hip ties",
+    "role": "bottoms"
+   }
+  }
+ ]
+}

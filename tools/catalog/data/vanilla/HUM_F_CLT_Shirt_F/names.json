@@ -1,0 +1,329 @@
+{
+ "visual": "HUM_F_CLT_Shirt_F",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_F#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     151,
+     2
+    ]
+   },
+   "name": "neck-hole fill under the collar",
+   "type": "panel",
+   "also": null,
+   "features": [
+    {
+     "type": "panel",
+     "note": "small flat fill inside the neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (measured)",
+    "edges": "open single sheet, thickness 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat plate",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Hides the hidden Torso region through the neck opening.",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 17 x 9 x 16 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_F#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 968,
+    "centroid_cm": [
+     0,
+     151,
+     0
+    ]
+   },
+   "name": "wide falling ruffle collar round the shoulders, lace-edged",
+   "type": "ruffle",
+   "also": [
+    "collar",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "circular falling ruffle, radial folds modelled"
+    },
+    {
+     "type": "collar",
+     "note": "short gathered stand band at the neck"
+    },
+    {
+     "type": "trim",
+     "note": "lace edge cut by alpha on the outer edge"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the shoulders, skinned to Chest_M, Scapula, Neck_M and shoulder twists, max 3 influences (measured)",
+    "edges": "open sheet drawn two-sided; thickness share 0.16 (measured); lace by alpha test (CHAR_BASE_AlphaTest_2S_Dither)",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "radial folds and the gathered neck band",
+    "in_normal_map": "seam lines",
+    "in_colour_only": "lace edge by alpha"
+   },
+   "notes": "Strong example of a falling ruffle collar: folds are geometry, the lace is alpha. Cut-from candidate for any ruff or capelet collar.",
+   "reference_value": 3,
+   "technique": [
+    "968 triangles, 42 x 15 x 25 cm, z 1.43-1.58 m",
+    "off-skin median 11 mm, p90 21 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_F#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 1130,
+    "centroid_cm": [
+     -37,
+     132,
+     3
+    ]
+   },
+   "name": "long sleeve with a puffed upper arm, shirred forearm and flared wrist, her left",
+   "type": "sleeve",
+   "also": [
+    "puff sleeve",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "puff at the shoulder, gathered rows down the forearm, flared open wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole; skinned to Shoulder_L, twists, Elbow_L, Wrist_L (measured)",
+    "edges": "open sheet, thickness share 0.16",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff and forearm gathers",
+    "in_normal_map": "small creases",
+    "in_colour_only": null
+   },
+   "notes": "Left and right sleeves differ (1,130 vs 1,236 triangles), not mirrored.",
+   "reference_value": 2,
+   "technique": [
+    "1,130 triangles, 53 x 42 x 18 cm",
+    "off-skin median 15 mm, p90 39 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_F#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 648,
+    "centroid_cm": [
+     0,
+     131,
+     -8
+    ]
+   },
+   "name": "blouse front, shirred bands under the bust and at the waist, split hem",
+   "type": "tunic",
+   "also": [
+    "ruching",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "two shirred bands, folds modelled"
+    },
+    {
+     "type": "hem",
+     "note": "hip-length hem with a short centre-front split"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine, Root_M, max 4 (measured)",
+    "edges": "open single sheet, thickness share 0",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "shirring folds",
+    "in_normal_map": "fine creases",
+    "in_colour_only": null
+   },
+   "notes": "Hem hangs loose at the hip (untucked), split at centre front.",
+   "reference_value": 3,
+   "technique": [
+    "648 triangles, 35 x 54 x 19 cm, z 1.00-1.54 m",
+    "off-skin median 7 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_F#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     1,
+     131,
+     6
+    ]
+   },
+   "name": "blouse back with a shirred waist band",
+   "type": "tunic",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "shirred waist band across the back"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine, Root_M (measured)",
+    "edges": "open single sheet, thickness share 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "shirring folds",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Collar ruffle covers its top.",
+   "reference_value": 2,
+   "technique": [
+    "672 triangles, 35 x 48 x 17 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_F#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 1236,
+    "centroid_cm": [
+     39,
+     131,
+     2
+    ]
+   },
+   "name": "long sleeve with a puffed upper arm, shirred forearm and flared wrist, her right",
+   "type": "sleeve",
+   "also": [
+    "puff sleeve",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "puff at the shoulder, gathered rows down the forearm, flared open wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole; skinned to Shoulder_R, twists, Elbow_R, Wrist_R (measured)",
+    "edges": "open sheet, thickness share 0.16",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff and forearm gathers",
+    "in_normal_map": "small creases",
+    "in_colour_only": null
+   },
+   "notes": "Left and right sleeves differ (1,130 vs 1,236 triangles), not mirrored.",
+   "reference_value": 2,
+   "technique": [
+    "1,236 triangles, 53 x 43 x 19 cm",
+    "off-skin median 19 mm, p90 45 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_F#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     -56,
+     120,
+     1
+    ]
+   },
+   "name": "inside lining of the flared wrist, her left",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner shell of the open wrist flare"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_Twist_L and Wrist_L (measured), inside the sleeve",
+    "edges": "open sheet; thickness share 0.75 (it backs the flare)",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner shell",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same cuff-lining habit as Shirt_E.",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 17 x 17 x 12 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_F#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_F_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     56,
+     119,
+     0
+    ]
+   },
+   "name": "inside lining of the flared wrist, her right",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner shell of the open wrist flare"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Wrist_R and Elbow_Twist_R (measured), inside the sleeve",
+    "edges": "open sheet; thickness share 0.75 (it backs the flare)",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner shell",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Zone \"hand\" is the wrist end of the sleeve.",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 14 x 15 x 11 cm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

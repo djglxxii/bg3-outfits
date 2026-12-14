@@ -1,0 +1,551 @@
+{
+ "visual": "HUM_F_ARM_Magic_Monk_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 565,
+    "centroid_cm": [
+     12,
+     154,
+     4
+    ]
+   },
+   "name": "shoulder strap with ring",
+   "type": "strap",
+   "also": [
+    "ring",
+    "shoulder strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring and stud",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "565 triangles, 2.0 x 1.8 x 4.7 cm, off skin median 14.97 mm",
+    "bones Scapula_R; max 4 influences",
+    "thickness share 0.955, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 774,
+    "centroid_cm": [
+     -12,
+     154,
+     3
+    ]
+   },
+   "name": "strap with ring slide, back",
+   "type": "strap",
+   "also": [
+    "ring",
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring and studs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "774 triangles, 2.1 x 1.6 x 6.9 cm, off skin median 14.88 mm",
+    "bones Scapula_L; max 4 influences",
+    "thickness share 0.96, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 209,
+    "centroid_cm": [
+     12,
+     154,
+     2
+    ]
+   },
+   "name": "short strap end with stud",
+   "type": "strap end",
+   "also": [
+    "tab",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "209 triangles, 1.4 x 1.5 x 3.0 cm, off skin median 15.51 mm",
+    "bones Scapula_R; max 4 influences",
+    "thickness share 0.982, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 842,
+    "centroid_cm": [
+     -1,
+     149,
+     -7
+    ]
+   },
+   "name": "sunburst medallion pendant",
+   "type": "medallion",
+   "also": [
+    "pendant",
+    "sun",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "petals and gem",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "842 triangles, 3.3 x 3.5 x 2.6 cm, off skin median 7.6 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.116, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 5051,
+    "centroid_cm": [
+     0,
+     147,
+     -1
+    ]
+   },
+   "name": "sleeveless quilted V-neck vest",
+   "type": "vest",
+   "also": [
+    "waistcoat",
+    "jerkin",
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "diamond quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5051 triangles, 30.1 x 39.0 x 27.5 cm, off skin median 4.81 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.6, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 2688,
+    "centroid_cm": [
+     0,
+     145,
+     3
+    ]
+   },
+   "name": "ribbed padded roll round the armhole, pair",
+   "type": "pad",
+   "also": [
+    "pad",
+    "armhole",
+    "piping",
+    "roll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulder",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "ribs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2688 triangles, 34.0 x 16.8 x 16.5 cm, off skin median 12.54 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.269, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 974,
+    "centroid_cm": [
+     0,
+     145,
+     3
+    ]
+   },
+   "name": "woven cloth wedge inside the armhole, pair",
+   "type": "panel",
+   "also": [
+    "gusset",
+    "wedge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "974 triangles, 40.2 x 14.9 x 14.7 cm, off skin median 8.11 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.834, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     -24,
+     141,
+     5
+    ]
+   },
+   "name": "band round the upper arm",
+   "type": "band",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 6.1 x 8.5 x 10.5 cm, off skin median 1.45 mm",
+    "bones Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     139,
+     -15
+    ]
+   },
+   "name": "front strap tab with two studs",
+   "type": "tab",
+   "also": [
+    "strap",
+    "stud",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "212 triangles, 4.9 x 1.6 x 1.1 cm, off skin median 15.69 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.891, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     135,
+     -15
+    ]
+   },
+   "name": "front strap tab with two studs, second",
+   "type": "tab",
+   "also": [
+    "strap",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 4.8 x 1.4 x 0.9 cm, off skin median 19.74 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.809, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     131,
+     -14
+    ]
+   },
+   "name": "front strap tab with two studs, third",
+   "type": "tab",
+   "also": [
+    "strap",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 4.6 x 1.5 x 1.2 cm, off skin median 15.39 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.909, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     127,
+     -14
+    ]
+   },
+   "name": "front strap tab with two studs, fourth",
+   "type": "tab",
+   "also": [
+    "strap",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 4.4 x 1.5 x 0.9 cm, off skin median 8.09 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.882, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     123,
+     -13
+    ]
+   },
+   "name": "front strap tab with two studs, fifth",
+   "type": "tab",
+   "also": [
+    "strap",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 4.5 x 1.6 x 1.1 cm, off skin median 9.47 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.873, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 164,
+    "centroid_cm": [
+     0,
+     120,
+     -3
+    ]
+   },
+   "name": "ribbed waist band",
+   "type": "band",
+   "also": [
+    "waist band",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "164 triangles, 24.8 x 5.7 x 19.5 cm, off skin median 7.33 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.073, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 2009,
+    "centroid_cm": [
+     2,
+     114,
+     -3
+    ]
+   },
+   "name": "layered corded belt with buttons",
+   "type": "belt",
+   "also": [
+    "sash",
+    "cord",
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed bands",
+    "ends": null,
+    "closure": null,
+    "modelled": "buttons",
+    "in_normal_map": "braid",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2009 triangles, 31.9 x 11.4 x 23.5 cm, off skin median 11.62 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.061, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

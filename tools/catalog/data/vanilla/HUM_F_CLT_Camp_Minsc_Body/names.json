@@ -1,0 +1,262 @@
+{
+ "visual": "HUM_F_CLT_Camp_Minsc_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Body_Mesh",
+    "triangles": 730,
+    "centroid_cm": [
+     0,
+     143,
+     -10
+    ]
+   },
+   "name": "lace zigzagged across the split neck, tails hanging",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one cord laced in a zigzag over the slit with a single cross near the bottom; both tails hang straight down beside the slit"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only",
+    "edges": "closed round cord, thickness share 1.0",
+    "ends": "two plain cut tails hanging free, no aglet",
+    "closure": "decorative; the turns lie on the surface, no eyelet modelled",
+    "modelled": "the whole cord as one continuous tube",
+    "in_normal_map": "twist",
+    "in_colour_only": "red-brown"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "730 tris, 4 x 8 x 6 cm, z 1.39-1.47 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Body_Mesh",
+    "triangles": 1452,
+    "centroid_cm": [
+     0,
+     141,
+     -2
+    ]
+   },
+   "name": "cropped sleeveless shirt, front with split neck",
+   "type": "panel",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "frayed raw hem"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M, scapulae",
+    "edges": "open, thickness 0.74",
+    "ends": null,
+    "closure": "split neck",
+    "modelled": "body",
+    "in_normal_map": "weave, frayed edges",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,452 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Body_Mesh",
+    "triangles": 994,
+    "centroid_cm": [
+     0,
+     138,
+     -2
+    ]
+   },
+   "name": "cropped shirt back panel",
+   "type": "panel",
+   "also": [],
+   "features": [
+    {
+     "type": "panel",
+     "note": "back"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M",
+    "edges": "open, thickness 0.97",
+    "ends": null,
+    "closure": null,
+    "modelled": "body",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "994 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     57,
+     124,
+     0
+    ]
+   },
+   "name": "bracelet ring, her right wrist",
+   "type": "bangle",
+   "also": [],
+   "features": [
+    {
+     "type": "bangle",
+     "note": ""
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_R",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "112 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Body#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     57,
+     124,
+     -1
+    ]
+   },
+   "name": "bracelet ring, second",
+   "type": "bangle",
+   "also": [],
+   "features": [
+    {
+     "type": "bangle",
+     "note": ""
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_R",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "112 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Body#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Body_Mesh",
+    "triangles": 118,
+    "centroid_cm": [
+     57,
+     124,
+     1
+    ]
+   },
+   "name": "small wedge tab on the bracer, her right",
+   "type": "tab",
+   "also": [],
+   "features": [
+    {
+     "type": "tab",
+     "note": "closed wedge flared at one end, sitting where the bangle meets the bracer"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_R",
+    "edges": "closed solid, thickness share 0.92",
+    "ends": null,
+    "closure": null,
+    "modelled": "wedge",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Could not tell from the picture what it is; probably the bracer's strap end.",
+   "reference_value": 1,
+   "technique": [
+    "118 tris, 1 x 2 x 4 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Minsc_Body#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Minsc_Body_Mesh",
+    "triangles": 708,
+    "centroid_cm": [
+     55,
+     122,
+     -1
+    ]
+   },
+   "name": "leather wrist bracer, her right",
+   "type": "vambrace",
+   "also": [],
+   "features": [
+    {
+     "type": "vambrace",
+     "note": "two overlapping bands"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_R, Wrist_R",
+    "edges": "closed, thickness 0.82",
+    "ends": null,
+    "closure": null,
+    "modelled": "bands",
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "708 tris"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

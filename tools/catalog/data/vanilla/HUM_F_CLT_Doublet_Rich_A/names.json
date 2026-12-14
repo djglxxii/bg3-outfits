@@ -1,0 +1,153 @@
+{
+  "visual": "HUM_F_CLT_Doublet_Rich_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Doublet_Rich_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_Rich_A_Mesh",
+        "triangles": 1642,
+        "centroid_cm": [
+          0,
+          158,
+          0
+        ]
+      },
+      "name": "standing pleated frill collar, open in a V at the front",
+      "type": "ruffle",
+      "also": [
+        "collar"
+      ],
+      "features": [
+        {
+          "type": "ruffle",
+          "note": "one sheet folded in regular zig-zag pleats, flaring at the top edge; open V at the front"
+        },
+        {
+          "type": "collar",
+          "note": "rises from the stand collar of #02"
+        }
+      ],
+      "construction": {
+        "held_by": "on the neck inside the stand collar, Neck_M 984, Chest_M 70; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "open zig-zag edge (430 boundary edges); thickness share 0.72 from folds facing each other",
+        "ends": "both front ends stop at the V",
+        "closure": null,
+        "modelled": "every fold",
+        "in_normal_map": "small creases",
+        "in_colour_only": "fold shading"
+      },
+      "notes": "Not a figure-of-eight ruff: an accordion-pleated standing frill. Worth cutting from.",
+      "reference_value": 3,
+      "technique": [
+        "1642 triangles, 15.7 x 10.8 x 13.9 cm; off-skin median 32.57 mm",
+        "Fold a strip in zig-zag pleats and flare the top edge; the folds carry the look"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_Rich_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_Rich_A_Mesh",
+        "triangles": 4398,
+        "centroid_cm": [
+          0,
+          133,
+          -4
+        ]
+      },
+      "name": "doublet body: stand collar, centre placket with two button rows and braid bars, flared skirts",
+      "type": "jacket",
+      "also": [
+        "button",
+        "collar",
+        "placket",
+        "peplum",
+        "piping"
+      ],
+      "features": [
+        {
+          "type": "button",
+          "note": "two rows of modelled dome buttons either side of the placket"
+        },
+        {
+          "type": "placket",
+          "note": "centre-front band with horizontal braid bars between the buttons, in colour and normal map"
+        },
+        {
+          "type": "collar",
+          "note": "stand collar open in a V at the front"
+        },
+        {
+          "type": "peplum",
+          "note": "skirts below the waist in panels, seams in the normal map"
+        },
+        {
+          "type": "piping",
+          "note": "gold trim along the seams and edges, drawn"
+        },
+        {
+          "type": "sleeve",
+          "note": "rolled shoulder caps at the armholes"
+        }
+      ],
+      "construction": {
+        "held_by": "from the shoulders, Chest_M 821, Spine1_M 348, Spine2_M 298, Root_M 238; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "thickness share 0.437; hem and collar edges drawn as trim",
+        "ends": null,
+        "closure": "buttons on the centre placket (not double-breasted: no overlap)",
+        "modelled": "body, stand collar, shoulder caps, buttons",
+        "in_normal_map": "seams, braid bars, piping, damask",
+        "in_colour_only": "gold trim colour"
+      },
+      "notes": "First named double-breasted; the picture shows a centre closure with two button rows.",
+      "reference_value": 3,
+      "technique": [
+        "4398 triangles, 45.3 x 63.2 x 29.9 cm; off-skin median 13.97 mm, thickness share 0.437"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_Rich_A#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_Rich_A_Mesh",
+        "triangles": 3248,
+        "centroid_cm": [
+          0,
+          128,
+          1
+        ]
+      },
+      "name": "long two-part sleeves: banded upper sleeve to the elbow, slim lower sleeve and frilled turned cuff, pair",
+      "type": "sleeve",
+      "also": [
+        "cuff"
+      ],
+      "features": [
+        {
+          "type": "sleeve",
+          "note": "upper sleeve padded with horizontal bands of trim, shallow ridges in the clay; step to a slim lower sleeve below the elbow"
+        },
+        {
+          "type": "cuff",
+          "note": "turned cuff with a small frilled edge at the wrist, a modelled step"
+        }
+      ],
+      "construction": {
+        "held_by": "set into the armhole, Elbow_Twist about 370 and Elbow about 170 each side; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "thickness share 0.435; cuff edge a modelled step",
+        "ends": null,
+        "closure": null,
+        "modelled": "sleeve, elbow step, cuff",
+        "in_normal_map": "band lines and most of the band relief",
+        "in_colour_only": "band trim pattern"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "3248 triangles for the pair, 120.2 x 35.4 x 16.0 cm; off-skin median 6.31 mm"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

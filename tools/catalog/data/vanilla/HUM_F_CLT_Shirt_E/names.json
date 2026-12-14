@@ -1,0 +1,213 @@
+{
+ "visual": "HUM_F_CLT_Shirt_E",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_E#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_E_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     0,
+     151,
+     1
+    ]
+   },
+   "name": "neck-hole modesty plate, a small flat fill inside the front neckline",
+   "type": "panel",
+   "also": null,
+   "features": [
+    {
+     "type": "panel",
+     "note": "flat plate under the neckline opening, seen only through it"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only (measured)",
+    "edges": "open single sheet, thickness share 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat plate",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "A filler that closes the view down the neckline onto the hidden Torso region. Worth copying as a habit, not as a part.",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, about 14-18 x 10-13 x 17 cm, median 3 mm off the skin",
+    "one bone (Chest_M), so it never wrinkles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_E#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_E_Mesh",
+    "triangles": 999,
+    "centroid_cm": [
+     0,
+     135,
+     -6
+    ]
+   },
+   "name": "blouse front, U neckline, curved shirt-tail hem with side slits",
+   "type": "tunic",
+   "also": [
+    "hem",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "front body to the hip, shaped to the bust"
+    },
+    {
+     "type": "hem",
+     "note": "curved hem dipping at centre front, short side slits"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Scapula, Spine and Root_M, max 4 influences (measured)",
+    "edges": "open single sheet, thickness share 0 (measured); neck edge reads as a band in the normal map",
+    "ends": null,
+    "closure": "none modelled: pulls over the head",
+    "modelled": "bust shape, hem curve",
+    "in_normal_map": "neck band, light creases",
+    "in_colour_only": null
+   },
+   "notes": "Hem worn loose (untucked) to about 1.02 m, past the hip bone; not covered.",
+   "reference_value": 2,
+   "technique": [
+    "999 triangles, 34 x 54 x 20 cm, z 1.02-1.56 m",
+    "off-skin median 8 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_E#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_E_Mesh",
+    "triangles": 875,
+    "centroid_cm": [
+     0,
+     134,
+     6
+    ]
+   },
+   "name": "blouse back with a gathered half-belt at the waist",
+   "type": "tunic",
+   "also": [
+    "panel",
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "back body, yoke line across the shoulder blades"
+    },
+    {
+     "type": "belt",
+     "note": "short half-belt across the small of the back, gathering the cloth"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Scapula, Spine and Root_M (measured)",
+    "edges": "open single sheet, thickness share 0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathers below the half-belt",
+    "in_normal_map": "yoke seam, centre seam, half-belt edges",
+    "in_colour_only": null
+   },
+   "notes": "Waist shaping done with a modelled back gather under a painted half-belt: a cheap shaping trick for a loose blouse.",
+   "reference_value": 3,
+   "technique": [
+    "875 triangles, 34 x 48 x 15 cm",
+    "off-skin median 9 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_E#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_E_Mesh",
+    "triangles": 2396,
+    "centroid_cm": [
+     0,
+     131,
+     3
+    ]
+   },
+   "name": "long sleeve, gathered at the elbow into a fitted forearm and a split bell cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "fuller upper sleeve gathered above the elbow, folds modelled"
+    },
+    {
+     "type": "cuff",
+     "note": "bell-flared wrist end with a slit on the outer side, turned-back hem"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole of the body panels; skinned to shoulder, twist, elbow and wrist bones, max 4 influences (measured)",
+    "edges": "open sheet; thickness share 0.16 (measured): only the cuff turn-back is doubled",
+    "ends": null,
+    "closure": "none; the slit cuff opens enough for the hand",
+    "modelled": "elbow gathers and the bell flare",
+    "in_normal_map": "small creases and seam lines; on Shirt_E a cross-lacing band round the upper arm is texture only",
+    "in_colour_only": "lacing band colour (Shirt_E)"
+   },
+   "notes": "The elbow puff is real geometry; the cuff lining is the separate part that follows.",
+   "reference_value": 2,
+   "technique": [
+    "2396 triangles for the pair, 126 x 41 x 19 cm",
+    "off-skin median 10 mm, p90 46 mm at the flare"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_E#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_E_Mesh",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     120,
+     1
+    ]
+   },
+   "name": "inside lining of the bell cuff, pair",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the flared cuff, a second shell"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_Twist and Wrist bones (measured), inside the sleeve flare",
+    "edges": "open sheet; thickness share 0.57-0.79: it is the back shell that gives the flare thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner shell of the flare",
+    "in_normal_map": "faint fold",
+    "in_colour_only": null
+   },
+   "notes": "Larian doubles only the visible flare, not the whole sleeve: a cheap way to show a cuff from inside.",
+   "reference_value": 2,
+   "technique": [
+    "348 triangles for the pair, off-skin median 24-26 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

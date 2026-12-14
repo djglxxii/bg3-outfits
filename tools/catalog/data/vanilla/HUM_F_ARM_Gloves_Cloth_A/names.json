@@ -1,0 +1,206 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Cloth_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Cloth_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Cloth_A_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     45,
+     132,
+     -1
+    ]
+   },
+   "name": "small piece at the wrist",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 2.9 x 2.5 x 1.3 cm, off skin median 19.34 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.943, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Cloth_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Cloth_A_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     -45,
+     132,
+     0
+    ]
+   },
+   "name": "small piece at the wrist, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 2.4 x 2.2 x 1.3 cm, off skin median 17.02 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.957, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Cloth_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Cloth_A_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     130,
+     -2
+    ]
+   },
+   "name": "thin band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 91.8 x 4.4 x 2.2 cm, off skin median 16.45 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Cloth_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Cloth_A_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     -44,
+     128,
+     3
+    ]
+   },
+   "name": "wrist piece",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 6.7 x 9.4 x 10.1 cm, off skin median 11.86 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.831, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Cloth_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Cloth_A_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     44,
+     128,
+     3
+    ]
+   },
+   "name": "wrist piece, second",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 6.0 x 10.0 x 10.3 cm, off skin median 11.24 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.646, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Cloth_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Cloth_A_Mesh",
+    "triangles": 2978,
+    "centroid_cm": [
+     0,
+     118,
+     -3
+    ]
+   },
+   "name": "glove, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2978 triangles, 138.3 x 23.5 x 19.8 cm, off skin median 2.44 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.142, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

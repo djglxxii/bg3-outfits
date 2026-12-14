@@ -1,0 +1,128 @@
+{
+  "visual": "HUM_F_Dark_Knight_Gloves",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Dark_Knight_Gloves#01",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 451,
+        "centroid_cm": [
+          51,
+          125,
+          1
+        ]
+      },
+      "name": "vambrace outer layer, her right: flared forearm plate with scroll relief and ribbed wrist",
+      "type": "vambrace",
+      "also": [
+        "plate",
+        "embossing",
+        "cuff"
+      ],
+      "features": [
+        {
+          "type": "embossing",
+          "note": "scroll mask, partly modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "Elbow_R (110), Elbow_Twist_R (97), Wrist_R (35), max 3 (measured)",
+        "edges": "open sheet, thickness share 0.15 (measured)",
+        "ends": null,
+        "closure": "none visible",
+        "modelled": "flare, scroll and wrist ribs",
+        "in_normal_map": "fine relief",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Sits over #03; no matching outer layer on the left.",
+      "reference_value": 2,
+      "technique": [
+        "451 triangles, 18 x 14 x 15 cm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Gloves#02",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 336,
+        "centroid_cm": [
+          -51,
+          124,
+          1
+        ]
+      },
+      "name": "vambrace, her left: tapered plate with rivets, a scroll band at the wrist and a rolled wrist rim",
+      "type": "vambrace",
+      "also": [
+        "plate",
+        "stud",
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "stud",
+          "note": "rivets along the edge, normal map"
+        },
+        {
+          "type": "embossing",
+          "note": "scroll band, normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Elbow_Twist_L (90), Elbow_L (66), Wrist_L (24), max 3 (measured)",
+        "edges": "open sheet, thickness share 0.0 (measured); rims in relief",
+        "ends": null,
+        "closure": null,
+        "modelled": "tube taper, wrist lip",
+        "in_normal_map": "rivets, scrolls",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Left and right vambraces are different designs.",
+      "reference_value": 2,
+      "technique": [
+        "336 triangles, 18 x 15 x 14 cm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Gloves#03",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 312,
+        "centroid_cm": [
+          51,
+          123,
+          0
+        ]
+      },
+      "name": "vambrace inner tube, her right: plain tapered plate with a rolled wrist rim",
+      "type": "vambrace",
+      "also": [
+        "plate"
+      ],
+      "features": [
+        {
+          "type": "plate",
+          "note": "plain"
+        }
+      ],
+      "construction": {
+        "held_by": "Elbow_Twist_R (86), Elbow_R (55), Wrist_R (27), max 3 (measured)",
+        "edges": "open sheet, thickness share 0.02 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "tube and lip",
+        "in_normal_map": null,
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Under #01.",
+      "reference_value": 1,
+      "technique": [
+        "312 triangles"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

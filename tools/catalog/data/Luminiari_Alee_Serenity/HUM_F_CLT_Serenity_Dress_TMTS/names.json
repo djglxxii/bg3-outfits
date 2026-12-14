@@ -1,0 +1,239 @@
+{
+ "visual": "HUM_F_CLT_Serenity_Dress_TMTS",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Serenity_Dress_TMTS#01",
+   "match": {
+    "mesh": "Serenity_Dress_TMTS",
+    "triangles": 2232,
+    "centroid_cm": [
+     0,
+     139,
+     -7
+    ]
+   },
+   "name": "bodice top-edge ruffle, front, TMTS variant: same frill sitting closer to the opened chest",
+   "type": "ruffle",
+   "also": [
+    "bodice",
+    "trim"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "sits on the bodice top edge (touches #03, #04); skinned to Chest_M (1,245 of 1,309 influences), max 4 (measured)",
+    "edges": "open sheet with a back face, thickness share 0.46 (measured); frill edge rippled in geometry",
+    "ends": "runs from side to side over the front and stops at the side seams, where #02 continues it (from the left panel)",
+    "closure": null,
+    "modelled": "the ripple of the frill",
+    "in_normal_map": "gather stitching along the heading",
+    "in_colour_only": "Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": "Front and back frill are separate meshes split at the side seams; the join is hidden under the sleeve of the cropped top.",
+   "reference_value": 1,
+   "technique": [
+    "2,232 triangles, same as the Dress; off skin median 1.0 mm here against 8.0 mm on the Dress (measured)",
+    "depth 15.5 cm against 19.5 cm: pulled in to follow the TMTS chest"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Dress_TMTS#02",
+   "match": {
+    "mesh": "Serenity_Dress_TMTS",
+    "triangles": 1560,
+    "centroid_cm": [
+     0,
+     136,
+     8
+    ]
+   },
+   "name": "bodice top-edge ruffle, back, TMTS variant (as the Dress #02)",
+   "type": "ruffle",
+   "also": [
+    "bodice",
+    "trim"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "sits on the back bodice top edge (touches #01, #04); Chest_M 811, Scapula 53 each (measured)",
+    "edges": "open sheet with a back face, thickness share 0.44 (measured)",
+    "ends": "meets the front frill #01 at the sides (from the left panel)",
+    "closure": null,
+    "modelled": "shallow vertical folds",
+    "in_normal_map": "gather and stitch line",
+    "in_colour_only": "Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,560 triangles, 28 x 4 x 9 cm",
+    "folds shallower than the front frill; flat back"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Dress_TMTS#03",
+   "match": {
+    "mesh": "Serenity_Dress_TMTS",
+    "triangles": 11546,
+    "centroid_cm": [
+     0,
+     115,
+     -10
+    ]
+   },
+   "name": "strapless mini dress front half, TMTS variant: same bodice and circle skirt refitted to the TMTS chest",
+   "type": "skirt",
+   "also": [
+    "bodice",
+    "dress",
+    "circle skirt"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "fitted strapless bodice front, ruched folds at the side seams in the normal map"
+    },
+    {
+     "type": "circle skirt",
+     "note": "flared front half of the skirt, deep folds modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M 1,858, Chest_M 1,392, Spine1_M 1,093, hip twists ~580 each, max 4 influences; no cloth simulation (facts: cloth_flag false, no cloth params) (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured); hem edge appears doubled from the pictures (turned hem or facing)",
+    "ends": "bodice top under the ruffle #01; hem edge carries the lace band #06",
+    "closure": "none visible in front; the back half #04 carries the lacing",
+    "modelled": "bodice shape, skirt flare and folds",
+    "in_normal_map": "side ruching, seam lines, hem stitching",
+    "in_colour_only": "Cloth_Primary 0.99 (measured)"
+   },
+   "notes": "Front and back halves are separate parts split at the side seams (UV split, not separable). Skirt layers: one sheet in the measurement; no separate underskirt mesh is listed.",
+   "reference_value": 1,
+   "technique": [
+    "same 11,546 triangles as the Dress #03; off skin 17.8 mm against 18.4 mm",
+    "same bones and weights spread"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Dress_TMTS#04",
+   "match": {
+    "mesh": "Serenity_Dress_TMTS",
+    "triangles": 9852,
+    "centroid_cm": [
+     0,
+     111,
+     8
+    ]
+   },
+   "name": "strapless mini dress, back half: bodice with corset-style lacing panels and flared circle skirt (TMTS variant, identical to the Dress)",
+   "type": "skirt",
+   "also": [
+    "bodice",
+    "dress",
+    "circle skirt",
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "fitted back bodice"
+    },
+    {
+     "type": "closure",
+     "note": "two rows of criss-cross lacing at the back, normal map and colour only"
+    },
+    {
+     "type": "circle skirt",
+     "note": "back half of the flare"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M 1,539, Chest_M 925, hip twists ~925 each, max 4; not simulated (measured)",
+    "edges": "single sheet, thickness share 0.005 (measured)",
+    "ends": "meets the front half #03 at the side seams; hem carries lace #05",
+    "closure": "back lacing panels, painted (from the pictures)",
+    "modelled": "bodice, flare, skirt folds",
+    "in_normal_map": "two vertical lacing strips with X ties and seam lines",
+    "in_colour_only": "Cloth_Primary 0.99 (measured)"
+   },
+   "notes": "Lacing reads as decorative ladder lacing; with no opening modelled the dress would pull on over the head or close by that lacing.",
+   "reference_value": 1,
+   "technique": [
+    "identical to the Dress part"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Dress_TMTS#05",
+   "match": {
+    "mesh": "Serenity_Dress_TMTS",
+    "triangles": 1824,
+    "centroid_cm": [
+     0,
+     93,
+     11
+    ]
+   },
+   "name": "lace hem band, back half: scalloped lace edging round the skirt hem (TMTS variant, identical to the Dress)",
+   "type": "lace",
+   "also": [
+    "hem",
+    "trim"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the back skirt hem (touches #04, #06); Hip_*_Twist_01 ~480 each, Root_M 70, max 3 (measured)",
+    "edges": "single sheet, thickness share 0.0, folded over at the end (measured; from the pictures)",
+    "ends": "meets the front band #06 at the sides",
+    "closure": null,
+    "modelled": "the band and its wave",
+    "in_normal_map": "lace motif relief",
+    "in_colour_only": "scallop outline and openwork in the colour/alpha only; Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": "Single-sheet lace hem is how sheer lace is normally made; scallops come from the alpha, not the mesh.",
+   "reference_value": 1,
+   "technique": [
+    "identical to the Dress part"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Dress_TMTS#06",
+   "match": {
+    "mesh": "Serenity_Dress_TMTS",
+    "triangles": 1664,
+    "centroid_cm": [
+     0,
+     92,
+     -13
+    ]
+   },
+   "name": "lace hem band, front half: scalloped lace edging round the skirt hem (TMTS variant, identical to the Dress)",
+   "type": "lace",
+   "also": [
+    "hem",
+    "trim"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs from the front skirt hem (touches #03, #05) (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": "meets #05 at the sides",
+    "closure": null,
+    "modelled": "the band",
+    "in_normal_map": "lace motif relief",
+    "in_colour_only": "scallops and openwork in alpha/colour; Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "identical to the Dress part"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

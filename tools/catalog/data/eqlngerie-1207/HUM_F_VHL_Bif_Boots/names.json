@@ -1,0 +1,293 @@
+{
+ "visual": "HUM_F_VHL_Bif_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Bif_Boots#01",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 204,
+    "centroid_cm": [
+     0,
+     46,
+     5
+    ]
+   },
+   "name": "curb chain band round the top of the boot shaft, pair",
+   "type": "chain",
+   "also": [
+    "anklet"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "flat curb-link band"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/R only, 1 influence, rigid (measured)",
+    "edges": "open strip, thickness share 0.22 (measured)",
+    "ends": "ends under the calf plate #04",
+    "closure": null,
+    "modelled": "flat strip",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Measured zone 'knee' is its height; it sits on the upper calf.",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-boot-bands",
+    "what": "chain and cord bands round the boot shaft",
+    "role": "band"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Boots#02",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     42,
+     6
+    ]
+   },
+   "name": "curb chain band round the boot shaft, second, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb-link band"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee only, 1 influence (measured)",
+    "edges": "open strip (measured)",
+    "ends": "ends under the calf plate",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "216 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-boot-bands",
+    "what": "chain and cord bands round the boot shaft",
+    "role": "band"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Boots#03",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 228,
+    "centroid_cm": [
+     0,
+     36,
+     6
+    ]
+   },
+   "name": "twisted cord ring round the boot shaft, pair",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "rope twist in a faceted profile"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee only, 1 influence (measured)",
+    "edges": "open strip, thickness share 0.23 (measured)",
+    "ends": "open at the back",
+    "closure": null,
+    "modelled": "faceted tube",
+    "in_normal_map": "twist",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "228 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-boot-bands",
+    "what": "chain and cord bands round the boot shaft",
+    "role": "band"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Boots#04",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 1056,
+    "centroid_cm": [
+     0,
+     35,
+     5
+    ]
+   },
+   "name": "engraved calf plate down the back of the leg, pair",
+   "type": "greave",
+   "also": [
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "scroll ornament and ribbed centre"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee only, 1 influence, rigid (measured)",
+    "edges": "open shell, thickness share 0.09 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "scrolls",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Sits on the calf, at the back (from the locator), not the shin.",
+   "reference_value": 2,
+   "technique": [
+    "1,056 triangles for the pair, 42 cm tall, z 0.13-0.55 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Boots#05",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     31,
+     5
+    ]
+   },
+   "name": "curb chain band round the ankle-shaft, lowest, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb-link band"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee only, 1 influence (measured)",
+    "edges": "open strip (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "192 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-boot-bands",
+    "what": "chain and cord bands round the boot shaft",
+    "role": "band"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Boots#06",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 2148,
+    "centroid_cm": [
+     0,
+     13,
+     3
+    ]
+   },
+   "name": "open-toe wedge boot shoe with wrapped straps, pair",
+   "type": "shoe",
+   "also": [
+    "wedge",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "wedge",
+     "note": "high wedge sole"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll panel on the vamp, wrapped bands up the ankle"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee only, 1 influence, rigid (measured)",
+    "edges": "open shell, thickness share 0.02 (measured)",
+    "ends": null,
+    "closure": "none shown",
+    "modelled": "wedge, vamp, bands",
+    "in_normal_map": "scrolls",
+    "in_colour_only": "bronze leather"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,148 triangles for the pair",
+    "rigid to Knee: the foot cannot flex"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Boots#07",
+   "match": {
+    "mesh": "Boots.BD",
+    "triangles": 284,
+    "centroid_cm": [
+     0,
+     5,
+     9
+    ]
+   },
+   "name": "back heel post of the wedge, pair",
+   "type": "heel",
+   "also": [],
+   "features": [
+    {
+     "type": "heel",
+     "note": "flared heel post"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee only, 1 influence (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "heel",
+    "in_normal_map": null,
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "284 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

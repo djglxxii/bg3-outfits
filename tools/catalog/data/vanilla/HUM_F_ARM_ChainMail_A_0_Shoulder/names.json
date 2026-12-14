@@ -1,0 +1,142 @@
+{
+ "visual": "HUM_F_ARM_ChainMail_A_0_Shoulder",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainMail_A_0_Shoulder#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_0_Shoulder_Mesh",
+    "triangles": 2380,
+    "centroid_cm": [
+     0,
+     146,
+     4
+    ]
+   },
+   "name": "shoulder pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2380 triangles, 62.6 x 16.2 x 14.0 cm, off skin median 16.25 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 2 influences",
+    "thickness share 0.305, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_0_Shoulder#02",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_0_Shoulder_Mesh",
+    "triangles": 350,
+    "centroid_cm": [
+     0,
+     143,
+     4
+    ]
+   },
+   "name": "band round the upper arm, pair",
+   "type": "band",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "350 triangles, 45.9 x 11.0 x 12.0 cm, off skin median 10.04 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.162, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_0_Shoulder#03",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_0_Shoulder_Mesh",
+    "triangles": 494,
+    "centroid_cm": [
+     0,
+     141,
+     -1
+    ]
+   },
+   "name": "strap round the upper arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "494 triangles, 42.0 x 2.5 x 2.2 cm, off skin median 6.65 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.832, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainMail_A_0_Shoulder#04",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_0_Shoulder_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     139,
+     1
+    ]
+   },
+   "name": "strap, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 38.3 x 2.2 x 1.5 cm, off skin median 15.58 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.631, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

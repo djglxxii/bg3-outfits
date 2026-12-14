@@ -1,0 +1,182 @@
+{
+ "visual": "HUM_F_ARM_Cloth_Magic_B_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_B_Pants_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     1,
+     119,
+     -3
+    ]
+   },
+   "name": "waistband top edge, pair",
+   "type": "waistband",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet (0.64)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 24.4 x 2.4 x 17.2 cm, off skin median 3.31 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.641, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_B_Pants_Mesh",
+    "triangles": 117,
+    "centroid_cm": [
+     1,
+     119,
+     -3
+    ]
+   },
+   "name": "small waistband patch at the back",
+   "type": "patch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet (0.46)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "117 triangles, 23.6 x 2.4 x 16.8 cm, off skin median 1.21 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.456, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_B_Pants_Mesh",
+    "triangles": 407,
+    "centroid_cm": [
+     0,
+     115,
+     -2
+    ]
+   },
+   "name": "quilted waistband, pair",
+   "type": "waistband",
+   "also": [
+    "band",
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "paper-thin (0)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "407 triangles, 30.1 x 7.5 x 21.0 cm, off skin median 7.49 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_B_Pants_Mesh",
+    "triangles": 1746,
+    "centroid_cm": [
+     -9,
+     63,
+     2
+    ]
+   },
+   "name": "knee breeches leg gathered at the knee over a fitted lower leg, her left",
+   "type": "trousers",
+   "also": [
+    "breeches",
+    "gathered"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the leg",
+    "edges": "paper-thin (0.08)",
+    "ends": null,
+    "closure": null,
+    "modelled": "knee gather",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1746 triangles, 21.3 x 105.3 x 25.6 cm, off skin median 9.86 mm",
+    "bones Hip_L_Twist_01, Knee_L, Hip_L; max 4 influences",
+    "thickness share 0.075, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_B_Pants_Mesh",
+    "triangles": 1780,
+    "centroid_cm": [
+     9,
+     63,
+     2
+    ]
+   },
+   "name": "knee breeches leg gathered at the knee, her right",
+   "type": "trousers",
+   "also": [
+    "breeches",
+    "gathered"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the leg",
+    "edges": "paper-thin (0.07)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1780 triangles, 20.2 x 105.2 x 25.6 cm, off skin median 10.07 mm",
+    "bones Hip_R_Twist_01, Knee_R, Hip_R; max 4 influences",
+    "thickness share 0.073, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

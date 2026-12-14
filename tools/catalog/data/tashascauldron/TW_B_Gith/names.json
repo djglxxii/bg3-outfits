@@ -1,0 +1,881 @@
+{
+ "visual": "TW_B_Gith",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Gith#01",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 942,
+    "centroid_cm": [
+     0,
+     152,
+     5
+    ]
+   },
+   "name": "curved horn-like trim ridges over the shoulders",
+   "type": "trim",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "942 triangles, 38.7 x 11.7 x 20.9 cm, off skin median 23.48 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.909, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#02",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     149,
+     -1
+    ]
+   },
+   "name": "curved trim ridges round the neckline",
+   "type": "neckline",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "688 triangles, 39.5 x 12.9 x 28.6 cm, off skin median 23.55 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.55, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#03",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 3380,
+    "centroid_cm": [
+     0,
+     145,
+     0
+    ]
+   },
+   "name": "high-collared caretaker top, back and shoulders",
+   "type": "top",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3380 triangles, 43.5 x 38.9 x 31.8 cm, off skin median 13.64 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.606, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#04",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 1693,
+    "centroid_cm": [
+     0,
+     137,
+     -5
+    ]
+   },
+   "name": "cropped V-neck top front",
+   "type": "top",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1693 triangles, 35.9 x 33.5 x 29.5 cm, off skin median 7.97 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.275, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#05",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Gloves_Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     52,
+     128,
+     0
+    ]
+   },
+   "name": "pointed leaf-shaped bracer frame",
+   "type": "buckle",
+   "also": [
+    "from Larian's githyanki B Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "744 triangles, 19.3 x 13.7 x 8.5 cm, off skin median 16.8 mm",
+    "bones Elbow_Twist_R, Elbow_R; max 3 influences",
+    "thickness share 0.235, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#06",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Gloves_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     49,
+     128,
+     1
+    ]
+   },
+   "name": "leaf-shaped bracer frame, inner",
+   "type": "buckle",
+   "also": [
+    "from Larian's githyanki B Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 21.8 x 15.1 x 11.0 cm, off skin median 11.45 mm",
+    "bones Elbow_R, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.242, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#07",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Gloves_Mesh",
+    "triangles": 1987,
+    "centroid_cm": [
+     -1,
+     127,
+     2
+    ]
+   },
+   "name": "wrapped forearm bracer with straps",
+   "type": "strap",
+   "also": [
+    "from Larian's githyanki B Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1987 triangles, 127.6 x 28.4 x 17.9 cm, off skin median 3.99 mm",
+    "bones Elbow_R, Elbow_L, Wrist_L; max 4 influences",
+    "thickness share 0.009, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#08",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Gloves_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     48,
+     126,
+     2
+    ]
+   },
+   "name": "curved horn-like bracer ornament",
+   "type": "ornament",
+   "also": [
+    "from Larian's githyanki B Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 21.2 x 8.0 x 12.6 cm, off skin median 11.4 mm",
+    "bones Elbow_R, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.418, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#09",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 748,
+    "centroid_cm": [
+     0,
+     120,
+     -14
+    ]
+   },
+   "name": "gorget plate with a V point and side horns",
+   "type": "horn",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "748 triangles, 13.1 x 9.7 x 3.4 cm, off skin median 21.19 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.979, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#10",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 924,
+    "centroid_cm": [
+     0,
+     120,
+     -3
+    ]
+   },
+   "name": "waist band, upper",
+   "type": "band",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "924 triangles, 29.6 x 8.3 x 22.1 cm, off skin median 14.49 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.826, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#11",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 1280,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "waist band with a V front",
+   "type": "band",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1280 triangles, 30.4 x 11.5 x 22.7 cm, off skin median 11.32 mm",
+    "bones Spine2_M, Spine1_M, Chest_M; max 4 influences",
+    "thickness share 0.716, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#12",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "thin belt with small loops",
+   "type": "loop",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 27.9 x 3.1 x 22.3 cm, off skin median 20.17 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.961, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#13",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 1644,
+    "centroid_cm": [
+     0,
+     119,
+     -1
+    ]
+   },
+   "name": "small hip plate with horns and a hole",
+   "type": "plate",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1644 triangles, 31.6 x 13.5 x 15.6 cm, off skin median 17.55 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.946, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#14",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 772,
+    "centroid_cm": [
+     0,
+     116,
+     8
+    ]
+   },
+   "name": "round boss plate with a strap tab",
+   "type": "tab",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "772 triangles, 20.3 x 3.8 x 2.6 cm, off skin median 22.49 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.882, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#15",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 748,
+    "centroid_cm": [
+     0,
+     114,
+     8
+    ]
+   },
+   "name": "D-ring on the hip",
+   "type": "d-ring",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "748 triangles, 21.9 x 1.4 x 2.2 cm, off skin median 24.0 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#16",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 810,
+    "centroid_cm": [
+     -12,
+     114,
+     -10
+    ]
+   },
+   "name": "round boss plate with a D-ring, her left",
+   "type": "d-ring",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "810 triangles, 4.1 x 6.2 x 2.6 cm, off skin median 16.88 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.952, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#17",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 810,
+    "centroid_cm": [
+     12,
+     114,
+     -10
+    ]
+   },
+   "name": "round boss plate with a D-ring, her right",
+   "type": "d-ring",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "810 triangles, 4.0 x 6.1 x 2.5 cm, off skin median 17.85 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.94, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#18",
+   "match": {
+    "mesh": "GTY_F_ARM_C_Pants_Mesh",
+    "triangles": 1190,
+    "centroid_cm": [
+     -13,
+     113,
+     -1
+    ]
+   },
+   "name": "curved hip flap with notched edge",
+   "type": "flap",
+   "also": [
+    "from Larian's githyanki C Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_C_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1190 triangles, 12.0 x 13.4 x 29.5 cm, off skin median 38.76 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 626,
+    "centroid_cm": [
+     -68,
+     113,
+     0
+    ]
+   },
+   "name": "pointed finger caps",
+   "type": "cap",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "626 triangles, 3.1 x 5.2 x 1.9 cm, off skin median 2.44 mm",
+    "bones PinkyFinger2_L, PinkyFinger1_L, PinkyFinger3_L; max 2 influences",
+    "thickness share 0.959, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1858,
+    "centroid_cm": [
+     30,
+     112,
+     -5
+    ]
+   },
+   "name": "small claw ornaments on the fingers",
+   "type": "ornament",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1858 triangles, 143.7 x 7.4 x 10.1 cm, off skin median 2.21 mm",
+    "bones ThumbFinger3_R, RingFinger2_R, RingFinger2_L; max 3 influences",
+    "thickness share 0.969, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#21",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 1228,
+    "centroid_cm": [
+     0,
+     103,
+     2
+    ]
+   },
+   "name": "long thin strap down the thigh",
+   "type": "strap",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1228 triangles, 46.2 x 22.9 x 25.5 cm, off skin median 29.92 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.77, closed, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 1191,
+    "centroid_cm": [
+     9,
+     84,
+     2
+    ]
+   },
+   "name": "monk trouser leg, thigh, her right",
+   "type": "piece",
+   "also": [
+    "from Larian's Monk A Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Monk_A_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1191 triangles, 33.6 x 59.6 x 26.5 cm, off skin median 11.06 mm",
+    "bones Hip_R_Twist_01, Hip_R, Hip_R_Twist_02; max 4 influences",
+    "thickness share 0.179, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 1192,
+    "centroid_cm": [
+     -10,
+     82,
+     2
+    ]
+   },
+   "name": "monk trouser leg, thigh, her left",
+   "type": "piece",
+   "also": [
+    "from Larian's Monk A Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Monk_A_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1192 triangles, 20.8 x 59.0 x 26.3 cm, off skin median 12.14 mm",
+    "bones Hip_L_Twist_01, Hip_L, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.139, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#24",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Kneepad_Mesh",
+    "triangles": 1502,
+    "centroid_cm": [
+     10,
+     56,
+     3
+    ]
+   },
+   "name": "knee pad with strap bands",
+   "type": "band",
+   "also": [
+    "from Larian's githyanki B Kneepad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Kneepad_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1502 triangles, 12.6 x 19.8 x 16.0 cm, off skin median 14.02 mm",
+    "bones Knee_R, Hip_R; max 3 influences",
+    "thickness share 0.646, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Gith#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Pants_Mesh",
+    "triangles": 1661,
+    "centroid_cm": [
+     0,
+     30,
+     5
+    ]
+   },
+   "name": "monk trouser leg, shin",
+   "type": "piece",
+   "also": [
+    "from Larian's Monk A Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Monk_A_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1661 triangles, 32.1 x 52.1 x 17.8 cm, off skin median 4.15 mm",
+    "bones Knee_R, Knee_L, Ankle_L; max 2 influences",
+    "thickness share 0.141, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  }
+ ]
+}

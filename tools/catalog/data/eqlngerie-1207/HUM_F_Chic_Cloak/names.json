@@ -1,0 +1,48 @@
+{
+ "visual": "HUM_F_Chic_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Chic_Cloak#01",
+   "match": {
+    "mesh": "Cloak.Bottom",
+    "triangles": 2052,
+    "centroid_cm": [
+     0,
+     96,
+     17
+    ]
+   },
+   "name": "pair of long back streamers hanging from the shoulder blades nearly to the floor",
+   "type": "panel",
+   "also": [
+    "ribbon",
+    "cape"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "narrow single-sheet panels, one each side of the back"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulder blades; Root_M 616, Chest_M 248, Scapula (measured); ships in the dress item",
+    "edges": "single sheet, thickness share 0.01 (measured); edge line in the colour map",
+    "ends": "free lower ends at z 0.11 m",
+    "closure": null,
+    "modelled": "flat strip",
+    "in_normal_map": null,
+    "in_colour_only": "line pattern near the foot"
+   },
+   "notes": "Not a cloak: two streamers. Softer drive than the skirt (25/0 against 225/75).",
+   "reference_value": 2,
+   "technique": [
+    "2,052 triangles (1,026 each), 82 x 142 x 29 cm, z 0.11-1.53 m",
+    "cloth flag on; ClothPhysics proxy a same-size copy; Damping 0.02, StiffnessFrequency 100, AnimDriveSpring 25, AnimDriveDamping 0, Stretch 1.2, Compression 0.8 (measured)",
+    "off skin median 138 mm, p90 275 mm at rest"
+   ],
+   "named_from": "part picture",
+   "assembly": null
+  }
+ ]
+}

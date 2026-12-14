@@ -1,0 +1,293 @@
+{
+ "visual": "HUM_F_ARM_Robe_B_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 411,
+    "centroid_cm": [
+     0,
+     143,
+     -10
+    ]
+   },
+   "name": "laced V-neck vest front",
+   "type": "vest",
+   "also": [
+    "waistcoat",
+    "lacing",
+    "bodice"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lacing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "411 triangles, 19.4 x 29.6 x 14.1 cm, off skin median 11.93 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.387, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 2553,
+    "centroid_cm": [
+     0,
+     142,
+     0
+    ]
+   },
+   "name": "short-sleeved bolero jacket with high collar",
+   "type": "jacket",
+   "also": [
+    "bolero",
+    "coat",
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "cording on the back",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2553 triangles, 66.0 x 40.6 x 28.6 cm, off skin median 13.92 mm",
+    "bones Chest_M, Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.34, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Sleeves_Mesh",
+    "triangles": 1248,
+    "centroid_cm": [
+     0,
+     130,
+     2
+    ]
+   },
+   "name": "fitted long sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the arm",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1248 triangles, 119.4 x 31.3 x 15.3 cm, off skin median 4.86 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.326, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 20,
+    "centroid_cm": [
+     8,
+     124,
+     -12
+    ]
+   },
+   "name": "belt keeper",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "20 triangles, 4.1 x 1.2 x 0.3 cm, off skin median 20.69 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.833, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     8,
+     123,
+     -11
+    ]
+   },
+   "name": "U-shaped buckle frame",
+   "type": "buckle",
+   "also": [
+    "frame",
+    "hardware"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 5.6 x 5.6 x 2.2 cm, off skin median 14.0 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.236, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 233,
+    "centroid_cm": [
+     1,
+     123,
+     -6
+    ]
+   },
+   "name": "belt with holes and pointed end",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "holes, X stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "233 triangles, 24.4 x 6.7 x 21.9 cm, off skin median 12.84 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.562, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     1,
+     118,
+     -14
+    ]
+   },
+   "name": "hanging studded strap",
+   "type": "strap",
+   "also": [
+    "hanger",
+    "strap end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 6.7 x 17.3 x 4.2 cm, off skin median 15.94 mm",
+    "bones Spine2_M, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.439, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 1208,
+    "centroid_cm": [
+     0,
+     76,
+     -3
+    ]
+   },
+   "name": "long A-line skirt with front split and pointed centre panel",
+   "type": "skirt",
+   "also": [
+    "robe skirt",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1208 triangles, 61.7 x 104.0 x 52.5 cm, off skin median 98.81 mm",
+    "bones Root_M, Knee_R, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.026, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

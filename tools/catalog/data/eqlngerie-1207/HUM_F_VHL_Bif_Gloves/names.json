@@ -1,0 +1,1037 @@
+{
+ "visual": "HUM_F_VHL_Bif_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#01",
+   "match": {
+    "mesh": "Gloves.Bracer.BD",
+    "triangles": 3020,
+    "centroid_cm": [
+     0,
+     135,
+     4
+    ]
+   },
+   "name": "curled horn spurs on the outside of the elbow, pair",
+   "type": "couter",
+   "also": [
+    "horn",
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "horn",
+     "note": "two crossed curling horns with grooves"
+    },
+    {
+     "type": "spike",
+     "note": "pointed tips"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_R/L only, max 2 influences (measured)",
+    "edges": "closed solid, 0 boundary edges (measured)",
+    "ends": "pointed tips",
+    "closure": null,
+    "modelled": "horn volume and grooves",
+    "in_normal_map": "fine grooves",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Measured zone 'forearm' is the elbow end of it.",
+   "reference_value": 2,
+   "technique": [
+    "3,020 triangles for the pair: the costliest glove part"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#02",
+   "match": {
+    "mesh": "Gloves.Bracer.BD",
+    "triangles": 1252,
+    "centroid_cm": [
+     0,
+     128,
+     3
+    ]
+   },
+   "name": "elbow end of the bracer with overlapping scale panels, pair",
+   "type": "vambrace",
+   "also": [
+    "embossing",
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "scale fields and scroll panels"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow (255) and Elbow_Twist (64), max 2 influences (measured)",
+    "edges": "open shell, thickness share 0.24 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "overlapping lobes",
+    "in_normal_map": "scales, scrolls",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,252 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#03",
+   "match": {
+    "mesh": "Gloves.Bracer.BD",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     125,
+     0
+    ]
+   },
+   "name": "small shield plate with a dark pyramid stone on the bracer, pair",
+   "type": "gem",
+   "also": [
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "same stone and loops as the body's throat shield #05"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist only (measured)",
+    "edges": "open sheet, thickness share 0.69 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "outline and stone",
+    "in_normal_map": "loops",
+    "in_colour_only": "black stone"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "224 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#04",
+   "match": {
+    "mesh": "Gloves.Bracer.BD",
+    "triangles": 1924,
+    "centroid_cm": [
+     0,
+     123,
+     0
+    ]
+   },
+   "name": "engraved vambrace on the forearm, pair",
+   "type": "vambrace",
+   "also": [
+    "interlace",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "interlace bands"
+    },
+    {
+     "type": "embossing",
+     "note": "scale panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist (322), Elbow (120), Wrist (49), max 4 influences (measured)",
+    "edges": "open shell with turned edge, thickness share 0.65 (measured)",
+    "ends": null,
+    "closure": "none shown",
+    "modelled": "shell",
+    "in_normal_map": "interlace, scales",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Plate, close to the skin.",
+   "reference_value": 3,
+   "technique": [
+    "1,924 triangles for the pair, 6 mm off the skin median (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#05",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 310,
+    "centroid_cm": [
+     0,
+     118,
+     -7
+    ]
+   },
+   "name": "wrist plate over the thumb side, pair",
+   "type": "plate",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "plain bent plate"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist and thumb bones (measured)",
+    "edges": "open shell, thickness share 0.82 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "310 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "wrist plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#06",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 602,
+    "centroid_cm": [
+     0,
+     118,
+     -3
+    ]
+   },
+   "name": "back-of-hand plate with a spike, pair",
+   "type": "plate",
+   "also": [
+    "spike",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "square plate with beaded rim and two rivets"
+    },
+    {
+     "type": "spike",
+     "note": "pyramid spike at the corner"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist (95), Pinky/Ring Finger0 (measured)",
+    "edges": "open shell, thickness share 0.79 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and spike",
+    "in_normal_map": "rim beads, rivets",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "602 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "hand plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#07",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     117,
+     -5
+    ]
+   },
+   "name": "pyramid knuckle stud, middle finger, pair",
+   "type": "spike",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "spike",
+     "note": "four-sided pyramid"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist and MiddleFinger1 (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "pyramid",
+    "in_normal_map": null,
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "120 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "knuckle stud"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#08",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     116,
+     -7
+    ]
+   },
+   "name": "pyramid knuckle stud, index finger, pair",
+   "type": "spike",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "spike",
+     "note": "four-sided pyramid"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist and IndexFinger1 (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "pyramid",
+    "in_normal_map": null,
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "120 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "knuckle stud"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#09",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "pyramid knuckle stud, ring finger, pair",
+   "type": "spike",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "spike",
+     "note": "four-sided pyramid"
+    }
+   ],
+   "construction": {
+    "held_by": "RingFinger0/1 (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "pyramid",
+    "in_normal_map": null,
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "120 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "knuckle stud"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#10",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     116,
+     -9
+    ]
+   },
+   "name": "thumb base lame, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "notched plate over the first thumb joint"
+    }
+   ],
+   "construction": {
+    "held_by": "ThumbFinger2 (75), ThumbFinger1 (measured)",
+    "edges": "open shell with turned edges, thickness share 0.90 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "300 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#11",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 268,
+    "centroid_cm": [
+     0,
+     115,
+     -8
+    ]
+   },
+   "name": "first finger lame, index finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "tapered plate over the first finger segment"
+    }
+   ],
+   "construction": {
+    "held_by": "IndexFinger1 (75) (measured)",
+    "edges": "open shell with turned edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "268 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#12",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 268,
+    "centroid_cm": [
+     0,
+     114,
+     -3
+    ]
+   },
+   "name": "first finger lame, ring finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "tapered plate over the first finger segment"
+    }
+   ],
+   "construction": {
+    "held_by": "RingFinger1 (75) (measured)",
+    "edges": "open shell with turned edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "268 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#13",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 268,
+    "centroid_cm": [
+     0,
+     114,
+     0
+    ]
+   },
+   "name": "first finger lame, little finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "tapered plate over the first finger segment"
+    }
+   ],
+   "construction": {
+    "held_by": "PinkyFinger1 (58) and 2 (17) (measured)",
+    "edges": "open shell with turned edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "268 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#14",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 268,
+    "centroid_cm": [
+     0,
+     114,
+     -5
+    ]
+   },
+   "name": "first finger lame, middle finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "tapered plate over the first finger segment"
+    }
+   ],
+   "construction": {
+    "held_by": "MiddleFinger1 (75) (measured)",
+    "edges": "open shell with turned edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "268 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#15",
+   "match": {
+    "mesh": "Gloves.Hands.BD",
+    "triangles": 1664,
+    "centroid_cm": [
+     0,
+     114,
+     -5
+    ]
+   },
+   "name": "skin-tight black glove under the plates, pair",
+   "type": "glove",
+   "also": [],
+   "features": [
+    {
+     "type": "glove",
+     "note": "full five-finger glove with wrinkles at the knuckles"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to wrist and every finger bone, max 4 influences (measured)",
+    "edges": "open at the wrist, thickness share 0.07 (measured)",
+    "ends": null,
+    "closure": "pulls on",
+    "modelled": "glove",
+    "in_normal_map": "knuckle creases",
+    "in_colour_only": "black"
+   },
+   "notes": "The only skin-tight piece; all other glove parts are plates over it.",
+   "reference_value": 3,
+   "technique": [
+    "1,664 triangles for the pair, 2 mm off the skin throughout (measured)",
+    "vertex mask hides the hands and wrists (facts: hands, wrists)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "base glove"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#16",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     114,
+     -11
+    ]
+   },
+   "name": "thumb tip lame, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "rounded tip plate"
+    }
+   ],
+   "construction": {
+    "held_by": "ThumbFinger3 (51) and 2 (33) (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": null,
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "312 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#17",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 292,
+    "centroid_cm": [
+     0,
+     113,
+     0
+    ]
+   },
+   "name": "second finger lame with two points, little finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "plate notched to a double point at the knuckle"
+    }
+   ],
+   "construction": {
+    "held_by": "PinkyFinger1/2/3, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and points",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "292 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#18",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 292,
+    "centroid_cm": [
+     0,
+     113,
+     -9
+    ]
+   },
+   "name": "second finger lame with two points, index finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "plate notched to a double point at the knuckle"
+    }
+   ],
+   "construction": {
+    "held_by": "IndexFinger1/2, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and points",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "292 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#19",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 292,
+    "centroid_cm": [
+     0,
+     113,
+     -3
+    ]
+   },
+   "name": "second finger lame with two points, ring finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "plate notched to a double point at the knuckle"
+    }
+   ],
+   "construction": {
+    "held_by": "RingFinger1/2, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and points",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "292 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#20",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     113,
+     -6
+    ]
+   },
+   "name": "second finger lame with two points, middle finger, pair",
+   "type": "lame",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "plate notched to a double point at the knuckle"
+    }
+   ],
+   "construction": {
+    "held_by": "MiddleFinger1/2/3, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and points",
+    "in_normal_map": null,
+    "in_colour_only": "bronze, worn"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "328 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#21",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     112,
+     1
+    ]
+   },
+   "name": "fingertip lame, little finger, pair",
+   "type": "lame",
+   "also": [
+    "plate",
+    "claw"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "rounded tip plate with two rivets"
+    }
+   ],
+   "construction": {
+    "held_by": "PinkyFinger3, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "rivets",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "312 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#22",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     111,
+     -9
+    ]
+   },
+   "name": "fingertip lame, index finger, pair",
+   "type": "lame",
+   "also": [
+    "plate",
+    "claw"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "rounded tip plate with two rivets"
+    }
+   ],
+   "construction": {
+    "held_by": "IndexFinger3/2, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "rivets",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "312 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#23",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     110,
+     -3
+    ]
+   },
+   "name": "fingertip lame, ring finger, pair",
+   "type": "lame",
+   "also": [
+    "plate",
+    "claw"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "rounded tip plate with two rivets"
+    }
+   ],
+   "construction": {
+    "held_by": "RingFinger3/2, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "rivets",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "312 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Gloves#24",
+   "match": {
+    "mesh": "Gloves.Acc.BD",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     110,
+     -6
+    ]
+   },
+   "name": "fingertip lame, middle finger, pair",
+   "type": "lame",
+   "also": [
+    "plate",
+    "claw"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "rounded tip plate with two rivets"
+    }
+   ],
+   "construction": {
+    "held_by": "MiddleFinger3/2, max 2 influences (measured)",
+    "edges": "open shell (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "rivets",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "312 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-gauntlet-fingers",
+    "what": "articulated finger lames over a skin-tight glove",
+    "role": "lame"
+   }
+  }
+ ]
+}

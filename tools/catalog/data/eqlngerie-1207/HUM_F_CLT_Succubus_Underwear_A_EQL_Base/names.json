@@ -1,0 +1,781 @@
+{
+ "visual": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1444,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "succubus harness shoulder strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#01.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,444 triangles, skinned, bones Chest_M, Scapula_R, Scapula_L, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 952,
+    "centroid_cm": [
+     0,
+     149,
+     -6
+    ]
+   },
+   "name": "succubus harness riveted chest band segment",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#02.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "952 triangles, skinned, bones Chest_M, Scapula_R, Scapula_L, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1620,
+    "centroid_cm": [
+     0,
+     148,
+     -6
+    ]
+   },
+   "name": "succubus harness O-ring with riveted strap",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#03.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,620 triangles, skinned, bones Chest_M, Scapula_L, Scapula_R, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 740,
+    "centroid_cm": [
+     2,
+     145,
+     -9
+    ]
+   },
+   "name": "succubus harness O-ring with hanging chain",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#04.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "740 triangles, skinned, bones Chest_M, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     142,
+     9
+    ]
+   },
+   "name": "succubus harness back shoulder strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#07.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,004 triangles, skinned, bones Scapula_R, Scapula_L, Chest_M, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1333,
+    "centroid_cm": [
+     3,
+     142,
+     -11
+    ]
+   },
+   "name": "succubus harness short strap with rings",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#05.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,333 triangles, skinned, bones Chest_M, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1257,
+    "centroid_cm": [
+     -4,
+     142,
+     -11
+    ]
+   },
+   "name": "succubus harness cup-edge strap with chain",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#06.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,257 triangles, skinned, bones Chest_M, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     141,
+     -11
+    ]
+   },
+   "name": "succubus harness centre gore strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#08.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "752 triangles, skinned, bones Chest_M, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2870,
+    "centroid_cm": [
+     0,
+     140,
+     -10
+    ]
+   },
+   "name": "succubus harness bra cups with side strap",
+   "type": "bra",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#09.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "2,870 triangles, skinned, bones Chest_M, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 900,
+    "centroid_cm": [
+     0,
+     137,
+     7
+    ]
+   },
+   "name": "succubus harness back spine strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#10.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "900 triangles, skinned, bones Chest_M, Spine2_M, off skin median 7 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     135,
+     1
+    ]
+   },
+   "name": "succubus harness side band segment",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#11.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,220 triangles, skinned, bones Chest_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1792,
+    "centroid_cm": [
+     0,
+     134,
+     -7
+    ]
+   },
+   "name": "succubus harness small rings and underwire",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#12.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,792 triangles, skinned, bones Chest_M, Spine2_M, Spine1_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     130,
+     5
+    ]
+   },
+   "name": "succubus harness back vertical strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#13.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "836 triangles, skinned, bones Chest_M, Spine2_M, Spine1_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1388,
+    "centroid_cm": [
+     0,
+     121,
+     -10
+    ]
+   },
+   "name": "succubus harness waist vertical strap",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#14.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,388 triangles, skinned, bones Spine1_M, Spine2_M, Chest_M, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1492,
+    "centroid_cm": [
+     1,
+     121,
+     -4
+    ]
+   },
+   "name": "succubus harness waist belt with buckle",
+   "type": "belt",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#15.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,492 triangles, skinned, bones Spine2_M, Spine1_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1436,
+    "centroid_cm": [
+     0,
+     120,
+     4
+    ]
+   },
+   "name": "succubus harness belt hanger tab with toggle and loop",
+   "type": "tab",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#16.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,436 triangles, skinned, bones Spine1_M, Spine2_M, off skin median 3 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1600,
+    "centroid_cm": [
+     0,
+     119,
+     1
+    ]
+   },
+   "name": "succubus harness hip rings",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#17.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,600 triangles, skinned, bones Chest_M, Root_M, Hip_L_Twist_01, Hip_R_Twist_01, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1036,
+    "centroid_cm": [
+     -6,
+     113,
+     7
+    ]
+   },
+   "name": "succubus harness back waist strap",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference.",
+   "reference_value": 1,
+   "named_from": "tiled sheet",
+   "technique": [
+    "1,036 triangles, skinned, bones Spine1_M, Root_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1328,
+    "centroid_cm": [
+     9,
+     113,
+     -9
+    ]
+   },
+   "name": "succubus harness hip strap with chain, her right",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#18.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,328 triangles, skinned, bones Spine1_M, Root_M, off skin median 5 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1040,
+    "centroid_cm": [
+     -9,
+     113,
+     -10
+    ]
+   },
+   "name": "succubus harness hip strap, her left",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#19.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,040 triangles, skinned, bones Spine1_M, Root_M, off skin median 6 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1464,
+    "centroid_cm": [
+     12,
+     111,
+     6
+    ]
+   },
+   "name": "succubus harness hip strap with D-ring and chain",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#20.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,464 triangles, skinned, bones Root_M, Spine1_M, off skin median 7 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 5034,
+    "centroid_cm": [
+     -3,
+     107,
+     -1
+    ]
+   },
+   "name": "succubus harness strappy thong with hip chain",
+   "type": "briefs",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#22.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "5,034 triangles, skinned, bones Root_M, Spine1_M, Hip_L_Twist_01, Hip_R_Twist_01, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 760,
+    "centroid_cm": [
+     0,
+     99,
+     -9
+    ]
+   },
+   "name": "succubus harness short garter drop strap",
+   "type": "garter strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#23.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "760 triangles, skinned, bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01, off skin median 11 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 764,
+    "centroid_cm": [
+     0,
+     98,
+     11
+    ]
+   },
+   "name": "succubus harness garter drop strap, thigh",
+   "type": "garter strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#24.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "764 triangles, skinned, bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M, off skin median 2 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_CLT_Succubus_Underwear_A_EQL_Base#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1892,
+    "centroid_cm": [
+     0,
+     90,
+     -2
+    ]
+   },
+   "name": "succubus harness thigh band with buckle",
+   "type": "garter",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Succubus_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Succ#25.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "1,892 triangles, skinned, bones Hip_L_Twist_01, Hip_R_Twist_01, off skin median 5 mm"
+   ]
+  }
+ ]
+}

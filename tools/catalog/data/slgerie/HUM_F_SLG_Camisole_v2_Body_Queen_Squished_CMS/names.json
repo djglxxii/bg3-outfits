@@ -1,0 +1,440 @@
+{
+ "visual": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#01",
+   "match": {
+    "mesh": "Body",
+    "triangles": 718,
+    "centroid_cm": [
+     0,
+     149,
+     4
+    ]
+   },
+   "name": "shoulder straps of the premium camisole, pair",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap with knit texture"
+    }
+   ],
+   "construction": {
+    "held_by": "from the cup top over the shoulder (touches #02)",
+    "edges": "flat strip, thickness share 0.02 (measured)",
+    "ends": "ends meet the cup top",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "knit",
+    "in_colour_only": "dark"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "718 triangles for the pair, Scapulas/Chest_M"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#02",
+   "match": {
+    "mesh": "Body",
+    "triangles": 5075,
+    "centroid_cm": [
+     0,
+     135,
+     -9
+    ]
+   },
+   "name": "premium camisole: cropped bust shell with contrast-bound top edge",
+   "type": "camisole",
+   "also": [
+    "bandeau"
+   ],
+   "features": [
+    {
+     "type": "camisole",
+     "note": "cropped, shaped over the bust"
+    },
+    {
+     "type": "piping",
+     "note": "dark binding along the top edge, colour"
+    }
+   ],
+   "construction": {
+    "held_by": "over the bust, hangs from the straps #01 (measured)",
+    "edges": "thickness share 0.02 (measured): single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "shell with knit sculpting",
+    "in_normal_map": "fine knit rib, creases",
+    "in_colour_only": "binding"
+   },
+   "notes": "Dense mesh for smooth bust shape. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "5,075 triangles, 2,759 texels/m",
+    "26 mm off the standard body is the larger bust, not slack"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#03",
+   "match": {
+    "mesh": "Body",
+    "triangles": 1878,
+    "centroid_cm": [
+     0,
+     112,
+     -2
+    ]
+   },
+   "name": "folded elastic waistband of the shorts",
+   "type": "waistband",
+   "also": null,
+   "features": [
+    {
+     "type": "waistband",
+     "note": "folded band with real top and inside"
+    }
+   ],
+   "construction": {
+    "held_by": "round the hips, 6.5 mm off (measured)",
+    "edges": "folded, thickness share 0.21 (measured); inside visible",
+    "ends": null,
+    "closure": null,
+    "modelled": "band incl. inner face",
+    "in_normal_map": "knit",
+    "in_colour_only": null
+   },
+   "notes": "Waistband modelled as a turned band, so the top edge has thickness. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "1,878 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#04",
+   "match": {
+    "mesh": "Body",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     110,
+     -12
+    ]
+   },
+   "name": "drawstring ends running from the waistband into the knot, pair",
+   "type": "cord",
+   "also": [
+    "bow",
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "cord ends, square cut"
+    },
+    {
+     "type": "knot",
+     "note": "a real wrap: the knot body covers the loop roots"
+    }
+   ],
+   "construction": {
+    "held_by": "at the front waistband #03 (measured touches)",
+    "edges": "closed round cord with knit texture",
+    "ends": "tails end blunt",
+    "closure": "drawstring tie, decorative",
+    "modelled": "cord ends, square cut",
+    "in_normal_map": "knit",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles; whole bow #04-#08 = 1,376 triangles, 1.5-8 cm, 4,400-5,400 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cami-v2-drawstring-bow",
+    "what": "drawstring bow at the shorts' front waistband (#04-#08)",
+    "role": "cord ends, square cut"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#05",
+   "match": {
+    "mesh": "Body",
+    "triangles": 478,
+    "centroid_cm": [
+     0,
+     109,
+     -12
+    ]
+   },
+   "name": "knot of the drawstring bow with one hanging tail",
+   "type": "knot",
+   "also": [
+    "bow",
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knot wrap and a tail"
+    },
+    {
+     "type": "knot",
+     "note": "a real wrap: the knot body covers the loop roots"
+    }
+   ],
+   "construction": {
+    "held_by": "at the front waistband #03 (measured touches)",
+    "edges": "closed round cord with knit texture",
+    "ends": null,
+    "closure": "drawstring tie, decorative",
+    "modelled": "knot wrap and a tail",
+    "in_normal_map": "knit",
+    "in_colour_only": null
+   },
+   "notes": "Bow built as loops + knot + tails, separate pieces. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "478 triangles; whole bow #04-#08 = 1,376 triangles, 1.5-8 cm, 4,400-5,400 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cami-v2-drawstring-bow",
+    "what": "drawstring bow at the shorts' front waistband (#04-#08)",
+    "role": "knot wrap and a tail"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#06",
+   "match": {
+    "mesh": "Body",
+    "triangles": 338,
+    "centroid_cm": [
+     -1,
+     109,
+     -12
+    ]
+   },
+   "name": "left loop of the drawstring bow",
+   "type": "bow",
+   "also": [
+    "bow",
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "loop"
+    },
+    {
+     "type": "knot",
+     "note": "a real wrap: the knot body covers the loop roots"
+    }
+   ],
+   "construction": {
+    "held_by": "at the front waistband #03 (measured touches)",
+    "edges": "closed round cord with knit texture",
+    "ends": null,
+    "closure": "drawstring tie, decorative",
+    "modelled": "loop",
+    "in_normal_map": "knit",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles; whole bow #04-#08 = 1,376 triangles, 1.5-8 cm, 4,400-5,400 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cami-v2-drawstring-bow",
+    "what": "drawstring bow at the shorts' front waistband (#04-#08)",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#07",
+   "match": {
+    "mesh": "Body",
+    "triangles": 338,
+    "centroid_cm": [
+     1,
+     109,
+     -12
+    ]
+   },
+   "name": "right loop of the drawstring bow",
+   "type": "bow",
+   "also": [
+    "bow",
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "loop"
+    },
+    {
+     "type": "knot",
+     "note": "a real wrap: the knot body covers the loop roots"
+    }
+   ],
+   "construction": {
+    "held_by": "at the front waistband #03 (measured touches)",
+    "edges": "closed round cord with knit texture",
+    "ends": null,
+    "closure": "drawstring tie, decorative",
+    "modelled": "loop",
+    "in_normal_map": "knit",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles; whole bow #04-#08 = 1,376 triangles, 1.5-8 cm, 4,400-5,400 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cami-v2-drawstring-bow",
+    "what": "drawstring bow at the shorts' front waistband (#04-#08)",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#08",
+   "match": {
+    "mesh": "Body",
+    "triangles": 94,
+    "centroid_cm": [
+     0,
+     109,
+     -12
+    ]
+   },
+   "name": "second hanging tail of the drawstring bow",
+   "type": "cord",
+   "also": [
+    "bow",
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "tail"
+    },
+    {
+     "type": "knot",
+     "note": "a real wrap: the knot body covers the loop roots"
+    }
+   ],
+   "construction": {
+    "held_by": "at the front waistband #03 (measured touches)",
+    "edges": "closed round cord with knit texture",
+    "ends": "tails end blunt",
+    "closure": "drawstring tie, decorative",
+    "modelled": "tail",
+    "in_normal_map": "knit",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 1,
+   "technique": [
+    "94 triangles; whole bow #04-#08 = 1,376 triangles, 1.5-8 cm, 4,400-5,400 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cami-v2-drawstring-bow",
+    "what": "drawstring bow at the shorts' front waistband (#04-#08)",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#09",
+   "match": {
+    "mesh": "Body",
+    "triangles": 3533,
+    "centroid_cm": [
+     0,
+     101,
+     2
+    ]
+   },
+   "name": "dolphin-style shorts body",
+   "type": "shorts",
+   "also": null,
+   "features": [
+    {
+     "type": "shorts",
+     "note": "curved split side hems"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hips, 14 mm off (measured)",
+    "edges": "thickness share 0.16 (measured)",
+    "ends": null,
+    "closure": "pull-on, drawstring bow at front",
+    "modelled": "shorts shell",
+    "in_normal_map": "knit, creases",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "3,533 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Camisole_v2_Body_Queen_Squished_CMS#10",
+   "match": {
+    "mesh": "Body",
+    "triangles": 3488,
+    "centroid_cm": [
+     0,
+     98,
+     2
+    ]
+   },
+   "name": "modelled round piping round the shorts' curved side splits and leg openings, pair",
+   "type": "piping",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "round tube along the dolphin hem"
+    }
+   ],
+   "construction": {
+    "held_by": "along the hem of #09 (measured touch)",
+    "edges": "closed tube, thickness share 0.97 (measured)",
+    "ends": "runs up the side split to the waistband",
+    "closure": null,
+    "modelled": "tube binding",
+    "in_normal_map": "knit",
+    "in_colour_only": null
+   },
+   "notes": "Costly but real: the binding has thickness at the silhouette, unlike the colour-only binding of the first Dolphin set. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "3,488 triangles for the pair (~1,744 per leg)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

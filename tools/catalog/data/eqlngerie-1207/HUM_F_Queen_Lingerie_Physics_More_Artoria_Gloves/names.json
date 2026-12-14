@@ -1,0 +1,51 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Gloves#01",
+   "match": {
+    "mesh": "Gloves.Suit.L",
+    "triangles": 7942,
+    "centroid_cm": [
+     0,
+     120,
+     -2
+    ]
+   },
+   "name": "opera gloves above the elbow, pair, with beige bands at the wrist and the top rim",
+   "type": "glove",
+   "also": [
+    "cuff",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "glove",
+     "note": "full fingers modelled, to above the elbow"
+    },
+    {
+     "type": "piping",
+     "note": "beige band at the wrist and rolled top rim"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight; skinned to Wrist_R 327, Wrist_L 305, Shoulder_L_Twist_02 215, Shoulder_R_Twist_02 212 and the finger bones, max 4 influences (measured)",
+    "edges": "single sheet, thickness share 0.007 (measured); top rim rolled (from the pictures)",
+    "ends": null,
+    "closure": "pull-on",
+    "modelled": "separate fingers, top rim",
+    "in_normal_map": "knuckle and wrist creases, wrist band edge",
+    "in_colour_only": "navy and beige bands (Cloth_Primary 0.90, measured)"
+   },
+   "notes": "Mesh name Gloves.Suit.L but it holds both gloves.",
+   "reference_value": 2,
+   "technique": [
+    "7,942 triangles for the pair, z 1.09-1.42 m (T-pose span 144 cm)",
+    "off skin median 1.2 mm: skin tight",
+    "hides hands, wrists and lower arms (vertex mask slots)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

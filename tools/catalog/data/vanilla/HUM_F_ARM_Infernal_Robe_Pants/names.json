@@ -1,0 +1,222 @@
+{
+ "visual": "HUM_F_ARM_Infernal_Robe_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Pants_Mesh",
+    "triangles": 3546,
+    "centroid_cm": [
+     0,
+     65,
+     3
+    ]
+   },
+   "name": "skin-tight trousers",
+   "type": "trousers",
+   "also": [
+    "leggings",
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3546 triangles, 38.2 x 108.1 x 25.0 cm, off skin median 3.83 mm",
+    "bones Knee_L, Knee_R, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.023, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Pants_Mesh",
+    "triangles": 436,
+    "centroid_cm": [
+     0,
+     62,
+     2
+    ]
+   },
+   "name": "round tooled disc with crescent emblem, pair",
+   "type": "disc",
+   "also": [
+    "medallion",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "emblem",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "436 triangles, 33.4 x 8.2 x 8.1 cm, off skin median 19.28 mm",
+    "bones Hip_L, Hip_R; max 2 influences",
+    "thickness share 0.027, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Pants_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     62,
+     2
+    ]
+   },
+   "name": "thigh strap ring, upper, pair",
+   "type": "strap",
+   "also": [
+    "garter",
+    "thigh band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "380 triangles, 30.0 x 4.9 x 13.1 cm, off skin median 5.08 mm",
+    "bones Hip_L, Hip_R; max 3 influences",
+    "thickness share 0.75, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Pants_Mesh",
+    "triangles": 1056,
+    "centroid_cm": [
+     0,
+     58,
+     -2
+    ]
+   },
+   "name": "shaped thigh guard with crescent cut-out, pair",
+   "type": "plate",
+   "also": [
+    "thigh guard",
+    "cuisse"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1056 triangles, 35.6 x 22.7 x 11.2 cm, off skin median 12.18 mm",
+    "bones Knee_R, Knee_L, Hip_L; max 2 influences",
+    "thickness share 0.617, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Pants_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     57,
+     2
+    ]
+   },
+   "name": "thigh strap ring, lower, pair",
+   "type": "strap",
+   "also": [
+    "garter",
+    "thigh band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 29.3 x 4.9 x 13.1 cm, off skin median 8.44 mm",
+    "bones Hip_L, Hip_R, Knee_L; max 3 influences",
+    "thickness share 0.575, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Pants_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     0,
+     57,
+     -5
+    ]
+   },
+   "name": "crescent ornament on the thigh, pair",
+   "type": "ornament",
+   "also": [
+    "crescent",
+    "moon"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "508 triangles, 24.6 x 10.2 x 3.8 cm, off skin median 21.84 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.713, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

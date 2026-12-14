@@ -1,0 +1,895 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_B_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     154,
+     9
+    ]
+   },
+   "name": "rough bone plate, at the neck",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 3.4 x 6.9 x 2.3 cm, off skin median 14.13 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.296, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 1500,
+    "centroid_cm": [
+     0,
+     153,
+     1
+    ]
+   },
+   "name": "ragged bone collar",
+   "type": "collar",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1500 triangles, 31.2 x 10.3 x 19.1 cm, off skin median 8.48 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.48, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 916,
+    "centroid_cm": [
+     0,
+     152,
+     -3
+    ]
+   },
+   "name": "curved horn spur at the neck, pair",
+   "type": "spike",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "916 triangles, 19.8 x 9.3 x 15.5 cm, off skin median 18.32 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.03, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 1284,
+    "centroid_cm": [
+     0,
+     151,
+     9
+    ]
+   },
+   "name": "rough bone plate with antler points at the shoulder, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1284 triangles, 43.9 x 14.7 x 4.4 cm, off skin median 14.49 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.226, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     148,
+     12
+    ]
+   },
+   "name": "small triangle teeth down the spine, three",
+   "type": "fang",
+   "also": [
+    "tooth",
+    "spine"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 1.9 x 5.1 x 1.7 cm, off skin median 21.03 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.763, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     148,
+     12
+    ]
+   },
+   "name": "rough bone plate with a rune, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 16.3 x 3.6 x 1.6 cm, off skin median 14.45 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.427, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     17,
+     148,
+     -3
+    ]
+   },
+   "name": "rough bone plate at the shoulder, her right",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 7.6 x 6.5 x 3.9 cm, off skin median 17.01 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.01, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 2304,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "rough bone plate on the upper arm with spikes, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2304 triangles, 58.4 x 13.9 x 11.8 cm, off skin median 19.22 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.157, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 362,
+    "centroid_cm": [
+     -17,
+     147,
+     -3
+    ]
+   },
+   "name": "rough bone plate at the shoulder, her left",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "362 triangles, 8.4 x 6.4 x 3.8 cm, off skin median 16.68 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.12, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     144,
+     -11
+    ]
+   },
+   "name": "rough bone plate with a rune at the chest, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 17.8 x 4.5 x 5.0 cm, off skin median 14.56 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.565, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 1552,
+    "centroid_cm": [
+     0,
+     144,
+     4
+    ]
+   },
+   "name": "rough bone plate on the upper arm, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1552 triangles, 74.3 x 18.2 x 13.7 cm, off skin median 6.87 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R; max 4 influences",
+    "thickness share 0.536, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 476,
+    "centroid_cm": [
+     0,
+     143,
+     12
+    ]
+   },
+   "name": "rough bone plate at the back, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "476 triangles, 19.9 x 4.3 x 1.5 cm, off skin median 15.65 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.186, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     143,
+     12
+    ]
+   },
+   "name": "triangle tooth at the back",
+   "type": "fang",
+   "also": [
+    "tooth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.2 x 1.9 x 0.9 cm, off skin median 27.62 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.757, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 1632,
+    "centroid_cm": [
+     0,
+     141,
+     5
+    ]
+   },
+   "name": "rough bone plate with a rune on the arm, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1632 triangles, 78.8 x 12.1 x 8.2 cm, off skin median 22.33 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_L; max 4 influences",
+    "thickness share 0.156, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     140,
+     -15
+    ]
+   },
+   "name": "rough bone plate at the chest, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 22.5 x 4.9 x 5.3 cm, off skin median 13.07 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.311, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     140,
+     -14
+    ]
+   },
+   "name": "rough bone plate, narrow, at the chest",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 6.7 x 17.8 x 8.1 cm, off skin median 18.92 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.073, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     139,
+     12
+    ]
+   },
+   "name": "triangle tooth at the back, second",
+   "type": "fang",
+   "also": [
+    "tooth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.1 x 1.6 x 0.7 cm, off skin median 32.13 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.622, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     139,
+     11
+    ]
+   },
+   "name": "rough bone plate at the back, second, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 24.2 x 5.5 x 1.6 cm, off skin median 12.74 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.311, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 4442,
+    "centroid_cm": [
+     6,
+     137,
+     3
+    ]
+   },
+   "name": "long-sleeved wrinkled shirt, three pieces",
+   "type": "shirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4442 triangles, 51.0 x 36.5 x 28.4 cm, off skin median 6.61 mm",
+    "bones Chest_M, Spine2_M, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.544, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 692,
+    "centroid_cm": [
+     -27,
+     137,
+     5
+    ]
+   },
+   "name": "wrapped arm band, her left",
+   "type": "wrap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "692 triangles, 14.1 x 13.3 x 10.2 cm, off skin median 3.33 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01, Shoulder_L; max 4 influences",
+    "thickness share 0.594, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 230,
+    "centroid_cm": [
+     -12,
+     136,
+     -13
+    ]
+   },
+   "name": "rough bone plate at the chest, her left",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "230 triangles, 3.6 x 6.1 x 4.8 cm, off skin median 14.31 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.547, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 230,
+    "centroid_cm": [
+     12,
+     136,
+     -13
+    ]
+   },
+   "name": "rough bone plate at the chest, her right",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "230 triangles, 3.5 x 6.3 x 5.1 cm, off skin median 14.32 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.333, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 1416,
+    "centroid_cm": [
+     0,
+     135,
+     2
+    ]
+   },
+   "name": "rough bone plates at the back, three, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1416 triangles, 30.4 x 9.4 x 16.9 cm, off skin median 13.78 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.199, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     0,
+     132,
+     -15
+    ]
+   },
+   "name": "rough bone plate, long, at the chest, pair",
+   "type": "bone",
+   "also": [
+    "plate",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pitting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles, 14.3 x 8.6 x 4.1 cm, off skin median 9.25 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.244, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 214,
+    "centroid_cm": [
+     1,
+     131,
+     7
+    ]
+   },
+   "name": "small bone pieces at the back, two",
+   "type": "bone",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "214 triangles, 3.9 x 1.2 x 1.9 cm, off skin median 10.26 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.775, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

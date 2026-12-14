@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_ARM_Scalemail_A_2_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Scalemail_A_2_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_2_Shoulderpads_Mesh",
+    "triangles": 992,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "992 triangles, 43.8 x 11.1 x 25.6 cm, off skin median 42.8 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.294, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_A_2_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_A_2_Shoulderpads_Mesh",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     151,
+     3
+    ]
+   },
+   "name": "under-pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "836 triangles, 42.9 x 15.2 x 27.2 cm, off skin median 33.64 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.379, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,897 @@
+{
+ "visual": "HUM_F_ARM_Maid_Dress",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Maid_Dress#01",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 2230,
+    "centroid_cm": [
+     0,
+     143,
+     5
+    ]
+   },
+   "name": "gathered leather puff sleeves with a frilled heading and a buckled band cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "cuff",
+    "buckle",
+    "ruffle",
+    "puff sleeve"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "gathered puff, folds modelled"
+    },
+    {
+     "type": "ruffle",
+     "note": "short frill along the top heading"
+    },
+    {
+     "type": "cuff",
+     "note": "raised band round the arm with a keeper"
+    },
+    {
+     "type": "buckle",
+     "note": "small square buckle on the cuff band, relief and gold colour"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the upper arm, skinned to the shoulder twist bones (measured); held from the bodice by the shoulder straps #02/#04 (from the pictures)",
+    "edges": "open sheet, thickness share 0.18 (measured); cuff band is a raised closed strip, the frill a single sheet",
+    "ends": null,
+    "closure": "none; a real one would pull on over the hand",
+    "modelled": "puff volume and gathers, top frill, cuff band and keeper",
+    "in_normal_map": "small creases, cuff buckle relief, leather grain",
+    "in_colour_only": "buckle gold only in the colour map; puff leather dye 0.37, cloth secondary 0.63 (measured)"
+   },
+   "technique": [
+    "2,230 triangles for the pair, 57 x 16 x 15 cm overall",
+    "skinned to Shoulder_*_Twist_01 (531 each) and _02 (70), max 3 influences",
+    "gathers as geometry, buckle only in the normal and colour maps at 2,836 texels/m"
+   ],
+   "notes": "Gathers are real folds, so the puff holds its silhouette. The sleeve has no seam to the strapless bodice; only the thin straps connect them.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#02",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 247,
+    "centroid_cm": [
+     -6,
+     143,
+     -9
+    ]
+   },
+   "name": "shoulder strap, her left, from the bodice top to the sleeve, rivet at one end and a metal end clip at the other",
+   "type": "strap",
+   "also": [
+    "stud",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "padded leather strap, edge lines in the normal map"
+    },
+    {
+     "type": "stud",
+     "note": "round rivet near the bodice end"
+    },
+    {
+     "type": "clasp",
+     "note": "pronged metal end clip at the sleeve end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the bodice top edge (touches #06) to the puff sleeve (from the left panel)",
+    "edges": "open sheet, thickness share 0.09 (measured); reads as a rounded strip",
+    "ends": "bodice end: rivet and a small tip tucked behind the bodice; sleeve end: metal clip",
+    "closure": "clip at the sleeve end would unfasten (from the pictures)",
+    "modelled": "strap, end clip, rivet",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": "clip gold by colour (metal share 0.22, measured)"
+   },
+   "technique": [
+    "247 triangles, 14 x 6 x 6 cm, Chest_M only, max 3 influences",
+    "not separable: UV split from the bodice"
+   ],
+   "notes": "A real strap with real ends: a rivet at the anchor and hardware at the free end. Pair of #04.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#03",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 178,
+    "centroid_cm": [
+     0,
+     142,
+     -7
+    ]
+   },
+   "name": "thin leather shoulder cord with a metal tip, pair",
+   "type": "cord",
+   "also": [
+    "strap",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "round thong running over the shoulder"
+    },
+    {
+     "type": "ring",
+     "note": "small loop near the lower end"
+    }
+   ],
+   "construction": {
+    "held_by": "over the shoulder from the back panel side to the front straps (touches #02, #04, #05)",
+    "edges": "thin tube, open sheet, thickness share 0.26 (measured)",
+    "ends": "lower end: a loop and a gold metal tip (aglet) hanging free; upper end meets the front strap",
+    "closure": null,
+    "modelled": "cord, loop, tip",
+    "in_normal_map": null,
+    "in_colour_only": "tip gold by colour (metal share 0.15, measured)"
+   },
+   "technique": [
+    "178 triangles for the pair, 26 x 6 x 6 cm, Chest_M only"
+   ],
+   "notes": "Not a split of the strap as the first pass said: a separate thin cord with a finished metal tip.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#04",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 177,
+    "centroid_cm": [
+     9,
+     142,
+     -9
+    ]
+   },
+   "name": "shoulder strap, her right, from the bodice top toward the sleeve, rivet at the bodice end",
+   "type": "strap",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "padded leather strap"
+    },
+    {
+     "type": "stud",
+     "note": "rivet near the bodice end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the bodice top edge (touches #06) toward the sleeve (from the pictures)",
+    "edges": "open sheet, thickness share 0.07 (measured)",
+    "ends": "bodice end: rivet and a small metal tip; far end cut square with no hardware",
+    "closure": null,
+    "modelled": "strap and rivet",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": null
+   },
+   "technique": [
+    "177 triangles, 12 x 6 x 6 cm, Chest_M only, max 3 influences"
+   ],
+   "notes": "Mirror of #02 but without the end clip; the square-cut far end is unfinished.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#05",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 172,
+    "centroid_cm": [
+     0,
+     137,
+     -1
+    ]
+   },
+   "name": "underarm side strap with a metal hook-shaped end and a rivet, pair",
+   "type": "strap",
+   "also": [
+    "hook",
+    "stud",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "leather strap under the arm"
+    },
+    {
+     "type": "hook",
+     "note": "bent metal end piece toward the back"
+    },
+    {
+     "type": "stud",
+     "note": "rivet near the front end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the bodice side to the back straps (touches #06, #09, #10, #11)",
+    "edges": "open sheet, thickness share 0.03 (measured)",
+    "ends": "front end rivet; back end a bent metal hook piece",
+    "closure": "hook end would catch the back strap (from the pictures)",
+    "modelled": "strap, hook, rivet",
+    "in_normal_map": null,
+    "in_colour_only": "hook gold by colour"
+   },
+   "technique": [
+    "172 triangles for the pair, 27 x 5 x 10 cm, Chest_M only"
+   ],
+   "notes": "Shows a strap end finished as metal hardware rather than a cut edge.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#06",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 2556,
+    "centroid_cm": [
+     0,
+     134,
+     -12
+    ]
+   },
+   "name": "strapless leather corset bodice, front, with a centre-front zip and a buckled under-bust belt",
+   "type": "bodice",
+   "also": [
+    "corset",
+    "zip",
+    "belt",
+    "buckle",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "princess-seamed front shell"
+    },
+    {
+     "type": "zip",
+     "note": "centre-front zip with a ring pull at the top, relief only"
+    },
+    {
+     "type": "belt",
+     "note": "narrow under-bust belt, relief only"
+    },
+    {
+     "type": "buckle",
+     "note": "rectangular buckle and keeper on the belt, relief only"
+    },
+    {
+     "type": "seam",
+     "note": "panel seams and top-stitching"
+    },
+    {
+     "type": "ring",
+     "note": "small rings at the side top corners where straps meet"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight round the ribcage (off skin median 10 mm, measured); strapless, the straps #02-#05 run from it",
+    "edges": "open sheet, thickness share 0.02 (measured): no turned top edge, the top edge is a single sheet",
+    "ends": null,
+    "closure": "centre-front zip (relief only)",
+    "modelled": "bodice shell, bust shaping",
+    "in_normal_map": "zip teeth and ring pull, under-bust belt, buckle, keeper, panel seams",
+    "in_colour_only": "zip and buckle gold only in the colour map (metal share 0.015, measured)"
+   },
+   "technique": [
+    "2,556 triangles, 26 x 24 x 17 cm, skinned Chest_M/Spine2/Spine1, max 4 influences",
+    "zip, belt and buckle are only normal map + colour at 1,979 texels/m: flat in silhouette",
+    "not separable: shares UVs with the straps and back panel"
+   ],
+   "notes": "Belt, buckle and zip cost no triangles; they go flat at the silhouette edge. The first pass's raised belt band is not modelled.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#07",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 118,
+    "centroid_cm": [
+     1,
+     133,
+     8
+    ]
+   },
+   "name": "D-ring with a strap bar, centre-back fastening",
+   "type": "d-ring",
+   "also": [
+    "clasp",
+    "closure",
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the end of back strap #10 (her right, measured touch); linked to the other strap by the toggle bar #08",
+    "edges": "closed metal shape (thickness share 0.28, measured)",
+    "ends": null,
+    "closure": "D-rings joined by a toggle bar at centre back (from the pictures)",
+    "modelled": "D-ring and bar",
+    "in_normal_map": null,
+    "in_colour_only": "metal dye only"
+   },
+   "technique": [
+    "118 triangles, 1.9 x 2.0 x 0.7 cm, Chest_M only, max 2 influences"
+   ],
+   "notes": "Small, readable hardware: with #08-#10 it makes a back fastening that could open.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#08",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 110,
+    "centroid_cm": [
+     0,
+     133,
+     8
+    ]
+   },
+   "name": "double-ended toggle bar between the two back D-rings",
+   "type": "link",
+   "also": [
+    "clasp",
+    "closure"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "between the D-rings #07 and #09 (measured touches)",
+    "edges": "faceted solid, thickness share 0.44 (measured)",
+    "ends": "ball tips at both ends",
+    "closure": "joins the two D-rings",
+    "modelled": "bar and ball tips",
+    "in_normal_map": null,
+    "in_colour_only": "metal dye only"
+   },
+   "technique": [
+    "110 triangles, 0.5 x 2.0 x 0.6 cm"
+   ],
+   "notes": "Fragment of the back closure; look at it with #07 and #09.",
+   "reference_value": 1,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#09",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 207,
+    "centroid_cm": [
+     -4,
+     133,
+     8
+    ]
+   },
+   "name": "back strap, her left, ending in a D-ring at centre back",
+   "type": "strap",
+   "also": [
+    "d-ring",
+    "closure",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "padded leather strap"
+    },
+    {
+     "type": "d-ring",
+     "note": "D-ring on a metal strap-end"
+    },
+    {
+     "type": "stud",
+     "note": "rivet at the side end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the side (underarm strap #05) to centre back",
+    "edges": "open sheet, thickness share 0.20 (measured)",
+    "ends": "centre end: metal strap-end and D-ring; side end: rivet",
+    "closure": "D-ring takes the toggle bar #08 (from the pictures)",
+    "modelled": "strap, D-ring, strap-end",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": null
+   },
+   "technique": [
+    "207 triangles, 12 x 2 x 5 cm, Chest_M only, max 2 influences"
+   ],
+   "notes": "With #07, #08, #10: a back fastening a maker could actually sew.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#10",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 89,
+    "centroid_cm": [
+     8,
+     133,
+     7
+    ]
+   },
+   "name": "back strap, her right, rivet at the side end, running to the centre-back D-ring",
+   "type": "strap",
+   "also": [
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "padded leather strap"
+    },
+    {
+     "type": "stud",
+     "note": "rivet at the side end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the side (underarm strap #05) to the D-ring #07",
+    "edges": "open sheet, thickness share 0.12 (measured)",
+    "ends": "centre end runs into the D-ring #07; side end has a rivet",
+    "closure": "via the D-ring #07 and toggle bar #08",
+    "modelled": "strap",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": null
+   },
+   "technique": [
+    "89 triangles, 11 x 2 x 4 cm"
+   ],
+   "notes": "The first pass called its end a hook; it ends at the separate D-ring #07.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#11",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 464,
+    "centroid_cm": [
+     0,
+     129,
+     3
+    ]
+   },
+   "name": "low-cut back panel of the bodice with a centre-back seam and side strap hardware",
+   "type": "bodice",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "low scooped back"
+    },
+    {
+     "type": "seam",
+     "note": "centre-back seam"
+    },
+    {
+     "type": "clasp",
+     "note": "small metal clips at the top of the side edges where the straps join"
+    }
+   ],
+   "construction": {
+    "held_by": "continues the front bodice round the back; skin tight (off skin 7 mm, measured)",
+    "edges": "open sheet, thickness share 0.06 (measured); top edge has a raised rolled lip",
+    "ends": "two thin uprights at the side edges carry the strap clips",
+    "closure": null,
+    "modelled": "back panel, rolled top edge, side clips",
+    "in_normal_map": "centre-back seam",
+    "in_colour_only": "clips gold by colour"
+   },
+   "technique": [
+    "464 triangles, 26 x 15 x 10 cm, Chest_M/Spine2, max 4 influences"
+   ],
+   "notes": "The rolled lip on the top edge gives the back a finished edge the front does not have.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#12",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 218,
+    "centroid_cm": [
+     -12,
+     128,
+     -2
+    ]
+   },
+   "name": "tapered metal drop with a ribbed cap, hanging at the bodice side, her left",
+   "type": "pendant",
+   "also": [
+    "charm"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "hangs_from the bodice #06 (measured); no ring or cord to it is visible",
+    "edges": "closed solid (thickness share 0.80, open_sheet false, measured)",
+    "ends": "pointed tip at the bottom",
+    "closure": null,
+    "modelled": "whole drop with cap",
+    "in_normal_map": null,
+    "in_colour_only": "metal dye only"
+   },
+   "technique": [
+    "218 triangles, 0.8 x 4.9 x 0.9 cm, Spine2/Chest_M"
+   ],
+   "notes": "Attachment not shown; avoid copying a hanging ornament with nothing to hang from.",
+   "reference_value": 1,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#13",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     121,
+     6
+    ]
+   },
+   "name": "gold slide buckle with a quilted leather insert, centre back of the waist belt",
+   "type": "buckle",
+   "also": [
+    "belt",
+    "quilting",
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "rectangular metal frame, modelled"
+    },
+    {
+     "type": "quilting",
+     "note": "diamond quilting with flower studs on the insert, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the waist belt #14 at centre back (measured touch); the bow #16 sits below it",
+    "edges": "frame closed, insert flat; thickness share 0.61 (measured)",
+    "ends": null,
+    "closure": "belt would open here (from the pictures)",
+    "modelled": "frame and insert plate",
+    "in_normal_map": "quilting and flower studs",
+    "in_colour_only": "frame gold, insert leather (metal 0.30, leather 0.70, measured)"
+   },
+   "technique": [
+    "112 triangles, 5.6 x 2.5 x 1.0 cm",
+    "quilting only in the normal map at 4,336 texels/m, about twice the bodice density"
+   ],
+   "notes": "A small detail given more texture density so the quilting reads.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#14",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 427,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "leather waist belt, sides and back, with belt keepers",
+   "type": "belt",
+   "also": [
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "flat band"
+    },
+    {
+     "type": "strap",
+     "note": "keeper loops near each end"
+    }
+   ],
+   "construction": {
+    "held_by": "round the waist over the bodice hem (touches #06, #11, #13, #15, #20)",
+    "edges": "open sheet, thickness share 0.07 (measured); keepers raised",
+    "ends": "front ends meet the front band #15; one end shows two loose strips",
+    "closure": "at the back buckle #13",
+    "modelled": "band, keepers",
+    "in_normal_map": "leather grain",
+    "in_colour_only": null
+   },
+   "technique": [
+    "427 triangles, 26 x 6 x 17 cm, Spine1/Spine2, max 4 influences"
+   ],
+   "notes": "Ordinary belt; the keepers are modelled.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#15",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 134,
+    "centroid_cm": [
+     0,
+     118,
+     -11
+    ]
+   },
+   "name": "front waistband strip between the belt ends",
+   "type": "waistband",
+   "also": [
+    "belt"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "at the front waist, apron hangs from it (touches #14, #20)",
+    "edges": "open sheet, thickness share 0.07 (measured); ends rolled",
+    "ends": "ends meet the belt #14",
+    "closure": null,
+    "modelled": "the band",
+    "in_normal_map": "fabric grain",
+    "in_colour_only": null
+   },
+   "technique": [
+    "134 triangles, 19 x 4 x 4 cm"
+   ],
+   "notes": "Front section of the belt; the apron top tucks under it.",
+   "reference_value": 1,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#16",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 590,
+    "centroid_cm": [
+     0,
+     115,
+     10
+    ]
+   },
+   "name": "large sash bow at centre back of the waist, two loops, wrapped knot, two long tails",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "two loops and a wrapped knot"
+    },
+    {
+     "type": "ribbon",
+     "note": "two long tails, ends cut at an angle"
+    },
+    {
+     "type": "knot",
+     "note": "knot shown as a wrap over the join; nothing is tied"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the belt below the back buckle; skinned Spine1_M/Root_M (measured), touches nothing",
+    "edges": "open sheet, thickness share 0.09 (measured); loops have turned edges",
+    "ends": "two tails hang to mid-buttock, cut at an angle",
+    "closure": "none; decorative tie",
+    "modelled": "loops, knot wrap, tails",
+    "in_normal_map": "soft creases, fabric grain",
+    "in_colour_only": "cloth primary dye only"
+   },
+   "technique": [
+    "bow = two loops + knot wrap + two tails, 590 triangles, 19 x 21 x 16 cm",
+    "tails skinned to Root_M with Spine1_M, max 4 influences; hangs 31 mm off the body (median, measured)"
+   ],
+   "notes": "Good model for a sash bow. Not joined to the belt in the mesh; it floats just behind it.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#17",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 512,
+    "centroid_cm": [
+     10,
+     113,
+     -12
+    ]
+   },
+   "name": "side bow on the belt, her right front, with tails and a ring for a charm",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "two loops and a wrapped knot"
+    },
+    {
+     "type": "ribbon",
+     "note": "two tails with angled ends"
+    },
+    {
+     "type": "knot",
+     "note": "knot shown as a wrap over the join; nothing is tied"
+    }
+   ],
+   "construction": {
+    "held_by": "on the belt at her right front hip; skinned Spine1_M/Root_M (measured)",
+    "edges": "open sheet, thickness share 0.16 (measured)",
+    "ends": "two tails hang free, angled ends",
+    "closure": "none; decorative",
+    "modelled": "loops, knot, tails",
+    "in_normal_map": "fabric grain",
+    "in_colour_only": "cloth primary dye only"
+   },
+   "technique": [
+    "512 triangles, 12 x 16 x 13 cm, max 4 influences"
+   ],
+   "notes": "Smaller twin of #16; the charm hangs from its knot through #18.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#18",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 146,
+    "centroid_cm": [
+     11,
+     113,
+     -12
+    ]
+   },
+   "name": "U-shaped metal ring with a short ring-chain, hung through the side knot",
+   "type": "ring",
+   "also": [
+    "chain",
+    "link"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "open U ring through the bow knot, modelled"
+    },
+    {
+     "type": "chain",
+     "note": "four small rings on a flat alpha card"
+    },
+    {
+     "type": "knot",
+     "note": "knot shown as a wrap over the join; nothing is tied"
+    }
+   ],
+   "construction": {
+    "held_by": "through the knot of the side bow #17 (measured touch)",
+    "edges": "U ring solid (thickness share 0.94, measured); the card is a flat sheet",
+    "ends": "chain ends at the heart #19",
+    "closure": null,
+    "modelled": "U ring and its clip",
+    "in_normal_map": "relief of the small rings",
+    "in_colour_only": "card cut away by the alpha so only gold rings show (not eyelets in a tab)"
+   },
+   "technique": [
+    "146 triangles, 1.8 x 4.0 x 4.3 cm",
+    "ring-chain on an alpha card at 7,856 texels/m, same trick as the choker"
+   ],
+   "notes": "The first pass called the rings eyelets in a tab; the textured panel shows separate rings on a cut-out card.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#19",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 162,
+    "centroid_cm": [
+     10,
+     110,
+     -15
+    ]
+   },
+   "name": "metal heart charm at the end of the hip ring-chain",
+   "type": "charm",
+   "also": [
+    "pendant",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "puffed heart"
+    },
+    {
+     "type": "chain",
+     "note": "last small rings on the alpha card"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the ring-chain #18 (measured touch)",
+    "edges": "heart closed; card flat; thickness share 0.11 (measured)",
+    "ends": "hangs free at the hip",
+    "closure": null,
+    "modelled": "heart",
+    "in_normal_map": "ring relief on the card",
+    "in_colour_only": "card cut away by the alpha"
+   },
+   "technique": [
+    "162 triangles, 2.4 x 4.0 x 3.3 cm, Root_M, max 3 influences, 58 mm off the body (median)"
+   ],
+   "notes": "Repeats the choker heart; hung through real rings, not stuck to the cloth.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Dress#20",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Body",
+    "triangles": 1457,
+    "centroid_cm": [
+     -1,
+     105,
+     -12
+    ]
+   },
+   "name": "rounded leather half apron with a ruffled edge and two vertical ruffle rows",
+   "type": "apron",
+   "also": [
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "apron",
+     "note": "rounded half apron wrapping the front and sides"
+    },
+    {
+     "type": "ruffle",
+     "note": "frill round the outer edge"
+    },
+    {
+     "type": "ruffle",
+     "note": "two vertical gathered rows left of centre"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the front waistband #15 and belt #14 (measured touches)",
+    "edges": "open sheet, thickness share 0.002 (measured): one sheet, no turned edge or lining",
+    "ends": null,
+    "closure": "would tie at the back under the bow (from the pictures; no tie modelled)",
+    "modelled": "apron body, edge ruffle, ruffle rows",
+    "in_normal_map": "creases",
+    "in_colour_only": "leather dye only"
+   },
+   "technique": [
+    "1,457 triangles, 38 x 32 x 25 cm",
+    "skinned Root_M/Spine1 and both Hip_Twist_01, max 4 influences; hangs 47 mm off the body (median)"
+   ],
+   "notes": "Ruffles as real folds read well in silhouette; the sheet has no thickness, which shows at the hem from below.",
+   "reference_value": 3,
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

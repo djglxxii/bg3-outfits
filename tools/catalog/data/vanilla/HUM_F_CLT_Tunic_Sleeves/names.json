@@ -1,0 +1,78 @@
+{
+ "visual": "HUM_F_CLT_Tunic_Sleeves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Tunic_Sleeves#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_Sleeves_Mesh",
+    "triangles": 1362,
+    "centroid_cm": [
+     0,
+     141,
+     4
+    ]
+   },
+   "name": "leather upper sleeve with frayed top edge and stitched seams, pair",
+   "type": "sleeve",
+   "also": [
+    "leather",
+    "seam"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet (0.57)",
+    "ends": "top edge frayed, under the tunic",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching, leather grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1362 triangles, 64.9 x 20.3 x 14.3 cm, off skin median 5.12 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.57, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_Sleeves#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_Sleeves_Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     128,
+     2
+    ]
+   },
+   "name": "fitted leather forearm sleeve with a stitched seam, pair",
+   "type": "sleeve",
+   "also": [
+    "bracer",
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "single sheet (0.10)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "752 triangles, 118.4 x 23.1 x 14.3 cm, off skin median 3.88 mm",
+    "bones Elbow_Twist_L, Elbow_Twist_R, Elbow_L; max 4 influences",
+    "thickness share 0.101, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

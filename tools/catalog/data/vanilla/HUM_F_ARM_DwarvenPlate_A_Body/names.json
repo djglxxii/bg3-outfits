@@ -1,0 +1,883 @@
+{
+ "visual": "HUM_F_ARM_DwarvenPlate_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1400,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "long strap over the shoulder, three, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1400 triangles, 20.8 x 5.0 x 15.2 cm, off skin median 9.7 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.614, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     150,
+     -8
+    ]
+   },
+   "name": "riveted chest plate with pointed hem, pair",
+   "type": "plate",
+   "also": [
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1004 triangles, 20.9 x 7.4 x 5.7 cm, off skin median 29.79 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.447, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 9511,
+    "centroid_cm": [
+     0,
+     139,
+     -2
+    ]
+   },
+   "name": "long-sleeved coat with high collar",
+   "type": "coat",
+   "also": [
+    "gambeson"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and arms, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "9511 triangles, 120.0 x 43.3 x 29.5 cm, off skin median 11.13 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.228, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1096,
+    "centroid_cm": [
+     34,
+     133,
+     6
+    ]
+   },
+   "name": "lamed upper arm guard with clips, her right",
+   "type": "rerebrace",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1096 triangles, 15.0 x 15.9 x 13.4 cm, off skin median 21.67 mm",
+    "bones Shoulder_R; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.474, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1096,
+    "centroid_cm": [
+     -34,
+     133,
+     6
+    ]
+   },
+   "name": "lamed upper arm guard with clips, her left",
+   "type": "rerebrace",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1096 triangles, 15.5 x 16.3 x 13.5 cm, off skin median 21.33 mm",
+    "bones Shoulder_L; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.462, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1888,
+    "centroid_cm": [
+     0,
+     128,
+     0
+    ]
+   },
+   "name": "riveted strap fittings, six, pair",
+   "type": "fitting",
+   "also": [
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1888 triangles, 28.6 x 16.0 x 13.4 cm, off skin median 15.48 mm",
+    "bones Spine2_M, Chest_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.542, open sheet, mirrored pair, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     124,
+     0
+    ]
+   },
+   "name": "strap tabs, four, pair",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 33.3 x 19.5 x 15.3 cm, off skin median 20.48 mm",
+    "bones Spine1_M, Spine2_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.667, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 2600,
+    "centroid_cm": [
+     0,
+     123,
+     1
+    ]
+   },
+   "name": "buckled straps hanging from the waist, four, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2600 triangles, 35.0 x 25.9 x 17.0 cm, off skin median 18.99 mm",
+    "bones Spine1_M, Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.633, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 894,
+    "centroid_cm": [
+     0,
+     118,
+     10
+    ]
+   },
+   "name": "buckled strap with keeper, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "894 triangles, 14.1 x 11.3 x 5.3 cm, off skin median 48.24 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.715, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1182,
+    "centroid_cm": [
+     0,
+     117,
+     -11
+    ]
+   },
+   "name": "buckled strap with tab top, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1182 triangles, 27.5 x 12.8 x 2.4 cm, off skin median 22.01 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.679, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1182,
+    "centroid_cm": [
+     0,
+     116,
+     -14
+    ]
+   },
+   "name": "buckled strap with tab top, second, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1182 triangles, 15.5 x 12.9 x 2.3 cm, off skin median 26.35 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.788, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     115,
+     11
+    ]
+   },
+   "name": "padded waist plate with studs, pair",
+   "type": "plate",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 15.2 x 2.9 x 1.7 cm, off skin median 47.64 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.573, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     115,
+     8
+    ]
+   },
+   "name": "padded waist plate, second, pair",
+   "type": "plate",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 28.9 x 2.9 x 2.4 cm, off skin median 43.0 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.534, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1862,
+    "centroid_cm": [
+     0,
+     114,
+     -2
+    ]
+   },
+   "name": "plain apron front",
+   "type": "tabard",
+   "also": [
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1862 triangles, 35.3 x 64.8 x 28.0 cm, off skin median 30.03 mm",
+    "bones Spine2_M, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.443, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     114,
+     -5
+    ]
+   },
+   "name": "padded waist plate, third, pair",
+   "type": "plate",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 33.5 x 3.0 x 3.1 cm, off skin median 22.54 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.641, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     113,
+     -10
+    ]
+   },
+   "name": "padded waist plate, fourth, pair",
+   "type": "plate",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 26.2 x 3.2 x 2.1 cm, off skin median 21.47 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.534, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     112,
+     -13
+    ]
+   },
+   "name": "padded waist plate, fifth, pair",
+   "type": "plate",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 15.5 x 3.1 x 1.5 cm, off skin median 28.72 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.631, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     0,
+     97,
+     -9
+    ]
+   },
+   "name": "thin pointed splint rib, group, pair",
+   "type": "rib",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "664 triangles, 35.8 x 36.7 x 2.1 cm, off skin median 25.29 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.481, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1660,
+    "centroid_cm": [
+     -2,
+     96,
+     10
+    ]
+   },
+   "name": "band of splint lames, her left",
+   "type": "skirt",
+   "also": [
+    "splint",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1660 triangles, 39.6 x 53.9 x 13.2 cm, off skin median 36.43 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.714, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     89,
+     15
+    ]
+   },
+   "name": "thin splint ribs, six, pair",
+   "type": "rib",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1920 triangles, 20.4 x 54.1 x 5.2 cm, off skin median 51.72 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.478, open sheet, mirrored pair, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 2584,
+    "centroid_cm": [
+     2,
+     88,
+     2
+    ]
+   },
+   "name": "thin splint ribs, seven, pair",
+   "type": "rib",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2584 triangles, 44.7 x 56.5 x 23.5 cm, off skin median 43.83 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.523, open sheet, mirrored pair, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     87,
+     -13
+    ]
+   },
+   "name": "thin splint ribs, three, pair",
+   "type": "rib",
+   "also": [
+    "splint"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "960 triangles, 26.9 x 54.5 x 2.5 cm, off skin median 45.84 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.504, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1050,
+    "centroid_cm": [
+     0,
+     86,
+     10
+    ]
+   },
+   "name": "band of splint lames at the front",
+   "type": "skirt",
+   "also": [
+    "splint",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1050 triangles, 42.1 x 20.1 x 13.4 cm, off skin median 39.51 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.767, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 3436,
+    "centroid_cm": [
+     0,
+     85,
+     -8
+    ]
+   },
+   "name": "long splint lame panels, three, pair",
+   "type": "skirt",
+   "also": [
+    "splint",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3436 triangles, 47.1 x 56.8 x 16.1 cm, off skin median 50.14 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.738, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Body_Mesh",
+    "triangles": 1080,
+    "centroid_cm": [
+     0,
+     69,
+     10
+    ]
+   },
+   "name": "band of splint lames at the back",
+   "type": "skirt",
+   "also": [
+    "splint",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1080 triangles, 43.9 x 19.2 x 13.4 cm, off skin median 74.35 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.766, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

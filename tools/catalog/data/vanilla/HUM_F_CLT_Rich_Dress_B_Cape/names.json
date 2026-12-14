@@ -1,0 +1,852 @@
+{
+ "visual": "HUM_F_CLT_Rich_Dress_B_Cape",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     159,
+     1
+    ]
+   },
+   "name": "faceted rectangular gems, four, pair",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "facet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 39.9 x 3.7 x 5.1 cm, off skin median 72.58 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.739, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     0,
+     159,
+     1
+    ]
+   },
+   "name": "embroidered oval medallion, plain back, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "744 triangles, 32.0 x 1.3 x 3.4 cm, off skin median 65.98 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.351, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     159,
+     1
+    ]
+   },
+   "name": "faceted oval gems, four, pair",
+   "type": "gem",
+   "also": [
+    "jewel",
+    "facet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "768 triangles, 39.4 x 4.3 x 5.2 cm, off skin median 72.9 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.215, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     159,
+     3
+    ]
+   },
+   "name": "embroidered oval medallion, round, back side, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 31.1 x 0.4 x 4.2 cm, off skin median 60.25 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     158,
+     -1
+    ]
+   },
+   "name": "embroidered oval medallion, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 33.4 x 2.7 x 3.3 cm, off skin median 66.98 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.414, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     158,
+     5
+    ]
+   },
+   "name": "embroidered oval medallion, round, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 29.3 x 1.9 x 3.9 cm, off skin median 47.47 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     157,
+     7
+    ]
+   },
+   "name": "embroidered oval medallion with drop, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 24.0 x 2.1 x 5.6 cm, off skin median 35.07 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     0,
+     157,
+     2
+    ]
+   },
+   "name": "embroidered oval medallion, round, with gem, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1008 triangles, 41.6 x 2.9 x 4.6 cm, off skin median 62.13 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.529, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1276,
+    "centroid_cm": [
+     0,
+     157,
+     0
+    ]
+   },
+   "name": "embroidered oval medallions, three, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1276 triangles, 40.8 x 6.6 x 10.4 cm, off skin median 62.98 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.38, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1736,
+    "centroid_cm": [
+     0,
+     156,
+     3
+    ]
+   },
+   "name": "embroidered oval medallions, back sides, three, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1736 triangles, 29.2 x 5.7 x 16.0 cm, off skin median 40.53 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     156,
+     -2
+    ]
+   },
+   "name": "embroidered oval medallion, second, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 36.6 x 3.4 x 3.5 cm, off skin median 55.12 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     156,
+     7
+    ]
+   },
+   "name": "embroidered oval medallion, round, second, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 35.8 x 3.7 x 4.3 cm, off skin median 44.52 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     154,
+     5
+    ]
+   },
+   "name": "embroidered oval medallions, round, three, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "720 triangles, 45.3 x 4.5 x 8.7 cm, off skin median 45.5 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1276,
+    "centroid_cm": [
+     0,
+     154,
+     3
+    ]
+   },
+   "name": "embroidered oval medallions on the arm, three, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1276 triangles, 50.0 x 8.2 x 9.2 cm, off skin median 49.77 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.223, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     153,
+     -1
+    ]
+   },
+   "name": "embroidered oval medallion, third, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 45.2 x 4.0 x 3.6 cm, off skin median 47.32 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     153,
+     -4
+    ]
+   },
+   "name": "embroidered oval medallion, pointed, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 35.4 x 6.7 x 4.3 cm, off skin median 44.37 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 592,
+    "centroid_cm": [
+     0,
+     153,
+     10
+    ]
+   },
+   "name": "embroidered oval medallion with drops, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "592 triangles, 34.9 x 3.8 x 6.3 cm, off skin median 38.58 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1476,
+    "centroid_cm": [
+     0,
+     151,
+     6
+    ]
+   },
+   "name": "embroidered oval medallions on the arm, second, three, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1476 triangles, 53.6 x 8.0 x 10.3 cm, off skin median 41.08 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     150,
+     -4
+    ]
+   },
+   "name": "embroidered oval medallion, pointed, second, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 41.9 x 6.3 x 4.3 cm, off skin median 37.18 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     0,
+     150,
+     11
+    ]
+   },
+   "name": "embroidered oval medallion, pointed, on the arm, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "552 triangles, 42.5 x 6.1 x 5.9 cm, off skin median 37.69 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1756,
+    "centroid_cm": [
+     0,
+     149,
+     4
+    ]
+   },
+   "name": "embroidered oval medallions on the arm, third, three, pair",
+   "type": "medallion",
+   "also": [
+    "embroidery",
+    "scale",
+    "oval"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1756 triangles, 55.3 x 8.9 x 16.7 cm, off skin median 35.12 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1428,
+    "centroid_cm": [
+     0,
+     107,
+     11
+    ]
+   },
+   "name": "long open cape",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1428 triangles, 95.4 x 153.3 x 34.9 cm, off skin median 136.49 mm",
+    "bones Root_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.125, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B_Cape#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Cape_Mesh",
+    "triangles": 1300,
+    "centroid_cm": [
+     0,
+     88,
+     12
+    ]
+   },
+   "name": "piping cord round the cape edge",
+   "type": "piping",
+   "also": [
+    "cord",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1300 triangles, 95.8 x 153.4 x 35.6 cm, off skin median 158.32 mm",
+    "bones Root_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.242, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

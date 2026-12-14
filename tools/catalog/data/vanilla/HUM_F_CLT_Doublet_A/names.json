@@ -1,0 +1,319 @@
+{
+  "visual": "HUM_F_CLT_Doublet_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Doublet_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 403,
+        "centroid_cm": [
+          -1,
+          133,
+          -16
+        ]
+      },
+      "name": "openwork clasp, top, on the front opening",
+      "type": "clasp",
+      "also": [
+        "hook-and-eye"
+      ],
+      "features": [
+        {
+          "type": "clasp",
+          "note": "four ring loops round a centre with a stem towards the opening"
+        }
+      ],
+      "construction": {
+        "held_by": "on the front edge, Chest_M 261; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": "clasp; how the halves engage is not readable",
+        "modelled": "whole, pierced",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "Alone views are edge-on; read from the context view.",
+      "reference_value": 2,
+      "technique": [
+        "403 triangles, 2.4 x 1.8 x 0.6 cm; off-skin median 27.71 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 366,
+        "centroid_cm": [
+          1,
+          133,
+          -16
+        ]
+      },
+      "name": "ornate clasp, second, on the front opening",
+      "type": "clasp",
+      "also": [
+        "hook-and-eye"
+      ],
+      "features": [
+        {
+          "type": "clasp",
+          "note": "pierced floral plate with a bar that hooks into the partner"
+        }
+      ],
+      "construction": {
+        "held_by": "on the front edge",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": "clasp",
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One half of a clasp pair.",
+      "reference_value": 1,
+      "technique": [
+        "366 triangles, 2.4 x 1.8 x 0.6 cm, Chest_M 237; off-skin median 29.13 mm, thickness share 0.827"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_A#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 2626,
+        "centroid_cm": [
+          -1,
+          129,
+          -3
+        ]
+      },
+      "name": "sleeveless doublet (waistcoat) with a deep V front, clasp closure and split front hem",
+      "type": "waistcoat",
+      "also": [
+        "panel",
+        "clasp"
+      ],
+      "features": [
+        {
+          "type": "waistcoat",
+          "note": "deep V neck, higher back neck; front edges part below the waist into two points"
+        },
+        {
+          "type": "clasp",
+          "note": "five clasps from mid-chest to waist (separate parts)"
+        },
+        {
+          "type": "patch",
+          "note": "welt pockets at both hips, in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "from the shoulders, skinned torso to hips; Spine1_M 418, Chest_M 381; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "mostly single sheet (thickness share 0.268), inside textured; thin rim on the edges",
+        "ends": "hem split at centre front",
+        "closure": "clasps",
+        "modelled": "body",
+        "in_normal_map": "damask pattern, welt pockets, seams",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "2626 triangles, 39.7 x 58.4 x 31.6 cm; off-skin median 25.42 mm, thickness share 0.268"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_A#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 403,
+        "centroid_cm": [
+          -2,
+          128,
+          -15
+        ]
+      },
+      "name": "ornate clasp, top, other side, on the front opening",
+      "type": "clasp",
+      "also": [
+        "hook-and-eye"
+      ],
+      "features": [
+        {
+          "type": "clasp",
+          "note": "pierced floral plate with a bar that hooks into the partner"
+        }
+      ],
+      "construction": {
+        "held_by": "on the front edge",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": "clasp",
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One half of a clasp pair.",
+      "reference_value": 1,
+      "technique": [
+        "403 triangles, 2.6 x 1.7 x 0.4 cm, Spine2_M 261; off-skin median 20.79 mm, thickness share 0.682"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_A#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 366,
+        "centroid_cm": [
+          1,
+          128,
+          -15
+        ]
+      },
+      "name": "ornate clasp, third, on the front opening",
+      "type": "clasp",
+      "also": [
+        "hook-and-eye"
+      ],
+      "features": [
+        {
+          "type": "clasp",
+          "note": "pierced floral plate with a bar that hooks into the partner"
+        }
+      ],
+      "construction": {
+        "held_by": "on the front edge",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": "clasp",
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One half of a clasp pair.",
+      "reference_value": 1,
+      "technique": [
+        "366 triangles, 2.7 x 1.7 x 0.6 cm, Spine2_M 237; off-skin median 23.94 mm, thickness share 0.823"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_A#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 769,
+        "centroid_cm": [
+          -1,
+          124,
+          -15
+        ]
+      },
+      "name": "ornate clasp, pair at mid-front, on the front opening",
+      "type": "clasp",
+      "also": [
+        "hook-and-eye"
+      ],
+      "features": [
+        {
+          "type": "clasp",
+          "note": "pierced floral plate with a bar that hooks into the partner"
+        }
+      ],
+      "construction": {
+        "held_by": "on the front edge",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": "clasp",
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One half of a clasp pair.",
+      "reference_value": 1,
+      "technique": [
+        "769 triangles, 5.0 x 1.7 x 0.7 cm, Spine2_M 498; off-skin median 24.96 mm, thickness share 0.749"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_A#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 769,
+        "centroid_cm": [
+          -1,
+          119,
+          -15
+        ]
+      },
+      "name": "ornate clasp, pair at waist, on the front opening",
+      "type": "clasp",
+      "also": [
+        "hook-and-eye"
+      ],
+      "features": [
+        {
+          "type": "clasp",
+          "note": "pierced floral plate with a bar that hooks into the partner"
+        }
+      ],
+      "construction": {
+        "held_by": "on the front edge",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": "clasp",
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One half of a clasp pair.",
+      "reference_value": 1,
+      "technique": [
+        "769 triangles, 5.2 x 1.7 x 0.4 cm, Spine1_M 498; off-skin median 29.44 mm, thickness share 0.707"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Doublet_A#08",
+      "match": {
+        "mesh": "HUM_F_CLT_Doublet_A_Mesh",
+        "triangles": 366,
+        "centroid_cm": [
+          1,
+          114,
+          -14
+        ]
+      },
+      "name": "ornate clasp, bottom, on the front opening",
+      "type": "clasp",
+      "also": [
+        "hook-and-eye"
+      ],
+      "features": [
+        {
+          "type": "clasp",
+          "note": "pierced floral plate with a bar that hooks into the partner"
+        }
+      ],
+      "construction": {
+        "held_by": "on the front edge",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": "clasp",
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One half of a clasp pair.",
+      "reference_value": 1,
+      "technique": [
+        "366 triangles, 2.9 x 1.7 x 0.5 cm, Spine1_M 237; off-skin median 27.42 mm, thickness share 0.696"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

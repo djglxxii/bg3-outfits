@@ -1,0 +1,373 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_B_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 1016,
+    "centroid_cm": [
+     0,
+     41,
+     6
+    ]
+   },
+   "name": "knee wrap",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1016 triangles, 33.7 x 15.3 x 16.1 cm, off skin median 11.16 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.487, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     32,
+     4
+    ]
+   },
+   "name": "shin strap, 2",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 8.5 x 3.2 x 2.4 cm, off skin median 20.49 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.818, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     32,
+     11
+    ]
+   },
+   "name": "shin strap, 3",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 12.1 x 3.4 x 2.6 cm, off skin median 13.03 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.77, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     31,
+     1
+    ]
+   },
+   "name": "shin strap, 4",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 14.7 x 2.9 x 2.0 cm, off skin median 18.49 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.709, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     31,
+     11
+    ]
+   },
+   "name": "shin strap, 5",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 31.0 x 3.4 x 1.9 cm, off skin median 14.07 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.764, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     31,
+     1
+    ]
+   },
+   "name": "shin strap, 6",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 30.3 x 3.2 x 2.4 cm, off skin median 10.71 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.777, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     31,
+     6
+    ]
+   },
+   "name": "shin strap, 7",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 32.9 x 3.1 x 2.3 cm, off skin median 8.91 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.743, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     31,
+     -1
+    ]
+   },
+   "name": "shin strap, 8",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 23.0 x 5.0 x 2.5 cm, off skin median 16.34 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.756, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 430,
+    "centroid_cm": [
+     10,
+     31,
+     6
+    ]
+   },
+   "name": "ankle piece",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "430 triangles, 15.2 x 13.8 x 17.8 cm, off skin median 12.8 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.286, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 1689,
+    "centroid_cm": [
+     -10,
+     16,
+     3
+    ]
+   },
+   "name": "boot shaft",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1689 triangles, 15.4 x 38.8 x 29.8 cm, off skin median 9.28 mm",
+    "bones Knee_L, Ankle_L, Toes_L; max 3 influences",
+    "thickness share 0.103, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Footwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 1255,
+    "centroid_cm": [
+     10,
+     10,
+     2
+    ]
+   },
+   "name": "shoe or foot",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1255 triangles, 10.7 x 26.7 x 26.9 cm, off skin median 9.1 mm",
+    "bones Knee_R, Ankle_R, Toes_R; max 3 influences",
+    "thickness share 0.105, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

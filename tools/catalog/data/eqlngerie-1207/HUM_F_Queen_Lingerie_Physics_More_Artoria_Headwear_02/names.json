@@ -1,0 +1,366 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#01",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 1264,
+    "centroid_cm": [
+     0,
+     179,
+     6
+    ]
+   },
+   "name": "front crown points of the circlet: three spear-shaped points rising from the band",
+   "type": "circlet",
+   "also": [
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "three pointed points with bevelled edges"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, one influence (measured); stands on the band #07",
+    "edges": "open sheet, thickness share 0.96 (measured): two-sided plate with a bevel",
+    "ends": null,
+    "closure": null,
+    "modelled": "points with bevel",
+    "in_normal_map": "edge bevel",
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": "Off-skin numbers on the head are meaningless: the body reference has no head.",
+   "reference_value": 3,
+   "technique": [
+    "1,264 triangles, 16 x 6 x 9 cm, z 1.76-1.82 m",
+    "3,773 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "points"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#02",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     178,
+     -2
+    ]
+   },
+   "name": "large leaf blade with a small second leaf, side of the circlet, pair",
+   "type": "leaf",
+   "also": [
+    "circlet"
+   ],
+   "features": [
+    {
+     "type": "leaf",
+     "note": "pointed blade with a raised mid-rib, swept back along the band"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, one influence (measured); sits on the band #07 among the other leaves",
+    "edges": "closed solid, thickness share 0.761 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "leaf with mid-rib",
+    "in_normal_map": "dents and scuffs",
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "420 triangles for the pair, 16 x 2 x 5 cm overall",
+    "about 4,500 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "leaf"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#03",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     178,
+     -4
+    ]
+   },
+   "name": "long leaf blade, side of the circlet, pair",
+   "type": "leaf",
+   "also": [
+    "circlet"
+   ],
+   "features": [
+    {
+     "type": "leaf",
+     "note": "pointed blade with a raised mid-rib, swept back along the band"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, one influence (measured); sits on the band #07 among the other leaves",
+    "edges": "closed solid, thickness share 0.538 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "leaf with mid-rib",
+    "in_normal_map": "dents and scuffs",
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "252 triangles for the pair, 16 x 3 x 4 cm overall",
+    "about 4,500 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "leaf"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#04",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     177,
+     -1
+    ]
+   },
+   "name": "small low leaf under the larger leaf, side of the circlet, pair",
+   "type": "leaf",
+   "also": [
+    "circlet"
+   ],
+   "features": [
+    {
+     "type": "leaf",
+     "note": "pointed blade with a raised mid-rib, swept back along the band"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, one influence (measured); sits on the band #07 among the other leaves",
+    "edges": "closed solid, thickness share 0.897 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "leaf with mid-rib",
+    "in_normal_map": "dents and scuffs",
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "224 triangles for the pair, 16 x 1 x 2 cm overall",
+    "about 4,500 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "leaf"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#05",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     177,
+     -8
+    ]
+   },
+   "name": "double leaf blade at the front sides of the circlet, pair",
+   "type": "leaf",
+   "also": [
+    "circlet"
+   ],
+   "features": [
+    {
+     "type": "leaf",
+     "note": "pointed blade with a raised mid-rib, swept back along the band"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, one influence (measured); sits on the band #07 among the other leaves",
+    "edges": "closed solid, thickness share 0.831 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "leaf with mid-rib",
+    "in_normal_map": "dents and scuffs",
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "456 triangles for the pair, 14 x 3 x 3 cm overall",
+    "about 4,500 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "leaf"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#06",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     177,
+     -7
+    ]
+   },
+   "name": "pointed leaf with a folded rib, front side of the circlet, pair",
+   "type": "leaf",
+   "also": [
+    "circlet"
+   ],
+   "features": [
+    {
+     "type": "leaf",
+     "note": "pointed blade with a raised mid-rib, swept back along the band"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, one influence (measured); sits on the band #07 among the other leaves",
+    "edges": "closed solid, thickness share 0.708 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "leaf with mid-rib",
+    "in_normal_map": "dents and scuffs",
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "184 triangles for the pair, 15 x 3 x 3 cm overall",
+    "about 4,500 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "leaf"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#07",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     176,
+     4
+    ]
+   },
+   "name": "circlet band: flat metal band round the head with two rivets each side, tapering at the back",
+   "type": "circlet",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "band with thickness and a top lip"
+    },
+    {
+     "type": "stud",
+     "note": "small round rivets, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, one influence (measured); carries the points #01 and leaves",
+    "edges": "closed solid, thickness share 0.91 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band, top lip, rivets",
+    "in_normal_map": null,
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": "The band is open at the back (from the side view); a real one would need a hinge or a flexible back.",
+   "reference_value": 2,
+   "technique": [
+    "752 triangles, 16 x 2 x 12 cm, z 1.75-1.77 m",
+    "3,057 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "band"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Headwear_02#08",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     176,
+     -10
+    ]
+   },
+   "name": "cross ornament with a round bead, front of the circlet (separate 264-triangle mesh)",
+   "type": "medallion",
+   "also": [
+    "circlet"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "four-armed pointed cross with a bevel"
+    },
+    {
+     "type": "stud",
+     "note": "small faceted bead above it"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M (measured); no touch measured, placed on the band front",
+    "edges": "closed solid, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cross with bevel, bead",
+    "in_normal_map": null,
+    "in_colour_only": "grey metal by colour"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 2 x 3 x 1 cm",
+    "its own mesh in the visual (3,552 + 264)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-circlet",
+    "what": "metal circlet, 3,552 + 264 triangles, rigid on Head_M",
+    "role": "front ornament"
+   }
+  }
+ ]
+}

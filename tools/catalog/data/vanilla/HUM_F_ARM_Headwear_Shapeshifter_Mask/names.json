@@ -1,0 +1,629 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Shapeshifter_Mask",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     190,
+     -6
+    ]
+   },
+   "name": "swept side horn",
+   "type": "horn",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 11.2 x 17.3 x 6.4 cm, off skin median 335.02 mm",
+    "bones ; max None influences",
+    "thickness share 0.296, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     190,
+     6
+    ]
+   },
+   "name": "swept side horn, second",
+   "type": "horn",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 11.2 x 17.3 x 6.4 cm, off skin median 314.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.296, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     182,
+     -10
+    ]
+   },
+   "name": "carved lozenge brow plate",
+   "type": "plate",
+   "also": [
+    "lozenge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "836 triangles, 12.2 x 15.4 x 6.5 cm, off skin median 281.81 mm",
+    "bones ; max None influences",
+    "thickness share 0.331, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     182,
+     10
+    ]
+   },
+   "name": "carved lozenge brow plate, second",
+   "type": "plate",
+   "also": [
+    "lozenge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "836 triangles, 12.2 x 15.4 x 6.5 cm, off skin median 246.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.331, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 1272,
+    "centroid_cm": [
+     0,
+     182,
+     0
+    ]
+   },
+   "name": "carved lozenge crown plate",
+   "type": "plate",
+   "also": [
+    "lozenge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1272 triangles, 19.5 x 17.9 x 27.1 cm, off skin median 267.75 mm",
+    "bones ; max None influences",
+    "thickness share 0.052, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 2118,
+    "centroid_cm": [
+     0,
+     170,
+     7
+    ]
+   },
+   "name": "carved scale-pattern side panel",
+   "type": "panel",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carved scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2118 triangles, 31.6 x 29.1 x 11.8 cm, off skin median 134.11 mm",
+    "bones ; max None influences",
+    "thickness share 0.113, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 2118,
+    "centroid_cm": [
+     0,
+     170,
+     -7
+    ]
+   },
+   "name": "carved scale-pattern side panel, second",
+   "type": "panel",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carved scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2118 triangles, 31.6 x 29.1 x 11.8 cm, off skin median 172.67 mm",
+    "bones ; max None influences",
+    "thickness share 0.104, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_ELF_Mesh",
+    "triangles": 1618,
+    "centroid_cm": [
+     11,
+     170,
+     0
+    ]
+   },
+   "name": "sculpted elf face",
+   "type": "mask",
+   "also": [
+    "face"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1618 triangles, 8.2 x 19.3 x 12.2 cm, off skin median 150.87 mm",
+    "bones ; max None influences",
+    "thickness share 0.024, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_DGB_Mesh",
+    "triangles": 2310,
+    "centroid_cm": [
+     -11,
+     170,
+     0
+    ]
+   },
+   "name": "sculpted dragonborn face",
+   "type": "mask",
+   "also": [
+    "face"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2310 triangles, 9.5 x 19.4 x 11.6 cm, off skin median 152.74 mm",
+    "bones ; max None influences",
+    "thickness share 0.04, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_HUM_Mesh",
+    "triangles": 1526,
+    "centroid_cm": [
+     0,
+     169,
+     -10
+    ]
+   },
+   "name": "sculpted human face",
+   "type": "mask",
+   "also": [
+    "face"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1526 triangles, 12.0 x 20.3 x 7.7 cm, off skin median 181.89 mm",
+    "bones ; max None influences",
+    "thickness share 0.028, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 708,
+    "centroid_cm": [
+     0,
+     169,
+     -3
+    ]
+   },
+   "name": "lining strip framing the face",
+   "type": "lining",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "708 triangles, 31.3 x 19.9 x 7.1 cm, off skin median 140.56 mm",
+    "bones ; max None influences",
+    "thickness share 0.115, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 708,
+    "centroid_cm": [
+     0,
+     169,
+     3
+    ]
+   },
+   "name": "lining strip framing the face, second",
+   "type": "lining",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "708 triangles, 31.3 x 19.9 x 7.1 cm, off skin median 118.74 mm",
+    "bones ; max None influences",
+    "thickness share 0.115, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 442,
+    "centroid_cm": [
+     0,
+     168,
+     9
+    ]
+   },
+   "name": "narrow lining strip at the cheek",
+   "type": "lining",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "442 triangles, 11.8 x 21.1 x 5.0 cm, off skin median 114.67 mm",
+    "bones ; max None influences",
+    "thickness share 0.119, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 442,
+    "centroid_cm": [
+     0,
+     168,
+     -9
+    ]
+   },
+   "name": "narrow lining strip at the cheek, second",
+   "type": "lining",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "442 triangles, 11.8 x 21.1 x 5.0 cm, off skin median 163.19 mm",
+    "bones ; max None influences",
+    "thickness share 0.081, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_DWR_Mesh",
+    "triangles": 1894,
+    "centroid_cm": [
+     0,
+     168,
+     11
+    ]
+   },
+   "name": "sculpted dwarf face with beard",
+   "type": "mask",
+   "also": [
+    "face",
+    "beard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1894 triangles, 13.2 x 20.5 x 8.6 cm, off skin median 117.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.065, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     159,
+     6
+    ]
+   },
+   "name": "hidden neck piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 19.2 x 11.1 x 10.9 cm, off skin median 36.91 mm",
+    "bones ; max None influences",
+    "thickness share 0.183, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Mask_A_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     159,
+     -6
+    ]
+   },
+   "name": "hidden neck piece, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 19.2 x 11.1 x 10.9 cm, off skin median 80.11 mm",
+    "bones ; max None influences",
+    "thickness share 0.159, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shapeshifter_Mask#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shapeshifter_Scarf_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     157,
+     0
+    ]
+   },
+   "name": "scarf round the neck",
+   "type": "scarf",
+   "also": [
+    "cowl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 19.6 x 19.7 x 15.5 cm, off skin median 26.19 mm",
+    "bones Neck_M, Chest_M, Head_M; max 4 influences",
+    "thickness share 0.083, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

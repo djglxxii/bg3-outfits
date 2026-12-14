@@ -1,0 +1,105 @@
+{
+ "visual": "HUM_F_CLT_Rich_Shirt_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_Shirt_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Shirt_A_Body_Mesh",
+    "triangles": 2944,
+    "centroid_cm": [
+     0,
+     132,
+     0
+    ]
+   },
+   "name": "peplum jacket-shirt with square neck, pleated front and bell cuffs",
+   "type": "jacket",
+   "also": [
+    "pleat",
+    "cuff",
+    "lacing"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "peplum jacket-shirt with square neck, pleated front and bell cuffs"
+    },
+    {
+     "type": "pleat",
+     "note": "pleated front insert"
+    },
+    {
+     "type": "cuff",
+     "note": "flared bell cuff"
+    },
+    {
+     "type": "lacing",
+     "note": "back lacing in the NM"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (391), Scapulas, Wrist_L/R",
+    "edges": "open sheet, thickness share 0.177 (measured)",
+    "ends": null,
+    "closure": "open front over a pleated insert",
+    "modelled": "body, cuffs, peplum",
+    "in_normal_map": "pleats, back lacing",
+    "in_colour_only": null
+   },
+   "notes": "Single sheet mostly (0.18); lacing is painted, not modelled.",
+   "reference_value": 3,
+   "technique": [
+    "2,944 triangles, 126.8 x 52.8 x 31.8 cm",
+    "skinned, bones Chest_M (391), Scapula_R (90), Scapula_L (89), max 4 influences",
+    "off the skin median 8.66 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Shirt_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Shirt_A_Body_Mesh",
+    "triangles": 2488,
+    "centroid_cm": [
+     -2,
+     122,
+     -3
+    ]
+   },
+   "name": "studded belt at the waist",
+   "type": "belt",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "studded belt at the waist"
+    },
+    {
+     "type": "stud",
+     "note": "round and square studs"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2_M (948), Spine1_M",
+    "edges": "closed shell, thickness share 0.482 (measured)",
+    "ends": null,
+    "closure": "none shown",
+    "modelled": "closed band, modelled studs",
+    "in_normal_map": "edge beading",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Rich_Dress_A_Body#04. 2,488 tris for a belt: studs are geometry. Same mesh in Rich_Shirt_A_Body #02.",
+   "reference_value": 2,
+   "technique": [
+    "2,488 triangles, 24.9 x 4.9 x 20.5 cm",
+    "cloth-flagged mesh, bones Spine2_M (948), Spine1_M (320), max 4 influences",
+    "off the skin median 14.95 mm"
+   ],
+   "named_from": "copied entry"
+  }
+ ],
+ "retired": []
+}

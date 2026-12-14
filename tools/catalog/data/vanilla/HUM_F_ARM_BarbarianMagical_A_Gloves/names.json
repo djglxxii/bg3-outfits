@@ -1,0 +1,875 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_A_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 76,
+    "centroid_cm": [
+     46,
+     134,
+     3
+    ]
+   },
+   "name": "fur card cluster on the glove, 1",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "76 triangles, 7.0 x 10.0 x 12.4 cm, off skin median 24.35 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.857, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     -45,
+     133,
+     4
+    ]
+   },
+   "name": "fur card cluster on the glove, 2",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 8.7 x 9.1 x 14.4 cm, off skin median 21.13 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.794, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     46,
+     132,
+     1
+    ]
+   },
+   "name": "fur card cluster on the glove, 3",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 19.0 x 16.9 x 12.9 cm, off skin median 22.22 mm",
+    "bones Elbow_R, Elbow_Twist_R; max 2 influences",
+    "thickness share 0.883, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     24,
+     130,
+     -1
+    ]
+   },
+   "name": "fur card cluster on the glove, 4",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 109.2 x 14.0 x 12.4 cm, off skin median 22.58 mm",
+    "bones Elbow_R, Elbow_Twist_R, Elbow_L; max 3 influences",
+    "thickness share 0.833, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     2,
+     129,
+     3
+    ]
+   },
+   "name": "fur card cluster on the glove, 5",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 121.3 x 22.9 x 20.3 cm, off skin median 26.27 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.88, open sheet, 9 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     9,
+     129,
+     4
+    ]
+   },
+   "name": "fur card cluster on the glove, 6",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 120.5 x 22.3 x 16.8 cm, off skin median 24.81 mm",
+    "bones Elbow_L, Elbow_R, Wrist_R; max 4 influences",
+    "thickness share 0.847, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     -25,
+     129,
+     1
+    ]
+   },
+   "name": "fur card cluster on the glove, 7",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 111.7 x 10.5 x 15.3 cm, off skin median 22.89 mm",
+    "bones Elbow_L, Elbow_Twist_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.901, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     16,
+     128,
+     1
+    ]
+   },
+   "name": "fur card cluster on the glove, 8",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 126.8 x 19.2 x 15.9 cm, off skin median 19.24 mm",
+    "bones Elbow_Twist_R, Elbow_L, Elbow_R; max 4 influences",
+    "thickness share 0.853, open sheet, 9 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     52,
+     128,
+     0
+    ]
+   },
+   "name": "fur card cluster on the glove, 9",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 24.4 x 20.8 x 15.5 cm, off skin median 22.33 mm",
+    "bones Elbow_R, Wrist_R, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.853, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     52,
+     128,
+     0
+    ]
+   },
+   "name": "fur card cluster on the glove, 10",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 19.7 x 19.4 x 18.4 cm, off skin median 23.94 mm",
+    "bones Elbow_R, Wrist_R, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.836, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -53,
+     128,
+     2
+    ]
+   },
+   "name": "fur card cluster on the glove, 11",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 13.4 x 14.0 x 14.3 cm, off skin median 21.06 mm",
+    "bones Elbow_Twist_L, Elbow_L; max 3 influences",
+    "thickness share 0.935, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Mesh",
+    "triangles": 524,
+    "centroid_cm": [
+     0,
+     128,
+     4
+    ]
+   },
+   "name": "strap on the forearm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "524 triangles, 91.8 x 7.9 x 9.8 cm, off skin median 5.29 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.504, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 292,
+    "centroid_cm": [
+     12,
+     127,
+     0
+    ]
+   },
+   "name": "fur card cluster on the glove, 13",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "292 triangles, 128.9 x 20.0 x 17.4 cm, off skin median 22.15 mm",
+    "bones Elbow_L, Elbow_R, Wrist_R; max 4 influences",
+    "thickness share 0.849, open sheet, 8 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -54,
+     127,
+     0
+    ]
+   },
+   "name": "fur card cluster on the glove, 14",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 11.5 x 12.5 x 12.4 cm, off skin median 20.59 mm",
+    "bones Elbow_Twist_L, Elbow_L; max 3 influences",
+    "thickness share 0.873, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 244,
+    "centroid_cm": [
+     -17,
+     127,
+     -1
+    ]
+   },
+   "name": "fur card cluster on the glove, 15",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "244 triangles, 120.1 x 18.7 x 17.4 cm, off skin median 18.07 mm",
+    "bones Wrist_L, Elbow_R, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.855, open sheet, 5 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     -2,
+     126,
+     -1
+    ]
+   },
+   "name": "fur card cluster on the glove, 16",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 130.3 x 19.2 x 16.8 cm, off skin median 18.3 mm",
+    "bones Elbow_L, Wrist_R, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.874, open sheet, 10 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     5,
+     125,
+     0
+    ]
+   },
+   "name": "fur card cluster on the glove, 17",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 130.0 x 18.1 x 19.1 cm, off skin median 22.24 mm",
+    "bones Wrist_L, Elbow_Twist_R, Elbow_R; max 4 influences",
+    "thickness share 0.88, open sheet, 7 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     -56,
+     125,
+     0
+    ]
+   },
+   "name": "fur card cluster on the glove, 18",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 23.2 x 19.8 x 19.1 cm, off skin median 20.41 mm",
+    "bones Wrist_L, Elbow_Twist_L, Elbow_L; max 4 influences",
+    "thickness share 0.854, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     -6,
+     125,
+     -1
+    ]
+   },
+   "name": "fur card cluster on the glove, 19",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 131.0 x 19.7 x 20.2 cm, off skin median 20.94 mm",
+    "bones Elbow_L, Wrist_R, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.851, open sheet, 10 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     57,
+     124,
+     0
+    ]
+   },
+   "name": "fur card cluster on the glove, 20",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 13.3 x 10.9 x 9.9 cm, off skin median 18.12 mm",
+    "bones Elbow_Twist_R, Wrist_R, PinkyFinger0_R; max 4 influences",
+    "thickness share 0.859, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Mesh",
+    "triangles": 2592,
+    "centroid_cm": [
+     0,
+     124,
+     0
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [
+    "glove"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2592 triangles, 133.9 x 19.4 x 18.6 cm, off skin median 10.34 mm",
+    "bones Elbow_R, Elbow_L, Wrist_L; max 4 influences",
+    "thickness share 0.326, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     122,
+     0
+    ]
+   },
+   "name": "thin wrap on the forearm, pair",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 108.8 x 4.2 x 6.4 cm, off skin median 1.7 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.92, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     121,
+     -4
+    ]
+   },
+   "name": "fur card cluster on the glove, 23",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 127.9 x 8.5 x 10.1 cm, off skin median 17.09 mm",
+    "bones Wrist_R, Wrist_L; max 4 influences",
+    "thickness share 0.884, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "strap on the forearm, pair, second",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 117.8 x 5.7 x 7.6 cm, off skin median 9.19 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.731, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Gloves#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Gloves_Fur_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     -62,
+     121,
+     -2
+    ]
+   },
+   "name": "fur card cluster on the glove, 25",
+   "type": "fur",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 11.0 x 9.6 x 11.4 cm, off skin median 21.15 mm",
+    "bones Wrist_L, RingFinger0_L, PinkyFinger0_L; max 4 influences",
+    "thickness share 0.865, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

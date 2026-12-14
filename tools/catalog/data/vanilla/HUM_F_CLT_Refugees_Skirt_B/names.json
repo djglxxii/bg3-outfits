@@ -1,0 +1,39 @@
+{
+  "visual": "HUM_F_CLT_Refugees_Skirt_B",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Refugees_Skirt_B#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Refugees_Skirt_B_Mesh",
+        "triangles": 1884,
+        "centroid_cm": [
+          0,
+          91,
+          -1
+        ]
+      },
+      "name": "mid-calf gathered skirt with a long rectangular tab at centre back",
+      "type": "skirt",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "waist on Spine1_M, legs on Hip twist bones; cloth flag on, driven by a ClothPhysics proxy",
+        "edges": "single sheet, back faces show black (thickness share ~0)",
+        "ends": "raw hem",
+        "closure": "none modelled; gathered waist",
+        "modelled": "gathers under the waist, folds",
+        "in_normal_map": "gathers, creases, worn hem",
+        "in_colour_only": null
+      },
+      "notes": "Black inside in the render: one-sided sheet.",
+      "reference_value": 2,
+      "technique": [
+        "1,884 triangles drawn",
+        "proxy 924 triangles, not drawn",
+        "hangs 22 mm median, 102 mm p90 off the body"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

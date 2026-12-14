@@ -1,0 +1,3 @@
+Githyanki underwear (Odd Combination): a leather harness over a padded bra (#06, stitched edge) and a brief (#23). A collar in three bands (#01, #02, #03) studded at the ends; straps run from it down the front with O-rings between (#08), round the back (#05, #07, #10) and under the bust (#09). At the waist, O-rings (#11, #16, #17) are joined by padded strap slides (#13, #14, #15); a belt strap (#12), hip straps crossing the buttocks (#18, #21, #22) and two tabs with studs and pointed ends (#19, #20). Sheet read.
+
+Lesson: a harness as strap pieces joined at closed O-rings by short padded slides that wrap the ring.

@@ -1,0 +1,344 @@
+{
+ "visual": "HUM_F_ARM_RingMail_B_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 634,
+    "centroid_cm": [
+     0,
+     98,
+     1
+    ]
+   },
+   "name": "breeches",
+   "type": "trousers",
+   "also": [
+    "breeches"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "634 triangles, 38.8 x 38.4 x 25.7 cm, off skin median 8.29 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.012, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     81,
+     -11
+    ]
+   },
+   "name": "strap round the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 29.7 x 3.2 x 1.6 cm, off skin median 28.5 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     0,
+     81,
+     -10
+    ]
+   },
+   "name": "thin strap round the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 30.0 x 0.4 x 0.7 cm, off skin median 30.08 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     80,
+     -8
+    ]
+   },
+   "name": "buckled strap on the thigh, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 43.4 x 4.4 x 8.0 cm, off skin median 27.39 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.983, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 620,
+    "centroid_cm": [
+     0,
+     72,
+     -9
+    ]
+   },
+   "name": "strap round the thigh, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "620 triangles, 39.1 x 5.5 x 6.3 cm, off skin median 33.89 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.984, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     0,
+     72,
+     -9
+    ]
+   },
+   "name": "thin strap, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 29.5 x 0.9 x 0.7 cm, off skin median 37.27 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 1990,
+    "centroid_cm": [
+     0,
+     59,
+     2
+    ]
+   },
+   "name": "fitted thigh leg, pair",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1990 triangles, 41.6 x 89.0 x 25.3 cm, off skin median 14.02 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.188, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 1248,
+    "centroid_cm": [
+     0,
+     55,
+     3
+    ]
+   },
+   "name": "strap round the knee, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1248 triangles, 32.2 x 3.1 x 3.7 cm, off skin median 21.44 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.972, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     55,
+     4
+    ]
+   },
+   "name": "strap round the knee, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 31.4 x 3.4 x 12.3 cm, off skin median 15.59 mm",
+    "bones Knee_R, Knee_L, Hip_L; max 4 influences",
+    "thickness share 0.956, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_B_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_B_Pants_Mesh",
+    "triangles": 800,
+    "centroid_cm": [
+     0,
+     53,
+     -3
+    ]
+   },
+   "name": "knee guard, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "800 triangles, 34.3 x 20.0 x 12.1 cm, off skin median 26.66 mm",
+    "bones Knee_R, Knee_L, Hip_L; max 3 influences",
+    "thickness share 0.515, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

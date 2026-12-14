@@ -217,7 +217,7 @@ def pump(P, k=K):
 LEG_REGIONS = (36, 15)          # shins, knees: the regions the shoes mask over the leg
 LEG_OBJ, LEG_P0, LEG_P, LEG_INFO = ml.skin_piece(
     body, "TT_Leg_Skin", LEG_REGIONS, weight, reshape=pump, collection=COLL, codes=CODE,
-    weights=lambda P0, W: ml.rigid_blend(P0, W, row(Knee_L=.8, Ankle_L=.2), row(Knee_R=.8, Ankle_R=.2), .25, .40))
+    weights=lambda P0, W: ml.rigid_blend(P0, W, row(Knee_L=.8, Ankle_L=.2), row(Knee_R=.8, Ankle_R=.2), BOOT_TOP + 0.005, BOOT_TOP + 0.15))   # rigid with the boot up to its rim (Harlequin .25-.40 under a .255 rim)
 print(f"OUT leg piece: {LEG_INFO['vertices']} vertices, {LEG_INFO['triangles']} triangles, {LEG_INFO['rounded']} midpoints "
       f"rounded, z {LEG_P[:, 2].min():.3f}..{LEG_P[:, 2].max():.3f}")
 print("OUT leg piece's join", LEG_INFO["join"])

@@ -1,0 +1,142 @@
+{
+ "visual": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Collar",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Collar#01",
+   "match": {
+    "mesh": "HUM_F_ARM_FlamingFist_Halfplate_A_0_Collar_Mesh",
+    "triangles": 542,
+    "centroid_cm": [
+     0,
+     159,
+     0
+    ]
+   },
+   "name": "outer collar",
+   "type": "collar",
+   "also": [
+    "gorget"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "542 triangles, 12.0 x 7.9 x 12.4 cm, off skin median 46.09 mm",
+    "bones Neck_M, Chest_M; max 3 influences",
+    "thickness share 0.224, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Collar#02",
+   "match": {
+    "mesh": "HUM_F_ARM_FlamingFist_Halfplate_A_0_Collar_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     157,
+     -4
+    ]
+   },
+   "name": "collar fitting, pair",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 7.7 x 2.3 x 2.0 cm, off skin median 44.97 mm",
+    "bones Chest_M, Neck_M; max 3 influences",
+    "thickness share 0.925, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Collar#03",
+   "match": {
+    "mesh": "HUM_F_ARM_FlamingFist_Halfplate_A_0_Collar_Mesh",
+    "triangles": 1386,
+    "centroid_cm": [
+     0,
+     157,
+     -5
+    ]
+   },
+   "name": "collar clasp at the front",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1386 triangles, 6.1 x 2.0 x 1.3 cm, off skin median 48.22 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.961, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Collar#04",
+   "match": {
+    "mesh": "HUM_F_ARM_FlamingFist_Halfplate_A_0_Collar_Mesh",
+    "triangles": 904,
+    "centroid_cm": [
+     0,
+     156,
+     2
+    ]
+   },
+   "name": "stand collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "904 triangles, 18.0 x 10.1 x 18.3 cm, off skin median 19.11 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.01, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

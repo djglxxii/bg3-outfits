@@ -1,0 +1,43 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Wimple_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Wimple_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Wimple_A_Mesh",
+    "triangles": 2673,
+    "centroid_cm": [
+     0,
+     168,
+     4
+    ]
+   },
+   "name": "wimple",
+   "type": "veil",
+   "also": [
+    "veil",
+    "hood",
+    "wimple"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2673 triangles, 32.7 x 47.0 x 29.9 cm, off skin median 133.59 mm",
+    "bones Head_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.684, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "visual": "HUM_F_ARM_Cloth_Magic_B_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Gloves_Mesh",
+    "triangles": 476,
+    "centroid_cm": [
+     0,
+     132,
+     5
+    ]
+   },
+   "name": "cuff, pair",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "476 triangles, 92.2 x 9.5 x 12.2 cm, off skin median 23.75 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.698, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Gloves_Mesh",
+    "triangles": 1444,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "sleeve or bracer, pair",
+   "type": "bracer",
+   "also": [
+    "sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1444 triangles, 117.3 x 16.4 x 14.2 cm, off skin median 4.63 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences",
+    "thickness share 0.576, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Gloves_Mesh",
+    "triangles": 1712,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "long glove, pair",
+   "type": "glove",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1712 triangles, 135.2 x 20.4 x 18.4 cm, off skin median 11.06 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 3 influences",
+    "thickness share 0.54, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Gloves_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     120,
+     -2
+    ]
+   },
+   "name": "thin band on the hand, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 119.8 x 2.9 x 6.2 cm, off skin median 2.84 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_B_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Gloves_Mesh",
+    "triangles": 424,
+    "centroid_cm": [
+     0,
+     118,
+     -6
+    ]
+   },
+   "name": "hand piece, pair",
+   "type": "glove",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "424 triangles, 118.5 x 5.0 x 4.7 cm, off skin median 7.13 mm",
+    "bones ThumbFinger1_R, ThumbFinger1_L, Wrist_R; max 3 influences",
+    "thickness share 0.444, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

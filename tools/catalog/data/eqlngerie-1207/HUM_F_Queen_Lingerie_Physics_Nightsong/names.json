@@ -1,0 +1,822 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_Nightsong",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#01",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1288,
+    "centroid_cm": [
+     1,
+     156,
+     7
+    ]
+   },
+   "name": "Nightsong neck chain with star link, front",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#01. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,288 triangles, 9 x 3 x 2 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#02",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 2384,
+    "centroid_cm": [
+     0,
+     155,
+     4
+    ]
+   },
+   "name": "Nightsong chain with star links, neck to shoulder",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#02. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "2,384 triangles, 18 x 3 x 7 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#03",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1672,
+    "centroid_cm": [
+     3,
+     152,
+     -2
+    ]
+   },
+   "name": "Nightsong shoulder chain segment with star link",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#03. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,672 triangles, 19 x 4 x 7 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#04",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1616,
+    "centroid_cm": [
+     -7,
+     149,
+     -7
+    ]
+   },
+   "name": "Nightsong chest chain with star links, her left",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#04. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,616 triangles, 6 x 5 x 8 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#05",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1096,
+    "centroid_cm": [
+     6,
+     149,
+     -8
+    ]
+   },
+   "name": "Nightsong chest chain with star link, her right",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#05. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,096 triangles, 5 x 4 x 6 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#06",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1734,
+    "centroid_cm": [
+     0,
+     147,
+     -10
+    ]
+   },
+   "name": "Nightsong necklace cord with winged pendant",
+   "type": "necklace",
+   "also": [
+    "pendant"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#06. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,734 triangles, 14 x 19 x 23 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#07",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1008,
+    "centroid_cm": [
+     0,
+     146,
+     2
+    ]
+   },
+   "name": "Nightsong thin shoulder cord",
+   "type": "cord",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#07. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,008 triangles, 27 x 19 x 27 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#08",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1708,
+    "centroid_cm": [
+     0,
+     146,
+     2
+    ]
+   },
+   "name": "Nightsong shoulder drape, short wrapped cloth",
+   "type": "panel",
+   "also": [
+    "wrap"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#08. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,708 triangles, 55 x 13 x 29 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#09",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1152,
+    "centroid_cm": [
+     0,
+     146,
+     -12
+    ]
+   },
+   "name": "Nightsong three-ring chain segment, chest",
+   "type": "chain",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#09. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,152 triangles, 10 x 2 x 3 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#10",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 2968,
+    "centroid_cm": [
+     0,
+     139,
+     2
+    ]
+   },
+   "name": "Nightsong thin cords at shoulder and side",
+   "type": "cord",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#10. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "2,968 triangles, 32 x 49 x 28 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#11",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 3012,
+    "centroid_cm": [
+     0,
+     137,
+     -9
+    ]
+   },
+   "name": "Nightsong bustier cups with sculpted points",
+   "type": "bra",
+   "also": [
+    "bodice"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#11. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "3,012 triangles, 28 x 20 x 32 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#12",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 3184,
+    "centroid_cm": [
+     0,
+     137,
+     5
+    ]
+   },
+   "name": "Nightsong flame-edged armband with hanging discs",
+   "type": "armband",
+   "also": [
+    "medallion"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#12. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "3,184 triangles, 72 x 13 x 10 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#13",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 4040,
+    "centroid_cm": [
+     0,
+     126,
+     0
+    ]
+   },
+   "name": "Nightsong criss-cross lacing at the hip, small",
+   "type": "lacing",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#13. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "4,040 triangles, 28 x 20 x 11 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#14",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     125,
+     -13
+    ]
+   },
+   "name": "Nightsong spike pendant on a ring, chest",
+   "type": "pendant",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#14. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,216 triangles, 13 x 5 x 1 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#15",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1152,
+    "centroid_cm": [
+     0,
+     109,
+     2
+    ]
+   },
+   "name": "Nightsong hip rings",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#15. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,152 triangles, 33 x 5 x 18 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#16",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 3408,
+    "centroid_cm": [
+     0,
+     108,
+     -1
+    ]
+   },
+   "name": "Nightsong hip chain with star link and hanging discs",
+   "type": "chain",
+   "also": [
+    "medallion",
+    "link"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#16. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "3,408 triangles, 37 x 10 x 18 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#17",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1032,
+    "centroid_cm": [
+     0,
+     107,
+     -3
+    ]
+   },
+   "name": "Nightsong hip cord with end ring",
+   "type": "cord",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#17. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,032 triangles, 32 x 7 x 23 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#18",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     105,
+     10
+    ]
+   },
+   "name": "Nightsong spike pendant on a ring, hip",
+   "type": "pendant",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#18. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,216 triangles, 32 x 6 x 3 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#19",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 2260,
+    "centroid_cm": [
+     0,
+     105,
+     -3
+    ]
+   },
+   "name": "Nightsong sculpted brief with a V waist and small pendant",
+   "type": "briefs",
+   "also": [
+    "pendant"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "2,260 triangles, 28 x 28 x 28 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#20",
+   "match": {
+    "mesh": "Body.Nightsong",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     99,
+     -10
+    ]
+   },
+   "name": "Nightsong spike pendant on a ring, hip, second",
+   "type": "pendant",
+   "also": [
+    "ring"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#20. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,216 triangles, 20 x 7 x 1 cm, mesh Body.Nightsong"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#21",
+   "match": {
+    "mesh": "Body.Nightsong.Skirt",
+    "triangles": 1472,
+    "centroid_cm": [
+     0,
+     93,
+     12
+    ]
+   },
+   "name": "Nightsong front loincloth with side panels",
+   "type": "loincloth",
+   "also": [
+    "panel"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#21. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,472 triangles, 30 x 79 x 12 cm, mesh Body.Nightsong.Skirt"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#22",
+   "match": {
+    "mesh": "Body.Nightsong.Skirt",
+    "triangles": 1278,
+    "centroid_cm": [
+     0,
+     92,
+     -10
+    ]
+   },
+   "name": "Nightsong long front panel with sculpted top",
+   "type": "loincloth",
+   "also": [
+    "panel"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#22. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,278 triangles, 23 x 59 x 4 cm, mesh Body.Nightsong.Skirt"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#23",
+   "match": {
+    "mesh": "Body.Nightsong.Skirt",
+    "triangles": 6141,
+    "centroid_cm": [
+     21,
+     74,
+     3
+    ]
+   },
+   "name": "Nightsong side drape, her right",
+   "type": "panel",
+   "also": [
+    "cape"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#23. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "6,141 triangles, 12 x 95 x 17 cm, mesh Body.Nightsong.Skirt"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#24",
+   "match": {
+    "mesh": "Body.Nightsong.Skirt",
+    "triangles": 6749,
+    "centroid_cm": [
+     -21,
+     68,
+     3
+    ]
+   },
+   "name": "Nightsong side drape, her left",
+   "type": "panel",
+   "also": [
+    "cape"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#24. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "6,749 triangles, 12 x 101 x 17 cm, mesh Body.Nightsong.Skirt"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Nightsong#25",
+   "match": {
+    "mesh": "Body.Nightsong.Skirt",
+    "triangles": 1824,
+    "centroid_cm": [
+     7,
+     32,
+     6
+    ]
+   },
+   "name": "Nightsong spike pendants at the drape ends",
+   "type": "pendant",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's Nightsong armour mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Nightsong_04#25. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,824 triangles, 23 x 39 x 24 cm, mesh Body.Nightsong.Skirt"
+   ],
+   "named_from": "parts sheet"
+  }
+ ]
+}

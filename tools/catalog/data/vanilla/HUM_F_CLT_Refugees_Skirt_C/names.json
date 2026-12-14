@@ -1,0 +1,41 @@
+{
+  "visual": "HUM_F_CLT_Refugees_Skirt_C",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Refugees_Skirt_C#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Refugees_Skirt_C_Mesh",
+        "triangles": 1572,
+        "centroid_cm": [
+          0,
+          94,
+          -1
+        ]
+      },
+      "name": "knee-length gathered wrap skirt with stepped hem panels",
+      "type": "skirt",
+      "also": [
+        "wrap skirt"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "waist on Spine1_M, legs on Hip twist bones; cloth flag on, driven by a ClothPhysics proxy",
+        "edges": "single sheet, back faces show black (thickness share ~0)",
+        "ends": "raw hem",
+        "closure": "none modelled; gathered waist",
+        "modelled": "gathers under the waist, folds",
+        "in_normal_map": "gathers, creases, worn hem",
+        "in_colour_only": null
+      },
+      "notes": "Stepped layered hem; Refugees Skirt, Corset (No Pants).",
+      "reference_value": 2,
+      "technique": [
+        "1,572 triangles drawn",
+        "proxy 602 triangles, not drawn",
+        "hangs 16 mm median, 77 mm p90 off the body"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

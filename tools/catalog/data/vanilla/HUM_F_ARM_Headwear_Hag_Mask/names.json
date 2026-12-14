@@ -1,0 +1,243 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Hag_Mask",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Hag_Mask#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hag_Mask_Mesh",
+    "triangles": 890,
+    "centroid_cm": [
+     0,
+     183,
+     -12
+    ]
+   },
+   "name": "long side branch, pair",
+   "type": "horn",
+   "also": [
+    "branch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "890 triangles, 42.0 x 14.2 x 7.8 cm, off skin median 318.49 mm",
+    "bones ; max None influences",
+    "thickness share 0.069, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hag_Mask#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hag_Mask_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     181,
+     -11
+    ]
+   },
+   "name": "top ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 7.1 x 6.9 x 2.7 cm, off skin median 280.69 mm",
+    "bones ; max None influences",
+    "thickness share 0.141, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hag_Mask#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hag_Mask_Mesh",
+    "triangles": 476,
+    "centroid_cm": [
+     0,
+     177,
+     -9
+    ]
+   },
+   "name": "thin side branch, pair",
+   "type": "horn",
+   "also": [
+    "branch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "476 triangles, 37.1 x 5.0 x 3.4 cm, off skin median 254.57 mm",
+    "bones ; max None influences",
+    "thickness share 0.055, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hag_Mask#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hag_Mask_Mesh",
+    "triangles": 566,
+    "centroid_cm": [
+     0,
+     169,
+     -9
+    ]
+   },
+   "name": "upper face plate",
+   "type": "mask",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "566 triangles, 14.4 x 19.8 x 6.3 cm, off skin median 181.01 mm",
+    "bones ; max None influences",
+    "thickness share 0.221, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hag_Mask#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hag_Mask_Mesh",
+    "triangles": 1356,
+    "centroid_cm": [
+     0,
+     169,
+     -11
+    ]
+   },
+   "name": "face mask",
+   "type": "mask",
+   "also": [
+    "face"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1356 triangles, 14.4 x 17.7 x 11.3 cm, off skin median 188.55 mm",
+    "bones ; max None influences",
+    "thickness share 0.185, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hag_Mask#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hag_Mask_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     9,
+     168,
+     -6
+    ]
+   },
+   "name": "small piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 4.0 x 3.1 x 1.2 cm, off skin median 151.99 mm",
+    "bones ; max None influences",
+    "thickness share 0.22, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hag_Mask#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hag_Mask_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     -9,
+     168,
+     -6
+    ]
+   },
+   "name": "small piece, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 4.1 x 3.1 x 1.1 cm, off skin median 152.11 mm",
+    "bones ; max None influences",
+    "thickness share 0.288, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

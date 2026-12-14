@@ -1,0 +1,1 @@
+One part (measured): a short sheer stocking sleeve round each ankle, 824 triangles for the pair, rigid to Knee_*. Its ragged lower edge is hidden in the shoe. It fills the gap between the stocking (which ends at the ankle) and the shoe opening; it is not a garment of its own. Lesson: fill the visible ankle only, cut the rest.

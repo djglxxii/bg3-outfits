@@ -1,0 +1,401 @@
+{
+ "visual": "HUM_F_ARM_Bard_BodyBot",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 1698,
+    "centroid_cm": [
+     -1,
+     120,
+     -13
+    ]
+   },
+   "name": "round buckle plate with a rope rim and curl scrolls, centre front",
+   "type": "buckle",
+   "also": [
+    "plate",
+    "rope rim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt",
+    "edges": "closed slab",
+    "ends": null,
+    "closure": null,
+    "modelled": "rim and scrolls",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1698 triangles, 7.9 x 8.0 x 1.3 cm, off skin median 12.64 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.986, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 470,
+    "centroid_cm": [
+     0,
+     120,
+     -2
+    ]
+   },
+   "name": "textured oval backing plate behind the buckle",
+   "type": "plate",
+   "also": [
+    "backing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet (0.16)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "hammered texture",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "470 triangles, 27.2 x 7.8 x 19.0 cm, off skin median 8.9 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.156, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     -1,
+     119,
+     -13
+    ]
+   },
+   "name": "sculpted songbird in relief on the buckle",
+   "type": "ornament",
+   "also": [
+    "bird",
+    "relief"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the buckle",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "full relief, feathers in the normal map",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "720 triangles, 8.4 x 8.9 x 1.1 cm, off skin median 16.33 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.901, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     118,
+     -13
+    ]
+   },
+   "name": "thin curled tendril round the buckle rim",
+   "type": "ornament",
+   "also": [
+    "scroll",
+    "tendril"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 9.8 x 7.3 x 0.7 cm, off skin median 14.59 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.996, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     -4,
+     118,
+     -13
+    ]
+   },
+   "name": "small curled tendril, her left",
+   "type": "ornament",
+   "also": [
+    "tendril"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 1.4 x 2.3 x 0.3 cm, off skin median 18.94 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     3,
+     118,
+     -13
+    ]
+   },
+   "name": "curved tendril, her right",
+   "type": "ornament",
+   "also": [
+    "tendril"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 2.8 x 3.9 x 0.7 cm, off skin median 14.1 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 656,
+    "centroid_cm": [
+     0,
+     116,
+     -13
+    ]
+   },
+   "name": "bird's feet and tail curls below the buckle",
+   "type": "ornament",
+   "also": [
+    "tendril",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "656 triangles, 2.5 x 1.5 x 0.4 cm, off skin median 14.89 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.997, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 542,
+    "centroid_cm": [
+     11,
+     104,
+     -10
+    ]
+   },
+   "name": "brocade skirt panel with dagged hem, her right hip",
+   "type": "panel",
+   "also": [
+    "dagging",
+    "zigzag hem",
+    "skirt panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the belt, cloth-flagged",
+    "edges": "doubled sheet (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "zigzag hem",
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "542 triangles, 22.3 x 26.9 x 13.3 cm, off skin median 30.73 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.898, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     -12,
+     104,
+     -9
+    ]
+   },
+   "name": "brocade skirt panel with dagged hem, her left hip",
+   "type": "panel",
+   "also": [
+    "dagging",
+    "skirt panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the belt",
+    "edges": "doubled sheet (0.86)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "468 triangles, 20.8 x 26.7 x 13.1 cm, off skin median 28.16 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.861, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 1198,
+    "centroid_cm": [
+     0,
+     97,
+     12
+    ]
+   },
+   "name": "long front skirt panel with a pointed dagged hem",
+   "type": "panel",
+   "also": [
+    "dagging",
+    "apron",
+    "skirt panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the belt",
+    "edges": "doubled sheet (0.89)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1198 triangles, 28.6 x 49.7 x 18.8 cm, off skin median 24.89 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.893, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_BodyBot#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_BodyBot_Mesh",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     94,
+     8
+    ]
+   },
+   "name": "back skirt panels with dagged hems, pair",
+   "type": "panel",
+   "also": [
+    "dagging",
+    "skirt panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the belt",
+    "edges": "doubled sheet (0.89)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1216 triangles, 40.8 x 44.5 x 17.3 cm, off skin median 19.33 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.894, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

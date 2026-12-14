@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Pants_Mesh",
+    "triangles": 2816,
+    "centroid_cm": [
+     0,
+     67,
+     2
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2816 triangles, 39.3 x 111.2 x 25.9 cm, off skin median 7.71 mm",
+    "bones Knee_R, Knee_L, Spine1_M; max 4 influences",
+    "thickness share 0.127, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

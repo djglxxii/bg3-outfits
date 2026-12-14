@@ -1,0 +1,635 @@
+{
+ "visual": "HUM_F_ARM_Gloves_of_Defense",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     41,
+     124,
+     4
+    ]
+   },
+   "name": "small ornament, 1",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 2.0 x 2.8 x 1.1 cm, off skin median 12.13 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.99, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     41,
+     124,
+     3
+    ]
+   },
+   "name": "small ornament, 2",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "334 triangles, 1.9 x 2.5 x 1.5 cm, off skin median 13.13 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.942, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 210,
+    "centroid_cm": [
+     -40,
+     124,
+     3
+    ]
+   },
+   "name": "small ornament, 3",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "210 triangles, 1.2 x 2.4 x 1.5 cm, off skin median 13.94 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.888, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     -41,
+     124,
+     4
+    ]
+   },
+   "name": "small ornament, 4",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 2.8 x 3.1 x 1.3 cm, off skin median 13.45 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.99, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -40,
+     124,
+     3
+    ]
+   },
+   "name": "small ornament, 5",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 2.7 x 2.8 x 1.2 cm, off skin median 17.91 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.969, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 4664,
+    "centroid_cm": [
+     0,
+     123,
+     0
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [
+    "forearm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4664 triangles, 123.3 x 18.9 x 14.7 cm, off skin median 5.21 mm",
+    "bones Elbow_Twist_L, Elbow_Twist_R, Elbow_R; max 4 influences",
+    "thickness share 0.25, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     46,
+     122,
+     2
+    ]
+   },
+   "name": "small ornament, 7",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.3 x 0.5 x 0.8 cm, off skin median 6.11 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.976, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     46,
+     122,
+     1
+    ]
+   },
+   "name": "small ornament, 8",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 3.2 x 2.4 x 1.4 cm, off skin median 8.95 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.969, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -46,
+     122,
+     1
+    ]
+   },
+   "name": "small ornament, 9",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 2.7 x 2.3 x 1.3 cm, off skin median 8.13 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.953, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     -47,
+     122,
+     2
+    ]
+   },
+   "name": "small ornament, 10",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 3.8 x 2.3 x 2.0 cm, off skin median 6.88 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.99, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 194,
+    "centroid_cm": [
+     46,
+     122,
+     2
+    ]
+   },
+   "name": "small ornament, 11",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "194 triangles, 2.5 x 1.6 x 1.5 cm, off skin median 9.57 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.919, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 194,
+    "centroid_cm": [
+     -46,
+     122,
+     1
+    ]
+   },
+   "name": "small ornament, 12",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "194 triangles, 2.1 x 1.6 x 1.4 cm, off skin median 8.72 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.929, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 116,
+    "centroid_cm": [
+     46,
+     122,
+     2
+    ]
+   },
+   "name": "small ornament, 13",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "116 triangles, 4.3 x 2.4 x 2.2 cm, off skin median 9.54 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.983, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 832,
+    "centroid_cm": [
+     -49,
+     121,
+     1
+    ]
+   },
+   "name": "small ornament, 14",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "832 triangles, 5.1 x 2.9 x 4.0 cm, off skin median 5.05 mm",
+    "bones Elbow_Twist_L; max 2 influences",
+    "thickness share 0.981, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 924,
+    "centroid_cm": [
+     49,
+     121,
+     1
+    ]
+   },
+   "name": "small ornament, 15",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "924 triangles, 5.3 x 3.0 x 4.3 cm, off skin median 4.87 mm",
+    "bones Elbow_Twist_R; max 2 influences",
+    "thickness share 0.981, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     51,
+     121,
+     1
+    ]
+   },
+   "name": "small ornament, 16",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 3.0 x 1.7 x 0.5 cm, off skin median 5.07 mm",
+    "bones Elbow_Twist_R; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     -51,
+     121,
+     1
+    ]
+   },
+   "name": "small ornament, 17",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 3.0 x 1.7 x 0.5 cm, off skin median 5.34 mm",
+    "bones Elbow_Twist_L; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     -51,
+     121,
+     0
+    ]
+   },
+   "name": "small ornament, 18",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 2.0 x 1.2 x 1.8 cm, off skin median 4.7 mm",
+    "bones Elbow_Twist_L; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_of_Defense#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_of_Defense_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "small ornament, 19",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 108.4 x 1.1 x 0.5 cm, off skin median 3.77 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.99, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

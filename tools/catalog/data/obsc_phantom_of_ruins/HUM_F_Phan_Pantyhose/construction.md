@@ -1,0 +1,1 @@
+One footless skin-tight shell, waist to ankle (z 0.20-1.12 m), 2,196 triangles, 2.6 mm off the skin, single sheet (measured). The fishnet and the back seam line are in the colour and normal maps; no modelled holes (from the pictures). Shipped in the Helmet slot.

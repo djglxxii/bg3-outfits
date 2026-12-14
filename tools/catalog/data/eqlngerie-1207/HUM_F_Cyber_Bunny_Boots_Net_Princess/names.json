@@ -1,0 +1,281 @@
+{
+ "visual": "HUM_F_Cyber_Bunny_Boots_Net_Princess",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots_Net_Princess#01",
+   "match": {
+    "mesh": "Boots.Net.UV1.Princess",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     114,
+     0
+    ]
+   },
+   "name": "net tights: back waist panel under the leotard, stepped top edge",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net drawn in the texture, not modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 84, Spine1_M 40, Spine2_M 14, max 4 influences (measured)",
+    "edges": "single sheet at the skin, thickness share 0.0-0.04 (measured); raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "a copy of the body surface",
+    "in_normal_map": null,
+    "in_colour_only": "net pattern by texture (fine speckle at this scale)"
+   },
+   "notes": "The stepped top edge hides under the leotard back.",
+   "reference_value": 1,
+   "technique": [
+    "200 triangles; Root_M, Spine1_M, Spine2_M (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots_Net_Princess#02",
+   "match": {
+    "mesh": "Boots.Net.UV1.Princess",
+    "triangles": 568,
+    "centroid_cm": [
+     0,
+     97,
+     9
+    ]
+   },
+   "name": "net tights: seat and back of the thighs",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net drawn in the texture, not modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 119, Hip twists 100 each, max 4 influences (measured)",
+    "edges": "single sheet at the skin, thickness share 0.0-0.04 (measured); raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "a copy of the body surface",
+    "in_normal_map": null,
+    "in_colour_only": "net pattern by texture (fine speckle at this scale)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "568 triangles; off the skin 11.6 mm median (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots_Net_Princess#03",
+   "match": {
+    "mesh": "Boots.Net.UV1.Princess",
+    "triangles": 309,
+    "centroid_cm": [
+     0,
+     96,
+     -6
+    ]
+   },
+   "name": "net tights: front of the thighs with a crotch bridge",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net drawn in the texture, not modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 85, Hip twists 55 each (measured)",
+    "edges": "single sheet at the skin, thickness share 0.0-0.04 (measured); raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "a copy of the body surface",
+    "in_normal_map": null,
+    "in_colour_only": "net pattern by texture (fine speckle at this scale)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "309 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots_Net_Princess#04",
+   "match": {
+    "mesh": "Boots.Net.UV1.Princess",
+    "triangles": 114,
+    "centroid_cm": [
+     0,
+     92,
+     -1
+    ]
+   },
+   "name": "net tights: inner-thigh gusset strip",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net drawn in the texture, not modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twists and Root_M (measured)",
+    "edges": "single sheet at the skin, thickness share 0.0-0.04 (measured); raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "a copy of the body surface",
+    "in_normal_map": null,
+    "in_colour_only": "net pattern by texture (fine speckle at this scale)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "114 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots_Net_Princess#05",
+   "match": {
+    "mesh": "Boots.Net.UV1.Princess",
+    "triangles": 1252,
+    "centroid_cm": [
+     0,
+     50,
+     3
+    ]
+   },
+   "name": "net tights: legs from thigh to ankle, pair",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net drawn in the texture, not modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the body under the leotard",
+    "edges": "single sheet at the skin, thickness share 0.0-0.04 (measured); raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "a copy of the body surface",
+    "in_normal_map": null,
+    "in_colour_only": "net pattern by texture (fine speckle at this scale)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,252 triangles for the pair; 2 mm off the skin (measured)",
+    "Knee 190+, Hip 60, Hip twist 02 47 per side, max 3 influences (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots_Net_Princess#06",
+   "match": {
+    "mesh": "Boots.Net.UV1.Princess",
+    "triangles": 1804,
+    "centroid_cm": [
+     0,
+     6,
+     1
+    ]
+   },
+   "name": "net tights: foot upper with modelled toes, pair",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net drawn in the texture, not modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the body under the leotard",
+    "edges": "single sheet at the skin, thickness share 0.0-0.04 (measured); raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "a copy of the body surface",
+    "in_normal_map": null,
+    "in_colour_only": "net pattern by texture (fine speckle at this scale)"
+   },
+   "notes": "Foot weighted to the knee bone; it rides inside the shoe.",
+   "reference_value": 1,
+   "technique": [
+    "1,804 triangles for the pair (measured)",
+    "rigid: Knee_L/R only, 1 influence (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Boots_Net_Princess#07",
+   "match": {
+    "mesh": "Boots.Net.UV1.Princess",
+    "triangles": 924,
+    "centroid_cm": [
+     0,
+     2,
+     0
+    ]
+   },
+   "name": "net tights: sole with toes, pair",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "net drawn in the texture, not modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to the body under the leotard",
+    "edges": "single sheet at the skin, thickness share 0.0-0.04 (measured); raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "a copy of the body surface",
+    "in_normal_map": null,
+    "in_colour_only": "net pattern by texture (fine speckle at this scale)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "924 triangles for the pair; rigid to Knee_L/R, 1 influence (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

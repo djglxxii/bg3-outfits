@@ -1,0 +1,157 @@
+{
+ "visual": "HUM_F_CLT_Circus_Belt_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Circus_Belt_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Circus_Belt_A_Mesh",
+    "triangles": 777,
+    "centroid_cm": [
+     3,
+     117,
+     -6
+    ]
+   },
+   "name": "thin belt strap with its end hanging down past the buckle",
+   "type": "belt",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "narrow strap worn low, the buckle at her right front"
+    },
+    {
+     "type": "eyelet",
+     "note": "holes on the hanging end, painted, not cut"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M, Root_M (3-4 influences)",
+    "edges": "single-sided strap with a thin edge, thickness share 0.29",
+    "ends": "the end passes through the D buckle #04 and the keeper #02, then turns down and hangs as a tongue with a rounded tip",
+    "closure": "D buckle #04 with prong #03",
+    "modelled": "strap, the turn-down and rounded tip",
+    "in_normal_map": "edge wear, holes",
+    "in_colour_only": "worn red-brown leather"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "777 tris, 26 x 10 x 19 cm, z 1.10-1.20 m, 6 mm off the skin",
+    "turn the strap end down after the buckle so it hangs instead of lying flat round the waist"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Circus_Belt_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Circus_Belt_A_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     -2,
+     116,
+     -12
+    ]
+   },
+   "name": "belt keeper beside the buckle",
+   "type": "belt loop",
+   "also": [],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "short upright bar standing on the strap beside the buckle"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M; sits on #01",
+    "edges": "closed solid bar, thickness share 0.99, not a loop round the strap",
+    "ends": null,
+    "closure": null,
+    "modelled": "solid lozenge",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "A keeper suggested by a closed solid laid over the strap; the strap does not pass through it.",
+   "reference_value": 1,
+   "technique": [
+    "132 tris, 1 x 3 x 2 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Circus_Belt_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Circus_Belt_A_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     2,
+     116,
+     -13
+    ]
+   },
+   "name": "buckle prong",
+   "type": "buckle",
+   "also": [],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "short bar with one tapered end, lying across the strap inside the frame"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M",
+    "edges": "open tube; 6 boundary edges at its open ends, hidden against the frame and the strap",
+    "ends": "one end tapered, the other cut square against the frame; not wrapped round the bar",
+    "closure": null,
+    "modelled": "prong",
+    "in_normal_map": null,
+    "in_colour_only": "bare steel"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "52 tris, 2 x 1 x 1 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Circus_Belt_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Circus_Belt_A_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     2,
+     116,
+     -13
+    ]
+   },
+   "name": "D-shaped buckle frame",
+   "type": "buckle",
+   "also": [],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "D frame of round section"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M (3 influences)",
+    "edges": "closed tube, thickness share 0.97",
+    "ends": null,
+    "closure": null,
+    "modelled": "frame as a bent round bar",
+    "in_normal_map": null,
+    "in_colour_only": "bare steel with dark grime"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "208 tris, 3 x 3 x 1 cm, 11 mm off the skin"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

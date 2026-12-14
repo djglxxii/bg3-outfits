@@ -1,0 +1,181 @@
+{
+ "visual": "HUM_F_CLT_Camp_Deva_A_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Deva_A_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Deva_A_Body_straps_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     0,
+     10,
+     5
+    ]
+   },
+   "name": "ankle straps",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "608 triangles, 25.6 x 2.5 x 9.5 cm, off skin median 2.0 mm",
+    "bones Knee_L, Knee_R, Ankle_R; max 2 influences",
+    "thickness share 0.663, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Deva_A_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Deva_A_Footwear_low_Mesh",
+    "triangles": 230,
+    "centroid_cm": [
+     0,
+     4,
+     7
+    ]
+   },
+   "name": "toe strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "230 triangles, 27.5 x 8.5 x 7.3 cm, off skin median 2.75 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.622, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Deva_A_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Deva_A_Footwear_low_Mesh",
+    "triangles": 426,
+    "centroid_cm": [
+     0,
+     3,
+     -5
+    ]
+   },
+   "name": "foot strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "426 triangles, 31.2 x 5.5 x 9.0 cm, off skin median 4.89 mm",
+    "bones Ankle_R, Ankle_L, Toes_L; max 3 influences",
+    "thickness share 0.524, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Deva_A_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Deva_A_Footwear_low_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     2,
+     -9
+    ]
+   },
+   "name": "thin foot strap",
+   "type": "strap",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 31.1 x 3.8 x 4.5 cm, off skin median 4.9 mm",
+    "bones Toes_L, Toes_R; max 2 influences",
+    "thickness share 0.532, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Deva_A_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Deva_A_Footwear_low_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     0,
+     -3
+    ]
+   },
+   "name": "sole",
+   "type": "sole",
+   "also": [
+    "sandal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 31.5 x 0.8 x 26.0 cm, off skin median 8.37 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 2 influences",
+    "thickness share 0.847, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

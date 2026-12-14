@@ -1,0 +1,650 @@
+{
+ "visual": "HUM_F_Cyber_Bunny_Body_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#01",
+   "match": {
+    "mesh": "Body.Neck.UV1.v2",
+    "triangles": 2612,
+    "centroid_cm": [
+     0,
+     155,
+     -3
+    ]
+   },
+   "name": "turned-down shirt collar with stand and fall and long pointed tips, open at centre front",
+   "type": "collar",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand and fall in one folded band, long points"
+    },
+    {
+     "type": "embossing",
+     "note": "small leaf ornaments on each point, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck, Chest_M 1,318 and Neck_M 104 (measured); brooches #02/#03 sit on the points, the tie tab #04 comes out under the front gap",
+    "edges": "open sheet folded over at the roll line, thickness share 0.57, 224 boundary edges (measured): stand and fall are two layers of one band; outer edge a soft rolled lip (from the pictures)",
+    "ends": "points end sharp, about 7 cm below the roll (from the pictures)",
+    "closure": "open at centre front; no fastening modelled",
+    "modelled": "stand, roll line, fall, points",
+    "in_normal_map": "leaf ornaments on the points, soft cloth",
+    "in_colour_only": "gold of the leaf ornaments"
+   },
+   "notes": "Sits 28 mm off the skin (median, measured) so it stands clear of the neck. Sits over the high cyber collar of the Cloak_v2 sleeves item when both are worn (from the pictures).",
+   "reference_value": 3,
+   "technique": [
+    "2,612 triangles, 16 x 10 x 16 cm, z 1.51-1.61 m (measured)",
+    "fold the band at the roll line so stand and fall are one piece; draw the fall's front corners out to points",
+    "818 texels/m; max 3 influences, nearly all Chest_M"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#02",
+   "match": {
+    "mesh": "Body.Neck.UV1.v2",
+    "triangles": 2038,
+    "centroid_cm": [
+     -5,
+     154,
+     -5
+    ]
+   },
+   "name": "ornate brooch on the collar point, her left: oval faceted red stone in a rope-twist bezel with four acanthus leaves",
+   "type": "brooch",
+   "also": [
+    "gem",
+    "leaf"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted oval stone, facets modelled, red by colour"
+    },
+    {
+     "type": "leaf",
+     "note": "four carved acanthus leaves round the bezel, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "pinned on the collar point #01, Chest_M only (measured)",
+    "edges": "open sheet, thickness share 0.81-0.84, 362 boundary edges (measured): a relief shell with no back",
+    "ends": null,
+    "closure": null,
+    "modelled": "stone facets, rope bezel, leaves",
+    "in_normal_map": "fine leaf veining",
+    "in_colour_only": "gold and red by colour"
+   },
+   "notes": "Sculpt-grade hardware; at game distance a normal-mapped disc would read the same.",
+   "reference_value": 2,
+   "technique": [
+    "2,038 triangles for a 3 cm brooch (measured): costly for its size",
+    "Chest_M only, max 3 influences, 2,384 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#03",
+   "match": {
+    "mesh": "Body.Neck.UV1.v2",
+    "triangles": 2038,
+    "centroid_cm": [
+     5,
+     153,
+     -5
+    ]
+   },
+   "name": "ornate brooch on the collar point, her right: oval faceted red stone in a rope-twist bezel with four acanthus leaves",
+   "type": "brooch",
+   "also": [
+    "gem",
+    "leaf"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted oval stone, facets modelled, red by colour"
+    },
+    {
+     "type": "leaf",
+     "note": "four carved acanthus leaves round the bezel, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "pinned on the collar point #01, Chest_M only (measured)",
+    "edges": "open sheet, thickness share 0.81-0.84, 362 boundary edges (measured): a relief shell with no back",
+    "ends": null,
+    "closure": null,
+    "modelled": "stone facets, rope bezel, leaves",
+    "in_normal_map": "fine leaf veining",
+    "in_colour_only": "gold and red by colour"
+   },
+   "notes": "Sculpt-grade hardware; at game distance a normal-mapped disc would read the same.",
+   "reference_value": 2,
+   "technique": [
+    "2,038 triangles for a 3 cm brooch (measured): costly for its size",
+    "Chest_M only, max 3 influences, 2,384 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#04",
+   "match": {
+    "mesh": "Body.Neck.UV1.v2",
+    "triangles": 381,
+    "centroid_cm": [
+     0,
+     151,
+     -8
+    ]
+   },
+   "name": "folded cravat tab: a wrapped band at the throat over a straight pointed blade with a chevron stripe",
+   "type": "necktie",
+   "also": [
+    "wrap"
+   ],
+   "features": [
+    {
+     "type": "necktie",
+     "note": "one pointed blade 11 cm long, single sheet"
+    },
+    {
+     "type": "wrap",
+     "note": "a horizontal band wrapped across the top stands in for the knot; its folds are modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from under the collar's front gap; Chest_M only (215 vertices, measured); touches collar #01 and chains #05/#06",
+    "edges": "single sheet, thickness share 0.051, 47 boundary edges (measured): blade edges raw; the wrap band is a short tube round the blade top",
+    "ends": "blade ends in a point at z 1.44 m; top tucks under the collar, no neck band anywhere",
+    "closure": "none (a real cravat would tie behind the neck)",
+    "modelled": "wrap band with creases, blade, chevron ridge",
+    "in_normal_map": "chevron edge relief",
+    "in_colour_only": "orange chevron stripe, black blade"
+   },
+   "notes": "Cheap way to show a tie: a blade plus a wrap band, no knot geometry and no band round the neck. Paper-thin blade edges.",
+   "reference_value": 3,
+   "technique": [
+    "381 triangles, 7 x 11 x 10 cm (measured)",
+    "no neck band: the collar hides where a band would run, so only the front is built",
+    "rigid in effect: one bone, Chest_M, max 3 influences"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#05",
+   "match": {
+    "mesh": "Body.Neck.UV2.v2",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     151,
+     -8
+    ]
+   },
+   "name": "flat gold chain swag between the two collar brooches, upper strand",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb links drawn on a flat strip, cut out by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from brooch #02 to brooch #03; Chest_M only (measured)",
+    "edges": "flat card strip, 58 boundary edges, thickness share 0.66 (measured)",
+    "ends": "both ends under the brooches",
+    "closure": null,
+    "modelled": "the strip only",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links cut out by alpha (from the textured view)"
+   },
+   "notes": "Flat card chain; reads as links from the front, a ribbon edge-on.",
+   "reference_value": 2,
+   "technique": [
+    "56 triangles, 10 x 6 x 6 cm, 4,754 texels/m (measured)",
+    "chain as a card: a strip a few mm wide with link texture and alpha"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#06",
+   "match": {
+    "mesh": "Body.Neck.UV2.v2",
+    "triangles": 70,
+    "centroid_cm": [
+     0,
+     150,
+     -9
+    ]
+   },
+   "name": "flat gold chain swag between the two collar brooches, lower strand",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb links drawn on a flat strip, cut out by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from below the brooches, lower than #05; Chest_M only (measured)",
+    "edges": "flat card strip, 72 boundary edges, thickness share 0.75 (measured)",
+    "ends": "both ends under the brooch drops",
+    "closure": null,
+    "modelled": "the strip only",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links cut out by alpha"
+   },
+   "notes": "Pair of #05, longer swag.",
+   "reference_value": 2,
+   "technique": [
+    "70 triangles, 10 x 8 x 7 cm, 4,728 texels/m (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#07",
+   "match": {
+    "mesh": "Body.UV1",
+    "triangles": 211,
+    "centroid_cm": [
+     0,
+     130,
+     -4
+    ]
+   },
+   "name": "inner liner closing the inside of the leotard top: heart-shaped filler behind the bust",
+   "type": "lining",
+   "also": [],
+   "features": [
+    {
+     "type": "lining",
+     "note": "low-poly cap seen only through the top opening"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the top edge of the front #10 and back #12; Chest_M, Spine2_M, Spine1_M (measured)",
+    "edges": "single sheet, thickness share 0.011, 139 boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "a coarse shell",
+    "in_normal_map": null,
+    "in_colour_only": "dark grey"
+   },
+   "notes": "Hides the gap between the garment and the body when looking down into the top. Cut for the larger-bust body: structure only; off-skin numbers are against the standard body and mean little at the bust. Body zone chest from bones; it sits inside, not on the surface.",
+   "reference_value": 1,
+   "technique": [
+    "211 triangles, 28 x 30 x 25 cm, 198 texels/m (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cyber-bunny-suit",
+    "what": "Cyber Bunny strapless leotard: front, back, side lacing",
+    "role": "inner filler"
+   }
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#08",
+   "match": {
+    "mesh": "Body.UV2",
+    "triangles": 436,
+    "centroid_cm": [
+     0,
+     128,
+     4
+    ]
+   },
+   "name": "small strap-end tabs with domed studs on the back piece's edges, two per side",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "shaped leather tab"
+    },
+    {
+     "type": "stud",
+     "note": "one domed stud on each tab, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "on the top and the side edge of the back piece #12; Spine2_M 128, Chest_M 118 (measured)",
+    "edges": "small closed-looking blocks, thickness share 0.86 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "tabs and studs",
+    "in_normal_map": null,
+    "in_colour_only": "black"
+   },
+   "notes": "Decorative fastening points; nothing runs from them.",
+   "reference_value": 1,
+   "technique": [
+    "436 triangles for the four tabs (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#09",
+   "match": {
+    "mesh": "Body.UV1",
+    "triangles": 276,
+    "centroid_cm": [
+     -8,
+     127,
+     -13
+    ]
+   },
+   "name": "small gold waist ornament on the front, her left: domed disc with two spikes",
+   "type": "stud",
+   "also": [
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "stud",
+     "note": "domed disc"
+    },
+    {
+     "type": "spike",
+     "note": "two tapered spikes up and down"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front #10 at the waist, her left; Spine2_M only (measured)",
+    "edges": "closed shell, thickness share 0.86 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "disc and spikes",
+    "in_normal_map": null,
+    "in_colour_only": "gold by colour"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 2 x 4 x 2 cm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#10",
+   "match": {
+    "mesh": "Body.UV1",
+    "triangles": 4028,
+    "centroid_cm": [
+     0,
+     123,
+     -11
+    ]
+   },
+   "name": "strapless leotard front: sweetheart bust, side seams to the hip, high-cut legs, narrowing to the crotch",
+   "type": "bodysuit",
+   "also": [
+    "seam",
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "bodysuit",
+     "note": "front half of a strapless leotard"
+    },
+    {
+     "type": "seam",
+     "note": "princess seams from the bust to the hip, modelled as shallow grooves"
+    },
+    {
+     "type": "eyelet",
+     "note": "two pairs of gold rings at each side, where the side lacing #11 starts"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, skinned: Chest_M 822, Spine1_M 423, Root_M 381, Spine2_M 374, Hip_R_Twist_01 59, Hip_L_Twist_01 56, max 4 influences (measured)",
+    "edges": "single sheet, thickness share 0.017, 200 boundary edges (measured): leg openings and top edge are raw single edges, no binding",
+    "ends": null,
+    "closure": "none at the front; it meets the back #12 at the crotch and is joined at the sides by the lacing #11 (from the pictures)",
+    "modelled": "bust cups shaped by the sheet, princess seams, crotch shape",
+    "in_normal_map": "creases at the waist and hip, leather grain",
+    "in_colour_only": "black, gold eyelet rings"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are against the standard body and mean little at the bust. The garment is cut in two: this front and the back #12, with the side lacing over the side gap.",
+   "reference_value": 3,
+   "technique": [
+    "4,028 triangles, 29 x 51 x 26 cm, z 0.94-1.45 m (measured)",
+    "off the skin: median 10.8 mm, p90 40.7 mm over the whole piece (measured; the p90 is the bust)",
+    "hip area carried by Root_M with a light Hip twist share (115 of 2,115 vertices vote thigh)",
+    "941 texels/m BM, 1,882 NM"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cyber-bunny-suit",
+    "what": "Cyber Bunny strapless leotard: front, back, side lacing",
+    "role": "front"
+   }
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#11",
+   "match": {
+    "mesh": "Body.UV2",
+    "triangles": 8533,
+    "centroid_cm": [
+     0,
+     120,
+     -1
+    ]
+   },
+   "name": "side lacing, pair: round cord zig-zagging between front and back, a bow at the top, two tails hanging to aglets",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "bow"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "about five passes per side (from the pictures)"
+    },
+    {
+     "type": "cord",
+     "note": "round tube cord"
+    },
+    {
+     "type": "bow",
+     "note": "small tied bow at the top of each side"
+    }
+   ],
+   "construction": {
+    "held_by": "over the side gap between front #10 and back #12; Spine2_M 1,780, Spine1_M 1,754, Root_M 810 (measured)",
+    "edges": "round tubes, open-ended, thickness share 0.997, 134 boundary edges (measured)",
+    "ends": "top: a bow; bottom: two tails ending in the aglets #14/#15",
+    "closure": "lacing over the side gap; decorative, the leotard is not cut open under it (from the pictures)",
+    "modelled": "cord, bow, tails",
+    "in_normal_map": null,
+    "in_colour_only": "black"
+   },
+   "notes": "Round modelled cord is expensive at this density; a flat strip would halve it.",
+   "reference_value": 3,
+   "technique": [
+    "8,533 triangles for the pair, 34 x 17 x 13 cm (measured): about 850 per pass",
+    "4.2 mm off the skin median, 11.2 mm p90 (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cyber-bunny-suit",
+    "what": "Cyber Bunny strapless leotard: front, back, side lacing",
+    "role": "side lacing"
+   }
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#12",
+   "match": {
+    "mesh": "Body.UV1",
+    "triangles": 1736,
+    "centroid_cm": [
+     0,
+     117,
+     6
+    ]
+   },
+   "name": "strapless leotard back: deep V scoop to the waist, centre back seam, cut to a thong at the crotch",
+   "type": "bodysuit",
+   "also": [
+    "seam",
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "bodysuit",
+     "note": "back half of a strapless leotard"
+    },
+    {
+     "type": "seam",
+     "note": "centre back seam with a gold stitch mark at the waist"
+    },
+    {
+     "type": "tab",
+     "note": "stud tabs #08 on its edges"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, skinned: Root_M 347, Spine1_M 285, Spine2_M 222, Chest_M 101, Hip twists 5 and 3, max 4 influences (measured)",
+    "edges": "single sheet, thickness share 0.082, 188 boundary edges (measured): raw edges",
+    "ends": null,
+    "closure": "meets the front at the crotch; sides laced by #11",
+    "modelled": "V back, wings to the side, gathered folds at the side edges",
+    "in_normal_map": "gathers at the side edges",
+    "in_colour_only": "black, gold stitch mark"
+   },
+   "notes": "The tail #13 sits on it at the small of the back.",
+   "reference_value": 3,
+   "technique": [
+    "1,736 triangles, 26 x 38 x 15 cm, z 0.95-1.33 m (measured)",
+    "off the skin: median 5.5 mm, p90 18.9 mm (measured)",
+    "1,005 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "cyber-bunny-suit",
+    "what": "Cyber Bunny strapless leotard: front, back, side lacing",
+    "role": "back"
+   }
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#13",
+   "match": {
+    "mesh": "Body.Tail",
+    "triangles": 1344,
+    "centroid_cm": [
+     0,
+     110,
+     14
+    ]
+   },
+   "name": "puff tail at the small of the back: lumpy ball with a scaled fur pattern",
+   "type": "animal tail",
+   "also": [],
+   "features": [
+    {
+     "type": "animal tail",
+     "note": "closed lumpy ball"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back #12; Root_M only (674 vertices), max 2 influences (measured)",
+    "edges": "closed shell, no boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lumpy ball",
+    "in_normal_map": "fine scale pattern standing in for fur",
+    "in_colour_only": "grey"
+   },
+   "notes": "Rigid on Root_M: it cannot bounce.",
+   "reference_value": 2,
+   "technique": [
+    "1,344 triangles, 8 x 9 x 8 cm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#14",
+   "match": {
+    "mesh": "Body.UV2",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     110,
+     -3
+    ]
+   },
+   "name": "metal aglet on the side lacing tail, upper, pair",
+   "type": "cord",
+   "also": [],
+   "features": [
+    {
+     "type": "cord",
+     "note": "cylindrical aglet tip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the end of a lacing tail #11; Root_M (measured)",
+    "edges": "closed capped cylinder (measured)",
+    "ends": "end of the cord tail",
+    "closure": null,
+    "modelled": "tip",
+    "in_normal_map": null,
+    "in_colour_only": "gold"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "128 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Cyber_Bunny_Body_Queen#15",
+   "match": {
+    "mesh": "Body.UV2",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     106,
+     2
+    ]
+   },
+   "name": "metal aglet on the side lacing tail, lower, pair",
+   "type": "cord",
+   "also": [],
+   "features": [
+    {
+     "type": "cord",
+     "note": "cylindrical aglet tip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the end of the longer lacing tail; Root_M 34, Hip twists 17 each (measured)",
+    "edges": "closed capped cylinder (measured)",
+    "ends": "end of the cord tail",
+    "closure": null,
+    "modelled": "tip",
+    "in_normal_map": null,
+    "in_colour_only": "gold"
+   },
+   "notes": "Touches nothing in the measure: the tail it ends is in #11.",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

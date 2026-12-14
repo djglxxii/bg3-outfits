@@ -1,0 +1,720 @@
+{
+ "visual": "HUM_F_CLT_Alfira_Collar",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     5,
+     149,
+     -7
+    ]
+   },
+   "name": "barrel toggle at the collar's front edge, her right",
+   "type": "link",
+   "also": [
+    "clasp",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "link",
+     "note": "grooved barrel toggle, 2 cm, two grooves in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the collar's front edge at her right, end of the front strap #03, Chest_M",
+    "edges": "closed barrel shape (thickness share 0.51)",
+    "ends": "the front strap #03 butts into its middle",
+    "closure": "one of two barrel toggles joined by the short strap #03 across the collar opening; no loop is modelled, so the toggles and strap read as a fixed bridge",
+    "modelled": "barrel only; grooves in the normal map",
+    "in_normal_map": "two grooves",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "The fastening is a pair: this toggle and the one modelled on the end of #03.",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 1.3 x 2.0 x 1.6 cm",
+    "skinned to Chest_M only"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 952,
+    "centroid_cm": [
+     0,
+     149,
+     2
+    ]
+   },
+   "name": "pointed jester collar, layered points over shoulders and back",
+   "type": "collar",
+   "also": [
+    "mantle",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "about 16 dagger points in two alternating dye colours"
+    },
+    {
+     "type": "trim",
+     "note": "thin hanging threads between points"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the shoulders round the neck, skinned to Chest_M, scapulae, shoulder twists, Neck_M (measured)",
+    "edges": "open sheet, thickness share 0.054 (measured); points have a rolled edge in the normal map",
+    "ends": "points end free; bells #04-#18 sit on the tips",
+    "closure": "none on the collar itself; held at the front by the cord #03 and toggle #01",
+    "modelled": "the layered points as separate flaps",
+    "in_normal_map": "edge rolls, stitching, leather grain",
+    "in_colour_only": "points alternate Cloth_Primary/Secondary (0.49/0.51)"
+   },
+   "notes": "Worth cutting from for a harlequin or jester collar: flaps follow the shoulder bones without simulation.",
+   "reference_value": 3,
+   "technique": [
+    "952 triangles, 51 x 23 x 30 cm",
+    "no cloth simulation: points are skinned to shoulder twist bones so they lift with the arm",
+    "median 17.6 mm off the skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     -1,
+     149,
+     -7
+    ]
+   },
+   "name": "flat leather strap across the collar opening with a barrel toggle at her left end",
+   "type": "strap",
+   "also": [
+    "link",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap 9 cm, slightly curved, cut square at the free end"
+    },
+    {
+     "type": "link",
+     "note": "barrel toggle modelled on its left end, twin of #01"
+    }
+   ],
+   "construction": {
+    "held_by": "spans the front opening of the collar between the two toggles, Chest_M",
+    "edges": "closed strap with toggle (thickness share 0.77)",
+    "ends": "toggle at her left end; the other end meets toggle #01 at her right",
+    "closure": "toggle-and-strap bridge across the front opening; nothing modelled lets it come apart",
+    "modelled": "flat strap and one barrel toggle",
+    "in_normal_map": "grooves on the toggle, leather grain",
+    "in_colour_only": "strap leather red-brown, toggle metal (0.55/0.45)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "228 triangles, 8.8 cm long, strap about 1 cm wide",
+    "rigid to Chest_M"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -26,
+     146,
+     7
+    ]
+   },
+   "name": "round bell bead on a collar point, her left shoulder",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Shoulder_L_Twist_01 (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     27,
+     146,
+     3
+    ]
+   },
+   "name": "round bell bead on a collar point, her right shoulder",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Shoulder_R_Twist_01 (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -26,
+     146,
+     -1
+    ]
+   },
+   "name": "round bell bead on a collar point, her left shoulder",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Shoulder_L_Twist_01 (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     24,
+     144,
+     9
+    ]
+   },
+   "name": "round bell bead on a collar point, her right shoulder",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Shoulder_R_Twist_01 (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     23,
+     143,
+     -4
+    ]
+   },
+   "name": "round bell bead on a collar point, her right shoulder",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Shoulder_R_Twist_01 (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -23,
+     141,
+     11
+    ]
+   },
+   "name": "round bell bead on a collar point, her left shoulder",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Shoulder_L_Twist_01 (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     15,
+     139,
+     12
+    ]
+   },
+   "name": "round bell bead on a collar point, her right back",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Scapula_R (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -18,
+     139,
+     -6
+    ]
+   },
+   "name": "round bell bead on a collar point, her left shoulder",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Shoulder_L_Twist_01 (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     6,
+     139,
+     -15
+    ]
+   },
+   "name": "round bell bead on a collar point, front, her right",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm ball; the bell's mouth slot is only in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Chest_M (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "plain 80-triangle ball",
+    "in_normal_map": "sleigh-bell mouth slot",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02; the bell reads only through the normal-map slot",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -13,
+     138,
+     -12
+    ]
+   },
+   "name": "round bell bead on a collar point, front, her left",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Chest_M (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -5,
+     138,
+     -16
+    ]
+   },
+   "name": "round bell bead on a collar point, front, her left",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Chest_M (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     16,
+     138,
+     -9
+    ]
+   },
+   "name": "round bell bead on a collar point, front, her right",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Chest_M (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     7,
+     136,
+     14
+    ]
+   },
+   "name": "round bell bead on a collar point, back, her right",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Chest_M (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -11,
+     136,
+     13
+    ]
+   },
+   "name": "round bell bead on a collar point, back, her left",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Chest_M (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Collar#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Collar_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -2,
+     135,
+     15
+    ]
+   },
+   "name": "round bell bead on a collar point, back, her left",
+   "type": "charm",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "2.6 cm closed ball on a point tip"
+    }
+   ],
+   "construction": {
+    "held_by": "rides the collar point tip, rigid to Chest_M (measured)",
+    "edges": "closed solid ball, no boundary edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "ball",
+    "in_normal_map": "engraved line on some",
+    "in_colour_only": "metal dye 1.0"
+   },
+   "notes": "one of 15 identical bells on the jester collar #02",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 cm across",
+    "one bone, no cloth"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

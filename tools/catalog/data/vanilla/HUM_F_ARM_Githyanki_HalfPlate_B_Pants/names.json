@@ -1,0 +1,173 @@
+{
+ "visual": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     86,
+     0
+    ]
+   },
+   "name": "strap round the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 37.1 x 3.9 x 19.0 cm, off skin median 3.93 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     76,
+     0
+    ]
+   },
+   "name": "strap round the thigh, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 33.6 x 2.7 x 16.4 cm, off skin median 3.09 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants_Mesh",
+    "triangles": 306,
+    "centroid_cm": [
+     0,
+     59,
+     1
+    ]
+   },
+   "name": "strap round the thigh, third, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "306 triangles, 29.0 x 2.8 x 12.0 cm, off skin median 2.09 mm",
+    "bones Hip_L, Hip_R; max 3 influences",
+    "thickness share 0.186, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants_Mesh",
+    "triangles": 1896,
+    "centroid_cm": [
+     0,
+     57,
+     -2
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1896 triangles, 31.8 x 18.3 x 9.7 cm, off skin median 12.95 mm",
+    "bones Hip_L, Hip_R, Knee_R; max 3 influences",
+    "thickness share 0.321, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Pants_Mesh",
+    "triangles": 306,
+    "centroid_cm": [
+     0,
+     52,
+     3
+    ]
+   },
+   "name": "strap round the knee, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "306 triangles, 29.0 x 4.4 x 11.1 cm, off skin median 1.96 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.103, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

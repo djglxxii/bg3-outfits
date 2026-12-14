@@ -1,0 +1,356 @@
+{
+ "visual": "HUM_F_ARM_Devils_Blacksmith_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "gauntlet piece, pair, 1",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 121.9 x 8.2 x 7.7 cm, off skin median 4.55 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_R; max 4 influences",
+    "thickness share 0.93, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 556,
+    "centroid_cm": [
+     0,
+     121,
+     -2
+    ]
+   },
+   "name": "gauntlet piece, pair, 2",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "556 triangles, 127.3 x 8.4 x 8.3 cm, off skin median 6.61 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.929, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "gauntlet piece, pair, 3",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 114.4 x 5.4 x 6.2 cm, off skin median 3.9 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.726, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     120,
+     -1
+    ]
+   },
+   "name": "gauntlet piece, pair, 4",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 111.0 x 1.5 x 2.5 cm, off skin median 4.37 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "gauntlet piece, pair, 5",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 131.5 x 2.2 x 5.3 cm, off skin median 12.68 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 0.619, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 616,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "gauntlet piece, pair, 6",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "616 triangles, 133.0 x 7.0 x 9.8 cm, off skin median 8.18 mm",
+    "bones Wrist_R, Wrist_L, PinkyFinger0_R; max 4 influences",
+    "thickness share 0.881, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 1028,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "gauntlet piece, pair, 7",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1028 triangles, 118.9 x 5.6 x 6.6 cm, off skin median 4.19 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 0.842, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     118,
+     -3
+    ]
+   },
+   "name": "gauntlet piece, pair, 8",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 123.1 x 4.6 x 8.0 cm, off skin median 2.95 mm",
+    "bones Wrist_R, Wrist_L; max 4 influences",
+    "thickness share 0.906, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     118,
+     -7
+    ]
+   },
+   "name": "gauntlet piece, pair, 9",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 121.9 x 5.5 x 4.9 cm, off skin median 5.39 mm",
+    "bones ThumbFinger1_R, ThumbFinger1_L; max 3 influences",
+    "thickness share 0.962, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Devils_Blacksmith_Gloves#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Devils_Blacksmith_Gloves_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     116,
+     -3
+    ]
+   },
+   "name": "gauntlet piece, pair, 10",
+   "type": "gauntlet",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 129.5 x 4.0 x 9.4 cm, off skin median 2.32 mm",
+    "bones Wrist_R, Wrist_L, PinkyFinger0_R; max 4 influences",
+    "thickness share 0.9, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

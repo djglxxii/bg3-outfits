@@ -1,0 +1,204 @@
+{
+ "visual": "HUM_F_CLT_Humans__Underwear_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Humans_ Underwear_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 11530,
+    "centroid_cm": [
+     0,
+     132,
+     -7
+    ]
+   },
+   "name": "top",
+   "type": "top",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "11530 triangles, 26.4 x 28.5 x 27.7 cm, off skin median 7.46 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.622, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_ Underwear_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 686,
+    "centroid_cm": [
+     1,
+     131,
+     7
+    ]
+   },
+   "name": "small piece at the back",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "686 triangles, 5.2 x 1.0 x 1.2 cm, off skin median 8.68 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.675, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_ Underwear_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 686,
+    "centroid_cm": [
+     1,
+     129,
+     6
+    ]
+   },
+   "name": "small piece at the back, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "686 triangles, 5.2 x 1.0 x 1.2 cm, off skin median 6.32 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.702, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_ Underwear_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 430,
+    "centroid_cm": [
+     0,
+     127,
+     6
+    ]
+   },
+   "name": "small piece at the back, third",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "430 triangles, 4.8 x 0.9 x 1.2 cm, off skin median 11.38 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.594, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_ Underwear_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 930,
+    "centroid_cm": [
+     0,
+     126,
+     -13
+    ]
+   },
+   "name": "small piece at the front",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "930 triangles, 2.9 x 0.8 x 0.5 cm, off skin median 6.2 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.889, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_ Underwear_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 7178,
+    "centroid_cm": [
+     0,
+     113,
+     -10
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "7178 triangles, 32.2 x 27.3 x 25.5 cm, off skin median 4.08 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.753, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

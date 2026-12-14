@@ -1,0 +1,138 @@
+{
+ "visual": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads_Mesh",
+    "triangles": 554,
+    "centroid_cm": [
+     -16,
+     149,
+     3
+    ]
+   },
+   "name": "small shoulder cap, her right",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "554 triangles, 10.2 x 9.6 x 15.0 cm, off skin median 8.23 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.875, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads_Mesh",
+    "triangles": 554,
+    "centroid_cm": [
+     16,
+     149,
+     3
+    ]
+   },
+   "name": "small shoulder cap, her left",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "554 triangles, 10.3 x 9.6 x 15.8 cm, off skin median 8.31 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.867, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads_Mesh",
+    "triangles": 3134,
+    "centroid_cm": [
+     -22,
+     149,
+     4
+    ]
+   },
+   "name": "large pauldron, her right",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3134 triangles, 22.7 x 25.8 x 17.1 cm, off skin median 30.37 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L; max 3 influences",
+    "thickness share 0.511, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Shoulderpads_Mesh",
+    "triangles": 3134,
+    "centroid_cm": [
+     22,
+     149,
+     4
+    ]
+   },
+   "name": "large pauldron, her left",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3134 triangles, 21.4 x 26.2 x 17.2 cm, off skin median 31.02 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R; max 3 influences",
+    "thickness share 0.521, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

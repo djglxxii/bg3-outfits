@@ -1,0 +1,809 @@
+{
+ "visual": "HUM_F_ARM_Githyanki_HalfPlate_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 6383,
+    "centroid_cm": [
+     0,
+     142,
+     0
+    ]
+   },
+   "name": "scale-and-scroll cuirass with high collar and short sleeves",
+   "type": "breastplate",
+   "also": [
+    "breastplate",
+    "scale",
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrolls and scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "6383 triangles, 54.3 x 55.3 x 28.6 cm, off skin median 11.34 mm",
+    "bones Chest_M, Neck_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.118, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 1900,
+    "centroid_cm": [
+     -44,
+     128,
+     1
+    ]
+   },
+   "name": "long fitted arm sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1900 triangles, 42.9 x 31.6 x 17.6 cm, off skin median 2.83 mm",
+    "bones Shoulder_L, Wrist_L, Shoulder_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.539, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 1683,
+    "centroid_cm": [
+     47,
+     126,
+     1
+    ]
+   },
+   "name": "long fitted arm sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1683 triangles, 43.6 x 31.4 x 17.9 cm, off skin median 3.05 mm",
+    "bones Wrist_R, Shoulder_R_Twist_02, Shoulder_R; max 4 influences; cloth-simulated",
+    "thickness share 0.526, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 1270,
+    "centroid_cm": [
+     0,
+     113,
+     -13
+    ]
+   },
+   "name": "horned waist plate",
+   "type": "plate",
+   "also": [
+    "horn",
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrolls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1270 triangles, 19.9 x 15.6 x 3.7 cm, off skin median 24.15 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.33, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 3176,
+    "centroid_cm": [
+     0,
+     112,
+     -4
+    ]
+   },
+   "name": "curved scroll hip plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3176 triangles, 32.0 x 20.2 x 27.9 cm, off skin median 35.74 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.171, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 5446,
+    "centroid_cm": [
+     0,
+     111,
+     -5
+    ]
+   },
+   "name": "sculpted scroll belt plate",
+   "type": "belt",
+   "also": [
+    "plate",
+    "scroll",
+    "sculpted"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "5446 triangles, 31.8 x 28.3 x 26.9 cm, off skin median 17.18 mm",
+    "bones Root_M, Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.659, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 2292,
+    "centroid_cm": [
+     0,
+     108,
+     2
+    ]
+   },
+   "name": "curved tooled hip plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrolls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2292 triangles, 41.7 x 20.9 x 29.2 cm, off skin median 28.35 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.163, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 2020,
+    "centroid_cm": [
+     -2,
+     105,
+     -3
+    ]
+   },
+   "name": "belted skirt with square buckle",
+   "type": "skirt",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2020 triangles, 36.2 x 28.2 x 26.2 cm, off skin median 10.5 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.274, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -14,
+     98,
+     11
+    ]
+   },
+   "name": "riveted hanging strip, part 9",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 4.0 x 31.1 x 8.2 cm, off skin median 26.36 mm",
+    "bones Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.652, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     14,
+     97,
+     12
+    ]
+   },
+   "name": "riveted hanging strip, part 10",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 4.4 x 30.5 x 8.8 cm, off skin median 26.88 mm",
+    "bones Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.652, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     97,
+     14
+    ]
+   },
+   "name": "riveted hanging strip, part 11",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 19.9 x 32.5 x 6.9 cm, off skin median 28.5 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.785, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     0,
+     95,
+     14
+    ]
+   },
+   "name": "riveted hanging strip, part 12",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 24.7 x 36.8 x 7.4 cm, off skin median 34.61 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.712, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     -7,
+     94,
+     -11
+    ]
+   },
+   "name": "riveted hanging strip, part 13",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 4.5 x 28.0 x 1.9 cm, off skin median 32.08 mm",
+    "bones Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.783, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     7,
+     94,
+     -11
+    ]
+   },
+   "name": "riveted hanging strip, part 14",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 4.4 x 27.9 x 1.4 cm, off skin median 32.19 mm",
+    "bones Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.817, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     -10,
+     93,
+     -11
+    ]
+   },
+   "name": "riveted hanging strip, part 15",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 4.3 x 33.4 x 2.5 cm, off skin median 31.2 mm",
+    "bones Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     10,
+     93,
+     -11
+    ]
+   },
+   "name": "riveted hanging strip, part 16",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 4.0 x 33.8 x 3.4 cm, off skin median 32.41 mm",
+    "bones Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.697, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     90,
+     -11
+    ]
+   },
+   "name": "riveted hanging strip, part 17",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 4.1 x 34.3 x 1.9 cm, off skin median 61.47 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.861, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     89,
+     13
+    ]
+   },
+   "name": "riveted hanging strip, part 18",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 4.5 x 48.7 x 5.3 cm, off skin median 60.63 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     0,
+     89,
+     -12
+    ]
+   },
+   "name": "riveted hanging strip, part 19",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 11.7 x 39.2 x 1.9 cm, off skin median 49.06 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.731, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     -4,
+     86,
+     14
+    ]
+   },
+   "name": "riveted hanging strip, part 20",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 5.6 x 57.9 x 6.0 cm, off skin median 70.55 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_L; max 4 influences; cloth-simulated",
+    "thickness share 0.675, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     4,
+     86,
+     14
+    ]
+   },
+   "name": "riveted hanging strip, part 21",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 5.1 x 57.4 x 6.1 cm, off skin median 71.36 mm",
+    "bones Hip_R_Twist_01, Root_M, Hip_R; max 4 influences; cloth-simulated",
+    "thickness share 0.693, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 3176,
+    "centroid_cm": [
+     0,
+     84,
+     1
+    ]
+   },
+   "name": "sculpted scroll thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrolls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3176 triangles, 39.9 x 47.5 x 25.5 cm, off skin median 16.22 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.337, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

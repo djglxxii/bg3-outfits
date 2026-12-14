@@ -1,0 +1,191 @@
+{
+ "visual": "HUM_F_CLT_Tunic_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Tunic_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_B_Mesh",
+    "triangles": 1770,
+    "centroid_cm": [
+     0,
+     150,
+     3
+    ]
+   },
+   "name": "cowl hood lying open behind the neck, with V front and short cap sleeves",
+   "type": "hood",
+   "also": [
+    "cowl",
+    "cap sleeve",
+    "capelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to neck, shoulders and upper arms",
+    "edges": "sheet (0.27)",
+    "ends": null,
+    "closure": null,
+    "modelled": "hood folds",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1770 triangles, 60.9 x 27.3 x 29.4 cm, off skin median 21.01 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.274, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_B_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     132,
+     -14
+    ]
+   },
+   "name": "folded fabric toggle loop on the front opening, top",
+   "type": "closure",
+   "also": [
+    "loop",
+    "toggle",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "sewn over the front edge, cloth-flagged",
+    "edges": "closed folded strip (0.73-0.87)",
+    "ends": null,
+    "closure": "fabric loop over the opposite edge",
+    "modelled": "fold and loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles, 3.5 x 3.9 x 1.2 cm, off skin median 13.1 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.869, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_B_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     124,
+     -13
+    ]
+   },
+   "name": "folded fabric toggle loop on the front opening, middle",
+   "type": "closure",
+   "also": [
+    "loop",
+    "toggle",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "sewn over the front edge, cloth-flagged",
+    "edges": "closed folded strip (0.73-0.87)",
+    "ends": null,
+    "closure": "fabric loop over the opposite edge",
+    "modelled": "fold and loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles, 4.0 x 4.4 x 1.0 cm, off skin median 9.92 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.731, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_B_Mesh",
+    "triangles": 2269,
+    "centroid_cm": [
+     0,
+     123,
+     0
+    ]
+   },
+   "name": "sleeveless knee-length tunic dress gathered at the waist, split at the front",
+   "type": "dress",
+   "also": [
+    "tunic",
+    "skirt",
+    "gathered waist"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and legs, cloth-flagged",
+    "edges": "paper-thin sheet (0.02)",
+    "ends": null,
+    "closure": null,
+    "modelled": "waist gathers as volume",
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2269 triangles, 47.8 x 87.3 x 37.7 cm, off skin median 18.39 mm",
+    "bones Chest_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.019, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_B#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_B_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "folded fabric toggle loop on the front opening, bottom",
+   "type": "closure",
+   "also": [
+    "loop",
+    "toggle",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "sewn over the front edge, cloth-flagged",
+    "edges": "closed folded strip (0.73-0.87)",
+    "ends": null,
+    "closure": "fabric loop over the opposite edge",
+    "modelled": "fold and loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles, 3.8 x 4.9 x 1.4 cm, off skin median 13.63 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.785, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

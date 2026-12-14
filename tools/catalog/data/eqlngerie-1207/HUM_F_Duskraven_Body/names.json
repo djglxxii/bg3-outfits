@@ -1,0 +1,1174 @@
+{
+ "visual": "HUM_F_Duskraven_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Duskraven_Body#01",
+   "match": {
+    "mesh": "Collar",
+    "triangles": 294,
+    "centroid_cm": [
+     0,
+     160,
+     1
+    ]
+   },
+   "name": "lace choker collar, a straight band round the neck with a scalloped lace lower edge",
+   "type": "choker",
+   "also": [
+    "lace",
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "choker",
+     "note": "single band 12 cm across, 6.6 cm tall"
+    },
+    {
+     "type": "lace",
+     "note": "lace pattern and scallops from the alpha-tested colour map"
+    }
+   ],
+   "construction": {
+    "held_by": "sits round the neck, skinned to Neck_M (137 verts), Head_M, Chest_M, max 3 influences",
+    "edges": "open single sheet, thickness share 0.01; scallops cut by alpha, not geometry",
+    "ends": null,
+    "closure": "none visible; a vertical seam line at the back in the clay",
+    "modelled": "band only",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace holes by alpha (CHAR_BASE_AlphaTest_2S_Dither, two-sided)"
+   },
+   "notes": "Off the skin median 45 mm is the neck gap of the band, not looseness.",
+   "reference_value": 2,
+   "technique": [
+    "294 triangles, 12 x 7 x 12 cm",
+    "one sheet ring; lace and scalloped edge are alpha in a 1024 map at 3,462 texels/m",
+    "two-sided dither shader so the inside of the band draws"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#02",
+   "match": {
+    "mesh": "Strings",
+    "triangles": 262,
+    "centroid_cm": [
+     0,
+     157,
+     6
+    ]
+   },
+   "name": "front swag strings of the neck net: two scallops from bead studs on the collar meeting at a centre bead",
+   "type": "bead strand",
+   "also": [
+    "necklace",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "bead strand",
+     "note": "thin flat strips curved into swags"
+    },
+    {
+     "type": "stud",
+     "note": "small round bead at each top end and at the centre"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from two bead studs on the collar front (touches #01), skinned mostly to Chest_M (201), max 3",
+    "edges": "flat strips (open sheet, 154 boundary edges), about 3 mm wide",
+    "ends": "each strand ends in a bead",
+    "closure": "none",
+    "modelled": "strips and beads",
+    "in_normal_map": null,
+    "in_colour_only": "dark-to-light gradient along the strands in the colour map"
+   },
+   "notes": "Flat ribbons read as cord at game distance for a fraction of a tube's cost.",
+   "reference_value": 3,
+   "technique": [
+    "262 triangles for two swags and three beads",
+    "strings are flat 2-triangle-wide ribbons, not tubes"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#03",
+   "match": {
+    "mesh": "gems",
+    "triangles": 176,
+    "centroid_cm": [
+     0,
+     157,
+     4
+    ]
+   },
+   "name": "neck-net gems at the collar sides, pair: a round faceted bead with a long faceted drop crystal",
+   "type": "gem",
+   "also": [
+    "crystal",
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted round bead, about 8 facets"
+    },
+    {
+     "type": "crystal",
+     "note": "long faceted drop hanging from the bead"
+    }
+   ],
+   "construction": {
+    "held_by": "hung from the net strings at the collar sides (touches #01, #02, #04); Chest_M, Neck_M, max 4",
+    "edges": "faceted solids, low poly, hard edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "facets",
+    "in_normal_map": null,
+    "in_colour_only": "flat dark colour, no texture detail (gem material, 512 map)"
+   },
+   "notes": "The three pieces in the part are a mirrored pair plus a fragment.",
+   "reference_value": 2,
+   "technique": [
+    "176 triangles for the pair plus a small side shard",
+    "gems are solids of about 20 to 60 triangles each"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#04",
+   "match": {
+    "mesh": "Strings",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     156,
+     -2
+    ]
+   },
+   "name": "side swag strings of the neck net, pair: a loop from a collar bead to a lower diamond-shaped link",
+   "type": "bead strand",
+   "also": [
+    "necklace"
+   ],
+   "features": [
+    {
+     "type": "bead strand",
+     "note": "flat strip loop"
+    },
+    {
+     "type": "gem",
+     "note": "flat four-pointed diamond plate where strands cross"
+    }
+   ],
+   "construction": {
+    "held_by": "from a bead on the collar side down over the shoulder line (hangs from #01)",
+    "edges": "flat strips, thickness share 0.04",
+    "ends": "bead at top, diamond plate at crossing",
+    "closure": null,
+    "modelled": "strips, diamond plate",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "188 triangles for the pair",
+    "diamond link is a flat 4-point plate, about 2 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#05",
+   "match": {
+    "mesh": "Strings",
+    "triangles": 236,
+    "centroid_cm": [
+     0,
+     154,
+     5
+    ]
+   },
+   "name": "long lower strings of the neck net, pair: double strands over the collarbone to the back, a diamond link at the front",
+   "type": "bead strand",
+   "also": [
+    "necklace"
+   ],
+   "features": [
+    {
+     "type": "bead strand",
+     "note": "two parallel flat strips"
+    },
+    {
+     "type": "gem",
+     "note": "small flat diamond link"
+    }
+   ],
+   "construction": {
+    "held_by": "lie over the upper chest and shoulders, skinned to Chest_M and Scapula_L/R (50 each)",
+    "edges": "flat strips, 6.6 mm median off the skin",
+    "ends": "run to the back under the collar",
+    "closure": null,
+    "modelled": "strips",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "236 triangles, 23 cm across",
+    "Scapula weights let the strands follow the shoulder line"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#06",
+   "match": {
+    "mesh": "gems",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     154,
+     -3
+    ]
+   },
+   "name": "neck-net gems over the collarbones, pair: a faceted round bead, a four-point diamond and a faceted drop",
+   "type": "gem",
+   "also": [
+    "crystal"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted solids"
+    }
+   ],
+   "construction": {
+    "held_by": "on the side swags (touches #04, #05); Chest_M mostly",
+    "edges": "faceted solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "facets",
+    "in_normal_map": null,
+    "in_colour_only": "flat colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "188 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#07",
+   "match": {
+    "mesh": "Strings",
+    "triangles": 146,
+    "centroid_cm": [
+     0,
+     154,
+     -4
+    ]
+   },
+   "name": "centre front of the neck net: a long diamond pendant frame with two small diamonds and three graduated swags below it",
+   "type": "pendant",
+   "also": [
+    "bead strand",
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "open diamond frame on a vertical strand"
+    },
+    {
+     "type": "bead strand",
+     "note": "three nested swags"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the collar front centre (hangs from #01), Chest_M only",
+    "edges": "flat strips, 2 cm deep overall",
+    "ends": null,
+    "closure": null,
+    "modelled": "strips and diamond frames",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "146 triangles, 5 x 7 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#08",
+   "match": {
+    "mesh": "gems",
+    "triangles": 148,
+    "centroid_cm": [
+     0,
+     153,
+     9
+    ]
+   },
+   "name": "small faceted drop crystals at the collar sides, pair",
+   "type": "crystal",
+   "also": [
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "crystal",
+     "note": "elongated faceted drops, about 3 cm"
+    }
+   ],
+   "construction": {
+    "held_by": "on the lower side swag (touches #05), Chest_M",
+    "edges": "faceted solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "facets",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "148 triangles for four crystals"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#09",
+   "match": {
+    "mesh": "gems",
+    "triangles": 174,
+    "centroid_cm": [
+     0,
+     152,
+     -5
+    ]
+   },
+   "name": "centre gem drop: a large faceted diamond, two small diamonds, beads and a faceted tear drop on a vertical line",
+   "type": "pendant",
+   "also": [
+    "gem",
+    "crystal"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted diamond and beads"
+    },
+    {
+     "type": "crystal",
+     "note": "tear-drop at the bottom"
+    }
+   ],
+   "construction": {
+    "held_by": "threaded on the centre strand #07, Chest_M",
+    "edges": "faceted solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "facets",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "174 triangles, 8 cm drop"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-net",
+    "what": "string-and-gem neck net",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#10",
+   "match": {
+    "mesh": "Top",
+    "triangles": 226,
+    "centroid_cm": [
+     0,
+     151,
+     9
+    ]
+   },
+   "name": "back neckline binding of the top, pair: a curved flat band with a stitched edge",
+   "type": "trim",
+   "also": [
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "flat band round the back neckline"
+    },
+    {
+     "type": "seam",
+     "note": "stitch line in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "part of the top mesh (touches #13, #15), Chest_M and Scapula",
+    "edges": "flat band level with the top, no thickness (share 0.0)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "Zone measured 'shoulders'; it sits at the back neck.",
+   "reference_value": 1,
+   "technique": [
+    "226 triangles, 23 cm long, 2 mm off the skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-top",
+    "what": "fitted long-sleeved top",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#11",
+   "match": {
+    "mesh": "Top",
+    "triangles": 247,
+    "centroid_cm": [
+     -1,
+     147,
+     -1
+    ]
+   },
+   "name": "armhole binding, front half, pair: a narrow strip round the front of the armhole",
+   "type": "piping",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "narrow strip at the armhole"
+    }
+   ],
+   "construction": {
+    "held_by": "edge of the top front #13, meets the sleeve #14",
+    "edges": "flat strip, thickness share 0",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "The sleeve cap sits under this binding; the binding hides the sleeve-to-top join.",
+   "reference_value": 2,
+   "technique": [
+    "247 triangles for the pair, about 1 cm wide"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-top",
+    "what": "fitted long-sleeved top",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#12",
+   "match": {
+    "mesh": "Top",
+    "triangles": 197,
+    "centroid_cm": [
+     -1,
+     145,
+     8
+    ]
+   },
+   "name": "armhole binding, back half, pair: a narrow strip round the back of the armhole",
+   "type": "piping",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "narrow strip"
+    }
+   ],
+   "construction": {
+    "held_by": "edge of the top back #15, meets the sleeve #14",
+    "edges": "flat strip",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "With #11 it closes the armhole ring.",
+   "reference_value": 2,
+   "technique": [
+    "197 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-top",
+    "what": "fitted long-sleeved top",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#13",
+   "match": {
+    "mesh": "Top",
+    "triangles": 3182,
+    "centroid_cm": [
+     0,
+     139,
+     -8
+    ]
+   },
+   "name": "fitted top, front, pair: skin-tight bodice front with a lace-edged neckline and a side seam",
+   "type": "bodice",
+   "also": [
+    "lace",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "follows the bust; a horizontal underbust crease modelled"
+    },
+    {
+     "type": "lace",
+     "note": "scalloped lace along the neckline, alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, Chest_M (1,033), Spine2_M, Scapula",
+    "edges": "single sheet, 2.45 mm median off the skin, thickness share 0.003",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "body shape, underbust fold",
+    "in_normal_map": "fine damask pattern, seams",
+    "in_colour_only": "lace edge by alpha"
+   },
+   "notes": "A standard-body top: skin tight is right for a jersey bodice.",
+   "reference_value": 2,
+   "technique": [
+    "3,182 triangles for both front halves",
+    "1,457 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-top",
+    "what": "fitted long-sleeved top",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#14",
+   "match": {
+    "mesh": "Sleeves",
+    "triangles": 6458,
+    "centroid_cm": [
+     1,
+     138,
+     4
+    ]
+   },
+   "name": "long skin-tight lace sleeves, pair, from the armhole to the wrist with a plain cuff band",
+   "type": "sleeve",
+   "also": [
+    "lace",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "fitted, ends at the wrist"
+    },
+    {
+     "type": "lace",
+     "note": "floral lace in the colour map with alpha holes"
+    },
+    {
+     "type": "cuff",
+     "note": "narrow plain band at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder twist, Elbow and Wrist bones, 17 bones, max 4",
+    "edges": "single sheet, 2.2 mm off the skin; open at armhole and wrist",
+    "ends": "wrist cuff band; cap tucked under armhole bindings #11/#12",
+    "closure": "none; pulls on",
+    "modelled": "gathered folds at the sleeve cap and creases at the elbow inside",
+    "in_normal_map": "elbow and wrist creases also in the normal map (sheet UV view)",
+    "in_colour_only": "lace by alpha"
+   },
+   "notes": "The sleeve does not join the top's mesh: the armhole bindings sit over the seam line.",
+   "reference_value": 3,
+   "technique": [
+    "6,458 triangles for the pair, about 3,200 per sleeve",
+    "cap gathers modelled; elbow creases modelled lightly and strengthened in the 1024 normal map",
+    "1,691 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-top",
+    "what": "fitted long-sleeved top",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#15",
+   "match": {
+    "mesh": "Top",
+    "triangles": 2162,
+    "centroid_cm": [
+     0,
+     137,
+     7
+    ]
+   },
+   "name": "fitted top, back, pair: skin-tight back with smocked horizontal folds at the waist",
+   "type": "bodice",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "three horizontal folds above the waist, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, Chest_M, Scapula",
+    "edges": "single sheet, 2.2 mm off the skin",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "back shape, folds",
+    "in_normal_map": "fine pattern",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,162 triangles for both back halves"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-top",
+    "what": "fitted long-sleeved top",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#16",
+   "match": {
+    "mesh": "Underwear",
+    "triangles": 782,
+    "centroid_cm": [
+     0,
+     123,
+     -4
+    ]
+   },
+   "name": "waistband of the skirt: a straight band with a rolled lower edge at the natural waist",
+   "type": "waistband",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "waistband",
+     "note": "5 cm tall band, seam lines at centre front"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine2_M (420), Spine1_M; the skirt hangs from it",
+    "edges": "closed-looking rolled edges at top and bottom, thickness share 0.13",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "band, rolled edge",
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "Named 'Underwear' in the mesh name, but it is the skirt's waistband. Zone measured 'chest'; it sits at the waist.",
+   "reference_value": 2,
+   "technique": [
+    "782 triangles, 22 x 5 x 18 cm, z 1.20-1.25 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#17",
+   "match": {
+    "mesh": "Underwear",
+    "triangles": 653,
+    "centroid_cm": [
+     6,
+     109,
+     7
+    ]
+   },
+   "name": "hidden lining panel under the skirt, her right: a triangular sheet from the waist to the hip",
+   "type": "lining",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "sheet inside the skirt with modelled folds"
+    }
+   ],
+   "construction": {
+    "held_by": "under the skirt, Root_M and Spine1_M, 2.2 mm off the skin",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": "damask",
+    "in_colour_only": null
+   },
+   "notes": "Not visible on the body; may be a modesty layer that shows when the skirt swings open. Purpose not certain from the picture.",
+   "reference_value": 1,
+   "technique": [
+    "653 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#18",
+   "match": {
+    "mesh": "Underwear",
+    "triangles": 650,
+    "centroid_cm": [
+     -6,
+     109,
+     7
+    ]
+   },
+   "name": "hidden lining panel under the skirt, her left: twin of #17",
+   "type": "lining",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "sheet inside the skirt"
+    }
+   ],
+   "construction": {
+    "held_by": "under the skirt, Root_M and Spine1_M",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": "damask",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #17.",
+   "reference_value": 1,
+   "technique": [
+    "650 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#19",
+   "match": {
+    "mesh": "Underwear",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     108,
+     -9
+    ]
+   },
+   "name": "lace briefs back panels, pair, with a plain waist band",
+   "type": "briefs",
+   "also": [
+    "lace",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "back of the briefs"
+    },
+    {
+     "type": "lace",
+     "note": "lace by alpha with a solid band at the top"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, Root_M, Spine1_M",
+    "edges": "single sheet, 2.2 mm off the skin",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": null,
+    "in_colour_only": "lace by alpha"
+   },
+   "notes": "Hidden under the skirt.",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#20",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 14559,
+    "centroid_cm": [
+     0,
+     102,
+     1
+    ]
+   },
+   "name": "pleated mini skirt body: 12 identical modelled pleat units round the hips, knife-folded, cloth-simulated",
+   "type": "skirt",
+   "also": [
+    "pleat",
+    "skirt",
+    "pleated skirt"
+   ],
+   "features": [
+    {
+     "type": "pleat",
+     "note": "12 repeat units of 1,213 to 1,214 triangles, each a folded panel with a back fold"
+    },
+    {
+     "type": "skirt",
+     "note": "A-line mini, waist to mid-thigh, 42 cm long"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waistband #16; skinned to Root_M (2,180), Hip_L/R_Twist_01 (1,771/1,734), Spine1_M, max 4; cloth on Skirt mesh with a same-size ClothPhysics proxy",
+    "edges": "single open sheet folded into pleats; thickness share 0.415 is the pleat under-folds lying behind the face",
+    "ends": "hem at z 0.80 m, finished by the lace hem band #24",
+    "closure": "none visible; the placket #22 at front",
+    "modelled": "every pleat fold and its under-fold",
+    "in_normal_map": "creases along the folds and at the hem",
+    "in_colour_only": "folds deepened by the colour shading"
+   },
+   "notes": "Pleats are real folded geometry with an under-fold, not a zigzag sheet; the same unit is repeated 12 times. A high-poly proxy carries the whole folded skirt.",
+   "reference_value": 3,
+   "technique": [
+    "14,559 triangles in 12 pleat units of about 1,213 triangles each",
+    "about 10 cm of hip circumference per unit",
+    "5.9 mm median, 24 mm p90 off the skin; flares toward the hem",
+    "cloth: stiffness 1/1, StretchLimit 1.2, CompressionLimit 0.8, Damping 0.015, AnimDriveSpringForce 100, wind on, virtual particles on, SolverFrequency 30",
+    "proxy = a full copy of the 18,358-triangle Skirt mesh (ClothProxyMapping 13,359 closest vertices)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#21",
+   "match": {
+    "mesh": "Underwear",
+    "triangles": 443,
+    "centroid_cm": [
+     0,
+     101,
+     -5
+    ]
+   },
+   "name": "briefs front and side strap, pair: a narrow band over the hip into a lace front panel",
+   "type": "briefs",
+   "also": [
+    "strap",
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "narrow side band"
+    },
+    {
+     "type": "lace",
+     "note": "lace front, alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, Root_M",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel and strap",
+    "in_normal_map": null,
+    "in_colour_only": "lace by alpha"
+   },
+   "notes": "Hidden under the skirt.",
+   "reference_value": 1,
+   "technique": [
+    "443 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#22",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 2427,
+    "centroid_cm": [
+     0,
+     100,
+     -12
+    ]
+   },
+   "name": "flat front panel of the skirt, pair halves: a smooth inverted-pleat placket down the centre front",
+   "type": "panel",
+   "also": [
+    "pleat"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "flat smooth panel 13 cm wide, waist to hem"
+    },
+    {
+     "type": "pleat",
+     "note": "folded side edges tucking under the neighbouring pleats"
+    }
+   ],
+   "construction": {
+    "held_by": "sewn to the waistband #16 at the top, between pleat units; Root_M, Spine1_M, Hip_R_Twist_01; cloth",
+    "edges": "single sheet, folded edge on each side",
+    "ends": "hem at z 0.80 m, lace band #25 below it",
+    "closure": "none",
+    "modelled": "panel and its folded edges",
+    "in_normal_map": "small studs or stitch marks along the edge",
+    "in_colour_only": null
+   },
+   "notes": "A flat centre panel breaks the knife-pleat rhythm the way a box or inverted pleat would.",
+   "reference_value": 2,
+   "technique": [
+    "2,427 triangles, 13 x 40 x 2 cm",
+    "36 mm median off the skin at the front"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#23",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 98,
+    "centroid_cm": [
+     16,
+     83,
+     9
+    ]
+   },
+   "name": "small hem lace fragment, her right: a short piece of the hem band",
+   "type": "hem",
+   "also": [
+    "lace",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped lace by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hem of #20 (touches #24), Hip_R_Twist_01, cloth",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": "lace by alpha"
+   },
+   "notes": "Fragment split off #24 by UV island.",
+   "reference_value": 1,
+   "technique": [
+    "98 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#24",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 1078,
+    "centroid_cm": [
+     -2,
+     81,
+     2
+    ]
+   },
+   "name": "lace hem band of the pleated skirt: short straight lace strips stepped round the hem, one per pleat face",
+   "type": "hem",
+   "also": [
+    "lace",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped lace by alpha"
+    },
+    {
+     "type": "hem",
+     "note": "about 7 cm deep band of 10 to 11 strips"
+    }
+   ],
+   "construction": {
+    "held_by": "on the lower edge of the pleats (hangs from #20); Hip_L/R_Twist_01; cloth",
+    "edges": "single strips following each pleat face, so the band steps with the folds",
+    "ends": "scalloped by alpha",
+    "closure": null,
+    "modelled": "strips",
+    "in_normal_map": null,
+    "in_colour_only": "lace by alpha"
+   },
+   "notes": "The hem lace is cut per pleat, so it folds with the pleats rather than spanning them.",
+   "reference_value": 2,
+   "technique": [
+    "1,078 triangles in 10 repeats, z 0.78-0.85 m",
+    "about 100 triangles per strip"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_Duskraven_Body#25",
+   "match": {
+    "mesh": "Skirt",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     79,
+     -12
+    ]
+   },
+   "name": "lace hem strip under the front panel, pair",
+   "type": "hem",
+   "also": [
+    "lace",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped lace by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "on the lower edge of the front panel #22, cloth",
+    "edges": "single strip, 62 mm off the skin (it sits at the hem in front)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": "lace by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "196 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "duskraven-skirt",
+    "what": "pleated mini skirt on a waistband",
+    "role": null
+   }
+  }
+ ]
+}

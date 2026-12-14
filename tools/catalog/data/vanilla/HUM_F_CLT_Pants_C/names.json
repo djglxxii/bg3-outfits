@@ -1,0 +1,348 @@
+{
+  "visual": "HUM_F_CLT_Pants_C",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Pants_C#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 1646,
+        "centroid_cm": [
+          9,
+          73,
+          1
+        ]
+      },
+      "name": "slim trousers, her right leg: leather waist yoke, laced outer seam, buttoned leather calf",
+      "type": "trousers",
+      "also": [
+        "button",
+        "lacing",
+        "waistband"
+      ],
+      "features": [
+        {
+          "type": "waistband",
+          "note": "deep leather yoke, part of the same shell"
+        },
+        {
+          "type": "lacing",
+          "note": "criss-cross lacing down the outer thigh seam, in colour and normal map only"
+        },
+        {
+          "type": "button",
+          "note": "four buttons #03/#05/#07/#09 on the outer calf vent, modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "skinned to the body: waist by Spine1_M/Root_M, legs by Hip twist and Knee bones (measured)",
+        "edges": "one skin-hugging shell, thickness share 0.03 (measured); waist and hem are open rims",
+        "ends": "leather lower leg from the knee down, buttoned vent up the outer calf, the vent's split cut into the hem",
+        "closure": "none modelled at the waist; pulls on",
+        "modelled": "leg shape, a slight blouse over the knee where the cloth meets the leather",
+        "in_normal_map": "seams, lacing, creases at knee and ankle",
+        "in_colour_only": "lacing crosses, leather/cloth split"
+      },
+      "notes": "Shuna Huanje. Each leg is its own piece, joined at the centre seam. The outer-seam lacing is painted, not modelled.",
+      "reference_value": 3,
+      "technique": [
+        "1,646 triangles, single mesh, max 4 influences",
+        "off the skin median 8 mm: a second skin, not hanging cloth",
+        "not simulated (no cloth flag)"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 1584,
+        "centroid_cm": [
+          -10,
+          70,
+          1
+        ]
+      },
+      "name": "slim trousers, her left leg, with a buttoned outer-calf opening",
+      "type": "trousers",
+      "also": [
+        "button",
+        "placket"
+      ],
+      "features": [
+        {
+          "type": "placket",
+          "note": "outer calf vent band"
+        },
+        {
+          "type": "button",
+          "note": "four buttons #04/#06/#08/#10"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L, Hip_L_Twist_01, Spine1_M, Root_M (measured)",
+        "edges": "single shell, thickness share 0.02",
+        "ends": "ankle hem with buttoned vent",
+        "closure": "vent buttons (decorative)",
+        "modelled": "leg shape",
+        "in_normal_map": "seams and creases",
+        "in_colour_only": null
+      },
+      "notes": "Mirror of #01.",
+      "reference_value": 2,
+      "technique": [
+        "1,584 triangles",
+        "off the skin 9 mm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          16,
+          44,
+          5
+        ]
+      },
+      "name": "domed button on the outer calf vent, her right, at 43 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          -15,
+          44,
+          4
+        ]
+      },
+      "name": "domed button on the outer calf vent, her left, at 43 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          16,
+          36,
+          6
+        ]
+      },
+      "name": "domed button on the outer calf vent, her right, at 36 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          -16,
+          36,
+          6
+        ]
+      },
+      "name": "domed button on the outer calf vent, her left, at 36 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          15,
+          27,
+          6
+        ]
+      },
+      "name": "domed button on the outer calf vent, her right, at 27 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#08",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          -15,
+          27,
+          6
+        ]
+      },
+      "name": "domed button on the outer calf vent, her left, at 27 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#09",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          13,
+          17,
+          6
+        ]
+      },
+      "name": "domed button on the outer calf vent, her right, at 17 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_C#10",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_C_Mesh",
+        "triangles": 56,
+        "centroid_cm": [
+          -13,
+          17,
+          5
+        ]
+      },
+      "name": "domed button on the outer calf vent, her left, at 17 cm",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "rigid on the Knee bone (measured)",
+        "edges": "closed dome",
+        "ends": null,
+        "closure": null,
+        "modelled": "dome",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "One of four per leg.",
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 1 x 2 cm"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

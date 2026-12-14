@@ -1,0 +1,852 @@
+{
+ "visual": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#01",
+   "match": {
+    "mesh": "Body.Neck.Bunny",
+    "triangles": 1472,
+    "centroid_cm": [
+     0,
+     156,
+     2
+    ]
+   },
+   "name": "turned-down shirt collar with long points, open at centre front, pin tucks on the points",
+   "type": "collar",
+   "also": [
+    "pleat"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand and fall, closed shell"
+    },
+    {
+     "type": "pleat",
+     "note": "three pin-tuck lines on each point, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck; Chest_M 534, Neck_M 204 (measured)",
+    "edges": "closed shell, thickness share 0.99, no boundary edges (measured): real thickness on every edge",
+    "ends": "points end about 6 cm below the roll",
+    "closure": "open at the front; the tie's button sits in the gap",
+    "modelled": "stand, fall, points, tucks",
+    "in_normal_map": "fine weave",
+    "in_colour_only": "black"
+   },
+   "notes": "The neat way to build a collar: stand and fall as one closed folded band.",
+   "reference_value": 3,
+   "technique": [
+    "1,472 triangles, 13 x 8 x 13 cm (measured)",
+    "14 mm off the neck median (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#02",
+   "match": {
+    "mesh": "Body.Neck.Bunny",
+    "triangles": 636,
+    "centroid_cm": [
+     -1,
+     153,
+     -4
+    ]
+   },
+   "name": "neck tie: a neck band rising under the collar on both sides, a round button for the knot and one tail",
+   "type": "necktie",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "necktie",
+     "note": "band and one tail in one piece"
+    },
+    {
+     "type": "button",
+     "note": "domed round button with a gold rim stands in for the knot"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the neck band; Chest_M 304, Neck_M 24 (measured); band ends hidden under the collar #01",
+    "edges": "nearly closed shell, thickness share 0.97, 12 boundary edges (measured): the open edges are the band ends under the collar",
+    "ends": "band ends tucked under the collar; tail ends in a slanted point",
+    "closure": "none; the button covers where a knot would be",
+    "modelled": "band, button, tail",
+    "in_normal_map": null,
+    "in_colour_only": "purple tie, gold rim"
+   },
+   "notes": "The band is only built where it shows, from the button up under the collar. The second tail is #03.",
+   "reference_value": 3,
+   "technique": [
+    "636 triangles, 11 x 10 x 10 cm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#03",
+   "match": {
+    "mesh": "Body.Neck.Bunny",
+    "triangles": 300,
+    "centroid_cm": [
+     1,
+     151,
+     -6
+    ]
+   },
+   "name": "second tie tail, behind the button",
+   "type": "necktie",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "necktie",
+     "note": "tail"
+    }
+   ],
+   "construction": {
+    "held_by": "comes out from behind the button of #02; Chest_M only (measured)",
+    "edges": "closed shell, thickness share 0.91 (measured)",
+    "ends": "top under the button, lower end a slanted point",
+    "closure": null,
+    "modelled": "tail",
+    "in_normal_map": null,
+    "in_colour_only": "purple"
+   },
+   "notes": "Separate piece; overlaps under the button.",
+   "reference_value": 2,
+   "technique": [
+    "300 triangles, 4 x 6 x 5 cm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#04",
+   "match": {
+    "mesh": "Body.Bunny",
+    "triangles": 724,
+    "centroid_cm": [
+     0,
+     136,
+     -18
+    ]
+   },
+   "name": "moulded bust cups of the bunny suit, one vertical seam each, pair",
+   "type": "bra",
+   "also": [
+    "bodysuit",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "cup shells above the corset"
+    },
+    {
+     "type": "seam",
+     "note": "vertical cup seam, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "on the bust, Chest_M only (measured); the corset #09 runs under their lower edge",
+    "edges": "open sheet, thickness share 0.10 (measured): raw edges",
+    "ends": null,
+    "closure": null,
+    "modelled": "cup shells",
+    "in_normal_map": "seam",
+    "in_colour_only": "black"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are against the standard body and mean little at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "724 triangles for the pair (measured)",
+    "Chest_M only: no breast bones used"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "bust cups"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#05",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     125,
+     5
+    ]
+   },
+   "name": "back lacing segment, row 1: one flat lace strip between two modelled eyelets, crosses #06",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Eight separate segments make four X crossings at z 1.16-1.26 m (measured). Each crossing is two strips and four eyelets: cheap, and no lace has to follow the body.",
+   "reference_value": 3,
+   "technique": [
+    "256 triangles, 2 x 2 x 0.5 cm (measured)",
+    "about 500 triangles per crossing including four eyelets",
+    "Spine2_M only, max 3 influences; 10,895 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#06",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     125,
+     5
+    ]
+   },
+   "name": "back lacing segment, row 1: one flat lace strip between two modelled eyelets, crosses #05",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Same build as #05.",
+   "reference_value": 1,
+   "technique": [
+    "244-256 triangles per segment, about 500 per crossing (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#07",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 244,
+    "centroid_cm": [
+     0,
+     123,
+     5
+    ]
+   },
+   "name": "back lacing segment, row 2: one flat lace strip between two modelled eyelets, crosses #08",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Same build as #05.",
+   "reference_value": 1,
+   "technique": [
+    "244-256 triangles per segment, about 500 per crossing (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#08",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 244,
+    "centroid_cm": [
+     0,
+     123,
+     5
+    ]
+   },
+   "name": "back lacing segment, row 2: one flat lace strip between two modelled eyelets, crosses #07",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Same build as #05.",
+   "reference_value": 1,
+   "technique": [
+    "244-256 triangles per segment, about 500 per crossing (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#09",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 3972,
+    "centroid_cm": [
+     0,
+     122,
+     -8
+    ]
+   },
+   "name": "underbust corset with pointed hems front and back, boning seams and five buttons at centre front",
+   "type": "corset",
+   "also": [
+    "seam",
+    "button"
+   ],
+   "features": [
+    {
+     "type": "corset",
+     "note": "waist to underbust"
+    },
+    {
+     "type": "seam",
+     "note": "boning seams, modelled"
+    },
+    {
+     "type": "button",
+     "note": "five buttons on a centre-front placket, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, skinned: Spine1_M 837, Spine2_M 719, Chest_M 339, Root_M 225, max 4 influences (measured)",
+    "edges": "partly doubled, thickness share 0.66, 236 boundary edges (measured): the top and hem edges have depth",
+    "ends": "points at the hips, front and back",
+    "closure": "centre-front button placket (modelled); back lacing #05-#13 decorative",
+    "modelled": "panels, boning, placket, buttons",
+    "in_normal_map": null,
+    "in_colour_only": "tan buttons (metal share 0.18 of UV area)"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are against the standard body and mean little at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "3,972 triangles, 27 x 28 x 29 cm, z 1.06-1.34 m (measured)",
+    "off the skin: median 11.0 mm, p90 27.9 mm (measured)",
+    "1,640 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "corset"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#10",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     120,
+     5
+    ]
+   },
+   "name": "back lacing segment, row 3: one flat lace strip between two modelled eyelets, crosses #11",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Same build as #05.",
+   "reference_value": 1,
+   "technique": [
+    "244-256 triangles per segment, about 500 per crossing (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#11",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     120,
+     5
+    ]
+   },
+   "name": "back lacing segment, row 3: one flat lace strip between two modelled eyelets, crosses #10",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Same build as #05.",
+   "reference_value": 1,
+   "technique": [
+    "244-256 triangles per segment, about 500 per crossing (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#12",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 244,
+    "centroid_cm": [
+     0,
+     117,
+     7
+    ]
+   },
+   "name": "back lacing segment, row 4: one flat lace strip between two modelled eyelets, crosses #13",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Same build as #05.",
+   "reference_value": 1,
+   "technique": [
+    "244-256 triangles per segment, about 500 per crossing (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#13",
+   "match": {
+    "mesh": "Body.Corset.Bunny",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     117,
+     7
+    ]
+   },
+   "name": "back lacing segment, row 4: one flat lace strip between two modelled eyelets, crosses #12",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one diagonal of an X"
+    },
+    {
+     "type": "eyelet",
+     "note": "a grommet ring at each end, modelled with the strip"
+    }
+   ],
+   "construction": {
+    "held_by": "on the corset back #09; one spine bone only (measured)",
+    "edges": "flat strip of rectangular section, thickness share 0.91-0.99, 44 boundary edges (measured)",
+    "ends": "each end goes into its eyelet; nothing runs inside",
+    "closure": "decorative: the corset is closed at the front buttons",
+    "modelled": "strip and two eyelets",
+    "in_normal_map": null,
+    "in_colour_only": "tan eyelets, black lace"
+   },
+   "notes": "Same build as #05.",
+   "reference_value": 1,
+   "technique": [
+    "244-256 triangles per segment, about 500 per crossing (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back lacing"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#14",
+   "match": {
+    "mesh": "Body.Tail",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     114,
+     12
+    ]
+   },
+   "name": "puff tail: sculpted fur ball at the small of the back",
+   "type": "animal tail",
+   "also": [],
+   "features": [
+    {
+     "type": "animal tail",
+     "note": "closed sphere, fur clumps in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back bottom #18; Root_M only, max 2 influences (measured)",
+    "edges": "closed shell, no boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sphere",
+    "in_normal_map": "fur clumps",
+    "in_colour_only": null
+   },
+   "notes": "One of four near-identical spheres #14-#17 at the same place (measured); the picture does not show why there are four.",
+   "reference_value": 2,
+   "technique": [
+    "768 triangles, 11 cm across (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#15",
+   "match": {
+    "mesh": "Body.Tail",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     114,
+     12
+    ]
+   },
+   "name": "puff tail: sculpted fur ball at the small of the back",
+   "type": "animal tail",
+   "also": [],
+   "features": [
+    {
+     "type": "animal tail",
+     "note": "closed sphere, fur clumps in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back bottom #18; Root_M only, max 2 influences (measured)",
+    "edges": "closed shell, no boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sphere",
+    "in_normal_map": "fur clumps",
+    "in_colour_only": null
+   },
+   "notes": "One of four near-identical spheres #14-#17 at the same place (measured); the picture does not show why there are four.",
+   "reference_value": 2,
+   "technique": [
+    "768 triangles, 11 cm across (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#16",
+   "match": {
+    "mesh": "Body.Tail",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     114,
+     12
+    ]
+   },
+   "name": "puff tail: sculpted fur ball at the small of the back",
+   "type": "animal tail",
+   "also": [],
+   "features": [
+    {
+     "type": "animal tail",
+     "note": "closed sphere, fur clumps in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back bottom #18; Root_M only, max 2 influences (measured)",
+    "edges": "closed shell, no boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sphere",
+    "in_normal_map": "fur clumps",
+    "in_colour_only": null
+   },
+   "notes": "One of four near-identical spheres #14-#17 at the same place (measured); the picture does not show why there are four.",
+   "reference_value": 2,
+   "technique": [
+    "768 triangles, 11 cm across (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#17",
+   "match": {
+    "mesh": "Body.Tail",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     114,
+     12
+    ]
+   },
+   "name": "puff tail: sculpted fur ball at the small of the back",
+   "type": "animal tail",
+   "also": [],
+   "features": [
+    {
+     "type": "animal tail",
+     "note": "closed sphere, fur clumps in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back bottom #18; Root_M only, max 2 influences (measured)",
+    "edges": "closed shell, no boundary edges (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sphere",
+    "in_normal_map": "fur clumps",
+    "in_colour_only": null
+   },
+   "notes": "One of four near-identical spheres #14-#17 at the same place (measured); the picture does not show why there are four.",
+   "reference_value": 2,
+   "technique": [
+    "768 triangles, 11 cm across (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#18",
+   "match": {
+    "mesh": "Body.Bunny",
+    "triangles": 1196,
+    "centroid_cm": [
+     0,
+     113,
+     6
+    ]
+   },
+   "name": "leotard back bottom: high-cut thong back from under the corset with princess seams",
+   "type": "bodysuit",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bodysuit",
+     "note": "back half of the leotard bottom"
+    },
+    {
+     "type": "seam",
+     "note": "two princess seams and a centre seam, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, skinned: Root_M 263, Spine1_M 211, Spine2_M 149, Hip_R_Twist_01 20, Hip_L_Twist_01 18, max 4 influences (measured)",
+    "edges": "single sheet, thickness share 0.095, 124 boundary edges (measured): raw edges",
+    "ends": null,
+    "closure": "meets the front #19 at the crotch; top under the corset",
+    "modelled": "panels and seams",
+    "in_normal_map": "seam relief",
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "1,196 triangles, 24 x 32 x 17 cm, z 0.94-1.26 m (measured)",
+    "off the skin: median 4.8 mm, p90 16.7 mm (measured)",
+    "1,498 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "back bottom"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Body_Queen_Squished_02#19",
+   "match": {
+    "mesh": "Body.Bunny",
+    "triangles": 1408,
+    "centroid_cm": [
+     0,
+     112,
+     -7
+    ]
+   },
+   "name": "leotard front bottom: from under the bust down to the crotch, high-cut legs, princess seams",
+   "type": "bodysuit",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bodysuit",
+     "note": "front half of the leotard bottom"
+    },
+    {
+     "type": "seam",
+     "note": "centre and two princess seams, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, skinned: Spine1_M 202, Root_M 193, Spine2_M 174, Hip_L_Twist_01 81, Hip_R_Twist_01 78, Chest_M 51, max 4 influences (measured)",
+    "edges": "single sheet, thickness share 0.054, 148 boundary edges (measured): raw leg edges",
+    "ends": null,
+    "closure": "meets the back #18 at the crotch; the corset covers its top",
+    "modelled": "panels and seams",
+    "in_normal_map": "seam relief",
+    "in_colour_only": "black"
+   },
+   "notes": "Runs up under the corset to the cups, so nothing shows between them.",
+   "reference_value": 3,
+   "technique": [
+    "1,408 triangles, 24 x 40 x 23 cm, z 0.93-1.33 m (measured)",
+    "off the skin: median 6.0 mm, p90 18.0 mm (measured)",
+    "1,463 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-suit",
+    "what": "Deluxe Bunny suit: underbust corset, bust cups, front and back bottoms, back lacing",
+    "role": "front bottom"
+   }
+  }
+ ]
+}

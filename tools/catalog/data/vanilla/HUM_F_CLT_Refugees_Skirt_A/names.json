@@ -1,0 +1,40 @@
+{
+  "visual": "HUM_F_CLT_Refugees_Skirt_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Refugees_Skirt_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Refugees_Skirt_A_Mesh",
+        "triangles": 1058,
+        "centroid_cm": [
+          0,
+          84,
+          -2
+        ]
+      },
+      "name": "ankle-length gathered skirt with a ragged hem",
+      "type": "skirt",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "waist on Spine1_M, legs on Hip twist bones; cloth flag on, driven by a ClothPhysics proxy",
+        "edges": "single sheet, back faces show black (thickness share ~0)",
+        "ends": "raw hem",
+        "closure": "none modelled; gathered waist",
+        "modelled": "gathers under the waist, folds",
+        "in_normal_map": "gathers, creases, worn hem",
+        "in_colour_only": null
+      },
+      "notes": "Refugees. Torn hem in the normal map only.",
+      "reference_value": 2,
+      "technique": [
+        "1,058 triangles drawn",
+        "proxy 912 triangles, not drawn",
+        "hangs 44 mm median, 191 mm p90 off the body",
+        "LOD1 shipped"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

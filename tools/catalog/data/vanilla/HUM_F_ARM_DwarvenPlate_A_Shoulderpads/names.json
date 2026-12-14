@@ -1,0 +1,146 @@
+{
+ "visual": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads_Mesh",
+    "triangles": 3438,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "large pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3438 triangles, 49.4 x 19.2 x 26.5 cm, off skin median 45.51 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.398, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads_Mesh",
+    "triangles": 2572,
+    "centroid_cm": [
+     0,
+     148,
+     3
+    ]
+   },
+   "name": "pauldron lame, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2572 triangles, 54.3 x 11.9 x 18.1 cm, off skin median 34.39 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences",
+    "thickness share 0.229, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads#03",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads_Mesh",
+    "triangles": 1476,
+    "centroid_cm": [
+     0,
+     146,
+     4
+    ]
+   },
+   "name": "pauldron lame, second, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1476 triangles, 57.3 x 9.2 x 15.0 cm, off skin median 28.63 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.553, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads#04",
+   "match": {
+    "mesh": "HUM_F_ARM_DwarvenPlate_A_Shoulderpads_Mesh",
+    "triangles": 1480,
+    "centroid_cm": [
+     0,
+     143,
+     4
+    ]
+   },
+   "name": "pauldron lame, third, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1480 triangles, 60.1 x 8.9 x 13.1 cm, off skin median 23.25 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.54, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

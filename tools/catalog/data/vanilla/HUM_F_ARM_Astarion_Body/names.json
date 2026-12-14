@@ -1,0 +1,678 @@
+{
+ "visual": "HUM_F_ARM_Astarion_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Astarion_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_A_Astarion_Mesh",
+    "triangles": 2112,
+    "centroid_cm": [
+     0,
+     158,
+     0
+    ]
+   },
+   "name": "ruffled collar",
+   "type": "ruffle",
+   "also": [
+    "collar",
+    "frill",
+    "jabot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ruffles",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2112 triangles, 15.0 x 11.5 x 13.5 cm, off skin median 36.76 mm",
+    "bones Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.784, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_A_Astarion_Mesh",
+    "triangles": 4398,
+    "centroid_cm": [
+     0,
+     134,
+     -5
+    ]
+   },
+   "name": "short-sleeved double-breasted doublet with stand collar and ball buttons",
+   "type": "jacket",
+   "also": [
+    "jacket",
+    "doublet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "buttons",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4398 triangles, 45.3 x 63.6 x 30.4 cm, off skin median 15.71 mm",
+    "bones Chest_M, Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.449, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_B_Astarion_Mesh",
+    "triangles": 2778,
+    "centroid_cm": [
+     -2,
+     131,
+     3
+    ]
+   },
+   "name": "puffed gathered sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "puff",
+    "gathered"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2778 triangles, 124.2 x 37.1 x 19.2 cm, off skin median 11.5 mm",
+    "bones Elbow_L, Elbow_Twist_R, Elbow_R; max 4 influences",
+    "thickness share 0.08, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     8,
+     122,
+     6
+    ]
+   },
+   "name": "pointed strap tab with stud at the back, her right",
+   "type": "strap",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 5.9 x 4.2 x 1.7 cm, off skin median 30.15 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.583, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     6,
+     121,
+     7
+    ]
+   },
+   "name": "short strap tab with stud at the back, her right",
+   "type": "strap",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 1.9 x 4.1 x 1.5 cm, off skin median 26.06 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.81, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     8,
+     121,
+     -12
+    ]
+   },
+   "name": "curved roller bar, her right",
+   "type": "buckle",
+   "also": [
+    "roller"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 3.0 x 0.5 x 1.8 cm, off skin median 25.19 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.852, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 415,
+    "centroid_cm": [
+     1,
+     121,
+     -2
+    ]
+   },
+   "name": "tooled sword belt",
+   "type": "belt",
+   "also": [
+    "baldric"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "415 triangles, 27.2 x 5.0 x 21.4 cm, off skin median 19.95 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.309, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 178,
+    "centroid_cm": [
+     12,
+     120,
+     -7
+    ]
+   },
+   "name": "tooled strap end through the buckle, her right",
+   "type": "strap",
+   "also": [
+    "keeper"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "178 triangles, 7.3 x 4.0 x 7.9 cm, off skin median 23.13 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.16, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     -11,
+     120,
+     -8
+    ]
+   },
+   "name": "belt loop, her left",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 2.0 x 4.1 x 1.6 cm, off skin median 13.68 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.359, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     -7,
+     120,
+     -12
+    ]
+   },
+   "name": "belt loop, second, her left",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 1.7 x 4.2 x 1.7 cm, off skin median 15.39 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.344, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     0,
+     120,
+     -14
+    ]
+   },
+   "name": "belt loop at the centre",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 1.3 x 4.2 x 1.5 cm, off skin median 21.21 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.422, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 118,
+    "centroid_cm": [
+     2,
+     120,
+     -14
+    ]
+   },
+   "name": "curved buckle bar, her right",
+   "type": "buckle",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "118 triangles, 1.2 x 4.2 x 1.8 cm, off skin median 20.01 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.737, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     6,
+     120,
+     -13
+    ]
+   },
+   "name": "waisted buckle frame, her right",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 5.8 x 6.0 x 2.1 cm, off skin median 19.38 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.367, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     1,
+     120,
+     -14
+    ]
+   },
+   "name": "dome stud at the belt",
+   "type": "stud",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 1.2 x 2.6 x 0.6 cm, off skin median 23.43 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.898, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     8,
+     120,
+     -12
+    ]
+   },
+   "name": "curved roller bar, second, her right",
+   "type": "buckle",
+   "also": [
+    "roller"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 3.0 x 0.5 x 1.8 cm, off skin median 25.95 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.852, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 142,
+    "centroid_cm": [
+     12,
+     114,
+     8
+    ]
+   },
+   "name": "hanging pointed strap with tip, her right",
+   "type": "strap",
+   "also": [
+    "frog",
+    "hanger",
+    "tip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "142 triangles, 3.2 x 15.5 x 6.1 cm, off skin median 26.92 mm",
+    "bones Root_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.218, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     13,
+     113,
+     -9
+    ]
+   },
+   "name": "hanging pointed strap, second, her right",
+   "type": "strap",
+   "also": [
+    "hanger",
+    "tip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 6.6 x 19.5 x 2.0 cm, off skin median 20.68 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.35, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     17,
+     111,
+     -1
+    ]
+   },
+   "name": "hanging pointed strap, third, her right",
+   "type": "strap",
+   "also": [
+    "hanger",
+    "tip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 7.2 x 18.7 x 4.3 cm, off skin median 24.11 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.259, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Astarion_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_2_Astarion_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     16,
+     111,
+     -6
+    ]
+   },
+   "name": "hanging pointed strap, fourth, her right",
+   "type": "strap",
+   "also": [
+    "hanger",
+    "tip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 6.8 x 18.9 x 3.0 cm, off skin median 18.9 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.329, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

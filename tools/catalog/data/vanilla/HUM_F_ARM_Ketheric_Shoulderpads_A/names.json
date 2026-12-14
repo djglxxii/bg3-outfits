@@ -1,0 +1,204 @@
+{
+ "visual": "HUM_F_ARM_Ketheric_Shoulderpads_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Ketheric_Shoulderpads_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Shoulderpads_A_Mesh",
+    "triangles": 5888,
+    "centroid_cm": [
+     0,
+     155,
+     5
+    ]
+   },
+   "name": "large spined pauldron plate, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5888 triangles, 63.4 x 12.1 x 12.8 cm, off skin median 79.83 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.16, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Shoulderpads_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Shoulderpads_A_Mesh",
+    "triangles": 1796,
+    "centroid_cm": [
+     0,
+     150,
+     5
+    ]
+   },
+   "name": "shoulder cap, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1796 triangles, 47.7 x 12.0 x 18.5 cm, off skin median 28.08 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.157, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Shoulderpads_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Shoulderpads_A_Mesh",
+    "triangles": 4504,
+    "centroid_cm": [
+     0,
+     147,
+     5
+    ]
+   },
+   "name": "pauldron plate, lower, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4504 triangles, 67.3 x 13.3 x 18.7 cm, off skin median 45.36 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 2 influences",
+    "thickness share 0.212, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Shoulderpads_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Shoulderpads_A_Mesh",
+    "triangles": 1856,
+    "centroid_cm": [
+     0,
+     147,
+     14
+    ]
+   },
+   "name": "thin edge strip, pair",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1856 triangles, 49.6 x 4.0 x 2.0 cm, off skin median 61.36 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.721, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Shoulderpads_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Shoulderpads_A_Mesh",
+    "triangles": 1856,
+    "centroid_cm": [
+     0,
+     146,
+     -4
+    ]
+   },
+   "name": "thin edge strip, second, pair",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1856 triangles, 51.1 x 4.4 x 1.8 cm, off skin median 42.75 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.721, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Shoulderpads_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Shoulderpads_A_Mesh",
+    "triangles": 2040,
+    "centroid_cm": [
+     0,
+     142,
+     6
+    ]
+   },
+   "name": "upper arm plate, pair",
+   "type": "rerebrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2040 triangles, 75.5 x 9.6 x 15.1 cm, off skin median 26.93 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.396, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

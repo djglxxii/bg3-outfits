@@ -1,0 +1,680 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Shar_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     123,
+     -2
+    ]
+   },
+   "name": "plain ring on the cuff",
+   "type": "ring",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 119.7 x 1.8 x 2.6 cm, off skin median 10.68 mm",
+    "bones Wrist_R, Wrist_L; max 2 influences",
+    "thickness share 0.983, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 956,
+    "centroid_cm": [
+     0,
+     122,
+     -5
+    ]
+   },
+   "name": "scroll-ring ornament on the cuff",
+   "type": "ornament",
+   "also": [
+    "scroll",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "956 triangles, 119.6 x 2.2 x 2.9 cm, off skin median 11.27 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 0.913, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 956,
+    "centroid_cm": [
+     0,
+     122,
+     0
+    ]
+   },
+   "name": "scroll-ring ornament on the cuff, second",
+   "type": "ornament",
+   "also": [
+    "scroll",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "956 triangles, 120.6 x 2.4 x 3.9 cm, off skin median 8.59 mm",
+    "bones Wrist_R, Wrist_L; max 2 influences",
+    "thickness share 0.909, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 848,
+    "centroid_cm": [
+     0,
+     122,
+     -2
+    ]
+   },
+   "name": "leather cuff",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "848 triangles, 120.2 x 9.6 x 8.8 cm, off skin median 8.54 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.789, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     121,
+     -3
+    ]
+   },
+   "name": "chain loop, links cut by alpha",
+   "type": "chain",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "chain links",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 124.8 x 2.2 x 5.6 cm, off skin median 7.38 mm",
+    "bones Wrist_R, Wrist_L; max 4 influences",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     116,
+     -8
+    ]
+   },
+   "name": "pointed finger claw cap on the thumb",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "400 triangles, 122.6 x 4.5 x 2.6 cm, off skin median 2.79 mm",
+    "bones ThumbFinger2_R, ThumbFinger2_L; max 3 influences",
+    "thickness share 0.85, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 484,
+    "centroid_cm": [
+     0,
+     115,
+     0
+    ]
+   },
+   "name": "pointed finger claw cap, 7",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "484 triangles, 135.4 x 3.8 x 1.9 cm, off skin median 2.35 mm",
+    "bones PinkyFinger1_R, PinkyFinger1_L, PinkyFinger0_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 484,
+    "centroid_cm": [
+     0,
+     115,
+     -5
+    ]
+   },
+   "name": "pointed finger claw cap, 8",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "484 triangles, 136.8 x 4.7 x 2.3 cm, off skin median 2.18 mm",
+    "bones MiddleFinger1_R, MiddleFinger1_L, Wrist_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 484,
+    "centroid_cm": [
+     0,
+     115,
+     -3
+    ]
+   },
+   "name": "pointed finger claw cap, 9",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "484 triangles, 137.1 x 4.5 x 2.1 cm, off skin median 2.13 mm",
+    "bones RingFinger1_R, RingFinger1_L, RingFinger0_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 3194,
+    "centroid_cm": [
+     0,
+     114,
+     -5
+    ]
+   },
+   "name": "fine glove",
+   "type": "glove",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3194 triangles, 144.2 x 13.1 x 12.2 cm, off skin median 1.67 mm",
+    "bones Wrist_R, Wrist_L, IndexFinger1_R; max 4 influences",
+    "thickness share 0.398, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     114,
+     -10
+    ]
+   },
+   "name": "pointed finger claw cap, 11",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 124.3 x 3.8 x 3.4 cm, off skin median 2.07 mm",
+    "bones ThumbFinger3_R, ThumbFinger3_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     113,
+     0
+    ]
+   },
+   "name": "pointed finger claw cap, 12",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 137.6 x 2.7 x 1.9 cm, off skin median 2.3 mm",
+    "bones PinkyFinger2_R, PinkyFinger2_L, PinkyFinger1_L; max 2 influences",
+    "thickness share 0.992, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     113,
+     -8
+    ]
+   },
+   "name": "pointed finger claw cap, 13",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 137.0 x 3.2 x 2.4 cm, off skin median 2.6 mm",
+    "bones IndexFinger2_R, IndexFinger2_L, IndexFinger1_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     112,
+     -6
+    ]
+   },
+   "name": "pointed finger claw cap, 14",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 140.4 x 3.1 x 2.3 cm, off skin median 1.97 mm",
+    "bones MiddleFinger2_R, MiddleFinger2_L, MiddleFinger1_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     112,
+     -3
+    ]
+   },
+   "name": "pointed finger claw cap, 15",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 140.2 x 3.0 x 1.9 cm, off skin median 1.63 mm",
+    "bones RingFinger2_R, RingFinger2_L, RingFinger1_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     112,
+     0
+    ]
+   },
+   "name": "pointed finger claw cap, 16",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 140.9 x 3.0 x 1.7 cm, off skin median 2.41 mm",
+    "bones PinkyFinger3_R, PinkyFinger3_L; max 2 influences",
+    "thickness share 0.972, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     111,
+     -9
+    ]
+   },
+   "name": "pointed finger claw cap, 17",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 141.3 x 3.3 x 2.4 cm, off skin median 2.18 mm",
+    "bones IndexFinger3_R, IndexFinger3_L; max 2 influences",
+    "thickness share 0.981, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     111,
+     -3
+    ]
+   },
+   "name": "pointed finger claw cap, 18",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 144.4 x 3.5 x 1.8 cm, off skin median 1.64 mm",
+    "bones RingFinger3_R, RingFinger3_L; max 1 influences; rigid",
+    "thickness share 0.991, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Shar_A#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     111,
+     -6
+    ]
+   },
+   "name": "pointed finger claw cap, 19",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 145.4 x 3.6 x 2.3 cm, off skin median 2.32 mm",
+    "bones MiddleFinger3_R, MiddleFinger3_L; max 2 influences",
+    "thickness share 0.991, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

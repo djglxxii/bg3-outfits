@@ -1,0 +1,227 @@
+{
+  "visual": "HUM_F_CLT_Pants_G",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Pants_G#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_G_Mesh",
+        "triangles": 1402,
+        "centroid_cm": [
+          0,
+          70,
+          2
+        ]
+      },
+      "name": "slim full-length trousers with outer-thigh button flaps",
+      "type": "trousers",
+      "also": [
+        "button"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "skinned to the body: waist by Spine1_M/Root_M, legs by Hip twist and Knee bones (measured); nothing models a belt or drawstring",
+        "edges": "one skin-hugging shell, thickness share 0.0 (measured); waist and hem are open rims",
+        "ends": "plain ankle rim",
+        "closure": "none modelled; pulls on",
+        "modelled": "leg shape only, very little relief",
+        "in_normal_map": "seams, creases, folds at knee and ankle",
+        "in_colour_only": null
+      },
+      "notes": "Lord Myer Ravenshade, Monk Clothes. Six cross-stitched buttons #02-#07 stand 22-30 mm off the leg.",
+      "reference_value": 2,
+      "technique": [
+        "1,402 triangles, single mesh, max 4 influences",
+        "off the skin median 8.3 mm: a second skin, not hanging cloth",
+        "not simulated (no cloth flag)"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_G#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_G_Mesh",
+        "triangles": 48,
+        "centroid_cm": [
+          17,
+          63,
+          -1
+        ]
+      },
+      "name": "sew-through button with cross stitch, outer upper thigh, her right",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip or Knee bone (measured)",
+        "edges": "closed mesh",
+        "ends": null,
+        "closure": null,
+        "modelled": "disc",
+        "in_normal_map": "raised rim and cross thread",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles, 2-3 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_G#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_G_Mesh",
+        "triangles": 48,
+        "centroid_cm": [
+          -16,
+          63,
+          0
+        ]
+      },
+      "name": "sew-through button with cross stitch, outer upper thigh, her left",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip or Knee bone (measured)",
+        "edges": "closed mesh",
+        "ends": null,
+        "closure": null,
+        "modelled": "disc",
+        "in_normal_map": "raised rim and cross thread",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles, 2-3 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_G#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_G_Mesh",
+        "triangles": 48,
+        "centroid_cm": [
+          -16,
+          59,
+          1
+        ]
+      },
+      "name": "sew-through button with cross stitch, outer mid thigh, her left",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip or Knee bone (measured)",
+        "edges": "closed mesh",
+        "ends": null,
+        "closure": null,
+        "modelled": "disc",
+        "in_normal_map": "raised rim and cross thread",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles, 2-3 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_G#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_G_Mesh",
+        "triangles": 48,
+        "centroid_cm": [
+          16,
+          59,
+          0
+        ]
+      },
+      "name": "sew-through button with cross stitch, outer mid thigh, her right",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip or Knee bone (measured)",
+        "edges": "closed mesh",
+        "ends": null,
+        "closure": null,
+        "modelled": "disc",
+        "in_normal_map": "raised rim and cross thread",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles, 2-3 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_G#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_G_Mesh",
+        "triangles": 48,
+        "centroid_cm": [
+          -15,
+          54,
+          1
+        ]
+      },
+      "name": "sew-through button with cross stitch, outer above the knee, her left",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip or Knee bone (measured)",
+        "edges": "closed mesh",
+        "ends": null,
+        "closure": null,
+        "modelled": "disc",
+        "in_normal_map": "raised rim and cross thread",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles, 2-3 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Pants_G#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_G_Mesh",
+        "triangles": 48,
+        "centroid_cm": [
+          16,
+          54,
+          1
+        ]
+      },
+      "name": "sew-through button with cross stitch, outer above the knee, her right",
+      "type": "button",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip or Knee bone (measured)",
+        "edges": "closed mesh",
+        "ends": null,
+        "closure": null,
+        "modelled": "disc",
+        "in_normal_map": "raised rim and cross thread",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles, 2-3 cm"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

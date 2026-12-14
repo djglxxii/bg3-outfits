@@ -1,0 +1,902 @@
+{
+ "visual": "HUM_F_ARM_Desire_Shoulders",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 864,
+    "centroid_cm": [
+     0,
+     155,
+     1
+    ]
+   },
+   "name": "feather cards, twelve, at the shoulder, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "864 triangles, 46.6 x 25.7 x 40.9 cm, off skin median 83.81 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.172, open sheet, mirrored pair, 12 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 1080,
+    "centroid_cm": [
+     0,
+     153,
+     4
+    ]
+   },
+   "name": "feather cards, fifteen, at the shoulder, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1080 triangles, 68.0 x 24.8 x 31.4 cm, off skin median 70.18 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.164, open sheet, mirrored pair, 15 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 1152,
+    "centroid_cm": [
+     0,
+     153,
+     4
+    ]
+   },
+   "name": "feather cards, sixteen, at the shoulder, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1152 triangles, 55.1 x 28.7 x 41.8 cm, off skin median 70.72 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.233, open sheet, mirrored pair, 16 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     151,
+     20
+    ]
+   },
+   "name": "feather cards, four, at the neck",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 6.9 x 18.6 x 19.4 cm, off skin median 105.07 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.45, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     150,
+     -2
+    ]
+   },
+   "name": "feather cards, seven, at the neck, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 26.9 x 25.0 x 49.8 cm, off skin median 60.08 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.208, open sheet, mirrored pair, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     0,
+     150,
+     6
+    ]
+   },
+   "name": "feather cards, five, at the neck, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 31.9 x 26.8 x 48.6 cm, off skin median 76.19 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.127, open sheet, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     150,
+     -4
+    ]
+   },
+   "name": "feather cards, seven, at the chest, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 39.2 x 24.6 x 44.2 cm, off skin median 75.96 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.176, open sheet, mirrored pair, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     147,
+     3
+    ]
+   },
+   "name": "feather cards, four, at the back, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 22.6 x 19.8 x 49.2 cm, off skin median 70.84 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.208, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 684,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "feather cards, seven, long, at the back, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "684 triangles, 74.0 x 84.5 x 51.7 cm, off skin median 69.33 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.202, open sheet, mirrored pair, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     0,
+     146,
+     -19
+    ]
+   },
+   "name": "sunburst studs, nine",
+   "type": "stud",
+   "also": [
+    "sunburst",
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 16.5 x 5.1 x 4.3 cm, off skin median 77.02 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.642, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Feather_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     144,
+     -17
+    ]
+   },
+   "name": "feather cards, three, at the chest, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 14.2 x 12.4 x 13.7 cm, off skin median 50.38 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.267, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     143,
+     23
+    ]
+   },
+   "name": "round pin with four-point drop at the back, pair",
+   "type": "pin",
+   "also": [
+    "drop",
+    "pendant",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "348 triangles, 15.0 x 3.1 x 1.0 cm, off skin median 121.6 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.11, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     143,
+     -8
+    ]
+   },
+   "name": "round pin with four-point drop at the chest, pair",
+   "type": "pin",
+   "also": [
+    "drop",
+    "pendant",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "348 triangles, 42.0 x 3.1 x 1.6 cm, off skin median 63.46 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.11, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 1866,
+    "centroid_cm": [
+     -1,
+     143,
+     1
+    ]
+   },
+   "name": "small pendants at the back, three",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1866 triangles, 38.8 x 9.6 x 36.7 cm, off skin median 64.63 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.182, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 2106,
+    "centroid_cm": [
+     1,
+     142,
+     1
+    ]
+   },
+   "name": "small pendants at the back, second, three",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2106 triangles, 38.8 x 10.6 x 36.7 cm, off skin median 65.26 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.233, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     1,
+     141,
+     -13
+    ]
+   },
+   "name": "round pin with four-point drop and four-point star, three, pair",
+   "type": "pin",
+   "also": [
+    "drop",
+    "pendant",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "364 triangles, 34.7 x 3.2 x 1.6 cm, off skin median 54.05 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.114, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 1244,
+    "centroid_cm": [
+     0,
+     140,
+     23
+    ]
+   },
+   "name": "chain pendant with S-scrolls and beads, pair",
+   "type": "pendant",
+   "also": [
+    "chain",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1244 triangles, 28.4 x 7.0 x 1.5 cm, off skin median 135.21 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.159, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     140,
+     23
+    ]
+   },
+   "name": "round pin with four-point drop at the back, second, pair",
+   "type": "pin",
+   "also": [
+    "drop",
+    "pendant",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "348 triangles, 27.7 x 3.1 x 1.4 cm, off skin median 135.65 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.119, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 486,
+    "centroid_cm": [
+     -1,
+     137,
+     1
+    ]
+   },
+   "name": "small pendants at the back, third, three",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "486 triangles, 38.4 x 7.5 x 36.4 cm, off skin median 75.4 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.577, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 198,
+    "centroid_cm": [
+     1,
+     136,
+     1
+    ]
+   },
+   "name": "small pendants at the back, fourth, three",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "198 triangles, 37.7 x 5.9 x 36.1 cm, off skin median 81.94 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.504, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 324,
+    "centroid_cm": [
+     0,
+     135,
+     23
+    ]
+   },
+   "name": "chain pendant with sunburst and ball, four pieces, pair",
+   "type": "pendant",
+   "also": [
+    "chain",
+    "sunburst"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "324 triangles, 28.0 x 4.8 x 1.2 cm, off skin median 144.57 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.59, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     134,
+     23
+    ]
+   },
+   "name": "jewelled crescent moon at the back, pair",
+   "type": "crescent",
+   "also": [
+    "moon",
+    "brooch",
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "settings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 17.4 x 4.6 x 1.0 cm, off skin median 139.54 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.383, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     134,
+     -7
+    ]
+   },
+   "name": "jewelled crescent moon at the chest, pair",
+   "type": "crescent",
+   "also": [
+    "moon",
+    "brooch",
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "settings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 44.6 x 4.6 x 3.5 cm, off skin median 84.32 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.383, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     131,
+     -13
+    ]
+   },
+   "name": "jewelled crescent moon at the chest, second, pair",
+   "type": "crescent",
+   "also": [
+    "moon",
+    "brooch",
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "settings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 36.3 x 4.6 x 3.5 cm, off skin median 63.92 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.383, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Shoulders#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Shoulders_Dress_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     130,
+     23
+    ]
+   },
+   "name": "jewelled crescent moon at the back, second, pair",
+   "type": "crescent",
+   "also": [
+    "moon",
+    "brooch",
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "settings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 30.4 x 4.6 x 2.8 cm, off skin median 162.21 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.383, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

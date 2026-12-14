@@ -1,0 +1,274 @@
+{
+ "visual": "HUM_F_ARM_Leather_A_2_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     80,
+     3
+    ]
+   },
+   "name": "thigh strap piece, back, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 7.0 x 1.8 x 7.0 cm, off skin median 8.67 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.625, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 210,
+    "centroid_cm": [
+     0,
+     80,
+     0
+    ]
+   },
+   "name": "thigh strap piece with buckle and tongue, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "210 triangles, 10.3 x 2.2 x 10.3 cm, off skin median 6.09 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.691, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 2297,
+    "centroid_cm": [
+     0,
+     74,
+     0
+    ]
+   },
+   "name": "stitched leather thigh cuff, pair",
+   "type": "cuff",
+   "also": [
+    "thigh guard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thigh",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching and tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2297 triangles, 38.8 x 28.2 x 19.9 cm, off skin median 8.27 mm",
+    "bones Hip_L_Twist_02, Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.625, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 86,
+    "centroid_cm": [
+     0,
+     72,
+     4
+    ]
+   },
+   "name": "thigh strap piece, lower back, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "86 triangles, 10.1 x 1.6 x 6.6 cm, off skin median 8.02 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.7, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 158,
+    "centroid_cm": [
+     0,
+     72,
+     1
+    ]
+   },
+   "name": "thigh strap piece, lower tongue, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "158 triangles, 10.6 x 1.7 x 10.1 cm, off skin median 7.76 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.702, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 2536,
+    "centroid_cm": [
+     0,
+     67,
+     3
+    ]
+   },
+   "name": "fitted leather trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2536 triangles, 38.0 x 111.9 x 26.1 cm, off skin median 6.06 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 55,
+    "centroid_cm": [
+     4,
+     64,
+     4
+    ]
+   },
+   "name": "thigh strap piece, her right",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "55 triangles, 2.7 x 1.7 x 5.7 cm, off skin median 4.58 mm",
+    "bones Hip_R, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.658, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Pants_Mesh",
+    "triangles": 162,
+    "centroid_cm": [
+     0,
+     64,
+     1
+    ]
+   },
+   "name": "thigh strap piece with buckle, lower, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "162 triangles, 10.0 x 2.1 x 9.8 cm, off skin median 9.35 mm",
+    "bones Hip_L, Hip_R, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.798, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

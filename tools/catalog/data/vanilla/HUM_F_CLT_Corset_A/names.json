@@ -1,0 +1,821 @@
+{
+  "visual": "HUM_F_CLT_Corset_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Corset_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 611,
+        "centroid_cm": [
+          0,
+          140,
+          11
+        ]
+      },
+      "name": "back bow on the gathered upper back panel, below the neckline",
+      "type": "bow",
+      "also": [
+        "cord",
+        "knot",
+        "lacing"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "two loops and two tails, all round cord tubes (about 6-8 sided), not flat strips"
+        },
+        {
+          "type": "knot",
+          "note": "modelled knot wrap: the cord coils round itself at the centre"
+        },
+        {
+          "type": "cord",
+          "note": "tail tips taper to a point like an aglet"
+        }
+      ],
+      "construction": {
+        "held_by": "sits on the back panel (touches #02), Chest_M 306 only; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed cord tube",
+        "ends": "two tails hang down with tapered tips; no drawstring runs from the knot",
+        "closure": null,
+        "modelled": "loops, tails and knot wrap as one tube shell",
+        "in_normal_map": "cord twist on the tube",
+        "in_colour_only": null
+      },
+      "notes": "Decorative: no drawstring or channel is modelled under it; the back gathers round it are normal map only.",
+      "reference_value": 2,
+      "technique": [
+        "611 triangles, 5.4 x 3.8 x 1.4 cm, Chest_M 306 only; off-skin median 19.26 mm, thickness share 0.997",
+        "Loops as low-sided round tubes with a coiled knot wrap; a closed bow reads at 611 triangles"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 3231,
+        "centroid_cm": [
+          0,
+          137,
+          -2
+        ]
+      },
+      "name": "bodice: front-laced corset with shoulder straps and a gathered upper back panel",
+      "type": "corset",
+      "also": [
+        "bodice",
+        "strap",
+        "panel",
+        "eyelet",
+        "seam"
+      ],
+      "features": [
+        {
+          "type": "corset",
+          "note": "open front with a lacing gap and a lighter under-panel showing in the gap; hem pointed at centre front"
+        },
+        {
+          "type": "strap",
+          "note": "shoulder straps run over the shoulder to a scoop back; a round button stud at each strap's front end"
+        },
+        {
+          "type": "eyelet",
+          "note": "eyelet rows on both front edges painted in colour and normal map, not modelled"
+        },
+        {
+          "type": "seam",
+          "note": "boning channels and panel seams in the normal map"
+        },
+        {
+          "type": "lacing",
+          "note": "back lacing painted in the normal map on the lower back"
+        },
+        {
+          "type": "trim",
+          "note": "top edge, front edges and hem carry a tan binding band in colour and normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "skin tight to the torso, Chest_M 814, Spine2_M 257, Scapula_L 221, Scapula_R 218; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "top edge, front edges and hem: binding drawn in colour and normal map on a shell partly doubled (thickness share 0.548); no rolled edge modelled",
+        "ends": null,
+        "closure": "front lacing (#03-#20); back lacing painted only",
+        "modelled": "body shell, straps, front gap, strap studs",
+        "in_normal_map": "boning channels, panel seams, upper back gathers, back lacing, eyelets, binding stitches",
+        "in_colour_only": "binding colour, dye zones"
+      },
+      "notes": "Comes with a 3,662-triangle HUM_F_NKD_Body_A_adjust skin piece (skin shader) under it. Back gathers checked on the visual's clay + normal map sheet. Hides Torso, decolletage, Shoulders, bra and nipple regions. Worth cutting from: a strapped laced bodice.",
+      "reference_value": 3,
+      "technique": [
+        "3231 triangles, 26.6 x 42.2 x 28.3 cm; off-skin median 4.66 mm, thickness share 0.548",
+        "Bind every edge in the texture, not in geometry; paint the gathers and the back lacing",
+        "Front gap shows an under-panel so the lacing has something behind it"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 374,
+        "centroid_cm": [
+          -1,
+          136,
+          -16
+        ]
+      },
+      "name": "front bow, her right half: one loop, a short end and a tail at the top of the lacing",
+      "type": "bow",
+      "also": [
+        "knot",
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "one round-tube loop and one tail with a tapered tip; a short cord end leaves to her right"
+        },
+        {
+          "type": "knot",
+          "note": "knot wrap coiled at the top, shared with #04"
+        }
+      ],
+      "construction": {
+        "held_by": "tied at the top crossing of the lacing, Chest_M only; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed cord tube (round, low-sided)",
+        "ends": "tail tip tapered to a point; the short end runs out horizontally to the lacing",
+        "closure": null,
+        "modelled": "loop, tail, part of the knot wrap",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "Pairs with #04 to make the front bow; the knot wrap is split between the two shells.",
+      "reference_value": 2,
+      "technique": [
+        "374 triangles, 8.0 x 5.3 x 1.4 cm, Chest_M 190; off-skin median 26.17 mm, thickness share 0.984"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 354,
+        "centroid_cm": [
+          1,
+          136,
+          -16
+        ]
+      },
+      "name": "front bow, her left half: one loop, a short end and a tail with the knot wrap",
+      "type": "bow",
+      "also": [
+        "knot",
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "one round-tube loop and one long tail hanging over the lacing"
+        },
+        {
+          "type": "knot",
+          "note": "knot wrap coiled at the top"
+        }
+      ],
+      "construction": {
+        "held_by": "tied at the top crossing of the lacing, Chest_M only; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed cord tube (round, low-sided)",
+        "ends": "tail hangs down the lacing to a tapered tip; short end runs out horizontally",
+        "closure": null,
+        "modelled": "loop, tail, knot wrap",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "Pairs with #03.",
+      "reference_value": 2,
+      "technique": [
+        "354 triangles, 8.1 x 6.2 x 1.3 cm, Chest_M 180; off-skin median 28.49 mm, thickness share 0.978"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 84,
+        "centroid_cm": [
+          -2,
+          136,
+          -16
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "84 triangles, 7.5 x 2.4 x 1.2 cm, Chest_M 57; off-skin median 15.62 mm, thickness share 0.544"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 88,
+        "centroid_cm": [
+          1,
+          136,
+          -16
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "88 triangles, 7.8 x 2.7 x 2.0 cm, Chest_M 60; off-skin median 15.99 mm, thickness share 0.567"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 153,
+        "centroid_cm": [
+          0,
+          133,
+          -15
+        ]
+      },
+      "name": "lacing cord, two crossing runs at the top of the lacing",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "153 triangles, 8.0 x 2.5 x 2.0 cm, Chest_M 105; off-skin median 15.68 mm, thickness share 0.486"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#08",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 65,
+        "centroid_cm": [
+          1,
+          131,
+          -14
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "65 triangles, 5.1 x 2.9 x 1.8 cm, Chest_M 29, Spine2_M 17; off-skin median 12.22 mm, thickness share 0.348"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#09",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 63,
+        "centroid_cm": [
+          -1,
+          131,
+          -14
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "63 triangles, 5.3 x 2.9 x 1.5 cm, Chest_M 25, Spine2_M 19; off-skin median 11.03 mm, thickness share 0.5"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#10",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 85,
+        "centroid_cm": [
+          1,
+          128,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "85 triangles, 4.1 x 2.9 x 1.0 cm, Spine2_M 58; off-skin median 1.31 mm, thickness share 0.621"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#11",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 79,
+        "centroid_cm": [
+          -1,
+          128,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "79 triangles, 4.6 x 3.0 x 1.0 cm, Spine2_M 54; off-skin median 0.27 mm, thickness share 0.593"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#12",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 69,
+        "centroid_cm": [
+          1,
+          125,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "69 triangles, 3.6 x 2.9 x 0.9 cm, Spine2_M 48; off-skin median 2.8 mm, thickness share 0.583"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#13",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 70,
+        "centroid_cm": [
+          -1,
+          125,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "70 triangles, 3.5 x 2.9 x 0.7 cm, Spine2_M 48; off-skin median 4.23 mm, thickness share 0.812"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#14",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 80,
+        "centroid_cm": [
+          1,
+          122,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "80 triangles, 3.3 x 3.0 x 0.4 cm, Spine2_M 55; off-skin median 5.57 mm, thickness share 0.491"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#15",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 88,
+        "centroid_cm": [
+          -1,
+          122,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "88 triangles, 3.2 x 3.1 x 1.1 cm, Spine2_M 60; off-skin median 6.47 mm, thickness share 0.6"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#16",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 85,
+        "centroid_cm": [
+          1,
+          119,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "85 triangles, 3.4 x 2.8 x 1.0 cm, Spine1_M 56, Spine2_M 2; off-skin median 10.19 mm, thickness share 0.586"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#17",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 53,
+        "centroid_cm": [
+          0,
+          119,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "53 triangles, 3.2 x 2.7 x 0.7 cm, Spine1_M 35, Spine2_M 4; off-skin median 11.29 mm, thickness share 0.462"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#18",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 280,
+        "centroid_cm": [
+          0,
+          118,
+          -5
+        ]
+      },
+      "name": "bottom band of the bodice front and sides below the waist, with the lowest lacing painted",
+      "type": "hem",
+      "also": [
+        "corset",
+        "lacing",
+        "trim",
+        "eyelet"
+      ],
+      "features": [
+        {
+          "type": "hem",
+          "note": "V-shaped band round the front and sides with a tan binding along the hem"
+        },
+        {
+          "type": "lacing",
+          "note": "the two lowest crossings and their eyelets are painted in colour and normal map, not modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "part of the bodice shell (UV island), touches #02, #19, #20; Spine1_M 145, Spine2_M 42; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "binding drawn at the hem; thickness share 0.631",
+        "ends": "the modelled lace stops at #19/#20 above this band",
+        "closure": null,
+        "modelled": "band only",
+        "in_normal_map": "bottom lacing crossings, eyelets, binding stitches, boning lines",
+        "in_colour_only": null
+      },
+      "notes": "Not a lacing part as first named: a strip of the bodice. The measured zone 'waist' is right. The lace's bottom crossings are painted where the gap closes, so no modelled tube ends are needed there.",
+      "reference_value": 1,
+      "technique": [
+        "280 triangles, 24.6 x 11.6 x 20.5 cm, z 1.12-1.23 m; off-skin median 5.72 mm, thickness share 0.631",
+        "Where the lacing gap narrows to nothing, switch from modelled crossings to painted ones"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#19",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 84,
+        "centroid_cm": [
+          1,
+          117,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "84 triangles, 4.7 x 3.2 x 1.0 cm, Spine1_M 57; off-skin median 12.94 mm, thickness share 0.579"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Corset_A#20",
+      "match": {
+        "mesh": "HUM_F_CLT_Corset_A_Mesh",
+        "triangles": 63,
+        "centroid_cm": [
+          -1,
+          116,
+          -13
+        ]
+      },
+      "name": "lacing cord crossing, front of the bodice",
+      "type": "lacing",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "lacing",
+          "note": "one diagonal run of the lace as its own short closed tube"
+        }
+      ],
+      "construction": {
+        "held_by": "lies over the front opening, ends sunk into the bodice edge where the eyelets are painted",
+        "edges": "short tube, ends cut open and buried",
+        "ends": "both ends pushed into the bodice",
+        "closure": null,
+        "modelled": "cord tube",
+        "in_normal_map": "cord twist",
+        "in_colour_only": null
+      },
+      "notes": "One crossing of the lace; repeated per eyelet pair.",
+      "reference_value": 1,
+      "technique": [
+        "63 triangles, 4.4 x 2.7 x 0.8 cm, Spine1_M 44; off-skin median 14.6 mm, thickness share 0.636"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

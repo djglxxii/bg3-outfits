@@ -1,0 +1,938 @@
+{
+ "visual": "HUM_F_CLT_Blacksmith_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     152,
+     -3
+    ]
+   },
+   "name": "pair of rings at the top corners of the apron bib",
+   "type": "ring",
+   "also": [
+    "d-ring"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "heavy round ring"
+    }
+   ],
+   "construction": {
+    "held_by": "bib corners, Scapula_L/R and Chest_M (measured)",
+    "edges": "closed torus",
+    "ends": null,
+    "closure": "joins straps",
+    "modelled": "torus",
+    "in_normal_map": "pitting",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": "shoulder straps #05 hook into these",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles",
+    "cloth flag on (measured), mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     152,
+     3
+    ]
+   },
+   "name": "riveted triangular strap-end plates round the bib and shoulder rings, four pairs",
+   "type": "tab",
+   "also": [
+    "clasp",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "each strap end is two curved triangular plates, one each side of a ring, each with a modelled rivet head"
+    }
+   ],
+   "construction": {
+    "held_by": "strap and bib ends at rings #01 and #03, Scapula_L/R 217 each, Chest_M 30",
+    "edges": "closed shells (thickness share 0.92)",
+    "ends": "the plate pair wraps the ring",
+    "closure": "riveted",
+    "modelled": "plates and rivet domes",
+    "in_normal_map": "pitting",
+    "in_colour_only": "metal dye"
+   },
+   "notes": "8 pieces in 4 pairs; on the cloth-flagged Body mesh.",
+   "reference_value": 2,
+   "technique": [
+    "896 triangles for 8 plates",
+    "rivet heads modelled, not painted"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     151,
+     10
+    ]
+   },
+   "name": "pair of rings on the shoulder straps, upper back",
+   "type": "ring",
+   "also": [
+    "d-ring"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "heavy round ring"
+    }
+   ],
+   "construction": {
+    "held_by": "strap ends, Scapula_L/R (measured)",
+    "edges": "closed torus",
+    "ends": null,
+    "closure": "joins straps",
+    "modelled": "torus",
+    "in_normal_map": "pitting",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "512 triangles",
+    "cloth flag on (measured), mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     0,
+     150,
+     -5
+    ]
+   },
+   "name": "V of shirt showing at the neck, front",
+   "type": "panel",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "flat V of shirt in the neck opening"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "open sheet, thickness share 0.02",
+    "ends": null,
+    "closure": "none",
+    "modelled": "flat V",
+    "in_normal_map": "weave",
+    "in_colour_only": "cloth 1.0"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "70 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 1488,
+    "centroid_cm": [
+     0,
+     149,
+     2
+    ]
+   },
+   "name": "braided apron shoulder straps, pair",
+   "type": "strap",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "flat strap with a braid down its face in the normal map; the end folds round the ring showing the rough reverse"
+    }
+   ],
+   "construction": {
+    "held_by": "front bib rings #01 over both shoulders to the back ring #09 via rings #03, Chest_M 387, scapulae 181 (measured)",
+    "edges": "closed strap (0.40)",
+    "ends": "folded round the rings, capped by plates #02 and #07",
+    "closure": "rings",
+    "modelled": "flat strap and the fold round the ring",
+    "in_normal_map": "braid",
+    "in_colour_only": "leather 0.59/0.40"
+   },
+   "notes": "Braid is normal map on a flat strap.",
+   "reference_value": 2,
+   "technique": [
+    "1,488 triangles for the pair",
+    "on the cloth-flagged Body mesh (proxy Body_Cloth_Mesh 584 triangles); whether the proxy moves the straps is not measured"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "chevron metal plates on the chest, pair",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "V-shaped flat plate"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "closed (0.86)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "plate",
+    "in_normal_map": "pitting",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "160 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     139,
+     12
+    ]
+   },
+   "name": "triangular rivet plates where the shoulder straps meet the back ring, pair",
+   "type": "tab",
+   "also": [
+    "stud",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "curved metal triangle, 8 x 3 cm for the pair, modelled octagonal rivet head"
+    }
+   ],
+   "construction": {
+    "held_by": "strap end at back ring #09, Chest_M",
+    "edges": "closed (0.90)",
+    "ends": "point down the strap",
+    "closure": "riveted",
+    "modelled": "plate and rivet dome",
+    "in_normal_map": "pitting",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "224 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 1919,
+    "centroid_cm": [
+     0,
+     137,
+     0
+    ]
+   },
+   "name": "sleeveless shirt body under the apron, V neck",
+   "type": "bodice",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "shirt torso kept tight under the apron"
+    }
+   ],
+   "construction": {
+    "held_by": "torso, Chest_M, spine, shoulder twists (measured)",
+    "edges": "open sheet, thickness share 0.17",
+    "ends": "sleeves #10/#11 continue from the armholes",
+    "closure": "none visible",
+    "modelled": "shirt torso",
+    "in_normal_map": "creases",
+    "in_colour_only": "leather/cloth"
+   },
+   "notes": "Under-layer kept tight so the apron covers it.",
+   "reference_value": 2,
+   "technique": [
+    "1,919 triangles, 48 cm tall",
+    "median 2.9 mm off the skin"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     137,
+     11
+    ]
+   },
+   "name": "centre back ring where the shoulder straps meet the back strap",
+   "type": "ring",
+   "also": [
+    "d-ring"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "round ring 7 cm, 16-sided section"
+    }
+   ],
+   "construction": {
+    "held_by": "centre back, Chest_M (measured); straps #05 and #13 meet on it",
+    "edges": "closed torus (thickness share 0.27)",
+    "ends": null,
+    "closure": "joins straps",
+    "modelled": "torus",
+    "in_normal_map": "pitting",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": "Y harness junction",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles",
+    "single centre piece on the cloth-flagged Body mesh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 662,
+    "centroid_cm": [
+     -34,
+     134,
+     4
+    ]
+   },
+   "name": "pushed-up shirt sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "sleeve pushed up with gathered roll at the forearm"
+    }
+   ],
+   "construction": {
+    "held_by": "upper arm to forearm, Elbow_L, Shoulder_L (measured)",
+    "edges": "open sheet, thickness share 0.04",
+    "ends": "rolled end at the forearm",
+    "closure": "none",
+    "modelled": "sleeve and roll folds",
+    "in_normal_map": "creases",
+    "in_colour_only": "cloth 1.0"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "662 triangles, 4.8 mm off the skin"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     34,
+     134,
+     4
+    ]
+   },
+   "name": "pushed-up shirt sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "sleeve pushed up with gathered roll"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_R, Shoulder_R (measured)",
+    "edges": "open sheet, thickness share 0.03",
+    "ends": "rolled end",
+    "closure": "none",
+    "modelled": "sleeve",
+    "in_normal_map": "creases",
+    "in_colour_only": "cloth 1.0"
+   },
+   "notes": "Mirror of #10.",
+   "reference_value": 1,
+   "technique": [
+    "664 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     133,
+     10
+    ]
+   },
+   "name": "small triangle tab under the back ring",
+   "type": "tab",
+   "also": [],
+   "features": [
+    {
+     "type": "tab",
+     "note": "triangle with a rivet"
+    }
+   ],
+   "construction": {
+    "held_by": "below #09, Chest_M",
+    "edges": "closed",
+    "ends": null,
+    "closure": "riveted",
+    "modelled": "tab",
+    "in_normal_map": "rivet",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "112 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     123,
+     8
+    ]
+   },
+   "name": "braided back strap from the back ring down over the belt",
+   "type": "strap",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "braid pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "centre back, Chest_M to Root_M (measured); on the Belt mesh, not cloth",
+    "edges": "closed (0.34)",
+    "ends": "top capped by plate #12 under ring #09; lower end lies over the belt with plate #14",
+    "closure": "riveted plates",
+    "modelled": "strap, widening at the foot",
+    "in_normal_map": "braid",
+    "in_colour_only": "leather"
+   },
+   "notes": "Y harness: two shoulder straps and one back strap.",
+   "reference_value": 2,
+   "technique": [
+    "240 triangles, 22 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     117,
+     8
+    ]
+   },
+   "name": "triangle tab at the back strap's lower end",
+   "type": "tab",
+   "also": [],
+   "features": [
+    {
+     "type": "tab",
+     "note": "triangle with a rivet"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M",
+    "edges": "closed",
+    "ends": null,
+    "closure": "riveted",
+    "modelled": "tab",
+    "in_normal_map": "rivet",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "112 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     14,
+     115,
+     -1
+    ]
+   },
+   "name": "leather loop on the work belt carrying a chain link, her right hip",
+   "type": "belt loop",
+   "also": [],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "closed leather band round the belt; link #18 hangs from its lower fold"
+    }
+   ],
+   "construction": {
+    "held_by": "round belt #17, Root_M/Spine1_M",
+    "edges": "closed (0.77)",
+    "ends": "closed loop",
+    "closure": "none",
+    "modelled": "rectangular band",
+    "in_normal_map": "grain",
+    "in_colour_only": "leather"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "216 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     10,
+     113,
+     -11
+    ]
+   },
+   "name": "second belt loop, her right front",
+   "type": "belt loop",
+   "also": [],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "folded loop holding link #20"
+    }
+   ],
+   "construction": {
+    "held_by": "on belt #17",
+    "edges": "closed (0.75)",
+    "ends": "folds round the link",
+    "closure": "none",
+    "modelled": "loop",
+    "in_normal_map": "grain",
+    "in_colour_only": "leather"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "216 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     1,
+     113,
+     -6
+    ]
+   },
+   "name": "work belt with a round ring buckle and a hanging tail",
+   "type": "belt",
+   "also": [
+    "buckle",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "stitched leather belt with holes"
+    },
+    {
+     "type": "strap",
+     "note": "tail hangs about 15 cm down at the front"
+    }
+   ],
+   "construction": {
+    "held_by": "round the waist over the apron, Spine1_M 289, Root_M 157 (measured)",
+    "edges": "closed strap (thickness share 0.59), edge stitching",
+    "ends": "tail goes through ring buckle #19, folds back under itself and hangs down",
+    "closure": "ring buckle with a prong #19",
+    "modelled": "belt, the fold and the tail",
+    "in_normal_map": "holes, stitching",
+    "in_colour_only": "leather tertiary 0.98"
+   },
+   "notes": "Holds the apron at the waist; tags and the hammer loop hang from its loops.",
+   "reference_value": 3,
+   "technique": [
+    "896 triangles, 30 x 21 x 21 cm",
+    "no cloth: tail skinned to Root_M"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     16,
+     112,
+     -1
+    ]
+   },
+   "name": "oval chain link on loop #15",
+   "type": "link",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "link",
+     "note": "oval link"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M",
+    "edges": "closed torus",
+    "ends": "hangs from the loop",
+    "closure": "none",
+    "modelled": "link",
+    "in_normal_map": "none",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "288 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     -2,
+     112,
+     -13
+    ]
+   },
+   "name": "round ring buckle with a stub prong, front, her left",
+   "type": "buckle",
+   "also": [
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "plain 6 cm ring, no bar; a 2 cm stub prong sits on the ring itself"
+    }
+   ],
+   "construction": {
+    "held_by": "on belt #17, Spine1_M",
+    "edges": "closed torus and prong",
+    "ends": "belt end through the ring, then folds back and hangs as the tail",
+    "closure": "prong buckle without a bar: the prong is hung on the ring",
+    "modelled": "ring and prong",
+    "in_normal_map": "none",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "344 triangles, 6 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     10,
+     110,
+     -10
+    ]
+   },
+   "name": "oval chain link on loop #16",
+   "type": "link",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "link",
+     "note": "oval link"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M",
+    "edges": "closed torus",
+    "ends": "holds tag #22",
+    "closure": "none",
+    "modelled": "link",
+    "in_normal_map": "none",
+    "in_colour_only": "metal"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "288 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     17,
+     109,
+     0
+    ]
+   },
+   "name": "metal hanging tag with a round eyelet and a slot, her right hip",
+   "type": "tab",
+   "also": [
+    "plaque"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "flat plate 7 cm, round hole at the top, oblong slot near the bottom, both cut through"
+    }
+   ],
+   "construction": {
+    "held_by": "eyelet hangs on chain link #18, Root_M",
+    "edges": "closed plate (0.84)",
+    "ends": "the slot carries an end of hammer loop #24 (they touch)",
+    "closure": "none",
+    "modelled": "plate with through-holes",
+    "in_normal_map": "pitting",
+    "in_colour_only": "metal tertiary"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 7 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     11,
+     107,
+     -10
+    ]
+   },
+   "name": "second hanging tag with an eyelet and a slot",
+   "type": "tab",
+   "also": [
+    "plaque"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "tag with eyelet and slot"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from link #20, Root_M",
+    "edges": "closed (0.87)",
+    "ends": "free bottom",
+    "closure": "none",
+    "modelled": "tag",
+    "in_normal_map": "eyelet, slot",
+    "in_colour_only": "metal tertiary"
+   },
+   "notes": "Same shape as #21.",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Body_Mesh",
+    "triangles": 4886,
+    "centroid_cm": [
+     0,
+     105,
+     -4
+    ]
+   },
+   "name": "full-length leather bib apron with a chest pocket and a front slit",
+   "type": "apron",
+   "also": [
+    "patch",
+    "hem",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "apron",
+     "note": "bib to below the knee, 95 cm"
+    },
+    {
+     "type": "patch",
+     "note": "patch pocket on the bib"
+    },
+    {
+     "type": "hem",
+     "note": "front centre slit, rolled hem"
+    },
+    {
+     "type": "seam",
+     "note": "stitched seams"
+    }
+   ],
+   "construction": {
+    "held_by": "bib held by shoulder straps #05 through rings #01; waist by belt #17; skinned to Chest_M, spine, Root_M, hips (measured)",
+    "edges": "closed with thickness (share 0.69) and a rolled hem",
+    "ends": "skirt hangs free, split at centre front",
+    "closure": "none on the apron: harness and belt hold it",
+    "modelled": "bib, pocket, slit, hem roll, side folds",
+    "in_normal_map": "stitching, grain, wear",
+    "in_colour_only": "leather secondary 0.84"
+   },
+   "notes": "Worth cutting from: an apron held by a Y harness plus a separate belt.",
+   "reference_value": 3,
+   "technique": [
+    "4,886 triangles, 42 x 95 x 32 cm",
+    "cloth flag on; physics proxy Blacksmith_Body_Cloth_Mesh 584 triangles, not drawn",
+    "off-skin p90 75 mm: the skirt stands clear of the legs"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Blacksmith_Body#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Belt_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     17,
+     101,
+     -5
+    ]
+   },
+   "name": "U-shaped leather hammer loop hanging at her right thigh",
+   "type": "strap",
+   "also": [
+    "belt loop"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "stiff leather U, 15 cm deep, open at the top"
+    }
+   ],
+   "construction": {
+    "held_by": "both ends to the hanging tags #21/#22, which hang on links from the belt loops; Hip_R_Twist_01 180, Root_M 74",
+    "edges": "closed (0.41), thin squared strap",
+    "ends": "both ends up into the tags' slots (touch measured)",
+    "closure": "none",
+    "modelled": "U strap",
+    "in_normal_map": "grain, nicks",
+    "in_colour_only": "leather tertiary"
+   },
+   "notes": "Term wanted: tool loop. Weighted to the hip twist so it follows the thigh.",
+   "reference_value": 2,
+   "technique": [
+    "504 triangles, 15 cm"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

@@ -1,0 +1,845 @@
+{
+ "visual": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 832,
+    "centroid_cm": [
+     0,
+     153,
+     1
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "832 triangles, 25.8 x 13.5 x 21.1 cm, off skin median 11.84 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.398, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Padded_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     144,
+     1
+    ]
+   },
+   "name": "thin strap on the upper arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 57.5 x 3.4 x 2.2 cm, off skin median 18.18 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.948, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 1142,
+    "centroid_cm": [
+     0,
+     144,
+     1
+    ]
+   },
+   "name": "back plate",
+   "type": "plate",
+   "also": [
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1142 triangles, 34.6 x 37.9 x 25.1 cm, off skin median 8.84 mm",
+    "bones Chest_M, Neck_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.22, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Padded_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     142,
+     10
+    ]
+   },
+   "name": "thin strap, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 54.1 x 3.5 x 1.4 cm, off skin median 12.42 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.942, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Padded_Mesh",
+    "triangles": 2316,
+    "centroid_cm": [
+     0,
+     141,
+     4
+    ]
+   },
+   "name": "padded shoulder roll, pair",
+   "type": "pauldron",
+   "also": [
+    "padding"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2316 triangles, 57.0 x 20.3 x 17.1 cm, off skin median 16.13 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.536, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Padded_Mesh",
+    "triangles": 786,
+    "centroid_cm": [
+     0,
+     138,
+     4
+    ]
+   },
+   "name": "padded upper sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "padding"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "786 triangles, 82.9 x 25.7 x 16.6 cm, off skin median 6.07 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R; max 4 influences",
+    "thickness share 0.089, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Tabard_Mesh",
+    "triangles": 1036,
+    "centroid_cm": [
+     0,
+     137,
+     -2
+    ]
+   },
+   "name": "tabard chest piece",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1036 triangles, 33.2 x 34.2 x 27.8 cm, off skin median 18.92 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.36, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Padded_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     137,
+     -2
+    ]
+   },
+   "name": "thin strap, third, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 52.1 x 3.1 x 1.6 cm, off skin median 21.53 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.935, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Padded_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     135,
+     8
+    ]
+   },
+   "name": "thin strap, fourth, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 47.6 x 2.8 x 1.9 cm, off skin median 24.74 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.948, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Padded_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     135,
+     2
+    ]
+   },
+   "name": "strap on the upper arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 74.5 x 12.4 x 4.2 cm, off skin median 13.18 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.707, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     126,
+     -12
+    ]
+   },
+   "name": "small plate at the chest",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 20.6 x 8.9 x 6.2 cm, off skin median 3.92 mm",
+    "bones Spine2_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.394, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Sleeves_Mesh",
+    "triangles": 1278,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1278 triangles, 125.0 x 17.1 x 14.4 cm, off skin median 4.25 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.134, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "strap across the back",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 25.5 x 6.6 x 13.7 cm, off skin median 11.62 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.441, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Tabard_Mesh",
+    "triangles": 1376,
+    "centroid_cm": [
+     0,
+     120,
+     -14
+    ]
+   },
+   "name": "tabard emblem at the waist",
+   "type": "badge",
+   "also": [
+    "emblem"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1376 triangles, 10.0 x 9.8 x 1.1 cm, off skin median 27.69 mm",
+    "bones Spine1_M; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.651, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     120,
+     -2
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 28.1 x 10.3 x 22.3 cm, off skin median 15.78 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.354, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 412,
+    "centroid_cm": [
+     0,
+     120,
+     -13
+    ]
+   },
+   "name": "belt plate",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "412 triangles, 17.0 x 8.2 x 3.6 cm, off skin median 19.6 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.515, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     120,
+     -12
+    ]
+   },
+   "name": "thin strap at the waist, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 18.4 x 0.9 x 3.0 cm, off skin median 26.92 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.094, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 62,
+    "centroid_cm": [
+     0,
+     116,
+     7
+    ]
+   },
+   "name": "small fitting at the waist",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "62 triangles, 19.4 x 6.2 x 5.8 cm, off skin median 17.52 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.698, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 122,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "strap at the waist, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "122 triangles, 31.6 x 6.0 x 10.7 cm, off skin median 5.24 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.61, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     0,
+     114,
+     -11
+    ]
+   },
+   "name": "small plate at the waist",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 19.9 x 9.1 x 4.7 cm, off skin median 7.82 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.432, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 556,
+    "centroid_cm": [
+     0,
+     111,
+     2
+    ]
+   },
+   "name": "hip plate",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "556 triangles, 36.2 x 24.1 x 26.6 cm, off skin median 10.23 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.532, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     104,
+     1
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 38.3 x 26.3 x 26.9 cm, off skin median 10.85 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.827, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Body_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     102,
+     -11
+    ]
+   },
+   "name": "front strip",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 16.8 x 27.4 x 3.2 cm, off skin median 24.1 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.092, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Tabard_Mesh",
+    "triangles": 648,
+    "centroid_cm": [
+     0,
+     92,
+     9
+    ]
+   },
+   "name": "tabard front panel",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "648 triangles, 43.7 x 59.7 x 20.1 cm, off skin median 33.29 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.114, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Paladin_OathOfDevotion_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Paladin_Tabard_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     89,
+     -11
+    ]
+   },
+   "name": "tabard back panel",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 41.8 x 60.4 x 14.4 cm, off skin median 44.38 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.065, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "visual": "TW_FW_Isobel_Low",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_FW_Isobel_Low#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Footwear_Mesh1",
+    "triangles": 1752,
+    "centroid_cm": [
+     0,
+     11,
+     6
+    ]
+   },
+   "name": "piece from Isobel A Footwear, shin, 1,752 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Isobel A Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Isobel_A_Footwear_Mesh1; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1752 triangles, 29.2 x 9.4 x 13.1 cm, off skin median 18.4 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.043, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_FW_Isobel_Low#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Footwear_Mesh1",
+    "triangles": 3256,
+    "centroid_cm": [
+     0,
+     6,
+     -1
+    ]
+   },
+   "name": "piece from Isobel A Footwear, foot, 3,256 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Isobel A Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Isobel_A_Footwear_Mesh1; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3256 triangles, 30.7 x 15.5 x 27.0 cm, off skin median 10.36 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 3 influences",
+    "thickness share 0.013, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

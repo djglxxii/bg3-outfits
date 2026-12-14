@@ -1,0 +1,338 @@
+{
+ "visual": "HUM_F_ARM_Nightsong_Shoulder",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 1184,
+    "centroid_cm": [
+     0,
+     151,
+     3
+    ]
+   },
+   "name": "shoulder cap, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1184 triangles, 41.8 x 10.8 x 17.5 cm, off skin median 6.9 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.629, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 1040,
+    "centroid_cm": [
+     0,
+     151,
+     4
+    ]
+   },
+   "name": "pauldron plate, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1040 triangles, 47.3 x 12.8 x 17.6 cm, off skin median 19.09 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 1264,
+    "centroid_cm": [
+     0,
+     150,
+     3
+    ]
+   },
+   "name": "pauldron plate, lower, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1264 triangles, 49.9 x 17.6 x 18.4 cm, off skin median 27.78 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 1888,
+    "centroid_cm": [
+     0,
+     149,
+     5
+    ]
+   },
+   "name": "large pauldron plate, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1888 triangles, 66.6 x 23.0 x 17.2 cm, off skin median 38.85 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.806, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 620,
+    "centroid_cm": [
+     0,
+     148,
+     12
+    ]
+   },
+   "name": "crest on the shoulder, pair",
+   "type": "pauldron",
+   "also": [
+    "crest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "620 triangles, 39.7 x 17.0 x 2.5 cm, off skin median 37.08 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.971, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     145,
+     -3
+    ]
+   },
+   "name": "pauldron plate, outer, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "896 triangles, 50.8 x 17.1 x 7.8 cm, off skin median 38.86 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.978, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     140,
+     3
+    ]
+   },
+   "name": "arm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 51.4 x 9.3 x 12.2 cm, off skin median 11.07 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.055, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     139,
+     4
+    ]
+   },
+   "name": "arm band, second, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 55.8 x 9.2 x 11.8 cm, off skin median 10.9 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.047, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 438,
+    "centroid_cm": [
+     0,
+     136,
+     2
+    ]
+   },
+   "name": "thin edge strip, pair",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "438 triangles, 42.6 x 2.0 x 4.8 cm, off skin median 32.36 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.559, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Shoulder#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Shoulder_Mesh",
+    "triangles": 438,
+    "centroid_cm": [
+     0,
+     134,
+     3
+    ]
+   },
+   "name": "thin edge strip, second, pair",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "438 triangles, 47.1 x 1.9 x 5.0 cm, off skin median 30.5 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.551, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

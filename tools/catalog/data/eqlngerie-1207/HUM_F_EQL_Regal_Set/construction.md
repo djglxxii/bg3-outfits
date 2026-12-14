@@ -1,0 +1,5 @@
+Pieces: 25 parts, 27,766 triangles drawn. Cut for the larger-bust body: chest pieces are structure only. Hides 12 body regions, so plates sit close (leg 2 mm, gloves 1 to 2 mm).
+
+Meshes: Body.BD is gorget #01, breastplate #11 and scale sleeves with vambraces #12. Body.Shoulders.CL is two closed shoulder plates #02/#03 (solids, 0 boundary edges), embossed epaulette and arm plates #05/#08 (sheets with a rolled rim), braided fringes #04/#07 and tasselled cords #09. Body.Neck.CL is the chest scarf #06 and the rope with star medallions #10. Body.Waist.CL is hip plates #16 and a two-tier tasset #18 with rope swags. Body.Leg.LG is thigh guards #22, closed knee plates #23 (Knee bones only) and greaves #24. Boots.LG is sabatons #25. Gloves.CL is the glove, knuckle and finger plates #13 to #17.
+
+Plates are mostly single sheets with relief in the normal map; the shoulder and knee plates are closed solids. Only the skirt is simulated: the back skirt #20 (3,240, full-copy proxy) and the front panels #21 and lacing loops #19 through one 117-triangle proxy. Cloth: StretchLimit 1.2, Damping 0.02, AnimDriveSpringForce 25, wind off.

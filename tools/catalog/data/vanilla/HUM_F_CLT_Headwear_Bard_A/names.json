@@ -1,0 +1,474 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Bard_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     -1,
+     186,
+     -14
+    ]
+   },
+   "name": "stuffed jester horn, top",
+   "type": "horn",
+   "also": [
+    "jester",
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fabric creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "248 triangles, 5.3 x 10.2 x 14.4 cm, off skin median 358.67 mm",
+    "bones Bangle1_M, Bangle2_M, Head_M; max 2 influences",
+    "thickness share 0.01, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -2,
+     184,
+     -21
+    ]
+   },
+   "name": "bell ball on a horn tip, top",
+   "type": "bell",
+   "also": [
+    "ball",
+    "jester"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitched seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 x 2.7 x 2.2 cm, off skin median 363.33 mm",
+    "bones Bangle3_M; max 1 influences; rigid",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     2,
+     183,
+     18
+    ]
+   },
+   "name": "stuffed jester horn, her right, short",
+   "type": "horn",
+   "also": [
+    "jester",
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fabric creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 5.5 x 8.1 x 20.1 cm, off skin median 294.51 mm",
+    "bones Bangle6_M, Bangle5_M, Head_M; max 2 influences",
+    "thickness share 0.011, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     4,
+     182,
+     29
+    ]
+   },
+   "name": "bell ball on a horn tip, her right",
+   "type": "bell",
+   "also": [
+    "ball",
+    "jester"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitched seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 x 2.6 x 3.0 cm, off skin median 330.72 mm",
+    "bones Bangle7_M; max 1 influences; rigid",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     16,
+     178,
+     -6
+    ]
+   },
+   "name": "stuffed jester horn, her right",
+   "type": "horn",
+   "also": [
+    "jester",
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fabric creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 17.0 x 7.2 x 5.8 cm, off skin median 267.89 mm",
+    "bones Bangle2_R, Bangle1_R, Head_M; max 2 influences",
+    "thickness share 0.011, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     -16,
+     177,
+     -6
+    ]
+   },
+   "name": "stuffed jester horn, her left",
+   "type": "horn",
+   "also": [
+    "jester",
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fabric creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 15.5 x 7.0 x 6.0 cm, off skin median 249.32 mm",
+    "bones Bangle2_L, Bangle1_L, Head_M; max 2 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     25,
+     176,
+     -7
+    ]
+   },
+   "name": "bell ball on a horn tip, her right, second",
+   "type": "bell",
+   "also": [
+    "ball",
+    "jester"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitched seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 x 2.6 x 2.6 cm, off skin median 271.65 mm",
+    "bones Bangle3_R; max 1 influences; rigid",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     -13,
+     175,
+     16
+    ]
+   },
+   "name": "stuffed jester horn, her left, upper",
+   "type": "horn",
+   "also": [
+    "jester",
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fabric creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "248 triangles, 11.7 x 8.7 x 15.5 cm, off skin median 240.95 mm",
+    "bones Bangle5_L, Bangle6_L, Head_M; max 2 influences",
+    "thickness share 0.01, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     16,
+     175,
+     14
+    ]
+   },
+   "name": "stuffed jester horn, her right, low",
+   "type": "horn",
+   "also": [
+    "jester",
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fabric creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 14.7 x 6.3 x 14.2 cm, off skin median 242.12 mm",
+    "bones Bangle6_R, Bangle5_R, Head_M; max 2 influences",
+    "thickness share 0.011, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -24,
+     173,
+     -7
+    ]
+   },
+   "name": "bell ball on a horn tip, her left",
+   "type": "bell",
+   "also": [
+    "ball",
+    "jester"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitched seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 x 2.5 x 2.6 cm, off skin median 238.43 mm",
+    "bones Bangle3_L; max 1 influences; rigid",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     24,
+     172,
+     20
+    ]
+   },
+   "name": "bell ball on a horn tip, her right, third",
+   "type": "bell",
+   "also": [
+    "ball",
+    "jester"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitched seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.6 x 2.6 x 2.7 cm, off skin median 261.27 mm",
+    "bones Bangle7_R; max 1 influences; rigid",
+    "thickness share 0.024, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -19,
+     170,
+     22
+    ]
+   },
+   "name": "bell ball on a horn tip, her left, second",
+   "type": "bell",
+   "also": [
+    "ball",
+    "jester"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitched seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.8 x 2.7 x 2.8 cm, off skin median 244.33 mm",
+    "bones Bangle7_L; max 1 influences; rigid",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Bard_A#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Bard_A_Mesh",
+    "triangles": 2970,
+    "centroid_cm": [
+     0,
+     161,
+     5
+    ]
+   },
+   "name": "jester hood of crumpled cloth with eye holes",
+   "type": "hood",
+   "also": [
+    "jester",
+    "mask"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2970 triangles, 29.4 x 42.6 x 32.9 cm, off skin median 79.57 mm",
+    "bones Head_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

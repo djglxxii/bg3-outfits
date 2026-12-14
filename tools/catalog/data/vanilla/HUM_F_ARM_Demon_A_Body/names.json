@@ -1,0 +1,833 @@
+{
+ "visual": "HUM_F_ARM_Demon_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     0,
+     157,
+     0
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 14.0 x 10.3 x 13.3 cm, off skin median 20.39 mm",
+    "bones Neck_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.5, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 2728,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "shoulder plate, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2728 triangles, 40.8 x 11.6 x 21.0 cm, off skin median 26.43 mm",
+    "bones Scapula_L, Scapula_R, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.646, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 3411,
+    "centroid_cm": [
+     19,
+     151,
+     3
+    ]
+   },
+   "name": "large crest on the shoulder, her right",
+   "type": "pauldron",
+   "also": [
+    "crest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3411 triangles, 26.1 x 28.4 x 31.1 cm, off skin median 63.22 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.07, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 306,
+    "centroid_cm": [
+     8,
+     148,
+     -10
+    ]
+   },
+   "name": "small fitting at the chest",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "306 triangles, 3.6 x 3.5 x 3.7 cm, off skin median 34.49 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.966, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 2350,
+    "centroid_cm": [
+     -26,
+     148,
+     4
+    ]
+   },
+   "name": "large arm plate, her right",
+   "type": "rerebrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2350 triangles, 22.1 x 28.7 x 25.4 cm, off skin median 39.84 mm",
+    "bones Shoulder_L_Twist_02, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.121, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     4,
+     147,
+     -12
+    ]
+   },
+   "name": "small fitting, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 5.0 x 3.5 x 2.0 cm, off skin median 33.03 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.882, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     -5,
+     146,
+     -12
+    ]
+   },
+   "name": "small fitting, third",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 3.2 x 3.7 x 2.5 cm, off skin median 31.55 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.935, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 376,
+    "centroid_cm": [
+     0,
+     146,
+     -12
+    ]
+   },
+   "name": "clasp at the chest",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "376 triangles, 5.6 x 5.8 x 3.7 cm, off skin median 33.75 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.826, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 4958,
+    "centroid_cm": [
+     0,
+     140,
+     0
+    ]
+   },
+   "name": "body with sleeves",
+   "type": "jerkin",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4958 triangles, 118.4 x 41.1 x 29.5 cm, off skin median 17.69 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.187, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 612,
+    "centroid_cm": [
+     -25,
+     139,
+     4
+    ]
+   },
+   "name": "arm plate, her right",
+   "type": "rerebrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "612 triangles, 17.6 x 13.8 x 13.9 cm, off skin median 13.64 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.613, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     133,
+     4
+    ]
+   },
+   "name": "forearm strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 92.8 x 9.0 x 10.3 cm, off skin median 7.74 mm",
+    "bones Elbow_L, Elbow_R, Shoulder_R; max 4 influences; cloth-simulated",
+    "thickness share 0.578, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 3548,
+    "centroid_cm": [
+     0,
+     126,
+     -7
+    ]
+   },
+   "name": "breastplate and fauld",
+   "type": "breastplate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3548 triangles, 30.8 x 58.0 x 27.2 cm, off skin median 16.09 mm",
+    "bones Spine1_M, Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.461, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     119,
+     0
+    ]
+   },
+   "name": "thin strap at the waist, 1, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 26.3 x 1.7 x 2.2 cm, off skin median 9.2 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 776,
+    "centroid_cm": [
+     0,
+     118,
+     -6
+    ]
+   },
+   "name": "thin strap at the waist, 2, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "776 triangles, 29.8 x 4.0 x 4.1 cm, off skin median 15.97 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.975, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     118,
+     0
+    ]
+   },
+   "name": "thin strap at the waist, 3, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 27.3 x 1.4 x 2.0 cm, off skin median 11.09 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     118,
+     6
+    ]
+   },
+   "name": "thin strap at the waist, 4, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 20.7 x 2.4 x 2.3 cm, off skin median 16.27 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     118,
+     7
+    ]
+   },
+   "name": "thin strap at the waist, 5, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "688 triangles, 18.0 x 3.0 x 1.9 cm, off skin median 22.61 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.994, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     117,
+     3
+    ]
+   },
+   "name": "thin strap at the waist, 6, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 28.2 x 2.4 x 5.3 cm, off skin median 13.51 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.926, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     117,
+     -11
+    ]
+   },
+   "name": "thin strap at the waist, 7, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "248 triangles, 19.6 x 2.0 x 1.2 cm, off skin median 20.76 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "thin strap at the waist, 8, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "752 triangles, 18.7 x 3.6 x 1.9 cm, off skin median 18.44 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.995, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 736,
+    "centroid_cm": [
+     0,
+     112,
+     -1
+    ]
+   },
+   "name": "hip plate, pair",
+   "type": "tasset",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "736 triangles, 32.6 x 8.4 x 24.7 cm, off skin median 15.29 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.785, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 1464,
+    "centroid_cm": [
+     0,
+     107,
+     -1
+    ]
+   },
+   "name": "hip plate, lower, pair",
+   "type": "tasset",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1464 triangles, 40.7 x 20.2 x 24.2 cm, off skin median 19.13 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.588, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     -5,
+     100,
+     -13
+    ]
+   },
+   "name": "small fitting at the hip",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 2.2 x 3.8 x 0.8 cm, off skin median 53.68 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 472,
+    "centroid_cm": [
+     0,
+     91,
+     13
+    ]
+   },
+   "name": "front panel",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "472 triangles, 20.3 x 45.9 x 7.1 cm, off skin median 44.33 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.745, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Demon_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Demon_A_Body_Mesh",
+    "triangles": 898,
+    "centroid_cm": [
+     1,
+     89,
+     -12
+    ]
+   },
+   "name": "long front panel",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "898 triangles, 19.4 x 45.2 x 3.5 cm, off skin median 68.33 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.85, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

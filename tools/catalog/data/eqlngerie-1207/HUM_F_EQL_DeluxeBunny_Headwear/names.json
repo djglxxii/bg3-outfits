@@ -1,0 +1,86 @@
+{
+ "visual": "HUM_F_EQL_DeluxeBunny_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Headwear#01",
+   "match": {
+    "mesh": "Headwear.Bunny",
+    "triangles": 704,
+    "centroid_cm": [
+     0,
+     189,
+     -8
+    ]
+   },
+   "name": "bunny ear, pair: padded leaf shape with a centre seam",
+   "type": "ears",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "ears",
+     "note": "standing padded ear"
+    },
+    {
+     "type": "seam",
+     "note": "centre seam, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M, 1 influence (measured)",
+    "edges": "open sheet, 24 boundary edges at the base (measured)",
+    "ends": "bases go into the headband #02",
+    "closure": null,
+    "modelled": "ear and seam",
+    "in_normal_map": "creases",
+    "in_colour_only": "black"
+   },
+   "notes": "Off-skin numbers meaningless above the head.",
+   "reference_value": 2,
+   "technique": [
+    "704 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Headwear#02",
+   "match": {
+    "mesh": "Headwear.Bunny",
+    "triangles": 530,
+    "centroid_cm": [
+     0,
+     177,
+     -3
+    ]
+   },
+   "name": "headband arc carrying the ears",
+   "type": "circlet",
+   "also": [
+    "ears"
+   ],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "flat padded band"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on Head_M (measured)",
+    "edges": "closed shell, thickness share 0.55 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": "fine weave",
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "530 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

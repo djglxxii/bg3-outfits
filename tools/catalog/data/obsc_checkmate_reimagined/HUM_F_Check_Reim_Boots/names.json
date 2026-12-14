@@ -1,0 +1,211 @@
+{
+ "visual": "HUM_F_Check_Reim_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Check_Reim_Boots#01",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Boots_3",
+    "triangles": 1899,
+    "centroid_cm": [
+     -11,
+     82,
+     0
+    ]
+   },
+   "name": "thigh-high boot top, her left (black leg): pointed thigh shaft that peaks at the outer hip",
+   "type": "boot",
+   "also": [
+    "stocking"
+   ],
+   "features": [
+    {
+     "type": "boot",
+     "note": "shaft top rises to a point at the outer hip"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Hip_L and its twists, Root_M, Spine1_M (measured)",
+    "edges": "single shell, thickness share 0.004 (measured)",
+    "ends": "lower edge tucks into the boot leg #04",
+    "closure": null,
+    "modelled": "shaft",
+    "in_normal_map": "leather creases",
+    "in_colour_only": "black"
+   },
+   "notes": "Solid on this side; the white leg has fishnet instead (#02, #03).",
+   "reference_value": 2,
+   "technique": [
+    "1,899 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Boots#02",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Boots_2",
+    "triangles": 1472,
+    "centroid_cm": [
+     12,
+     81,
+     1
+    ]
+   },
+   "name": "fishnet thigh overlay, her right: sheet over the thigh with a diagonal grid cut by alpha",
+   "type": "stocking",
+   "also": [
+    "stocking",
+    "boot",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "diagonal grid: holes in alpha, cords in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Hip_R and its twists (measured); 3.3 mm off the skin (measured)",
+    "edges": "single sheet, thickness share 0.03 (measured)",
+    "ends": "lower edge under the boot cuff",
+    "closure": null,
+    "modelled": "sheet outline",
+    "in_normal_map": "cord relief",
+    "in_colour_only": "holes via alpha (Foot_dec, Dither shader)"
+   },
+   "notes": "Fishnet is texture, not geometry: a 1,472-triangle sheet (measured).",
+   "reference_value": 3,
+   "technique": [
+    "1,472 triangles (measured)",
+    "AlphaTest_2S_Dither shader (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Boots#03",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Boots_3",
+    "triangles": 2040,
+    "centroid_cm": [
+     11,
+     80,
+     1
+    ]
+   },
+   "name": "thigh top rim and cuff, her right: alpha-cut shell leaving only the pointed rim and a band above the boot",
+   "type": "boot",
+   "also": [
+    "trim",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "rim around the shaft top"
+    },
+    {
+     "type": "cuff",
+     "note": "band above the knee"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Hip_R and twists, Root_M (measured)",
+    "edges": "thickness share 0.51 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "full shaft shell (quilting in NM)",
+    "in_normal_map": "quilting",
+    "in_colour_only": "most of the shell is cut away by alpha so the fishnet #02 shows"
+   },
+   "notes": "Same shape as #01 with the middle removed by alpha (textured picture), so both legs share one modelled outline.",
+   "reference_value": 2,
+   "technique": [
+    "2,040 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Boots#04",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Boots_1",
+    "triangles": 8016,
+    "centroid_cm": [
+     0,
+     30,
+     4
+    ]
+   },
+   "name": "stiletto boot leg, pair: knee-to-toe boot with a stiletto heel, one black one white",
+   "type": "boot",
+   "also": [
+    "heel",
+    "shoe"
+   ],
+   "features": [
+    {
+     "type": "heel",
+     "note": "stiletto heel modelled"
+    },
+    {
+     "type": "quilting",
+     "note": "quilted lining inside the top"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Knee_L/R and Hip (measured); no Ankle or Toes bone (measured)",
+    "edges": "shell, thickness share 0.13 (measured)",
+    "ends": "top under the thigh pieces",
+    "closure": null,
+    "modelled": "boot, heel, sole",
+    "in_normal_map": "creases",
+    "in_colour_only": "black/white split in one texture"
+   },
+   "notes": "Two colours from one mesh and one Foot texture (BM is half black, half white; measured textures).",
+   "reference_value": 2,
+   "technique": [
+    "8,016 triangles the pair (measured)",
+    "max 3 influences on this mesh (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Boots#05",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Boots_1",
+    "triangles": 1544,
+    "centroid_cm": [
+     0,
+     7,
+     1
+    ]
+   },
+   "name": "filigree shoe overlay, pair: shell over heel counter and toe carrying acanthus filigree",
+   "type": "filigree",
+   "also": [
+    "shoe",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "acanthus scroll at heel and toe"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Knee_L/R (measured); median 8 mm off (measured)",
+    "edges": "shell, thickness share 0.99 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plain shell",
+    "in_normal_map": "filigree relief",
+    "in_colour_only": "filigree outline via alpha"
+   },
+   "notes": "Filigree is alpha plus normal map on a plain shell, not geometry (from the picture).",
+   "reference_value": 3,
+   "technique": [
+    "1,544 triangles the pair (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

@@ -1,0 +1,881 @@
+{
+ "visual": "TW_B_Gith4",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Gith4#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1716,
+    "centroid_cm": [
+     -3,
+     154,
+     2
+    ]
+   },
+   "name": "collar band, other side",
+   "type": "collar",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1716 triangles, 7.2 x 6.4 x 14.1 cm, off skin median 3.98 mm",
+    "bones Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.902, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 2388,
+    "centroid_cm": [
+     2,
+     153,
+     2
+    ]
+   },
+   "name": "curved collar strap with a ring, her right",
+   "type": "ring",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2388 triangles, 9.2 x 7.2 x 14.6 cm, off skin median 4.42 mm",
+    "bones Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.93, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 2265,
+    "centroid_cm": [
+     0,
+     151,
+     0
+    ]
+   },
+   "name": "thin neck ring with tabs",
+   "type": "tab",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2265 triangles, 27.7 x 6.8 x 17.4 cm, off skin median 3.38 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.885, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#04",
+   "match": {
+    "mesh": "GTY_M_CLT_Robe_Caretaker_Body_Mesh",
+    "triangles": 1630,
+    "centroid_cm": [
+     0,
+     149,
+     2
+    ]
+   },
+   "name": "piece from githyanki Robe Caretaker Body, shoulders, 1,630 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's githyanki Robe Caretaker Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_M_CLT_Robe_Caretaker_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1630 triangles, 39.5 x 14.9 x 28.8 cm, off skin median 16.72 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.756, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#05",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Body_Mesh",
+    "triangles": 2622,
+    "centroid_cm": [
+     0,
+     145,
+     1
+    ]
+   },
+   "name": "crossed wrap top",
+   "type": "top",
+   "also": [
+    "from Larian's githyanki B Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2622 triangles, 32.2 x 19.6 x 28.3 cm, off skin median 8.8 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.239, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 3332,
+    "centroid_cm": [
+     0,
+     141,
+     5
+    ]
+   },
+   "name": "Y harness strap down the back",
+   "type": "strap",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3332 triangles, 27.0 x 24.4 x 23.2 cm, off skin median 4.37 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.829, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 946,
+    "centroid_cm": [
+     0,
+     139,
+     -12
+    ]
+   },
+   "name": "padded bra cup with stitched edge",
+   "type": "bra",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "946 triangles, 25.1 x 17.7 x 12.6 cm, off skin median 2.0 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.468, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 2982,
+    "centroid_cm": [
+     0,
+     133,
+     -11
+    ]
+   },
+   "name": "centre strap with a ring",
+   "type": "ring",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2982 triangles, 2.8 x 34.6 x 8.7 cm, off skin median 5.15 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.919, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 1670,
+    "centroid_cm": [
+     4,
+     133,
+     -3
+    ]
+   },
+   "name": "under-bust strap",
+   "type": "strap",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1670 triangles, 11.8 x 4.7 x 21.6 cm, off skin median 4.65 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.91, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Githyanki_Underwear_A_Mesh",
+    "triangles": 3432,
+    "centroid_cm": [
+     -2,
+     130,
+     2
+    ]
+   },
+   "name": "back strap with an O-ring",
+   "type": "strap",
+   "also": [
+    "from Larian's Githyanki Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Githyanki_Underwear_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "3432 triangles, 13.9 x 20.0 x 21.6 cm, off skin median 7.07 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.914, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#11",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 1516,
+    "centroid_cm": [
+     -2,
+     128,
+     -2
+    ]
+   },
+   "name": "wrapped ribbon round the torso",
+   "type": "ribbon",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1516 triangles, 29.5 x 39.6 x 25.2 cm, off skin median 2.88 mm",
+    "bones Spine2_M, Chest_M, Spine1_M; max 4 influences",
+    "thickness share 0.173, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#12",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Gloves_Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     52,
+     128,
+     0
+    ]
+   },
+   "name": "pointed leaf-shaped bracer frame",
+   "type": "buckle",
+   "also": [
+    "from Larian's githyanki B Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "744 triangles, 19.3 x 13.7 x 8.5 cm, off skin median 16.8 mm",
+    "bones Elbow_Twist_R, Elbow_R; max 3 influences",
+    "thickness share 0.235, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#13",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Gloves_Mesh",
+    "triangles": 1987,
+    "centroid_cm": [
+     -1,
+     127,
+     2
+    ]
+   },
+   "name": "wrapped forearm bracer with straps",
+   "type": "strap",
+   "also": [
+    "from Larian's githyanki B Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1987 triangles, 127.6 x 28.4 x 17.9 cm, off skin median 3.99 mm",
+    "bones Elbow_R, Elbow_L, Wrist_L; max 4 influences",
+    "thickness share 0.009, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#14",
+   "match": {
+    "mesh": "GTY_F_ARM_B_Gloves_Mesh",
+    "triangles": 1440,
+    "centroid_cm": [
+     48,
+     127,
+     2
+    ]
+   },
+   "name": "horned leaf bracer frame",
+   "type": "buckle",
+   "also": [
+    "from Larian's githyanki B Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_B_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1440 triangles, 22.4 x 15.1 x 13.0 cm, off skin median 11.42 mm",
+    "bones Elbow_R, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.356, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#15",
+   "match": {
+    "mesh": "GTY_F_ARM_C_Pants_Mesh",
+    "triangles": 1344,
+    "centroid_cm": [
+     -4,
+     122,
+     -8
+    ]
+   },
+   "name": "belt with an O-ring and keepers",
+   "type": "keeper",
+   "also": [
+    "from Larian's githyanki C Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_C_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1344 triangles, 26.5 x 7.5 x 22.8 cm, off skin median 23.81 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.869, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#16",
+   "match": {
+    "mesh": "GTY_F_ARM_C_Pants_Mesh",
+    "triangles": 1948,
+    "centroid_cm": [
+     0,
+     118,
+     -5
+    ]
+   },
+   "name": "ragged waist wrap",
+   "type": "wrap",
+   "also": [
+    "from Larian's githyanki C Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_C_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1948 triangles, 36.0 x 20.4 x 26.8 cm, off skin median 17.9 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.47, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#17",
+   "match": {
+    "mesh": "GTY_F_ARM_C_Pants_Mesh",
+    "triangles": 1100,
+    "centroid_cm": [
+     -1,
+     118,
+     -5
+    ]
+   },
+   "name": "angled belt with a hanging loop",
+   "type": "loop",
+   "also": [
+    "from Larian's githyanki C Pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_C_Pants_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1100 triangles, 26.6 x 16.0 x 29.0 cm, off skin median 22.25 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.816, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#18",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 760,
+    "centroid_cm": [
+     9,
+     116,
+     8
+    ]
+   },
+   "name": "piece from githyanki Githyanki Accessory A, waist, 760 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "760 triangles, 4.0 x 4.7 x 3.2 cm, off skin median 25.25 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.938, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 2484,
+    "centroid_cm": [
+     5,
+     113,
+     -4
+    ]
+   },
+   "name": "piece from Gortash Gloves, hand, 2,484 triangles",
+   "type": "piece",
+   "also": [
+    "from Larian's Gortash Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gortash_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2484 triangles, 143.7 x 7.4 x 12.8 cm, off skin median 2.29 mm",
+    "bones ThumbFinger3_R, RingFinger2_R, PinkyFinger2_L; max 3 influences",
+    "thickness share 0.966, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#20",
+   "match": {
+    "mesh": "GTY_F_ARM_Githyanki_Accessory_A_Mesh",
+    "triangles": 1424,
+    "centroid_cm": [
+     14,
+     109,
+     -5
+    ]
+   },
+   "name": "long hanging strap loops from a stud, her left",
+   "type": "stud",
+   "also": [
+    "from Larian's githyanki Githyanki Accessory A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh GTY_F_ARM_Githyanki_Accessory_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1424 triangles, 14.7 x 25.1 x 26.4 cm, off skin median 23.99 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.877, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Panties",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     105,
+     1
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [
+    "from Larian's Robe Shar Panties"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Panties; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "674 triangles, 36.3 x 23.4 x 25.3 cm, off skin median 3.57 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.443, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Gith4#22",
+   "match": {
+    "mesh": "WPN_HUM_Dagger_B_0_Mesh",
+    "triangles": 1110,
+    "centroid_cm": [
+     -14,
+     97,
+     -9
+    ]
+   },
+   "name": "dagger in a thigh sheath",
+   "type": "sheath",
+   "also": [
+    "from Larian's Dagger B 0"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh WPN_HUM_Dagger_B_0_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1110 triangles, 6.7 x 28.9 x 6.5 cm, off skin median 13.81 mm",
+    "bones Hip_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.353, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 946,
+    "centroid_cm": [
+     -13,
+     90,
+     -2
+    ]
+   },
+   "name": "thigh strap with a buckle",
+   "type": "buckle",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "946 triangles, 19.4 x 5.1 x 20.1 cm, off skin median 7.68 mm",
+    "bones Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.661, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 1988,
+    "centroid_cm": [
+     0,
+     76,
+     7
+    ]
+   },
+   "name": "long split panel skirt",
+   "type": "skirt",
+   "also": [
+    "from Larian's Jaheira Skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Jaheira_Skirt_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1988 triangles, 43.7 x 108.0 x 35.8 cm, off skin median 56.26 mm",
+    "bones Hip_L_Twist_01, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.695, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Gith4#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Stocking_Mesh",
+    "triangles": 2108,
+    "centroid_cm": [
+     0,
+     61,
+     3
+    ]
+   },
+   "name": "stockings with feet",
+   "type": "stocking",
+   "also": [
+    "from Larian's Robe Shar Stocking"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Stocking_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2108 triangles, 37.4 x 105.0 x 21.7 cm, off skin median 0.55 mm",
+    "bones Knee_R, Knee_L, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.009, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  }
+ ]
+}

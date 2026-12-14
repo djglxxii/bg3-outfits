@@ -1,0 +1,412 @@
+{
+ "visual": "HUM_F_VHL_Aur_Body_Cloth",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#01",
+   "match": {
+    "mesh": "Cloth.Body.Acc.CL",
+    "triangles": 546,
+    "centroid_cm": [
+     0,
+     109,
+     13
+    ]
+   },
+   "name": "back hip plate, winged engraved plate at the small of the back, simulated",
+   "type": "fauld",
+   "also": [
+    "plate",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "fauld",
+     "note": "winged plate"
+    },
+    {
+     "type": "interlace",
+     "note": "knotwork"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloth.Body.Acc.CL, Root_M 273, simulated (proxy mapping, measured)",
+    "edges": "closed solid, thickness share 0.43 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate with rim",
+    "in_normal_map": "knotwork",
+    "in_colour_only": null
+   },
+   "notes": "A hard plate put into the cloth mesh, so it moves with the sim.",
+   "reference_value": 2,
+   "technique": [
+    "546 triangles, 24 x 17 x 13 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "back plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#02",
+   "match": {
+    "mesh": "Cloth.Body.Acc.CL",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     106,
+     16
+    ]
+   },
+   "name": "small pointed plate under the back hip plate, first of the tail",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "lozenge lame"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 95, simulated (measured)",
+    "edges": "open sheet, thickness 0.81 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lame",
+    "in_normal_map": "lines",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "168 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "tail lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#03",
+   "match": {
+    "mesh": "Cloth.Body.Acc.CL",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     100,
+     16
+    ]
+   },
+   "name": "engraved arrow-shaped back tail plate, upper",
+   "type": "plate",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "arrow lame"
+    },
+    {
+     "type": "embossing",
+     "note": "leaf pattern"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 102, simulated (measured)",
+    "edges": "closed solid, thickness 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lame",
+    "in_normal_map": "leaf relief",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "200 triangles, 7 x 12 x 1 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "tail lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#04",
+   "match": {
+    "mesh": "Cloth.Body.Acc.CL",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     98,
+     17
+    ]
+   },
+   "name": "small pointed plate inside the upper back tail plate",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "inner lozenge"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 95, simulated (measured)",
+    "edges": "thickness 0.98 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lame",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "168 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "tail lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#05",
+   "match": {
+    "mesh": "Cloth.Body.Acc.CL",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     94,
+     -12
+    ]
+   },
+   "name": "front engraved tapering plate over the crotch, simulated",
+   "type": "plate",
+   "also": [
+    "loincloth",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "long tapering lame"
+    },
+    {
+     "type": "embossing",
+     "note": "leaf relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 92, simulated (measured)",
+    "edges": "closed solid, thickness 0.88 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lame",
+    "in_normal_map": "leaf relief",
+    "in_colour_only": null
+   },
+   "notes": "Front plate over the front scale panel #09.",
+   "reference_value": 2,
+   "technique": [
+    "180 triangles, 9 x 26 x 2 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "front plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#06",
+   "match": {
+    "mesh": "Cloth.Body.Acc.CL",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     93,
+     15
+    ]
+   },
+   "name": "engraved arrow-shaped back tail plate, lower",
+   "type": "plate",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "arrow lame"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 53, Hip_L_Twist_01 41, simulated (measured)",
+    "edges": "closed solid (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lame",
+    "in_normal_map": "leaf relief",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "200 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "tail lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#07",
+   "match": {
+    "mesh": "Cloth.Body.Acc.CL",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     92,
+     16
+    ]
+   },
+   "name": "small pointed plate inside the lower back tail plate",
+   "type": "plate",
+   "also": [],
+   "features": [
+    {
+     "type": "plate",
+     "note": "inner lozenge"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 60, Hip_L_Twist_01 35, simulated (measured)",
+    "edges": "thickness 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lame",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "168 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "tail lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#08",
+   "match": {
+    "mesh": "Cloth.Body.Top.BD",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     81,
+     15
+    ]
+   },
+   "name": "back loincloth panel, scaled centre with dark ribbed sides and a pointed hem, simulated",
+   "type": "loincloth",
+   "also": [
+    "panel",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "loincloth",
+     "note": "long back panel"
+    },
+    {
+     "type": "embossing",
+     "note": "scales and herringbone ribbing in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloth.Body.Top.BD, Hip_L_Twist_02 133, Root_M 40, simulated (measured)",
+    "edges": "open sheet doubled, thickness share 0.98 (measured)",
+    "ends": "pointed hem with a small knob tip (from the pictures)",
+    "closure": null,
+    "modelled": "panel, tip",
+    "in_normal_map": "scales, ribs, edge cord",
+    "in_colour_only": null
+   },
+   "notes": "Measured zone 'thigh' is the hem reach; it hangs from the back waist. Weighting leans on the left hip twist (measured).",
+   "reference_value": 3,
+   "technique": [
+    "392 triangles, 12 x 40 x 3 cm, z 0.69-1.08 m (measured)",
+    "off skin median 95 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "back panel"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Body_Cloth#09",
+   "match": {
+    "mesh": "Cloth.Body.Top.BD",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     80,
+     -12
+    ]
+   },
+   "name": "front loincloth panel, scaled centre with dark ribbed sides and a pointed hem, simulated",
+   "type": "loincloth",
+   "also": [
+    "panel",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "loincloth",
+     "note": "long front panel"
+    },
+    {
+     "type": "embossing",
+     "note": "scales and ribbing"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloth.Body.Top.BD, Root_M 217, simulated (measured)",
+    "edges": "doubled sheet, thickness 0.95 (measured)",
+    "ends": "pointed hem with knob tip",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "scales, ribs",
+    "in_colour_only": null
+   },
+   "notes": "Hangs under the front plate #05.",
+   "reference_value": 3,
+   "technique": [
+    "392 triangles, 13 x 36 x 2 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-loincloth",
+    "what": "simulated plate loincloth: back hip plate with a tail of small plates, front plate, front and back scale panels",
+    "role": "front panel"
+   }
+  }
+ ]
+}

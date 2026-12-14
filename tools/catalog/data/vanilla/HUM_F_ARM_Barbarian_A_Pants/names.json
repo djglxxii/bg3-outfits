@@ -1,0 +1,560 @@
+{
+ "visual": "HUM_F_ARM_Barbarian_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Mesh",
+    "triangles": 616,
+    "centroid_cm": [
+     -1,
+     91,
+     -11
+    ]
+   },
+   "name": "loincloth front",
+   "type": "loincloth",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "616 triangles, 27.0 x 62.4 x 14.7 cm, off skin median 34.71 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.237, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Mesh",
+    "triangles": 1198,
+    "centroid_cm": [
+     -1,
+     77,
+     12
+    ]
+   },
+   "name": "loincloth back",
+   "type": "loincloth",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1198 triangles, 48.8 x 105.6 x 31.4 cm, off skin median 56.0 mm",
+    "bones Knee_L, Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.116, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 15,
+    "centroid_cm": [
+     7,
+     67,
+     -12
+    ]
+   },
+   "name": "small hanging cloth strip, 1",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "15 triangles, 7.6 x 17.3 x 3.5 cm, off skin median 59.96 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.143, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 25,
+    "centroid_cm": [
+     0,
+     62,
+     -13
+    ]
+   },
+   "name": "small hanging cloth strip, 2",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "25 triangles, 10.2 x 19.5 x 1.7 cm, off skin median 97.17 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.571, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Pants_Mesh",
+    "triangles": 1756,
+    "centroid_cm": [
+     -1,
+     60,
+     3
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1756 triangles, 38.7 x 111.3 x 25.8 cm, off skin median 7.15 mm",
+    "bones Knee_L, Knee_R, Root_M; max 4 influences",
+    "thickness share 0.115, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 38,
+    "centroid_cm": [
+     -3,
+     60,
+     -14
+    ]
+   },
+   "name": "small hanging cloth strip, 3",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "38 triangles, 8.7 x 17.8 x 4.6 cm, off skin median 101.74 mm",
+    "bones Hip_L_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.379, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 31,
+    "centroid_cm": [
+     19,
+     36,
+     19
+    ]
+   },
+   "name": "small hanging cloth strip, 4",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "31 triangles, 6.1 x 24.1 x 7.4 cm, off skin median 115.34 mm",
+    "bones Knee_R; max 3 influences; cloth-simulated",
+    "thickness share 0.28, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 20,
+    "centroid_cm": [
+     16,
+     31,
+     23
+    ]
+   },
+   "name": "small hanging cloth strip, 5",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "20 triangles, 11.3 x 22.8 x 6.5 cm, off skin median 136.71 mm",
+    "bones Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.222, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 31,
+    "centroid_cm": [
+     8,
+     31,
+     25
+    ]
+   },
+   "name": "small hanging cloth strip, 6",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "31 triangles, 12.1 x 22.2 x 3.7 cm, off skin median 144.29 mm",
+    "bones Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.4, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     1,
+     26,
+     26
+    ]
+   },
+   "name": "small hanging cloth strip, 7",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 12.7 x 22.3 x 2.9 cm, off skin median 159.86 mm",
+    "bones Knee_R, Knee_L; max 2 influences; cloth-simulated",
+    "thickness share 0.467, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     -1,
+     24,
+     25
+    ]
+   },
+   "name": "small hanging cloth strip, 8",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 12.4 x 21.8 x 6.1 cm, off skin median 157.22 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.533, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 31,
+    "centroid_cm": [
+     -12,
+     22,
+     17
+    ]
+   },
+   "name": "small hanging cloth strip, 9",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "31 triangles, 7.3 x 21.6 x 8.9 cm, off skin median 64.65 mm",
+    "bones Knee_L; max 2 influences; cloth-simulated",
+    "thickness share 0.44, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 18,
+    "centroid_cm": [
+     -8,
+     19,
+     21
+    ]
+   },
+   "name": "small hanging cloth strip, 10",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "18 triangles, 9.7 x 23.1 x 8.2 cm, off skin median 117.62 mm",
+    "bones Knee_L; max 2 influences; cloth-simulated",
+    "thickness share 0.125, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     -15,
+     17,
+     13
+    ]
+   },
+   "name": "small hanging cloth strip, 11",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 10.1 x 21.7 x 8.7 cm, off skin median 67.52 mm",
+    "bones Knee_L; max 2 influences; cloth-simulated",
+    "thickness share 0.4, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 18,
+    "centroid_cm": [
+     -20,
+     14,
+     9
+    ]
+   },
+   "name": "small hanging cloth strip, 12",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "18 triangles, 11.1 x 17.8 x 5.5 cm, off skin median 73.32 mm",
+    "bones Knee_L; max 2 influences; cloth-simulated",
+    "thickness share 0.235, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_A_Pants#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Accessories_Mesh",
+    "triangles": 38,
+    "centroid_cm": [
+     -24,
+     13,
+     9
+    ]
+   },
+   "name": "small hanging cloth strip, 13",
+   "type": "strip",
+   "also": [
+    "rag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "38 triangles, 9.5 x 15.7 x 4.0 cm, off skin median 114.88 mm",
+    "bones Knee_L; max 2 influences; cloth-simulated",
+    "thickness share 0.448, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

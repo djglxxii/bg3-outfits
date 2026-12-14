@@ -1,0 +1,206 @@
+{
+  "visual": "HUM_F_Loveless_Boots",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Loveless_Boots#01",
+      "match": {
+        "mesh": "Boots.BodyA",
+        "triangles": 424,
+        "centroid_cm": [
+          0,
+          21,
+          6
+        ]
+      },
+      "name": "buckle prong on the upper ankle strap, pair",
+      "type": "buckle",
+      "also": [],
+      "features": [
+        {
+          "type": "buckle",
+          "note": "flat prong bar"
+        }
+      ],
+      "construction": {
+        "held_by": "lies across the buckle frame #02 at z 0.21 m; Knee_L/R only, 1 influence (measured)",
+        "edges": "closed shell, thickness share 1.0 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "prong",
+        "in_normal_map": null,
+        "in_colour_only": "metal colour"
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "424 triangles for the pair, 29 x 0.3 x 3 cm span"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Loveless_Boots#02",
+      "match": {
+        "mesh": "Boots.BodyA",
+        "triangles": 504,
+        "centroid_cm": [
+          0,
+          21,
+          7
+        ]
+      },
+      "name": "rectangular buckle frame on the upper ankle strap, pair",
+      "type": "buckle",
+      "also": [],
+      "features": [
+        {
+          "type": "buckle",
+          "note": "frame with centre bar"
+        }
+      ],
+      "construction": {
+        "held_by": "on the strap end at the outer ankle, z 0.20-0.23 m; Knee_L/R, 1 influence (measured)",
+        "edges": "closed shell, thickness share 0.89 (measured)",
+        "ends": null,
+        "closure": "buckle on the ankle strap (from the pictures)",
+        "modelled": "frame and bar as tubes",
+        "in_normal_map": null,
+        "in_colour_only": "brass colour, Metal_Primary 1.0 (measured)"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "504 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Loveless_Boots#03",
+      "match": {
+        "mesh": "Boots.BodyA",
+        "triangles": 1808,
+        "centroid_cm": [
+          0,
+          11,
+          2
+        ]
+      },
+      "name": "stiletto heel sandal: sole, heel, ankle straps and buckle strap, pair",
+      "type": "heel",
+      "also": [
+        "sandal",
+        "strap",
+        "sole",
+        "eyelet"
+      ],
+      "features": [
+        {
+          "type": "heel",
+          "note": "stiletto heel modelled"
+        },
+        {
+          "type": "strap",
+          "note": "two ankle straps, the top one with buckle holes"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee_L/R only, max 1 influence: rigid to the knee bone (measured)",
+        "edges": "closed shell, thickness share 0.43 (measured)",
+        "ends": "strap tongue ends at the buckle #02",
+        "closure": "buckled ankle strap",
+        "modelled": "sole, heel, two ankle straps, strap holes",
+        "in_normal_map": "leather grain",
+        "in_colour_only": "eyelet rims in colour"
+      },
+      "notes": "Rigid to Knee_* is what the mod does; the foot does not bend.",
+      "reference_value": 3,
+      "technique": [
+        "1,808 triangles for the pair, 31 x 22 x 28 cm, z 0.00-0.23 m",
+        "off skin median 8 mm, p10 -2 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Loveless_Boots#04",
+      "match": {
+        "mesh": "Boots.BodyA",
+        "triangles": 928,
+        "centroid_cm": [
+          0,
+          10,
+          0
+        ]
+      },
+      "name": "studded vamp band across the instep with forked straps, pair",
+      "type": "strap",
+      "also": [
+        "stud",
+        "sandal"
+      ],
+      "features": [
+        {
+          "type": "strap",
+          "note": "wide band that splits into three straps toward the toes"
+        },
+        {
+          "type": "stud",
+          "note": "three round studs"
+        }
+      ],
+      "construction": {
+        "held_by": "over the instep, z 0.06-0.14 m; Knee_L/R, 1 influence (measured)",
+        "edges": "open sheet, 16 boundary edges, thickness share 0.73 (measured)",
+        "ends": "short tabs at the outer end",
+        "closure": null,
+        "modelled": "band, straps, studs, end tabs",
+        "in_normal_map": "stitch line, grain",
+        "in_colour_only": "stud brass colour"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "928 triangles for the pair",
+        "off skin median 33 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Loveless_Boots#05",
+      "match": {
+        "mesh": "Boots.BodyA",
+        "triangles": 168,
+        "centroid_cm": [
+          0,
+          5,
+          -10
+        ]
+      },
+      "name": "studded toe plate on the front of the sandal, pair",
+      "type": "plaque",
+      "also": [
+        "stud"
+      ],
+      "features": [
+        {
+          "type": "stud",
+          "note": "one large and three small studs"
+        }
+      ],
+      "construction": {
+        "held_by": "on the toe, z 0.04-0.06 m; Knee_L/R, 1 influence (measured)",
+        "edges": "closed shell, thickness share 0.84 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "plate, raised rim, studs",
+        "in_normal_map": "wear",
+        "in_colour_only": "aged brass colour"
+      },
+      "notes": "Zone 'shin' is from the bone; it sits on the toes.",
+      "reference_value": 2,
+      "technique": [
+        "168 triangles for the pair, 24 x 1 x 3 cm span"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

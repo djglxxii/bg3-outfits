@@ -1,0 +1,349 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#01",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 40,
+    "centroid_cm": [
+     11,
+     112,
+     7
+    ]
+   },
+   "name": "back waistband leather brand patch, her right",
+   "type": "patch",
+   "also": null,
+   "features": [
+    {
+     "type": "patch",
+     "note": "embossed logo and stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back waistband, her right; Root_M/Spine1_M (measured)",
+    "edges": "single quad strip, thickness share 0.96 (measured)",
+    "ends": "none",
+    "closure": "none",
+    "modelled": "flat patch",
+    "in_normal_map": "embossed logo, stitch line",
+    "in_colour_only": "brown leather colour"
+   },
+   "notes": "Carries the game's trademark; never copy. Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles; all detail in the maps"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#02",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 28,
+    "centroid_cm": [
+     -15,
+     111,
+     2
+    ]
+   },
+   "name": "belt loop, left side of the waistband",
+   "type": "belt loop",
+   "also": null,
+   "features": [
+    {
+     "type": "seam",
+     "note": "bar-tack stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the waistband at her left side; Root_M (measured)",
+    "edges": "box strip, closed ends",
+    "ends": "both ends butt the waistband",
+    "closure": "none",
+    "modelled": "belt loop",
+    "in_normal_map": "stitching",
+    "in_colour_only": "denim dye"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "28 triangles: a bent box"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#03",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 28,
+    "centroid_cm": [
+     16,
+     111,
+     1
+    ]
+   },
+   "name": "belt loop, right side of the waistband",
+   "type": "belt loop",
+   "also": null,
+   "features": [
+    {
+     "type": "seam",
+     "note": "stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the waistband at her right side; Root_M (measured)",
+    "edges": "box strip, closed ends",
+    "ends": "both ends butt the waistband",
+    "closure": "none",
+    "modelled": "belt loop",
+    "in_normal_map": "stitching",
+    "in_colour_only": "denim dye"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "28 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#04",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 28,
+    "centroid_cm": [
+     0,
+     110,
+     10
+    ]
+   },
+   "name": "crossed back belt loop, first of the X pair",
+   "type": "belt loop",
+   "also": null,
+   "features": [
+    {
+     "type": "seam",
+     "note": "stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back waistband, crossed with #05; Root_M (measured)",
+    "edges": "box strip, closed ends",
+    "ends": "both ends butt the waistband",
+    "closure": "none",
+    "modelled": "belt loop",
+    "in_normal_map": "stitching",
+    "in_colour_only": "denim dye"
+   },
+   "notes": "The two back loops cross as an X; a styling detail.",
+   "reference_value": 1,
+   "technique": [
+    "28 triangles; 24 mm off the skin (median, measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#05",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 28,
+    "centroid_cm": [
+     0,
+     110,
+     10
+    ]
+   },
+   "name": "crossed back belt loop, second of the X pair",
+   "type": "belt loop",
+   "also": null,
+   "features": [
+    {
+     "type": "seam",
+     "note": "stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back waistband over #04; Root_M (measured)",
+    "edges": "box strip, closed ends",
+    "ends": "both ends butt the waistband",
+    "closure": "none",
+    "modelled": "belt loop",
+    "in_normal_map": "stitching",
+    "in_colour_only": "denim dye"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "28 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#06",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 28,
+    "centroid_cm": [
+     -7,
+     106,
+     -12
+    ]
+   },
+   "name": "small stitched denim tab at the front, her left",
+   "type": "belt loop",
+   "also": null,
+   "features": [
+    {
+     "type": "seam",
+     "note": "stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "front of the shorts, her left, low on the folded waist; Root_M (measured)",
+    "edges": "box strip",
+    "ends": "butts the shorts",
+    "closure": "none",
+    "modelled": "tab",
+    "in_normal_map": "stitching",
+    "in_colour_only": "denim dye"
+   },
+   "notes": "Exact place not visible in the context view; read from zone and size.",
+   "reference_value": 1,
+   "technique": [
+    "28 triangles, 2 x 2 x 2 cm; 29 mm off the skin (median, measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#07",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 28,
+    "centroid_cm": [
+     8,
+     106,
+     -12
+    ]
+   },
+   "name": "small stitched denim tab at the front, her right",
+   "type": "belt loop",
+   "also": null,
+   "features": [
+    {
+     "type": "seam",
+     "note": "stitching in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "front of the shorts, her right; Root_M (measured)",
+    "edges": "box strip",
+    "ends": "butts the shorts",
+    "closure": "none",
+    "modelled": "tab",
+    "in_normal_map": "stitching",
+    "in_colour_only": "denim dye"
+   },
+   "notes": "Exact place not visible in the context view.",
+   "reference_value": 1,
+   "technique": [
+    "28 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#08",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 1669,
+    "centroid_cm": [
+     1,
+     104,
+     -3
+    ]
+   },
+   "name": "low-rise denim cut-off shorts with an open fly and folded-down waist",
+   "type": "shorts",
+   "also": [
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "waistband",
+     "note": "rolled, modelled; folded down at the front into two flaps"
+    },
+    {
+     "type": "closure",
+     "note": "open fly: fly flaps modelled, folded outward"
+    },
+    {
+     "type": "stud",
+     "note": "button: small modelled bump, gold in colour"
+    },
+    {
+     "type": "seam",
+     "note": "pocket openings, seams and the rip on her right leg in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the hips; Root_M with Hip_*_Twist_01, Spine1_M, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.21 (measured)",
+    "ends": "leg openings meet the frayed hem (#09)",
+    "closure": "open fly, button undone",
+    "modelled": "body, waistband roll, fly flaps, button",
+    "in_normal_map": "pockets, seams, rip, creases",
+    "in_colour_only": "denim wash, gold button"
+   },
+   "notes": "Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "1,669 triangles, 37 x 21 x 30 cm",
+    "11 mm off the skin (median), 29 mm (p90): fitted, not painted on",
+    "waistband and fly in geometry; pockets and seams in the normal map; fringe as a separate alpha mesh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Pants#09",
+   "match": {
+    "mesh": "PVW_10_LB_0095_01__Mesh_",
+    "triangles": 711,
+    "centroid_cm": [
+     0,
+     96,
+     2
+    ]
+   },
+   "name": "frayed cut-off hem round both leg openings",
+   "type": "fringe",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "fringe",
+     "note": "frayed threads as alpha on a narrow band (separate material LB_01, AlphaTest_2S)"
+    }
+   ],
+   "construction": {
+    "held_by": "round the leg openings of #08; Hip_L/R_Twist_01, a little Root_M (measured)",
+    "edges": "band, thickness share 0.77 (measured)",
+    "ends": "free threads hang below",
+    "closure": "none",
+    "modelled": "a narrow band ring per leg",
+    "in_normal_map": "thread relief",
+    "in_colour_only": "threads via alpha"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "711 triangles for both legs, 8 mm off the thigh (median, measured)",
+    "thigh-twist weights let the hem follow the leg"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

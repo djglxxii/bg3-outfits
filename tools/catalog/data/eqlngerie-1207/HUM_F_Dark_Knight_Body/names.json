@@ -1,0 +1,1145 @@
+{
+ "visual": "HUM_F_Dark_Knight_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Dark_Knight_Body#01",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 274,
+    "centroid_cm": [
+     -16,
+     152,
+     5
+    ]
+   },
+   "name": "upper pauldron lame, her left: half-moon plate with engraved scroll and two rivets, one of two identical stacked copies",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "top lame of a two-layer shoulder"
+    },
+    {
+     "type": "embossing",
+     "note": "central scroll cartouche in the normal map"
+    },
+    {
+     "type": "stud",
+     "note": "two rivet heads, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_L (99 verts) and Shoulder_L_Twist_01 (51), max 4 (measured); nothing visible holds it to the jacket",
+    "edges": "open sheet, thickness share 0.16 (measured); edge looks rolled by a raised rim in the normal map",
+    "ends": null,
+    "closure": null,
+    "modelled": "curved plate shape only",
+    "in_normal_map": "engraving, rim mouldings, rivets",
+    "in_colour_only": "metal dye only (Metal_Primary 1.0, measured)"
+   },
+   "notes": "Pair with #02; the right pauldron #03 is one 645-triangle mesh instead of two copies.",
+   "reference_value": 2,
+   "technique": [
+    "274 triangles, 10 x 14 x 19 cm, 35 mm median off skin (p90 57)",
+    "exact duplicate of #02 (same triangles, bbox, centroid): two coincident single sheets, likely one per face direction"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-pauldron-L",
+    "what": "layered pauldron, her left",
+    "role": "upper lame"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#02",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 274,
+    "centroid_cm": [
+     -16,
+     152,
+     5
+    ]
+   },
+   "name": "upper pauldron lame, her left: half-moon plate with engraved scroll and two rivets, one of two identical stacked copies",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "top lame of a two-layer shoulder"
+    },
+    {
+     "type": "embossing",
+     "note": "central scroll cartouche in the normal map"
+    },
+    {
+     "type": "stud",
+     "note": "two rivet heads, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_L (99 verts) and Shoulder_L_Twist_01 (51), max 4 (measured); nothing visible holds it to the jacket",
+    "edges": "open sheet, thickness share 0.16 (measured); edge looks rolled by a raised rim in the normal map",
+    "ends": null,
+    "closure": null,
+    "modelled": "curved plate shape only",
+    "in_normal_map": "engraving, rim mouldings, rivets",
+    "in_colour_only": "metal dye only (Metal_Primary 1.0, measured)"
+   },
+   "notes": "Coincident duplicate of #01 (same triangles and bbox, thickness share 0.10).",
+   "reference_value": 2,
+   "technique": [
+    "274 triangles, 10 x 14 x 19 cm, 35 mm median off skin (p90 57)",
+    "exact duplicate of #02 (same triangles, bbox, centroid): two coincident single sheets, likely one per face direction"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-pauldron-L",
+    "what": "layered pauldron, her left",
+    "role": "upper lame"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#03",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 645,
+    "centroid_cm": [
+     18,
+     150,
+     3
+    ]
+   },
+   "name": "pauldron, her right: two lames (cap and lower plate) in one mesh, engraved scrolls, folded-over front and back wings",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "upper cap overlapping a lower lame, modelled as one mesh"
+    },
+    {
+     "type": "embossing",
+     "note": "three scroll bands, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_R_Twist_01 (223) and Scapula_R (116), max 4 (measured); no strap or rivet ties it on",
+    "edges": "open sheet, thickness share 0.16 (measured); rims raised",
+    "ends": null,
+    "closure": null,
+    "modelled": "cap and lower lame as separate modelled layers, wing turn-downs",
+    "in_normal_map": "all engraving and rim mouldings",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "The cleanest pauldron in the set: overlap modelled, engraving baked.",
+   "reference_value": 3,
+   "technique": [
+    "645 triangles, 14 x 10 x 17 cm, 27 mm median off skin",
+    "both lames share the same two bones, so the layers do not slide on each other; only the skin weights bend them"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-pauldron-R",
+    "what": "layered pauldron, her right",
+    "role": "upper lame"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#04",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 308,
+    "centroid_cm": [
+     -16,
+     149,
+     4
+    ]
+   },
+   "name": "lower pauldron lame, her left: shield-shaped plate under the half-moon lame, small scroll at the lower edge, one of two identical stacked copies",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "lower lame wrapping the shoulder"
+    },
+    {
+     "type": "embossing",
+     "note": "small scroll near the hem, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_L (99), Shoulder_L_Twist_01 (65), Chest_M (6), max 4 (measured)",
+    "edges": "open sheet, thickness share 0.09 (measured); raised rim",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate curve",
+    "in_normal_map": "rim moulding, scroll",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Wraps over the top of the puff sleeve (from the left panel).",
+   "reference_value": 2,
+   "technique": [
+    "308 triangles, 18 x 15 x 21 cm, 25 mm median off skin",
+    "duplicate of #05; same bones as the upper lame #01, so the lames move together"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-pauldron-L",
+    "what": "layered pauldron, her left",
+    "role": "lower lame"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#05",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 308,
+    "centroid_cm": [
+     -16,
+     149,
+     4
+    ]
+   },
+   "name": "lower pauldron lame, her left: shield-shaped plate under the half-moon lame, small scroll at the lower edge, one of two identical stacked copies",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "lower lame wrapping the shoulder"
+    },
+    {
+     "type": "embossing",
+     "note": "small scroll near the hem, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_L (99), Shoulder_L_Twist_01 (65), Chest_M (6), max 4 (measured)",
+    "edges": "open sheet, thickness share 0.09 (measured); raised rim",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate curve",
+    "in_normal_map": "rim moulding, scroll",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Coincident duplicate of #04 (thickness share 0.12).",
+   "reference_value": 2,
+   "technique": [
+    "308 triangles, 18 x 15 x 21 cm, 25 mm median off skin",
+    "duplicate of #05; same bones as the upper lame #01, so the lames move together"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-pauldron-L",
+    "what": "layered pauldron, her left",
+    "role": "lower lame"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#06",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 469,
+    "centroid_cm": [
+     18,
+     148,
+     3
+    ]
+   },
+   "name": "lower pauldron lame, her right: shield-shaped plate with two rivets",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "lower lame under #03"
+    },
+    {
+     "type": "stud",
+     "note": "two rivets, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_R_Twist_01 (144), Scapula_R (108), max 4 (measured)",
+    "edges": "open sheet, thickness share 0.08 (measured); raised rim",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate curve",
+    "in_normal_map": "rim, rivets",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Single copy on this side, unlike the doubled left lames #04/#05.",
+   "reference_value": 2,
+   "technique": [
+    "469 triangles, 20 x 13 x 18 cm, 24 mm median off skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-pauldron-R",
+    "what": "layered pauldron, her right",
+    "role": "lower lame"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#07",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 6680,
+    "centroid_cm": [
+     0,
+     147,
+     1
+    ]
+   },
+   "name": "cropped jacket back with stand-up high collar, embroidered/embossed crest and studs along the hem",
+   "type": "bolero",
+   "also": [
+    "collar",
+    "embossing",
+    "stud",
+    "jacket"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "plain stand collar round the neck, modelled"
+    },
+    {
+     "type": "embossing",
+     "note": "crest and scrollwork on the back, normal map and colour"
+    },
+    {
+     "type": "stud",
+     "note": "row of studs above the hem, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (1694), Neck_M (857), Scapula_L/R (~318), Spine2_M, Shoulder twists, Head_M (25), max 4 (measured)",
+    "edges": "open sheet, thickness share 0.23 (measured), hem looks turned",
+    "ends": null,
+    "closure": "none visible; front panel #09 is a separate open-front piece",
+    "modelled": "collar, back shell",
+    "in_normal_map": "cloth twill, crest relief, studs",
+    "in_colour_only": "crest and collar in metal dye (Metal_Primary 0.20, Cloth_Primary 0.80, measured)"
+   },
+   "notes": "Measured zone 'upper back' is right; the collar is here, not on the front.",
+   "reference_value": 3,
+   "technique": [
+    "6,680 triangles, 37 x 35 x 26 cm, 15 mm median off skin (p90 41)",
+    "not separable from #09 (UV split by the tool); collar and back are one mesh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#08",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 710,
+    "centroid_cm": [
+     0,
+     141,
+     -14
+    ]
+   },
+   "name": "spiked underbust rib, pair: curved ridge with five thorn spikes following the lower cup line",
+   "type": "trim",
+   "also": [
+    "spike",
+    "corset"
+   ],
+   "features": [
+    {
+     "type": "spike",
+     "note": "five modelled thorns per side"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only, max 3 (measured); sits on the bodice cup line (touches #07, #09, #14)",
+    "edges": "closed-looking tube, thickness share 0.53 (measured)",
+    "ends": "tapered points at both ends",
+    "closure": null,
+    "modelled": "ridge and spikes",
+    "in_normal_map": "small groove",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Decorative outline of the jacket front opening under the bust (from the pictures).",
+   "reference_value": 2,
+   "technique": [
+    "710 triangles for the pair, 25 x 7 x 7 cm, 17 mm median off skin",
+    "one bone, so it is rigid to the chest"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#09",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 3540,
+    "centroid_cm": [
+     0,
+     140,
+     1
+    ]
+   },
+   "name": "cropped jacket front: open bolero fronts curving away from a crest at the breastbone, studs along the hem",
+   "type": "bolero",
+   "also": [
+    "jacket",
+    "embossing",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "crest and scrollwork, normal map and metal dye"
+    },
+    {
+     "type": "stud",
+     "note": "studs along hem"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (1072), Scapula_L/R (~290), Spine2_M, Shoulder twists, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.05 (measured): almost no back face",
+    "ends": null,
+    "closure": "open front; fronts do not meet, the corset #14 shows between",
+    "modelled": "fronts and curved front edges",
+    "in_normal_map": "twill, crest, studs",
+    "in_colour_only": "Metal_Primary 0.12 (measured)"
+   },
+   "notes": "The picture is seen from behind; the curved opening is the front.",
+   "reference_value": 3,
+   "technique": [
+    "3,540 triangles, 37 x 28 x 26 cm, 13 mm median off skin",
+    "UV split from #07: same garment, the tool cut it at the shoulder"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#10",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 1978,
+    "centroid_cm": [
+     -33,
+     137,
+     5
+    ]
+   },
+   "name": "puff upper sleeve, her left: smooth knit-textured volume from shoulder to elbow, inner shell of the sleeve",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "puff sleeve"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "volume modelled, no gathers modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_L (464), Shoulder_L_Twist_01 (362), Shoulder_L (128), Twist_02 (108), Scapula_L, max 4 (measured); top edge under the pauldron",
+    "edges": "open sheet, thickness share 0.02 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff volume",
+    "in_normal_map": "knit/twill grain",
+    "in_colour_only": "Cloth_Primary 1.0 (measured)"
+   },
+   "notes": "Overlaps #12 in the same space; #12 adds the forearm tube. Which shell is outer cannot be told from the picture.",
+   "reference_value": 2,
+   "technique": [
+    "1,978 triangles, 30 x 27 x 17 cm, 17 mm median off skin (p90 38 at the puff)",
+    "skinned, not cloth simulated"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#11",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 1984,
+    "centroid_cm": [
+     33,
+     137,
+     5
+    ]
+   },
+   "name": "puff upper sleeve, her right: smooth knit-textured volume from shoulder to elbow, inner shell of the sleeve",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "puff sleeve"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "volume modelled, no gathers modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_R (473), Shoulder_R_Twist_01 (378), Shoulder_R (110), Twist_02 (101), Scapula_R, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.02 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff volume",
+    "in_normal_map": "knit/twill grain",
+    "in_colour_only": "Cloth_Primary 1.0 (measured)"
+   },
+   "notes": "Mirror of #10; overlaps #13.",
+   "reference_value": 2,
+   "technique": [
+    "1,984 triangles, 32 x 27 x 16 cm, 16 mm median off skin (p90 34)",
+    "skinned, not cloth simulated"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#12",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 2330,
+    "centroid_cm": [
+     -36,
+     135,
+     4
+    ]
+   },
+   "name": "puff sleeve with fitted forearm tube, her left: puff to below the elbow, then a narrow sleeve to the wrist",
+   "type": "sleeve",
+   "also": [
+    "puff sleeve",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "volume modelled, bloused over the forearm tube"
+    },
+    {
+     "type": "cuff",
+     "note": "plain forearm tube end, under the glove vambrace"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_L (525), Shoulder_L_Twist_01 (362), Shoulder_L (128), Elbow_Twist_L (113), Twist_02 (108), max 4 (measured); joins the jacket under the pauldron, no seam piece",
+    "edges": "open sheet, thickness share 0.002 (measured): single sheet",
+    "ends": "wrist end hidden by the vambrace",
+    "closure": null,
+    "modelled": "puff, bloused overhang, forearm tube",
+    "in_normal_map": "fabric grain only; no gathers",
+    "in_colour_only": "Cloth_Primary 1.0 (measured)"
+   },
+   "notes": "Measured zone 'forearm' covers only the lower half; it runs shoulder to wrist.",
+   "reference_value": 3,
+   "technique": [
+    "2,330 triangles, 38 x 30 x 17 cm, 15 mm median off skin",
+    "UV split from the jacket (not separable)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#13",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 2348,
+    "centroid_cm": [
+     36,
+     135,
+     4
+    ]
+   },
+   "name": "puff sleeve with fitted forearm tube, her right: puff to below the elbow, then a narrow sleeve to the wrist",
+   "type": "sleeve",
+   "also": [
+    "puff sleeve",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "volume modelled, bloused over the forearm tube"
+    },
+    {
+     "type": "cuff",
+     "note": "plain forearm tube end, under the glove vambrace"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Elbow_R (539), Shoulder_R_Twist_01 (378), Elbow_Twist_R (115), Shoulder_R (110), Twist_02 (101), max 4 (measured)",
+    "edges": "open sheet, thickness share 0.002 (measured): single sheet",
+    "ends": "wrist end hidden by the vambrace",
+    "closure": null,
+    "modelled": "puff, bloused overhang, forearm tube",
+    "in_normal_map": "fabric grain only; no gathers",
+    "in_colour_only": "Cloth_Primary 1.0 (measured)"
+   },
+   "notes": "Mirror of #12.",
+   "reference_value": 3,
+   "technique": [
+    "2,348 triangles, 38 x 30 x 16 cm, 15 mm median off skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#14",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 1518,
+    "centroid_cm": [
+     0,
+     134,
+     -1
+    ]
+   },
+   "name": "corset bodice under the jacket: high round neck, moulded cups, engraved plastron and studded front panel",
+   "type": "corset",
+   "also": [
+    "bodice",
+    "plate",
+    "embossing",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "scroll plastron above the bust and side scrolls, normal map"
+    },
+    {
+     "type": "stud",
+     "note": "two rows of studs down the front panel"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (368), Spine1/2_M, Root_M, Scapula_L/R, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.02 (measured)",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "cups and panel shape",
+    "in_normal_map": "plastron engraving, studs, side scrolls",
+    "in_colour_only": "metal plastron vs black cloth panel by dye (Metal 0.68, Cloth_Secondary 0.19, Cloth_Primary 0.13, measured)"
+   },
+   "notes": "Reads as a cuirass only through dye and the normal map; nearly no stand-off.",
+   "reference_value": 3,
+   "technique": [
+    "1,518 triangles, 27 x 50 x 28 cm, 5 mm median off skin: tight",
+    "the 'breastplate' is mostly a painted metal zone on a cloth-tight shell"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#15",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 490,
+    "centroid_cm": [
+     0,
+     129,
+     -12
+    ]
+   },
+   "name": "spiked underbust ornament: thorned metal crest pointing down the stomach",
+   "type": "plate",
+   "also": [
+    "spike",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "spike",
+     "note": "modelled thorn tips"
+    },
+    {
+     "type": "embossing",
+     "note": "vein scroll relief, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2_M (143), Chest_M (132), Spine1_M (9), max 4 (measured); touches nothing measured, sits on the corset",
+    "edges": "open sheet, thickness share 0.07 (measured)",
+    "ends": "points modelled",
+    "closure": null,
+    "modelled": "outline and spikes, some relief",
+    "in_normal_map": "veining",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "490 triangles, 22 x 16 x 9 cm, 5 mm median off skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#16",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 282,
+    "centroid_cm": [
+     -9,
+     112,
+     -11
+    ]
+   },
+   "name": "scalloped C-ring hanger on the belt, her left front",
+   "type": "ring",
+   "also": [
+    "belt",
+    "hook"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "open C ring with lobed outline, threaded on the belt"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M (97), Root_M (82), max 3 (measured); hangs on the belt #17 (from the left panel)",
+    "edges": "flat strip, thickness share 0.03 (measured)",
+    "ends": "open C, blunt lobed ends",
+    "closure": null,
+    "modelled": "ring outline",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Probably a sword hanger loop (from the picture); nothing hangs in it.",
+   "reference_value": 1,
+   "technique": [
+    "282 triangles, 12 x 12 x 3 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-belt",
+    "what": "belt with clawed hip plates",
+    "role": "hanger"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#17",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 590,
+    "centroid_cm": [
+     0,
+     111,
+     -1
+    ]
+   },
+   "name": "belt: closed leather band round the low waist with a buckle tongue at the front",
+   "type": "belt",
+   "also": [
+    "buckle"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "tongue modelled as a thin rod; no frame visible"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (293), Spine1_M (55), max 4 (measured)",
+    "edges": "closed band, thickness share 0.07 (measured); edges as two moulded ridges",
+    "ends": null,
+    "closure": "buckle tongue only (from the pictures)",
+    "modelled": "band, ridges, tongue",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "Leather_Primary 0.99 (measured)"
+   },
+   "notes": "Carries the clawed hip plates #19-#22 and the C-ring #16.",
+   "reference_value": 2,
+   "technique": [
+    "590 triangles, 32 x 7 x 25 cm, 11 mm median off skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-belt",
+    "what": "belt with clawed hip plates",
+    "role": "belt"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#18",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 450,
+    "centroid_cm": [
+     2,
+     109,
+     0
+    ]
+   },
+   "name": "second belt band, slung lower at the back and over her right hip",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "low slung band, crosses the first"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (208), Spine1_M (43), Hip_R_Twist_01 (19), max 4 (measured)",
+    "edges": "band with turned edges, thickness share 0.10 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band, ridges",
+    "in_normal_map": "small holes/studs",
+    "in_colour_only": "Leather_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "450 triangles, 34 x 14 x 28 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-belt",
+    "what": "belt with clawed hip plates",
+    "role": "second belt"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#19",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 530,
+    "centroid_cm": [
+     15,
+     108,
+     10
+    ]
+   },
+   "name": "clawed hip plate on the belt, her right side: crescent with claw points and interlace relief",
+   "type": "plate",
+   "also": [
+    "spike",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "looped cord relief, normal map"
+    },
+    {
+     "type": "spike",
+     "note": "claw points modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (266), Hip_R_Twist_01 (1), max 4 (measured); sits on the belt, nothing visible fastens it",
+    "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+    "ends": "claw tips",
+    "closure": null,
+    "modelled": "outline, claws, thickness",
+    "in_normal_map": "interlace",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Four identical claws (#19-#22) placed round the belt; the measured 'hip plate' is a small clasp-sized ornament.",
+   "reference_value": 2,
+   "technique": [
+    "530 triangles, 4 x 8 x 7 cm, 34 mm off skin",
+    "closed solid at 2,620 texels/m, about 2.5x the rest"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-belt",
+    "what": "belt with clawed hip plates",
+    "role": "claw ornament"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#20",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 530,
+    "centroid_cm": [
+     1,
+     107,
+     -13
+    ]
+   },
+   "name": "clawed hip plate on the belt, front centre: crescent with claw points and interlace relief",
+   "type": "plate",
+   "also": [
+    "spike",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "looped cord relief, normal map"
+    },
+    {
+     "type": "spike",
+     "note": "claw points modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (227), Spine1_M (40) (measured); sits on the belt",
+    "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+    "ends": "claw tips",
+    "closure": null,
+    "modelled": "outline, claws, thickness",
+    "in_normal_map": "interlace",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Same mesh as #19, placed again.",
+   "reference_value": 1,
+   "technique": [
+    "530 triangles, 7 x 9 x 2 cm",
+    "closed solid, 0 boundary edges (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-belt",
+    "what": "belt with clawed hip plates",
+    "role": "claw ornament"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#21",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 530,
+    "centroid_cm": [
+     18,
+     106,
+     -3
+    ]
+   },
+   "name": "clawed hip plate on the belt, her right: crescent with claw points and interlace relief",
+   "type": "plate",
+   "also": [
+    "spike",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "looped cord relief, normal map"
+    },
+    {
+     "type": "spike",
+     "note": "claw points modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (200), Hip_R_Twist_01 (67) (measured); sits on the belt",
+    "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+    "ends": "claw tips",
+    "closure": null,
+    "modelled": "outline, claws, thickness",
+    "in_normal_map": "interlace",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Same mesh as #19, placed again.",
+   "reference_value": 1,
+   "technique": [
+    "530 triangles, 3 x 8 x 6 cm",
+    "closed solid, 0 boundary edges (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-belt",
+    "what": "belt with clawed hip plates",
+    "role": "claw ornament"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#22",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 530,
+    "centroid_cm": [
+     11,
+     106,
+     -11
+    ]
+   },
+   "name": "clawed hip plate on the belt, her right front: crescent with claw points and interlace relief",
+   "type": "plate",
+   "also": [
+    "spike",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "looped cord relief, normal map"
+    },
+    {
+     "type": "spike",
+     "note": "claw points modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (267) only (measured); sits on the belt",
+    "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+    "ends": "claw tips",
+    "closure": null,
+    "modelled": "outline, claws, thickness",
+    "in_normal_map": "interlace",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Same mesh as #19, placed again.",
+   "reference_value": 1,
+   "technique": [
+    "530 triangles, 6 x 9 x 2 cm",
+    "closed solid, 0 boundary edges (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "dk-belt",
+    "what": "belt with clawed hip plates",
+    "role": "claw ornament"
+   }
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#23",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     -17,
+     84,
+     -1
+    ]
+   },
+   "name": "thigh plate, her left: shield-shaped plate with deep scroll relief, on a thigh strap",
+   "type": "cuisse",
+   "also": [
+    "plate",
+    "embossing",
+    "garter"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "deep scroll mask-like relief, partly modelled, mostly normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L_Twist_01 (202), Twist_02 (29), max 3 (measured); hangs over the strap #24 (from the left panel)",
+    "edges": "open sheet, thickness share 0.01 (measured): single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "curve and broad relief",
+    "in_normal_map": "scroll detail",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Called a cuisse in armour terms; worn on the outer thigh.",
+   "reference_value": 3,
+   "technique": [
+    "420 triangles, 10 x 26 x 20 cm, 19 mm median off skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#24",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -10,
+     82,
+     0
+    ]
+   },
+   "name": "thigh strap, her left, carrying the thigh plate",
+   "type": "strap",
+   "also": [
+    "garter"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "plain leather band round the thigh"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L_Twist_01 only, max 3 (measured)",
+    "edges": "open band, thickness share 0.02 (measured)",
+    "ends": null,
+    "closure": "no buckle modelled",
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": "Leather_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 18 x 5 x 21 cm, 13 mm off skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Dark_Knight_Body#25",
+   "match": {
+    "mesh": "Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     0,
+     53,
+     -3
+    ]
+   },
+   "name": "knee plates, pair: pointed oval poleyns with an engraved fleur medallion",
+   "type": "knee guard",
+   "also": [
+    "plate",
+    "embossing",
+    "poleyn"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "fleur cartouche and rim rings, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_R/L (~134), Hip_L/R (~70), max 3 (measured); no strap visible",
+    "edges": "open sheet, thickness share 0.0 (measured): single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "dome shape and flared lower lip",
+    "in_normal_map": "all engraving",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "Sits above the boots' own knee cuffs.",
+   "reference_value": 3,
+   "technique": [
+    "744 triangles for the pair, 23 mm median off skin",
+    "skinned across hip and knee so it bends with the joint rather than riding it rigidly"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

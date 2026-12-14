@@ -1,0 +1,798 @@
+{
+ "visual": "DRYAD_F_Leaves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "DRYAD_F_Leaves#01",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 472,
+    "centroid_cm": [
+     0,
+     180,
+     6
+    ]
+   },
+   "name": "flat maple-shaped leaf card in the crown, large, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "472 triangles, 33.1 x 4.3 x 6.9 cm, off skin median 249.09 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#02",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 472,
+    "centroid_cm": [
+     0,
+     179,
+     3
+    ]
+   },
+   "name": "flat maple-shaped leaf card in the crown, second, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "472 triangles, 27.8 x 4.6 x 3.1 cm, off skin median 230.8 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#03",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     177,
+     6
+    ]
+   },
+   "name": "flat maple-shaped leaf card in the crown, third, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 29.8 x 7.0 x 3.1 cm, off skin median 212.41 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.942, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#04",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     0,
+     176,
+     1
+    ]
+   },
+   "name": "flat maple-shaped leaf cards in the crown, three, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1008 triangles, 25.2 x 7.4 x 10.9 cm, off skin median 198.79 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.969, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#05",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 102,
+    "centroid_cm": [
+     0,
+     174,
+     13
+    ]
+   },
+   "name": "flat maple-shaped leaf card at the head, small, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "102 triangles, 16.9 x 3.9 x 3.3 cm, off skin median 183.83 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#06",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 102,
+    "centroid_cm": [
+     0,
+     173,
+     13
+    ]
+   },
+   "name": "flat maple-shaped leaf card at the head, small, second, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "102 triangles, 10.1 x 4.5 x 1.7 cm, off skin median 169.46 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.093, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#07",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 102,
+    "centroid_cm": [
+     0,
+     172,
+     12
+    ]
+   },
+   "name": "flat maple-shaped leaf card at the head, small, third, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "102 triangles, 18.6 x 6.4 x 6.0 cm, off skin median 166.49 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.07, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#08",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     172,
+     7
+    ]
+   },
+   "name": "flat maple-shaped leaf card at the head, pair",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 22.1 x 5.7 x 6.6 cm, off skin median 159.62 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#09",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 51,
+    "centroid_cm": [
+     0,
+     171,
+     15
+    ]
+   },
+   "name": "flat maple-shaped leaf card at the head, centre",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "51 triangles, 4.8 x 3.9 x 1.8 cm, off skin median 162.9 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.116, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#10",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     -1,
+     102,
+     9
+    ]
+   },
+   "name": "flat maple-shaped leaf cards at the hips, four",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 23.7 x 19.1 x 35.2 cm, off skin median 41.18 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.163, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#11",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     98,
+     18
+    ]
+   },
+   "name": "flat maple-shaped leaf card at the hips, centre",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 12.0 x 10.2 x 5.2 cm, off skin median 55.13 mm",
+    "bones Root_M, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.085, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#12",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     2,
+     96,
+     -3
+    ]
+   },
+   "name": "flat maple-shaped leaf cards at the hip, five, her right",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 28.7 x 72.2 x 36.2 cm, off skin median 39.1 mm",
+    "bones Root_M, Knee_R, Spine1_M; max 4 influences",
+    "thickness share 0.149, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#13",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 488,
+    "centroid_cm": [
+     -12,
+     86,
+     -3
+    ]
+   },
+   "name": "flat maple-shaped leaf cards on the thigh, eight, her left",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "488 triangles, 46.9 x 45.0 x 37.0 cm, off skin median 64.94 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.127, open sheet, 8 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#14",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     7,
+     78,
+     -11
+    ]
+   },
+   "name": "flat maple-shaped leaf card string on the thigh, sixteen, her right",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "816 triangles, 52.2 x 99.8 x 31.7 cm, off skin median 78.12 mm",
+    "bones Root_M, Knee_R, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.087, open sheet, 16 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#15",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     13,
+     75,
+     -19
+    ]
+   },
+   "name": "flat maple-shaped leaf cards, four, her right",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 13.9 x 61.4 x 21.8 cm, off skin median 179.16 mm",
+    "bones Hip_R_Twist_02, Hip_R, Root_M; max 4 influences",
+    "thickness share 0.076, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#16",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 4270,
+    "centroid_cm": [
+     2,
+     71,
+     9
+    ]
+   },
+   "name": "flat maple-shaped leaf card strings down the leg, seventy, her right",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4270 triangles, 60.6 x 100.7 x 46.5 cm, off skin median 98.15 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Knee_R; max 4 influences",
+    "thickness share 0.072, open sheet, 70 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#17",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 5184,
+    "centroid_cm": [
+     3,
+     70,
+     -1
+    ]
+   },
+   "name": "flat maple-shaped leaf card strings down the leg, seventy-two, her right",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5184 triangles, 58.3 x 103.6 x 49.2 cm, off skin median 101.78 mm",
+    "bones Hip_R_Twist_01, Knee_R, Knee_L; max 4 influences",
+    "thickness share 0.074, open sheet, 72 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#18",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 4283,
+    "centroid_cm": [
+     -1,
+     68,
+     1
+    ]
+   },
+   "name": "flat maple-shaped leaf card strings down the front, eighty-four",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4283 triangles, 59.0 x 111.4 x 42.0 cm, off skin median 88.15 mm",
+    "bones Knee_L, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.075, open sheet, 84 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#19",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 244,
+    "centroid_cm": [
+     -9,
+     67,
+     4
+    ]
+   },
+   "name": "flat maple-shaped leaf cards, four, her left",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "244 triangles, 52.3 x 84.8 x 24.7 cm, off skin median 91.25 mm",
+    "bones Root_M, Knee_R, Hip_L; max 4 influences",
+    "thickness share 0.186, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#20",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     -29,
+     67,
+     1
+    ]
+   },
+   "name": "flat maple-shaped leaf card on the thigh, her left",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 3.6 x 12.2 x 13.2 cm, off skin median 138.4 mm",
+    "bones Hip_L_Twist_02, Hip_L; max 3 influences",
+    "thickness share 0.068, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#21",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 864,
+    "centroid_cm": [
+     4,
+     64,
+     13
+    ]
+   },
+   "name": "flat maple-shaped leaf card string, twelve, her right",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "864 triangles, 32.9 x 80.7 x 37.5 cm, off skin median 105.86 mm",
+    "bones Knee_L, Hip_R_Twist_01, Knee_R; max 4 influences",
+    "thickness share 0.123, open sheet, 12 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "DRYAD_F_Leaves#22",
+   "match": {
+    "mesh": "DRYAD_F_Leaves_Mesh",
+    "triangles": 51,
+    "centroid_cm": [
+     27,
+     41,
+     -17
+    ]
+   },
+   "name": "flat maple-shaped leaf card at the knee, her right",
+   "type": "leaf",
+   "also": [
+    "foliage",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "51 triangles, 5.4 x 6.2 x 5.5 cm, off skin median 226.34 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "visual": "HUM_F_NKD_VHL_Body_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_NKD_VHL_Body_Queen#01",
+   "match": {
+    "mesh": "HUM_F_NKD_Body_A_Mesh",
+    "triangles": 10,
+    "centroid_cm": [
+     1,
+     131,
+     -6
+    ]
+   },
+   "name": "invisible 10-triangle placeholder on the chest (SHARED_InvisibleMat) beside the skin body piece",
+   "type": "patch",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_NKD_Body_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Body#01.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "10 triangles, skinned, bones Chest_M, Spine2_M, off skin median -67 mm"
+   ]
+  }
+ ]
+}

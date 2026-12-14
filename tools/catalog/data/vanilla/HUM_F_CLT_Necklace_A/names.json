@@ -1,0 +1,376 @@
+{
+ "visual": "HUM_F_CLT_Necklace_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Necklace_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     157,
+     7
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, back pair",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 7.8 x 2.0 x 1.7 cm, off skin median 1.58 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 94,
+    "centroid_cm": [
+     0,
+     157,
+     7
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, centre back",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "94 triangles, 2.5 x 2.1 x 1.6 cm, off skin median 2.31 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     156,
+     6
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, pair",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 12.6 x 1.8 x 2.2 cm, off skin median 2.31 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     156,
+     4
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, pair",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 15.5 x 1.7 x 2.5 cm, off skin median 2.75 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     155,
+     1
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, side pair",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 16.4 x 1.8 x 2.4 cm, off skin median 4.16 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     155,
+     2
+    ]
+   },
+   "name": "thin oval neck ring carrying the discs",
+   "type": "ring",
+   "also": [
+    "torque",
+    "collar",
+    "neck ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 14.3 x 5.3 x 10.8 cm, off skin median 1.76 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     154,
+     -1
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, front pair",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 15.4 x 2.0 x 2.0 cm, off skin median 5.37 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     153,
+     -3
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, front pair",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 12.7 x 1.9 x 1.9 cm, off skin median 5.51 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     152,
+     -4
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, front pair",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 8.3 x 2.0 x 1.7 cm, off skin median 4.96 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Necklace_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Necklace_A_Mesh",
+    "triangles": 94,
+    "centroid_cm": [
+     0,
+     152,
+     -4
+    ]
+   },
+   "name": "embossed rosette disc on the collar ring, centre front, largest",
+   "type": "medallion",
+   "also": [
+    "disc",
+    "coin",
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "threaded on the neck ring, rigid on the neck",
+    "edges": "closed thin disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petal rosette with beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "94 triangles, 3.3 x 2.6 x 2.1 cm, off skin median 7.14 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.857, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

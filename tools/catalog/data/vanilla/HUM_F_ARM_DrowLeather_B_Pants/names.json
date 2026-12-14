@@ -1,0 +1,42 @@
+{
+ "visual": "HUM_F_ARM_DrowLeather_B_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DrowLeather_B_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_B_Pants_Mesh",
+    "triangles": 2020,
+    "centroid_cm": [
+     0,
+     72,
+     3
+    ]
+   },
+   "name": "skin-tight leather trousers",
+   "type": "trousers",
+   "also": [
+    "leggings",
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2020 triangles, 39.1 x 110.6 x 25.5 cm, off skin median 7.64 mm",
+    "bones Root_M, Knee_L, Knee_R; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

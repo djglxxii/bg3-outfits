@@ -1,0 +1,3 @@
+# Frost Queen gloves - construction
+
+Not detached sleeves: full-length opera gloves (1,354 tris each) from the fingers to the shoulder top, skin tight (3.5 mm off skin), single sheet (thickness share 0.08), skinned on arm and finger bones with 4 influences (measured); they hide the hands, upperarm, lowerarm and wrists body regions. The jagged top edge is covered by a cluster pauldron of closed faceted ice shards (2,392 tris each), rigid on Shoulder_*_Twist_01 with one influence, 40 mm off skin (measured). Faceted claw sheaths on thumb, index, middle and ring (78-114 tris each); the pinky claw is in the glove mesh. Forearm ridges are normal map; no fur.

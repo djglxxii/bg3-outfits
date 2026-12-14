@@ -1,0 +1,925 @@
+{
+ "visual": "HUM_F_ARM_Cloth_Magic_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 1842,
+    "centroid_cm": [
+     0,
+     117,
+     7
+    ]
+   },
+   "name": "spiked sunburst buckle with a round boss, centre back",
+   "type": "buckle",
+   "also": [
+    "spike",
+    "medallion",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "spikes and scrolls",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1842 triangles, 9.6 x 7.8 x 3.8 cm, off skin median 18.45 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.697, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 4392,
+    "centroid_cm": [
+     0,
+     117,
+     -3
+    ]
+   },
+   "name": "spiked sunburst buckles with disc links, sides",
+   "type": "buckle",
+   "also": [
+    "spike",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4392 triangles, 32.6 x 8.4 x 11.4 cm, off skin median 14.26 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.717, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 372,
+    "centroid_cm": [
+     0,
+     116,
+     3
+    ]
+   },
+   "name": "oval belt disc with an S-wave relief and loop ends, pair",
+   "type": "plate",
+   "also": [
+    "disc",
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist, linked by its loop ends to the next disc",
+    "edges": "closed slab (0.86-0.98)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop ends",
+    "in_normal_map": "S-wave relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "372 triangles, 28.2 x 3.6 x 2.7 cm, off skin median 14.55 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.858, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 588,
+    "centroid_cm": [
+     0,
+     116,
+     7
+    ]
+   },
+   "name": "oval belt disc with an S-wave relief and loop ends, pair",
+   "type": "plate",
+   "also": [
+    "disc",
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist, linked by its loop ends to the next disc",
+    "edges": "closed slab (0.86-0.98)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop ends",
+    "in_normal_map": "S-wave relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "588 triangles, 15.0 x 2.8 x 1.2 cm, off skin median 17.8 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.946, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 532,
+    "centroid_cm": [
+     0,
+     116,
+     5
+    ]
+   },
+   "name": "oval belt disc with an S-wave relief and loop ends, pair",
+   "type": "plate",
+   "also": [
+    "disc",
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist, linked by its loop ends to the next disc",
+    "edges": "closed slab (0.86-0.98)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop ends",
+    "in_normal_map": "S-wave relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "532 triangles, 24.9 x 3.9 x 3.0 cm, off skin median 14.16 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.915, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 588,
+    "centroid_cm": [
+     0,
+     116,
+     7
+    ]
+   },
+   "name": "oval belt disc with an S-wave relief and loop ends, small pair",
+   "type": "plate",
+   "also": [
+    "disc",
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist, linked by its loop ends to the next disc",
+    "edges": "closed slab (0.86-0.98)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop ends",
+    "in_normal_map": "S-wave relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "588 triangles, 19.3 x 2.2 x 1.7 cm, off skin median 15.06 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.909, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 1982,
+    "centroid_cm": [
+     0,
+     116,
+     -13
+    ]
+   },
+   "name": "spiked sunburst buckle with a round boss, centre front",
+   "type": "buckle",
+   "also": [
+    "spike",
+    "medallion",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "spikes and scrolls",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1982 triangles, 9.3 x 8.6 x 1.7 cm, off skin median 12.93 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.726, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 588,
+    "centroid_cm": [
+     0,
+     115,
+     -9
+    ]
+   },
+   "name": "oval belt disc with an S-wave relief and loop ends, back pair",
+   "type": "plate",
+   "also": [
+    "disc",
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist, linked by its loop ends to the next disc",
+    "edges": "closed slab (0.86-0.98)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop ends",
+    "in_normal_map": "S-wave relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "588 triangles, 26.8 x 3.5 x 2.9 cm, off skin median 15.58 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.923, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 712,
+    "centroid_cm": [
+     0,
+     115,
+     -12
+    ]
+   },
+   "name": "oval belt disc with an S-wave relief and loop ends, side pair",
+   "type": "plate",
+   "also": [
+    "disc",
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist, linked by its loop ends to the next disc",
+    "edges": "closed slab (0.86-0.98)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop ends",
+    "in_normal_map": "S-wave relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "712 triangles, 22.0 x 4.3 x 3.4 cm, off skin median 21.32 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.975, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "oval belt disc with an S-wave relief and loop ends, small side pair",
+   "type": "plate",
+   "also": [
+    "disc",
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist, linked by its loop ends to the next disc",
+    "edges": "closed slab (0.86-0.98)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop ends",
+    "in_normal_map": "S-wave relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 14.0 x 3.1 x 0.8 cm, off skin median 20.53 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.933, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 520,
+    "centroid_cm": [
+     0,
+     115,
+     8
+    ]
+   },
+   "name": "curved belt bar with hooked ends, centre",
+   "type": "link",
+   "also": [
+    "bar",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "520 triangles, 9.6 x 3.9 x 2.0 cm, off skin median 15.44 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.952, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     -15,
+     114,
+     -2
+    ]
+   },
+   "name": "curved belt bar, her left",
+   "type": "link",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 2.0 x 4.3 x 7.5 cm, off skin median 11.42 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.825, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     0,
+     113,
+     -13
+    ]
+   },
+   "name": "curved belt bar under the front buckle",
+   "type": "link",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 7.8 x 4.2 x 0.9 cm, off skin median 14.55 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.91, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     98,
+     -2
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, top row pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 38.9 x 6.6 x 3.9 cm, off skin median 6.88 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.902, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     96,
+     -10
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 26.4 x 5.8 x 1.2 cm, off skin median 19.58 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.911, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     92,
+     -7
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 36.0 x 5.9 x 2.9 cm, off skin median 10.03 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.908, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     90,
+     -10
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 18.2 x 6.0 x 1.4 cm, off skin median 24.8 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.924, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     87,
+     -1
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 39.2 x 5.9 x 3.5 cm, off skin median 9.24 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.889, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     86,
+     -10
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 29.5 x 5.9 x 1.5 cm, off skin median 18.11 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.943, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     81,
+     -6
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 36.1 x 5.9 x 3.1 cm, off skin median 14.87 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.915, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     80,
+     -10
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 20.8 x 5.9 x 1.1 cm, off skin median 25.04 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.93, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 4722,
+    "centroid_cm": [
+     1,
+     76,
+     1
+    ]
+   },
+   "name": "knee breeches gathered into a band, over fitted lower legs",
+   "type": "trousers",
+   "also": [
+    "breeches",
+    "knickerbockers",
+    "gathered"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet (0.18)",
+    "ends": null,
+    "closure": null,
+    "modelled": "blouson over the knee band",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4722 triangles, 41.5 x 112.6 x 25.8 cm, off skin median 9.11 mm",
+    "bones Spine1_M, Root_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.179, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     76,
+     0
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, lowest pair",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 40.0 x 5.8 x 3.2 cm, off skin median 29.25 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.905, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     14,
+     75,
+     -9
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, her right, single",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 2.6 x 5.8 x 2.2 cm, off skin median 29.44 mm",
+    "bones Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.911, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Pants#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Pants_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     -14,
+     75,
+     -9
+    ]
+   },
+   "name": "pointed leaf plate on the thigh, her left, single",
+   "type": "lame",
+   "also": [
+    "leaf",
+    "scale",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the thigh",
+    "edges": "closed thin shell (0.9)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 2.9 x 5.8 x 1.7 cm, off skin median 26.84 mm",
+    "bones Hip_L_Twist_02, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.911, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

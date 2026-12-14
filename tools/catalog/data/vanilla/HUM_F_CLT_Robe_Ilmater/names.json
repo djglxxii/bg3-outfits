@@ -1,0 +1,209 @@
+{
+ "visual": "HUM_F_CLT_Robe_Ilmater",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Robe_Ilmater#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_A_Mesh",
+    "triangles": 3540,
+    "centroid_cm": [
+     0,
+     149,
+     3
+    ]
+   },
+   "name": "hooded short cape with collar",
+   "type": "cape",
+   "also": [
+    "cowl"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "hooded short cape with collar"
+    },
+    {
+     "type": "cowl",
+     "note": "hood with a dark lining"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (474), Scapulas, Shoulder twists",
+    "edges": "closed shell, thickness share 0.001 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "closed shell",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Closed (boundary 0); single-sided by thickness (0.001) i.e. inside and outside meet at the edges.",
+   "reference_value": 3,
+   "technique": [
+    "3,540 triangles, 62.2 x 27.7 x 29.6 cm",
+    "cloth-flagged mesh, bones Chest_M (474), Scapula_R (121), Shoulder_R_Twist_01 (116), max 3 influences",
+    "off the skin median 17.43 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Robe_Ilmater#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_A_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     -1,
+     131,
+     -15
+    ]
+   },
+   "name": "knotted fabric toggle, top",
+   "type": "knot",
+   "also": [],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knotted fabric toggle, top"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "closed shell, thickness share 0.831 (measured)",
+    "ends": null,
+    "closure": "fastens the robe front",
+    "modelled": "knotted cloth",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "256 tris each; #02-04 three identical knots.",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles, 3.8 x 3.9 x 1.2 cm",
+    "cloth-flagged mesh, bones Chest_M (130), max 3 influences",
+    "off the skin median 22.59 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Robe_Ilmater#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_A_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     -1,
+     124,
+     -14
+    ]
+   },
+   "name": "knotted fabric toggle, middle",
+   "type": "knot",
+   "also": [],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knotted fabric toggle, middle"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M",
+    "edges": "closed shell, thickness share 0.815 (measured)",
+    "ends": null,
+    "closure": "fastens the front",
+    "modelled": "knotted cloth",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same as #02.",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 3.7 x 3.8 x 1.1 cm",
+    "cloth-flagged mesh, bones Spine1_M (116), Spine2_M (12), Chest_M (2), max 4 influences",
+    "off the skin median 15.24 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Robe_Ilmater#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_A_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     -1,
+     115,
+     -13
+    ]
+   },
+   "name": "knotted fabric toggle, low",
+   "type": "knot",
+   "also": [],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knotted fabric toggle, low"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M",
+    "edges": "closed shell, thickness share 0.8 (measured)",
+    "ends": null,
+    "closure": "fastens the front",
+    "modelled": "knotted cloth",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same as #02.",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 3.7 x 5.3 x 1.5 cm",
+    "cloth-flagged mesh, bones Spine1_M (118), Root_M (12), max 4 influences",
+    "off the skin median 15.97 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Robe_Ilmater#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_A_Mesh",
+    "triangles": 5060,
+    "centroid_cm": [
+     0,
+     110,
+     1
+    ]
+   },
+   "name": "sleeveless robe with front slit, belted waist",
+   "type": "dress",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "dress",
+     "note": "sleeveless robe with front slit, belted waist"
+    },
+    {
+     "type": "hem",
+     "note": "split front hem at 0.36 m"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Hip twists, Spine1_M; 864-tri proxy",
+    "edges": "open sheet, thickness share 0.138 (measured)",
+    "ends": null,
+    "closure": "knotted toggles",
+    "modelled": "body",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "5,060 tris.",
+   "reference_value": 2,
+   "technique": [
+    "5,060 triangles, 49.4 x 121.5 x 39.4 cm",
+    "cloth-flagged mesh, bones Chest_M (458), Hip_R_Twist_01 (436), Hip_L_Twist_01 (420), max 4 influences",
+    "off the skin median 20.66 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

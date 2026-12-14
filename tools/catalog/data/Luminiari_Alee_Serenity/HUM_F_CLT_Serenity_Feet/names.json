@@ -1,0 +1,39 @@
+{
+ "visual": "HUM_F_CLT_Serenity_Feet",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Serenity_Feet#01",
+   "match": {
+    "mesh": "Serenity_Feet",
+    "triangles": 824,
+    "centroid_cm": [
+     0,
+     16,
+     3
+    ]
+   },
+   "name": "stocking foot under the shoe, pair: short ankle sleeve with a ragged lower edge",
+   "type": "stocking",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "rigid to Knee_* (measured); worn under the shoe",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": "ragged cut edge hidden by the shoe",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": "none visible",
+    "in_colour_only": "sheer stocking colour; Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": "A hidden-region filler, not a garment piece.",
+   "reference_value": 1,
+   "technique": [
+    "824 triangles for the pair",
+    "the visible ankle fill between stocking and shoe; the rest is cut away"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

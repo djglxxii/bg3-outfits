@@ -1,0 +1,424 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Of_Archery",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -48,
+     131,
+     2
+    ]
+   },
+   "name": "small sleeve tube",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 2.2 x 1.8 x 1.2 cm, off skin median 14.95 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.893, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -41,
+     130,
+     4
+    ]
+   },
+   "name": "cuff with a tooled band",
+   "type": "cuff",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 11.2 x 11.4 x 10.3 cm, off skin median 9.28 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.141, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     0,
+     130,
+     5
+    ]
+   },
+   "name": "pointed folded tab with a pyramid stud",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "332 triangles, 96.9 x 2.2 x 2.5 cm, off skin median 11.79 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.926, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     41,
+     130,
+     4
+    ]
+   },
+   "name": "cuff with a tooled band, second",
+   "type": "cuff",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 11.5 x 11.4 x 10.2 cm, off skin median 8.3 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.188, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     -50,
+     128,
+     5
+    ]
+   },
+   "name": "pointed folded tab with a pyramid stud, second",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 1.2 x 2.0 x 2.1 cm, off skin median 9.58 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.937, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     50,
+     128,
+     5
+    ]
+   },
+   "name": "pointed folded tab with a pyramid stud, third",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 1.1 x 2.1 x 1.9 cm, off skin median 8.67 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.937, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     0,
+     127,
+     4
+    ]
+   },
+   "name": "pointed folded tab with a pyramid stud, pair",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "332 triangles, 103.9 x 2.2 x 2.2 cm, off skin median 7.08 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.963, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 3558,
+    "centroid_cm": [
+     53,
+     126,
+     0
+    ]
+   },
+   "name": "forearm lacing of crossing cords with tab ends",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3558 triangles, 14.7 x 11.2 x 9.5 cm, off skin median 6.37 mm",
+    "bones Elbow_Twist_R, Elbow_R, Wrist_R; max 3 influences",
+    "thickness share 0.972, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     -53,
+     125,
+     3
+    ]
+   },
+   "name": "pointed folded tab with a pyramid stud, fourth",
+   "type": "tab",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 1.7 x 1.9 x 2.0 cm, off skin median 6.34 mm",
+    "bones Elbow_Twist_L; max 2 influences",
+    "thickness share 0.958, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 5408,
+    "centroid_cm": [
+     -53,
+     125,
+     0
+    ]
+   },
+   "name": "archer's bracer with lacing relief",
+   "type": "bracer",
+   "also": [
+    "archery"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lacing and tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5408 triangles, 26.1 x 19.9 x 17.5 cm, off skin median 6.78 mm",
+    "bones Elbow_Twist_L, Elbow_L, Wrist_L; max 4 influences",
+    "thickness share 0.86, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 1936,
+    "centroid_cm": [
+     0,
+     124,
+     -1
+    ]
+   },
+   "name": "tooled plate with ties",
+   "type": "plate",
+   "also": [
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1936 triangles, 120.0 x 8.5 x 10.5 cm, off skin median 8.6 mm",
+    "bones Elbow_Twist_L, Elbow_Twist_R, Wrist_R; max 3 influences",
+    "thickness share 0.899, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Of_Archery#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Of_Archery_Mesh",
+    "triangles": 2068,
+    "centroid_cm": [
+     53,
+     123,
+     -1
+    ]
+   },
+   "name": "plain bracer",
+   "type": "bracer",
+   "also": [
+    "archery"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2068 triangles, 26.0 x 20.2 x 17.3 cm, off skin median 6.65 mm",
+    "bones Wrist_R, Elbow_R, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.678, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

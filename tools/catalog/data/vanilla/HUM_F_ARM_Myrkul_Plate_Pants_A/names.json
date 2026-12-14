@@ -1,0 +1,179 @@
+{
+ "visual": "HUM_F_ARM_Myrkul_Plate_Pants_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Pants_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Pants_A_Mesh",
+    "triangles": 3198,
+    "centroid_cm": [
+     0,
+     69,
+     1
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3198 triangles, 38.6 x 110.6 x 25.5 cm, off skin median 6.06 mm",
+    "bones Knee_L, Knee_R, Spine1_M; max 4 influences",
+    "thickness share 0.142, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Pants_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Pants_A_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     57,
+     3
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "896 triangles, 35.3 x 8.8 x 8.3 cm, off skin median 26.28 mm",
+    "bones Knee_L, Knee_R; max 3 influences",
+    "thickness share 0.312, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Pants_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Pants_A_Mesh",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     57,
+     7
+    ]
+   },
+   "name": "strap round the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "572 triangles, 29.9 x 4.5 x 4.4 cm, off skin median 12.86 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 2 influences",
+    "thickness share 0.869, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Pants_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Pants_A_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     56,
+     2
+    ]
+   },
+   "name": "small thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "896 triangles, 9.0 x 8.8 x 8.3 cm, off skin median 20.45 mm",
+    "bones Knee_L, Knee_R; max 3 influences",
+    "thickness share 0.316, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Pants_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Pants_A_Mesh",
+    "triangles": 1724,
+    "centroid_cm": [
+     0,
+     56,
+     -2
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1724 triangles, 31.9 x 11.1 x 9.7 cm, off skin median 20.65 mm",
+    "bones Knee_L, Knee_R; max 3 influences",
+    "thickness share 0.241, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

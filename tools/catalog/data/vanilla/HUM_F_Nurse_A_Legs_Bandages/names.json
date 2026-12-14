@@ -1,0 +1,881 @@
+{
+ "visual": "HUM_F_Nurse_A_Legs_Bandages",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#01",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     10,
+     44,
+     4
+    ]
+   },
+   "name": "bandage wrap on the leg, 1",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 11.2 x 6.4 x 13.0 cm, off skin median 1.73 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.983, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#02",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     10,
+     40,
+     5
+    ]
+   },
+   "name": "bandage wrap on the leg, 2",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 11.9 x 7.4 x 14.0 cm, off skin median 2.79 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.986, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#03",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     10,
+     39,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 3",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 12.8 x 10.1 x 13.2 cm, off skin median 4.19 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.96, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#04",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     10,
+     38,
+     5
+    ]
+   },
+   "name": "bandage wrap on the leg, 4",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 12.1 x 6.6 x 14.2 cm, off skin median 4.85 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.958, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#05",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     10,
+     34,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 5",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 11.6 x 5.4 x 13.0 cm, off skin median 2.89 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.958, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#06",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     10,
+     29,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 6",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 10.2 x 3.7 x 12.1 cm, off skin median 3.47 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.981, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#07",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     10,
+     28,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 7",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 9.1 x 2.9 x 10.8 cm, off skin median 1.76 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#08",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     -10,
+     26,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 8",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 9.1 x 4.4 x 10.6 cm, off skin median 3.18 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.897, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#09",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     10,
+     25,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 9",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 8.8 x 3.4 x 10.7 cm, off skin median 4.28 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.962, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#10",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     10,
+     24,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 10",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 8.6 x 2.9 x 9.7 cm, off skin median 2.02 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.962, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#11",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     -10,
+     23,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 11",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 8.3 x 3.3 x 10.0 cm, off skin median 4.15 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.893, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#12",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     10,
+     21,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 12",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 7.7 x 2.8 x 9.0 cm, off skin median 2.95 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.85, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#13",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     10,
+     21,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 13",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 7.7 x 5.3 x 9.5 cm, off skin median 4.0 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.983, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#14",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -10,
+     18,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 14",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 7.0 x 2.6 x 8.8 cm, off skin median 2.88 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.95, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#15",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     10,
+     18,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 15",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 7.1 x 2.4 x 9.1 cm, off skin median 3.95 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.958, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#16",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     -10,
+     17,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 16",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 7.0 x 4.4 x 9.1 cm, off skin median 4.63 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#17",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     10,
+     17,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 17",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 6.6 x 4.4 x 8.6 cm, off skin median 2.07 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.972, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#18",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     -2,
+     14,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 18",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 26.3 x 12.6 x 9.7 cm, off skin median 2.86 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.895, closed, 5 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#19",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     9,
+     11,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 19",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 5.3 x 2.0 x 8.6 cm, off skin median -0.82 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#20",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     3,
+     10,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 20",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 26.1 x 13.9 x 9.6 cm, off skin median 3.53 mm",
+    "bones Ankle_R, Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.9, closed, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#21",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 100,
+    "centroid_cm": [
+     10,
+     6,
+     6
+    ]
+   },
+   "name": "bandage wrap on the leg, 21",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles, 6.6 x 4.6 x 9.0 cm, off skin median 2.5 mm",
+    "bones Ankle_R, Knee_R; max 2 influences",
+    "thickness share 0.923, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#22",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     10,
+     5,
+     3
+    ]
+   },
+   "name": "bandage wrap on the leg, 22",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 8.0 x 13.4 x 12.5 cm, off skin median 3.74 mm",
+    "bones Ankle_R, Knee_R; max 2 influences",
+    "thickness share 0.994, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#23",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     10,
+     3,
+     1
+    ]
+   },
+   "name": "bandage wrap on the leg, 23",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 7.5 x 10.1 x 8.7 cm, off skin median 2.77 mm",
+    "bones Ankle_R; max 3 influences",
+    "thickness share 0.993, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#24",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     10,
+     3,
+     -2
+    ]
+   },
+   "name": "bandage wrap on the leg, 24",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 9.0 x 8.8 x 7.3 cm, off skin median 7.65 mm",
+    "bones Ankle_R; max 3 influences",
+    "thickness share 0.957, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Nurse_A_Legs_Bandages#25",
+   "match": {
+    "mesh": "HUM_F_Nurse_A_Legs_Bandages_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     10,
+     2,
+     -5
+    ]
+   },
+   "name": "bandage wrap on the leg, 25",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 9.5 x 6.5 x 8.2 cm, off skin median 3.25 mm",
+    "bones Ankle_R, Toes_R; max 2 influences",
+    "thickness share 0.985, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

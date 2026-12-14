@@ -1,0 +1,821 @@
+{
+ "visual": "HUM_F_ARM_BreastPlate_A_0_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Body_Mesh",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "quilted stand collar",
+   "type": "collar",
+   "also": [
+    "stand collar",
+    "gorget"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 13.9 x 10.1 x 12.2 cm, off skin median 25.65 mm",
+    "bones Neck_M, Chest_M; max 3 influences",
+    "thickness share 0.194, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Body_Mesh",
+    "triangles": 2935,
+    "centroid_cm": [
+     0,
+     141,
+     -1
+    ]
+   },
+   "name": "shaped breastplate with dagged hem",
+   "type": "breastplate",
+   "also": [
+    "cuirass",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2935 triangles, 31.9 x 55.7 x 32.2 cm, off skin median 18.12 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.152, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     137,
+     -5
+    ]
+   },
+   "name": "rectangular strap ring, pair",
+   "type": "ring",
+   "also": [
+    "D-ring",
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 29.3 x 2.0 x 1.4 cm, off skin median 24.48 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     15,
+     136,
+     -1
+    ]
+   },
+   "name": "strap with a pointed end, her right",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 1.0 x 2.0 x 7.4 cm, off skin median 22.02 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.844, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     -15,
+     136,
+     1
+    ]
+   },
+   "name": "strap ending in a rectangular ring at the back, her left",
+   "type": "strap",
+   "also": [
+    "ring",
+    "D-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 1.2 x 2.9 x 7.9 cm, off skin median 18.99 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.911, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     134,
+     -1
+    ]
+   },
+   "name": "braided-pattern strap, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "braid pattern",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 30.9 x 3.6 x 13.3 cm, off skin median 26.06 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.875, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 1609,
+    "centroid_cm": [
+     32,
+     134,
+     3
+    ]
+   },
+   "name": "long quilted sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "arm",
+    "gambeson"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1609 triangles, 53.5 x 37.9 x 22.8 cm, off skin median 9.69 mm",
+    "bones Elbow_R, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.257, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 1419,
+    "centroid_cm": [
+     -35,
+     134,
+     3
+    ]
+   },
+   "name": "long quilted sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "arm",
+    "gambeson"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1419 triangles, 53.5 x 38.2 x 23.4 cm, off skin median 8.33 mm",
+    "bones Elbow_L, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.162, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     0,
+     134,
+     5
+    ]
+   },
+   "name": "padded band round the upper arm, pair",
+   "type": "band",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 75.2 x 9.4 x 9.4 cm, off skin median 10.19 mm",
+    "bones Shoulder_R, Shoulder_L; max 4 influences",
+    "thickness share 0.486, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 788,
+    "centroid_cm": [
+     0,
+     134,
+     7
+    ]
+   },
+   "name": "padded shoulder cap, pair",
+   "type": "pauldron",
+   "also": [
+    "shoulder cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "788 triangles, 79.5 x 12.3 x 7.3 cm, off skin median 17.47 mm",
+    "bones Shoulder_R, Shoulder_L; max 1 influences; rigid",
+    "thickness share 0.171, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 704,
+    "centroid_cm": [
+     0,
+     134,
+     10
+    ]
+   },
+   "name": "lamed shoulder guard, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lames",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "704 triangles, 79.7 x 11.9 x 5.5 cm, off skin median 25.55 mm",
+    "bones Shoulder_R, Shoulder_L; max 1 influences; rigid",
+    "thickness share 0.478, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 696,
+    "centroid_cm": [
+     0,
+     133,
+     -3
+    ]
+   },
+   "name": "small side pads, three, pair",
+   "type": "pad",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "696 triangles, 30.7 x 7.9 x 18.1 cm, off skin median 25.54 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.206, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 776,
+    "centroid_cm": [
+     0,
+     133,
+     0
+    ]
+   },
+   "name": "strap ending in a rectangular ring, side, pair",
+   "type": "strap",
+   "also": [
+    "ring",
+    "D-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "776 triangles, 29.3 x 6.1 x 7.0 cm, off skin median 16.45 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.964, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 1188,
+    "centroid_cm": [
+     0,
+     130,
+     -2
+    ]
+   },
+   "name": "strap ending in a rectangular ring, side, second pair",
+   "type": "strap",
+   "also": [
+    "ring",
+    "D-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1188 triangles, 27.5 x 7.2 x 7.4 cm, off skin median 16.74 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.98, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     129,
+     -2
+    ]
+   },
+   "name": "braided-pattern strap, second, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "braid pattern",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 28.0 x 3.1 x 12.5 cm, off skin median 20.92 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.917, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     129,
+     5
+    ]
+   },
+   "name": "strap plate with a stud at the back, pair",
+   "type": "plate",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 25.2 x 2.6 x 2.8 cm, off skin median 20.5 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.05, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 1840,
+    "centroid_cm": [
+     0,
+     126,
+     -2
+    ]
+   },
+   "name": "criss-cross side straps, five, pair",
+   "type": "lacing",
+   "also": [
+    "criss-cross",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1840 triangles, 29.6 x 16.7 x 8.4 cm, off skin median 17.35 mm",
+    "bones Spine2_M, Chest_M, Spine1_M; max 4 influences",
+    "thickness share 0.915, closed, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 1512,
+    "centroid_cm": [
+     0,
+     125,
+     -3
+    ]
+   },
+   "name": "strap ending in a rectangular ring with loose ring, side, pair",
+   "type": "strap",
+   "also": [
+    "ring",
+    "D-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1512 triangles, 25.2 x 6.4 x 8.0 cm, off skin median 17.56 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.971, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Body_Mesh",
+    "triangles": 326,
+    "centroid_cm": [
+     0,
+     123,
+     -13
+    ]
+   },
+   "name": "pointed stomacher plate",
+   "type": "plate",
+   "also": [
+    "stomacher",
+    "plackart"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "326 triangles, 24.1 x 19.6 x 7.7 cm, off skin median 23.69 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.727, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     0,
+     119,
+     0
+    ]
+   },
+   "name": "strap ending in a rectangular ring at the waist, pair",
+   "type": "strap",
+   "also": [
+    "ring",
+    "D-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "744 triangles, 27.6 x 2.4 x 7.5 cm, off skin median 20.49 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.941, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Sleeves_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     119,
+     -5
+    ]
+   },
+   "name": "rectangular strap ring, waist, pair",
+   "type": "ring",
+   "also": [
+    "D-ring",
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 27.5 x 2.0 x 1.4 cm, off skin median 12.92 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Body_Mesh",
+    "triangles": 1046,
+    "centroid_cm": [
+     0,
+     108,
+     -2
+    ]
+   },
+   "name": "split quilted hip skirt",
+   "type": "skirt",
+   "also": [
+    "faulds",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1046 triangles, 38.7 x 44.6 x 29.6 cm, off skin median 13.85 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.051, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BreastPlate_A_0_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_0_Body_Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     0,
+     94,
+     -12
+    ]
+   },
+   "name": "pointed thigh point, pair",
+   "type": "tasset",
+   "also": [
+    "point"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "332 triangles, 19.7 x 6.6 x 1.4 cm, off skin median 38.79 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.765, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

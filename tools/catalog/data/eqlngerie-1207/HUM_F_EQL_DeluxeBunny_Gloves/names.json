@@ -1,0 +1,49 @@
+{
+ "visual": "HUM_F_EQL_DeluxeBunny_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Gloves#01",
+   "match": {
+    "mesh": "Gloves.Bunny",
+    "triangles": 2736,
+    "centroid_cm": [
+     0,
+     114,
+     -4
+    ]
+   },
+   "name": "short wrist glove with three raised points on the back and a rolled wrist edge, pair",
+   "type": "glove",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "glove",
+     "note": "skin-tight short glove"
+    },
+    {
+     "type": "seam",
+     "note": "three raised backstitch lines, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hand and finger bones, max 4 influences (measured)",
+    "edges": "closed shell 2 mm off the skin (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "points, rolled wrist",
+    "in_normal_map": null,
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,736 triangles for the pair (measured)",
+    "hand region 95 hidden (facts)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

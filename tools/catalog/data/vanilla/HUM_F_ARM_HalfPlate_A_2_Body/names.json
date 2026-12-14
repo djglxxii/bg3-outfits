@@ -1,0 +1,883 @@
+{
+ "visual": "HUM_F_ARM_HalfPlate_A_2_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 490,
+    "centroid_cm": [
+     0,
+     156,
+     1
+    ]
+   },
+   "name": "stand collar with laced front",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "490 triangles, 17.3 x 12.7 x 17.4 cm, off skin median 20.64 mm",
+    "bones Neck_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.03, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     154,
+     2
+    ]
+   },
+   "name": "rosette boss on the shoulder, pair",
+   "type": "boss",
+   "also": [
+    "rosette",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petals",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 24.0 x 1.1 x 2.5 cm, off skin median 8.97 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.624, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     0,
+     153,
+     7
+    ]
+   },
+   "name": "buckled strap with tooled pointed end on the shoulder, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 24.8 x 2.5 x 4.2 cm, off skin median 12.6 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.863, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     0,
+     152,
+     -4
+    ]
+   },
+   "name": "buckled strap with tooled pointed end, second on the shoulder, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 23.0 x 3.2 x 5.0 cm, off skin median 27.26 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.824, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 644,
+    "centroid_cm": [
+     0,
+     150,
+     -6
+    ]
+   },
+   "name": "cord lacing across the collar front with pointed aglets",
+   "type": "lacing",
+   "also": [
+    "criss-cross",
+    "aglet",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "644 triangles, 7.3 x 3.5 x 2.9 cm, off skin median 15.49 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.997, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -3,
+     150,
+     -8
+    ]
+   },
+   "name": "pointed aglet, her left",
+   "type": "aglet",
+   "also": [
+    "cord end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 0.6 x 1.7 x 2.0 cm, off skin median 22.5 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.5, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     139,
+     9
+    ]
+   },
+   "name": "buckled strap with tooled pointed end on the upper arm, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 42.6 x 3.3 x 2.0 cm, off skin median 11.43 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.988, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 7804,
+    "centroid_cm": [
+     0,
+     138,
+     0
+    ]
+   },
+   "name": "long-sleeved padded jacket",
+   "type": "jacket",
+   "also": [
+    "gambeson",
+    "arming doublet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and arms",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "padding",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "7804 triangles, 121.8 x 39.1 x 30.9 cm, off skin median 12.12 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences",
+    "thickness share 0.106, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 904,
+    "centroid_cm": [
+     0,
+     137,
+     5
+    ]
+   },
+   "name": "hooked crescent plate on the forearm, pair",
+   "type": "vambrace",
+   "also": [
+    "crescent",
+    "hook"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "904 triangles, 78.9 x 4.0 x 9.3 cm, off skin median 14.48 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.888, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     135,
+     9
+    ]
+   },
+   "name": "buckled strap with tooled pointed end, second on the upper arm, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 56.3 x 3.2 x 2.1 cm, off skin median 10.23 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.988, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 1072,
+    "centroid_cm": [
+     0,
+     133,
+     9
+    ]
+   },
+   "name": "tooled elbow cop, pair",
+   "type": "couter",
+   "also": [
+    "cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1072 triangles, 80.4 x 12.1 x 8.0 cm, off skin median 20.17 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.337, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 904,
+    "centroid_cm": [
+     0,
+     129,
+     5
+    ]
+   },
+   "name": "hooked crescent plate on the forearm, second, pair",
+   "type": "vambrace",
+   "also": [
+    "crescent",
+    "hook"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "904 triangles, 67.4 x 2.6 x 7.7 cm, off skin median 24.55 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.897, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     129,
+     -1
+    ]
+   },
+   "name": "narrow strap at the chest, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 25.2 x 1.9 x 8.7 cm, off skin median 11.84 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.679, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     128,
+     -1
+    ]
+   },
+   "name": "buckled strap with tooled pointed end at the chest, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 25.5 x 1.5 x 2.9 cm, off skin median 12.48 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 0.988, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 78,
+    "centroid_cm": [
+     -3,
+     127,
+     6
+    ]
+   },
+   "name": "curved crescent piece at the back, her left",
+   "type": "trim",
+   "also": [
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "78 triangles, 21.3 x 5.7 x 12.6 cm, off skin median 19.79 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.321, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     1,
+     123,
+     -14
+    ]
+   },
+   "name": "buckled strap with tooled pointed end at the chest centre",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 4.1 x 2.0 x 0.6 cm, off skin median 13.75 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.988, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 873,
+    "centroid_cm": [
+     0,
+     123,
+     -3
+    ]
+   },
+   "name": "wrapped sash with studded belt",
+   "type": "sash",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "873 triangles, 26.5 x 13.4 x 24.3 cm, off skin median 12.8 mm",
+    "bones Spine2_M, Spine1_M, Chest_M; max 4 influences",
+    "thickness share 0.369, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 129,
+    "centroid_cm": [
+     12,
+     122,
+     1
+    ]
+   },
+   "name": "small flap at the back, her right",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "129 triangles, 11.7 x 9.2 x 13.8 cm, off skin median 29.48 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.217, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 1212,
+    "centroid_cm": [
+     -1,
+     116,
+     -1
+    ]
+   },
+   "name": "wrapped sash at the waist, second layer",
+   "type": "sash",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1212 triangles, 35.9 x 23.0 x 27.7 cm, off skin median 16.99 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.494, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -6,
+     114,
+     -13
+    ]
+   },
+   "name": "rosette boss at the waist, her left",
+   "type": "boss",
+   "also": [
+    "rosette",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "petals",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.8 x 2.6 x 1.3 cm, off skin median 23.58 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.518, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     1,
+     114,
+     -14
+    ]
+   },
+   "name": "buckled strap with tooled pointed end at the waist",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 7.1 x 3.2 x 1.0 cm, off skin median 21.54 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.988, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 106,
+    "centroid_cm": [
+     -7,
+     112,
+     -13
+    ]
+   },
+   "name": "pointed aglets on cords, her left",
+   "type": "aglet",
+   "also": [
+    "cord end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "106 triangles, 2.3 x 5.5 x 1.4 cm, off skin median 24.28 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.448, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 106,
+    "centroid_cm": [
+     -6,
+     111,
+     -13
+    ]
+   },
+   "name": "pointed aglets on cords, second, her left",
+   "type": "aglet",
+   "also": [
+    "cord end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "106 triangles, 1.0 x 6.7 x 1.6 cm, off skin median 25.96 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.466, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Mesh",
+    "triangles": 265,
+    "centroid_cm": [
+     2,
+     109,
+     -4
+    ]
+   },
+   "name": "pointed hip flap, her right",
+   "type": "flap",
+   "also": [
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "265 triangles, 38.2 x 15.0 x 26.1 cm, off skin median 15.38 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.639, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_2_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_2_Body_Skirt_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     0,
+     95,
+     0
+    ]
+   },
+   "name": "quilted split skirt, four panels",
+   "type": "skirt",
+   "also": [
+    "faulds",
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "608 triangles, 49.9 x 45.4 x 33.2 cm, off skin median 27.48 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.792, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

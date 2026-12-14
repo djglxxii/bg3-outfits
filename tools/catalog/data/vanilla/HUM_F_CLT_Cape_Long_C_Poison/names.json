@@ -1,0 +1,148 @@
+{
+ "visual": "HUM_F_CLT_Cape_Long_C_Poison",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_Poison#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_Poison_Mesh",
+    "triangles": 446,
+    "centroid_cm": [
+     -10,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the cape",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "446 triangles, 3.0 x 1.5 x 5.1 cm, off skin median 13.25 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.918, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_Poison#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_Poison_Mesh",
+    "triangles": 446,
+    "centroid_cm": [
+     10,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the cape, second",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "446 triangles, 2.9 x 1.5 x 5.0 cm, off skin median 10.78 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 0.922, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_Poison#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_Poison_Mesh",
+    "triangles": 1436,
+    "centroid_cm": [
+     0,
+     144,
+     12
+    ]
+   },
+   "name": "shoulder mantle",
+   "type": "mantle",
+   "also": [
+    "capelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1436 triangles, 29.0 x 32.6 x 15.7 cm, off skin median 32.61 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.114, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_Poison#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_Poison_Mesh",
+    "triangles": 2216,
+    "centroid_cm": [
+     4,
+     125,
+     15
+    ]
+   },
+   "name": "cape, one-sided",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2216 triangles, 36.4 x 85.6 x 20.8 cm, off skin median 88.95 mm",
+    "bones Chest_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.17, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

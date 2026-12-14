@@ -1,0 +1,497 @@
+{
+ "visual": "HUM_F_ARM_Breastplate_A_1_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     85,
+     11
+    ]
+   },
+   "name": "strap round the thigh, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 25.8 x 4.2 x 1.6 cm, off skin median 20.06 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.446, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     85,
+     -10
+    ]
+   },
+   "name": "strap round the thigh, second, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 26.9 x 4.2 x 2.3 cm, off skin median 18.87 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.677, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     72,
+     -1
+    ]
+   },
+   "name": "band round the thigh, pair",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 38.9 x 10.0 x 9.9 cm, off skin median 15.09 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.782, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     70,
+     9
+    ]
+   },
+   "name": "strap round the thigh, third, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 25.6 x 4.2 x 2.6 cm, off skin median 13.36 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.477, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     70,
+     -8
+    ]
+   },
+   "name": "strap round the thigh, fourth, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 24.9 x 3.9 x 1.9 cm, off skin median 18.87 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.469, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 2766,
+    "centroid_cm": [
+     0,
+     58,
+     2
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2766 triangles, 39.5 x 119.9 x 26.2 cm, off skin median 6.8 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.046, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 592,
+    "centroid_cm": [
+     0,
+     56,
+     -3
+    ]
+   },
+   "name": "knee plate, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "592 triangles, 31.9 x 18.3 x 14.0 cm, off skin median 25.37 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.247, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     55,
+     2
+    ]
+   },
+   "name": "under-plate at the knee, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 29.8 x 12.4 x 14.9 cm, off skin median 11.07 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 2 influences",
+    "thickness share 0.366, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     11,
+     39,
+     -1
+    ]
+   },
+   "name": "small fitting at the knee, first",
+   "type": "fitting",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 3.6 x 3.0 x 2.1 cm, off skin median 5.64 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.892, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     -11,
+     39,
+     0
+    ]
+   },
+   "name": "small fitting at the knee, second",
+   "type": "fitting",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 3.4 x 2.9 x 2.1 cm, off skin median 1.86 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.846, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     -11,
+     39,
+     12
+    ]
+   },
+   "name": "small fitting at the knee, third",
+   "type": "fitting",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 3.7 x 2.4 x 2.6 cm, off skin median 3.92 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.723, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     11,
+     39,
+     13
+    ]
+   },
+   "name": "small fitting at the knee, fourth",
+   "type": "fitting",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 3.6 x 2.4 x 2.6 cm, off skin median 9.34 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.769, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     16,
+     1
+    ]
+   },
+   "name": "strap round the shin, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 24.8 x 3.2 x 3.3 cm, off skin median 10.33 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.877, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Breastplate_A_1_Pants#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Breastplate_A_Pants_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     15,
+     10
+    ]
+   },
+   "name": "strap round the shin, second, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 24.5 x 3.1 x 2.4 cm, off skin median 6.32 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.792, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

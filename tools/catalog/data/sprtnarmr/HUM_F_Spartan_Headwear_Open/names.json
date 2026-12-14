@@ -1,0 +1,109 @@
+{
+ "visual": "HUM_F_Spartan_Headwear_Open",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Spartan_Headwear_Open#01",
+   "match": {
+    "mesh": "Headwear.ArmorHelmet.Open",
+    "triangles": 2072,
+    "centroid_cm": [
+     0,
+     180,
+     6
+    ]
+   },
+   "name": "crest ridge on the helmet",
+   "type": "crest",
+   "also": [
+    "helmet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2072 triangles, 2.6 x 27.0 x 26.8 cm, off skin median 262.29 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.243, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Open#02",
+   "match": {
+    "mesh": "Headwear.ArmorHelmet.Open",
+    "triangles": 2578,
+    "centroid_cm": [
+     0,
+     172,
+     -2
+    ]
+   },
+   "name": "Corinthian helmet shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2578 triangles, 17.3 x 27.5 x 25.1 cm, off skin median 179.43 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.61, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Open#03",
+   "match": {
+    "mesh": "Headwear.ArmorHelmet.Open",
+    "triangles": 488,
+    "centroid_cm": [
+     0,
+     172,
+     -7
+    ]
+   },
+   "name": "cheek guards",
+   "type": "plate",
+   "also": [
+    "helmet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "488 triangles, 15.9 x 17.0 x 10.8 cm, off skin median 192.37 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.845, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

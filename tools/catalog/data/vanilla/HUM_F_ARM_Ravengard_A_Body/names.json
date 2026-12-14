@@ -1,0 +1,831 @@
+{
+ "visual": "HUM_F_ARM_Ravengard_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     0,
+     155,
+     11
+    ]
+   },
+   "name": "collar clasp",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 12.4 x 3.0 x 3.5 cm, off skin median 34.72 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.804, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "572 triangles, 20.3 x 15.1 x 20.1 cm, off skin median 6.84 mm",
+    "bones Chest_M, Neck_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.618, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 270,
+    "centroid_cm": [
+     0,
+     154,
+     11
+    ]
+   },
+   "name": "small fitting at the neck",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 9.1 x 3.8 x 2.3 cm, off skin median 25.86 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.981, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 1060,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "gorget plate, pair",
+   "type": "gorget",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1060 triangles, 19.4 x 11.3 x 18.6 cm, off skin median 15.25 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.743, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     151,
+     -7
+    ]
+   },
+   "name": "gorget front",
+   "type": "gorget",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "720 triangles, 16.5 x 6.3 x 6.7 cm, off skin median 26.65 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.816, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 279,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "small chest piece",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "279 triangles, 13.0 x 3.3 x 4.4 cm, off skin median 13.18 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.78, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 996,
+    "centroid_cm": [
+     -21,
+     147,
+     4
+    ]
+   },
+   "name": "large pauldron, her right",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "996 triangles, 15.6 x 24.2 x 22.6 cm, off skin median 39.22 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.696, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     21,
+     146,
+     4
+    ]
+   },
+   "name": "pauldron plate, her right",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 15.0 x 16.0 x 18.2 cm, off skin median 26.53 mm",
+    "bones Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.924, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     -28,
+     142,
+     4
+    ]
+   },
+   "name": "pauldron plate, lower, her right",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 14.4 x 11.3 x 16.3 cm, off skin median 28.18 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.852, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 1628,
+    "centroid_cm": [
+     0,
+     132,
+     6
+    ]
+   },
+   "name": "sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1628 triangles, 84.3 x 13.9 x 13.3 cm, off skin median 19.63 mm",
+    "bones Shoulder_R, Shoulder_L; max 4 influences; cloth-simulated",
+    "thickness share 0.907, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 5529,
+    "centroid_cm": [
+     2,
+     127,
+     0
+    ]
+   },
+   "name": "body with sleeves",
+   "type": "jerkin",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5529 triangles, 119.9 x 74.1 x 32.4 cm, off skin median 14.86 mm",
+    "bones Root_M, Chest_M, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.164, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     8,
+     110,
+     -11
+    ]
+   },
+   "name": "small fitting at the hip, 1",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 3.4 x 4.5 x 3.0 cm, off skin median 22.11 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.942, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     -6,
+     108,
+     -13
+    ]
+   },
+   "name": "small fitting at the hip, 2",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 4.7 x 5.8 x 1.2 cm, off skin median 33.9 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.934, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     15,
+     106,
+     -9
+    ]
+   },
+   "name": "small fitting at the hip, 3",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 6.5 x 7.8 x 5.9 cm, off skin median 22.83 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.78, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     -11,
+     104,
+     -12
+    ]
+   },
+   "name": "small fitting at the hip, 4",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 7.6 x 7.7 x 3.8 cm, off skin median 32.67 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.812, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     3,
+     103,
+     -14
+    ]
+   },
+   "name": "small fitting at the hip, 5",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 8.0 x 8.4 x 1.4 cm, off skin median 48.67 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.768, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 1440,
+    "centroid_cm": [
+     1,
+     87,
+     11
+    ]
+   },
+   "name": "front hanging panel",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1440 triangles, 46.6 x 43.8 x 21.4 cm, off skin median 52.43 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 1520,
+    "centroid_cm": [
+     1,
+     86,
+     10
+    ]
+   },
+   "name": "back hanging panel",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1520 triangles, 46.7 x 46.8 x 20.7 cm, off skin median 46.02 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     82,
+     -11
+    ]
+   },
+   "name": "front panel, inner",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "688 triangles, 31.7 x 40.1 x 5.3 cm, off skin median 48.8 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02, Hip_R; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     0,
+     80,
+     -13
+    ]
+   },
+   "name": "back panel, inner",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "608 triangles, 32.5 x 50.9 x 8.5 cm, off skin median 72.91 mm",
+    "bones Hip_L, Hip_L_Twist_02, Hip_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Pants",
+    "triangles": 4512,
+    "centroid_cm": [
+     0,
+     61,
+     1
+    ]
+   },
+   "name": "trousers",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4512 triangles, 40.4 x 104.8 x 26.4 cm, off skin median 12.29 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.065, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Pants",
+    "triangles": 992,
+    "centroid_cm": [
+     0,
+     57,
+     -3
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "cuisse",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "992 triangles, 39.0 x 21.5 x 18.1 cm, off skin median 34.46 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.328, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Pants",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     49,
+     -3
+    ]
+   },
+   "name": "knee strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 32.2 x 8.3 x 7.9 cm, off skin median 32.45 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.44, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Pants",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     48,
+     -2
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "752 triangles, 33.1 x 10.8 x 9.7 cm, off skin median 21.61 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.239, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ravengard_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Ravengard_A_Body_Pants",
+    "triangles": 174,
+    "centroid_cm": [
+     0,
+     10,
+     5
+    ]
+   },
+   "name": "small fitting on the shin, pair",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "174 triangles, 26.5 x 2.7 x 10.1 cm, off skin median 5.52 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.932, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

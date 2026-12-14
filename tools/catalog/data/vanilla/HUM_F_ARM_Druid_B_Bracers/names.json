@@ -1,0 +1,171 @@
+{
+ "visual": "HUM_F_ARM_Druid_B_Bracers",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Druid_B_Bracers#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Bracers_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     128,
+     3
+    ]
+   },
+   "name": "band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "368 triangles, 94.6 x 12.4 x 10.6 cm, off skin median 15.95 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.853, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Bracers#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Bracers_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "band, pair, second",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 103.6 x 9.6 x 9.4 cm, off skin median 13.71 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.875, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Bracers#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Bracers_Mesh",
+    "triangles": 3140,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3140 triangles, 134.9 x 27.2 x 23.3 cm, off skin median 12.18 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 4 influences",
+    "thickness share 0.215, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Bracers#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Bracers_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 110.1 x 6.1 x 8.7 cm, off skin median 11.15 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.971, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Bracers#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Bracers_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "strap, pair, second",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 117.0 x 5.9 x 7.6 cm, off skin median 10.96 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.946, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

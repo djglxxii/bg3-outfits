@@ -1,0 +1,1 @@
+Same as Underwear_Bikini_Queen (copies Underwear_Bikini_Base, 13 entries). The bridge strips are #08 and the back band is #07. The bottoms are weighted more to the hip twists (Hip twists 497 against 223) and also use Hip_*_Twist_02.

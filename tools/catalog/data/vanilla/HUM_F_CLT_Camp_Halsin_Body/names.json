@@ -1,0 +1,309 @@
+{
+ "visual": "HUM_F_CLT_Camp_Halsin_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "lacing rung 1 across the front slit",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "straight twisted cord with both ends bent back 90 degrees into the vest, like a staple"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only (max 2 influences)",
+    "edges": "open tube; its 12 boundary edges are the two open ends",
+    "ends": "both ends turn sharply into the slit edge and stop just under it; no eyelet is modelled",
+    "closure": "decorative",
+    "modelled": "straight rung with bent ends",
+    "in_normal_map": "cord twist",
+    "in_colour_only": null
+   },
+   "notes": "Four separate rungs (#01-#04), 4.9 cm down to 2.6 cm as the slit narrows; each is a staple, not one continuous lace.",
+   "reference_value": 2,
+   "technique": [
+    "120 tris, 4.9 cm long, z 1.47 m",
+    "a lace drawn as separate staples is cheap and never shows a loose end"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     145,
+     -9
+    ]
+   },
+   "name": "lacing cord rung 2 across the front",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "round twisted cord with bent ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only",
+    "edges": "open tube, thickness 0.9, 12 boundary edges",
+    "ends": "both ends bend down into the vest edges",
+    "closure": "decorative",
+    "modelled": "round cord with bent ends",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "One of four rungs; repeated identical meshes.",
+   "reference_value": 1,
+   "technique": [
+    "120 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     144,
+     -11
+    ]
+   },
+   "name": "lacing cord rung 3 across the front",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "round twisted cord with bent ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only",
+    "edges": "open tube, thickness 0.9, 12 boundary edges",
+    "ends": "both ends bend down into the vest edges",
+    "closure": "decorative",
+    "modelled": "round cord with bent ends",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "One of four rungs; repeated identical meshes.",
+   "reference_value": 1,
+   "technique": [
+    "120 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     142,
+     -12
+    ]
+   },
+   "name": "lacing cord rung 4 across the front",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "round twisted cord with bent ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only",
+    "edges": "open tube, thickness 0.9, 12 boundary edges",
+    "ends": "both ends bend down into the vest edges",
+    "closure": "decorative",
+    "modelled": "round cord with bent ends",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "One of four rungs; repeated identical meshes.",
+   "reference_value": 1,
+   "technique": [
+    "120 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     0,
+     142,
+     5
+    ]
+   },
+   "name": "leather armband with tooled pattern, pair",
+   "type": "armband",
+   "also": [],
+   "features": [
+    {
+     "type": "armband",
+     "note": "overlapping band, tooled relief in the map"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_*_Twist_01",
+    "edges": "closed band, thickness 0.73",
+    "ends": null,
+    "closure": "overlap",
+    "modelled": "band",
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "664 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 1566,
+    "centroid_cm": [
+     0,
+     139,
+     -2
+    ]
+   },
+   "name": "sleeveless vest, outer shell all round with tooled yoke",
+   "type": "waistcoat",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "Celtic interlace yoke round the neck and chevron channels meeting at the centre, all in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine1/2_M, Scapula_L/_R",
+    "edges": "open shell, thickness share 0.74 from the inner shell #08 under it",
+    "ends": null,
+    "closure": "short slit at the front neck, laced with rungs #01-#04",
+    "modelled": "body shape only",
+    "in_normal_map": "interlace yoke, chevron channels, side seams",
+    "in_colour_only": "pale leather, olive at the sides"
+   },
+   "notes": "Front and back in one shell (facing share 0.33 front, 0.25 back, 0.42 side). A second full shell #08 lies under it.",
+   "reference_value": 2,
+   "technique": [
+    "1,566 tris, 31 x 45 x 28 cm, z 1.12-1.57 m, 6 mm off the skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     136,
+     -15
+    ]
+   },
+   "name": "tree-of-life disc pendant on the chest",
+   "type": "medallion",
+   "also": [],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "flat disc with relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "closed disc",
+    "ends": null,
+    "closure": null,
+    "modelled": "disc",
+    "in_normal_map": "tree relief",
+    "in_colour_only": null
+   },
+   "notes": "56 triangles: shape is a polygon, all detail normal map.",
+   "reference_value": 2,
+   "technique": [
+    "56 tris, 17 mm off"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Halsin_Body#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Halsin_Body_Mesh",
+    "triangles": 1766,
+    "centroid_cm": [
+     0,
+     135,
+     -7
+    ]
+   },
+   "name": "sleeveless vest, inner shell (lining) all round",
+   "type": "waistcoat",
+   "also": [
+    "lining",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "second full shell under #06, same outline and same tooled texture; seen only at the neck slit and edges"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine1/2_M, Scapula_L/_R",
+    "edges": "open shell, thickness share 0.96",
+    "ends": null,
+    "closure": "short slit at the front neck, laced with rungs #01-#04",
+    "modelled": "body shape",
+    "in_normal_map": "the same interlace and chevrons as the outside",
+    "in_colour_only": null
+   },
+   "notes": "In its part picture nothing on the body lights up except a sliver at the neck: it lies inside #06. The first pass named it the front; both shells span front and back (bounding boxes within 1.5 cm).",
+   "reference_value": 2,
+   "technique": [
+    "1,766 tris, 30 x 43 x 28 cm, z 1.12-1.55 m",
+    "doubled shell: 3,332 tris for the two shells of one vest"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

@@ -1,0 +1,841 @@
+{
+ "visual": "HUM_F_ARM_Hide_A_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     41,
+     135,
+     5
+    ]
+   },
+   "name": "fur card cluster or strap, 1",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 3.6 x 6.2 x 8.1 cm, off skin median 12.11 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.356, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     6,
+     134,
+     2
+    ]
+   },
+   "name": "fur card cluster or strap, 2",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 84.7 x 8.6 x 10.1 cm, off skin median 12.42 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.566, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     133,
+     4
+    ]
+   },
+   "name": "fur card cluster or strap, 3",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 93.7 x 3.3 x 5.8 cm, off skin median 20.09 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.891, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     132,
+     2
+    ]
+   },
+   "name": "fur card cluster or strap, 4",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 93.8 x 4.8 x 8.6 cm, off skin median 19.96 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.899, open sheet, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     131,
+     0
+    ]
+   },
+   "name": "hide cuff, pair",
+   "type": "cuff",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 115.8 x 11.6 x 6.2 cm, off skin median 22.87 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.15, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     43,
+     131,
+     -1
+    ]
+   },
+   "name": "fur card cluster or strap, 6",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 0.6 x 2.8 x 2.1 cm, off skin median 17.51 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.875, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     -42,
+     131,
+     -1
+    ]
+   },
+   "name": "fur card cluster or strap, 7",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 0.5 x 2.9 x 1.9 cm, off skin median 17.58 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.875, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     130,
+     5
+    ]
+   },
+   "name": "hide cuff, second",
+   "type": "cuff",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 115.4 x 11.9 x 6.8 cm, off skin median 19.39 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.181, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -41,
+     130,
+     9
+    ]
+   },
+   "name": "fur card cluster or strap, 9",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 4.6 x 5.5 x 3.8 cm, off skin median 10.86 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.471, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     129,
+     -2
+    ]
+   },
+   "name": "hide cuff, third",
+   "type": "cuff",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 110.9 x 11.8 x 4.8 cm, off skin median 18.88 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.197, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 84,
+    "centroid_cm": [
+     13,
+     129,
+     9
+    ]
+   },
+   "name": "fur card cluster or strap, 11",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "84 triangles, 85.0 x 6.2 x 4.3 cm, off skin median 9.53 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.691, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 100,
+    "centroid_cm": [
+     17,
+     129,
+     8
+    ]
+   },
+   "name": "fur card cluster or strap, 12",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles, 84.7 x 7.8 x 7.9 cm, off skin median 7.24 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.396, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     -10,
+     128,
+     4
+    ]
+   },
+   "name": "fur card cluster or strap, 13",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 103.7 x 14.3 x 12.4 cm, off skin median 6.66 mm",
+    "bones Elbow_L, Elbow_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.388, open sheet, 5 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     -39,
+     127,
+     8
+    ]
+   },
+   "name": "fur card cluster or strap, 14",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 4.9 x 3.1 x 3.8 cm, off skin median 8.78 mm",
+    "bones Elbow_L; max 3 influences",
+    "thickness share 0.648, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     -46,
+     127,
+     1
+    ]
+   },
+   "name": "fur card cluster or strap, 15",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 24.2 x 21.2 x 17.2 cm, off skin median 11.93 mm",
+    "bones Elbow_L, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.538, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     127,
+     0
+    ]
+   },
+   "name": "fur card cluster or strap, 16",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 106.9 x 6.9 x 8.7 cm, off skin median 14.49 mm",
+    "bones Elbow_Twist_R, Elbow_L, Elbow_R; max 3 influences",
+    "thickness share 0.869, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     127,
+     0
+    ]
+   },
+   "name": "fur card cluster or strap, 17",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 105.7 x 7.8 x 9.2 cm, off skin median 14.56 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 2 influences",
+    "thickness share 0.87, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     126,
+     2
+    ]
+   },
+   "name": "bracer, hide",
+   "type": "bracer",
+   "also": [
+    "forearm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 113.1 x 16.6 x 13.9 cm, off skin median 10.03 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.269, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     47,
+     125,
+     4
+    ]
+   },
+   "name": "fur card cluster or strap, 19",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 27.7 x 17.3 x 11.2 cm, off skin median 10.6 mm",
+    "bones Elbow_R, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.531, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     -19,
+     125,
+     2
+    ]
+   },
+   "name": "fur card cluster or strap, 20",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 123.1 x 9.7 x 11.2 cm, off skin median 6.85 mm",
+    "bones Elbow_L, Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.642, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 268,
+    "centroid_cm": [
+     18,
+     122,
+     0
+    ]
+   },
+   "name": "fur card cluster or strap, 21",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "268 triangles, 118.1 x 14.2 x 12.8 cm, off skin median 11.49 mm",
+    "bones Elbow_Twist_R, Elbow_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.667, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     122,
+     -4
+    ]
+   },
+   "name": "fur card cluster or strap, 22",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 121.8 x 5.2 x 5.5 cm, off skin median 7.84 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.603, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     122,
+     -2
+    ]
+   },
+   "name": "fur card cluster or strap, 23",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 123.4 x 10.3 x 6.0 cm, off skin median 9.66 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_R; max 3 influences",
+    "thickness share 0.704, open sheet, mirrored pair, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Fur_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     121,
+     -2
+    ]
+   },
+   "name": "fur card cluster or strap, 24",
+   "type": "fur",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 120.9 x 8.6 x 7.1 cm, off skin median 9.6 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.678, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_Gloves#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_Gloves_Mesh",
+    "triangles": 2492,
+    "centroid_cm": [
+     0,
+     114,
+     -5
+    ]
+   },
+   "name": "glove, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2492 triangles, 145.0 x 16.0 x 13.8 cm, off skin median 2.56 mm",
+    "bones Wrist_R, Wrist_L, ThumbFinger3_L; max 4 influences",
+    "thickness share 0.018, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

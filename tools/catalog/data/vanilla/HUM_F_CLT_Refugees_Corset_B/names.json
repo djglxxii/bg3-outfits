@@ -1,0 +1,401 @@
+{
+ "visual": "HUM_F_CLT_Refugees_Corset_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "flat ribbon lacing strip crossing the shirt's front opening, top, descending to her left",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, laid over the opening",
+    "edges": "flat strip, 30 triangles",
+    "ends": "square cut, tucked at the opening edges",
+    "closure": "crossed ribbon lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "30 triangles, 2.8 x 2.3 x 2.7 cm, off skin median 8.15 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.417, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "flat ribbon lacing strip crossing the shirt's front opening, second, rising",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, laid over the opening",
+    "edges": "flat strip, 30 triangles",
+    "ends": "square cut, tucked at the opening edges",
+    "closure": "crossed ribbon lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "30 triangles, 2.8 x 2.2 x 2.4 cm, off skin median 6.21 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.333, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 50,
+    "centroid_cm": [
+     -2,
+     147,
+     -9
+    ]
+   },
+   "name": "long ribbon tie end hanging down the shirt opening, her left",
+   "type": "tie",
+   "also": [
+    "ribbon",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "flat strip",
+    "ends": "free square end",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "50 triangles, 1.8 x 4.0 x 4.6 cm, off skin median 11.82 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.8, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 74,
+    "centroid_cm": [
+     2,
+     147,
+     -9
+    ]
+   },
+   "name": "long ribbon tie end hanging down the shirt opening, her right",
+   "type": "tie",
+   "also": [
+    "ribbon",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "flat strip",
+    "ends": "free square end",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "74 triangles, 1.5 x 5.3 x 5.9 cm, off skin median 13.39 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.881, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     145,
+     -9
+    ]
+   },
+   "name": "flat ribbon lacing strip crossing the shirt's front opening, third",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, laid over the opening",
+    "edges": "flat strip, 30 triangles",
+    "ends": "square cut, tucked at the opening edges",
+    "closure": "crossed ribbon lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "30 triangles, 2.6 x 2.3 x 2.6 cm, off skin median 8.25 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.375, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     145,
+     -9
+    ]
+   },
+   "name": "flat ribbon lacing strip crossing the shirt's front opening, fourth",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, laid over the opening",
+    "edges": "flat strip, 30 triangles",
+    "ends": "square cut, tucked at the opening edges",
+    "closure": "crossed ribbon lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "30 triangles, 2.5 x 1.9 x 2.3 cm, off skin median 8.19 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.375, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     143,
+     -11
+    ]
+   },
+   "name": "flat ribbon lacing strip crossing the shirt's front opening, fifth",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, laid over the opening",
+    "edges": "flat strip, 30 triangles",
+    "ends": "square cut, tucked at the opening edges",
+    "closure": "crossed ribbon lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "30 triangles, 2.1 x 2.0 x 2.2 cm, off skin median 10.56 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.417, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 30,
+    "centroid_cm": [
+     0,
+     143,
+     -11
+    ]
+   },
+   "name": "flat ribbon lacing strip crossing the shirt's front opening, bottom",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, laid over the opening",
+    "edges": "flat strip, 30 triangles",
+    "ends": "square cut, tucked at the opening edges",
+    "closure": "crossed ribbon lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "30 triangles, 2.3 x 1.6 x 2.8 cm, off skin median 10.74 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.417, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 2369,
+    "centroid_cm": [
+     0,
+     137,
+     0
+    ]
+   },
+   "name": "cropped long-sleeved shirt with a slit neck, worn under the corset",
+   "type": "shirt",
+   "also": [
+    "blouse",
+    "sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and arms",
+    "edges": "paper-thin sheet (0.01-0.02)",
+    "ends": "hem hidden under the corset",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2369 triangles, 117.7 x 37.6 x 26.7 cm, off skin median 5.75 mm",
+    "bones Chest_M, Elbow_Twist_R, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.024, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Corset_B_Mesh",
+    "triangles": 880,
+    "centroid_cm": [
+     0,
+     126,
+     -3
+    ]
+   },
+   "name": "plain waist cincher with a turned-over top edge and one seam band",
+   "type": "corset",
+   "also": [
+    "cincher",
+    "waist corset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet (0.55) with a turned top",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rib texture, seam band, stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "880 triangles, 27.9 x 27.4 x 25.0 cm, off skin median 5.33 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.55, open sheet"
+   ],
+   "named_from": "tiled sheet and part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Corset_B#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Shirt_A_Corset_B_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "shirt hem band showing below the corset",
+   "type": "hem",
+   "also": [
+    "shirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "paper-thin sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 29.0 x 11.5 x 19.2 cm, off skin median 0.61 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.033, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

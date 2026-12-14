@@ -1,0 +1,908 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Leather_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 931,
+    "centroid_cm": [
+     0,
+     188,
+     13
+    ]
+   },
+   "name": "braided hair plait over the crown",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "931 triangles, 2.8 x 6.5 x 15.2 cm, off skin median 318.92 mm",
+    "bones ; max None influences",
+    "thickness share 0.952, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 1010,
+    "centroid_cm": [
+     0,
+     188,
+     16
+    ]
+   },
+   "name": "braided hair plait over the crown, second",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1010 triangles, 3.0 x 6.2 x 14.3 cm, off skin median 323.9 mm",
+    "bones ; max None influences",
+    "thickness share 0.946, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     0,
+     188,
+     17
+    ]
+   },
+   "name": "carved hair bead or cuff, pair",
+   "type": "bead",
+   "also": [
+    "ring",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 2.1 x 4.1 x 5.0 cm, off skin median 322.3 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 503,
+    "centroid_cm": [
+     2,
+     187,
+     10
+    ]
+   },
+   "name": "braided hair plait, her right",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "503 triangles, 5.3 x 4.9 x 9.8 cm, off skin median 300.62 mm",
+    "bones ; max None influences",
+    "thickness share 0.984, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 815,
+    "centroid_cm": [
+     0,
+     186,
+     12
+    ]
+   },
+   "name": "braided hair plait with a fanned end",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "815 triangles, 6.5 x 7.0 x 14.2 cm, off skin median 293.16 mm",
+    "bones ; max None influences",
+    "thickness share 0.945, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 634,
+    "centroid_cm": [
+     0,
+     185,
+     7
+    ]
+   },
+   "name": "wrapped topknot",
+   "type": "hair",
+   "also": [
+    "hair",
+    "wrap",
+    "topknot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wrap",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "634 triangles, 3.7 x 4.5 x 4.7 cm, off skin median 277.7 mm",
+    "bones ; max None influences",
+    "thickness share 0.742, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 1582,
+    "centroid_cm": [
+     1,
+     185,
+     12
+    ]
+   },
+   "name": "loose flyaway locks",
+   "type": "hair",
+   "also": [
+    "lock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1582 triangles, 10.3 x 22.5 x 11.9 cm, off skin median 287.99 mm",
+    "bones ; max None influences",
+    "thickness share 0.992, open sheet, 15 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 619,
+    "centroid_cm": [
+     4,
+     184,
+     15
+    ]
+   },
+   "name": "braided hair plait, her right, back",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "619 triangles, 5.8 x 7.7 x 11.0 cm, off skin median 278.22 mm",
+    "bones ; max None influences",
+    "thickness share 0.982, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 4209,
+    "centroid_cm": [
+     2,
+     184,
+     14
+    ]
+   },
+   "name": "loose flyaway locks along the braids",
+   "type": "hair",
+   "also": [
+    "lock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4209 triangles, 10.8 x 21.3 x 16.7 cm, off skin median 291.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.987, open sheet, 34 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     2,
+     183,
+     18
+    ]
+   },
+   "name": "carved hair bead or cuffs, three",
+   "type": "bead",
+   "also": [
+    "ring",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles, 4.3 x 8.8 x 9.1 cm, off skin median 290.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.959, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 1558,
+    "centroid_cm": [
+     1,
+     183,
+     15
+    ]
+   },
+   "name": "loose flyaway locks, second set",
+   "type": "hair",
+   "also": [
+    "lock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1558 triangles, 10.4 x 21.7 x 16.7 cm, off skin median 285.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.981, open sheet, 27 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 1038,
+    "centroid_cm": [
+     -3,
+     182,
+     14
+    ]
+   },
+   "name": "braided hair plait ending in a fanned tip, her left",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1038 triangles, 4.5 x 12.8 x 10.2 cm, off skin median 264.66 mm",
+    "bones ; max None influences",
+    "thickness share 0.917, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 1000,
+    "centroid_cm": [
+     1,
+     182,
+     14
+    ]
+   },
+   "name": "braided hair plait with wisps",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1000 triangles, 5.9 x 20.9 x 16.3 cm, off skin median 281.55 mm",
+    "bones ; max None influences",
+    "thickness share 0.939, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     -3,
+     181,
+     15
+    ]
+   },
+   "name": "carved hair bead or cuff, her left",
+   "type": "bead",
+   "also": [
+    "ring",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 1.8 x 7.2 x 3.6 cm, off skin median 258.98 mm",
+    "bones ; max None influences",
+    "thickness share 0.946, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 583,
+    "centroid_cm": [
+     0,
+     180,
+     16
+    ]
+   },
+   "name": "loose locks at the back",
+   "type": "hair",
+   "also": [
+    "lock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "583 triangles, 9.7 x 18.5 x 9.4 cm, off skin median 253.51 mm",
+    "bones ; max None influences",
+    "thickness share 0.925, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 863,
+    "centroid_cm": [
+     4,
+     180,
+     15
+    ]
+   },
+   "name": "loose locks, her right",
+   "type": "hair",
+   "also": [
+    "lock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "863 triangles, 9.4 x 19.2 x 11.6 cm, off skin median 276.91 mm",
+    "bones ; max None influences",
+    "thickness share 0.992, open sheet, 9 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     6,
+     180,
+     17
+    ]
+   },
+   "name": "braided hair plait segment, her right",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 2.3 x 6.1 x 1.9 cm, off skin median 251.61 mm",
+    "bones ; max None influences",
+    "thickness share 0.967, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 398,
+    "centroid_cm": [
+     6,
+     178,
+     17
+    ]
+   },
+   "name": "carved hair bead or cuffs, her right",
+   "type": "bead",
+   "also": [
+    "ring",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "398 triangles, 2.4 x 10.3 x 2.2 cm, off skin median 245.34 mm",
+    "bones ; max None influences",
+    "thickness share 0.961, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 397,
+    "centroid_cm": [
+     6,
+     175,
+     18
+    ]
+   },
+   "name": "braided hair plait segment, low, her right",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "397 triangles, 1.5 x 9.3 x 1.6 cm, off skin median 209.2 mm",
+    "bones ; max None influences",
+    "thickness share 0.996, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 6337,
+    "centroid_cm": [
+     0,
+     174,
+     -1
+    ]
+   },
+   "name": "spiked leather helm with engraved panels",
+   "type": "helmet",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "engraving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "6337 triangles, 21.7 x 34.8 x 25.9 cm, off skin median 203.65 mm",
+    "bones ; max None influences",
+    "thickness share 0.549, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 1550,
+    "centroid_cm": [
+     1,
+     171,
+     21
+    ]
+   },
+   "name": "braided hair plait hanging down the back with a fanned end",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1550 triangles, 2.6 x 18.4 x 3.7 cm, off skin median 197.98 mm",
+    "bones ; max None influences",
+    "thickness share 0.93, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 740,
+    "centroid_cm": [
+     2,
+     170,
+     20
+    ]
+   },
+   "name": "carved hair bead or cuffs, her right, low",
+   "type": "bead",
+   "also": [
+    "ring",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "740 triangles, 5.9 x 8.3 x 4.8 cm, off skin median 193.69 mm",
+    "bones ; max None influences",
+    "thickness share 0.987, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Braids_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     6,
+     169,
+     17
+    ]
+   },
+   "name": "loose locks and braid tips, her right",
+   "type": "hair",
+   "also": [
+    "lock"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1008 triangles, 6.5 x 25.6 x 15.6 cm, off skin median 164.07 mm",
+    "bones ; max None influences",
+    "thickness share 0.901, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_G_Mesh1",
+    "triangles": 330,
+    "centroid_cm": [
+     0,
+     169,
+     1
+    ]
+   },
+   "name": "leather cheek flap with a stitched band",
+   "type": "cheek guard",
+   "also": [
+    "helmet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "330 triangles, 17.6 x 9.2 x 6.4 cm, off skin median 133.51 mm",
+    "bones ; max None influences",
+    "thickness share 0.884, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_A#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_A_Mesh",
+    "triangles": 423,
+    "centroid_cm": [
+     -3,
+     157,
+     -9
+    ]
+   },
+   "name": "cord with a knot at the neck",
+   "type": "cord",
+   "also": [
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "423 triangles, 1.8 x 6.8 x 1.1 cm, off skin median 82.22 mm",
+    "bones ; max None influences",
+    "thickness share 0.662, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

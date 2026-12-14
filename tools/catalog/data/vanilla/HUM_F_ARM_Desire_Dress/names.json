@@ -1,0 +1,894 @@
+{
+ "visual": "HUM_F_ARM_Desire_Dress",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Desire_Dress#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Feather_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     0,
+     133,
+     14
+    ]
+   },
+   "name": "feather cards, five, at the cuff, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 89.6 x 10.8 x 13.2 cm, off skin median 51.91 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.107, open sheet, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Feather_Mesh",
+    "triangles": 648,
+    "centroid_cm": [
+     0,
+     129,
+     11
+    ]
+   },
+   "name": "feather cards, nine, at the cuff, pair",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "648 triangles, 107.5 x 15.4 x 21.8 cm, off skin median 44.24 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.252, open sheet, mirrored pair, 9 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 1814,
+    "centroid_cm": [
+     0,
+     125,
+     0
+    ]
+   },
+   "name": "coiled snake bracelet up the forearm, pair",
+   "type": "bracelet",
+   "also": [
+    "snake",
+    "coil"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1814 triangles, 122.4 x 12.0 x 10.5 cm, off skin median 10.28 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.522, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     123,
+     5
+    ]
+   },
+   "name": "rectangular buckle frame at the wrist, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 91.0 x 2.1 x 3.6 cm, off skin median 12.66 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences; cloth-simulated",
+    "thickness share 0.981, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     -10,
+     122,
+     -12
+    ]
+   },
+   "name": "chain links at the chest, two",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 1.1 x 3.8 x 3.4 cm, off skin median 32.74 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.851, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     122,
+     -4
+    ]
+   },
+   "name": "coiled snake ring on the hand, pair",
+   "type": "ring",
+   "also": [
+    "snake"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 123.7 x 3.2 x 2.8 cm, off skin median 10.59 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences; cloth-simulated",
+    "thickness share 0.525, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     121,
+     6
+    ]
+   },
+   "name": "carved leaf ornaments at the back, four, pair",
+   "type": "ornament",
+   "also": [
+    "leaf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 21.6 x 4.4 x 3.7 cm, off skin median 30.27 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.104, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 780,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "belt of carved leaf plates, five, pair",
+   "type": "belt",
+   "also": [
+    "leaf",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "780 triangles, 29.0 x 4.7 x 21.9 cm, off skin median 28.05 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.248, open sheet, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     121,
+     0
+    ]
+   },
+   "name": "coiled snake ring, second, pair",
+   "type": "ring",
+   "also": [
+    "snake"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 124.7 x 2.9 x 4.9 cm, off skin median 9.99 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences; cloth-simulated",
+    "thickness share 0.53, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     0,
+     121,
+     -3
+    ]
+   },
+   "name": "small round button at the hand, pair",
+   "type": "button",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 124.7 x 1.8 x 2.2 cm, off skin median 12.11 mm",
+    "bones Wrist_R, Wrist_L; max 4 influences; cloth-simulated",
+    "thickness share 0.132, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 858,
+    "centroid_cm": [
+     0,
+     121,
+     -7
+    ]
+   },
+   "name": "carved leaf plates with chain swag, seven",
+   "type": "belt",
+   "also": [
+    "leaf",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "858 triangles, 27.1 x 5.6 x 23.6 cm, off skin median 31.08 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.182, open sheet, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     120,
+     1
+    ]
+   },
+   "name": "rectangular buckle frame, second, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 108.6 x 1.7 x 3.8 cm, off skin median 13.0 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences; cloth-simulated",
+    "thickness share 0.986, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     6,
+     119,
+     -14
+    ]
+   },
+   "name": "large carved leaf with a chain end",
+   "type": "ornament",
+   "also": [
+    "leaf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 6.3 x 10.6 x 4.3 cm, off skin median 32.47 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.269, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 1476,
+    "centroid_cm": [
+     -4,
+     116,
+     -13
+    ]
+   },
+   "name": "link chain swag with leaf and pendant, eleven pieces",
+   "type": "chain",
+   "also": [
+    "swag",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1476 triangles, 20.2 x 12.8 x 3.7 cm, off skin median 32.58 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.786, open sheet, 11 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 534,
+    "centroid_cm": [
+     -8,
+     113,
+     -14
+    ]
+   },
+   "name": "round pin with four-point drop and chain link, three pieces",
+   "type": "pin",
+   "also": [
+    "drop",
+    "pendant",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "534 triangles, 6.4 x 8.4 x 2.9 cm, off skin median 39.54 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.574, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     113,
+     -14
+    ]
+   },
+   "name": "chain link, pair",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 11.2 x 3.5 x 1.4 cm, off skin median 26.97 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.942, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     112,
+     -14
+    ]
+   },
+   "name": "chain link, second, pair",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 7.0 x 2.8 x 1.2 cm, off skin median 26.61 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.983, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     -8,
+     110,
+     -15
+    ]
+   },
+   "name": "S-scroll with two beads",
+   "type": "bead",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 2.5 x 3.3 x 0.7 cm, off skin median 50.22 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.056, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 206,
+    "centroid_cm": [
+     -11,
+     110,
+     -15
+    ]
+   },
+   "name": "chain pendant with spheres and a spiked ball",
+   "type": "pendant",
+   "also": [
+    "chain",
+    "sphere"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "206 triangles, 4.2 x 8.4 x 0.8 cm, off skin median 60.0 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.07, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 5461,
+    "centroid_cm": [
+     1,
+     108,
+     -1
+    ]
+   },
+   "name": "long wrap dress with long sleeves and slit skirt",
+   "type": "dress",
+   "also": [
+    "gown",
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5461 triangles, 129.4 x 151.6 x 52.7 cm, off skin median 17.11 mm",
+    "bones Spine1_M, Knee_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.086, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 174,
+    "centroid_cm": [
+     -3,
+     106,
+     -15
+    ]
+   },
+   "name": "round pin with four-point drop, two pieces",
+   "type": "pin",
+   "also": [
+    "drop",
+    "pendant",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "174 triangles, 4.0 x 6.7 x 1.8 cm, off skin median 55.28 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.092, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     -1,
+     105,
+     -16
+    ]
+   },
+   "name": "S-scroll with two beads, second",
+   "type": "bead",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 2.5 x 3.3 x 0.7 cm, off skin median 55.73 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.056, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 206,
+    "centroid_cm": [
+     -4,
+     105,
+     -15
+    ]
+   },
+   "name": "chain pendant with spheres, second",
+   "type": "pendant",
+   "also": [
+    "chain",
+    "sphere"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "206 triangles, 4.2 x 8.4 x 0.8 cm, off skin median 57.88 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.078, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 881,
+    "centroid_cm": [
+     -7,
+     104,
+     -15
+    ]
+   },
+   "name": "sunburst spheres and crescent hook, five pieces",
+   "type": "pendant",
+   "also": [
+    "sunburst",
+    "crescent"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "881 triangles, 14.3 x 34.3 x 2.9 cm, off skin median 63.59 mm",
+    "bones Root_M, Hip_L_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.328, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Desire_Dress#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Desire_Dress_Mesh",
+    "triangles": 183,
+    "centroid_cm": [
+     -3,
+     81,
+     -17
+    ]
+   },
+   "name": "chain bar with crescent hook, two pieces",
+   "type": "pendant",
+   "also": [
+    "crescent",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "183 triangles, 10.1 x 24.4 x 1.5 cm, off skin median 103.4 mm",
+    "bones Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.097, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

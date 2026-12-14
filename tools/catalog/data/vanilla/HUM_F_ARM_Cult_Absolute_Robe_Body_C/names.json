@@ -1,0 +1,610 @@
+{
+ "visual": "HUM_F_ARM_Cult_Absolute_Robe_Body_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Robe_Body_C_Mesh",
+    "triangles": 1184,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "cape-collar yoke over the upper back with pointed ends",
+   "type": "yoke",
+   "also": [
+    "collar",
+    "cape collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulders",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1184 triangles, 47.9 x 26.8 x 28.1 cm, off skin median 34.21 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.722, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     20,
+     148,
+     3
+    ]
+   },
+   "name": "shield-shaped shoulder pauldron, her right",
+   "type": "pauldron",
+   "also": [
+    "shoulder guard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 16.2 x 8.9 x 14.4 cm, off skin median 14.92 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.66, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     -21,
+     148,
+     3
+    ]
+   },
+   "name": "shield-shaped shoulder pauldron, her left",
+   "type": "pauldron",
+   "also": [
+    "shoulder guard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 17.0 x 9.7 x 14.4 cm, off skin median 15.13 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.653, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Robe_Body_C_Mesh",
+    "triangles": 438,
+    "centroid_cm": [
+     0,
+     144,
+     3
+    ]
+   },
+   "name": "small hidden piece under the sleeve, pair",
+   "type": "patch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Not visible on the sheet.",
+   "reference_value": 0,
+   "technique": [
+    "438 triangles, 87.8 x 18.6 x 19.1 cm, off skin median 32.11 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.857, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Robe_Body_C_Mesh",
+    "triangles": 542,
+    "centroid_cm": [
+     0,
+     144,
+     3
+    ]
+   },
+   "name": "short pointed shoulder cape, pair",
+   "type": "cape",
+   "also": [
+    "capelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulder",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "542 triangles, 88.4 x 19.5 x 19.4 cm, off skin median 37.18 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.759, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Robe_Body_C_Mesh",
+    "triangles": 1498,
+    "centroid_cm": [
+     0,
+     138,
+     0
+    ]
+   },
+   "name": "fitted bodice back with the Absolute emblem and laced ties at the hem",
+   "type": "bodice",
+   "also": [
+    "vest",
+    "emblem"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1498 triangles, 37.9 x 41.1 x 30.7 cm, off skin median 25.85 mm",
+    "bones Chest_M, Spine1_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.423, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Mesh",
+    "triangles": 3018,
+    "centroid_cm": [
+     0,
+     135,
+     3
+    ]
+   },
+   "name": "gathered full sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "bishop sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the arm",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "gathers",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3018 triangles, 96.3 x 29.0 x 22.0 cm, off skin median 12.08 mm",
+    "bones Shoulder_R, Shoulder_L, Elbow_R; max 4 influences",
+    "thickness share 0.058, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     -34,
+     135,
+     9
+    ]
+   },
+   "name": "riveted upper bracer plate, her left",
+   "type": "bracer",
+   "also": [
+    "vambrace",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the arm",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rivets",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 18.4 x 18.1 x 7.5 cm, off skin median 23.11 mm",
+    "bones Shoulder_L; max 1 influences; rigid",
+    "thickness share 0.614, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     33,
+     135,
+     8
+    ]
+   },
+   "name": "riveted upper bracer plate, her right",
+   "type": "bracer",
+   "also": [
+    "vambrace",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the arm",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 19.3 x 18.1 x 9.6 cm, off skin median 19.81 mm",
+    "bones Shoulder_R; max 1 influences; rigid",
+    "thickness share 0.591, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Mesh",
+    "triangles": 314,
+    "centroid_cm": [
+     0,
+     132,
+     -15
+    ]
+   },
+   "name": "winged chest clasp: two diamond plates with a round boss, upper",
+   "type": "clasp",
+   "also": [
+    "toggle",
+    "frog",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "plates and boss",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "314 triangles, 5.3 x 3.7 x 1.4 cm, off skin median 25.87 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.956, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Mesh",
+    "triangles": 2916,
+    "centroid_cm": [
+     0,
+     131,
+     -1
+    ]
+   },
+   "name": "buttoned bodice front with stand collar and two pointed toggles",
+   "type": "bodice",
+   "also": [
+    "vest",
+    "toggle",
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilted diagonal seams, studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2916 triangles, 32.4 x 49.9 x 28.0 cm, off skin median 11.46 mm",
+    "bones Chest_M, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.136, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 442,
+    "centroid_cm": [
+     41,
+     130,
+     9
+    ]
+   },
+   "name": "diamond bracer plate, her right",
+   "type": "bracer",
+   "also": [
+    "vambrace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the forearm",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "442 triangles, 8.8 x 11.2 x 9.5 cm, off skin median 21.85 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.964, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 776,
+    "centroid_cm": [
+     0,
+     130,
+     7
+    ]
+   },
+   "name": "curved forearm bracer plate, pair",
+   "type": "bracer",
+   "also": [
+    "vambrace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the forearm",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "776 triangles, 92.8 x 12.2 x 9.6 cm, off skin median 20.97 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.878, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 442,
+    "centroid_cm": [
+     -41,
+     130,
+     9
+    ]
+   },
+   "name": "diamond bracer plate, her left",
+   "type": "bracer",
+   "also": [
+    "vambrace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the forearm",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "442 triangles, 9.2 x 11.2 x 9.5 cm, off skin median 22.56 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.987, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Mesh",
+    "triangles": 314,
+    "centroid_cm": [
+     0,
+     125,
+     -14
+    ]
+   },
+   "name": "winged chest clasp: two diamond plates with a round boss, lower",
+   "type": "clasp",
+   "also": [
+    "toggle",
+    "frog",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "314 triangles, 5.0 x 3.7 x 1.4 cm, off skin median 15.75 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.962, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_C_Robe_Body_Accessories_Mesh",
+    "triangles": 2196,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "riveted lower bracer wrapping the wrist, pair",
+   "type": "bracer",
+   "also": [
+    "vambrace",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the forearm",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rivets",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2196 triangles, 119.5 x 15.9 x 13.3 cm, off skin median 10.16 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 3 influences",
+    "thickness share 0.496, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Robe_Body_C#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Robe_Body_C_Mesh",
+    "triangles": 1768,
+    "centroid_cm": [
+     0,
+     64,
+     2
+    ]
+   },
+   "name": "long skirt panel with a split pointed hem",
+   "type": "skirt",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1768 triangles, 44.3 x 108.1 x 41.0 cm, off skin median 65.5 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.017, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+  "visual": "HUM_F_Dark_Knight_Cloak",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Dark_Knight_Cloak#01",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 592,
+        "centroid_cm": [
+          0,
+          87,
+          18
+        ]
+      },
+      "name": "long back drape panels, pair: two tapered cloth panels from the back to the calves with a ragged hem",
+      "type": "cape",
+      "also": [
+        "panel"
+      ],
+      "features": [
+        {
+          "type": "panel",
+          "note": "two tails hanging from the back"
+        },
+        {
+          "type": "fringe",
+          "note": "torn hem cut by alpha test"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (256), Chest_M (46), Spine2_M (44), max 4 (measured); simulated as cloth",
+        "edges": "single sheet, thickness 0 (measured)",
+        "ends": "ragged hem via the AlphaTest shader",
+        "closure": null,
+        "modelled": "panels",
+        "in_normal_map": "cloth grain",
+        "in_colour_only": "torn hem by alpha only; Cloth_Primary 1.0 (measured)"
+      },
+      "notes": "Hangs from the waist/back, not the shoulders (z top 1.49 m but weighted mostly to Root_M). #02 is a coincident drawn copy.",
+      "reference_value": 3,
+      "technique": [
+        "three 592-triangle meshes: two drawn (Cloth) and one ClothPhysics proxy (measured)",
+        "cloth params: LinearStiffness 1, BendingStiffness 1, CompressionLimit 0.8, StretchLimit 1.2, Damping 0.02, wind off (measured)",
+        "126 graded red vertex shades pin the top, 142 black vertices free (measured)"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Cloak#02",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 592,
+        "centroid_cm": [
+          0,
+          87,
+          18
+        ]
+      },
+      "name": "long back drape panels, pair: two tapered cloth panels from the back to the calves with a ragged hem",
+      "type": "cape",
+      "also": [
+        "panel"
+      ],
+      "features": [
+        {
+          "type": "panel",
+          "note": "two tails hanging from the back"
+        },
+        {
+          "type": "fringe",
+          "note": "torn hem cut by alpha test"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (256), Chest_M (46), Spine2_M (44), max 4 (measured); simulated as cloth",
+        "edges": "single sheet, thickness 0 (measured)",
+        "ends": "ragged hem via the AlphaTest shader",
+        "closure": null,
+        "modelled": "panels",
+        "in_normal_map": "cloth grain",
+        "in_colour_only": "torn hem by alpha only; Cloth_Primary 1.0 (measured)"
+      },
+      "notes": "Coincident duplicate of #01 (both drawn).",
+      "reference_value": 2,
+      "technique": [
+        "three 592-triangle meshes: two drawn (Cloth) and one ClothPhysics proxy (measured)",
+        "cloth params: LinearStiffness 1, BendingStiffness 1, CompressionLimit 0.8, StretchLimit 1.2, Damping 0.02, wind off (measured)",
+        "126 graded red vertex shades pin the top, 142 black vertices free (measured)"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

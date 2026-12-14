@@ -1,0 +1,106 @@
+{
+ "visual": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Lingerie",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Lingerie#01",
+   "match": {
+    "mesh": "bra",
+    "triangles": 4804,
+    "centroid_cm": [
+     0,
+     139,
+     -8
+    ]
+   },
+   "name": "longline lace bra with scalloped lace cups, thin straps and a laced front panel to the lower ribs",
+   "type": "bra",
+   "also": [
+    "lace",
+    "lacing",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "cups and a longline band"
+    },
+    {
+     "type": "lace",
+     "note": "scalloped lace edge over the cups, alpha"
+    },
+    {
+     "type": "lacing",
+     "note": "criss-cross lacing down the front band, normal map only"
+    },
+    {
+     "type": "strap",
+     "note": "thin shoulder straps, alpha only"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, 4.8 mm off the skin (median, measured); skinned Chest_M/Spine2_M/Scapulas",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": "none shown",
+    "modelled": "a full sleeveless torso shell, neck to ribs",
+    "in_normal_map": "cup seams, lace relief, lacing, band seams",
+    "in_colour_only": "the bra shape itself: straps, lace edges and the gap between cups are cut by the alpha (CHAR_BASE_AlphaTest_2S_Dither)"
+   },
+   "notes": "Lesson: one skin-tight shell with an alpha cut-out gives straps, scallops and open cleavage at no geometry cost; edges are flat at the silhouette.",
+   "reference_value": 3,
+   "technique": [
+    "4,804 triangles, 32 x 39 x 28 cm",
+    "2,491 texels/m; the clay is a whole top, the alpha cuts the bra"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Lingerie#02",
+   "match": {
+    "mesh": "shorts",
+    "triangles": 1768,
+    "centroid_cm": [
+     0,
+     100,
+     2
+    ]
+   },
+   "name": "lace-edged briefs cut from a boy-short shell by the alpha",
+   "type": "briefs",
+   "also": [
+    "lace",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "cheeky brief shape"
+    },
+    {
+     "type": "lace",
+     "note": "scalloped lace over the hips, alpha + normal map"
+    },
+    {
+     "type": "waistband",
+     "note": "narrow band, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight, 4.0 mm off (median, measured); skinned Root_M/Hip twists",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "boy-short shell",
+    "in_normal_map": "lace relief, waistband",
+    "in_colour_only": "brief outline and scallops by the alpha"
+   },
+   "notes": "Same trick as the bra.",
+   "reference_value": 2,
+   "technique": [
+    "1,768 triangles, 36 x 22 x 26 cm, 1,052 texels/m"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

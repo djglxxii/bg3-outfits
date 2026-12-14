@@ -1,0 +1,444 @@
+{
+ "visual": "HUM_F_CLT_Shirt_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     1,
+     154,
+     0
+    ]
+   },
+   "name": "fall collar, outer leaf turned down round the neck",
+   "type": "collar",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "turned-down leaf, open at centre front, roll modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "sewn to the collar stand #02, Chest_M with a little Neck_M (measured)",
+    "edges": "open sheet, thickness share 0.81 (measured)",
+    "ends": null,
+    "closure": "open at centre front",
+    "modelled": "collar leaf and its roll",
+    "in_normal_map": "small creases",
+    "in_colour_only": "collar in the shirt colour (Cloth_Secondary 1.0, measured)"
+   },
+   "notes": "Collar fall and stand are separate UV islands of one mesh.",
+   "reference_value": 2,
+   "technique": [
+    "228 triangles, 20.7 x 12.4 x 18.4 cm, z 1.459-1.583 m",
+    "bones Chest_M, Neck_M, Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.81: leaf and underside are two layers"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 743,
+    "centroid_cm": [
+     1,
+     154,
+     0
+    ]
+   },
+   "name": "collar stand and inner neckband with the front neckline facing",
+   "type": "collar",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand rising from the neckline, faced inside"
+    }
+   ],
+   "construction": {
+    "held_by": "neckline of the bodice #04/#05; Chest_M 136 / Neck_M 8 on #01 alike (measured)",
+    "edges": "open sheet, thickness share 0.668 (measured)",
+    "ends": null,
+    "closure": "open V at centre front",
+    "modelled": "stand and inner face",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "The visible inner face is what makes an open-necked shirt read as having thickness.",
+   "reference_value": 2,
+   "technique": [
+    "743 triangles, 21.0 x 16.0 x 18.6 cm, z 1.429-1.59 m",
+    "bones Chest_M, Neck_M, Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.67: inner facing gives the neckline depth"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 1608,
+    "centroid_cm": [
+     0,
+     132,
+     3
+    ]
+   },
+   "name": "long sleeves gathered in soft rouleaux down the arm, pair",
+   "type": "sleeve",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "horizontal gathers modelled and in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole, skinned down Shoulder/Elbow/Elbow_Twist bones",
+    "edges": "open sheet, thickness share 0.036 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sleeve tube with low gathers",
+    "in_normal_map": "dense horizontal ruching",
+    "in_colour_only": null
+   },
+   "notes": "Gathers mostly painted in the normal map over a lightly rippled tube.",
+   "reference_value": 2,
+   "technique": [
+    "1,608 triangles, 114.5 x 32.9 x 16.1 cm, z 1.195-1.524 m",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R, Elbow_L; max 4 influences",
+    "thickness share 0.04: single sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 603,
+    "centroid_cm": [
+     1,
+     129,
+     6
+    ]
+   },
+   "name": "back bodice, fitted, with ruched side panels",
+   "type": "panel",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "ruched waist band in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders, Chest/Spine/Root (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "fitted back with slight peplum flare at the hem",
+    "in_normal_map": "ruching and seams",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "603 triangles, 37.0 x 53.5 x 14.7 cm, z 1.023-1.558 m",
+    "bones Chest_M, Root_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.0: single sheet, hem not turned"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 719,
+    "centroid_cm": [
+     0,
+     128,
+     -7
+    ]
+   },
+   "name": "front bodice in two halves, ruched across the waist, short peplum, open below the button band",
+   "type": "panel",
+   "also": [
+    "ruching",
+    "button"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "horizontal gathers across the midriff, normal map"
+    },
+    {
+     "type": "button",
+     "note": "row of buttons in colour and normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders; Chest/Spine/Root (measured)",
+    "edges": "open sheet, thickness share 0.027 (measured)",
+    "ends": null,
+    "closure": "centre-front buttoned opening; buttons painted",
+    "modelled": "fitted front, peplum flare",
+    "in_normal_map": "ruching, seam lines, buttons",
+    "in_colour_only": "buttons pale on the dark body"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "719 triangles, 37.2 x 59.6 x 19.8 cm, z 0.959-1.555 m",
+    "bones Chest_M, Root_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.03: single sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 209,
+    "centroid_cm": [
+     -5,
+     128,
+     -11
+    ]
+   },
+   "name": "front placket band, her left",
+   "type": "trim",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "raised strip along the opening edge"
+    }
+   ],
+   "construction": {
+    "held_by": "sewn along the left front edge #05",
+    "edges": "thin strip, thickness share 0.66 (measured): a folded edge band",
+    "ends": null,
+    "closure": null,
+    "modelled": "raised band",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Pair of #07; the opening edge gets its own folded strip so it does not read paper thin.",
+   "reference_value": 2,
+   "technique": [
+    "209 triangles, 6.3 x 55.8 x 14.2 cm, z 0.975-1.533 m",
+    "bones Chest_M, Spine1_M, Root_M, Spine2_M; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     2,
+     127,
+     -12
+    ]
+   },
+   "name": "front placket band, her right",
+   "type": "trim",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "raised strip along the opening edge"
+    }
+   ],
+   "construction": {
+    "held_by": "sewn along the right front edge #05",
+    "edges": "thin strip, thickness share 0.78 (measured): a folded edge band",
+    "ends": null,
+    "closure": null,
+    "modelled": "raised band",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Pair of #06.",
+   "reference_value": 2,
+   "technique": [
+    "216 triangles, 6.3 x 56.5 x 12.9 cm, z 0.966-1.531 m",
+    "bones Chest_M, Spine1_M, Root_M, Spine2_M; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 162,
+    "centroid_cm": [
+     -57,
+     120,
+     -1
+    ]
+   },
+   "name": "sleeve cuff band, her left",
+   "type": "cuff",
+   "also": [],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "short turned-back band at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "end of sleeve #03, Wrist_L / Elbow_Twist_L (measured)",
+    "edges": "open sheet, thickness share 0.747 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cuff band with turned edge",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "With #10 forms a two-layer cuff.",
+   "reference_value": 2,
+   "technique": [
+    "162 triangles, 8.1 x 8.0 x 8.8 cm, z 1.156-1.236 m",
+    "bones Wrist_L, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.75: band has an inner face"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 162,
+    "centroid_cm": [
+     57,
+     120,
+     -1
+    ]
+   },
+   "name": "sleeve cuff band, her right",
+   "type": "cuff",
+   "also": [],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "short turned-back band at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "end of sleeve #03, Wrist_R",
+    "edges": "open sheet, thickness share 0.791 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #08.",
+   "reference_value": 1,
+   "technique": [
+    "162 triangles, 8.9 x 7.8 x 8.7 cm, z 1.157-1.235 m",
+    "bones Wrist_R, Elbow_Twist_R; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -57,
+     120,
+     -1
+    ]
+   },
+   "name": "cuff flare, her left, the shirt cuff opening past the band",
+   "type": "cuff",
+   "also": [
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "flared under-layer at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "under/inside cuff band #08",
+    "edges": "open sheet, thickness share 0.778 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flared tube end",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "144 triangles, 8.6 x 8.3 x 8.9 cm, z 1.156-1.239 m",
+    "bones Wrist_L, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.78"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_B#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_B_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     57,
+     120,
+     -2
+    ]
+   },
+   "name": "cuff flare, her right",
+   "type": "cuff",
+   "also": [
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "flared under-layer at the wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "inside cuff band #09",
+    "edges": "open sheet, thickness share 0.844 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #10.",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 8.7 x 7.9 x 8.8 cm, z 1.157-1.236 m",
+    "bones Wrist_R, Elbow_Twist_R; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

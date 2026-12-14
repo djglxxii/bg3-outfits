@@ -1,0 +1,114 @@
+{
+ "visual": "HUM_F_ARM_DrowLeather_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Pants_Mesh",
+    "triangles": 804,
+    "centroid_cm": [
+     0,
+     104,
+     2
+    ]
+   },
+   "name": "high-waisted leather shorts",
+   "type": "shorts",
+   "also": [
+    "briefs",
+    "hot pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the pelvis",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "804 triangles, 39.1 x 30.2 x 25.5 cm, off skin median 7.67 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Pants_Mesh",
+    "triangles": 1216,
+    "centroid_cm": [
+     0,
+     52,
+     3
+    ]
+   },
+   "name": "skin-tight leggings to the ankle, pair",
+   "type": "legging",
+   "also": [
+    "tights",
+    "trousers"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1216 triangles, 39.1 x 86.2 x 23.3 cm, off skin median 7.88 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Pants_Mesh",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     50,
+     -3
+    ]
+   },
+   "name": "flared ragged leather knee guard, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the knee",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1220 triangles, 39.2 x 15.7 x 14.6 cm, off skin median 35.56 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.467, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

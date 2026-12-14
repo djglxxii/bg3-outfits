@@ -1,0 +1,88 @@
+{
+  "visual": "HUM_F_CLT_Rich_Pants_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Rich_Pants_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Rich_Pants_A_Mesh",
+        "triangles": 1360,
+        "centroid_cm": [
+          0,
+          84,
+          1
+        ]
+      },
+      "name": "quilted three-quarter breeches with vertical channels",
+      "type": "trousers",
+      "also": [
+        "quilting"
+      ],
+      "features": [
+        {
+          "type": "quilting",
+          "note": "vertical channels, normal map and slight relief"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M, Hip twist, Knee (measured)",
+        "edges": "single shell, thickness 0.03",
+        "ends": "ends just below the knee in a ruffle #02",
+        "closure": null,
+        "modelled": "leg shape",
+        "in_normal_map": "quilting channels",
+        "in_colour_only": null
+      },
+      "notes": "Odd Combination, Lady Haeril Birch, Upper Class Shirt.",
+      "reference_value": 2,
+      "technique": [
+        "1,360 triangles",
+        "off the skin 11 mm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Rich_Pants_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Rich_Pants_A_Mesh",
+        "triangles": 262,
+        "centroid_cm": [
+          0,
+          48,
+          3
+        ]
+      },
+      "name": "gathered frill at the knee ends, lace-edged, pair",
+      "type": "ruffle",
+      "also": [
+        "hem"
+      ],
+      "features": [
+        {
+          "type": "ruffle",
+          "note": "flares 30-46 mm off the leg, gathers in the normal map"
+        },
+        {
+          "type": "lace",
+          "note": "lace edge painted in the colour map only"
+        }
+      ],
+      "construction": {
+        "held_by": "Knee bones (measured)",
+        "edges": "single sheet, open, 90 boundary edges; no rolled edge",
+        "ends": "hangs from under the breeches' leg end",
+        "closure": null,
+        "modelled": "flare",
+        "in_normal_map": "gathers, fabric pattern",
+        "in_colour_only": "damask pattern, lace edge"
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "262 triangles, 10 cm deep",
+        "30 mm off the leg, 46 p90"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Helmet_Sarevok",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Helmet_Sarevok#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helmet_Sarevok_Mesh",
+    "triangles": 3326,
+    "centroid_cm": [
+     0,
+     177,
+     -6
+    ]
+   },
+   "name": "horned helm shell",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3326 triangles, 27.4 x 28.1 x 26.1 cm, off skin median 238.12 mm",
+    "bones ; max None influences",
+    "thickness share 0.404, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Helmet_Sarevok#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Helmet_Sarevok_Mesh",
+    "triangles": 2226,
+    "centroid_cm": [
+     0,
+     165,
+     -7
+    ]
+   },
+   "name": "face piece",
+   "type": "mask",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2226 triangles, 24.9 x 15.2 x 17.2 cm, off skin median 138.16 mm",
+    "bones ; max None influences",
+    "thickness share 0.481, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

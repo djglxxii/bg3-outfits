@@ -1,0 +1,833 @@
+{
+ "visual": "HUM_F_ARM_Deva_Selune_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 2486,
+    "centroid_cm": [
+     0,
+     154,
+     2
+    ]
+   },
+   "name": "high collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2486 triangles, 30.9 x 17.9 x 22.0 cm, off skin median 12.18 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.898, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "arm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 48.0 x 9.5 x 3.7 cm, off skin median 27.08 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.974, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     149,
+     4
+    ]
+   },
+   "name": "shoulder plate, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "960 triangles, 57.1 x 13.5 x 20.3 cm, off skin median 21.87 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.785, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1069,
+    "centroid_cm": [
+     0,
+     146,
+     -9
+    ]
+   },
+   "name": "small chest ornaments, six",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1069 triangles, 3.6 x 6.5 x 5.4 cm, off skin median 8.35 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.915, open sheet, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 627,
+    "centroid_cm": [
+     0,
+     143,
+     -10
+    ]
+   },
+   "name": "small chest ornaments, three",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "627 triangles, 3.4 x 6.6 x 5.6 cm, off skin median 7.87 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.817, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 442,
+    "centroid_cm": [
+     0,
+     142,
+     -11
+    ]
+   },
+   "name": "small chest ornaments, second, three",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "442 triangles, 3.2 x 3.3 x 3.3 cm, off skin median 7.56 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.894, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 828,
+    "centroid_cm": [
+     0,
+     142,
+     4
+    ]
+   },
+   "name": "upper arm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "828 triangles, 51.1 x 10.1 x 11.0 cm, off skin median 4.44 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.865, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 4086,
+    "centroid_cm": [
+     0,
+     141,
+     -1
+    ]
+   },
+   "name": "fitted bodice, pair",
+   "type": "bodice",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4086 triangles, 27.6 x 27.0 x 29.4 cm, off skin median 5.17 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.651, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     132,
+     3
+    ]
+   },
+   "name": "forearm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 100.4 x 7.2 x 11.0 cm, off skin median 20.5 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences; cloth-simulated",
+    "thickness share 0.716, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 652,
+    "centroid_cm": [
+     0,
+     129,
+     1
+    ]
+   },
+   "name": "thin forearm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "652 triangles, 107.5 x 4.1 x 6.4 cm, off skin median 19.29 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences; cloth-simulated",
+    "thickness share 0.892, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1838,
+    "centroid_cm": [
+     0,
+     129,
+     2
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "vambrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1838 triangles, 119.6 x 13.3 x 16.2 cm, off skin median 16.82 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences; cloth-simulated",
+    "thickness share 0.751, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1072,
+    "centroid_cm": [
+     0,
+     125,
+     4
+    ]
+   },
+   "name": "forearm plate, pair",
+   "type": "vambrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1072 triangles, 99.7 x 9.7 x 13.8 cm, off skin median 16.81 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences; cloth-simulated",
+    "thickness share 0.93, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1732,
+    "centroid_cm": [
+     0,
+     123,
+     0
+    ]
+   },
+   "name": "long sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1732 triangles, 128.6 x 19.9 x 15.3 cm, off skin median 10.78 mm",
+    "bones Wrist_R, Wrist_L, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.401, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 2608,
+    "centroid_cm": [
+     0,
+     112,
+     2
+    ]
+   },
+   "name": "jewelled belt, eight pieces",
+   "type": "belt",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2608 triangles, 32.8 x 6.7 x 25.4 cm, off skin median 15.98 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.948, closed, 8 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 652,
+    "centroid_cm": [
+     0,
+     111,
+     -10
+    ]
+   },
+   "name": "thin hip band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "652 triangles, 27.4 x 3.8 x 4.3 cm, off skin median 19.81 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.949, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1606,
+    "centroid_cm": [
+     0,
+     110,
+     -8
+    ]
+   },
+   "name": "hip panel",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1606 triangles, 32.6 x 17.1 x 27.2 cm, off skin median 23.37 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.323, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 758,
+    "centroid_cm": [
+     0,
+     110,
+     -14
+    ]
+   },
+   "name": "belt clasp",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "758 triangles, 5.2 x 7.7 x 1.7 cm, off skin median 32.47 mm",
+    "bones Spine1_M, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.658, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1982,
+    "centroid_cm": [
+     -1,
+     104,
+     0
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1982 triangles, 37.9 x 36.2 x 28.3 cm, off skin median 9.45 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.198, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 738,
+    "centroid_cm": [
+     -5,
+     88,
+     -5
+    ]
+   },
+   "name": "thigh plate, her right",
+   "type": "cuisse",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "738 triangles, 31.9 x 28.9 x 21.6 cm, off skin median 8.47 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.584, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 436,
+    "centroid_cm": [
+     0,
+     62,
+     2
+    ]
+   },
+   "name": "thigh band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "436 triangles, 32.8 x 8.2 x 7.7 cm, off skin median 16.88 mm",
+    "bones Hip_L, Hip_R; max 3 influences; cloth-simulated",
+    "thickness share 0.027, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1764,
+    "centroid_cm": [
+     0,
+     59,
+     0
+    ]
+   },
+   "name": "thigh legging, pair",
+   "type": "legging",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1764 triangles, 35.5 x 25.0 x 15.0 cm, off skin median 4.14 mm",
+    "bones Hip_R, Hip_L, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.411, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     0,
+     56,
+     -4
+    ]
+   },
+   "name": "thigh strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles, 24.6 x 10.7 x 3.4 cm, off skin median 16.86 mm",
+    "bones Hip_R, Hip_L, Knee_L; max 3 influences; cloth-simulated",
+    "thickness share 0.698, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 2046,
+    "centroid_cm": [
+     0,
+     41,
+     6
+    ]
+   },
+   "name": "knee piece, pair",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2046 triangles, 34.5 x 31.4 x 15.5 cm, off skin median 8.32 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.333, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 1628,
+    "centroid_cm": [
+     0,
+     18,
+     6
+    ]
+   },
+   "name": "shin legging, pair",
+   "type": "legging",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1628 triangles, 30.8 x 34.9 x 14.0 cm, off skin median 7.19 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.181, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Deva_Selune_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Deva_Selune_A_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     11,
+     6
+    ]
+   },
+   "name": "shin band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 35.4 x 12.8 x 10.4 cm, off skin median 23.31 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.647, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

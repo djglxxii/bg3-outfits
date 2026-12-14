@@ -1,0 +1,949 @@
+{
+ "visual": "HUM_F_CLT_Camp_Outfit_Astarion_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 827,
+    "centroid_cm": [
+     0,
+     156,
+     1
+    ]
+   },
+   "name": "turned-down shirt collar with stand, open at the front",
+   "type": "collar",
+   "also": [
+    "placket"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand plus a fall that rolls over it, points spread at the front"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M and both scapulae, sewn to the neckline of the body #19/#20 (UV split, not separable)",
+    "edges": "closed fold: the fall turns over at a rolled edge, inside face visible; thickness share 0.83 (measured)",
+    "ends": null,
+    "closure": "open at centre front, no button",
+    "modelled": "stand, fall and roll line",
+    "in_normal_map": "cloth grain and edge stitching",
+    "in_colour_only": null
+   },
+   "notes": "A real two-part collar: worth cutting for any open-neck shirt. A hidden under-leaf (#02) lies beneath the fall.",
+   "reference_value": 3,
+   "technique": [
+    "827 tris, 21 x 14 x 17 cm, z 1.46-1.60 m",
+    "stand and fall modelled as two layers so the fold reads in silhouette"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 906,
+    "centroid_cm": [
+     0,
+     156,
+     1
+    ]
+   },
+   "name": "under-collar: hidden leaf under the collar fall, pair (group of 4)",
+   "type": "collar",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "flat curved leaf the width of the collar, lying under the fall of #01, with a narrow rolled lip along its lower edge"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M and both scapulae; joined to #01, #19 and #20 (UV split, not separable)",
+    "edges": "single leaf with a rolled lip on the lower edge; thickness share 0.89 comes from lying under #01",
+    "ends": null,
+    "closure": null,
+    "modelled": "leaf and rolled lip",
+    "in_normal_map": "linen weave",
+    "in_colour_only": null
+   },
+   "notes": "The first pass read it as the top of the ruffle; the part picture shows a flat collar leaf with no flutes. It is not highlighted in the full-body view: #01 covers it. A small modelled lump near one end is unexplained.",
+   "reference_value": 1,
+   "technique": [
+    "906 tris for the pair, 21 x 10 x 15 cm, z 1.50-1.60 m, 17 mm off the skin",
+    "a hidden second leaf under the collar fall gives the collar a real underside seen from below"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 463,
+    "centroid_cm": [
+     7,
+     149,
+     -6
+    ]
+   },
+   "name": "front ruffle strip, upper, her right",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "one frill strip folded into 3-4 cascading flutes down the right edge of the V"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only; its straight inner edge sits on the placket edge of #20; intertwined with #14 (UV split)",
+    "edges": "single layer with a narrow rolled lip along the free edge; thickness share 0.89 from the lip and the folded-over flutes",
+    "ends": "top end runs up under the collar point; bottom end tucks under the next strip #08",
+    "closure": null,
+    "modelled": "each flute folded in the mesh",
+    "in_normal_map": "linen weave, fine creases",
+    "in_colour_only": null
+   },
+   "notes": "Not gathered: the fullness is a strip folded into zigzag flutes (a cascade), attached flat along one edge. The strips overlap like roof tiles, each starting under the one above.",
+   "reference_value": 2,
+   "technique": [
+    "463 tris, 4 x 10 x 10 cm, z 1.43-1.53 m, 13 mm off the front",
+    "about 4 flutes in 10 cm of drop"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     -4,
+     147,
+     -8
+    ]
+   },
+   "name": "lacing cord segment 1, crossing the front opening, her left",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "flat leather thong laid diagonally across the V opening"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only, lies over the opening between the ruffles",
+    "edges": "flat thong with a thin box section; its 4 boundary edges are the two open square-cut ends",
+    "ends": "square cut; both ends stop at the placket edge under the ruffles; no eyelet is modelled",
+    "closure": "decorative lacing over a sewn V; not functional",
+    "modelled": "flat thong",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather colour (Leather_Primary dye)"
+   },
+   "notes": "One of six separate thongs (#04 #05 #07 #09 #11 #13) that together make the criss-cross; each is its own piece with its ends hidden under a ruffle.",
+   "reference_value": 1,
+   "technique": [
+    "90 tris, 1 x 4.5 x 5 cm, z 1.45-1.50 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 106,
+    "centroid_cm": [
+     1,
+     147,
+     -8
+    ]
+   },
+   "name": "lacing cord segment 2, crossing the front opening",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "flat leather thong laid diagonally across the V opening"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only, lies over the opening between the ruffles",
+    "edges": "flat thong with a thin box section; its 4 boundary edges are the two open square-cut ends",
+    "ends": "square cut; both ends stop at the placket edge under the ruffles; no eyelet is modelled",
+    "closure": "decorative lacing over a sewn V; not functional",
+    "modelled": "flat thong",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather colour (Leather_Primary dye)"
+   },
+   "notes": "One of six separate thongs (#04 #05 #07 #09 #11 #13) that together make the criss-cross; each is its own piece with its ends hidden under a ruffle.",
+   "reference_value": 1,
+   "technique": [
+    "106 tris, 8 x 2 x 1 cm, z 1.46-1.48 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 653,
+    "centroid_cm": [
+     -7,
+     147,
+     -8
+    ]
+   },
+   "name": "front ruffle strip, upper, her left",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "frill strip folded into 4 cascading flutes, free edge rolled, tapering to a ragged tail at the bottom"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only; straight inner edge laid along the V edge of #20, beside the lacing",
+    "edges": "single layer with a rolled lip on the free edge; thickness share 0.76",
+    "ends": "top under the collar point #01; bottom tapers to a tail that tucks under #16",
+    "closure": null,
+    "modelled": "each flute folded in the mesh",
+    "in_normal_map": "linen weave, fine creases",
+    "in_colour_only": null
+   },
+   "notes": "Larian builds the jabot as stacked frill strips (#03 #06 #08 #12 #14 #15 #16 #21 #22) overlapping like tiles, not one ruffled sheet. Worth cutting.",
+   "reference_value": 3,
+   "technique": [
+    "653 tris, 6 x 14 x 15 cm, z 1.39-1.53 m, 9 mm off the front panel",
+    "flutes 3-4 cm apart; cut as a cascade, not gathered"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 146,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "lacing cord segment 3, crossing the front opening",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "flat strip laid diagonally across the V opening"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only, lies over the opening between the ruffles",
+    "edges": "open strip with a little depth (4-8 boundary edges), not a round cord",
+    "ends": "both ends tuck under the ruffles or into the placket; no eyelet is modelled",
+    "closure": "decorative lacing over a sewn V; not functional",
+    "modelled": "flat strip",
+    "in_normal_map": "cloth grain",
+    "in_colour_only": "brown leather colour (Leather_Primary dye)"
+   },
+   "notes": "One of six separate cord strips (#04 #05 #07 #09 #11 #13) that together make the criss-cross; each is its own piece with ends hidden under a ruffle.",
+   "reference_value": 1,
+   "technique": [],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 290,
+    "centroid_cm": [
+     7,
+     145,
+     -10
+    ]
+   },
+   "name": "front ruffle, her right, mid tier",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "waved frill"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only",
+    "edges": "turned-edge sheet, thickness share 0.77",
+    "ends": null,
+    "closure": null,
+    "modelled": "flutes",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #06's tiers on her right.",
+   "reference_value": 2,
+   "technique": [
+    "290 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     -1,
+     145,
+     -10
+    ]
+   },
+   "name": "lacing cord segment 4, crossing the front opening",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "flat strip laid diagonally across the V opening"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only, lies over the opening between the ruffles",
+    "edges": "open strip with a little depth (4-8 boundary edges), not a round cord",
+    "ends": "both ends tuck under the ruffles or into the placket; no eyelet is modelled",
+    "closure": "decorative lacing over a sewn V; not functional",
+    "modelled": "flat strip",
+    "in_normal_map": "cloth grain",
+    "in_colour_only": "brown leather colour (Leather_Primary dye)"
+   },
+   "notes": "One of six separate cord strips (#04 #05 #07 #09 #11 #13) that together make the criss-cross; each is its own piece with ends hidden under a ruffle.",
+   "reference_value": 1,
+   "technique": [],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 234,
+    "centroid_cm": [
+     0,
+     144,
+     -7
+    ]
+   },
+   "name": "inside back-neck facing seen through the open collar, with a lace stub (group of 3)",
+   "type": "lining",
+   "also": [
+    "lacing"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the back neck, the only inside surface shown through the open collar"
+    },
+    {
+     "type": "lacing",
+     "note": "a short lace end below the last crossing"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only",
+    "edges": "single sheet, thickness share 0.45",
+    "ends": "lace stub cut square",
+    "closure": null,
+    "modelled": "flat facing",
+    "in_normal_map": "weave",
+    "in_colour_only": "faint unrelated shapes in the colour map, probably a shared texture region"
+   },
+   "notes": "Not highlighted in the full-body view: hidden except through the neck opening. The group spans front to back (21 cm deep). Larian fills in only the inside of the shirt that can be seen.",
+   "reference_value": 1,
+   "technique": [
+    "234 tris, 13 x 19 x 21 cm, z 1.35-1.53 m, 3 mm off the skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     -1,
+     144,
+     -10
+    ]
+   },
+   "name": "lacing cord segment 5, crossing the front opening",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "flat strip laid diagonally across the V opening"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only, lies over the opening between the ruffles",
+    "edges": "open strip with a little depth (4-8 boundary edges), not a round cord",
+    "ends": "both ends tuck under the ruffles or into the placket; no eyelet is modelled",
+    "closure": "decorative lacing over a sewn V; not functional",
+    "modelled": "flat strip",
+    "in_normal_map": "cloth grain",
+    "in_colour_only": "brown leather colour (Leather_Primary dye)"
+   },
+   "notes": "One of six separate cord strips (#04 #05 #07 #09 #11 #13) that together make the criss-cross; each is its own piece with ends hidden under a ruffle.",
+   "reference_value": 1,
+   "technique": [],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     -7,
+     144,
+     -10
+    ]
+   },
+   "name": "small ruffle tier, her left, low",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "short tier"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "single sheet, thickness share 0.70",
+    "ends": null,
+    "closure": null,
+    "modelled": "flutes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "114 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     143,
+     -12
+    ]
+   },
+   "name": "lacing cord segment 6, crossing the front opening",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "flat leather thong laid diagonally across the V opening"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M only, lies over the opening between the ruffles",
+    "edges": "flat thong with a thin box section; its open ends are square cut",
+    "ends": "the lower end bends sharply back toward the garment, as if through an eyelet; no eyelet is modelled",
+    "closure": "decorative lacing over a sewn V; not functional",
+    "modelled": "flat thong with a bent end",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather colour (Leather_Primary dye)"
+   },
+   "notes": "One of six separate thongs (#04 #05 #07 #09 #11 #13) that together make the criss-cross; this one hangs from #10.",
+   "reference_value": 1,
+   "technique": [
+    "104 tris, 5 x 3 x 2 cm, z 1.41-1.44 m",
+    "bend the thong's end into the garment to suggest an eyelet without modelling one"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 82,
+    "centroid_cm": [
+     6,
+     142,
+     -13
+    ]
+   },
+   "name": "small ruffle tier, her right, high",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "short tier"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "single sheet, thickness share 0.80",
+    "ends": null,
+    "closure": null,
+    "modelled": "flutes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "82 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     5,
+     140,
+     -15
+    ]
+   },
+   "name": "front ruffle, her right, lower tiers",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "waved frill continuing down the V"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M",
+    "edges": "turned-edge sheet, thickness share 0.88",
+    "ends": null,
+    "closure": null,
+    "modelled": "flutes",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "328 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     -5,
+     139,
+     -16
+    ]
+   },
+   "name": "front ruffle strip, lower, her left (group of 3)",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "two to three flutes continuing the cascade below #06"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only; hangs from #06 along the V edge",
+    "edges": "single layer with a rolled lip, thickness share 0.86",
+    "ends": "top tucks under #06; the bottom point overlaps the flare #22",
+    "closure": null,
+    "modelled": "flutes folded in the mesh",
+    "in_normal_map": "linen weave, creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "624 tris, 6 x 11 x 8 cm, z 1.34-1.45 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 1407,
+    "centroid_cm": [
+     -26,
+     139,
+     4
+    ]
+   },
+   "name": "full shirt sleeve bloused above the elbow, her left",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "full sleeve cut to the upper arm and bloused over the rolled cuff"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_L, Shoulder_L_Twist_01/_02 and Scapula_L",
+    "edges": "single sheet, thickness share 0.001 (measured): no inner face; the open bottom tucks inside the cuff",
+    "ends": "lower edge runs into the rolled cuff #25 at the upper arm (z 1.30 m)",
+    "closure": null,
+    "modelled": "blousing folds where the sleeve is pushed into the cuff, armhole seam line",
+    "in_normal_map": "small creases, weave, armhole seam stitching",
+    "in_colour_only": null
+   },
+   "notes": "Sleeve is a single-sided sheet; only the collar, cuffs and frills have thickness.",
+   "reference_value": 3,
+   "technique": [
+    "1,407 tris, 23 x 22 x 18 cm, z 1.30-1.52 m, 18 mm off the arm (median)",
+    "the sleeve ends above the elbow, so no fold has to survive the elbow bend"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 1343,
+    "centroid_cm": [
+     26,
+     139,
+     4
+    ]
+   },
+   "name": "full shirt sleeve with pushed-up folds, her right",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "mirror of #17"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_R and twist bones",
+    "edges": "single sheet, thickness share 0.001",
+    "ends": null,
+    "closure": null,
+    "modelled": "draped folds",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #17.",
+   "reference_value": 2,
+   "technique": [
+    "1,343 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 1123,
+    "centroid_cm": [
+     0,
+     135,
+     7
+    ]
+   },
+   "name": "shirt back panel bloused over a narrow hem band",
+   "type": "panel",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "back of the body, a centre-back fold modelled from the neck down"
+    },
+    {
+     "type": "hem",
+     "note": "narrow band at the hip; the panel blouses over it with modelled puckers"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine1/2_M, Scapula_L/_R",
+    "edges": "single sheet, thickness share 0.003; the band seam is a modelled step",
+    "ends": null,
+    "closure": null,
+    "modelled": "drape folds, centre-back fold, blousing and puckers at the band",
+    "in_normal_map": "fine creases, weave",
+    "in_colour_only": null
+   },
+   "notes": "The hem band is a strip of the same single sheet, not doubled; the blousing above it is what reads as a gathered hem.",
+   "reference_value": 2,
+   "technique": [
+    "1,123 tris, 34 x 41 x 13 cm, z 1.15-1.56 m, 12 mm off the skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 1639,
+    "centroid_cm": [
+     0,
+     135,
+     -7
+    ]
+   },
+   "name": "shirt front panel with V opening and placket, gathered hem (group of 2)",
+   "type": "panel",
+   "also": [
+    "placket",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "placket",
+     "note": "narrow band down each side of the V, small eyelets painted in"
+    },
+    {
+     "type": "hem",
+     "note": "gathered band at the hip"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine1/2_M, Scapula_R",
+    "edges": "open sheet, thickness share 0.10; placket edges turned",
+    "ends": null,
+    "closure": "V neck is open; lacing sits over it",
+    "modelled": "front drape, hem gathers",
+    "in_normal_map": "eyelets along the placket, creases, weave",
+    "in_colour_only": "small brown tag at the placket is colour"
+   },
+   "notes": "The base under the ruffles: plain V front with eyelets only in the maps. Good base to cut a laced shirt from.",
+   "reference_value": 3,
+   "technique": [
+    "1,639 tris, 34 x 43 x 22 cm, z 1.13-1.56 m",
+    "body cut sleeveless; sleeves are separate pieces"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     2,
+     134,
+     -16
+    ]
+   },
+   "name": "ruffle fragments, her right, behind the main cascade",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "hidden underlayers"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M",
+    "edges": "single sheet, thickness share 0.94",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "304 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 465,
+    "centroid_cm": [
+     1,
+     134,
+     -16
+    ]
+   },
+   "name": "flared jabot end below the V point",
+   "type": "ruffle",
+   "also": [],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "fan-shaped piece cut on the round: narrow top between two points at the V base, wavy hem in 4-5 flutes"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M; top edge sewn under the V point of #20, covered by #15/#16",
+    "edges": "single layer with a rolled lip on the wavy hem; thickness share 0.83",
+    "ends": null,
+    "closure": null,
+    "modelled": "flutes as large modelled folds",
+    "in_normal_map": "weave, fine creases along the flutes",
+    "in_colour_only": null
+   },
+   "notes": "The flare comes from a circular cut (hem far longer than the top), not from gathering. Closes the bottom of the cascade.",
+   "reference_value": 2,
+   "technique": [
+    "465 tris, 13 x 12 x 5 cm, z 1.28-1.40 m, 22 mm off the skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 254,
+    "centroid_cm": [
+     0,
+     133,
+     5
+    ]
+   },
+   "name": "sleeve cap inner lining, pair",
+   "type": "lining",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "closes the sleeve mouth at the shoulder"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_L/_R",
+    "edges": "open sheet, thickness share 0.20",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "254 tris for the pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 454,
+    "centroid_cm": [
+     0,
+     133,
+     6
+    ]
+   },
+   "name": "under-cuff crescent: hidden underside of the rolled cuff, pair",
+   "type": "cuff",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "thin crescent leaf closing the underside of the turned-back cuff, between sleeve and cuff"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_L/_R",
+    "edges": "single leaf; thickness share 1.0 because it lies against #25",
+    "ends": null,
+    "closure": null,
+    "modelled": "crescent leaf",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Seen only from below or behind the arm; fills the gap between the sleeve sheet #17/#18 and the cuff #25.",
+   "reference_value": 1,
+   "technique": [
+    "454 tris for the pair, z 1.30-1.38 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Outfit_Astarion_Body#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Outfit_Astarion_Body_Mesh",
+    "triangles": 870,
+    "centroid_cm": [
+     0,
+     133,
+     6
+    ]
+   },
+   "name": "rolled sleeve cuff above the elbow, pair",
+   "type": "cuff",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "turned-up band: thick rounded fold at the lower edge, single upper edge; the band's ends overlap in a small point on the inner arm"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Shoulder_L/_R (upper arm)",
+    "edges": "doubled band: outer and inner faces joined by a rounded roll at the bottom; upper edge single; thickness share 0.88",
+    "ends": "the band's ends overlap in a pointed tab on the inner arm",
+    "closure": "none; it is the sleeve end turned up",
+    "modelled": "band, roll and overlap point",
+    "in_normal_map": "weave, soft creases",
+    "in_colour_only": null
+   },
+   "notes": "A doubled band; the sleeve above it is a single sheet tucked inside its top. Pairs with the hidden underside #24.",
+   "reference_value": 3,
+   "technique": [
+    "870 tris for the pair, z 1.29-1.39 m, 9 mm off the arm",
+    "model the roll at the bottom as a rounded fold and tuck the sleeve sheet inside the top"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

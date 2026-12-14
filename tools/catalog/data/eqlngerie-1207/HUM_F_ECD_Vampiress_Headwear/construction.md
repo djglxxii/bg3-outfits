@@ -1,0 +1,3 @@
+Pieces: 2 meshes, 10,014 triangles (measured), all rigid on Head_M, 1 influence. Headwear.A (7,822): a thorn and horn crown round the head in 15 separate closed or near-closed solids; the main side masses (#09, 3,588) and openwork thorn rings (#07, 1,852) carry tall horns (#01), a V-shaped centre arch (#04) with small spikes and branches, temple thorns (#12, #13), a thin forehead band (#15) and a pointed brow jewel (#16). Headwear.Piercing.A (#14, 2,192): star earrings with a black cabochon, two jump rings and a crystal drop, fixed.
+
+Pieces touch or butt; nothing interpenetrates visibly (from the pictures). One material (EQL_ECD_A) is shared with the arms, gloves and boots. Off-skin figures are against a body without a head and mean nothing here.

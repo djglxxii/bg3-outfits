@@ -1,0 +1,919 @@
+{
+ "visual": "HUM_F_ARM_Cult_Absolute_Collar_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     157,
+     10
+    ]
+   },
+   "name": "fur tuft cards, eighteen, at the neck, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "720 triangles, 20.6 x 7.6 x 6.9 cm, off skin median 47.29 mm",
+    "bones Chest_M, Scapula_L, Neck_M; max 4 influences",
+    "thickness share 0.731, open sheet, mirrored pair, 18 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     157,
+     11
+    ]
+   },
+   "name": "fur tuft cards, seventeen, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 16.9 x 7.3 x 6.2 cm, off skin median 44.21 mm",
+    "bones Chest_M, Neck_M, Scapula_L; max 4 influences",
+    "thickness share 0.624, open sheet, mirrored pair, 17 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 2460,
+    "centroid_cm": [
+     1,
+     156,
+     6
+    ]
+   },
+   "name": "fur tuft cards, fifty-five, at the neck, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2460 triangles, 50.4 x 15.2 x 24.6 cm, off skin median 48.54 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.825, open sheet, mirrored pair, 55 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 3500,
+    "centroid_cm": [
+     0,
+     156,
+     4
+    ]
+   },
+   "name": "fur tuft cards, eighty-four, at the shoulder, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3500 triangles, 28.1 x 11.8 x 24.2 cm, off skin median 52.53 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.862, open sheet, mirrored pair, 84 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 4640,
+    "centroid_cm": [
+     0,
+     156,
+     5
+    ]
+   },
+   "name": "fur tuft cards, a hundred and thirteen, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4640 triangles, 33.3 x 12.3 x 27.9 cm, off skin median 56.04 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.866, open sheet, mirrored pair, 113 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     156,
+     2
+    ]
+   },
+   "name": "fur tuft cards, thirty, across the back",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 47.7 x 9.8 x 25.3 cm, off skin median 56.32 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.901, open sheet, 30 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 600,
+    "centroid_cm": [
+     2,
+     156,
+     6
+    ]
+   },
+   "name": "fur tuft cards, thirty, across the back, second",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 44.4 x 8.4 x 26.5 cm, off skin median 56.17 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.848, open sheet, 30 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 5200,
+    "centroid_cm": [
+     0,
+     155,
+     4
+    ]
+   },
+   "name": "fur tuft cards, a hundred and thirty, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5200 triangles, 39.4 x 12.8 x 27.2 cm, off skin median 55.1 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.89, open sheet, mirrored pair, 130 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 1980,
+    "centroid_cm": [
+     2,
+     154,
+     5
+    ]
+   },
+   "name": "fur tuft cards, ninety-six, at the back",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1980 triangles, 52.0 x 14.7 x 25.3 cm, off skin median 58.39 mm",
+    "bones Chest_M, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.839, open sheet, 96 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 1000,
+    "centroid_cm": [
+     1,
+     154,
+     6
+    ]
+   },
+   "name": "fur tuft cards, fifty, across the shoulders",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1000 triangles, 50.3 x 11.7 x 24.8 cm, off skin median 54.13 mm",
+    "bones Scapula_L, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.853, open sheet, 50 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 720,
+    "centroid_cm": [
+     -1,
+     154,
+     6
+    ]
+   },
+   "name": "fur tuft cards, fourteen, at the back",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "720 triangles, 50.8 x 13.2 x 24.6 cm, off skin median 50.2 mm",
+    "bones Chest_M, Shoulder_L_Twist_01, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.793, open sheet, 14 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 7180,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "fur tuft cards, a hundred and seventy-six, on the arm, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "7180 triangles, 46.7 x 13.5 x 26.0 cm, off skin median 55.33 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.883, open sheet, mirrored pair, 176 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 11360,
+    "centroid_cm": [
+     0,
+     152,
+     4
+    ]
+   },
+   "name": "fur tuft cards, two hundred and eighty-four, on the arm, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "11360 triangles, 55.7 x 13.0 x 24.0 cm, off skin median 59.69 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.905, open sheet, mirrored pair, 284 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 1240,
+    "centroid_cm": [
+     -1,
+     151,
+     0
+    ]
+   },
+   "name": "fur tuft cards, sixty-two, at the back",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1240 triangles, 55.1 x 13.3 x 24.0 cm, off skin median 54.26 mm",
+    "bones Chest_M, Shoulder_L_Twist_01, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.872, open sheet, 62 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Collar_C_Mesh",
+    "triangles": 1250,
+    "centroid_cm": [
+     0,
+     151,
+     1
+    ]
+   },
+   "name": "shoulder cape with high back",
+   "type": "cape",
+   "also": [
+    "capelet",
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1250 triangles, 63.0 x 33.4 x 34.8 cm, off skin median 51.05 mm",
+    "bones Chest_M, Neck_M, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.828, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 1360,
+    "centroid_cm": [
+     -1,
+     151,
+     4
+    ]
+   },
+   "name": "fur tuft cards, fourteen, on the arm, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1360 triangles, 54.8 x 16.0 x 22.2 cm, off skin median 59.94 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.868, open sheet, mirrored pair, 14 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     151,
+     3
+    ]
+   },
+   "name": "fur tuft cards, four, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 37.4 x 3.2 x 24.4 cm, off skin median 51.99 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.927, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     -18,
+     150,
+     -2
+    ]
+   },
+   "name": "fur tuft cards, four, her left",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 16.3 x 5.2 x 23.0 cm, off skin median 53.56 mm",
+    "bones Shoulder_L_Twist_01, Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.931, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Collar_C_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     150,
+     13
+    ]
+   },
+   "name": "small skull, pair",
+   "type": "skull",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 40.2 x 2.4 x 1.7 cm, off skin median 53.05 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     5,
+     150,
+     1
+    ]
+   },
+   "name": "fur tuft cards, six, her right",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 49.2 x 7.3 x 23.4 cm, off skin median 56.06 mm",
+    "bones Shoulder_R_Twist_01, Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.861, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     8,
+     150,
+     2
+    ]
+   },
+   "name": "fur tuft cards, fifteen, her right",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 54.3 x 8.4 x 23.1 cm, off skin median 56.51 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.899, open sheet, 15 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Collar_C_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     149,
+     -10
+    ]
+   },
+   "name": "braided cord, four pieces, pair",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "braid",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 27.3 x 7.6 x 9.2 cm, off skin median 52.24 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.632, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Collar_C_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     149,
+     -7
+    ]
+   },
+   "name": "small skull at the shoulder, pair",
+   "type": "skull",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 36.9 x 2.6 x 2.7 cm, off skin median 54.91 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.938, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Fur_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     149,
+     -4
+    ]
+   },
+   "name": "fur tuft cards, few, pair",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "feather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "fur",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 54.1 x 3.0 x 2.2 cm, off skin median 62.32 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.944, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Collar_C#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Collar_C_Mesh",
+    "triangles": 314,
+    "centroid_cm": [
+     0,
+     146,
+     -17
+    ]
+   },
+   "name": "skull in a triangle medallion",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "triangle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "314 triangles, 10.8 x 7.8 x 3.7 cm, off skin median 68.3 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.132, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

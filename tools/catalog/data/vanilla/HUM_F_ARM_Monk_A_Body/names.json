@@ -1,0 +1,585 @@
+{
+ "visual": "HUM_F_ARM_Monk_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 122,
+    "centroid_cm": [
+     -13,
+     153,
+     1
+    ]
+   },
+   "name": "padded shoulder roll",
+   "type": "pad",
+   "also": [
+    "roll",
+    "shoulder pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "122 triangles, 1.0 x 1.3 x 2.7 cm, off skin median 12.16 mm",
+    "bones Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.078, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 2026,
+    "centroid_cm": [
+     1,
+     146,
+     5
+    ]
+   },
+   "name": "sleeveless top with stand collar and corded yoke",
+   "type": "top",
+   "also": [
+    "shirt",
+    "yoke",
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "cording and seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2026 triangles, 33.1 x 42.4 x 16.1 cm, off skin median 11.81 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.2, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 95,
+    "centroid_cm": [
+     13,
+     145,
+     2
+    ]
+   },
+   "name": "underarm patch, her right",
+   "type": "patch",
+   "also": [
+    "gusset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "probably hidden",
+   "reference_value": 1,
+   "technique": [
+    "95 triangles, 6.7 x 17.9 x 17.7 cm, off skin median 0.6 mm",
+    "bones Scapula_R, Chest_M, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.254, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 93,
+    "centroid_cm": [
+     -13,
+     145,
+     3
+    ]
+   },
+   "name": "underarm patch, her left",
+   "type": "patch",
+   "also": [
+    "gusset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "probably hidden",
+   "reference_value": 1,
+   "technique": [
+    "93 triangles, 5.5 x 16.0 x 14.8 cm, off skin median 1.04 mm",
+    "bones Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.357, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 376,
+    "centroid_cm": [
+     25,
+     142,
+     0
+    ]
+   },
+   "name": "carved toggle plate on the shoulder",
+   "type": "toggle",
+   "also": [
+    "plate",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "376 triangles, 2.6 x 2.2 x 2.0 cm, off skin median 3.99 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.958, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 824,
+    "centroid_cm": [
+     28,
+     142,
+     2
+    ]
+   },
+   "name": "ribbed cord pair across the shoulder",
+   "type": "cord",
+   "also": [
+    "rope",
+    "piping"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "ribs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "824 triangles, 2.7 x 1.0 x 1.4 cm, off skin median 12.75 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.9, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 1789,
+    "centroid_cm": [
+     0,
+     141,
+     -6
+    ]
+   },
+   "name": "crossover wrap front with bandage wrapping",
+   "type": "wrap",
+   "also": [
+    "crossover",
+    "wrap top",
+    "bandage"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wrap folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1789 triangles, 33.0 x 41.8 x 20.2 cm, off skin median 12.99 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.14, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 378,
+    "centroid_cm": [
+     24,
+     141,
+     5
+    ]
+   },
+   "name": "twisted cord ring round the upper arm",
+   "type": "ring",
+   "also": [
+    "cord",
+    "arm band",
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the arm",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "twist",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "378 triangles, 5.4 x 6.9 x 10.3 cm, off skin median 2.59 mm",
+    "bones Shoulder_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     25,
+     140,
+     4
+    ]
+   },
+   "name": "twisted cord ring round the upper arm, second",
+   "type": "ring",
+   "also": [
+    "cord",
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "364 triangles, 5.7 x 6.7 x 10.0 cm, off skin median 2.5 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 378,
+    "centroid_cm": [
+     26,
+     139,
+     5
+    ]
+   },
+   "name": "twisted cord ring round the upper arm, third",
+   "type": "ring",
+   "also": [
+    "cord",
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "378 triangles, 2.7 x 8.1 x 9.9 cm, off skin median 2.67 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 1058,
+    "centroid_cm": [
+     0,
+     114,
+     0
+    ]
+   },
+   "name": "scroll-embossed waist sash with knot",
+   "type": "sash",
+   "also": [
+    "belt",
+    "obi",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the waist",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "knot",
+    "in_normal_map": "scrolls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1058 triangles, 31.4 x 9.1 x 23.2 cm, off skin median 17.69 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.112, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     112,
+     -13
+    ]
+   },
+   "name": "ornate scroll buckle plate with boss",
+   "type": "buckle",
+   "also": [
+    "plate",
+    "plaque",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrolls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "632 triangles, 11.5 x 12.8 x 2.9 cm, off skin median 21.94 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.008, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 210,
+    "centroid_cm": [
+     -11,
+     109,
+     -2
+    ]
+   },
+   "name": "small triangular front panel, her left",
+   "type": "panel",
+   "also": [
+    "flap",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "210 triangles, 17.4 x 9.7 x 22.7 cm, off skin median 12.95 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.83, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 210,
+    "centroid_cm": [
+     12,
+     109,
+     -2
+    ]
+   },
+   "name": "small triangular front panel, her right",
+   "type": "panel",
+   "also": [
+    "flap",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "210 triangles, 17.1 x 9.0 x 22.1 cm, off skin median 16.11 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.787, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     107,
+     -6
+    ]
+   },
+   "name": "narrow back band",
+   "type": "band",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 34.3 x 13.0 x 22.3 cm, off skin median 17.4 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.34, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Monk_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Body_Mesh",
+    "triangles": 561,
+    "centroid_cm": [
+     0,
+     104,
+     -13
+    ]
+   },
+   "name": "hanging knotted cord end, pair",
+   "type": "cord",
+   "also": [
+    "tassel",
+    "cord end",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "561 triangles, 12.1 x 10.0 x 2.3 cm, off skin median 34.61 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "visual": "HUM_F_Secret_Therapy_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Secret_Therapy_Gloves#01",
+   "match": {
+    "mesh": "Glove",
+    "triangles": 96,
+    "centroid_cm": [
+     -44,
+     128,
+     2
+    ]
+   },
+   "name": "glove top edge band, her left upper forearm",
+   "type": "trim",
+   "also": [
+    "glove"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "narrow raised band at the glove top"
+    }
+   ],
+   "construction": {
+    "held_by": "at the top of the glove #02, Elbow_L (measured)",
+    "edges": "open band, thickness share 0.11 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Left arm only.",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 5 x 8 x 8 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Gloves#02",
+   "match": {
+    "mesh": "Glove",
+    "triangles": 277,
+    "centroid_cm": [
+     -53,
+     123,
+     0
+    ]
+   },
+   "name": "lace glove sleeve, her left forearm",
+   "type": "glove",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "floral lace by colour and normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the forearm, Elbow_Twist_L, Wrist_L (measured)",
+    "edges": "open sheet, thickness 0 (measured): body-tight shell 1.8 mm off the skin",
+    "ends": null,
+    "closure": "none",
+    "modelled": "sleeve tube",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace pattern with sheer ground and sequins by colour"
+   },
+   "notes": "Single glove, left only (all bones _L).",
+   "reference_value": 2,
+   "technique": [
+    "277 triangles, 17 x 13 x 12 cm",
+    "a near copy of the body skin pushed out 1.8 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Gloves#03",
+   "match": {
+    "mesh": "Glove",
+    "triangles": 1754,
+    "centroid_cm": [
+     -67,
+     113,
+     -5
+    ]
+   },
+   "name": "lace glove hand, back and fingers, her left",
+   "type": "glove",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "leaf and flower lace by colour and normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hand, finger bones (measured)",
+    "edges": "open sheet 1.8 mm off the skin (measured)",
+    "ends": "fingers closed at the tips (from the pictures)",
+    "closure": null,
+    "modelled": "hand shape copied from the body",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace pattern"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,754 triangles, 16 x 12 x 12 cm",
+    "max 4 influences"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Secret_Therapy_Gloves#04",
+   "match": {
+    "mesh": "Glove",
+    "triangles": 1145,
+    "centroid_cm": [
+     -66,
+     112,
+     -5
+    ]
+   },
+   "name": "lace glove palm side, her left",
+   "type": "glove",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "lace by colour and normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "palm, Wrist_L and finger bones (measured)",
+    "edges": "open sheet 1.8 mm off the skin (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "palm shell",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace pattern"
+   },
+   "notes": "UV split from #03.",
+   "reference_value": 1,
+   "technique": [
+    "1,145 triangles"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

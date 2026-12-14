@@ -1,0 +1,142 @@
+{
+ "visual": "HUM_F_ARM_Barbarian_Karlach_A_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Gloves_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     129,
+     0
+    ]
+   },
+   "name": "thin strap on the forearm, pair",
+   "type": "strap",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 110.9 x 7.7 x 3.3 cm, off skin median 15.55 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences",
+    "thickness share 0.177, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Gloves_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -51,
+     128,
+     4
+    ]
+   },
+   "name": "small piece on the forearm",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 5.4 x 5.0 x 4.5 cm, off skin median 16.7 mm",
+    "bones Elbow_Twist_L, Elbow_L; max 2 influences",
+    "thickness share 0.258, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Gloves_Mesh",
+    "triangles": 3084,
+    "centroid_cm": [
+     2,
+     126,
+     1
+    ]
+   },
+   "name": "forearm wrap or bracer, pair",
+   "type": "bracer",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3084 triangles, 122.9 x 20.3 x 18.5 cm, off skin median 10.36 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.352, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Barbarian_Karlach_A_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_Karlach_A_Gloves_Mesh",
+    "triangles": 292,
+    "centroid_cm": [
+     -63,
+     118,
+     -3
+    ]
+   },
+   "name": "hand piece",
+   "type": "glove",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "292 triangles, 9.1 x 6.9 x 9.3 cm, off skin median 4.68 mm",
+    "bones Wrist_L, PinkyFinger0_L, RingFinger0_L; max 4 influences",
+    "thickness share 0.32, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

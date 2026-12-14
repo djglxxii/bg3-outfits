@@ -1,0 +1,142 @@
+{
+ "visual": "HUM_F_ARM_Maid_Shoes",
+ "_comment": "Filled by a naming pass; never rewritten by parts.py. Each entry is joined to parts.json by id, else by match (mesh, triangles, centroid_cm).",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Maid_Shoes#01",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Stockings",
+    "triangles": 2540,
+    "centroid_cm": [
+     -10,
+     44,
+     1
+    ]
+   },
+   "name": "thigh-high stocking with a lace top band, her left",
+   "type": "stocking",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "stocking",
+     "note": "skin tight from toe to upper thigh"
+    },
+    {
+     "type": "lace",
+     "note": "lace top band, pattern in the normal map, see-through in colour"
+    },
+    {
+     "type": "trim",
+     "note": "thin metal-coloured rim at the very top"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight on the leg (off skin 6 mm, measured); no garter on this mesh",
+    "edges": "open sheet, thickness share 0.005 (measured): skin-thin, top edge a small rolled rim",
+    "ends": null,
+    "closure": null,
+    "modelled": "stocking, top rim",
+    "in_normal_map": "lace pattern",
+    "in_colour_only": "lace see-through by alpha; dyes leather 0.83, cloth 0.15, metal 0.02 (measured)"
+   },
+   "technique": [
+    "2,540 triangles, 15 x 79 x 25 cm",
+    "skinned to Knee and Hip bones, max 3 influences; texel density 1,110/m, half the dress"
+   ],
+   "notes": "Unlike #02, this one has a lace top. Its bones (Knee_R) match its side; the earlier opposite-side mismatch was the catalogue's mirror bug, fixed 2026-12-11.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Shoes#02",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Stockings",
+    "triangles": 1936,
+    "centroid_cm": [
+     10,
+     33,
+     2
+    ]
+   },
+   "name": "plain thigh-high stocking, her right",
+   "type": "stocking",
+   "also": [],
+   "features": null,
+   "construction": {
+    "held_by": "skin tight on the leg (off skin 5 mm, measured)",
+    "edges": "open sheet, thickness share 0.005 (measured); plain top edge with a small rim",
+    "ends": null,
+    "closure": null,
+    "modelled": "stocking",
+    "in_normal_map": "fine grain",
+    "in_colour_only": "leather dye only (measured)"
+   },
+   "technique": [
+    "1,936 triangles, 14 x 74 x 25 cm, max 3 influences"
+   ],
+   "notes": "Not a mirror of #01: no lace top and 600 fewer triangles, so the pair does not match.",
+   "reference_value": 1,
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_Maid_Shoes#03",
+   "match": {
+    "mesh": "HUM_F_ARM_NNMaid_Shoes",
+    "triangles": 2876,
+    "centroid_cm": [
+     0,
+     8,
+     1
+    ]
+   },
+   "name": "pointed stiletto pumps with an ankle strap, a T-strap with an O-ring and a cut-out lattice vamp, pair",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "strap",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "shoe",
+     "note": "pointed-toe pump"
+    },
+    {
+     "type": "heel",
+     "note": "stiletto heel"
+    },
+    {
+     "type": "strap",
+     "note": "ankle strap joined to a T-strap"
+    },
+    {
+     "type": "ring",
+     "note": "O-ring where the T-strap meets the vamp"
+    },
+    {
+     "type": "trim",
+     "note": "open lattice cut-outs on the vamp"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid on the foot (rigid, 1 influence, measured) over the stockings",
+    "edges": "upper thickness share 0.53 (measured): straps and rim read as solid strips",
+    "ends": "ankle strap a closed loop",
+    "closure": "ankle strap (no buckle modelled)",
+    "modelled": "upper, heel, straps, O-ring, lattice",
+    "in_normal_map": null,
+    "in_colour_only": "dyes cloth secondary 0.53, cloth primary 0.42, metal 0.05 (measured)"
+   },
+   "technique": [
+    "2,876 triangles for the pair",
+    "rigid: whole shoe weighted to Knee_L/Knee_R only, 1 influence (measured); foot and toe do not bend"
+   ],
+   "notes": "Rigid weighting to the knee bone is unusual and means the shoe cannot flex at the ankle; check it in walk loops before copying.",
+   "reference_value": 2,
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

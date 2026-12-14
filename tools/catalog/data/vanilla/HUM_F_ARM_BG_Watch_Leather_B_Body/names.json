@@ -1,0 +1,879 @@
+{
+ "visual": "HUM_F_ARM_BG_Watch_Leather_B_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 100,
+    "centroid_cm": [
+     9,
+     153,
+     4
+    ]
+   },
+   "name": "leather strap with punched holes on the shoulder",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles, 2.5 x 3.4 x 11.8 cm, off skin median 7.91 mm",
+    "bones Scapula_R; max 4 influences",
+    "thickness share 0.721, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     3,
+     153,
+     3
+    ]
+   },
+   "name": "leather strap across the neck",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 14.9 x 8.4 x 19.0 cm, off skin median 8.32 mm",
+    "bones Chest_M, Neck_M, Scapula_L; max 4 influences",
+    "thickness share 0.865, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 100,
+    "centroid_cm": [
+     12,
+     153,
+     3
+    ]
+   },
+   "name": "leather strap on the shoulder, second",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles, 2.0 x 3.7 x 11.9 cm, off skin median 9.34 mm",
+    "bones Scapula_R; max 3 influences",
+    "thickness share 0.574, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 76,
+    "centroid_cm": [
+     7,
+     149,
+     -7
+    ]
+   },
+   "name": "leather strap end on the chest",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "76 triangles, 4.3 x 7.2 x 6.4 cm, off skin median 15.1 mm",
+    "bones Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.327, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 198,
+    "centroid_cm": [
+     18,
+     148,
+     3
+    ]
+   },
+   "name": "quilted sleeve cap, her right",
+   "type": "sleeve",
+   "also": [
+    "shoulder cap",
+    "pauldron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "198 triangles, 12.0 x 10.6 x 15.7 cm, off skin median 10.04 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.09, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     -21,
+     146,
+     4
+    ]
+   },
+   "name": "embossed leather shoulder cap, her left",
+   "type": "pauldron",
+   "also": [
+    "shoulder cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll emboss",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "320 triangles, 13.8 x 11.6 x 14.4 cm, off skin median 11.34 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.994, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -2,
+     146,
+     -10
+    ]
+   },
+   "name": "short strap end",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.1 x 1.4 x 1.1 cm, off skin median 19.13 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.976, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     -1,
+     145,
+     -11
+    ]
+   },
+   "name": "jagged hexagonal buckle frame with tongue, chest",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 4.3 x 3.7 x 2.8 cm, off skin median 18.51 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.896, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     6,
+     145,
+     13
+    ]
+   },
+   "name": "jagged hexagonal buckle frame with tongue, back",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 2.9 x 3.4 x 0.7 cm, off skin median 19.78 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.978, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     10,
+     144,
+     12
+    ]
+   },
+   "name": "strap with buckle over the shoulder, group",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 4.1 x 8.7 x 1.9 cm, off skin median 17.58 mm",
+    "bones Scapula_R, Chest_M; max 3 influences",
+    "thickness share 0.809, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 1280,
+    "centroid_cm": [
+     1,
+     143,
+     -8
+    ]
+   },
+   "name": "small hexagonal buckle frames, five",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1280 triangles, 23.6 x 25.7 x 10.4 cm, off skin median 11.59 mm",
+    "bones Chest_M, Scapula_R, Spine2_M; max 4 influences",
+    "thickness share 0.965, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 1753,
+    "centroid_cm": [
+     7,
+     142,
+     1
+    ]
+   },
+   "name": "layered leather pauldron with buckled straps, her right",
+   "type": "pauldron",
+   "also": [
+    "shoulder guard",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1753 triangles, 21.9 x 28.5 x 28.0 cm, off skin median 13.6 mm",
+    "bones Chest_M, Scapula_R, Spine2_M; max 4 influences",
+    "thickness share 0.624, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     7,
+     142,
+     1
+    ]
+   },
+   "name": "small strap keepers, four",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed bands",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 7.8 x 8.0 x 22.2 cm, off skin median 9.68 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.625, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 4352,
+    "centroid_cm": [
+     -4,
+     132,
+     0
+    ]
+   },
+   "name": "quilted long-sleeved jacket",
+   "type": "jacket",
+   "also": [
+    "gambeson",
+    "doublet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso and arms",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4352 triangles, 121.0 x 56.5 x 26.0 cm, off skin median 7.3 mm",
+    "bones Chest_M, Elbow_Twist_L, Spine1_M; max 4 influences",
+    "thickness share 0.305, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 370,
+    "centroid_cm": [
+     -39,
+     132,
+     2
+    ]
+   },
+   "name": "buckled strap round the forearm, her left",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "bracer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "370 triangles, 6.3 x 7.8 x 6.4 cm, off skin median 3.72 mm",
+    "bones Elbow_L; max 2 influences",
+    "thickness share 0.824, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 370,
+    "centroid_cm": [
+     39,
+     132,
+     2
+    ]
+   },
+   "name": "buckled strap round the forearm, her right",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "bracer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "370 triangles, 5.7 x 8.1 x 6.4 cm, off skin median 3.54 mm",
+    "bones Elbow_R; max 3 influences",
+    "thickness share 0.815, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     -8,
+     130,
+     -5
+    ]
+   },
+   "name": "leather strap round the waist, her left",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 14.4 x 3.9 x 24.4 cm, off skin median 9.9 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.939, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     128,
+     -1
+    ]
+   },
+   "name": "jagged hexagonal buckle frame with tongue, forearm, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 94.5 x 2.9 x 1.5 cm, off skin median 5.45 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.993, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 178,
+    "centroid_cm": [
+     0,
+     127,
+     0
+    ]
+   },
+   "name": "curved strap end, pair",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "178 triangles, 97.6 x 6.4 x 4.1 cm, off skin median 2.4 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.419, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     52,
+     124,
+     -4
+    ]
+   },
+   "name": "jagged hexagonal buckle frame with tongue, forearm",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 3.5 x 3.1 x 1.0 cm, off skin median 11.08 mm",
+    "bones Elbow_Twist_R; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     0,
+     124,
+     -3
+    ]
+   },
+   "name": "pointed strap tab, pair",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 108.7 x 4.5 x 1.6 cm, off skin median 8.73 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.591, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -5,
+     120,
+     -13
+    ]
+   },
+   "name": "buckle tongue",
+   "type": "buckle",
+   "also": [
+    "tongue",
+    "pin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 3.2 x 0.3 x 0.5 cm, off skin median 14.49 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     -3,
+     120,
+     -13
+    ]
+   },
+   "name": "jagged hexagonal buckle frame with tongue, waist, group",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 6.6 x 4.7 x 1.1 cm, off skin median 11.02 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.698, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 450,
+    "centroid_cm": [
+     -1,
+     119,
+     -8
+    ]
+   },
+   "name": "tooled belt with hanging tongue",
+   "type": "belt",
+   "also": [
+    "tongue",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "450 triangles, 25.8 x 18.8 x 21.6 cm, off skin median 16.44 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.921, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BG_Watch_Leather_B_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BG_Watch_Leather_B_Body_Mesh",
+    "triangles": 612,
+    "centroid_cm": [
+     0,
+     108,
+     -3
+    ]
+   },
+   "name": "short split peplum skirt",
+   "type": "peplum",
+   "also": [
+    "skirt",
+    "basque"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "612 triangles, 38.7 x 27.1 x 27.0 cm, off skin median 10.91 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.266, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

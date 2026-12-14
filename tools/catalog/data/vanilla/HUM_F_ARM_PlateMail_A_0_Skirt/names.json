@@ -1,0 +1,356 @@
+{
+ "visual": "HUM_F_ARM_PlateMail_A_0_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 186,
+    "centroid_cm": [
+     -12,
+     111,
+     3
+    ]
+   },
+   "name": "tasset plate on her right side, 1",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "186 triangles, 21.3 x 15.7 x 19.8 cm, off skin median 12.21 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.639, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     -12,
+     110,
+     -9
+    ]
+   },
+   "name": "tasset plate on her right side, 2",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 14.9 x 15.5 x 13.3 cm, off skin median 17.12 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.743, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 554,
+    "centroid_cm": [
+     4,
+     108,
+     0
+    ]
+   },
+   "name": "tasset plate on her right side, 3",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "554 triangles, 32.3 x 27.2 x 35.2 cm, off skin median 17.98 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.562, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_2_Mesh",
+    "triangles": 186,
+    "centroid_cm": [
+     -14,
+     104,
+     2
+    ]
+   },
+   "name": "tasset plate on her right side, 4",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "186 triangles, 19.1 x 23.9 x 25.8 cm, off skin median 11.45 mm",
+    "bones Root_M, Hip_L_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.573, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     4,
+     104,
+     -12
+    ]
+   },
+   "name": "tasset plate on her right side, 5",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 24.1 x 23.8 x 11.4 cm, off skin median 31.44 mm",
+    "bones Root_M, Hip_R_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.553, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_2_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     -14,
+     101,
+     1
+    ]
+   },
+   "name": "tasset plate on her right side, 6",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 20.4 x 27.8 x 26.7 cm, off skin median 14.53 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.54, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 258,
+    "centroid_cm": [
+     19,
+     98,
+     -1
+    ]
+   },
+   "name": "tasset plate on her right side, 7",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "258 triangles, 18.8 x 39.9 x 20.6 cm, off skin median 21.72 mm",
+    "bones Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.45, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#08",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 528,
+    "centroid_cm": [
+     8,
+     98,
+     -11
+    ]
+   },
+   "name": "tasset plate on her right side, 8",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "528 triangles, 31.4 x 38.6 x 15.6 cm, off skin median 39.29 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.297, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#09",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 190,
+    "centroid_cm": [
+     13,
+     97,
+     -12
+    ]
+   },
+   "name": "tasset plate on her right side, 9",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "190 triangles, 18.6 x 32.7 x 10.9 cm, off skin median 45.77 mm",
+    "bones Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.74, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_0_Skirt#10",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_0_Skirt_Mesh",
+    "triangles": 262,
+    "centroid_cm": [
+     13,
+     94,
+     11
+    ]
+   },
+   "name": "tasset plate on her right side, 10",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "262 triangles, 24.8 x 48.4 x 21.9 cm, off skin median 28.58 mm",
+    "bones Hip_R_Twist_01, Root_M, Hip_R; max 4 influences; cloth-simulated",
+    "thickness share 0.437, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

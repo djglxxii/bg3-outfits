@@ -1,0 +1,180 @@
+{
+ "visual": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve_Mesh",
+    "triangles": 572,
+    "centroid_cm": [
+     -22,
+     146,
+     4
+    ]
+   },
+   "name": "domed leather shoulder pauldron, her left",
+   "type": "pauldron",
+   "also": [
+    "shoulder guard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "closed shell (0.91)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "leather wear",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "572 triangles, 17.0 x 14.2 x 15.3 cm, off skin median 14.1 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02, Scapula_L; max 4 influences",
+    "thickness share 0.91, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_UnderShirt_Mesh",
+    "triangles": 200,
+    "centroid_cm": [
+     13,
+     142,
+     1
+    ]
+   },
+   "name": "undershirt cap sleeve edge at her right shoulder",
+   "type": "sleeve",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulder",
+    "edges": "sheet (0.19)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "200 triangles, 3.7 x 13.0 x 16.1 cm, off skin median 3.91 mm",
+    "bones Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.186, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve_Mesh",
+    "triangles": 1251,
+    "centroid_cm": [
+     -27,
+     138,
+     4
+    ]
+   },
+   "name": "fitted upper sleeve, her left",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "paper-thin (0.01)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1251 triangles, 38.0 x 30.1 x 16.0 cm, off skin median 5.93 mm",
+    "bones Shoulder_L_Twist_01, Elbow_L, Scapula_L; max 4 influences",
+    "thickness share 0.014, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve_Mesh",
+    "triangles": 1824,
+    "centroid_cm": [
+     -48,
+     125,
+     2
+    ]
+   },
+   "name": "embossed leather bracer with a flared top, her left",
+   "type": "bracer",
+   "also": [
+    "vambrace",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "sheet (0.24)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embossed scrolls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1824 triangles, 23.8 x 18.6 x 16.0 cm, off skin median 10.3 mm",
+    "bones Elbow_L, Wrist_L, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.241, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Sleeve_Mesh",
+    "triangles": 2920,
+    "centroid_cm": [
+     -66,
+     113,
+     -5
+    ]
+   },
+   "name": "full leather glove with modelled fingers, her left",
+   "type": "glove",
+   "also": [
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to hand and finger bones",
+    "edges": "paper-thin (0.02)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2920 triangles, 16.7 x 13.7 x 12.5 cm, off skin median 2.13 mm",
+    "bones Wrist_L, IndexFinger3_L, ThumbFinger3_L; max 4 influences",
+    "thickness share 0.018, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

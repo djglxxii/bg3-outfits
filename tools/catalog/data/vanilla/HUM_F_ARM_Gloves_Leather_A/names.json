@@ -1,0 +1,525 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Leather_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 356,
+    "centroid_cm": [
+     0,
+     127,
+     2
+    ]
+   },
+   "name": "padded forearm plate",
+   "type": "plate",
+   "also": [
+    "padded"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "356 triangles, 117.5 x 13.5 x 11.3 cm, off skin median 7.62 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.456, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 750,
+    "centroid_cm": [
+     0,
+     124,
+     -1
+    ]
+   },
+   "name": "pebbled strap with a buckle",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "750 triangles, 103.4 x 6.3 x 8.9 cm, off skin median 12.59 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.726, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "strap keeper",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 96.8 x 1.5 x 1.4 cm, off skin median 11.31 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.5, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 936,
+    "centroid_cm": [
+     0,
+     122,
+     -2
+    ]
+   },
+   "name": "tooled bracer with diamond pattern",
+   "type": "bracer",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "936 triangles, 134.0 x 14.5 x 14.4 cm, off skin median 13.59 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_L; max 4 influences",
+    "thickness share 0.758, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 410,
+    "centroid_cm": [
+     0,
+     122,
+     -3
+    ]
+   },
+   "name": "buckle frame",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "410 triangles, 105.5 x 1.8 x 1.6 cm, off skin median 11.73 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.748, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     122,
+     2
+    ]
+   },
+   "name": "strap keeper, second",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 97.4 x 1.2 x 1.5 cm, off skin median 10.21 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.544, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 116,
+    "centroid_cm": [
+     0,
+     121,
+     4
+    ]
+   },
+   "name": "pointed strap tongue end",
+   "type": "strap",
+   "also": [
+    "tongue"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "116 triangles, 97.9 x 0.8 x 3.6 cm, off skin median 14.48 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.636, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     0,
+     121,
+     0
+    ]
+   },
+   "name": "pebbled strap with holes",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 109.0 x 5.3 x 7.9 cm, off skin median 9.25 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.711, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "strap keeper, third",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 104.9 x 1.4 x 1.3 cm, off skin median 8.32 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.706, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "strap keeper, fourth",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 105.5 x 1.2 x 1.3 cm, off skin median 8.64 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.603, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 604,
+    "centroid_cm": [
+     0,
+     120,
+     -5
+    ]
+   },
+   "name": "buckle frame on the hand",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "604 triangles, 113.1 x 2.1 x 2.1 cm, off skin median 8.57 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.958, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 404,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "pebbled strap round the wrist",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "404 triangles, 118.5 x 4.6 x 7.2 cm, off skin median 7.3 mm",
+    "bones Wrist_L, Wrist_R, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.665, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "strap keeper on the hand",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 113.7 x 2.0 x 1.5 cm, off skin median 6.18 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 0.5, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 116,
+    "centroid_cm": [
+     0,
+     118,
+     1
+    ]
+   },
+   "name": "pointed strap tongue end, second",
+   "type": "strap",
+   "also": [
+    "tongue"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "116 triangles, 115.9 x 1.6 x 4.2 cm, off skin median 13.42 mm",
+    "bones Wrist_R, Wrist_L; max 2 influences",
+    "thickness share 0.758, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_A_Mesh",
+    "triangles": 3298,
+    "centroid_cm": [
+     0,
+     117,
+     -3
+    ]
+   },
+   "name": "glove with a turned cuff",
+   "type": "glove",
+   "also": [
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3298 triangles, 144.7 x 26.4 x 20.4 cm, off skin median 4.34 mm",
+    "bones Wrist_L, Wrist_R, Elbow_R; max 4 influences",
+    "thickness share 0.022, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

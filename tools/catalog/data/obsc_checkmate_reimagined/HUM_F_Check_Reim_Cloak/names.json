@@ -1,0 +1,85 @@
+{
+ "visual": "HUM_F_Check_Reim_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Check_Reim_Cloak#01",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Cloak_1",
+    "triangles": 17880,
+    "centroid_cm": [
+     0,
+     150,
+     4
+    ]
+   },
+   "name": "shoulder ornament ring, pair: open acanthus scroll ring round each shoulder",
+   "type": "pauldron",
+   "also": [
+    "filigree",
+    "brooch"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "modelled acanthus scrolls"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_L/R and shoulder twists (measured)",
+    "edges": "thickness share 0.36 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "scrolls in real geometry",
+    "in_normal_map": "fine relief",
+    "in_colour_only": "bronze dye"
+   },
+   "notes": "Holds and hides the top edges of the panels (from the picture).",
+   "reference_value": 3,
+   "technique": [
+    "17,880 triangles the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Cloak#02",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Cloak_2",
+    "triangles": 3912,
+    "centroid_cm": [
+     0,
+     122,
+     13
+    ]
+   },
+   "name": "inner hanging panel, pair: single cloth sheet from each shoulder",
+   "type": "cape",
+   "also": [
+    "panel",
+    "mantle"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "single sheet, hangs to mid-thigh"
+    }
+   ],
+   "construction": {
+    "held_by": "cloth simulated (measured); proxy is a 3,912-triangle copy (measured)",
+    "edges": "single sheet, thickness share 0.001 (measured)",
+    "ends": "free hem",
+    "closure": null,
+    "modelled": "the sheet",
+    "in_normal_map": "folds",
+    "in_colour_only": "painted border"
+   },
+   "notes": "Top edge hidden under the ring #01.",
+   "reference_value": 2,
+   "technique": [
+    "3,912 triangles (measured)",
+    "vertex colour magenta gradient = cloth weights (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

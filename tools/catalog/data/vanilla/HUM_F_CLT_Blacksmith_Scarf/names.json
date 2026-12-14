@@ -1,0 +1,50 @@
+{
+ "visual": "HUM_F_CLT_Blacksmith_Scarf",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Blacksmith_Scarf#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Scarf_Mesh",
+    "triangles": 1800,
+    "centroid_cm": [
+     1,
+     157,
+     1
+    ]
+   },
+   "name": "folded neckerchief, point at the front, knotted at the centre back",
+   "type": "neckerchief",
+   "also": [
+    "knot",
+    "wrap"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knot at the centre back of the neck: the two ends cross in an X with a small modelled lump"
+    },
+    {
+     "type": "wrap",
+     "note": "bandana folded into a band, deeper at the front with the triangle's point under it"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck, Chest_M 784, Neck_M 116 (measured)",
+    "edges": "closed shell (0.27), folded edges modelled",
+    "ends": "two short pointed ends rise from the back knot, one to each side, curling up and out like horns; skinned, not simulated",
+    "closure": "tied knot at centre back",
+    "modelled": "folded band, front point, crossed knot and ends",
+    "in_normal_map": "creases",
+    "in_colour_only": "grey undyed colour map with stains"
+   },
+   "notes": "Knot sits at the centre back (back view of the sheet), not at the side.",
+   "reference_value": 3,
+   "technique": [
+    "1,800 triangles, 15 x 14 x 17 cm",
+    "no cloth; ends weighted to Chest_M"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

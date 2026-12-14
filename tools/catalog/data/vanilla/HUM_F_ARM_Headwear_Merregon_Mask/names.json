@@ -1,0 +1,107 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Merregon_Mask",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Merregon_Mask#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Merregon_Mask_Mesh",
+    "triangles": 343,
+    "centroid_cm": [
+     0,
+     172,
+     -5
+    ]
+   },
+   "name": "inner piece",
+   "type": "mask",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "343 triangles, 17.1 x 23.0 x 11.4 cm, off skin median 174.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.588, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Merregon_Mask#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Merregon_Mask_Mesh",
+    "triangles": 3598,
+    "centroid_cm": [
+     0,
+     171,
+     -9
+    ]
+   },
+   "name": "mask shell",
+   "type": "mask",
+   "also": [
+    "helmet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3598 triangles, 17.6 x 23.2 x 15.1 cm, off skin median 191.03 mm",
+    "bones ; max None influences",
+    "thickness share 0.292, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Merregon_Mask#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Merregon_Mask_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     171,
+     -10
+    ]
+   },
+   "name": "small piece, pair",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 8.4 x 2.4 x 2.0 cm, off skin median 190.79 mm",
+    "bones ; max None influences",
+    "thickness share 0.75, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

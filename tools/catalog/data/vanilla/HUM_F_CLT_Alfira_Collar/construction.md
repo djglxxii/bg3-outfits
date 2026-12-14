@@ -1,0 +1,3 @@
+Alfira's jester collar (camp item Alfira). 2,468 triangles drawn, LOD1 1,233. A 952-triangle open-sheet collar of pointed flaps in two dye colours, skinned to Chest_M, scapulae and shoulder twists; no cloth. 15 bell balls of 80 triangles each sit on the tips, each rigid to one bone; the bell mouth is only a normal-map slot. The front opening is bridged by a 9 cm flat strap with a grooved barrel toggle at each end, the toggles sitting on the collar edges; nothing modelled lets it open.
+
+Lesson: points that lift with the arm need only shoulder-twist weights, no simulation. A toggle-and-strap bridge reads as a fastening without any loop or hole.

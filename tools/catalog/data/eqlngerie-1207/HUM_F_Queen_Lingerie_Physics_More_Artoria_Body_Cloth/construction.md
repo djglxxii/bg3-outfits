@@ -1,0 +1,1 @@
+Pieces: the skirt's two long cape panels (waist to mid-calf), 3 meshes named Body.Skirt.Cape of 1,920 each: 2 drawn (#01, #02, Cloth flag) and 1 ClothPhysics proxy (not drawn) (measured). Single sheet, gold border by colour, 96 mm median off the body. Hang from the skirt waist. Lesson: draw two faces and drive them from one proxy.

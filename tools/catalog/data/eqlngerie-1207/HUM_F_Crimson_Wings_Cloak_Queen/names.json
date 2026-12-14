@@ -1,0 +1,1071 @@
+{
+ "visual": "HUM_F_Crimson_Wings_Cloak_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#01",
+   "match": {
+    "mesh": "Body.Jacket.UV2",
+    "triangles": 3104,
+    "centroid_cm": [
+     -3,
+     160,
+     1
+    ]
+   },
+   "name": "ruffled collar frill, her left half, eyelet lace edge",
+   "type": "ruffle",
+   "also": [
+    "collar",
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "gathered folds modelled round the collar top"
+    },
+    {
+     "type": "lace",
+     "note": "eyelet holes along the edge"
+    }
+   ],
+   "construction": {
+    "held_by": "stands on the collar #14, Neck_M 1,634 / Head_M 122",
+    "edges": "doubled: thickness share 0.876; eyelet holes cut by alpha (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ruffle folds",
+    "in_normal_map": "eyelet relief",
+    "in_colour_only": "white; eyelets by alpha"
+   },
+   "notes": "Measured zone 'head' is from height; it is the collar.",
+   "reference_value": 3,
+   "technique": [
+    "3,104 tris for half the ruffle, 8.6 x 10.6 x 15.5 cm",
+    "max 3 influences",
+    "off the skin 55 mm median: stands off the neck"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#02",
+   "match": {
+    "mesh": "Body.Jacket.UV2",
+    "triangles": 2778,
+    "centroid_cm": [
+     4,
+     160,
+     0
+    ]
+   },
+   "name": "ruffled collar frill, her right half",
+   "type": "ruffle",
+   "also": [
+    "collar",
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "gathered folds"
+    },
+    {
+     "type": "lace",
+     "note": "eyelet edge by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "on the collar, Neck_M 1,483",
+    "edges": "doubled, thickness share 0.888",
+    "ends": null,
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": "eyelet relief",
+    "in_colour_only": "white"
+   },
+   "notes": "Mirror of #01; together 5,882 tris, the whole UV2 mesh.",
+   "reference_value": 2,
+   "technique": [
+    "2,778 tris",
+    "off the skin 55 mm median"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#03",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 246,
+    "centroid_cm": [
+     -3,
+     159,
+     2
+    ]
+   },
+   "name": "inside of the stand collar, her left",
+   "type": "lining",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the stand"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the collar, Neck_M 140",
+    "edges": "thickness share 0.586",
+    "ends": null,
+    "closure": null,
+    "modelled": "shape",
+    "in_normal_map": "fabric grain",
+    "in_colour_only": "dark"
+   },
+   "notes": "A low-poly inner face; the outer stand belongs to #14.",
+   "reference_value": 1,
+   "technique": [
+    "246 tris, 5.8 x 8.7 x 11.5 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#04",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 282,
+    "centroid_cm": [
+     2,
+     159,
+     2
+    ]
+   },
+   "name": "inside of the stand collar, her right",
+   "type": "lining",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the stand"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the collar, Neck_M 151",
+    "edges": "thickness share 0.515",
+    "ends": null,
+    "closure": null,
+    "modelled": "shape",
+    "in_normal_map": "fabric grain",
+    "in_colour_only": "dark"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "282 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#05",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 6914,
+    "centroid_cm": [
+     0,
+     156,
+     9
+    ]
+   },
+   "name": "frog closure at the collar, two rosettes and a knot button, blue",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "two four-petal rosettes"
+    },
+    {
+     "type": "knot",
+     "note": "button at the centre"
+    }
+   ],
+   "construction": {
+    "held_by": "closes the collar stand at the throat, Chest_M 3,469; separable (measured)",
+    "edges": "smooth tube, many sides (from the pictures)",
+    "ends": null,
+    "closure": "the collar's real closure (from the pictures)",
+    "modelled": "rosettes and button",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "blue"
+   },
+   "notes": "Over twice the dress frogs' count for the same design.",
+   "reference_value": 2,
+   "technique": [
+    "6,914 tris, 8.9 x 3.2 x 1.6 cm: the densest frog in the set",
+    "off the skin 14 mm median"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-neck-frogs",
+    "what": "frog cluster round the gem brooch at the jacket's collar",
+    "role": "collar closure"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#06",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 1088,
+    "centroid_cm": [
+     0,
+     154,
+     -4
+    ]
+   },
+   "name": "small cord loops at the collar, pair",
+   "type": "cord",
+   "also": [
+    "frog closure"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "a teardrop loop"
+    }
+   ],
+   "construction": {
+    "held_by": "beside the brooch, Chest_M 560",
+    "edges": "tube, thickness share 1.0",
+    "ends": "both ends tucked under the rosettes",
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "gold"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,088 tris for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-neck-frogs",
+    "what": "frog cluster round the gem brooch at the jacket's collar",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#07",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 530,
+    "centroid_cm": [
+     0,
+     154,
+     9
+    ]
+   },
+   "name": "oval faceted gem drop under the brooch",
+   "type": "gem",
+   "also": [
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "oval stone in a bezel with a bail"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs under the brooch #08, Chest_M 265",
+    "edges": "closed (open_sheet false)",
+    "ends": null,
+    "closure": null,
+    "modelled": "oval dome, bezel, bail",
+    "in_normal_map": "the facets (plain clay is a smooth dome)",
+    "in_colour_only": "dark red"
+   },
+   "notes": "Facets are normal map only.",
+   "reference_value": 2,
+   "technique": [
+    "530 tris, 1.7 x 2.5 x 1.2 cm",
+    "max 4 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-neck-frogs",
+    "what": "frog cluster round the gem brooch at the jacket's collar",
+    "role": "drop"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#08",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 1854,
+    "centroid_cm": [
+     0,
+     154,
+     -5
+    ]
+   },
+   "name": "gem brooch with a beaded rim at the throat",
+   "type": "brooch",
+   "also": [
+    "gem",
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "large oval stone, facets in the normal map"
+    },
+    {
+     "type": "brooch",
+     "note": "rim of about 20 modelled bead balls on the top and sides"
+    }
+   ],
+   "construction": {
+    "held_by": "centre of the frog cluster, Chest_M 929",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "stone dome, bezel, beads",
+    "in_normal_map": "facets",
+    "in_colour_only": "dark red stone, silver"
+   },
+   "notes": "Beads are geometry; the cut stone is faked on a smooth dome.",
+   "reference_value": 3,
+   "technique": [
+    "1,854 tris, 3.9 x 3.2 x 2.5 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-neck-frogs",
+    "what": "frog cluster round the gem brooch at the jacket's collar",
+    "role": "centre"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#09",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 1152,
+    "centroid_cm": [
+     0,
+     154,
+     -5
+    ]
+   },
+   "name": "long teardrop cord loops either side of the brooch, pair",
+   "type": "cord",
+   "also": [
+    "frog closure"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "long loop"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 592; separable",
+    "edges": "tube",
+    "ends": "ends under the rosettes",
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "gold"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,152 tris for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-neck-frogs",
+    "what": "frog cluster round the gem brooch at the jacket's collar",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#10",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 2528,
+    "centroid_cm": [
+     0,
+     153,
+     -5
+    ]
+   },
+   "name": "trefoil cord rosettes either side of the brooch, pair",
+   "type": "frog closure",
+   "also": [
+    "cord",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "three-loop rosette, one tube crossing itself"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 1,294",
+    "edges": "smooth tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "rosette",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "gold"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,528 tris for the pair, 1,264 each"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-neck-frogs",
+    "what": "frog cluster round the gem brooch at the jacket's collar",
+    "role": "rosette"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#11",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 1440,
+    "centroid_cm": [
+     0,
+     153,
+     -6
+    ]
+   },
+   "name": "figure-eight cord loops under the brooch, pair",
+   "type": "cord",
+   "also": [
+    "frog closure"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "double loop"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 736",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "loops",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "gold"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,440 tris for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-neck-frogs",
+    "what": "frog cluster round the gem brooch at the jacket's collar",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#12",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     150,
+     -8
+    ]
+   },
+   "name": "hanging cord from the brooch, her right",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "straight rope"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the brooch, rigid to Chest_M, 1 influence (measured)",
+    "edges": "tube",
+    "ends": "ends in the carved cylinder #16",
+    "closure": null,
+    "modelled": "straight tube",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "brown"
+   },
+   "notes": "Rigid: it will not swing.",
+   "reference_value": 1,
+   "technique": [
+    "256 tris, 6.2 cm long",
+    "rigid"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#13",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     150,
+     -8
+    ]
+   },
+   "name": "hanging cord from the brooch, her left",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "straight rope"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Chest_M (measured)",
+    "edges": "tube",
+    "ends": "ends in #17",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "brown"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "256 tris",
+    "rigid"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#14",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 8148,
+    "centroid_cm": [
+     0,
+     148,
+     -1
+    ]
+   },
+   "name": "cropped jacket body with the stand collar and piping, open front",
+   "type": "bolero",
+   "also": [
+    "jacket",
+    "collar",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "bolero",
+     "note": "cropped body ending above the bust, open back cut away"
+    },
+    {
+     "type": "collar",
+     "note": "stand collar"
+    },
+    {
+     "type": "piping",
+     "note": "double gold piping lines along the edges"
+    }
+   ],
+   "construction": {
+    "held_by": "on the shoulders and upper chest, Chest_M 2,178 / Scapula_L 688 / Neck_M 664",
+    "edges": "mostly single sheet: thickness share 0.166; edges a rolled rim",
+    "ends": null,
+    "closure": "open front held at the throat by the frog #05",
+    "modelled": "body, collar stand, rims",
+    "in_normal_map": "piping, folds",
+    "in_colour_only": "dark red; piping gold"
+   },
+   "notes": "Cut for the larger-bust body: structure only. The back is cut away to the shoulder blades.",
+   "reference_value": 2,
+   "technique": [
+    "8,148 tris for both fronts and the yoke",
+    "off the skin 22 mm median (bust)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#15",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 397,
+    "centroid_cm": [
+     0,
+     147,
+     1
+    ]
+   },
+   "name": "inner back yoke facing",
+   "type": "lining",
+   "also": [],
+   "features": [
+    {
+     "type": "lining",
+     "note": "low-poly inner face"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 117, Scapula_R/L",
+    "edges": "single sheet: thickness 0.051",
+    "ends": null,
+    "closure": null,
+    "modelled": "shape",
+    "in_normal_map": "grain",
+    "in_colour_only": "dark"
+   },
+   "notes": "Fragment; partly under the skin.",
+   "reference_value": 1,
+   "technique": [
+    "397 tris",
+    "off the skin -3.6 mm median: sits inside the skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#16",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 32,
+    "centroid_cm": [
+     1,
+     146,
+     -11
+    ]
+   },
+   "name": "carved jade cylinder end on the hanging cord, her right",
+   "type": "pendant",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "8-sided cylinder with a dragon carving"
+    }
+   ],
+   "construction": {
+    "held_by": "on the end of cord #12, rigid Chest_M",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "plain cylinder",
+    "in_normal_map": "the dragon carving",
+    "in_colour_only": "jade green"
+   },
+   "notes": "All detail from the normal map: a cheap, effective cord end.",
+   "reference_value": 2,
+   "technique": [
+    "32 tris for a cylinder of 0.8 x 2.2 cm",
+    "rigid"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#17",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 32,
+    "centroid_cm": [
+     -1,
+     146,
+     -12
+    ]
+   },
+   "name": "carved jade cylinder end on the hanging cord, her left",
+   "type": "pendant",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "8-sided cylinder with a carving"
+    }
+   ],
+   "construction": {
+    "held_by": "on the end of cord #13, rigid",
+    "edges": "closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "cylinder",
+    "in_normal_map": "carving",
+    "in_colour_only": "jade"
+   },
+   "notes": "Twin of #16.",
+   "reference_value": 1,
+   "technique": [
+    "32 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#18",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 9754,
+    "centroid_cm": [
+     -2,
+     129,
+     2
+    ]
+   },
+   "name": "long sleeves, pair, with folds at the elbow",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "fitted long sleeve, modelled folds at the elbow and wrist"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the jacket armhole (touches #14), skinned Elbow_Twist_R 763 / L 696, Elbow_L 676",
+    "edges": "mostly single sheet: thickness 0.195",
+    "ends": null,
+    "closure": "pulled on over the hand",
+    "modelled": "sleeve, main folds",
+    "in_normal_map": "small creases",
+    "in_colour_only": "dark red; gold scroll braid at the cuff"
+   },
+   "notes": "Folds at the elbow are geometry, so they show in silhouette.",
+   "reference_value": 2,
+   "technique": [
+    "9,754 tris for the pair",
+    "max 4 influences",
+    "off the skin 20 mm median"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#19",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 576,
+    "centroid_cm": [
+     -52,
+     123,
+     5
+    ]
+   },
+   "name": "cuff loop of the cuff frog, her left",
+   "type": "frog closure",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "the loop half"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_L 295",
+    "edges": "tube",
+    "ends": null,
+    "closure": "receives the button #23",
+    "modelled": "loop",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "blue"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "576 tris"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-cuff-frogs",
+    "what": "frog closure on each turned-back sleeve cuff",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#20",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 2119,
+    "centroid_cm": [
+     -2,
+     122,
+     1
+    ]
+   },
+   "name": "turned-back cuffs, pair",
+   "type": "cuff",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "turned-back cuff, inside shown"
+    }
+   ],
+   "construction": {
+    "held_by": "on the sleeve end, Elbow_Twist",
+    "edges": "partly doubled: thickness 0.711",
+    "ends": null,
+    "closure": null,
+    "modelled": "cuff",
+    "in_normal_map": "grain",
+    "in_colour_only": "dark"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,119 tris for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-cuff-frogs",
+    "what": "frog closure on each turned-back sleeve cuff",
+    "role": "cuff"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#21",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 3810,
+    "centroid_cm": [
+     51,
+     122,
+     6
+    ]
+   },
+   "name": "cuff frog with rosette, loop and knot button, her right",
+   "type": "frog closure",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "rosette with long loop"
+    },
+    {
+     "type": "knot",
+     "note": "button a sculpted lump, weave in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "on the cuff, Elbow_Twist_R 1,102 / Elbow_R 812",
+    "edges": "smooth tube",
+    "ends": "doubled stem",
+    "closure": "button in loop",
+    "modelled": "rosette, loop, button lump",
+    "in_normal_map": "rope twist, button weave",
+    "in_colour_only": "blue"
+   },
+   "notes": "Left side is split as #19 + #22 + #23 = 3,810.",
+   "reference_value": 3,
+   "technique": [
+    "3,810 tris for a whole cuff frog",
+    "max 2 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-cuff-frogs",
+    "what": "frog closure on each turned-back sleeve cuff",
+    "role": "closure"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#22",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 2528,
+    "centroid_cm": [
+     -51,
+     122,
+     5
+    ]
+   },
+   "name": "cuff frog rosette, her left",
+   "type": "frog closure",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "four-petal rosette"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_L 964",
+    "edges": "tube; closed",
+    "ends": null,
+    "closure": null,
+    "modelled": "rosette",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "blue"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,528 tris"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-cuff-frogs",
+    "what": "frog closure on each turned-back sleeve cuff",
+    "role": "rosette"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#23",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 706,
+    "centroid_cm": [
+     -50,
+     120,
+     6
+    ]
+   },
+   "name": "cuff knot button, her left",
+   "type": "frog closure",
+   "also": [
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knot button: sculpted lump in plain clay, strands in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_L 304",
+    "edges": "thickness 0.561",
+    "ends": "doubled stem",
+    "closure": "into the loop #19",
+    "modelled": "lump",
+    "in_normal_map": "woven strands",
+    "in_colour_only": "blue"
+   },
+   "notes": "Shows the faked button; compare the dress's modelled #13.",
+   "reference_value": 2,
+   "technique": [
+    "706 tris"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-cuff-frogs",
+    "what": "frog closure on each turned-back sleeve cuff",
+    "role": "button"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#24",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 5056,
+    "centroid_cm": [
+     0,
+     119,
+     5
+    ]
+   },
+   "name": "frog rosettes on the outer sleeve above the cuff, pair",
+   "type": "frog closure",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "four-petal rosettes"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist_R 749 / L 698",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "rosettes",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "blue"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "5,056 tris for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-cuff-frogs",
+    "what": "frog closure on each turned-back sleeve cuff",
+    "role": "rosette"
+   }
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Cloak_Queen#25",
+   "match": {
+    "mesh": "Body.Jacket.UV1",
+    "triangles": 1152,
+    "centroid_cm": [
+     0,
+     119,
+     4
+    ]
+   },
+   "name": "loop cords of the sleeve frogs, pair",
+   "type": "cord",
+   "also": [
+    "frog closure"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "loop"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist",
+    "edges": "tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "blue"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,152 tris for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "jacket-cuff-frogs",
+    "what": "frog closure on each turned-back sleeve cuff",
+    "role": "loop"
+   }
+  }
+ ]
+}

@@ -1,0 +1,655 @@
+{
+ "visual": "HUM_F_CLT_Shirt_Cook_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -2,
+     145,
+     -11
+    ]
+   },
+   "name": "front lacing cord segment, top, her left, running up into the neckline",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each. Top end runs up the opening edge.",
+   "reference_value": 2,
+   "technique": [
+    "80 triangles, 1.4 x 3.5 x 1.5 cm, z 1.427-1.462 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     3,
+     143,
+     -12
+    ]
+   },
+   "name": "front lacing cord segment, top, her right",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each. Mirror of #01.",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 2.0 x 5.2 x 2.7 cm, z 1.411-1.462 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     0,
+     142,
+     -12
+    ]
+   },
+   "name": "front lacing cord segment, first cross, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 5.1 x 3.7 x 2.8 cm, z 1.403-1.439 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     142,
+     -12
+    ]
+   },
+   "name": "front lacing cord segment, first cross, other strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 2,
+   "technique": [
+    "104 triangles, 4.4 x 3.0 x 2.5 cm, z 1.407-1.436 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 4237,
+    "centroid_cm": [
+     -1,
+     138,
+     -1
+    ]
+   },
+   "name": "shirt and leather jerkin in one mesh: stand-collar shirt front and back, sleeveless laced jerkin with back yoke, belt round the waist, split hem",
+   "type": "jacket",
+   "also": [
+    "tunic",
+    "belt",
+    "lacing",
+    "collar",
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "small stand collar of the shirt"
+    },
+    {
+     "type": "jacket",
+     "note": "sleeveless jerkin, front laced, split at centre front and back"
+    },
+    {
+     "type": "belt",
+     "note": "belt band round the waist, modelled"
+    },
+    {
+     "type": "eyelet",
+     "note": "eyelets painted along the front edges"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders; Chest/Spine2/Scapula/Root (measured)",
+    "edges": "open sheet, thickness share 0.385 (measured)",
+    "ends": null,
+    "closure": "front X-lacing (separate tube parts) and belt",
+    "modelled": "jerkin over shirt as one shell, belt band, collar",
+    "in_normal_map": "leather creases, top stitching, shirt gathers",
+    "in_colour_only": "leather/cloth split by the mask; white stitching and eyelets in colour"
+   },
+   "notes": "The shirt shows only at collar and sleeves; under the jerkin there is no separate shirt layer. Not an apron: the item shows no apron and no apron ties.",
+   "reference_value": 3,
+   "technique": [
+    "4,237 triangles, 40.1 x 68.7 x 30.0 cm, z 0.903-1.589 m",
+    "bones Chest_M, Spine2_M, Scapula_L, Root_M; max 4 influences",
+    "thickness share 0.39 for the whole torso: shirt under the jerkin is mostly cut away"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     136,
+     -14
+    ]
+   },
+   "name": "front lacing cord segment, second cross, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 4.2 x 4.0 x 2.0 cm, z 1.342-1.382 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     136,
+     -14
+    ]
+   },
+   "name": "front lacing cord segment, second cross, other strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 3.6 x 4.5 x 1.9 cm, z 1.337-1.382 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 2378,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "full shirt sleeves with leather bracers over the forearm, pair",
+   "type": "sleeve",
+   "also": [
+    "vambrace",
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "full shirt sleeve, folds modelled"
+    },
+    {
+     "type": "cuff",
+     "note": "leather forearm cover with stitching, painted over the sleeve"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the jerkin armhole; Elbow/Elbow_Twist (measured)",
+    "edges": "closed shell, thickness share 0.07 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sleeve volume and folds",
+    "in_normal_map": "folds, bracer stitching",
+    "in_colour_only": "bracer leather by mask only"
+   },
+   "notes": "The forearm bracer is texture on the sleeve, not a separate shell.",
+   "reference_value": 2,
+   "technique": [
+    "2,378 triangles, 122.8 x 36.5 x 16.3 cm, z 1.172-1.537 m",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.07: single sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     0,
+     128,
+     -13
+    ]
+   },
+   "name": "front lacing cord segment, third cross, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 3.3 x 5.6 x 1.9 cm, z 1.251-1.307 m",
+    "bones Chest_M, Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     128,
+     -13
+    ]
+   },
+   "name": "front lacing cord segment, third cross, other strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 3.7 x 4.3 x 1.3 cm, z 1.258-1.301 m",
+    "bones Chest_M, Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     1,
+     122,
+     -13
+    ]
+   },
+   "name": "belt buckle frame, D-shaped, front centre",
+   "type": "buckle",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "open D frame, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "on the belt band of #05, Spine2/Spine1 (measured)",
+    "edges": "open sheet, thickness share 0.511 (measured)",
+    "ends": null,
+    "closure": "buckle of the belt",
+    "modelled": "frame",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "150 triangles, 3.8 x 3.2 x 0.6 cm, z 1.198-1.231 m",
+    "bones Spine2_M, Spine1_M; max 3 influences",
+    "thickness share 0.51"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     1,
+     121,
+     -13
+    ]
+   },
+   "name": "buckle prong / belt end strip across the buckle",
+   "type": "buckle",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "flat bar across the frame"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the buckle #11",
+    "edges": "flat card, thickness share 0.2 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "bar",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 2.8 x 0.4 x 0.3 cm, z 1.213-1.216 m",
+    "bones Spine2_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     -1,
+     118,
+     -13
+    ]
+   },
+   "name": "front lacing cord segment, below the belt, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 3.4 x 4.1 x 1.6 cm, z 1.158-1.199 m",
+    "bones Spine1_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     -1,
+     118,
+     -13
+    ]
+   },
+   "name": "front lacing cord segment, below the belt, other strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 3.4 x 3.7 x 2.5 cm, z 1.159-1.196 m",
+    "bones Spine1_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     -1,
+     111,
+     -13
+    ]
+   },
+   "name": "front lacing cord segment, lowest cross, one strand",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 4.4 x 4.0 x 2.0 cm, z 1.087-1.127 m",
+    "bones Spine1_M; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Cook_A#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Cook_A_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     -1,
+     110,
+     -13
+    ]
+   },
+   "name": "front lacing cord segment, lowest cross, other strand, ending at the hem split",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing span of the X lacing, a separate closed tube"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the jerkin front, Chest_M/Spine (measured)",
+    "edges": "closed tube (thickness share 0.93-1.0, measured)",
+    "ends": "ends tucked into the eyelets (eyelets in colour/normal map)",
+    "closure": null,
+    "modelled": "cord span as a round tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "One of 12 lacing spans (#01-#04, #06, #07, #09, #10, #13-#16), 80-112 triangles each.",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 4.2 x 4.5 x 2.0 cm, z 1.082-1.127 m",
+    "bones Spine1_M, Root_M; max 4 influences"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

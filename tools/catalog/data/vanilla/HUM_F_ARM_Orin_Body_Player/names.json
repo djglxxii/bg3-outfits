@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_ARM_Orin_Body_Player",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Orin_Body_Player#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Body_Player_Mesh",
+    "triangles": 7426,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "long gloves, pair",
+   "type": "glove",
+   "also": [
+    "opera glove"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "7426 triangles, 122.6 x 36.1 x 16.4 cm, off skin median 7.23 mm",
+    "bones Elbow_R, Elbow_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.115, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Orin_Body_Player#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Body_Player_Mesh",
+    "triangles": 9828,
+    "centroid_cm": [
+     0,
+     124,
+     -2
+    ]
+   },
+   "name": "bodysuit",
+   "type": "bodysuit",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "9828 triangles, 39.2 x 77.9 x 30.6 cm, off skin median 8.02 mm",
+    "bones Chest_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.033, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

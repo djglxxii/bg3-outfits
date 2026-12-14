@@ -1,0 +1,210 @@
+{
+ "visual": "HUM_F_ARM_ChainShirt_Shadowheart_A_Sleeves_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Sleeves_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Sleeves_B_Mesh",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     138,
+     4
+    ]
+   },
+   "name": "fitted sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "768 triangles, 95.8 x 28.7 x 12.5 cm, off skin median 3.77 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Elbow_R; max 4 influences",
+    "thickness share 0.078, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Sleeves_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Sleeves_B_Mesh",
+    "triangles": 660,
+    "centroid_cm": [
+     0,
+     128,
+     5
+    ]
+   },
+   "name": "forearm strap layer, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "660 triangles, 95.2 x 10.7 x 11.1 cm, off skin median 10.03 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.983, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Sleeves_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Sleeves_B_Mesh",
+    "triangles": 1188,
+    "centroid_cm": [
+     0,
+     127,
+     2
+    ]
+   },
+   "name": "forearm bracer layer, pair",
+   "type": "vambrace",
+   "also": [
+    "bracer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1188 triangles, 110.1 x 11.6 x 8.4 cm, off skin median 6.78 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Sleeves_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Sleeves_B_Mesh",
+    "triangles": 1516,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "forearm bracer, pair",
+   "type": "vambrace",
+   "also": [
+    "bracer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1516 triangles, 120.7 x 16.4 x 15.0 cm, off skin median 5.0 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.939, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Sleeves_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Sleeves_B_Mesh",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     124,
+     0
+    ]
+   },
+   "name": "forearm strap, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 116.9 x 13.8 x 5.5 cm, off skin median 7.13 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences",
+    "thickness share 0.987, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_Shadowheart_A_Sleeves_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Chainshirt_Shadowheart_A_Sleeves_B_Mesh",
+    "triangles": 556,
+    "centroid_cm": [
+     0,
+     124,
+     -3
+    ]
+   },
+   "name": "forearm strap, third, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "556 triangles, 116.1 x 10.9 x 4.5 cm, off skin median 7.5 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences",
+    "thickness share 0.925, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

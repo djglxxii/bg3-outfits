@@ -1,0 +1,69 @@
+{
+ "visual": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Garter",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Lingerie_Pack_04_No_BT1_SLG_Garter#01",
+   "match": {
+    "mesh": "Garter",
+    "triangles": 1632,
+    "centroid_cm": [
+     0,
+     101,
+     1
+    ]
+   },
+   "name": "lace garter belt with four suspender straps, sliders, small bows and clips, all on one alpha-cut shell",
+   "type": "garter belt",
+   "also": [
+    "garter strap",
+    "lace",
+    "bow",
+    "slider",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "garter belt",
+     "note": "lace belt with scalloped lower edge"
+    },
+    {
+     "type": "garter strap",
+     "note": "four straps, cut by the alpha"
+    },
+    {
+     "type": "slider",
+     "note": "strap sliders, normal map relief only"
+    },
+    {
+     "type": "bow",
+     "note": "small bows at the strap tops, normal map relief only"
+    },
+    {
+     "type": "knot",
+     "note": "bow knots are relief only"
+    },
+    {
+     "type": "clasp",
+     "note": "clip at the strap ends, normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight shell from the waist to mid-thigh, 9.3 mm off (median, measured); skinned Root_M 510, Hip twist_01 170 each, twist_02 7",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": "strap ends stop on the thigh where the stocking top is",
+    "closure": null,
+    "modelled": "a skirt-like shell to mid-thigh",
+    "in_normal_map": "lace, bows, sliders, clips",
+    "in_colour_only": "straps and lace outline cut by the alpha (CHAR_BASE_AlphaTest)"
+   },
+   "notes": "Whole garter system as one alpha card shell; hardware is flat relief. Cheap, reads at distance, flat close up.",
+   "reference_value": 3,
+   "technique": [
+    "1,632 triangles for everything",
+    "straps follow Hip twist_01, so they stretch with the thigh like skin"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

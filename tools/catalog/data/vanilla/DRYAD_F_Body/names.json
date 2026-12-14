@@ -1,0 +1,508 @@
+{
+ "visual": "DRYAD_F_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "DRYAD_F_Body#01",
+   "match": {
+    "mesh": "DRYAD_F_Body_Clover_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     -21,
+     143,
+     3
+    ]
+   },
+   "name": "clover cluster on the arm, her right",
+   "type": "leaf",
+   "also": [
+    "clover",
+    "foliage"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 27.1 x 22.1 x 15.0 cm, off skin median 7.61 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02, Scapula_L; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#02",
+   "match": {
+    "mesh": "DRYAD_F_Body_Clover_Mesh",
+    "triangles": 468,
+    "centroid_cm": [
+     22,
+     143,
+     3
+    ]
+   },
+   "name": "clover cluster on the arm, second, her right",
+   "type": "leaf",
+   "also": [
+    "clover"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 27.1 x 21.6 x 16.0 cm, off skin median 6.88 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02, Scapula_R; max 4 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#03",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 2266,
+    "centroid_cm": [
+     0,
+     136,
+     -10
+    ]
+   },
+   "name": "body skin, front torso",
+   "type": "body skin",
+   "also": [
+    "body",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2266 triangles, 32.5 x 52.2 x 20.2 cm, off skin median 2.78 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#04",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 812,
+    "centroid_cm": [
+     0,
+     135,
+     6
+    ]
+   },
+   "name": "body skin, back",
+   "type": "body skin",
+   "also": [
+    "body",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "812 triangles, 32.5 x 49.3 x 12.5 cm, off skin median 4.44 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#05",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 2186,
+    "centroid_cm": [
+     0,
+     135,
+     3
+    ]
+   },
+   "name": "body skin, arm, pair",
+   "type": "body skin",
+   "also": [
+    "body",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2186 triangles, 119.5 x 34.3 x 14.7 cm, off skin median 4.06 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Elbow_R; max 4 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#06",
+   "match": {
+    "mesh": "DRYAD_F_Body_Clover_Mesh",
+    "triangles": 1913,
+    "centroid_cm": [
+     0,
+     114,
+     2
+    ]
+   },
+   "name": "clover clusters down the back",
+   "type": "leaf",
+   "also": [
+    "clover"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1913 triangles, 37.7 x 77.5 x 26.7 cm, off skin median 5.15 mm",
+    "bones Root_M, Chest_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.994, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#07",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 3508,
+    "centroid_cm": [
+     0,
+     113,
+     -5
+    ]
+   },
+   "name": "body skin, hand and forearm, pair",
+   "type": "body skin",
+   "also": [
+    "hand",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3508 triangles, 145.7 x 12.9 x 12.7 cm, off skin median 1.98 mm",
+    "bones IndexFinger3_L, IndexFinger3_R, RingFinger3_R; max 4 influences",
+    "thickness share 0.096, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#08",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 2290,
+    "centroid_cm": [
+     0,
+     112,
+     -5
+    ]
+   },
+   "name": "body skin, hand, second, pair",
+   "type": "body skin",
+   "also": [
+    "hand",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2290 triangles, 144.5 x 10.6 x 12.4 cm, off skin median 1.01 mm",
+    "bones Wrist_R, Wrist_L, IndexFinger3_L; max 4 influences",
+    "thickness share 0.001, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#09",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 568,
+    "centroid_cm": [
+     0,
+     97,
+     8
+    ]
+   },
+   "name": "body skin, hips",
+   "type": "body skin",
+   "also": [
+    "body",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "568 triangles, 37.2 x 29.0 x 13.4 cm, off skin median 2.67 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#10",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     96,
+     -6
+    ]
+   },
+   "name": "body skin, hips, second",
+   "type": "body skin",
+   "also": [
+    "body",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 37.2 x 28.2 x 10.7 cm, off skin median 3.59 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#11",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     0,
+     92,
+     -1
+    ]
+   },
+   "name": "body skin, crotch",
+   "type": "body skin",
+   "also": [
+    "body",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 6.7 x 14.9 x 9.0 cm, off skin median 1.88 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#12",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 1252,
+    "centroid_cm": [
+     0,
+     48,
+     4
+    ]
+   },
+   "name": "body skin, leg, pair",
+   "type": "body skin",
+   "also": [
+    "leg",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1252 triangles, 35.5 x 73.6 x 21.0 cm, off skin median -0.42 mm",
+    "bones Knee_R, Knee_L, Hip_L; max 3 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#13",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 1804,
+    "centroid_cm": [
+     0,
+     2,
+     -6
+    ]
+   },
+   "name": "body skin, foot, pair",
+   "type": "body skin",
+   "also": [
+    "foot",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1804 triangles, 30.0 x 10.1 x 25.4 cm, off skin median 0.58 mm",
+    "bones Toes_L, Toes_R, Ankle_L; max 3 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Body#14",
+   "match": {
+    "mesh": "DRYAD_F_Body_Mesh",
+    "triangles": 924,
+    "centroid_cm": [
+     0,
+     0,
+     -9
+    ]
+   },
+   "name": "body skin, sole, pair",
+   "type": "body skin",
+   "also": [
+    "foot",
+    "skin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "924 triangles, 29.7 x 2.2 x 24.7 cm, off skin median 0.52 mm",
+    "bones Toes_L, Toes_R, Ankle_L; max 2 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

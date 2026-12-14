@@ -1,0 +1,117 @@
+{
+ "visual": "HUM_F_ARM_Robe_Lorroakan_A_Bracer",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_Lorroakan_A_Bracer#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Lorroakan_A_Bracer_Mesh",
+    "triangles": 2260,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "long gauntlet sleeve laced up the outside, pair",
+   "type": "bracer",
+   "also": [
+    "gauntlet",
+    "sleeve",
+    "vambrace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embossing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2260 triangles, 130.4 x 17.6 x 16.3 cm, off skin median 9.6 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 3 influences",
+    "thickness share 0.412, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Lorroakan_A_Bracer#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Lorroakan_A_Bracer_Mesh",
+    "triangles": 4848,
+    "centroid_cm": [
+     0,
+     123,
+     3
+    ]
+   },
+   "name": "twisted lacing cord with mushroom studs, pair",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "stud",
+    "eyelet",
+    "criss-cross"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": "twist and studs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "4848 triangles, 107.7 x 7.0 x 8.5 cm, off skin median 9.27 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.992, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Lorroakan_A_Bracer#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Lorroakan_A_Bracer_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "embossed wrist band, pair",
+   "type": "cuff",
+   "also": [
+    "band",
+    "bracelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the wrist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll emboss",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 120.7 x 5.3 x 7.1 cm, off skin median 10.64 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_R; max 3 influences",
+    "thickness share 0.729, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

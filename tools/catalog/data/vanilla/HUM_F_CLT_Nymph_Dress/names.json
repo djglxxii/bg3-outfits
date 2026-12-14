@@ -1,0 +1,324 @@
+{
+ "visual": "HUM_F_CLT_Nymph_Dress",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Nymph_Dress#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Nymph_Dress_Mesh",
+    "triangles": 914,
+    "centroid_cm": [
+     0,
+     137,
+     -6
+    ]
+   },
+   "name": "halter bodice front, deep V, embossed leaf pattern",
+   "type": "bodice",
+   "also": [
+    "halter",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "halter bodice front, deep V, embossed leaf pattern"
+    },
+    {
+     "type": "halter",
+     "note": "straps run up from the front to the neck"
+    },
+    {
+     "type": "embossing",
+     "note": "leaf and bead relief in the NM"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (256), Spine2_M, Scapula_L/R",
+    "edges": "open sheet, thickness share 0.651 (measured)",
+    "ends": null,
+    "closure": "none seen; open sides",
+    "modelled": "bodice shape",
+    "in_normal_map": "leaf/bead relief",
+    "in_colour_only": null
+   },
+   "notes": "Skin-tight (4 mm off skin); double shell (thickness share 0.65).",
+   "reference_value": 2,
+   "technique": [
+    "914 triangles, 27.4 x 38.1 x 20.3 cm",
+    "cloth-flagged mesh, bones Chest_M (256), Spine2_M (140), Scapula_R (51), max 4 influences",
+    "off the skin median 4.29 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Nymph_Dress#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Nymph_Dress_Mesh",
+    "triangles": 701,
+    "centroid_cm": [
+     5,
+     135,
+     7
+    ]
+   },
+   "name": "bodice back-side panel, her right, with a small knot button",
+   "type": "bodice",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "bodice back-side panel, her right, with a small knot button"
+    },
+    {
+     "type": "button",
+     "note": "small toggle at the side"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M, Scapula_R",
+    "edges": "open sheet, thickness share 0.61 (measured)",
+    "ends": null,
+    "closure": "button at the side (from the picture)",
+    "modelled": "panel and toggle",
+    "in_normal_map": "vein relief",
+    "in_colour_only": null
+   },
+   "notes": "Pair of #03.",
+   "reference_value": 2,
+   "technique": [
+    "701 triangles, 14.5 x 36.6 x 12.4 cm",
+    "cloth-flagged mesh, bones Chest_M (212), Spine2_M (85), Scapula_R (49), max 4 influences",
+    "off the skin median 7.13 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Nymph_Dress#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Nymph_Dress_Mesh",
+    "triangles": 464,
+    "centroid_cm": [
+     -7,
+     135,
+     6
+    ]
+   },
+   "name": "bodice back-side panel, her left",
+   "type": "bodice",
+   "also": [],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "bodice back-side panel, her left"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M, Scapula_L",
+    "edges": "open sheet, thickness share 0.493 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "panel",
+    "in_normal_map": "vein relief",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #02.",
+   "reference_value": 2,
+   "technique": [
+    "464 triangles, 13.7 x 36.9 x 12.5 cm",
+    "cloth-flagged mesh, bones Chest_M (117), Spine2_M (94), Scapula_L (48), max 4 influences",
+    "off the skin median 4.97 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Nymph_Dress#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Nymph_Dress_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     -8,
+     88,
+     -12
+    ]
+   },
+   "name": "narrow leaf-shaped hip panel, her left",
+   "type": "panel",
+   "also": [
+    "leaf"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "narrow leaf-shaped hip panel, her left"
+    },
+    {
+     "type": "leaf",
+     "note": "long leaf-shaped overlay"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_L_Twist_01 (212), Root_M",
+    "edges": "open sheet, thickness share 0.882 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "doubled panel (0.88)",
+    "in_normal_map": "edge relief",
+    "in_colour_only": null
+   },
+   "notes": "Sits 53 mm off the skin; an overskirt petal.",
+   "reference_value": 2,
+   "technique": [
+    "508 triangles, 9.1 x 54.6 x 11.0 cm",
+    "cloth-flagged mesh, bones Hip_L_Twist_01 (212), Root_M (53), Spine1_M (32), max 4 influences",
+    "off the skin median 52.92 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Nymph_Dress#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Nymph_Dress_Mesh",
+    "triangles": 1807,
+    "centroid_cm": [
+     2,
+     78,
+     -12
+    ]
+   },
+   "name": "long overskirt petal, her right, hip to shin",
+   "type": "panel",
+   "also": [
+    "leaf"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "long overskirt petal, her right, hip to shin"
+    },
+    {
+     "type": "leaf",
+     "note": "petal-shaped overlay with scalloped edge"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R/L_Twist_01, Root_M, Knees; proxy-driven",
+    "edges": "open sheet, thickness share 0.875 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "doubled panel (0.88)",
+    "in_normal_map": "edge relief",
+    "in_colour_only": null
+   },
+   "notes": "1,807 tris, 97 cm long.",
+   "reference_value": 2,
+   "technique": [
+    "1,807 triangles, 27.3 x 96.7 x 13.2 cm",
+    "cloth-flagged mesh, bones Hip_R_Twist_01 (361), Root_M (174), Hip_L_Twist_01 (138), max 4 influences",
+    "off the skin median 61.16 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Nymph_Dress#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Nymph_Dress_Mesh",
+    "triangles": 2316,
+    "centroid_cm": [
+     -1,
+     69,
+     9
+    ]
+   },
+   "name": "floor-length underskirt, back layer",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "floor-length underskirt, back layer"
+    },
+    {
+     "type": "skirt",
+     "note": "straight column skirt"
+    },
+    {
+     "type": "hem",
+     "note": "hem at 0.08 m"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/R, Root_M, Hips; follows the 1,008-tri proxy",
+    "edges": "open sheet, thickness share 0.934 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "double shell (0.93)",
+    "in_normal_map": "vein relief",
+    "in_colour_only": null
+   },
+   "notes": "Intertwined with #07: two closed shells of the same column skirt.",
+   "reference_value": 3,
+   "technique": [
+    "2,316 triangles, 40.4 x 112.8 x 17.9 cm",
+    "cloth-flagged mesh, bones Knee_L (250), Root_M (216), Knee_R (207), max 4 influences",
+    "off the skin median 30.07 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Nymph_Dress#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Nymph_Dress_Mesh",
+    "triangles": 2320,
+    "centroid_cm": [
+     0,
+     64,
+     -9
+    ]
+   },
+   "name": "floor-length overskirt front layer with split hem",
+   "type": "skirt",
+   "also": [
+    "skirt",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "floor-length overskirt front layer with split hem"
+    },
+    {
+     "type": "skirt",
+     "note": "front panel over the column skirt"
+    },
+    {
+     "type": "hem",
+     "note": "split, curved hem"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/R, Hip twists; proxy-driven",
+    "edges": "open sheet, thickness share 0.949 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "double shell (0.95)",
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "2,320 tris, 62 mm off skin.",
+   "reference_value": 3,
+   "technique": [
+    "2,320 triangles, 37.1 x 114.2 x 13.0 cm",
+    "cloth-flagged mesh, bones Knee_R (274), Knee_L (263), Hip_R_Twist_01 (181), max 4 influences",
+    "off the skin median 61.78 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

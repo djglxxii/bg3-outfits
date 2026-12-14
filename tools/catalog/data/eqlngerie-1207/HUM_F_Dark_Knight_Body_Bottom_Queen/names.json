@@ -1,0 +1,371 @@
+{
+  "visual": "HUM_F_Dark_Knight_Body_Bottom_Queen",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#01",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 282,
+        "centroid_cm": [
+          -9,
+          112,
+          -11
+        ]
+      },
+      "name": "scalloped C-ring hanger on the belt, her left front",
+      "type": "ring",
+      "also": [
+        "belt",
+        "hook"
+      ],
+      "features": [
+        {
+          "type": "ring",
+          "note": "open C ring with lobed outline, threaded on the belt"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M (97), Root_M (82), max 3 (measured); hangs on the belt #17 (from the left panel)",
+        "edges": "flat strip, thickness share 0.03 (measured)",
+        "ends": "open C, blunt lobed ends",
+        "closure": null,
+        "modelled": "ring outline",
+        "in_normal_map": null,
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Probably a sword hanger loop (from the picture); nothing hangs in it. same construction as HUM_F_Dark_Knight_Body#16; cut for the larger-bust body: structure only",
+      "reference_value": 1,
+      "technique": [
+        "282 triangles, 12 x 12 x 3 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "dk-belt",
+        "what": "belt with clawed hip plates",
+        "role": "hanger"
+      }
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#02",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 590,
+        "centroid_cm": [
+          0,
+          111,
+          -1
+        ]
+      },
+      "name": "belt: closed leather band round the low waist with a buckle tongue at the front",
+      "type": "belt",
+      "also": [
+        "buckle"
+      ],
+      "features": [
+        {
+          "type": "buckle",
+          "note": "tongue modelled as a thin rod; no frame visible"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (293), Spine1_M (55), max 4 (measured)",
+        "edges": "closed band, thickness share 0.07 (measured); edges as two moulded ridges",
+        "ends": null,
+        "closure": "buckle tongue only (from the pictures)",
+        "modelled": "band, ridges, tongue",
+        "in_normal_map": "leather grain",
+        "in_colour_only": "Leather_Primary 0.99 (measured)"
+      },
+      "notes": "Carries the clawed hip plates #19-#22 and the C-ring #16. same construction as HUM_F_Dark_Knight_Body#17; cut for the larger-bust body: structure only",
+      "reference_value": 2,
+      "technique": [
+        "590 triangles, 32 x 7 x 25 cm, 11 mm median off skin"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "dk-belt",
+        "what": "belt with clawed hip plates",
+        "role": "belt"
+      }
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#03",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 450,
+        "centroid_cm": [
+          2,
+          110,
+          0
+        ]
+      },
+      "name": "second belt band, slung lower at the back and over her right hip",
+      "type": "belt",
+      "also": [
+        "strap"
+      ],
+      "features": [
+        {
+          "type": "belt",
+          "note": "low slung band, crosses the first"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (208), Spine1_M (43), Hip_R_Twist_01 (19), max 4 (measured)",
+        "edges": "band with turned edges, thickness share 0.10 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "band, ridges",
+        "in_normal_map": "small holes/studs",
+        "in_colour_only": "Leather_Primary 1.0 (measured)"
+      },
+      "notes": "same construction as HUM_F_Dark_Knight_Body#18; cut for the larger-bust body: structure only",
+      "reference_value": 2,
+      "technique": [
+        "450 triangles, 34 x 14 x 28 cm"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "dk-belt",
+        "what": "belt with clawed hip plates",
+        "role": "second belt"
+      }
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#04",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 530,
+        "centroid_cm": [
+          15,
+          108,
+          10
+        ]
+      },
+      "name": "clawed hip plate on the belt, her right side: crescent with claw points and interlace relief",
+      "type": "plate",
+      "also": [
+        "spike",
+        "interlace"
+      ],
+      "features": [
+        {
+          "type": "interlace",
+          "note": "looped cord relief, normal map"
+        },
+        {
+          "type": "spike",
+          "note": "claw points modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (266), Hip_R_Twist_01 (1), max 4 (measured); sits on the belt, nothing visible fastens it",
+        "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+        "ends": "claw tips",
+        "closure": null,
+        "modelled": "outline, claws, thickness",
+        "in_normal_map": "interlace",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Four identical claws (#19-#22) placed round the belt; the measured 'hip plate' is a small clasp-sized ornament. same construction as HUM_F_Dark_Knight_Body#19; cut for the larger-bust body: structure only",
+      "reference_value": 2,
+      "technique": [
+        "530 triangles, 4 x 8 x 7 cm, 34 mm off skin",
+        "closed solid at 2,620 texels/m, about 2.5x the rest"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "dk-belt",
+        "what": "belt with clawed hip plates",
+        "role": "claw ornament"
+      }
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#05",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 530,
+        "centroid_cm": [
+          1,
+          107,
+          -13
+        ]
+      },
+      "name": "clawed hip plate on the belt, front centre: crescent with claw points and interlace relief",
+      "type": "plate",
+      "also": [
+        "spike",
+        "interlace"
+      ],
+      "features": [
+        {
+          "type": "interlace",
+          "note": "looped cord relief, normal map"
+        },
+        {
+          "type": "spike",
+          "note": "claw points modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (227), Spine1_M (40) (measured); sits on the belt",
+        "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+        "ends": "claw tips",
+        "closure": null,
+        "modelled": "outline, claws, thickness",
+        "in_normal_map": "interlace",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Same mesh as #19, placed again. same construction as HUM_F_Dark_Knight_Body#20; cut for the larger-bust body: structure only",
+      "reference_value": 1,
+      "technique": [
+        "530 triangles, 7 x 9 x 2 cm",
+        "closed solid, 0 boundary edges (measured)"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "dk-belt",
+        "what": "belt with clawed hip plates",
+        "role": "claw ornament"
+      }
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#06",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 530,
+        "centroid_cm": [
+          19,
+          107,
+          -3
+        ]
+      },
+      "name": "clawed hip plate on the belt, her right: crescent with claw points and interlace relief",
+      "type": "plate",
+      "also": [
+        "spike",
+        "interlace"
+      ],
+      "features": [
+        {
+          "type": "interlace",
+          "note": "looped cord relief, normal map"
+        },
+        {
+          "type": "spike",
+          "note": "claw points modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (200), Hip_R_Twist_01 (67) (measured); sits on the belt",
+        "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+        "ends": "claw tips",
+        "closure": null,
+        "modelled": "outline, claws, thickness",
+        "in_normal_map": "interlace",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Same mesh as #19, placed again. same construction as HUM_F_Dark_Knight_Body#21; cut for the larger-bust body: structure only",
+      "reference_value": 1,
+      "technique": [
+        "530 triangles, 3 x 8 x 6 cm",
+        "closed solid, 0 boundary edges (measured)"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "dk-belt",
+        "what": "belt with clawed hip plates",
+        "role": "claw ornament"
+      }
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#07",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 530,
+        "centroid_cm": [
+          12,
+          106,
+          -11
+        ]
+      },
+      "name": "clawed hip plate on the belt, her right front: crescent with claw points and interlace relief",
+      "type": "plate",
+      "also": [
+        "spike",
+        "interlace"
+      ],
+      "features": [
+        {
+          "type": "interlace",
+          "note": "looped cord relief, normal map"
+        },
+        {
+          "type": "spike",
+          "note": "claw points modelled"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M (267) only (measured); sits on the belt",
+        "edges": "closed solid: 0 boundary edges, thickness share 0.37 (measured)",
+        "ends": "claw tips",
+        "closure": null,
+        "modelled": "outline, claws, thickness",
+        "in_normal_map": "interlace",
+        "in_colour_only": "Metal_Primary 1.0 (measured)"
+      },
+      "notes": "Same mesh as #19, placed again. same construction as HUM_F_Dark_Knight_Body#22; cut for the larger-bust body: structure only",
+      "reference_value": 1,
+      "technique": [
+        "530 triangles, 6 x 9 x 2 cm",
+        "closed solid, 0 boundary edges (measured)"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "dk-belt",
+        "what": "belt with clawed hip plates",
+        "role": "claw ornament"
+      }
+    },
+    {
+      "id": "HUM_F_Dark_Knight_Body_Bottom_Queen#08",
+      "match": {
+        "mesh": "Mesh",
+        "triangles": 1900,
+        "centroid_cm": [
+          0,
+          85,
+          2
+        ]
+      },
+      "name": "capri trousers: skin-tight leggings from low waist to below the knee, side seam line",
+      "type": "trousers",
+      "also": [
+        "stocking"
+      ],
+      "features": [
+        {
+          "type": "seam",
+          "note": "outer side seam, normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M, Hip_L/R_Twist_01 (~195), Hip, Knee, max 4 (measured)",
+        "edges": "open sheet, thickness share 0.0 (measured)",
+        "ends": "hem below the knee hidden by the boot tops",
+        "closure": "none modelled",
+        "modelled": "leg shape",
+        "in_normal_map": "side seam, light creases",
+        "in_colour_only": "Cloth_Primary 1.0 (measured)"
+      },
+      "notes": "The 'Body_Bottom' visual is just these trousers. same construction as HUM_F_Dark_Knight_Body_Bottom#01; cut for the larger-bust body: structure only",
+      "reference_value": 2,
+      "technique": [
+        "1,900 triangles, 39 x 71 x 25 cm, 9 mm median off skin",
+        "skinned, not simulated"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

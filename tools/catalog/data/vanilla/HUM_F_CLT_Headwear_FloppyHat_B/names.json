@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_CLT_Headwear_FloppyHat_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_FloppyHat_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_FloppyHat_B_Mesh",
+    "triangles": 2134,
+    "centroid_cm": [
+     0,
+     176,
+     -1
+    ]
+   },
+   "name": "wide-brimmed hat",
+   "type": "hat",
+   "also": [
+    "brim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2134 triangles, 43.3 x 19.3 x 45.4 cm, off skin median 233.04 mm",
+    "bones ; max None influences",
+    "thickness share 0.358, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

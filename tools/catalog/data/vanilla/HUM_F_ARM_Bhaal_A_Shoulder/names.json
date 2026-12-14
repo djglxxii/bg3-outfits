@@ -1,0 +1,206 @@
+{
+ "visual": "HUM_F_ARM_Bhaal_A_Shoulder",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Shoulder#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_ShoulderPlate_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -29,
+     142,
+     5
+    ]
+   },
+   "name": "small plate on the arm",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 9.0 x 6.8 x 3.9 cm, off skin median 10.11 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.839, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Shoulder#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_ShoulderPlate_Mesh",
+    "triangles": 566,
+    "centroid_cm": [
+     29,
+     142,
+     4
+    ]
+   },
+   "name": "shoulder plate, her right",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "566 triangles, 11.1 x 8.0 x 10.2 cm, off skin median 13.67 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 2 influences",
+    "thickness share 0.789, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Shoulder#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_ShoulderPlate_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     -29,
+     142,
+     8
+    ]
+   },
+   "name": "small plate on the arm, second",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 8.6 x 4.3 x 3.3 cm, off skin median 11.95 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.786, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Shoulder#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_ShoulderPlate_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     -29,
+     141,
+     2
+    ]
+   },
+   "name": "small plate on the arm, third",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 6.1 x 5.1 x 2.4 cm, off skin median 12.25 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01; max 2 influences",
+    "thickness share 0.87, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Shoulder#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Shoulder_Mesh",
+    "triangles": 1016,
+    "centroid_cm": [
+     0,
+     139,
+     4
+    ]
+   },
+   "name": "arm wrap, pair",
+   "type": "wrap",
+   "also": [
+    "sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1016 triangles, 66.2 x 12.7 x 11.3 cm, off skin median 5.76 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.375, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Shoulder#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Shoulder_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     135,
+     5
+    ]
+   },
+   "name": "tight arm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 66.2 x 9.0 x 8.7 cm, off skin median 3.33 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

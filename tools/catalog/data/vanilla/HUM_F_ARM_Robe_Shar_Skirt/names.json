@@ -1,0 +1,147 @@
+{
+ "visual": "HUM_F_ARM_Robe_Shar_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Skirt_Mesh",
+    "triangles": 598,
+    "centroid_cm": [
+     1,
+     70,
+     12
+    ]
+   },
+   "name": "long gathered skirt, front face",
+   "type": "skirt",
+   "also": [
+    "robe skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "gathers",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "598 triangles, 51.3 x 104.1 x 27.1 cm, off skin median 78.57 mm",
+    "bones Root_M, Knee_R, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.92, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Skirt_Back_Mesh",
+    "triangles": 598,
+    "centroid_cm": [
+     1,
+     70,
+     12
+    ]
+   },
+   "name": "long gathered skirt, back-facing copy",
+   "type": "skirt",
+   "also": [
+    "back face"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "back face of #01",
+   "reference_value": 1,
+   "technique": [
+    "598 triangles, 51.2 x 104.1 x 27.1 cm, off skin median 78.11 mm",
+    "bones Root_M, Knee_R, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.845, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Skirt_Mesh",
+    "triangles": 461,
+    "centroid_cm": [
+     -1,
+     66,
+     -12
+    ]
+   },
+   "name": "narrow front panel, front face",
+   "type": "panel",
+   "also": [
+    "tabard",
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "461 triangles, 25.1 x 102.0 x 5.8 cm, off skin median 71.97 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.868, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Skirt_Back_Mesh",
+    "triangles": 461,
+    "centroid_cm": [
+     -1,
+     66,
+     -12
+    ]
+   },
+   "name": "narrow front panel, back-facing copy",
+   "type": "panel",
+   "also": [
+    "back face"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "back face of #03",
+   "reference_value": 1,
+   "technique": [
+    "461 triangles, 25.0 x 102.0 x 5.8 cm, off skin median 71.57 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.932, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

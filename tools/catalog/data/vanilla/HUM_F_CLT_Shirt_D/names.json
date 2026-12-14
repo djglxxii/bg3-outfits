@@ -1,0 +1,208 @@
+{
+ "visual": "HUM_F_CLT_Shirt_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_D#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     0,
+     151,
+     1
+    ]
+   },
+   "name": "neckline facing, round neck, inside",
+   "type": "lining",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "neck facing"
+    }
+   ],
+   "construction": {
+    "held_by": "neckline, Chest_M",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Thin inner band; the neckline edge has no rolled binding.",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 13.9 x 9.9 x 16.7 cm, z 1.46-1.559 m",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.0"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Mesh",
+    "triangles": 998,
+    "centroid_cm": [
+     0,
+     135,
+     -6
+    ]
+   },
+   "name": "front body, plain fitted, curved shirt-tail hem with side slits",
+   "type": "panel",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "curved hem, side slits"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "fitted body",
+    "in_normal_map": "light creases, seams",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "998 triangles, 34.1 x 52.7 x 19.5 cm, z 1.031-1.559 m",
+    "bones Chest_M, Scapula_L, Scapula_R, Spine1_M; max 4 influences",
+    "thickness share 0.0: single sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Mesh",
+    "triangles": 875,
+    "centroid_cm": [
+     0,
+     134,
+     6
+    ]
+   },
+   "name": "back body with a gathered waist tab at the centre back",
+   "type": "panel",
+   "also": [
+    "ruching",
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "gathers drawn in under a waist tab, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "gathers and the tab",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "875 triangles, 33.7 x 47.2 x 14.2 cm, z 1.087-1.559 m",
+    "bones Chest_M, Spine1_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.0"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Mesh",
+    "triangles": 2038,
+    "centroid_cm": [
+     0,
+     131,
+     3
+    ]
+   },
+   "name": "long sleeves widening to an open bell at the wrist, piped armhole seam, pair",
+   "type": "sleeve",
+   "also": [
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "dark armhole binding in colour"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole; Wrist/Elbow bones (measured)",
+    "edges": "open sheet, thickness share 0.136 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sleeve and bell",
+    "in_normal_map": null,
+    "in_colour_only": "armhole piping by dye"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,038 triangles, 124.7 x 39.7 x 16.9 cm, z 1.127-1.524 m",
+    "bones Wrist_R, Wrist_L, Elbow_R, Elbow_L; max 4 influences",
+    "thickness share 0.14"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_D#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_D_Mesh",
+    "triangles": 383,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "inner facing of the bell cuffs, pair",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inside of the bell end"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the sleeve end",
+    "edges": "open sheet, thickness share 0.493 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Faces the open bell so the inside is not a backface.",
+   "reference_value": 1,
+   "technique": [
+    "383 triangles, 124.4 x 13.7 x 11.8 cm, z 1.13-1.267 m",
+    "bones Elbow_Twist_L, Elbow_Twist_R, Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 0.49: doubles the bell"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,599 @@
+{
+ "visual": "HUM_F_Phan_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Phan_Boots#01",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_5",
+    "triangles": 16088,
+    "centroid_cm": [
+     0,
+     20,
+     -1
+    ]
+   },
+   "name": "boot laces, pair: criss-cross flat laces over 8 eyelet pairs, tied in a bow at the top",
+   "type": "lacing",
+   "also": [
+    "lacing",
+    "eyelet",
+    "bow",
+    "knot",
+    "shoelace"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "separate crossing segments, each X made of two flat strips; not one continuous threaded lace"
+    },
+    {
+     "type": "eyelet",
+     "note": "modelled metal rings, part of the lace part, sitting on the upper"
+    },
+    {
+     "type": "bow",
+     "note": "bow at the top: two flat loops, two tails with aglets"
+    },
+    {
+     "type": "knot",
+     "note": "knot lump at the bow centre"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R only, 1 influence (measured); sits 27 mm off the skin on the upper",
+    "edges": "flat strips with thickness, thickness share 0.92 (measured)",
+    "ends": "two tails with aglets hang from the bow",
+    "closure": "decorative; the boot does not open in the mesh",
+    "modelled": "lace strips, eyelet rings, bow, knot",
+    "in_normal_map": "leather/twill grain",
+    "in_colour_only": "dark colour"
+   },
+   "notes": "In the context view some segment ends stand off the boot face (from the pictures).",
+   "reference_value": 3,
+   "technique": [
+    "16,088 triangles the pair (measured): about 8,000 per boot; 8 crossings + bow, roughly 800 per crossing with eyelets (estimate)",
+    "rigid to the Knee bone (BG3 shin) with 1 influence: whole lace moves with the shin",
+    "segments end at the eyelet rings; they do not pass through holes"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Boots#02",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_3",
+    "triangles": 10272,
+    "centroid_cm": [
+     0,
+     16,
+     5
+    ]
+   },
+   "name": "boot upper shaft, pair: leather shaft with a lace opening at the front",
+   "type": "boot",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "boot",
+     "note": "ankle-to-mid-shin shaft with a heel counter"
+    },
+    {
+     "type": "seam",
+     "note": "stitched edge along the opening"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R, 1 influence (measured)",
+    "edges": "closed shell, thickness share 0.99 (measured); rolled top edge",
+    "ends": null,
+    "closure": "lace opening, decorative",
+    "modelled": "shaft shape, edge roll",
+    "in_normal_map": "leather grain, floral tooling, stitching",
+    "in_colour_only": "dark leather"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "10,272 triangles the pair, 18.5 mm off the skin (median, measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Boots#03",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_1",
+    "triangles": 3040,
+    "centroid_cm": [
+     0,
+     12,
+     1
+    ]
+   },
+   "name": "inner boot with tongue and toe, pair, under the upper",
+   "type": "boot",
+   "also": [
+    "shoe"
+   ],
+   "features": [
+    {
+     "type": "boot",
+     "note": "full boot shape: toe, vamp and tongue showing in the lace gap"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": "single sheet, thickness share 0.08 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "inner boot shape, toe",
+    "in_normal_map": "lace-hole dimples along the gap",
+    "in_colour_only": null
+   },
+   "notes": "The tongue is part of this inner boot, not its own part.",
+   "reference_value": 2,
+   "technique": [
+    "3,040 triangles the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Boots#04",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 644,
+    "centroid_cm": [
+     0,
+     4,
+     -15
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "644 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#05",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_2",
+    "triangles": 15584,
+    "centroid_cm": [
+     0,
+     4,
+     1
+    ]
+   },
+   "name": "platform sole, pair, with a raised heel",
+   "type": "sole",
+   "also": [
+    "heel",
+    "wedge"
+   ],
+   "features": [
+    {
+     "type": "sole",
+     "note": "thick platform sole wrapping the foot"
+    },
+    {
+     "type": "heel",
+     "note": "stepped heel block"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured); the lugs #04, #06-#14 sit under it",
+    "edges": "open sheet edge on top, thickness share 0.61 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sole and heel block",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "15,584 triangles the pair, 31 x 7 x 28 cm (measured)",
+    "foot moves with the shin bone only: no ankle bend"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Boots#06",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 2168,
+    "centroid_cm": [
+     0,
+     3,
+     -14
+    ]
+   },
+   "name": "tread lugs, pair: the main entry for the ten lug blocks under the platform sole (this one at the toe)",
+   "type": "sole",
+   "also": [
+    "wedge"
+   ],
+   "features": [
+    {
+     "type": "sole",
+     "note": "trapezoid tread block, one of ten per boot; each 644-2,184 triangles"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": "closed blocks, thickness share 0.37 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "Lugs #04, #06-#14 together form the tread; the sole #05 alone would read flat.",
+   "reference_value": 2,
+   "technique": [
+    "10 lug parts total 17,060 triangles the pair (measured)",
+    "each lug a separate block, separable (measured): 2,184 triangles for a 3 cm block is dense"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#07",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 2184,
+    "centroid_cm": [
+     0,
+     3,
+     -11
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "2,184 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#08",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 1092,
+    "centroid_cm": [
+     0,
+     2,
+     11
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,092 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#09",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 1092,
+    "centroid_cm": [
+     0,
+     2,
+     11
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "1,092 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#10",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 644,
+    "centroid_cm": [
+     0,
+     2,
+     12
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "644 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#11",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 2184,
+    "centroid_cm": [
+     0,
+     2,
+     9
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "2,184 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#12",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 2184,
+    "centroid_cm": [
+     0,
+     2,
+     4
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "2,184 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#13",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 2184,
+    "centroid_cm": [
+     0,
+     2,
+     -1
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "2,184 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  },
+  {
+   "id": "HUM_F_Phan_Boots#14",
+   "match": {
+    "mesh": "HUM_F_Phan_Boots_Mesh_4",
+    "triangles": 2184,
+    "centroid_cm": [
+     0,
+     2,
+     -6
+    ]
+   },
+   "name": "tread lug block under the platform sole, pair (member of the ten)",
+   "type": "sole",
+   "also": null,
+   "features": [
+    {
+     "type": "sole",
+     "note": "single trapezoid lug"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid: Knee_L/R (measured)",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": "lug block",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "2,184 triangles the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "Boots:tread-lugs",
+    "what": "ten separate tread lug blocks under the platform sole",
+    "role": "lug"
+   }
+  }
+ ]
+}

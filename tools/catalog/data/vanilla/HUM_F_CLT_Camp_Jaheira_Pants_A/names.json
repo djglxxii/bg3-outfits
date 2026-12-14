@@ -1,0 +1,133 @@
+{
+ "visual": "HUM_F_CLT_Camp_Jaheira_Pants_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Pants_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Pants_A_Mesh",
+    "triangles": 550,
+    "centroid_cm": [
+     0,
+     107,
+     7
+    ]
+   },
+   "name": "shorts back panel with waistband",
+   "type": "shorts",
+   "also": [
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "shorts",
+     "note": "loose seat, hem curved under the cheeks"
+    },
+    {
+     "type": "waistband",
+     "note": "raised band in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Spine1 and hip twists (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "leg hem: plain edge",
+    "closure": null,
+    "modelled": "seat shape",
+    "in_normal_map": "waistband, cloth weave",
+    "in_colour_only": null
+   },
+   "notes": "Underwear-style shorts worn over the leggings #03.",
+   "reference_value": 2,
+   "technique": [
+    "550 triangles, 38 x 29 x 15 cm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01, max 4 influences; off skin median 4.74 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Pants_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Pants_A_Mesh",
+    "triangles": 540,
+    "centroid_cm": [
+     0,
+     107,
+     -7
+    ]
+   },
+   "name": "shorts front panel with a laced fly",
+   "type": "shorts",
+   "also": [
+    "lacing",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "fly lacing down the centre front, normal map only"
+    },
+    {
+     "type": "waistband",
+     "note": "raised band in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Spine1/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "leg hem: plain edge",
+    "closure": "front fly with lacing, flat (normal map)",
+    "modelled": "panel shape",
+    "in_normal_map": "fly placket and lacing, waistband, weave",
+    "in_colour_only": null
+   },
+   "notes": "Fly is entirely in the normal map; no modelled placket.",
+   "reference_value": 2,
+   "technique": [
+    "540 triangles, 38 x 28 x 12 cm",
+    "bones Root_M, Spine1_M, Spine2_M, max 4 influences; off skin median 4.34 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Pants_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Pants_A_Mesh",
+    "triangles": 2014,
+    "centroid_cm": [
+     0,
+     54,
+     4
+    ]
+   },
+   "name": "leggings, both legs, hip to ankle, skin tight",
+   "type": "stocking",
+   "also": [
+    "trousers"
+   ],
+   "features": [
+    {
+     "type": "stocking",
+     "note": "skin-tight leg tube under the shorts"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee/Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "ankle: plain edge",
+    "closure": null,
+    "modelled": "leg shape",
+    "in_normal_map": "fine creases at knee and ankle",
+    "in_colour_only": null
+   },
+   "notes": "Leg tube starts under the shorts so no waist is needed: 2,014 triangles, single sheet.",
+   "reference_value": 2,
+   "technique": [
+    "2,014 triangles, 39 x 89 x 21 cm",
+    "bones Knee_R, Knee_L, Hip_R_Twist_01, max 4 influences; off skin median 4.7 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,138 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Metal_E",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_E#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_E_Mesh",
+    "triangles": 2426,
+    "centroid_cm": [
+     0,
+     177,
+     -9
+    ]
+   },
+   "name": "helm shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2426 triangles, 24.3 x 24.1 x 27.7 cm, off skin median 236.99 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.573, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_E#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_E_Mesh",
+    "triangles": 1372,
+    "centroid_cm": [
+     0,
+     176,
+     0
+    ]
+   },
+   "name": "inner shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1372 triangles, 18.6 x 30.1 x 23.4 cm, off skin median 231.5 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.142, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_E#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_E_Mesh",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     166,
+     -7
+    ]
+   },
+   "name": "cheek piece",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "348 triangles, 20.9 x 16.1 x 16.7 cm, off skin median 148.06 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.739, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_E#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_E_Mesh",
+    "triangles": 404,
+    "centroid_cm": [
+     0,
+     163,
+     -5
+    ]
+   },
+   "name": "neck guard",
+   "type": "neck guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "404 triangles, 19.7 x 16.5 x 12.5 cm, off skin median 90.06 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.966, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

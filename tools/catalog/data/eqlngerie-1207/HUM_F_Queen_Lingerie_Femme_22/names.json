@@ -1,0 +1,1053 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Femme_22",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#01",
+   "match": {
+    "mesh": "dress",
+    "triangles": 1954,
+    "centroid_cm": [
+     0,
+     159,
+     1
+    ]
+   },
+   "name": "high band collar, stand-up, folded softly at the front, open slit at the back",
+   "type": "collar",
+   "also": [
+    "choker"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "closed stand collar tube with soft drape folds"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Neck_M only (measured); sits on the halter top's neck straps #10",
+    "edges": "closed tube, thickness share 0.99 (measured), rolled top and bottom edges",
+    "ends": null,
+    "closure": "a short open slit at the back (from the picture), nothing modelled to fasten it",
+    "modelled": "band and soft folds",
+    "in_normal_map": "drape folds, fabric grain",
+    "in_colour_only": null
+   },
+   "notes": "Skirbie's own dress mesh: the collar holds up the halter crossover straps of #10.",
+   "reference_value": 2,
+   "technique": [
+    "1,954 triangles, 12 x 7 x 10 cm, skinned, mesh dress",
+    "bones Neck_M 977; max 2 influences; off skin median 35 mm, thickness share 0.99"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#02",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 1724,
+    "centroid_cm": [
+     0,
+     153,
+     4
+    ]
+   },
+   "name": "leather shoulder strap with a rivet and a forked end, pair (one of three touching pieces)",
+   "type": "strap",
+   "also": [
+    "stud",
+    "suspenders"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat leather strap over the shoulder top"
+    },
+    {
+     "type": "stud",
+     "note": "round rivet at the back end"
+    }
+   ],
+   "construction": {
+    "held_by": "over the shoulder top, joined by the O-ring #03 to the back strap #06",
+    "edges": "open strip with a turned edge, thickness share 0.63 (measured)",
+    "ends": "one end rolled, the other forks into two short tubes that grip the O-ring #03",
+    "closure": null,
+    "modelled": "strap, rivet, forked end",
+    "in_normal_map": "leather grain, edge crease",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; the shoulder part of the harness.",
+   "reference_value": 2,
+   "technique": [
+    "1,724 triangles, 20 x 5 x 13 cm, skinned, mesh bSucc_underwear",
+    "bones Chest_M 511, Scapula_R 192, Scapula_L 191; max 4 influences; off skin median 3 mm, thickness share 0.63"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#03",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     150,
+     -3
+    ]
+   },
+   "name": "decagonal O-ring linking the shoulder straps, pair",
+   "type": "ring",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "ten-sided metal ring, round section"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs between the shoulder strap #02 and the chest and back straps (touches #02, #04, #05)",
+    "edges": "closed tube, thickness share 0.97 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "worn steel with rust flecks"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; a harness junction ring.",
+   "reference_value": 2,
+   "technique": [
+    "400 triangles, 20 x 3 x 2 cm, skinned, mesh bSucc_underwear",
+    "bones Scapula_R 90, Scapula_L 90, Chest_M 20; max 4 influences; off skin median 2 mm, thickness share 0.97"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#04",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 340,
+    "centroid_cm": [
+     -8,
+     148,
+     -5
+    ]
+   },
+   "name": "small leather flap at the strap junction, her left",
+   "type": "tab",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "ragged leather flap folded over the ring junction"
+    }
+   ],
+   "construction": {
+    "held_by": "at the shoulder ring junction, skinned to Scapula_L and Chest_M (measured)",
+    "edges": "open sheet with ragged cut ends",
+    "ends": null,
+    "closure": null,
+    "modelled": "flap",
+    "in_normal_map": "leather wrinkles",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; mostly hidden under the halter strap. Pair of #05.",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 3 x 5 x 4 cm, skinned, mesh bSucc_underwear",
+    "bones Scapula_L 97, Chest_M 84; max 3 influences; off skin median -2 mm, thickness share 0.79"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#05",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 362,
+    "centroid_cm": [
+     8,
+     148,
+     -5
+    ]
+   },
+   "name": "small leather flap at the strap junction, her right",
+   "type": "tab",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "ragged leather flap folded over the ring junction"
+    }
+   ],
+   "construction": {
+    "held_by": "at the shoulder ring junction, skinned to Scapula_R and Chest_M (measured)",
+    "edges": "open sheet with ragged cut ends",
+    "ends": null,
+    "closure": null,
+    "modelled": "flap",
+    "in_normal_map": "leather wrinkles",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; mostly hidden under the halter strap. Pair of #04.",
+   "reference_value": 1,
+   "technique": [
+    "362 triangles, 3 x 6 x 6 cm, skinned, mesh bSucc_underwear",
+    "bones Scapula_R 97, Chest_M 96; max 3 influences; off skin median -2 mm, thickness share 0.68"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#06",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     142,
+     9
+    ]
+   },
+   "name": "back strap from shoulder ring down to the back band, with a rivet, pair",
+   "type": "strap",
+   "also": [
+    "stud",
+    "suspenders"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "long curved leather strap down the shoulder blade"
+    },
+    {
+     "type": "stud",
+     "note": "rivet at the lower end"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulder ring #03 down to the back band #07/#08",
+    "edges": "open strip, thickness share 0.87 (measured)",
+    "ends": "lower end riveted where it meets the back band",
+    "closure": null,
+    "modelled": "strap, rivet",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; the back verticals of the harness.",
+   "reference_value": 2,
+   "technique": [
+    "1,004 triangles, 25 x 18 x 5 cm, skinned, mesh bSucc_underwear",
+    "bones Chest_M 191, Scapula_R 169, Scapula_L 168; max 4 influences; off skin median 0 mm, thickness share 0.87"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#07",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 832,
+    "centroid_cm": [
+     0,
+     135,
+     8
+    ]
+   },
+   "name": "horizontal back band across the shoulder blades, two rivets",
+   "type": "strap",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "straight band across the upper back"
+    },
+    {
+     "type": "stud",
+     "note": "rivet at each end"
+    }
+   ],
+   "construction": {
+    "held_by": "across the back at 1.34-1.37 m, riveted to the straps #06 (from the picture)",
+    "edges": "open strip, thickness share 0.64 (measured)",
+    "ends": "rivets at both ends",
+    "closure": null,
+    "modelled": "band, rivets",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; centre segment of the underbust band.",
+   "reference_value": 2,
+   "technique": [
+    "832 triangles, 22 x 2 x 3 cm, skinned, mesh bSucc_underwear",
+    "bones Chest_M 432; max 4 influences; off skin median -0 mm, thickness share 0.64"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#08",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     135,
+     0
+    ]
+   },
+   "name": "side segments of the underbust band, under the arms, two rivets each, pair",
+   "type": "strap",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "band segment round the ribcage side"
+    },
+    {
+     "type": "stud",
+     "note": "two rivets"
+    }
+   ],
+   "construction": {
+    "held_by": "continues the back band #07 round the ribs to the front band #09",
+    "edges": "open strip, thickness share 0.64 (measured)",
+    "ends": "rivets at both ends",
+    "closure": null,
+    "modelled": "band, rivets",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; side of the underbust band.",
+   "reference_value": 2,
+   "technique": [
+    "1,220 triangles, 26 x 4 x 12 cm, skinned, mesh bSucc_underwear",
+    "bones Chest_M 606, Scapula_R 18, Scapula_L 18; max 4 influences; off skin median 2 mm, thickness share 0.64"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#09",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 1452,
+    "centroid_cm": [
+     0,
+     132,
+     -12
+    ]
+   },
+   "name": "front underbust band segment ending in a forked grip on an O-ring, pair (one of three touching pieces)",
+   "type": "strap",
+   "also": [
+    "ring",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "curved band under the bust"
+    },
+    {
+     "type": "stud",
+     "note": "rivets"
+    },
+    {
+     "type": "ring",
+     "note": "forked end round an O-ring (#11)"
+    }
+   ],
+   "construction": {
+    "held_by": "under the bust, linked to the side band #08 and to the rings #11",
+    "edges": "open strip, thickness share 0.69 (measured), median 5 mm off the skin over the halter",
+    "ends": "forked tubular end gripping a ring",
+    "closure": null,
+    "modelled": "band, rivets, fork",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; worn here over the halter top #10.",
+   "reference_value": 2,
+   "technique": [
+    "1,452 triangles, 24 x 4 x 8 cm, skinned, mesh bSucc_underwear",
+    "bones Chest_M 758; max 4 influences; off skin median 5 mm, thickness share 0.69"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#10",
+   "match": {
+    "mesh": "dress",
+    "triangles": 1883,
+    "centroid_cm": [
+     0,
+     132,
+     -7
+    ]
+   },
+   "name": "halter top with crossover neck straps and a keyhole plunge, wrap front",
+   "type": "halter",
+   "also": [
+    "bodice",
+    "cut-out",
+    "dress"
+   ],
+   "features": [
+    {
+     "type": "halter",
+     "note": "two straps cross at the throat into the collar"
+    },
+    {
+     "type": "cut-out",
+     "note": "teardrop keyhole down to under the bust"
+    },
+    {
+     "type": "wrap",
+     "note": "wrap fold across the midriff"
+    }
+   ],
+   "construction": {
+    "held_by": "from the collar #01 at the neck; skinned to Chest_M, Spine1_M, Spine2_M, Neck_M (measured)",
+    "edges": "open sheet in places, thickness share 0.66 (measured); hem a ragged turned edge at the waist",
+    "ends": null,
+    "closure": "none modelled; pulls on over the head with the collar",
+    "modelled": "bodice volume, crossover, wrap fold",
+    "in_normal_map": "seam lines and drape folds",
+    "in_colour_only": null
+   },
+   "notes": "Skirbie's own dress mesh; the 'dress' top half, skinned, not simulated. The Larian material name (FlamingFist tabard) is only the texture it borrows.",
+   "reference_value": 3,
+   "technique": [
+    "1,883 triangles, 28 x 43 x 24 cm, skinned, mesh dress",
+    "bones Chest_M 554, Spine1_M 319, Spine2_M 109, Neck_M 50; max 4 influences; off skin median 3 mm, thickness share 0.66"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#11",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 1200,
+    "centroid_cm": [
+     0,
+     126,
+     -3
+    ]
+   },
+   "name": "small O-rings on the harness, six (two at the bust band ends, others lower at the waist)",
+   "type": "ring",
+   "also": [
+    "d-ring"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "small ten-sided rings, round section"
+    }
+   ],
+   "construction": {
+    "held_by": "hung in the band ends #09 and on the belt hangers (from the picture)",
+    "edges": "closed tubes, thickness share 0.68 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "rings",
+    "in_normal_map": null,
+    "in_colour_only": "worn steel"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; part grouping spreads one ring set over chest and waist.",
+   "reference_value": 1,
+   "technique": [
+    "1,200 triangles, 25 x 30 x 20 cm, skinned, mesh bSucc_underwear",
+    "bones Chest_M 389, Root_M 200, Scapula_R 6, Scapula_L 5; max 4 influences; off skin median 3 mm, thickness share 0.68"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#12",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 1563,
+    "centroid_cm": [
+     0,
+     116,
+     0
+    ]
+   },
+   "name": "waist belt with a frame buckle and a D-ring hanger loop, centre",
+   "type": "belt",
+   "also": [
+    "buckle",
+    "d-ring"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "leather belt with punched holes"
+    },
+    {
+     "type": "buckle",
+     "note": "upright frame buckle at the front"
+    },
+    {
+     "type": "d-ring",
+     "note": "small hanger loop under the buckle"
+    }
+   ],
+   "construction": {
+    "held_by": "round the waist over the skirt top, 13 mm off the skin median (measured), skinned to Spine1_M",
+    "edges": "closed band, thickness share 0.52 (measured)",
+    "ends": "tongue end through the buckle (from the picture)",
+    "closure": "frame buckle",
+    "modelled": "belt, buckle, keeper",
+    "in_normal_map": "holes, leather grain",
+    "in_colour_only": "brown leather, pale metal"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; the belt is the harness's own.",
+   "reference_value": 3,
+   "technique": [
+    "1,563 triangles, 30 x 7 x 22 cm, skinned, mesh bSucc_underwear",
+    "bones Spine1_M 775, Root_M 24; max 4 influences; off skin median 13 mm, thickness share 0.52"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#13",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 908,
+    "centroid_cm": [
+     0,
+     116,
+     6
+    ]
+   },
+   "name": "short belt hanger tab with a rivet, back, pair",
+   "type": "tab",
+   "also": [
+    "belt loop",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "leather tab folded over the belt"
+    },
+    {
+     "type": "stud",
+     "note": "round rivet"
+    }
+   ],
+   "construction": {
+    "held_by": "folded over the belt #12 at the back hip, Spine1_M and Root_M (measured)",
+    "edges": "folded strip, thickness share 0.53 (measured)",
+    "ends": "rivet closes the fold",
+    "closure": null,
+    "modelled": "tab, rivet",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather.",
+   "reference_value": 2,
+   "technique": [
+    "908 triangles, 22 x 6 x 4 cm, skinned, mesh bSucc_underwear",
+    "bones Spine1_M 266, Root_M 206; max 4 influences; off skin median 12 mm, thickness share 0.53"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#14",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 1436,
+    "centroid_cm": [
+     0,
+     113,
+     -10
+    ]
+   },
+   "name": "belt hanger tab with a rivet, a toggle bar and a hanging loop, front, pair",
+   "type": "tab",
+   "also": [
+    "belt loop",
+    "stud",
+    "link",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "leather tab folded over the belt"
+    },
+    {
+     "type": "stud",
+     "note": "rivet"
+    },
+    {
+     "type": "link",
+     "note": "toggle bar through the fold"
+    },
+    {
+     "type": "ring",
+     "note": "loop holding a D-ring below"
+    }
+   ],
+   "construction": {
+    "held_by": "folded over the belt #12 at the front hip; skinned to Spine1_M, Root_M (measured)",
+    "edges": "folded strip, thickness share 0.76 (measured)",
+    "ends": "loop at the bottom carries a D-ring (#11)",
+    "closure": null,
+    "modelled": "tab, rivet, bar, loop",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; the D-rings it carries read as garter or gear hangers.",
+   "reference_value": 2,
+   "technique": [
+    "1,436 triangles, 23 x 8 x 3 cm, skinned, mesh bSucc_underwear",
+    "bones Spine1_M 402, Root_M 338; max 3 influences; off skin median 12 mm, thickness share 0.76"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#15",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 2796,
+    "centroid_cm": [
+     0,
+     105,
+     0
+    ]
+   },
+   "name": "strappy leather thong: triangle front panel and three nested hip straps a side",
+   "type": "briefs",
+   "also": [
+    "strap",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "small triangle pouch with a T back"
+    },
+    {
+     "type": "strap",
+     "note": "three curved hip straps each side"
+    },
+    {
+     "type": "stud",
+     "note": "rivets where the straps meet the panel"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hips, Root_M 1,526 of 1,588 vertices (measured)",
+    "edges": "open sheet, thickness share 0.09 (measured): single-sided",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel and straps",
+    "in_normal_map": "edge stitching, leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; worn under the skirt.",
+   "reference_value": 2,
+   "technique": [
+    "2,796 triangles, 30 x 18 x 22 cm, skinned, mesh bSucc_underwear",
+    "bones Root_M 1526, Hip_R_Twist_01 32, Hip_L_Twist_01 30; max 4 influences; off skin median 2 mm, thickness share 0.09"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#16",
+   "match": {
+    "mesh": "dress.skirt",
+    "triangles": 1025,
+    "centroid_cm": [
+     1,
+     94,
+     -8
+    ]
+   },
+   "name": "pencil skirt, outer front layer, with a drawn side pocket line",
+   "type": "skirt",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "straight pencil skirt to just above the knee, uneven hem"
+    },
+    {
+     "type": "seam",
+     "note": "pocket and dart lines in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waist under the belt, ClothPhysics (dress.skirt.cloth, measured)",
+    "edges": "thickness share 0.64 (measured), plain cut hem",
+    "ends": null,
+    "closure": null,
+    "modelled": "skirt shell",
+    "in_normal_map": "pocket opening, darts, creases",
+    "in_colour_only": null
+   },
+   "notes": "Skirbie's own skirt, one of four layered UV regions of dress.skirt (#16, #20, #21, #23), simulated by a 3,373-triangle proxy of the same count. Off the body 16 mm median, 63 mm at p90.",
+   "reference_value": 3,
+   "technique": [
+    "1,025 triangles, 40 x 50 x 19 cm, cloth-simulated, mesh dress.skirt",
+    "bones Root_M 182, Hip_R_Twist_01 133, Hip_L_Twist_01 129, Spine1_M 83; max 4 influences; off skin median 16 mm, thickness share 0.64"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#17",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 728,
+    "centroid_cm": [
+     9,
+     93,
+     -2
+    ]
+   },
+   "name": "thigh holster strap, upper, buckle-holed, her right",
+   "type": "garter",
+   "also": [
+    "strap",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "garter",
+     "note": "leather band round the right thigh"
+    },
+    {
+     "type": "stud",
+     "note": "two loose studs"
+    }
+   ],
+   "construction": {
+    "held_by": "round the right thigh, Hip_R_Twist_01 (measured)",
+    "edges": "closed band, thickness share 0.59 (measured)",
+    "ends": "holed tongue through the buckle #22",
+    "closure": "buckle #22",
+    "modelled": "band, holes",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; Skirbie tucks the two knives #18/#19 behind it.",
+   "reference_value": 2,
+   "technique": [
+    "728 triangles, 25 x 17 x 19 cm, skinned, mesh bSucc_underwear",
+    "bones Hip_R_Twist_01 304, Root_M 74; max 4 influences; off skin median 3 mm, thickness share 0.59"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#18",
+   "match": {
+    "mesh": "aLOOT_GEN_Dining_Ustensil_Knife_Silver_Rich_A_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     19,
+     93,
+     2
+    ]
+   },
+   "name": "table knife prop in the thigh holster, outer",
+   "type": "knife",
+   "also": null,
+   "features": [
+    {
+     "type": "knife",
+     "note": "silver dining knife"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid, 1 influence on Hip_R_Twist_01 (measured), sits behind the thigh straps #17/#25",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "knife",
+    "in_normal_map": null,
+    "in_colour_only": "pale silver"
+   },
+   "notes": "Larian's dining knife loot mesh (aLOOT_GEN_Dining_Ustensil_Knife_Silver_Rich_A) reused as a prop, skinned whole to one bone so it rides the thigh.",
+   "reference_value": 2,
+   "technique": [
+    "228 triangles, 2 x 12 x 2 cm, rigid, mesh aLOOT_GEN_Dining_Ustensil_Knife_Silver_Rich_A_Mesh",
+    "bones Hip_R_Twist_01 121; max 1 influences; off skin median 4 mm, thickness share 0.44"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#19",
+   "match": {
+    "mesh": "aLOOT_GEN_Dining_Ustensil_Knife_Silver_Rich_A_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     19,
+     93,
+     0
+    ]
+   },
+   "name": "table knife prop in the thigh holster, inner",
+   "type": "knife",
+   "also": null,
+   "features": [
+    {
+     "type": "knife",
+     "note": "silver dining knife"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid, 1 influence on Hip_R_Twist_01 (measured), behind the thigh straps",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "knife",
+    "in_normal_map": null,
+    "in_colour_only": "pale silver"
+   },
+   "notes": "Second copy of Larian's dining knife; pair of #18.",
+   "reference_value": 2,
+   "technique": [
+    "228 triangles, 1 x 12 x 2 cm, rigid, mesh aLOOT_GEN_Dining_Ustensil_Knife_Silver_Rich_A_Mesh",
+    "bones Hip_R_Twist_01 121; max 1 influences; off skin median 7 mm, thickness share 0.44"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#20",
+   "match": {
+    "mesh": "dress.skirt",
+    "triangles": 762,
+    "centroid_cm": [
+     1,
+     92,
+     -7
+    ]
+   },
+   "name": "pencil skirt, inner (lining) layer",
+   "type": "skirt",
+   "also": [
+    "petticoat"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "inside face of the skirt"
+    }
+   ],
+   "construction": {
+    "held_by": "same waist, cloth-simulated (measured)",
+    "edges": "thickness share 0.76 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lining shell",
+    "in_normal_map": "atlas-shared relief shows through",
+    "in_colour_only": null
+   },
+   "notes": "Skirbie's own; the inner face gives the skirt real thickness. Its UV region overlaps the harness texture, so harness relief shows on it in clay.",
+   "reference_value": 2,
+   "technique": [
+    "762 triangles, 39 x 46 x 22 cm, cloth-simulated, mesh dress.skirt",
+    "bones Root_M 180, Hip_L_Twist_01 118, Hip_R_Twist_01 111, Hip_L 14; max 4 influences; off skin median 17 mm, thickness share 0.76"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#21",
+   "match": {
+    "mesh": "dress.skirt",
+    "triangles": 895,
+    "centroid_cm": [
+     0,
+     91,
+     10
+    ]
+   },
+   "name": "pencil skirt, front panel layer",
+   "type": "skirt",
+   "also": null,
+   "features": [
+    {
+     "type": "skirt",
+     "note": "smooth front panel"
+    }
+   ],
+   "construction": {
+    "held_by": "cloth-simulated, 28 mm off the skin median (measured)",
+    "edges": "thickness share 0.68 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "skirt shell",
+    "in_normal_map": "light creases",
+    "in_colour_only": null
+   },
+   "notes": "Skirbie's own skirt layer; see #16.",
+   "reference_value": 2,
+   "technique": [
+    "895 triangles, 40 x 50 x 15 cm, cloth-simulated, mesh dress.skirt",
+    "bones Root_M 133, Hip_R_Twist_01 114, Hip_L_Twist_01 95, Hip_L 71; max 4 influences; off skin median 28 mm, thickness share 0.68"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#22",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 338,
+    "centroid_cm": [
+     17,
+     90,
+     -5
+    ]
+   },
+   "name": "rectangular frame buckle with prong for the upper thigh strap",
+   "type": "buckle",
+   "also": null,
+   "features": [
+    {
+     "type": "buckle",
+     "note": "frame and prong"
+    }
+   ],
+   "construction": {
+    "held_by": "on the thigh strap #17, Hip_R_Twist_01 (measured)",
+    "edges": "closed solid, thickness share 0.98 (measured)",
+    "ends": null,
+    "closure": "buckle",
+    "modelled": "frame and prong",
+    "in_normal_map": "hammered texture",
+    "in_colour_only": "worn steel"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather.",
+   "reference_value": 2,
+   "technique": [
+    "338 triangles, 2 x 3 x 4 cm, skinned, mesh bSucc_underwear",
+    "bones Hip_R_Twist_01 171; max 2 influences; off skin median 2 mm, thickness share 0.98"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#23",
+   "match": {
+    "mesh": "dress.skirt",
+    "triangles": 691,
+    "centroid_cm": [
+     0,
+     90,
+     11
+    ]
+   },
+   "name": "pencil skirt, back panel layer with a back slit",
+   "type": "skirt",
+   "also": null,
+   "features": [
+    {
+     "type": "skirt",
+     "note": "back panel, hem dips at one side"
+    }
+   ],
+   "construction": {
+    "held_by": "cloth-simulated, 26 mm off the skin median (measured)",
+    "edges": "thickness share 0.84 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "skirt shell",
+    "in_normal_map": "darts at the waist",
+    "in_colour_only": null
+   },
+   "notes": "Skirbie's own skirt layer; see #16.",
+   "reference_value": 2,
+   "technique": [
+    "691 triangles, 40 x 46 x 14 cm, cloth-simulated, mesh dress.skirt",
+    "bones Root_M 123, Hip_R_Twist_01 102, Hip_L_Twist_01 85, Hip_L 51; max 4 influences; off skin median 26 mm, thickness share 0.84"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#24",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 338,
+    "centroid_cm": [
+     17,
+     86,
+     -5
+    ]
+   },
+   "name": "rectangular frame buckle with prong for the lower thigh strap",
+   "type": "buckle",
+   "also": null,
+   "features": [
+    {
+     "type": "buckle",
+     "note": "frame and prong"
+    }
+   ],
+   "construction": {
+    "held_by": "on the thigh strap #25, Hip_R_Twist_01 (measured)",
+    "edges": "closed solid, thickness share 0.95 (measured)",
+    "ends": null,
+    "closure": "buckle",
+    "modelled": "frame and prong",
+    "in_normal_map": "hammered texture",
+    "in_colour_only": "worn steel"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather. Same mesh as #22.",
+   "reference_value": 2,
+   "technique": [
+    "338 triangles, 2 x 3 x 4 cm, skinned, mesh bSucc_underwear",
+    "bones Hip_R_Twist_01 171; max 2 influences; off skin median 6 mm, thickness share 0.95"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Femme_22#25",
+   "match": {
+    "mesh": "bSucc_underwear",
+    "triangles": 608,
+    "centroid_cm": [
+     11,
+     86,
+     0
+    ]
+   },
+   "name": "thigh holster strap, lower, buckled, her right",
+   "type": "garter",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "garter",
+     "note": "leather band round the right thigh, overlapping tongue"
+    }
+   ],
+   "construction": {
+    "held_by": "round the right thigh, Hip_R_Twist_01 (measured)",
+    "edges": "thin band, thickness share 0.24 (measured)",
+    "ends": "holed tongue through the buckle #24",
+    "closure": "buckle #24",
+    "modelled": "band, holes, overlap",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather"
+   },
+   "notes": "Larian's succubus underwear harness mesh (bSucc_underwear) reused, recoloured brown leather; the knives sit behind it.",
+   "reference_value": 2,
+   "technique": [
+    "608 triangles, 18 x 4 x 19 cm, skinned, mesh bSucc_underwear",
+    "bones Hip_R_Twist_01 304; max 4 influences; off skin median 6 mm, thickness share 0.24"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

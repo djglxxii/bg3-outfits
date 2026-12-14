@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_CLT_Daisy_Dress_Cape_Gale_God",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Cape_Gale_God#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Cape_Mesh",
+    "triangles": 832,
+    "centroid_cm": [
+     5,
+     114,
+     14
+    ]
+   },
+   "name": "long cape panels, pair",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "832 triangles, 41.8 x 117.0 x 19.3 cm, off skin median 71.28 mm",
+    "bones Scapula_R, Hip_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

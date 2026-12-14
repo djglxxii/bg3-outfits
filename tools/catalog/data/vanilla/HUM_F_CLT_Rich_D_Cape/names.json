@@ -1,0 +1,315 @@
+{
+ "visual": "HUM_F_CLT_Rich_D_Cape",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 1194,
+    "centroid_cm": [
+     0,
+     151,
+     -6
+    ]
+   },
+   "name": "chain across the shoulders, pair",
+   "type": "chain",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1194 triangles, 24.4 x 2.6 x 2.8 cm, off skin median 35.66 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.896, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     -9,
+     149,
+     -8
+    ]
+   },
+   "name": "small jewel at the chest",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 3.3 x 3.2 x 2.5 cm, off skin median 32.62 mm",
+    "bones Chest_M, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.9, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 952,
+    "centroid_cm": [
+     8,
+     149,
+     -9
+    ]
+   },
+   "name": "brooch at the chest",
+   "type": "brooch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "952 triangles, 4.2 x 4.1 x 3.5 cm, off skin median 28.79 mm",
+    "bones Chest_M, Scapula_R; max 3 influences; cloth-simulated",
+    "thickness share 0.984, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 532,
+    "centroid_cm": [
+     -7,
+     147,
+     -10
+    ]
+   },
+   "name": "small jewel, second",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "532 triangles, 3.8 x 2.6 x 2.5 cm, off skin median 25.71 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.961, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 302,
+    "centroid_cm": [
+     6,
+     147,
+     -10
+    ]
+   },
+   "name": "small jewel, third",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "302 triangles, 2.6 x 1.6 x 1.7 cm, off skin median 25.04 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.982, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     4,
+     146,
+     -11
+    ]
+   },
+   "name": "small jewel, fourth",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 3.5 x 2.5 x 2.0 cm, off skin median 26.6 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.986, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     -4,
+     146,
+     -11
+    ]
+   },
+   "name": "small jewel, fifth",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 3.5 x 2.5 x 2.0 cm, off skin median 26.62 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.877, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 444,
+    "centroid_cm": [
+     0,
+     146,
+     -12
+    ]
+   },
+   "name": "clasp at the chest",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "444 triangles, 4.4 x 4.2 x 3.1 cm, off skin median 30.61 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.761, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_D_Cape#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_D_Cape_Mesh",
+    "triangles": 2794,
+    "centroid_cm": [
+     0,
+     111,
+     14
+    ]
+   },
+   "name": "long cape",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2794 triangles, 71.5 x 159.1 x 48.8 cm, off skin median 89.68 mm",
+    "bones Root_M, Neck_M, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.189, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

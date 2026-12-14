@@ -1,0 +1,404 @@
+{
+ "visual": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     178,
+     3
+    ]
+   },
+   "name": "circlet band",
+   "type": "circlet",
+   "also": [
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "840 triangles, 15.7 x 3.6 x 19.1 cm, off skin median 217.17 mm",
+    "bones ; max None influences",
+    "thickness share 0.944, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     177,
+     -1
+    ]
+   },
+   "name": "small ornament or gem, 2",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 16.9 x 1.7 x 2.2 cm, off skin median 209.86 mm",
+    "bones ; max None influences",
+    "thickness share 0.875, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     177,
+     9
+    ]
+   },
+   "name": "small ornament or gem, 3",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 2.4 x 2.9 x 1.5 cm, off skin median 198.2 mm",
+    "bones ; max None influences",
+    "thickness share 0.95, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     177,
+     6
+    ]
+   },
+   "name": "small ornament or gem, 4",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 15.5 x 3.5 x 8.8 cm, off skin median 197.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.548, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     177,
+     9
+    ]
+   },
+   "name": "small ornament or gem, 5",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 10.9 x 3.5 x 3.4 cm, off skin median 193.48 mm",
+    "bones ; max None influences",
+    "thickness share 0.567, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     -8,
+     177,
+     0
+    ]
+   },
+   "name": "small ornament or gem, 6",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 1.0 x 3.2 x 1.5 cm, off skin median 203.73 mm",
+    "bones ; max None influences",
+    "thickness share 0.946, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     8,
+     176,
+     0
+    ]
+   },
+   "name": "small ornament or gem, 7",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 1.0 x 4.2 x 1.5 cm, off skin median 198.5 mm",
+    "bones ; max None influences",
+    "thickness share 0.93, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 914,
+    "centroid_cm": [
+     0,
+     176,
+     -10
+    ]
+   },
+   "name": "small ornament or gem, 8",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "914 triangles, 5.8 x 3.7 x 1.5 cm, off skin median 236.16 mm",
+    "bones ; max None influences",
+    "thickness share 0.955, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     8,
+     175,
+     0
+    ]
+   },
+   "name": "small ornament or gem, 9",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 0.2 x 2.3 x 2.3 cm, off skin median 191.68 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 68,
+    "centroid_cm": [
+     -6,
+     175,
+     -6
+    ]
+   },
+   "name": "small ornament or gem, 10",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "68 triangles, 6.0 x 3.1 x 9.9 cm, off skin median 203.57 mm",
+    "bones ; max None influences",
+    "thickness share 0.528, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     6,
+     175,
+     -6
+    ]
+   },
+   "name": "small ornament or gem, 11",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 6.0 x 3.4 x 10.6 cm, off skin median 202.48 mm",
+    "bones ; max None influences",
+    "thickness share 0.526, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_EndGame_Hood_A_Acc#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_EndGame_Robe_Hood_Acc_Mesh",
+    "triangles": 242,
+    "centroid_cm": [
+     -8,
+     175,
+     0
+    ]
+   },
+   "name": "small ornament or gem, 12",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "242 triangles, 0.8 x 3.5 x 2.3 cm, off skin median 182.65 mm",
+    "bones ; max None influences",
+    "thickness share 0.927, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,494 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Watcher_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     3,
+     191,
+     9
+    ]
+   },
+   "name": "thin flat piece, 1",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "368 triangles, 6.5 x 12.1 x 21.1 cm, off skin median 347.1 mm",
+    "bones ; max None influences",
+    "thickness share 0.014, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Watcher_A_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     188,
+     1
+    ]
+   },
+   "name": "thin flat piece, 2",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 6.0 x 2.6 x 3.9 cm, off skin median 311.41 mm",
+    "bones ; max None influences",
+    "thickness share 0.571, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 7560,
+    "centroid_cm": [
+     -2,
+     188,
+     11
+    ]
+   },
+   "name": "thin flat piece, 3",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "7560 triangles, 11.3 x 23.2 x 25.2 cm, off skin median 324.13 mm",
+    "bones ; max None influences",
+    "thickness share 0.031, closed, 15 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     3,
+     187,
+     13
+    ]
+   },
+   "name": "thin flat piece, 4",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 7.7 x 21.6 x 25.6 cm, off skin median 321.17 mm",
+    "bones ; max None influences",
+    "thickness share 0.014, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Watcher_A_Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     0,
+     187,
+     8
+    ]
+   },
+   "name": "thin flat piece, 5",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "744 triangles, 22.0 x 15.4 x 27.9 cm, off skin median 310.79 mm",
+    "bones ; max None influences",
+    "thickness share 0.186, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     -4,
+     187,
+     16
+    ]
+   },
+   "name": "thin flat piece, 6",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 9.1 x 25.7 x 28.8 cm, off skin median 334.65 mm",
+    "bones ; max None influences",
+    "thickness share 0.299, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 3024,
+    "centroid_cm": [
+     2,
+     187,
+     9
+    ]
+   },
+   "name": "thin flat piece, 7",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3024 triangles, 6.6 x 21.1 x 21.1 cm, off skin median 305.1 mm",
+    "bones ; max None influences",
+    "thickness share 0.033, closed, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     4,
+     186,
+     16
+    ]
+   },
+   "name": "thin flat piece, 8",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 8.8 x 27.2 x 33.1 cm, off skin median 326.09 mm",
+    "bones ; max None influences",
+    "thickness share 0.01, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     4,
+     183,
+     11
+    ]
+   },
+   "name": "thin flat piece, 9",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 7.9 x 21.7 x 24.0 cm, off skin median 263.44 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 756,
+    "centroid_cm": [
+     -1,
+     182,
+     16
+    ]
+   },
+   "name": "thin flat piece, 10",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "756 triangles, 12.8 x 38.6 x 29.0 cm, off skin median 302.82 mm",
+    "bones ; max None influences",
+    "thickness share 0.01, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 4536,
+    "centroid_cm": [
+     0,
+     181,
+     14
+    ]
+   },
+   "name": "thin flat piece, 11",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4536 triangles, 14.9 x 43.0 x 31.3 cm, off skin median 279.21 mm",
+    "bones ; max None influences",
+    "thickness share 0.003, closed, 18 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hair_Watcher_A_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     1,
+     180,
+     11
+    ]
+   },
+   "name": "thin flat piece, 12",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1008 triangles, 9.6 x 36.5 x 29.1 cm, off skin median 256.45 mm",
+    "bones ; max None influences",
+    "thickness share 0.005, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Watcher_A_Mesh",
+    "triangles": 5844,
+    "centroid_cm": [
+     0,
+     179,
+     -3
+    ]
+   },
+   "name": "thin flat piece, 13",
+   "type": "plate",
+   "also": [
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5844 triangles, 23.0 x 34.6 x 45.8 cm, off skin median 256.86 mm",
+    "bones ; max None influences",
+    "thickness share 0.117, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Watcher_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Watcher_A_Mesh",
+    "triangles": 2816,
+    "centroid_cm": [
+     0,
+     165,
+     -6
+    ]
+   },
+   "name": "head shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2816 triangles, 17.5 x 15.0 x 28.2 cm, off skin median 129.51 mm",
+    "bones ; max None influences",
+    "thickness share 0.272, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

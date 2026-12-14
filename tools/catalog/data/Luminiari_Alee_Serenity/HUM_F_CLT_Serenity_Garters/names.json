@@ -1,0 +1,137 @@
+{
+ "visual": "HUM_F_CLT_Serenity_Garters",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Serenity_Garters#01",
+   "match": {
+    "mesh": "Serenity_Garters",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     104,
+     -9
+    ]
+   },
+   "name": "garter top clip with heart plate, pair: puffy heart on a roll bar at the hip",
+   "type": "clasp",
+   "also": [
+    "charm"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "at the hip on Root_M (measured), holds the top of strap #02 (from the pictures)",
+    "edges": "closed (0.14)",
+    "ends": null,
+    "closure": "roll-bar clip",
+    "modelled": "heart and bar",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "640 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Garters#02",
+   "match": {
+    "mesh": "Serenity_Garters",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     91,
+     -9
+    ]
+   },
+   "name": "garter suspender strap, pair: narrow strap from hip clip to stocking clip",
+   "type": "garter",
+   "also": [
+    "strap"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "between clips #01 and #03; Hip_*_Twist_01 51, Root_M 22 (measured)",
+    "edges": "open sheet, thickness share 0.10 (measured)",
+    "ends": "ends at the two clips",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": "stitch rows",
+    "in_colour_only": "Leather_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "192 triangles for the pair, 23 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Garters#03",
+   "match": {
+    "mesh": "Serenity_Garters",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     82,
+     -9
+    ]
+   },
+   "name": "garter stocking clip bar, pair",
+   "type": "clasp",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "at the stocking top (touches #02, #04) (measured)",
+    "edges": "closed (0.10)",
+    "ends": null,
+    "closure": "roll-bar clip",
+    "modelled": "bar and flap",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "312 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Garters#04",
+   "match": {
+    "mesh": "Serenity_Garters",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     81,
+     -9
+    ]
+   },
+   "name": "heart plate on the stocking clip, pair",
+   "type": "charm",
+   "also": [
+    "clasp"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "set on the clip bar #03 (from the left panel)",
+    "edges": "closed (0.17)",
+    "ends": null,
+    "closure": null,
+    "modelled": "puffy heart",
+    "in_normal_map": "raised rim",
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "328 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

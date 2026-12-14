@@ -1,0 +1,107 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Bandit_Mask",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Bandit_Mask#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Bandit_Mask_Mesh",
+    "triangles": 94,
+    "centroid_cm": [
+     -1,
+     165,
+     7
+    ]
+   },
+   "name": "tiny tie end",
+   "type": "tie",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "94 triangles, 2.0 x 2.1 x 0.9 cm, off skin median 77.28 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.769, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Bandit_Mask#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Bandit_Mask_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     1,
+     164,
+     7
+    ]
+   },
+   "name": "tiny tie end, second",
+   "type": "tie",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 1.9 x 2.9 x 1.0 cm, off skin median 68.77 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.483, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Bandit_Mask#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Bandit_Mask_Mesh",
+    "triangles": 1368,
+    "centroid_cm": [
+     0,
+     164,
+     -1
+    ]
+   },
+   "name": "cloth face mask",
+   "type": "mask",
+   "also": [
+    "cloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1368 triangles, 16.1 x 16.8 x 20.3 cm, off skin median 86.07 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.019, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

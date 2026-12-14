@@ -1,0 +1,214 @@
+{
+ "visual": "HUM_F_CLT_Refugees_Jacket",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Refugees_Jacket#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Jacket_Mesh",
+    "triangles": 552,
+    "centroid_cm": [
+     19,
+     147,
+     4
+    ]
+   },
+   "name": "ragged cap sleeve, her right, with pointed tatters",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "ragged cap sleeve, her right, with pointed tatters"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_R_Twist_01 (254), Scapula_R",
+    "edges": "open sheet, thickness share 0.807 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "tattered points",
+    "in_normal_map": "tears, grain",
+    "in_colour_only": null
+   },
+   "notes": "Thickness share 0.81: doubled.",
+   "reference_value": 2,
+   "technique": [
+    "552 triangles, 13.3 x 14.0 x 13.4 cm",
+    "skinned, bones Shoulder_R_Twist_01 (254), Scapula_R (36), max 4 influences",
+    "off the skin median 7.4 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Jacket#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Jacket_Mesh",
+    "triangles": 636,
+    "centroid_cm": [
+     -19,
+     147,
+     4
+    ]
+   },
+   "name": "ragged cap sleeve, her left",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "ragged cap sleeve, her left"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_L_Twist_01 (280)",
+    "edges": "open sheet, thickness share 0.805 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "tattered points",
+    "in_normal_map": "tears",
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #01.",
+   "reference_value": 2,
+   "technique": [
+    "636 triangles, 14.4 x 15.0 x 14.5 cm",
+    "skinned, bones Shoulder_L_Twist_01 (280), Scapula_L (53), max 4 influences",
+    "off the skin median 7.95 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Jacket#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Jacket_Mesh",
+    "triangles": 2870,
+    "centroid_cm": [
+     -1,
+     129,
+     1
+    ]
+   },
+   "name": "sleeveless ragged tunic-jacket with pointed hem",
+   "type": "tunic",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "tunic",
+     "note": "sleeveless ragged tunic-jacket with pointed hem"
+    },
+    {
+     "type": "hem",
+     "note": "pointed tattered hem to mid thigh"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (494), Root_M, Scapulas; plain skinning, no cloth",
+    "edges": "open sheet, thickness share 0.744 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "body, tatters",
+    "in_normal_map": "creases, wear",
+    "in_colour_only": null
+   },
+   "notes": "No cloth flag: the tattered hem is skinned only. 2,870 tris.",
+   "reference_value": 2,
+   "technique": [
+    "2,870 triangles, 39.2 x 92.3 x 33.1 cm",
+    "skinned, bones Chest_M (494), Root_M (256), Scapula_L (175), max 4 influences",
+    "off the skin median 10.17 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Jacket#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Jacket_Mesh",
+    "triangles": 292,
+    "centroid_cm": [
+     -10,
+     120,
+     -10
+    ]
+   },
+   "name": "belt keeper loop, her left",
+   "type": "belt loop",
+   "also": [],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "belt keeper loop, her left"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M, Spine2_M",
+    "edges": "open sheet, thickness share 0.765 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "bent strap tube",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "292 tris for a small keeper; closed tube.",
+   "reference_value": 1,
+   "technique": [
+    "292 triangles, 2.8 x 3.3 x 2.6 cm",
+    "skinned, bones Spine1_M (148), Spine2_M (35), max 4 influences",
+    "off the skin median 14.9 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Refugees_Jacket#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Refugees_Jacket_Mesh",
+    "triangles": 1340,
+    "centroid_cm": [
+     -3,
+     119,
+     -7
+    ]
+   },
+   "name": "knotted rope-style belt with hanging tail, her left",
+   "type": "belt",
+   "also": [
+    "knot",
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "knotted rope-style belt with hanging tail, her left"
+    },
+    {
+     "type": "knot",
+     "note": "belt end tucked under and knotted"
+    },
+    {
+     "type": "eyelet",
+     "note": "holes in the tail"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/2_M, Root_M",
+    "edges": "closed shell, thickness share 0.82 (measured)",
+    "ends": null,
+    "closure": "tied, tail hangs",
+    "modelled": "closed belt, knot wrap, tail",
+    "in_normal_map": "holes, grain",
+    "in_colour_only": null
+   },
+   "notes": "Closed mesh (boundary edges 0). Tail is skinned, not simulated.",
+   "reference_value": 3,
+   "technique": [
+    "1,340 triangles, 25.1 x 21.8 x 20.5 cm",
+    "skinned, bones Spine1_M (319), Spine2_M (295), Root_M (58), max 4 influences",
+    "off the skin median 16.57 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

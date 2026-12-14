@@ -1,0 +1,94 @@
+{
+ "visual": "HUM_F_ARM_The_Cursed_Apron_Shoes",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Shoes#01",
+   "match": {
+    "mesh": "GF_Apron_02_Boots",
+    "triangles": 72,
+    "centroid_cm": [
+     -9,
+     19,
+     5
+    ]
+   },
+   "name": "anklet on her left ankle, flat band card with spiked diamond chain links",
+   "type": "anklet",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "diamond spiked links in the normal map and alpha, as on #08 of the body"
+    }
+   ],
+   "construction": {
+    "held_by": "round the left ankle above the shoe; rigid to Knee_L, 1 influence (measured)",
+    "edges": "open band, thickness share 0.0 (measured): a single-sided ring of quads",
+    "ends": null,
+    "closure": "none",
+    "modelled": "band only",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links in colour with alpha cut-out"
+   },
+   "notes": "Left leg only.",
+   "reference_value": 3,
+   "technique": [
+    "72 triangles, 6 x 8 cm round",
+    "rigid, one bone, off skin median -0.2 mm: sits on the skin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Shoes#02",
+   "match": {
+    "mesh": "GF_Apron_02_Boots",
+    "triangles": 6542,
+    "centroid_cm": [
+     0,
+     6,
+     1
+    ]
+   },
+   "name": "pointed-toe stiletto pumps covered in modelled cone spikes, pair",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "sole",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "heel",
+     "note": "thin stiletto heel"
+    },
+    {
+     "type": "spike",
+     "note": "cone spikes all over the upper, modelled"
+    },
+    {
+     "type": "sole",
+     "note": "thin sole"
+    }
+   ],
+   "construction": {
+    "held_by": "worn on the foot; rigid to Knee_L/R, 1 influence each (measured)",
+    "edges": "open sheet, thickness share 0.017 (measured)",
+    "ends": null,
+    "closure": "none; slip-on",
+    "modelled": "shoe, heel, every spike",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "brown leather, spikes Metal_Primary 0.09 (measured)"
+   },
+   "notes": "Rigid to the knee bones as measured: the foot would not flex with the ankle; check in game before copying.",
+   "reference_value": 2,
+   "technique": [
+    "6,542 triangles the pair (3,271 each); spikes are most of it (from the pictures)",
+    "texel density 2,826/m"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

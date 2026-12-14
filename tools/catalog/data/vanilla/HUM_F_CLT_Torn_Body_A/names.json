@@ -1,0 +1,43 @@
+{
+ "visual": "HUM_F_CLT_Torn_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Torn_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Bandages_A_Mesh1",
+    "triangles": 926,
+    "centroid_cm": [
+     1,
+     135,
+     -3
+    ]
+   },
+   "name": "bandage wrap round the bust in two stepped layers",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "bandeau",
+    "tube top"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the chest",
+    "edges": "closed band (0.51)",
+    "ends": null,
+    "closure": null,
+    "modelled": "overlapping turns as steps",
+    "in_normal_map": "gauze weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "926 triangles, 26.4 x 12.3 x 22.1 cm, off skin median -1.9 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.513, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

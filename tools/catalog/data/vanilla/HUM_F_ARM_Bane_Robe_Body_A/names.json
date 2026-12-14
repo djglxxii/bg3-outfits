@@ -1,0 +1,912 @@
+{
+ "visual": "HUM_F_ARM_Bane_Robe_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 2050,
+    "centroid_cm": [
+     -1,
+     149,
+     9
+    ]
+   },
+   "name": "studded leather cape-collar, back and shoulders",
+   "type": "collar",
+   "also": [
+    "cape collar",
+    "stud",
+    "yoke"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to shoulders, cloth-flagged",
+    "edges": "sheet with real thickness (0.65)",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs as bumps",
+    "in_normal_map": "leather grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2050 triangles, 31.9 x 19.2 x 13.4 cm, off skin median 13.14 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.645, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 2842,
+    "centroid_cm": [
+     1,
+     143,
+     -9
+    ]
+   },
+   "name": "studded leather cape-collar front with a centre split",
+   "type": "collar",
+   "also": [
+    "bib",
+    "stud",
+    "yoke"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the chest",
+    "edges": "sheet (0.65)",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs",
+    "in_normal_map": "wear and scratches",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2842 triangles, 32.0 x 26.8 x 21.3 cm, off skin median 14.63 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.646, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 5648,
+    "centroid_cm": [
+     0,
+     140,
+     0
+    ]
+   },
+   "name": "fitted ribbed sleeveless bodice with stand collar",
+   "type": "bodice",
+   "also": [
+    "vest",
+    "stand collar",
+    "rib"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet (0.38)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rib and cable pattern",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5648 triangles, 31.2 x 48.5 x 28.0 cm, off skin median 12.04 mm",
+    "bones Chest_M, Spine2_M, Neck_M; max 4 influences; cloth-simulated",
+    "thickness share 0.38, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     121,
+     -7
+    ]
+   },
+   "name": "side strap through a round ring, pair",
+   "type": "strap",
+   "also": [
+    "ring",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed slab with a closed ring",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "752 triangles, 29.1 x 2.2 x 4.0 cm, off skin median 22.27 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.905, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 3252,
+    "centroid_cm": [
+     0,
+     119,
+     -4
+    ]
+   },
+   "name": "wide studded belt with a rolled edge",
+   "type": "belt",
+   "also": [
+    "stud",
+    "girdle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist",
+    "edges": "closed band (0.68)",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3252 triangles, 28.4 x 15.8 x 22.0 cm, off skin median 13.78 mm",
+    "bones Spine1_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.675, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 2372,
+    "centroid_cm": [
+     0,
+     119,
+     -15
+    ]
+   },
+   "name": "horned demon face boss at the belt front",
+   "type": "medallion",
+   "also": [
+    "boss",
+    "face",
+    "horn",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt",
+    "edges": "open relief plate (0.2)",
+    "ends": null,
+    "closure": null,
+    "modelled": "face, horns, tusks in full relief",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "2372 triangles, 15.4 x 15.8 x 4.7 cm, off skin median 29.35 mm",
+    "bones Spine1_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.203, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 804,
+    "centroid_cm": [
+     0,
+     119,
+     -6
+    ]
+   },
+   "name": "side strap through a round ring, back pair",
+   "type": "strap",
+   "also": [
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed slab and ring",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "804 triangles, 29.7 x 2.2 x 4.2 cm, off skin median 16.19 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.896, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     14,
+     117,
+     0
+    ]
+   },
+   "name": "two interlocked ring links, her right",
+   "type": "ring",
+   "also": [
+    "link",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tori",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 1.1 x 2.1 x 1.5 cm, off skin median 10.46 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 484,
+    "centroid_cm": [
+     10,
+     114,
+     -10
+    ]
+   },
+   "name": "two interlocked ring links ending in a ring, her right",
+   "type": "ring",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tori",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "484 triangles, 1.8 x 2.3 x 0.9 cm, off skin median 16.18 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.994, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 1586,
+    "centroid_cm": [
+     1,
+     113,
+     10
+    ]
+   },
+   "name": "skull medallion on a short chain with a hanging disc, centre",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hangs from the belt, rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "skull relief",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1586 triangles, 25.8 x 8.7 x 7.2 cm, off skin median 26.79 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.714, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 1286,
+    "centroid_cm": [
+     -16,
+     113,
+     0
+    ]
+   },
+   "name": "skull medallion on a chain, her left hip",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1286 triangles, 4.9 x 9.0 x 14.5 cm, off skin median 22.03 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.672, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 1030,
+    "centroid_cm": [
+     17,
+     111,
+     0
+    ]
+   },
+   "name": "skull medallion on a chain, her right hip",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1030 triangles, 5.8 x 12.2 x 12.7 cm, off skin median 25.04 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.635, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 710,
+    "centroid_cm": [
+     12,
+     110,
+     -12
+    ]
+   },
+   "name": "skull medallion, her right waist",
+   "type": "medallion",
+   "also": [
+    "skull"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "710 triangles, 7.6 x 7.0 x 4.4 cm, off skin median 37.17 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.426, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 1302,
+    "centroid_cm": [
+     -13,
+     110,
+     -10
+    ]
+   },
+   "name": "skull medallion on a chain, her left",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "chain"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1302 triangles, 11.0 x 10.4 x 10.0 cm, off skin median 26.97 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.664, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 2886,
+    "centroid_cm": [
+     2,
+     90,
+     1
+    ]
+   },
+   "name": "long quilted front skirt panel",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "quilting"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the belt, simulated",
+    "edges": "sheet (0.35)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilted channels",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2886 triangles, 63.9 x 102.7 x 44.1 cm, off skin median 25.88 mm",
+    "bones Root_M, Spine1_M, Knee_R; max 4 influences; cloth-simulated",
+    "thickness share 0.351, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 2192,
+    "centroid_cm": [
+     0,
+     77,
+     4
+    ]
+   },
+   "name": "long pleated back skirt open at the front",
+   "type": "skirt",
+   "also": [
+    "pleats"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "from the belt, simulated",
+    "edges": "paper-thin (0)",
+    "ends": null,
+    "closure": null,
+    "modelled": "pleats",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2192 triangles, 63.2 x 109.0 x 43.5 cm, off skin median 42.54 mm",
+    "bones Spine1_M, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.002, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Knee_A_Mesh",
+    "triangles": 452,
+    "centroid_cm": [
+     0,
+     57,
+     2
+    ]
+   },
+   "name": "round padded knee pad, pair",
+   "type": "knee guard",
+   "also": [
+    "pad",
+    "knee pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the knee",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "452 triangles, 34.9 x 8.6 x 9.0 cm, off skin median 33.27 mm",
+    "bones Hip_L, Hip_R; max 1 influences; rigid",
+    "thickness share 0.783, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Knee_A_Mesh",
+    "triangles": 452,
+    "centroid_cm": [
+     0,
+     57,
+     3
+    ]
+   },
+   "name": "round knee cap under the pad, pair",
+   "type": "knee guard",
+   "also": [
+    "cap",
+    "knee pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the knee",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "452 triangles, 8.8 x 8.6 x 9.4 cm, off skin median 13.55 mm",
+    "bones Hip_L, Hip_R; max 1 influences; rigid",
+    "thickness share 0.809, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Knee_A_Mesh",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     57,
+     3
+    ]
+   },
+   "name": "crossed knee straps, pair",
+   "type": "strap",
+   "also": [
+    "knee"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the knee",
+    "edges": "closed strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "688 triangles, 32.3 x 6.9 x 13.7 cm, off skin median 11.32 mm",
+    "bones Hip_L, Knee_L, Hip_R; max 2 influences",
+    "thickness share 0.977, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Knee_A_Mesh",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     56,
+     -6
+    ]
+   },
+   "name": "pointed leather knee plate, pair",
+   "type": "knee guard",
+   "also": [
+    "knee guard",
+    "plate",
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the knee",
+    "edges": "sheet (0.51)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "836 triangles, 32.6 x 14.4 x 13.0 cm, off skin median 29.41 mm",
+    "bones Hip_L, Hip_R; max 1 influences; rigid",
+    "thickness share 0.512, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     0,
+     25,
+     -16
+    ]
+   },
+   "name": "horned toggle weight hanging at the hem, pair",
+   "type": "weight",
+   "also": [
+    "toggle",
+    "pendant",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rides the cloth hem far off the body (cloth-flagged)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "horns and bead",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Heavy ornament at a cloth hem, part of the simulated mesh.",
+   "reference_value": 1,
+   "technique": [
+    "816 triangles, 36.2 x 5.0 x 1.7 cm, off skin median 176.68 mm",
+    "bones Knee_L, Knee_R; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.573, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     17,
+     28
+    ]
+   },
+   "name": "horned toggle weight hanging at the hem, centre",
+   "type": "weight",
+   "also": [
+    "toggle",
+    "pendant",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rides the cloth hem far off the body (cloth-flagged)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "horns and bead",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Heavy ornament at a cloth hem, part of the simulated mesh.",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 6.0 x 4.9 x 1.6 cm, off skin median 192.35 mm",
+    "bones Knee_R, Knee_L; max 3 influences; cloth-simulated",
+    "thickness share 0.631, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     0,
+     17,
+     23
+    ]
+   },
+   "name": "horned toggle weight hanging at the hem, pair",
+   "type": "weight",
+   "also": [
+    "toggle",
+    "pendant",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rides the cloth hem far off the body (cloth-flagged)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "horns and bead",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Heavy ornament at a cloth hem, part of the simulated mesh.",
+   "reference_value": 1,
+   "technique": [
+    "816 triangles, 40.4 x 4.9 x 3.1 cm, off skin median 155.94 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.529, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     0,
+     16,
+     10
+    ]
+   },
+   "name": "horned toggle weight hanging at the hem, outer pair",
+   "type": "weight",
+   "also": [
+    "toggle",
+    "pendant",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rides the cloth hem far off the body (cloth-flagged)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "horns and bead",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Heavy ornament at a cloth hem, part of the simulated mesh.",
+   "reference_value": 1,
+   "technique": [
+    "816 triangles, 63.6 x 4.9 x 5.3 cm, off skin median 182.71 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.505, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Robe_Body_A#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Robe_Body_A_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     0,
+     16,
+     -7
+    ]
+   },
+   "name": "horned toggle weight hanging at the hem, back pair",
+   "type": "weight",
+   "also": [
+    "toggle",
+    "pendant",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rides the cloth hem far off the body (cloth-flagged)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "horns and bead",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Heavy ornament at a cloth hem, part of the simulated mesh.",
+   "reference_value": 1,
+   "technique": [
+    "816 triangles, 60.0 x 4.9 x 5.2 cm, off skin median 193.75 mm",
+    "bones Knee_L, Knee_R; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.563, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

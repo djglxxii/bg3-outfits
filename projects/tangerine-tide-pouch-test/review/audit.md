@@ -39,6 +39,20 @@ The independent review of test01 briefs found no established fault. The pull-on 
 
 The user accepted the left hip pouch in Pouch Fit Test 01 on 14 December 2026. Keep the Study 03 placement and ring spacing. Minor clipping is acceptable. This decision covers the pouch only.
 
+## Test 02: the new tee and skirt, 14 December
+
+The user: "take them to the in-game test as they are". `tools/export_tangerine_tide_test.py` swaps in the untucked tee
+(TT_Tee, the Y2K surface kept, hem 118.2 cm) and the 16-pleat Pop Princess skirt (TT_Skirt, band top 115.5 cm, hem 88 cm),
+skinned with the Pop Princess weights (`tools/skin_tangerine_tide_clothes.py`); the study's briefs as before; the pouch
+moved down 18.2 mm with the band (`tools/fit_tangerine_tide_pouch_to_skirt.py`). Their garment reviews, the fresh-eyes
+findings and the user's decisions are in [the clothes review](../../tangerine-tide-clothes/review/audit.md) (16-pleat
+skirt; untucked tee). Test swatch UVs; six tee faces have no UV area (test projection only). Tee pose check
+(`stage4-tee-poses.json` in the clothes review): the skin meets only the tee's inner layer at the underarm in the walk
+(hidden behind the outer layer); the outer layer alone crosses the skin in 2 of 18 walk/run frames, under 4 mm at the
+armpit. Fold pairs at the underarm as the Pop Princess covered tee. To judge in game.
+
+In game, 14 December (test 1.0.0.2 / boots 1.0.0.1), the user: "This looks good to me."
+
 <!-- audited-meshes
-HUM_F.glb 01916f0de3cf21376137234cda21dafcc86d4c1c1824a671df445605fffa74ec
+HUM_F.glb 5120f1856bf1e85311b8e5d563d3de1722c59c0c35bc5c0a50f0ea06ac93b89c
 -->

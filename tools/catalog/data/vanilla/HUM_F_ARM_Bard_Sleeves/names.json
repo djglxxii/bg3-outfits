@@ -1,0 +1,483 @@
+{
+ "visual": "HUM_F_ARM_Bard_Sleeves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 2042,
+    "centroid_cm": [
+     0,
+     157,
+     0
+    ]
+   },
+   "name": "standing ruff collar open at the front, zigzag top edge",
+   "type": "collar",
+   "also": [
+    "collar",
+    "frill",
+    "ruff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "sheet (0.73)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flutes",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2042 triangles, 15.5 x 10.7 x 14.4 cm, off skin median 29.6 mm",
+    "bones Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.734, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 488,
+    "centroid_cm": [
+     0,
+     155,
+     1
+    ]
+   },
+   "name": "flower-stamped coin on a pin, collar sides, pair",
+   "type": "coin",
+   "also": [
+    "disc",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "closed disc",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "flower",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "488 triangles, 18.5 x 1.3 x 1.9 cm, off skin median 9.8 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.94, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 3092,
+    "centroid_cm": [
+     0,
+     153,
+     -3
+    ]
+   },
+   "name": "coin necklace: flower-stamped discs on a cord",
+   "type": "necklace",
+   "also": [
+    "coin",
+    "disc",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "closed discs and tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3092 triangles, 17.6 x 6.8 x 15.2 cm, off skin median 12.4 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.936, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     0,
+     147,
+     7
+    ]
+   },
+   "name": "twisted slashing ribbon over the puffed upper sleeve, front, pair",
+   "type": "ribbon",
+   "also": [
+    "ribbon",
+    "panel",
+    "puff sleeve",
+    "slashing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm, laid over the puff",
+    "edges": "doubled strip (0.83-0.89)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the twist",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "816 triangles, 64.6 x 15.8 x 6.1 cm, off skin median 22.1 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.85, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     147,
+     1
+    ]
+   },
+   "name": "twisted slashing ribbon over the puffed upper sleeve, upper, pair",
+   "type": "ribbon",
+   "also": [
+    "ribbon",
+    "panel",
+    "puff sleeve",
+    "slashing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm, laid over the puff",
+    "edges": "doubled strip (0.83-0.89)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the twist",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "960 triangles, 65.6 x 15.7 x 7.5 cm, off skin median 17.7 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.893, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     144,
+     -3
+    ]
+   },
+   "name": "twisted slashing ribbon over the puffed upper sleeve, back, pair",
+   "type": "ribbon",
+   "also": [
+    "ribbon",
+    "panel",
+    "puff sleeve",
+    "slashing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm, laid over the puff",
+    "edges": "doubled strip (0.83-0.89)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the twist",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "768 triangles, 60.8 x 16.0 x 6.0 cm, off skin median 23.77 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.873, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 627,
+    "centroid_cm": [
+     3,
+     142,
+     -11
+    ]
+   },
+   "name": "scalloped frill edge down the blouse opening",
+   "type": "ruffle",
+   "also": [
+    "ruffle",
+    "trim",
+    "frill"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "sheet (0.79)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "627 triangles, 1.9 x 19.3 x 10.0 cm, off skin median 8.49 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.787, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 912,
+    "centroid_cm": [
+     0,
+     142,
+     11
+    ]
+   },
+   "name": "twisted slashing ribbon over the puffed upper sleeve, lower, pair",
+   "type": "ribbon",
+   "also": [
+    "ribbon",
+    "panel",
+    "puff sleeve",
+    "slashing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm, laid over the puff",
+    "edges": "doubled strip (0.83-0.89)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the twist",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "912 triangles, 60.8 x 15.0 x 6.2 cm, off skin median 25.06 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.831, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 1581,
+    "centroid_cm": [
+     0,
+     142,
+     3
+    ]
+   },
+   "name": "puffed upper sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "puff sleeve"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "paper-thin (0.04)",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1581 triangles, 68.6 x 22.3 x 17.2 cm, off skin median 9.91 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.04, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 992,
+    "centroid_cm": [
+     0,
+     141,
+     5
+    ]
+   },
+   "name": "ribbon bow loop and tail tied round the sleeve, outer, pair",
+   "type": "bow",
+   "also": [
+    "ribbon",
+    "loop",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "doubled strip (0.99)",
+    "ends": "loop and hanging tail with a knot",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "992 triangles, 71.9 x 1.4 x 4.3 cm, off skin median 18.71 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_L; max 3 influences",
+    "thickness share 0.988, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     0,
+     140,
+     3
+    ]
+   },
+   "name": "ribbon bow loop and tail, inner, pair",
+   "type": "bow",
+   "also": [
+    "ribbon",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "doubled strip (0.97)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "928 triangles, 70.9 x 1.9 x 3.2 cm, off skin median 19.02 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R; max 3 influences",
+    "thickness share 0.966, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 2438,
+    "centroid_cm": [
+     0,
+     133,
+     4
+    ]
+   },
+   "name": "fitted lower sleeve with a small bow at the elbow, pair",
+   "type": "sleeve",
+   "also": [
+    "bow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the arm",
+    "edges": "sheet (0.56)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "the small bow and creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2438 triangles, 114.4 x 24.7 x 17.3 cm, off skin median 13.76 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Elbow_R; max 4 influences",
+    "thickness share 0.556, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Sleeves#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Sleeves_Mesh",
+    "triangles": 1670,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "flared bell cuff at the wrist, pair",
+   "type": "cuff",
+   "also": [
+    "bell cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "sheet (0.5)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1670 triangles, 119.9 x 15.0 x 12.3 cm, off skin median 13.5 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.501, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

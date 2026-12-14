@@ -1,0 +1,889 @@
+{
+ "visual": "HUM_F_VHL_Bif_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#01",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 1644,
+    "centroid_cm": [
+     0,
+     159,
+     4
+    ]
+   },
+   "name": "cast chain mount on the top of the shoulder mantle, highest of four, pair",
+   "type": "clasp",
+   "also": [
+    "stud",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "clasp",
+     "note": "oval cast plaque with two lobed ends and a strap bridge; dimpled centre panel of 9 dots"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the mantle plate #05; Scapula_L/R only, 1 influence, rigid (measured)",
+    "edges": "closed solid, 0 boundary edges, thickness share 0.88 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plaque, end lobes and bridge strap",
+    "in_normal_map": "dots and rim detail",
+    "in_colour_only": "bronze colour"
+   },
+   "notes": "Same cast kit as #03, #04, #06 and the body's back hip clasps (Body_Queen #12). From the pictures the chain swags #08-#11 hang near these mounts; whether they attach to them cannot be told.",
+   "reference_value": 2,
+   "technique": [
+    "1,644 triangles for the pair, 57 x 1 x 5 cm across both shoulders, z 1.58-1.59 m",
+    "Scapula only, one influence: moves with the mantle as one block"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "ornament mount"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#02",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 1352,
+    "centroid_cm": [
+     0,
+     156,
+     4
+    ]
+   },
+   "name": "feathered wing crest standing up from the outer edge of the shoulder mantle, pair",
+   "type": "wing",
+   "also": [
+    "feather"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "fan of about 15 overlapping feathers, a single alpha-cut sheet; vanes and quills in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rises from the mantle #05; Scapula_L/R only, 1 influence, rigid (measured)",
+    "edges": "open sheet with alpha-cut feather tips, 460 boundary edges, thickness share 0.37 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "fan outline and a slight curve",
+    "in_normal_map": "feather vanes, quills and overlaps",
+    "in_colour_only": "feather shading; cut-outs by alpha (CHAR_BASE_AlphaTest shader)"
+   },
+   "notes": "A carved or cast feather crest, read as a small wing on each shoulder. Off the skin 87-139 mm (measured).",
+   "reference_value": 3,
+   "technique": [
+    "1,352 triangles for the pair (676 per side), 62 x 5 x 10 cm across both, z 1.55-1.59 m",
+    "one alpha-tested sheet per side, not separate feather cards; the 460 open edges are the alpha outline",
+    "rigid on Scapula: no flutter"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "crest"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#03",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 1636,
+    "centroid_cm": [
+     0,
+     154,
+     -3
+    ]
+   },
+   "name": "cast chain mount on the front slope of the shoulder mantle, pair",
+   "type": "clasp",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "clasp",
+     "note": "same oval lobed plaque with dimpled panel as #01"
+    }
+   ],
+   "construction": {
+    "held_by": "on the mantle #05; Scapula_L/R only, 1 influence, rigid (measured)",
+    "edges": "closed solid, 0 boundary edges, thickness share 0.89 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plaque and bridge strap",
+    "in_normal_map": "dots",
+    "in_colour_only": "bronze colour"
+   },
+   "notes": "Instance of the #01 kit.",
+   "reference_value": 1,
+   "technique": [
+    "1,636 triangles for the pair, z 1.52-1.55 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "ornament mount"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#04",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 1644,
+    "centroid_cm": [
+     0,
+     154,
+     10
+    ]
+   },
+   "name": "cast chain mount on the back slope of the shoulder mantle, pair",
+   "type": "clasp",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "clasp",
+     "note": "same oval lobed plaque with dimpled panel as #01"
+    }
+   ],
+   "construction": {
+    "held_by": "on the mantle #05; Scapula_L/R only, 1 influence, rigid (measured)",
+    "edges": "closed solid, 0 boundary edges, thickness share 0.91 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plaque and bridge strap",
+    "in_normal_map": "dots",
+    "in_colour_only": "bronze colour"
+   },
+   "notes": "Instance of the #01 kit.",
+   "reference_value": 1,
+   "technique": [
+    "1,644 triangles for the pair, z 1.52-1.55 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "ornament mount"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#05",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 2920,
+    "centroid_cm": [
+     0,
+     153,
+     -2
+    ]
+   },
+   "name": "engraved shoulder mantle plate, the shell the cloak panels hang from, pair",
+   "type": "plate",
+   "also": [
+    "embossing",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "spiral roundels, scrolls, crosshatch and a ribbed centre band"
+    },
+    {
+     "type": "plate",
+     "note": "one curved shell over each shoulder top"
+    }
+   ],
+   "construction": {
+    "held_by": "over the shoulder top; Scapula_L/R only, 1 influence, rigid (measured); the cape #15 hangs from under its edge",
+    "edges": "closed solid with a rolled bead rim, 0 boundary edges, thickness share 0.61 (measured)",
+    "ends": null,
+    "closure": "none; held on the shoulder by the rig",
+    "modelled": "shell volume, rim bead, small finials on the lower edge",
+    "in_normal_map": "all engraving and roundels",
+    "in_colour_only": "bronze with dark recesses"
+   },
+   "notes": "A single cast mantle, not layered plates, with feathers (#02) on its outer edge. It hides the cape's top edge.",
+   "reference_value": 3,
+   "technique": [
+    "2,920 triangles for the pair, 55 x 15 x 25 cm across both, z 1.49-1.63 m, 49-69 mm off the skin",
+    "one bone (Scapula) and one influence for the whole Cloak.Shoulder.BD mesh of 11,928 triangles: it does not bend with the arm",
+    "texel density 2,599/m on a 2048 BM shared with the body"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "base plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#06",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 1644,
+    "centroid_cm": [
+     0,
+     150,
+     13
+    ]
+   },
+   "name": "cast chain mount on the lower outer edge of the shoulder mantle, pair",
+   "type": "clasp",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "clasp",
+     "note": "same oval lobed plaque with dimpled panel as #01"
+    }
+   ],
+   "construction": {
+    "held_by": "on the mantle #05; Scapula_L/R only, 1 influence, rigid (measured)",
+    "edges": "closed solid, 0 boundary edges, thickness share 0.93 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plaque and bridge strap",
+    "in_normal_map": "dots",
+    "in_colour_only": "bronze colour"
+   },
+   "notes": "Instance of the #01 kit; four mounts per side cost 6,568 triangles together.",
+   "reference_value": 1,
+   "technique": [
+    "1,644 triangles for the pair, z 1.49-1.51 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "ornament mount"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#07",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     150,
+     -11
+    ]
+   },
+   "name": "round interlace boss with a dark centre stone, top of the chest brooch, pair",
+   "type": "medallion",
+   "also": [
+    "gem",
+    "interlace",
+    "brooch"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "interlaced strands round the boss, relief"
+    },
+    {
+     "type": "gem",
+     "note": "dark round centre stone"
+    }
+   ],
+   "construction": {
+    "held_by": "on Chest_M, max 3 influences (measured); sits above the brooch #14, touches nothing within 3 mm (measured)",
+    "edges": "open sheet with a turned rim, thickness share 0.83 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "disc with four notched lobes and a raised centre",
+    "in_normal_map": "interlace strands and rim beading",
+    "in_colour_only": "dark stone, bronze"
+   },
+   "notes": "Measured zone 'chest' is right: it sits on the upper chest near the shoulder. Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 2,
+   "technique": [
+    "368 triangles for the pair, 28 x 5 x 5 cm across both, z 1.47-1.52 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-brooch",
+    "what": "chest brooch set on Chest_M",
+    "role": "boss"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#08",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     149,
+     -5
+    ]
+   },
+   "name": "hanging chain swag from the shoulder mantle, front outer, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb chain; links shaped in the profile and the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the mantle; Scapula_L/R only, 1 influence, rigid (measured)",
+    "edges": "open-ended tube, 16 boundary edges, thickness share 0.99 (measured)",
+    "ends": "ends tuck under the mantle (from the pictures)",
+    "closure": null,
+    "modelled": "a curved strip with a scalloped link profile",
+    "in_normal_map": "link detail",
+    "in_colour_only": "bronze and dark gaps"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "272 triangles for the pair (136 per swag), 50 x 7 x 7 cm across both, z 1.47-1.54 m",
+    "rigid on Scapula: the swag does not swing"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#09",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     149,
+     12
+    ]
+   },
+   "name": "hanging chain swag from the shoulder mantle, second, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb chain, same build as #08"
+    }
+   ],
+   "construction": {
+    "held_by": "from the mantle; Scapula only, 1 influence, rigid (measured)",
+    "edges": "open-ended strip, thickness share 0.97 (measured)",
+    "ends": "ends under the mantle",
+    "closure": null,
+    "modelled": "strip with link profile",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Copy of #08 at another radius.",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#10",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     148,
+     -5
+    ]
+   },
+   "name": "hanging chain swag from the shoulder mantle, third, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb chain, same build as #08"
+    }
+   ],
+   "construction": {
+    "held_by": "from the mantle; Scapula only, 1 influence, rigid (measured)",
+    "edges": "open-ended strip, thickness share 0.94 (measured)",
+    "ends": "ends under the mantle",
+    "closure": null,
+    "modelled": "strip with link profile",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Copy of #08.",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#11",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     147,
+     12
+    ]
+   },
+   "name": "hanging chain swag from the shoulder mantle, fourth, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb chain, same build as #08"
+    }
+   ],
+   "construction": {
+    "held_by": "from the mantle; Scapula only, 1 influence, rigid (measured)",
+    "edges": "open-ended strip, thickness share 0.97 (measured)",
+    "ends": "ends under the mantle",
+    "closure": null,
+    "modelled": "strip with link profile",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Copy of #08.",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-mantle",
+    "what": "rigid shoulder mantle carrying the cape: plate, feather crest, mounts and chain swags",
+    "role": "swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#12",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 944,
+    "centroid_cm": [
+     0,
+     145,
+     -15
+    ]
+   },
+   "name": "scrolled hook loop on the chest brooch, inner, pair",
+   "type": "hook",
+   "also": [
+    "filigree"
+   ],
+   "features": [
+    {
+     "type": "hook",
+     "note": "curled loop with a flared cap and a spiral end"
+    }
+   ],
+   "construction": {
+    "held_by": "on the brooch #14; Chest_M, max 4 influences (measured)",
+    "edges": "open sheet, thickness share 0.74 (measured)",
+    "ends": "spiral curl end",
+    "closure": null,
+    "modelled": "loop, cap and curl",
+    "in_normal_map": "grooves",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Sits in the brooch's top cut-outs; from the pictures it reads as the hinge or catch that would hold the brooch to the cape edge. Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 1,
+   "technique": [
+    "944 triangles for the pair, 2 x 2 cm each, z 1.44-1.46 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-brooch",
+    "what": "chest brooch set on Chest_M",
+    "role": "hinge loop"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#13",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 948,
+    "centroid_cm": [
+     0,
+     145,
+     -13
+    ]
+   },
+   "name": "scrolled hook loop on the chest brooch, outer, pair",
+   "type": "hook",
+   "also": [
+    "filigree"
+   ],
+   "features": [
+    {
+     "type": "hook",
+     "note": "mirror of #12"
+    }
+   ],
+   "construction": {
+    "held_by": "on the brooch #14; Chest_M (measured)",
+    "edges": "open sheet, thickness share 0.77 (measured)",
+    "ends": "spiral curl end",
+    "closure": null,
+    "modelled": "loop, cap and curl",
+    "in_normal_map": "grooves",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 1,
+   "technique": [
+    "948 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-brooch",
+    "what": "chest brooch set on Chest_M",
+    "role": "hinge loop"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#14",
+   "match": {
+    "mesh": "Cloak.Shoulder.BD",
+    "triangles": 2056,
+    "centroid_cm": [
+     0,
+     142,
+     -15
+    ]
+   },
+   "name": "shield-shaped cast brooch plate on the upper chest at each cape front edge, pair",
+   "type": "brooch",
+   "also": [
+    "plate",
+    "embossing",
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "brooch",
+     "note": "Vendel-style plate: crescent head, three bosses, two mask faces, pointed foot"
+    },
+    {
+     "type": "embossing",
+     "note": "scrolls and beading"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only, max 4 influences (measured); the cape front edge runs behind it (from the pictures)",
+    "edges": "open sheet with rim, thickness share 0.95 (measured)",
+    "ends": null,
+    "closure": "none modelled; reads as the cape's front fastening",
+    "modelled": "bosses, head crescent, foot finial",
+    "in_normal_map": "scroll relief, faces",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 3,
+   "technique": [
+    "2,056 triangles for the pair, 11 x 5 cm per plate, z 1.36-1.48 m",
+    "on Chest_M while the cape rides the shoulders: the cape front is pinned visually here"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-brooch",
+    "what": "chest brooch set on Chest_M",
+    "role": "brooch plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#15",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 3792,
+    "centroid_cm": [
+     0,
+     106,
+     7
+    ]
+   },
+   "name": "long open-front cape panel hanging from under the shoulder mantle, one per side, to just above the knee",
+   "type": "cape",
+   "also": [
+    "embossing",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "two narrow panels, open at front and back centre, ragged hem"
+    },
+    {
+     "type": "embossing",
+     "note": "black field with roundel pattern, ribbed bronze border strips and an ornate hem plate, all painted"
+    }
+   ],
+   "construction": {
+    "held_by": "from under the mantle #05; skinned to Chest_M, Shoulder_*_Twist_01 and Scapula, max 4 influences (measured); simulated cloth driven by a 3,832-triangle ClothPhysics proxy that is not drawn",
+    "edges": "single surface over most of the panel, thickness share 0.36 (measured); ragged hem",
+    "ends": null,
+    "closure": "none",
+    "modelled": "panel and a slight fold",
+    "in_normal_map": "roundels, border ribs, hem ornament",
+    "in_colour_only": "black field and bronze border by colour (Cloth_Primary 0.05 dye)"
+   },
+   "notes": "Measured zone 'upper arm' reflects the top attachment; it hangs down the back and sides. Not doubled: the pattern is painted on one surface.",
+   "reference_value": 3,
+   "technique": [
+    "3,792 triangles for the pair, 101 cm tall, z 0.57-1.58 m",
+    "drawn mesh Cloak.CL (4,556 with pendant #17 and end plate #20) is driven by a separate Cloak.CL ClothPhysics proxy of 3,832 triangles, not drawn",
+    "own material and texture set: BM 1024, NM 2048, texel density 1,118/m BM, 2,236/m NM",
+    "cloth physics settings are not recorded in facts.json"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-hem-drops",
+    "what": "ring-and-pendant drops at the cape hem corners",
+    "role": "cape"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#16",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     63,
+     7
+    ]
+   },
+   "name": "ring on the cape hem corner holding the pendant, pair",
+   "type": "ring",
+   "also": [],
+   "features": [
+    {
+     "type": "ring",
+     "note": "plain round ring"
+    }
+   ],
+   "construction": {
+    "held_by": "through the cape hem; on the cloth mesh, Chest_M + Shoulder_L_Twist_01 (measured), moves with the cape",
+    "edges": "closed torus, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "dents",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Measured weights name Chest_M and Shoulder twist; as a cloth-flagged mesh it follows the simulated hem.",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-hem-drops",
+    "what": "ring-and-pendant drops at the cape hem corners",
+    "role": "ring"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#17",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     60,
+     7
+    ]
+   },
+   "name": "pointed leaf-shaped pendant hanging from the cape hem, pair",
+   "type": "pendant",
+   "also": [
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "pointed blade with a hanging eye, scroll relief"
+    }
+   ],
+   "construction": {
+    "held_by": "on ring #16; part of the drawn cloth mesh (measured)",
+    "edges": "thin solid, thickness share 0.89 (measured)",
+    "ends": "pointed tip",
+    "closure": null,
+    "modelled": "blade and eye",
+    "in_normal_map": "scroll relief",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "576 triangles for the pair, 8 x 3 cm each, z 0.54-0.62 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-hem-drops",
+    "what": "ring-and-pendant drops at the cape hem corners",
+    "role": "pendant"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#18",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     56,
+     29
+    ]
+   },
+   "name": "pair of linking rings under the hem pendant, pair",
+   "type": "ring",
+   "also": [
+    "link"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "two rough rings in a short chain"
+    }
+   ],
+   "construction": {
+    "held_by": "hang from the hem on the cloth mesh (measured)",
+    "edges": "closed tori, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "rings",
+    "in_normal_map": "dents",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "840 triangles for the pair (2 rings per side)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-hem-drops",
+    "what": "ring-and-pendant drops at the cape hem corners",
+    "role": "link rings"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#19",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     56,
+     29
+    ]
+   },
+   "name": "single ring linking the hem drop to the end plate, pair",
+   "type": "ring",
+   "also": [
+    "link"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "rough ring"
+    }
+   ],
+   "construction": {
+    "held_by": "cloth-flagged mesh (measured)",
+    "edges": "closed torus",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "dents",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "448 triangles for the pair; its own Cloak.CL mesh"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-hem-drops",
+    "what": "ring-and-pendant drops at the cape hem corners",
+    "role": "link ring"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Cloak#20",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 188,
+    "centroid_cm": [
+     0,
+     51,
+     31
+    ]
+   },
+   "name": "carved end plate hanging at the bottom of the hem drop, pair",
+   "type": "pendant",
+   "also": [
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "braided strand relief down the plate"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from ring #19; part of the drawn cloth mesh (measured)",
+    "edges": "thin plate, thickness share 0.69 (measured)",
+    "ends": "pointed bottom",
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "interlace relief",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Measured zone 'knee' is the height only; it hangs off the cape.",
+   "reference_value": 2,
+   "technique": [
+    "188 triangles for the pair, z 0.48-0.55 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-cloak-hem-drops",
+    "what": "ring-and-pendant drops at the cape hem corners",
+    "role": "end plate"
+   }
+  }
+ ]
+}

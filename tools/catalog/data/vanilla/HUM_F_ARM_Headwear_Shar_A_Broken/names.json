@@ -1,0 +1,852 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Shar_A_Broken",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 97,
+    "centroid_cm": [
+     5,
+     202,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 1",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "97 triangles, 5.1 x 13.8 x 0.9 cm, off skin median 457.5 mm",
+    "bones ; max None influences",
+    "thickness share 0.742, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     13,
+     198,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 2",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 4.4 x 4.6 x 0.8 cm, off skin median 423.69 mm",
+    "bones ; max None influences",
+    "thickness share 0.611, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 413,
+    "centroid_cm": [
+     -12,
+     194,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 3",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "413 triangles, 15.1 x 23.9 x 2.0 cm, off skin median 384.15 mm",
+    "bones ; max None influences",
+    "thickness share 0.277, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     16,
+     193,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 4",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 2.6 x 5.2 x 0.8 cm, off skin median 378.21 mm",
+    "bones ; max None influences",
+    "thickness share 0.657, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 1297,
+    "centroid_cm": [
+     8,
+     191,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 5",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1297 triangles, 9.0 x 30.4 x 1.5 cm, off skin median 328.26 mm",
+    "bones ; max None influences",
+    "thickness share 0.422, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     11,
+     191,
+     0
+    ]
+   },
+   "name": "broken thin flat spike, 6",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 15.3 x 23.7 x 0.8 cm, off skin median 353.07 mm",
+    "bones ; max None influences",
+    "thickness share 0.123, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 677,
+    "centroid_cm": [
+     -8,
+     191,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 7",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "677 triangles, 10.6 x 23.3 x 1.2 cm, off skin median 335.44 mm",
+    "bones ; max None influences",
+    "thickness share 0.418, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 633,
+    "centroid_cm": [
+     -9,
+     190,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 8",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "633 triangles, 10.1 x 24.5 x 1.2 cm, off skin median 326.57 mm",
+    "bones ; max None influences",
+    "thickness share 0.379, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 419,
+    "centroid_cm": [
+     14,
+     189,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 9",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "419 triangles, 13.2 x 18.8 x 1.6 cm, off skin median 345.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.258, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 186,
+    "centroid_cm": [
+     0,
+     189,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 10",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "186 triangles, 15.7 x 11.6 x 1.0 cm, off skin median 318.34 mm",
+    "bones ; max None influences",
+    "thickness share 0.611, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     -12,
+     188,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 11",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 12.6 x 17.2 x 1.6 cm, off skin median 342.45 mm",
+    "bones ; max None influences",
+    "thickness share 0.198, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 188,
+    "centroid_cm": [
+     -16,
+     186,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 12",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "188 triangles, 2.6 x 6.3 x 0.7 cm, off skin median 313.59 mm",
+    "bones ; max None influences",
+    "thickness share 0.686, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 494,
+    "centroid_cm": [
+     -2,
+     184,
+     -4
+    ]
+   },
+   "name": "shards round the crown",
+   "type": "spike",
+   "also": [
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "494 triangles, 33.8 x 34.7 x 11.4 cm, off skin median 347.29 mm",
+    "bones ; max None influences",
+    "thickness share 0.575, open sheet, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     -15,
+     182,
+     -1
+    ]
+   },
+   "name": "broken thin flat spike, 14",
+   "type": "spike",
+   "also": [
+    "crest",
+    "fan",
+    "broken"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 8.6 x 5.2 x 1.4 cm, off skin median 276.56 mm",
+    "bones ; max None influences",
+    "thickness share 0.197, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 1469,
+    "centroid_cm": [
+     0,
+     180,
+     0
+    ]
+   },
+   "name": "skull cap",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1469 triangles, 18.9 x 17.9 x 22.5 cm, off skin median 245.46 mm",
+    "bones ; max None influences",
+    "thickness share 0.084, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 170,
+    "centroid_cm": [
+     0,
+     177,
+     -11
+    ]
+   },
+   "name": "small front piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "170 triangles, 5.6 x 5.5 x 1.6 cm, off skin median 248.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 219,
+    "centroid_cm": [
+     -6,
+     173,
+     1
+    ]
+   },
+   "name": "cheek guard, her right",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "219 triangles, 10.4 x 8.4 x 22.1 cm, off skin median 178.64 mm",
+    "bones ; max None influences",
+    "thickness share 0.926, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 227,
+    "centroid_cm": [
+     7,
+     173,
+     1
+    ]
+   },
+   "name": "cheek guard, her right, second",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "227 triangles, 9.3 x 9.9 x 21.6 cm, off skin median 174.99 mm",
+    "bones ; max None influences",
+    "thickness share 0.91, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 781,
+    "centroid_cm": [
+     1,
+     172,
+     1
+    ]
+   },
+   "name": "face plate",
+   "type": "mask",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "781 triangles, 19.3 x 12.7 x 23.5 cm, off skin median 167.39 mm",
+    "bones ; max None influences",
+    "thickness share 0.868, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     3,
+     168,
+     9
+    ]
+   },
+   "name": "small strip, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 10.3 x 1.3 x 5.6 cm, off skin median 111.96 mm",
+    "bones ; max None influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     5,
+     166,
+     4
+    ]
+   },
+   "name": "side guard, her right",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 14.4 x 7.6 x 13.2 cm, off skin median 105.89 mm",
+    "bones ; max None influences",
+    "thickness share 0.734, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 205,
+    "centroid_cm": [
+     1,
+     166,
+     -7
+    ]
+   },
+   "name": "chin piece",
+   "type": "chin guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "205 triangles, 15.8 x 14.7 x 10.4 cm, off skin median 114.43 mm",
+    "bones ; max None influences",
+    "thickness share 0.854, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 242,
+    "centroid_cm": [
+     -7,
+     166,
+     2
+    ]
+   },
+   "name": "jaw guard, her right",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "242 triangles, 5.6 x 7.3 x 14.1 cm, off skin median 106.94 mm",
+    "bones ; max None influences",
+    "thickness share 0.853, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Shar_A_Broken#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Shar_A_Broken_Mesh",
+    "triangles": 543,
+    "centroid_cm": [
+     -1,
+     166,
+     -7
+    ]
+   },
+   "name": "jaw guard, pair",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "543 triangles, 18.1 x 13.4 x 10.1 cm, off skin median 132.08 mm",
+    "bones ; max None influences",
+    "thickness share 0.841, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

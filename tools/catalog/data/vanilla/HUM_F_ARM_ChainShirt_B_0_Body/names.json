@@ -1,0 +1,627 @@
+{
+ "visual": "HUM_F_ARM_ChainShirt_B_0_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 76,
+    "centroid_cm": [
+     0,
+     145,
+     6
+    ]
+   },
+   "name": "padded strap on the upper arm, part 1, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "76 triangles, 56.8 x 1.0 x 2.3 cm, off skin median 29.58 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.909, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     145,
+     6
+    ]
+   },
+   "name": "padded strap on the upper arm, part 2, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 58.4 x 2.3 x 2.7 cm, off skin median 25.57 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     144,
+     1
+    ]
+   },
+   "name": "padded strap on the upper arm, part 3, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 57.7 x 2.6 x 2.0 cm, off skin median 19.22 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.765, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 936,
+    "centroid_cm": [
+     0,
+     141,
+     6
+    ]
+   },
+   "name": "padded strap on the upper arm, part 4, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "936 triangles, 58.4 x 9.2 x 15.1 cm, off skin median 25.8 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.809, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     138,
+     2
+    ]
+   },
+   "name": "padded strap on the upper arm, part 5, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 60.1 x 8.8 x 5.7 cm, off skin median 11.94 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     137,
+     -1
+    ]
+   },
+   "name": "padded strap on the upper arm, part 6, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 47.6 x 2.7 x 2.2 cm, off skin median 24.25 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     137,
+     4
+    ]
+   },
+   "name": "padded strap on the upper arm, part 7, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 46.9 x 5.4 x 13.4 cm, off skin median 25.83 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.672, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 904,
+    "centroid_cm": [
+     0,
+     136,
+     7
+    ]
+   },
+   "name": "padded strap on the upper arm, part 8, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "904 triangles, 74.6 x 14.1 x 9.8 cm, off skin median 16.86 mm",
+    "bones Shoulder_L, Shoulder_R, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.956, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     134,
+     3
+    ]
+   },
+   "name": "padded strap on the upper arm, part 9, pair",
+   "type": "strap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 71.5 x 8.7 x 5.4 cm, off skin median 10.11 mm",
+    "bones Shoulder_R, Shoulder_L; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 3126,
+    "centroid_cm": [
+     0,
+     134,
+     0
+    ]
+   },
+   "name": "short-sleeved mail tunic with stand collar",
+   "type": "tunic",
+   "also": [
+    "hauberk",
+    "chainmail",
+    "mail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "mail rings",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3126 triangles, 63.4 x 68.5 x 34.4 cm, off skin median 15.33 mm",
+    "bones Chest_M, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.166, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 996,
+    "centroid_cm": [
+     0,
+     128,
+     2
+    ]
+   },
+   "name": "fitted forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "996 triangles, 124.5 x 26.9 x 15.7 cm, off skin median 4.71 mm",
+    "bones Wrist_R, Wrist_L, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.132, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 38,
+    "centroid_cm": [
+     12,
+     122,
+     -1
+    ]
+   },
+   "name": "small fitting on the chest",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "38 triangles, 2.5 x 4.5 x 6.1 cm, off skin median 16.63 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.762, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     1,
+     122,
+     -14
+    ]
+   },
+   "name": "small fitting, second, on the chest",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 5.3 x 5.5 x 1.2 cm, off skin median 23.38 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.179, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 426,
+    "centroid_cm": [
+     1,
+     121,
+     -10
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "426 triangles, 24.3 x 21.8 x 22.3 cm, off skin median 18.03 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.903, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     8,
+     118,
+     -13
+    ]
+   },
+   "name": "round ring buckle with bar, her right",
+   "type": "buckle",
+   "also": [
+    "ring",
+    "o-ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 5.3 x 6.0 x 3.9 cm, off skin median 27.29 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.339, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 494,
+    "centroid_cm": [
+     2,
+     116,
+     -8
+    ]
+   },
+   "name": "second belt with hanging end",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "494 triangles, 33.7 x 23.4 x 27.1 cm, off skin median 31.24 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.904, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     10,
+     103,
+     -16
+    ]
+   },
+   "name": "small fitting at the hip",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 3.9 x 3.6 x 1.3 cm, off skin median 71.42 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.231, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ChainShirt_B_0_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainShirt_B_0_Body_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     15,
+     100,
+     -12
+    ]
+   },
+   "name": "small fitting on the thigh",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 3.9 x 3.8 x 2.5 cm, off skin median 44.01 mm",
+    "bones Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.154, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

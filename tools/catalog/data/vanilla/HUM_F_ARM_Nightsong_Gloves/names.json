@@ -1,0 +1,641 @@
+{
+ "visual": "HUM_F_ARM_Nightsong_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 1838,
+    "centroid_cm": [
+     0,
+     129,
+     2
+    ]
+   },
+   "name": "bracer, outer plate",
+   "type": "bracer",
+   "also": [
+    "forearm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1838 triangles, 115.5 x 10.0 x 14.8 cm, off skin median 16.05 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.751, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 1072,
+    "centroid_cm": [
+     0,
+     125,
+     3
+    ]
+   },
+   "name": "bracer, second plate",
+   "type": "bracer",
+   "also": [
+    "forearm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1072 triangles, 98.7 x 8.4 x 12.8 cm, off skin median 16.0 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.978, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 1444,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [
+    "forearm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1444 triangles, 122.7 x 14.6 x 13.7 cm, off skin median 9.72 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences",
+    "thickness share 0.357, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     120,
+     -1
+    ]
+   },
+   "name": "finger or hand plate, 4",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 113.5 x 5.9 x 7.4 cm, off skin median 11.55 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_R; max 3 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 490,
+    "centroid_cm": [
+     0,
+     120,
+     -3
+    ]
+   },
+   "name": "finger or hand plate, 5",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "490 triangles, 133.8 x 3.8 x 8.5 cm, off skin median 10.0 mm",
+    "bones Wrist_R, Wrist_L, PinkyFinger0_R; max 4 influences",
+    "thickness share 0.932, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     117,
+     -8
+    ]
+   },
+   "name": "finger or hand plate, 6",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 122.6 x 6.0 x 2.9 cm, off skin median 4.66 mm",
+    "bones ThumbFinger1_R, ThumbFinger1_L, ThumbFinger2_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     116,
+     -5
+    ]
+   },
+   "name": "finger or hand plate, 7",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 137.0 x 4.6 x 2.5 cm, off skin median 7.08 mm",
+    "bones MiddleFinger1_R, MiddleFinger1_L, Wrist_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     116,
+     -8
+    ]
+   },
+   "name": "finger or hand plate, 8",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 134.5 x 4.4 x 2.7 cm, off skin median 8.25 mm",
+    "bones IndexFinger1_R, IndexFinger1_L, Wrist_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 340,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "finger or hand plate, 9",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "340 triangles, 137.4 x 4.6 x 2.4 cm, off skin median 6.84 mm",
+    "bones RingFinger1_R, RingFinger1_L, RingFinger0_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 684,
+    "centroid_cm": [
+     0,
+     115,
+     0
+    ]
+   },
+   "name": "finger or hand plate, 10",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "684 triangles, 139.5 x 5.5 x 2.2 cm, off skin median 6.62 mm",
+    "bones PinkyFinger1_L, PinkyFinger1_R, PinkyFinger0_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 5856,
+    "centroid_cm": [
+     0,
+     114,
+     -5
+    ]
+   },
+   "name": "glove, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5856 triangles, 144.4 x 16.1 x 13.7 cm, off skin median 3.15 mm",
+    "bones Wrist_R, Wrist_L, IndexFinger3_R; max 4 influences",
+    "thickness share 0.044, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     114,
+     -11
+    ]
+   },
+   "name": "finger or hand plate, 12",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 124.6 x 5.1 x 3.6 cm, off skin median 7.33 mm",
+    "bones ThumbFinger3_R, ThumbFinger3_L, ThumbFinger2_L; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     114,
+     -9
+    ]
+   },
+   "name": "finger or hand plate, 13",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 138.8 x 4.6 x 2.5 cm, off skin median 7.55 mm",
+    "bones IndexFinger1_R, IndexFinger1_L, IndexFinger2_R; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     113,
+     -3
+    ]
+   },
+   "name": "finger or hand plate, 14",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 142.3 x 4.7 x 2.6 cm, off skin median 6.68 mm",
+    "bones RingFinger1_R, RingFinger1_L, RingFinger2_R; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     113,
+     -6
+    ]
+   },
+   "name": "finger or hand plate, 15",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 142.3 x 4.7 x 2.5 cm, off skin median 6.61 mm",
+    "bones MiddleFinger1_R, MiddleFinger1_L, MiddleFinger2_R; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     112,
+     0
+    ]
+   },
+   "name": "finger or hand plate, 16",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 143.7 x 4.2 x 2.2 cm, off skin median 8.15 mm",
+    "bones PinkyFinger3_R, PinkyFinger3_L, PinkyFinger2_R; max 3 influences",
+    "thickness share 0.982, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     111,
+     -9
+    ]
+   },
+   "name": "finger or hand plate, 17",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 142.9 x 5.2 x 2.7 cm, off skin median 7.18 mm",
+    "bones IndexFinger3_R, IndexFinger3_L, IndexFinger2_R; max 3 influences",
+    "thickness share 0.982, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     111,
+     -3
+    ]
+   },
+   "name": "finger or hand plate, 18",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 146.5 x 5.3 x 2.5 cm, off skin median 6.9 mm",
+    "bones RingFinger3_R, RingFinger3_L, RingFinger2_R; max 3 influences",
+    "thickness share 0.982, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Gloves#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Gloves_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     111,
+     -6
+    ]
+   },
+   "name": "finger or hand plate, 19",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 147.1 x 5.2 x 2.5 cm, off skin median 6.84 mm",
+    "bones MiddleFinger3_R, MiddleFinger3_L, MiddleFinger2_R; max 3 influences",
+    "thickness share 0.982, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

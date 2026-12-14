@@ -1,0 +1,280 @@
+{
+ "visual": "HUM_F_CLT_Belt_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Belt_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Belt_A_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     -6,
+     147,
+     -9
+    ]
+   },
+   "name": "tapered prong of the baldric buckle, her left chest",
+   "type": "buckle",
+   "also": [
+    "tab"
+   ],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "flat tapered prong, wide end bent round the frame's bar"
+    }
+   ],
+   "construction": {
+    "held_by": "hinged on the bar of frame #02, Chest_M",
+    "edges": "closed solid (0.985)",
+    "ends": "wide end wraps the bar; tip lies on the strap across the opening",
+    "closure": "prong of buckle #02",
+    "modelled": "bent flat prong",
+    "in_normal_map": "none",
+    "in_colour_only": "metal 0.94"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 2 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Belt_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Belt_A_Mesh",
+    "triangles": 410,
+    "centroid_cm": [
+     -6,
+     146,
+     -10
+    ]
+   },
+   "name": "square buckle frame with concave sides on the baldric, her left chest",
+   "type": "buckle",
+   "also": [],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "single square frame, concave sides, raised inner lip; no centre bar"
+    }
+   ],
+   "construction": {
+    "held_by": "joins front strap #04 and back strap #03, Chest_M",
+    "edges": "closed solid (thickness share 0.91)",
+    "ends": "one strap is folded round the frame's top bar with the prong; the holed end of the other comes up through the frame",
+    "closure": "prong buckle: prong #01 on the top bar",
+    "modelled": "frame and inner lip",
+    "in_normal_map": "none",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "410 triangles, 4.9 x 4.4 cm",
+    "skinned to Chest_M only"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Belt_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Belt_A_Mesh",
+    "triangles": 1532,
+    "centroid_cm": [
+     1,
+     137,
+     3
+    ]
+   },
+   "name": "baldric back strap from the buckle over her left shoulder to the waist",
+   "type": "strap",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "narrow strap, pointed end with holes"
+    }
+   ],
+   "construction": {
+    "held_by": "over the shoulder, Chest_M, Spine1_M, Scapula_L (measured)",
+    "edges": "open sheet, thickness share 0.31",
+    "ends": "pointed holed end goes through buckle #02",
+    "closure": "buckle",
+    "modelled": "strap",
+    "in_normal_map": "holes",
+    "in_colour_only": "leather 1.0"
+   },
+   "notes": "Black patches in the picture where it passes under the belt (back faces missing).",
+   "reference_value": 2,
+   "technique": [
+    "1,532 triangles, 41 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Belt_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Belt_A_Mesh",
+    "triangles": 985,
+    "centroid_cm": [
+     3,
+     130,
+     -11
+    ]
+   },
+   "name": "baldric front strap across the chest",
+   "type": "strap",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat diagonal strap"
+    }
+   ],
+   "construction": {
+    "held_by": "across the chest to the waist belt, Chest_M, spine (measured)",
+    "edges": "open sheet, thickness share 0.42",
+    "ends": "top at the buckle #02, bottom under the waist belt",
+    "closure": "buckle",
+    "modelled": "strap",
+    "in_normal_map": "none",
+    "in_colour_only": "leather 0.99"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "985 triangles, 34 cm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Belt_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Belt_A_Mesh",
+    "triangles": 3140,
+    "centroid_cm": [
+     0,
+     114,
+     -4
+    ]
+   },
+   "name": "double-wrapped waist belt with a hanging end and a D-ring",
+   "type": "belt",
+   "also": [
+    "buckle",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "two turns round the hips"
+    },
+    {
+     "type": "strap",
+     "note": "pointed end hangs about 10 cm down at centre front"
+    },
+    {
+     "type": "buckle",
+     "note": "D-ring #06 at her right front"
+    }
+   ],
+   "construction": {
+    "held_by": "round the waist/hip line, Spine1_M 924, Root_M 144 (measured)",
+    "edges": "open sheet, thickness share 0.25; inside reads black in the picture (no back faces)",
+    "ends": "end passes through the D-ring #06, crosses to centre front, tucks under the upper turn and hangs down; two holes on the tail",
+    "closure": "D-ring with prong #07; tail tucked under the belt is its own keeper",
+    "modelled": "both turns, the tuck and the hanging tail",
+    "in_normal_map": "holes, stitching",
+    "in_colour_only": "leather 1.0"
+   },
+   "notes": "Worth cutting from: a tucked tail with no separate keeper.",
+   "reference_value": 3,
+   "technique": [
+    "3,140 triangles, 30 x 14 x 21 cm",
+    "6.6 mm off the skin",
+    "no cloth: tail skinned to Spine1_M and Root_M"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Belt_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Belt_A_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     3,
+     113,
+     -12
+    ]
+   },
+   "name": "D-ring of the waist belt with a gap in the straight bar, her right front",
+   "type": "d-ring",
+   "also": [
+    "buckle"
+   ],
+   "features": [
+    {
+     "type": "d-ring",
+     "note": "bent round rod; the straight side has a gap where the prong's eye sits"
+    }
+   ],
+   "construction": {
+    "held_by": "on belt #05, Spine1_M",
+    "edges": "tube with open ends at the gap (10 boundary edges)",
+    "ends": "the belt folds round the straight side; prong #07's eye fills the gap",
+    "closure": "D-ring buckle with prong #07",
+    "modelled": "bent rod",
+    "in_normal_map": "none",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "240 triangles, 2.8 cm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Belt_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Belt_A_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     3,
+     113,
+     -13
+    ]
+   },
+   "name": "prong of the D-ring buckle with a barrel eye",
+   "type": "buckle",
+   "also": [],
+   "features": [
+    {
+     "type": "buckle",
+     "note": "curved round tongue, 2.7 cm, ending in a barrel eye"
+    }
+   ],
+   "construction": {
+    "held_by": "eye sits in the gap of the D-ring's straight bar #06, Spine1_M",
+    "edges": "closed solid",
+    "ends": "tip runs under the belt layer",
+    "closure": "prong of the D-ring buckle",
+    "modelled": "tongue and barrel eye",
+    "in_normal_map": "none",
+    "in_colour_only": "metal 1.0"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 2.7 cm"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

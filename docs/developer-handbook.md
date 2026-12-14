@@ -11924,3 +11924,17 @@ to the passed mesh before using it. Status: open.
 - **What:** free-text types drifted to 277 labels ("boot" and "boots", body areas used as types). They are now 196 types in 16 families in `tools/catalog/types.json`; `retype.py` maps aliases onto the list and keeps the old word in `also`; `names.py` reports any type not listed.
 - **Evidence:** [measured] 385 entries retyped, 9,517 parts, 0 types outside the list.
 - **Status:** nothing to fold: the rule is in the tool and its docstring (2026-12-14)
+
+2026-12-14 — Re-running the Harlequin boot (`tools/create_harlequin_boots.py`) taller, as `tools/create_tangerine_tide_boots.py`:
+two numbers are tied to the rim height and must move with it. shoelib samples the leg only to SHAFT_Z0 + 5 mm x SHAFT_N
+(Harlequin: to .26), so a 31 cm rim cut 1,100 triangles into the calf until SHAFT_N reached past the rim; and the leg skin
+piece's rigid_blend (rigid with the boot below .25) must start above the rim, or the skin bends inside a rigid shaft.
+A boot that stands off the leg: SHAFT_OFF growing with height (--flare, --flare-z), and the shaft bridging allowed onto
+front-facing faces (--shaft-front) for the ankle bone. Status: open (fold into footwear.md).
+
+### 2026-12-14: catalogue names backed up; search by whole words; measured names flagged
+
+- **Area:** Tooling
+- **What:** the part names and construction notes lived only in the ignored reference folder; `tools/catalog/backup.py` now copies them to `tools/catalog/data/` and `names.py` says when the copy is behind. `find.py` matched inside words and in notes at the same weight, and its 24 hits could all come from one garment; it now matches whole words, needs every query word, ranks type over name over notes, and spreads hits across garments. Parts named from measurements score half.
+- **Evidence:** [measured] 1,711 text files, 12 MB; 2,904 of 9,517 parts named from measurements; "snake" now returns 9 hits, all snakes.
+- **Status:** nothing to fold: the rule is in the tools' docstrings (2026-12-14)

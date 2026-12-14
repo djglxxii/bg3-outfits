@@ -1,0 +1,208 @@
+{
+ "visual": "HUM_F_ARM_FlamingFist_Leather_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_FlamingFist_Leather_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Footwear_Mesh",
+    "triangles": 98,
+    "centroid_cm": [
+     0,
+     36,
+     3
+    ]
+   },
+   "name": "small strap, 1",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "98 triangles, 33.9 x 2.2 x 8.0 cm, off skin median 11.38 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.574, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_Leather_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Footwear_Mesh",
+    "triangles": 116,
+    "centroid_cm": [
+     0,
+     34,
+     8
+    ]
+   },
+   "name": "small strap, 2",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "116 triangles, 7.1 x 5.0 x 0.8 cm, off skin median 14.0 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.476, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_Leather_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Footwear_Mesh",
+    "triangles": 2684,
+    "centroid_cm": [
+     0,
+     29,
+     5
+    ]
+   },
+   "name": "boot shaft, pair",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2684 triangles, 34.0 x 35.3 x 15.1 cm, off skin median 11.08 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.215, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_Leather_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Footwear_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     0,
+     28,
+     4
+    ]
+   },
+   "name": "small strap, 4",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 31.7 x 1.9 x 6.3 cm, off skin median 7.64 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.562, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_Leather_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Footwear_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     0,
+     15,
+     4
+    ]
+   },
+   "name": "small strap, 5",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 26.6 x 1.5 x 6.5 cm, off skin median 8.17 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.632, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_Leather_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Footwear_Mesh",
+    "triangles": 1244,
+    "centroid_cm": [
+     0,
+     5,
+     0
+    ]
+   },
+   "name": "shoe or foot, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1244 triangles, 30.7 x 13.5 x 27.4 cm, off skin median 12.34 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 3 influences",
+    "thickness share 0.034, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

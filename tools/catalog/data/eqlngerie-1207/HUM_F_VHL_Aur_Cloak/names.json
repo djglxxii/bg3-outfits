@@ -1,0 +1,1039 @@
+{
+ "visual": "HUM_F_VHL_Aur_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#01",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     139,
+     16
+    ]
+   },
+   "name": "round engraved clasp discs at the back of the shoulders, pair",
+   "type": "medallion",
+   "also": [
+    "clasp",
+    "brooch"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "10-sided disc with a helm-of-awe style relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 84, simulated mesh (measured); hold the swag #03 and plates #02",
+    "edges": "closed solid (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "disc",
+    "in_normal_map": "relief",
+    "in_colour_only": null
+   },
+   "notes": "Visible anchors of the cloak.",
+   "reference_value": 2,
+   "technique": [
+    "160 triangles: 80 per disc (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "anchor"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#02",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 548,
+    "centroid_cm": [
+     0,
+     139,
+     16
+    ]
+   },
+   "name": "pointed engraved shoulder clasp plates at the top of the cloak, pair",
+   "type": "plate",
+   "also": [
+    "clasp",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "blade-shaped plate with a hooked notch"
+    },
+    {
+     "type": "interlace",
+     "note": "knotwork"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 290 (measured)",
+    "edges": "open sheet, thickness 0.64 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "knotwork",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "548 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "anchor"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#03",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     136,
+     18
+    ]
+   },
+   "name": "short twisted cord from the shoulder disc to the centre coin, pair",
+   "type": "hair",
+   "also": [
+    "cord",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "spiral twist modelled as ridges"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 70 (measured)",
+    "edges": "open tube, thickness 0.26 (measured)",
+    "ends": "ends at the discs (from the pictures)",
+    "closure": null,
+    "modelled": "twisted tube",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "96 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#04",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     134,
+     19
+    ]
+   },
+   "name": "centre back coin where the cords meet",
+   "type": "coin",
+   "also": [
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "coin",
+     "note": "10-sided serpent coin"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 42 (measured)",
+    "edges": "closed solid (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "disc",
+    "in_normal_map": "serpent and runes",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "80 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#05",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     133,
+     18
+    ]
+   },
+   "name": "braided swag hanging across the upper back between the shoulders, pair",
+   "type": "hair",
+   "also": [
+    "cord",
+    "chain",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "twisted cord swag"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 168, simulated (measured)",
+    "edges": "open tube, thickness 0.11 (measured)",
+    "ends": "ends at the discs",
+    "closure": null,
+    "modelled": "cord",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "Simulated, so it swings.",
+   "reference_value": 2,
+   "technique": [
+    "260 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "swag"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#06",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     131,
+     16
+    ]
+   },
+   "name": "cloak feather blade, short upper layer at the shoulder back, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Chest_M 96, Spine2_M 82 (measured)",
+    "edges": "thickness share 0.4 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "368 triangles for the pair, 42 x 38 x 15 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#07",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     126,
+     5
+    ]
+   },
+   "name": "U-shaped curved rim at the side of the cloak, pair",
+   "type": "trim",
+   "also": [
+    "feather"
+   ],
+   "features": [
+    {
+     "type": "trim",
+     "note": "engraved rim bent in a U, like a wing's leading edge"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 104, Spine2_M 92 (measured)",
+    "edges": "closed solid (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "rim",
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": "Shape purpose unclear from the picture; reads as a wing-bone edge.",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "edge"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#08",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     125,
+     -7
+    ]
+   },
+   "name": "cloak feather blade, front edge at the chest, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Spine2_M 119, Chest_M 66 (measured)",
+    "edges": "thickness share 0.39 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "400 triangles for the pair, 50 x 43 x 12 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#09",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     124,
+     16
+    ]
+   },
+   "name": "cloak feather blade, back, upper layer, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Spine2_M 80, Chest_M 80, Root_M 66 (measured)",
+    "edges": "thickness share 0.53 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "480 triangles for the pair, 53 x 49 x 17 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#10",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     121,
+     21
+    ]
+   },
+   "name": "cloak feather blade, short centre-back blade under the swag, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Spine2_M 60, Chest_M 36 (measured)",
+    "edges": "thickness share 0.68 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "180 triangles for the pair, 18 x 25 x 10 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#11",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     113,
+     -5
+    ]
+   },
+   "name": "cloak feather blade, front side at the hip, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 108, Spine2_M 61 (measured)",
+    "edges": "thickness share 0.49 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "448 triangles for the pair, 64 x 49 x 12 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#12",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     113,
+     5
+    ]
+   },
+   "name": "diamond engraved plates at the hip of the cloak, pair",
+   "type": "plate",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "lozenge plate"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2_M 121 (measured)",
+    "edges": "closed solid, thickness 0.96 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "groove relief",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "256 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "ornament"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#13",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     111,
+     15
+    ]
+   },
+   "name": "cloak feather blade, back side, mid layer, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 130 (measured)",
+    "edges": "thickness share 0.45 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "432 triangles for the pair, 65 x 57 x 14 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#14",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     99,
+     11
+    ]
+   },
+   "name": "cloak feather blade, outer side, mid layer, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 162 (measured)",
+    "edges": "thickness share 0.38 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "400 triangles for the pair, 75 x 39 x 7 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#15",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     98,
+     -1
+    ]
+   },
+   "name": "cloak feather blade, front side, mid layer, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 162 (measured)",
+    "edges": "thickness share 0.49 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "400 triangles for the pair, 78 x 42 x 9 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#16",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     93,
+     5
+    ]
+   },
+   "name": "cloak feather blade, outer back blade with an engraved top boss, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 294 (measured)",
+    "edges": "thickness share 0.81 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "688 triangles for the pair, 90 x 38 x 9 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#17",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     90,
+     21
+    ]
+   },
+   "name": "cloak feather blade, long back blade beside the centre, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 162, Chest_M 53 (measured)",
+    "edges": "thickness share 0.02 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": "Long blade, 128 cm; thin (thickness 0.02 measured) yet bordered.",
+   "reference_value": 3,
+   "technique": [
+    "512 triangles for the pair, 76 x 128 x 30 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#18",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     81,
+     29
+    ]
+   },
+   "name": "cloak feather blade, inner back blade, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 162 (measured)",
+    "edges": "thickness share 0.06 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "400 triangles for the pair, 53 x 102 x 27 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#19",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     76,
+     17
+    ]
+   },
+   "name": "cloak feather blade, long outer back blade, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 178 (measured)",
+    "edges": "thickness share 0.05 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "448 triangles for the pair, 90 x 131 x 22 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#20",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     74,
+     32
+    ]
+   },
+   "name": "centre back cloak blade, long straight feather-panel with an engraved top boss",
+   "type": "cape",
+   "also": [
+    "feather",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    },
+    {
+     "type": "embossing",
+     "note": "engraved boss at the top"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 135, Chest_M 27, simulated (measured)",
+    "edges": "closed, thickness 0.0 (measured)",
+    "ends": "rounded engraved tip",
+    "closure": null,
+    "modelled": "blade",
+    "in_normal_map": "ribs, boss",
+    "in_colour_only": null
+   },
+   "notes": "The spine of the cloak.",
+   "reference_value": 3,
+   "technique": [
+    "344 triangles, 14 x 113 x 39 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "centre panel"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#21",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     70,
+     -9
+    ]
+   },
+   "name": "cloak feather blade, long front-side blade to the ankle, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 188 (measured)",
+    "edges": "thickness share 0.09 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": "Longest blade: 145 cm, reaches 5 cm off the floor (measured z 0.05).",
+   "reference_value": 3,
+   "technique": [
+    "512 triangles for the pair, 79 x 145 x 29 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#22",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     56,
+     9
+    ]
+   },
+   "name": "cloak feather blade, outermost side blade, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 178 (measured)",
+    "edges": "thickness share 0.02 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "368 triangles for the pair, 96 x 103 x 15 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Cloak#23",
+   "match": {
+    "mesh": "Cloak.CL",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     51,
+     -2
+    ]
+   },
+   "name": "cloak feather blade, outer front blade at the knee, pair",
+   "type": "feather",
+   "also": [
+    "cape",
+    "wings",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "a long feather-shaped blade: dark ribbed vane with a tan engraved rachis border"
+    }
+   ],
+   "construction": {
+    "held_by": "Cloak.CL, simulated through the 6,976-triangle proxy; skinned Root_M 194 (measured)",
+    "edges": "thickness share 0.07 (measured); blade has a raised border rim (from the pictures)",
+    "ends": "pointed or rounded engraved tip (from the pictures)",
+    "closure": null,
+    "modelled": "blade outline, rim",
+    "in_normal_map": "vane ribs, rachis engraving",
+    "in_colour_only": "dark vane against tan border"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "368 triangles for the pair, 90 x 94 x 18 cm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-cloak",
+    "what": "feather-plate cloak: shoulder clasps and a braided swag at the neck, layered long feather blades hanging to the ankles",
+    "role": "feather"
+   }
+  }
+ ]
+}

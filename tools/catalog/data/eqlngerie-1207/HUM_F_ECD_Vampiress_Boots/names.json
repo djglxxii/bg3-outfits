@@ -1,0 +1,87 @@
+{
+ "visual": "HUM_F_ECD_Vampiress_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ECD_Vampiress_Boots#01",
+   "match": {
+    "mesh": "Boots.A",
+    "triangles": 1232,
+    "centroid_cm": [
+     0,
+     20,
+     11
+    ]
+   },
+   "name": "butterfly ornament on the back of each heel",
+   "type": "brooch",
+   "also": [],
+   "features": [
+    {
+     "type": "brooch",
+     "note": "butterfly with rimmed wing cells, same design as the collar butterfly"
+    }
+   ],
+   "construction": {
+    "held_by": "on the heel back, rigid Knee_L/R, 1 influence (measured)",
+    "edges": "closed solid, thickness 0.83 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "outline, antennae, wing cells",
+    "in_normal_map": "rim detail",
+    "in_colour_only": "brown rims, black panels"
+   },
+   "notes": "Locator inset shows it at the back of the heel (from the picture).",
+   "reference_value": 2,
+   "technique": [
+    "1,232 triangles for the pair, z 0.15-0.22",
+    "weighted to the knee bone: it follows the shin, not the foot"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Boots#02",
+   "match": {
+    "mesh": "Boots.A",
+    "triangles": 1462,
+    "centroid_cm": [
+     0,
+     15,
+     6
+    ]
+   },
+   "name": "high-heeled pump with a thorny leaf shaft up the back of the shin",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "heel",
+     "note": "stiletto heel modelled"
+    },
+    {
+     "type": "embossing",
+     "note": "leaf veins and thorn spurs in the normal map and mesh"
+    }
+   ],
+   "construction": {
+    "held_by": "on the foot, rigid Knee_L/R, 1 influence (measured)",
+    "edges": "open sheet, thickness 0.46 (measured)",
+    "ends": "pointed shaft tip at mid shin",
+    "closure": "none",
+    "modelled": "pump, heel, shaft, spurs",
+    "in_normal_map": "leaf veins",
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "1,462 triangles for the pair, z 0.01-0.38, off-skin 4 mm",
+    "whole shoe on Knee_L/R only: the foot pose is fixed to the shin"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

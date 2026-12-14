@@ -1,0 +1,833 @@
+{
+ "visual": "HUM_F_ARM_Myrkul_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Collar_Mesh",
+    "triangles": 3627,
+    "centroid_cm": [
+     0,
+     154,
+     0
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3627 triangles, 23.2 x 18.2 x 21.8 cm, off skin median 12.8 mm",
+    "bones Neck_M, Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.365, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     154,
+     5
+    ]
+   },
+   "name": "small shoulder plate, 1, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 30.9 x 2.9 x 1.2 cm, off skin median 10.18 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.33, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     154,
+     2
+    ]
+   },
+   "name": "small shoulder plate, 2, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 34.5 x 2.8 x 2.4 cm, off skin median 11.09 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.125, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 472,
+    "centroid_cm": [
+     0,
+     152,
+     8
+    ]
+   },
+   "name": "small shoulder plate, 3, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "472 triangles, 27.3 x 4.8 x 2.1 cm, off skin median 9.51 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.188, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     150,
+     10
+    ]
+   },
+   "name": "small shoulder plate, 4, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 20.7 x 5.7 x 2.2 cm, off skin median 7.85 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.227, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 556,
+    "centroid_cm": [
+     -19,
+     150,
+     4
+    ]
+   },
+   "name": "small fitting on the arm",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "556 triangles, 9.6 x 5.3 x 3.3 cm, off skin median 3.24 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.986, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     11,
+     149,
+     4
+    ]
+   },
+   "name": "arm band",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 52.8 x 10.5 x 3.5 cm, off skin median 2.88 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.883, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     148,
+     11
+    ]
+   },
+   "name": "small plate at the back, pair",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 11.2 x 5.9 x 2.1 cm, off skin median 6.91 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.137, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     146,
+     -8
+    ]
+   },
+   "name": "small plate at the chest, pair",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 21.9 x 3.9 x 3.2 cm, off skin median 10.7 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.348, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 1950,
+    "centroid_cm": [
+     0,
+     144,
+     -5
+    ]
+   },
+   "name": "chest plate",
+   "type": "breastplate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1950 triangles, 30.3 x 25.5 x 28.4 cm, off skin median 12.19 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.403, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     144,
+     -9
+    ]
+   },
+   "name": "thin strap of the underwear, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "400 triangles, 20.5 x 2.4 x 2.4 cm, off skin median 3.13 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     143,
+     -12
+    ]
+   },
+   "name": "small plate at the chest, second, pair",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 15.3 x 4.4 x 5.5 cm, off skin median 11.28 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.273, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     142,
+     9
+    ]
+   },
+   "name": "underwear shoulder strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1004 triangles, 24.8 x 18.5 x 5.0 cm, off skin median 1.5 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.612, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2870,
+    "centroid_cm": [
+     0,
+     140,
+     -10
+    ]
+   },
+   "name": "underwear cup, pair",
+   "type": "bra",
+   "also": [
+    "cup"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2870 triangles, 25.3 x 12.5 x 10.6 cm, off skin median 2.65 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.539, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 2370,
+    "centroid_cm": [
+     0,
+     139,
+     5
+    ]
+   },
+   "name": "upper arm sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2370 triangles, 72.6 x 15.8 x 12.5 cm, off skin median 10.0 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.837, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1620,
+    "centroid_cm": [
+     0,
+     135,
+     2
+    ]
+   },
+   "name": "underwear back band, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1620 triangles, 26.2 x 4.8 x 14.5 cm, off skin median 3.49 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.549, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1472,
+    "centroid_cm": [
+     0,
+     133,
+     -10
+    ]
+   },
+   "name": "underwear band at the chest, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1472 triangles, 25.1 x 5.0 x 9.6 cm, off skin median 2.55 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.493, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 1644,
+    "centroid_cm": [
+     0,
+     133,
+     -4
+    ]
+   },
+   "name": "shoulder plates, three, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1644 triangles, 32.6 x 62.0 x 28.4 cm, off skin median 13.43 mm",
+    "bones Scapula_R, Scapula_L, Spine1_M; max 4 influences",
+    "thickness share 0.36, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 5270,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "long sleeves with shoulder, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5270 triangles, 131.2 x 32.8 x 18.2 cm, off skin median 5.76 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.56, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 836,
+    "centroid_cm": [
+     0,
+     130,
+     5
+    ]
+   },
+   "name": "underwear back piece, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "836 triangles, 23.4 x 14.5 x 6.0 cm, off skin median 3.64 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.387, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 2362,
+    "centroid_cm": [
+     0,
+     121,
+     -5
+    ]
+   },
+   "name": "bodice",
+   "type": "bodice",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2362 triangles, 31.1 x 25.7 x 22.0 cm, off skin median 9.5 mm",
+    "bones Spine1_M, Spine2_M, Chest_M; max 4 influences",
+    "thickness share 0.554, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 1426,
+    "centroid_cm": [
+     0,
+     115,
+     -15
+    ]
+   },
+   "name": "small ornament at the waist",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1426 triangles, 8.3 x 5.9 x 2.2 cm, off skin median 32.41 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.487, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Body_Mesh",
+    "triangles": 520,
+    "centroid_cm": [
+     0,
+     111,
+     -2
+    ]
+   },
+   "name": "hip plate, pair",
+   "type": "tasset",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "520 triangles, 38.7 x 15.2 x 15.1 cm, off skin median 17.72 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.724, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Skirt_Mesh",
+    "triangles": 1784,
+    "centroid_cm": [
+     0,
+     68,
+     13
+    ]
+   },
+   "name": "long skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1784 triangles, 58.9 x 98.9 x 33.3 cm, off skin median 80.76 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.068, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Skirt_Mesh",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     25,
+     7
+    ]
+   },
+   "name": "hanging strip at the hem, pair",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "768 triangles, 63.5 x 4.7 x 2.2 cm, off skin median 151.41 mm",
+    "bones Knee_L, Knee_R; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

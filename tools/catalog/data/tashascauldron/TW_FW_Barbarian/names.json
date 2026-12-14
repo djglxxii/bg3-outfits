@@ -1,0 +1,776 @@
+{
+ "visual": "TW_FW_Barbarian",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_FW_Barbarian#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 434,
+    "centroid_cm": [
+     -10,
+     32,
+     6
+    ]
+   },
+   "name": "folded leather boot cuff, her left",
+   "type": "cuff",
+   "also": [
+    "from Larian's BarbarianMagical B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "434 triangles, 15.4 x 15.4 x 18.7 cm, off skin median 10.95 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.101, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 864,
+    "centroid_cm": [
+     -10,
+     31,
+     6
+    ]
+   },
+   "name": "oval studs on the cuff",
+   "type": "cuff",
+   "also": [
+    "from Larian's BarbarianMagical B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "864 triangles, 13.3 x 3.9 x 11.8 cm, off skin median 13.07 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.748, closed, 6 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -10,
+     31,
+     -1
+    ]
+   },
+   "name": "oval bone plate on the shin",
+   "type": "plate",
+   "also": [
+    "from Larian's BarbarianMagical B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 2.6 x 5.2 x 1.7 cm, off skin median 16.52 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.762, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 76,
+    "centroid_cm": [
+     7,
+     25,
+     1
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "76 triangles, 7.6 x 11.2 x 7.8 cm, off skin median 15.27 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.56, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     12,
+     25,
+     3
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 12.9 x 11.8 x 13.0 cm, off skin median 9.29 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.737, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 736,
+    "centroid_cm": [
+     6,
+     24,
+     5
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "736 triangles, 11.5 x 13.8 x 16.5 cm, off skin median 17.73 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.808, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     8,
+     24,
+     1
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 4.2 x 7.9 x 4.4 cm, off skin median 16.39 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.8, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     10,
+     24,
+     0
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 7.2 x 8.1 x 5.7 cm, off skin median 13.68 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.897, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     14,
+     23,
+     6
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 7.4 x 12.6 x 13.7 cm, off skin median 7.37 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.795, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 76,
+    "centroid_cm": [
+     12,
+     23,
+     11
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "76 triangles, 5.7 x 11.1 x 6.8 cm, off skin median 12.83 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.76, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     11,
+     22,
+     11
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 4.2 x 8.7 x 5.1 cm, off skin median 12.64 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.867, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 244,
+    "centroid_cm": [
+     11,
+     22,
+     10
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "244 triangles, 10.6 x 12.0 x 10.9 cm, off skin median 13.82 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.827, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     13,
+     22,
+     3
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 6.4 x 8.1 x 8.9 cm, off skin median 7.67 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.804, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     5,
+     22,
+     8
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 6.4 x 9.0 x 12.5 cm, off skin median 18.37 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.874, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     14,
+     21,
+     8
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 5.0 x 9.6 x 6.0 cm, off skin median 9.11 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.778, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     13,
+     21,
+     3
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 7.0 x 14.0 x 10.3 cm, off skin median 9.9 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.862, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 712,
+    "centroid_cm": [
+     10,
+     20,
+     8
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "712 triangles, 12.3 x 16.1 x 15.7 cm, off skin median 14.11 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.879, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 16,
+    "centroid_cm": [
+     7,
+     19,
+     3
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "16 triangles, 5.6 x 6.3 x 4.9 cm, off skin median 19.53 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.6, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 1312,
+    "centroid_cm": [
+     8,
+     15,
+     6
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1312 triangles, 13.0 x 19.8 x 15.1 cm, off skin median 19.84 mm",
+    "bones Knee_R, Ankle_R; max 2 influences",
+    "thickness share 0.902, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     14,
+     15,
+     6
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 6.2 x 14.7 x 8.1 cm, off skin median 21.78 mm",
+    "bones Knee_R; max 2 influences",
+    "thickness share 0.757, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     10,
+     15,
+     2
+    ]
+   },
+   "name": "fur card cluster round the boot top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 11.1 x 9.2 x 9.7 cm, off skin median 19.91 mm",
+    "bones Knee_R, Ankle_R; max 2 influences",
+    "thickness share 0.89, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_FW_Barbarian#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh",
+    "triangles": 2510,
+    "centroid_cm": [
+     0,
+     10,
+     2
+    ]
+   },
+   "name": "soft leather ankle boots",
+   "type": "boot",
+   "also": [
+    "from Larian's BarbarianMagical B Footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_B_Footwear_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2510 triangles, 30.5 x 26.7 x 26.9 cm, off skin median 8.47 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.172, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Cloth",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Cloth#01",
+   "match": {
+    "mesh": "Body.Skirt.Cape",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     78,
+     7
+    ]
+   },
+   "name": "long cape panels hanging from the skirt waist to mid-calf, open at front and back, gold border and corner flourishes (drawn copy 1 of 2)",
+   "type": "cape",
+   "also": [
+    "panel skirt",
+    "panel",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "two long panels, one per side, wrapping the hips and falling to mid-calf"
+    },
+    {
+     "type": "trim",
+     "note": "gold border along the edges and leaf flourishes at the corners, colour map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the skirt waist (top edge at z 1.19 m); Cloth-flagged and driven by a third Body.Skirt.Cape mesh, the ClothPhysics proxy (not drawn); skinned to Root_M 225, Knee_L 150, Knee_R 148, Hip_L_Twist_01 140 (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured); edges unfinished in geometry, gold border by colour",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel shape and soft drape",
+    "in_normal_map": "faint folds",
+    "in_colour_only": "navy and gold border by colour (Cloth_Primary 0.93, measured)"
+   },
+   "notes": "The two drawn copies are the same geometry (same shape key); from the pictures they are the outer and inner faces of one panel set. Measured zone 'thigh' is right for the length but they hang from the waist.",
+   "reference_value": 3,
+   "technique": [
+    "1,920 triangles per copy, 72 x 89 x 48 cm, z 0.30-1.19 m",
+    "3 meshes named Body.Skirt.Cape: 2 drawn (Cloth flag) + 1 ClothPhysics proxy; 3,840 drawn of 5,760 triangles (measured)",
+    "proxy: LinearStiffness 1, BendingStiffness 1, StretchLimit 1.2, CompressionLimit 0.8, wind off",
+    "off skin median 96 mm, p90 176 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Cloth#02",
+   "match": {
+    "mesh": "Body.Skirt.Cape",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     78,
+     7
+    ]
+   },
+   "name": "long cape panels hanging from the skirt waist to mid-calf, open at front and back, gold border and corner flourishes (drawn copy 2 of 2)",
+   "type": "cape",
+   "also": [
+    "panel skirt",
+    "panel",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "two long panels, one per side, wrapping the hips and falling to mid-calf"
+    },
+    {
+     "type": "trim",
+     "note": "gold border along the edges and leaf flourishes at the corners, colour map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the skirt waist (top edge at z 1.19 m); Cloth-flagged and driven by a third Body.Skirt.Cape mesh, the ClothPhysics proxy (not drawn); skinned to Root_M 225, Knee_L 150, Knee_R 148, Hip_L_Twist_01 140 (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured); edges unfinished in geometry, gold border by colour",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel shape and soft drape",
+    "in_normal_map": "faint folds",
+    "in_colour_only": "navy and gold border by colour (Cloth_Primary 0.93, measured)"
+   },
+   "notes": "The two drawn copies are the same geometry (same shape key); from the pictures they are the outer and inner faces of one panel set. Measured zone 'thigh' is right for the length but they hang from the waist.",
+   "reference_value": 2,
+   "technique": [
+    "1,920 triangles per copy, 72 x 89 x 48 cm, z 0.30-1.19 m",
+    "3 meshes named Body.Skirt.Cape: 2 drawn (Cloth flag) + 1 ClothPhysics proxy; 3,840 drawn of 5,760 triangles (measured)",
+    "proxy: LinearStiffness 1, BendingStiffness 1, StretchLimit 1.2, CompressionLimit 0.8, wind off",
+    "off skin median 96 mm, p90 176 mm"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

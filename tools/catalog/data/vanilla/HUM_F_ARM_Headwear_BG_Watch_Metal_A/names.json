@@ -1,0 +1,72 @@
+{
+ "visual": "HUM_F_ARM_Headwear_BG_Watch_Metal_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_A_Mesh",
+    "triangles": 162,
+    "centroid_cm": [
+     0,
+     176,
+     -10
+    ]
+   },
+   "name": "small crest piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "162 triangles, 4.3 x 5.7 x 1.8 cm, off skin median 240.19 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.795, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_A_Mesh",
+    "triangles": 1628,
+    "centroid_cm": [
+     0,
+     174,
+     0
+    ]
+   },
+   "name": "helm",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1628 triangles, 17.3 x 24.7 x 22.4 cm, off skin median 197.53 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.672, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

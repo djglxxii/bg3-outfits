@@ -1,0 +1,505 @@
+{
+ "visual": "HUM_F_CLT_Headwear_ButlerHat",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     -1,
+     185,
+     14
+    ]
+   },
+   "name": "flat feather card",
+   "type": "feather",
+   "also": [
+    "card",
+    "plume"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 15.5 x 16.6 x 14.3 cm, off skin median 292.39 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 1018,
+    "centroid_cm": [
+     -6,
+     183,
+     -9
+    ]
+   },
+   "name": "small animal skull",
+   "type": "skull",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1018 triangles, 3.3 x 4.3 x 3.4 cm, off skin median 295.8 mm",
+    "bones ; max None influences",
+    "thickness share 0.584, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 24,
+    "centroid_cm": [
+     -7,
+     183,
+     9
+    ]
+   },
+   "name": "flat feather card, second",
+   "type": "feather",
+   "also": [
+    "card",
+    "plume"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "24 triangles, 4.8 x 13.3 x 10.3 cm, off skin median 266.33 mm",
+    "bones ; max None influences",
+    "thickness share 0.208, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 370,
+    "centroid_cm": [
+     -5,
+     182,
+     -8
+    ]
+   },
+   "name": "skull jaw piece",
+   "type": "bone",
+   "also": [
+    "jaw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "370 triangles, 3.2 x 1.4 x 2.6 cm, off skin median 282.27 mm",
+    "bones ; max None influences",
+    "thickness share 0.898, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     3,
+     182,
+     -3
+    ]
+   },
+   "name": "tiny bone rib ring round the hat bands, eight",
+   "type": "bone",
+   "also": [
+    "rib",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 19.7 x 7.7 x 17.4 cm, off skin median 285.03 mm",
+    "bones ; max None influences",
+    "thickness share 0.885, closed, 8 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 98,
+    "centroid_cm": [
+     2,
+     182,
+     -11
+    ]
+   },
+   "name": "small vertebra",
+   "type": "bone",
+   "also": [
+    "vertebra"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "98 triangles, 1.5 x 2.0 x 1.2 cm, off skin median 295.1 mm",
+    "bones ; max None influences",
+    "thickness share 0.963, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 370,
+    "centroid_cm": [
+     -6,
+     182,
+     -9
+    ]
+   },
+   "name": "skull jaw piece, second",
+   "type": "bone",
+   "also": [
+    "jaw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "370 triangles, 3.6 x 1.9 x 1.9 cm, off skin median 282.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.893, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 1044,
+    "centroid_cm": [
+     -4,
+     181,
+     -2
+    ]
+   },
+   "name": "tiny bone rib ring round the hat bands, nine",
+   "type": "bone",
+   "also": [
+    "rib",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1044 triangles, 16.7 x 7.1 x 17.3 cm, off skin median 234.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.964, closed, 9 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 326,
+    "centroid_cm": [
+     -8,
+     181,
+     -6
+    ]
+   },
+   "name": "vertebra with ribs",
+   "type": "bone",
+   "also": [
+    "vertebra",
+    "rib"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "326 triangles, 1.8 x 2.5 x 3.0 cm, off skin median 259.59 mm",
+    "bones ; max None influences",
+    "thickness share 0.832, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 298,
+    "centroid_cm": [
+     1,
+     180,
+     -12
+    ]
+   },
+   "name": "tail of small vertebrae",
+   "type": "bone",
+   "also": [
+    "vertebra",
+    "spine"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "298 triangles, 1.5 x 4.3 x 2.2 cm, off skin median 281.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.953, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 2552,
+    "centroid_cm": [
+     3,
+     179,
+     5
+    ]
+   },
+   "name": "tiny bone rib ring round the hat bands, twenty-two",
+   "type": "bone",
+   "also": [
+    "rib",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2552 triangles, 20.6 x 8.6 x 19.0 cm, off skin median 225.52 mm",
+    "bones ; max None influences",
+    "thickness share 0.818, closed, 22 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 1574,
+    "centroid_cm": [
+     -4,
+     179,
+     -1
+    ]
+   },
+   "name": "top hat brim with rough edge",
+   "type": "brim",
+   "also": [
+    "hat"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "felt",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1574 triangles, 24.5 x 14.9 x 32.1 cm, off skin median 240.24 mm",
+    "bones ; max None influences",
+    "thickness share 0.529, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     4,
+     177,
+     11
+    ]
+   },
+   "name": "tiny bone rib ring round the hat bands on the spine, eight",
+   "type": "bone",
+   "also": [
+    "rib",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 11.5 x 4.9 x 8.6 cm, off skin median 208.59 mm",
+    "bones ; max None influences",
+    "thickness share 0.802, closed, 8 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_ButlerHat#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_ButlerHat_Mesh",
+    "triangles": 464,
+    "centroid_cm": [
+     4,
+     177,
+     12
+    ]
+   },
+   "name": "tiny bone rib ring round the hat bands, four, large",
+   "type": "bone",
+   "also": [
+    "rib",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "464 triangles, 4.6 x 3.7 x 4.9 cm, off skin median 203.61 mm",
+    "bones ; max None influences",
+    "thickness share 0.798, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

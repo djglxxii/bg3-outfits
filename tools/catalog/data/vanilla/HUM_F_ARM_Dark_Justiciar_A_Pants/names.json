@@ -1,0 +1,204 @@
+{
+ "visual": "HUM_F_ARM_Dark_Justiciar_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_Pants_Mesh",
+    "triangles": 202,
+    "centroid_cm": [
+     0,
+     101,
+     -9
+    ]
+   },
+   "name": "strap at the hip, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "202 triangles, 24.4 x 6.5 x 1.1 cm, off skin median 8.63 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.483, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_Pants_Mesh",
+    "triangles": 166,
+    "centroid_cm": [
+     0,
+     80,
+     10
+    ]
+   },
+   "name": "strap on the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "166 triangles, 24.4 x 3.3 x 0.8 cm, off skin median 15.4 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.533, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_Pants_Mesh",
+    "triangles": 3226,
+    "centroid_cm": [
+     0,
+     76,
+     0
+    ]
+   },
+   "name": "trousers",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3226 triangles, 39.4 x 71.4 x 25.9 cm, off skin median 12.14 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L; max 4 influences",
+    "thickness share 0.014, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_Pants_Mesh",
+    "triangles": 1676,
+    "centroid_cm": [
+     0,
+     57,
+     -4
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "cuisse",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1676 triangles, 36.4 x 22.5 x 11.3 cm, off skin median 31.05 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.181, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_Pants_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     55,
+     8
+    ]
+   },
+   "name": "strap at the knee, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 23.7 x 2.8 x 1.6 cm, off skin median 7.43 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.818, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_Pants_Mesh",
+    "triangles": 1550,
+    "centroid_cm": [
+     0,
+     28,
+     6
+    ]
+   },
+   "name": "shin guard, pair",
+   "type": "greave",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1550 triangles, 32.0 x 39.2 x 13.4 cm, off skin median 5.12 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

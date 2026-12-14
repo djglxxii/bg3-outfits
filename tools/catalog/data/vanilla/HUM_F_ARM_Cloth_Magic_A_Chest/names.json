@@ -1,0 +1,594 @@
+{
+ "visual": "HUM_F_ARM_Cloth_Magic_A_Chest",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     155,
+     9
+    ]
+   },
+   "name": "pointed leaf scale on the collar, front, inner pair",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 6.6 x 3.1 x 1.5 cm, off skin median 10.98 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.83, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     155,
+     8
+    ]
+   },
+   "name": "pointed leaf scale on the collar, front pair",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 11.7 x 3.0 x 1.8 cm, off skin median 5.14 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.83, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     153,
+     -3
+    ]
+   },
+   "name": "pointed leaf scale on the collar, side pair",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 19.8 x 2.0 x 2.0 cm, off skin median 19.2 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.821, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 1248,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "pointed leaf scale on the collar, three, front",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1248 triangles, 16.7 x 6.5 x 18.8 cm, off skin median 9.28 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.821, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 2080,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "pointed leaf scale on the collar, row of five, shoulders",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2080 triangles, 36.4 x 4.3 x 13.2 cm, off skin median 21.05 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.798, closed, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 2080,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "pointed leaf scale on the collar, row of five, upper arm",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2080 triangles, 43.6 x 4.5 x 11.6 cm, off skin median 31.52 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.796, closed, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 2912,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "pointed leaf scale on the collar, row of seven, shoulders",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2912 triangles, 23.6 x 7.9 x 21.4 cm, off skin median 10.26 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.861, closed, mirrored pair, 7 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     152,
+     -5
+    ]
+   },
+   "name": "pointed leaf scale on the collar, side pair, upper",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 18.2 x 2.1 x 2.0 cm, off skin median 23.41 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.821, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 3744,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "pointed leaf scale on the collar, row of nine, shoulders",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3744 triangles, 30.7 x 7.6 x 20.3 cm, off skin median 17.16 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.844, closed, mirrored pair, 9 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     152,
+     11
+    ]
+   },
+   "name": "pointed leaf scale on the collar, inner pair",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 7.4 x 3.2 x 1.6 cm, off skin median 16.64 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.811, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     150,
+     -9
+    ]
+   },
+   "name": "pointed leaf scale on the collar, breast pair",
+   "type": "scale",
+   "also": [
+    "petal",
+    "leaf",
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulder bones, overlapping its neighbours",
+    "edges": "closed thin shell (0.8-0.87)",
+    "ends": null,
+    "closure": null,
+    "modelled": "centre rib",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 11.2 x 3.0 x 3.1 cm, off skin median 31.45 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.868, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 2766,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "carved collar plate with a round cut-out, back and shoulders",
+   "type": "collar",
+   "also": [
+    "gorget",
+    "yoke",
+    "mantle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on neck and shoulders",
+    "edges": "closed shell (0.76)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirl carving, beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2766 triangles, 45.8 x 27.1 x 24.5 cm, off skin median 18.99 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.758, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 1320,
+    "centroid_cm": [
+     0,
+     142,
+     4
+    ]
+   },
+   "name": "embossed shoulder shield with a rune, pair",
+   "type": "pauldron",
+   "also": [
+    "shoulder guard",
+    "shield"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "sheet (0.54)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rune and leather grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1320 triangles, 78.1 x 13.5 x 13.7 cm, off skin median 29.69 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R; max 4 influences",
+    "thickness share 0.536, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 604,
+    "centroid_cm": [
+     0,
+     142,
+     -14
+    ]
+   },
+   "name": "four-pointed star stud at the breast, pair",
+   "type": "stud",
+   "also": [
+    "star",
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "604 triangles, 29.1 x 3.6 x 2.7 cm, off skin median 39.09 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.922, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 1228,
+    "centroid_cm": [
+     0,
+     142,
+     -13
+    ]
+   },
+   "name": "carved collar plate front with a round cut-out at the breastbone",
+   "type": "collar",
+   "also": [
+    "gorget",
+    "yoke"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed shell (0.69)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirl carving, beaded rim",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1228 triangles, 35.3 x 22.5 x 14.4 cm, off skin median 27.08 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.689, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Chest#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Chest_Mesh",
+    "triangles": 612,
+    "centroid_cm": [
+     0,
+     140,
+     -13
+    ]
+   },
+   "name": "domed shoulder disc with a raised rim, pair",
+   "type": "pauldron",
+   "also": [
+    "disc",
+    "shoulder cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "closed shell (0.77)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "612 triangles, 34.5 x 7.1 x 5.5 cm, off skin median 42.07 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.768, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

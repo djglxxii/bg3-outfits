@@ -1,0 +1,477 @@
+{
+ "visual": "HUM_F_CLT_Worker_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Worker_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     -1,
+     143,
+     -10
+    ]
+   },
+   "name": "lace-edged triangular modesty panel in the V neck",
+   "type": "panel",
+   "also": [
+    "lace",
+    "panel",
+    "insert"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "paper-thin (0)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lace edging",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 10.0 x 9.7 x 6.9 cm, off skin median 1.91 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     43,
+     133,
+     4
+    ]
+   },
+   "name": "cord lacing in Xs across the sleeve slit, her right forearm",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "knot",
+    "sleeve slit"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "closed tubes",
+    "ends": "wrapped knots at each eyelet",
+    "closure": "laced slit",
+    "modelled": "cord and knots",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "816 triangles, 2.7 x 2.0 x 3.0 cm, off skin median 2.9 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.995, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 1444,
+    "centroid_cm": [
+     -44,
+     133,
+     4
+    ]
+   },
+   "name": "cord lacing across the sleeve slit with a tied knot and two hanging ends, her left forearm",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "knot",
+    "tie"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "closed tubes",
+    "ends": "knot with two pointed hanging ends",
+    "closure": "laced slit",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "1444 triangles, 3.8 x 2.4 x 2.7 cm, off skin median 2.3 mm",
+    "bones Elbow_L; max 1 influences; rigid",
+    "thickness share 0.986, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 628,
+    "centroid_cm": [
+     44,
+     132,
+     4
+    ]
+   },
+   "name": "tied cord knot with two hanging ends, her right forearm",
+   "type": "knot",
+   "also": [
+    "tie",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the forearm",
+    "edges": "closed tubes",
+    "ends": "two pointed ends",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "628 triangles, 2.1 x 1.1 x 2.1 cm, off skin median 1.25 mm",
+    "bones Elbow_R; max 1 influences; rigid",
+    "thickness share 0.978, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 1722,
+    "centroid_cm": [
+     -1,
+     132,
+     1
+    ]
+   },
+   "name": "crossover wrap blouse with long sleeves and laced forearm slits",
+   "type": "shirt",
+   "also": [
+    "wrap top",
+    "sleeve",
+    "blouse"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and arms",
+    "edges": "paper-thin sheet (0.03)",
+    "ends": null,
+    "closure": "wrapped front, held by the belt",
+    "modelled": null,
+    "in_normal_map": "gathers, seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1722 triangles, 89.9 x 54.3 x 27.7 cm, off skin median 10.12 mm",
+    "bones Elbow_R, Chest_M, Elbow_L; max 4 influences",
+    "thickness share 0.028, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -10,
+     127,
+     -13
+    ]
+   },
+   "name": "octagonal stud boss with a triple-spiral motif, chest, her left",
+   "type": "stud",
+   "also": [
+    "boss",
+    "rivet",
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt, no fixing modelled",
+    "edges": "closed slab, 64 triangles",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral motif",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 2.1 x 2.4 x 1.7 cm, off skin median 28.38 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.794, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -9,
+     121,
+     -12
+    ]
+   },
+   "name": "octagonal stud boss with a triple-spiral motif, waist, her left",
+   "type": "stud",
+   "also": [
+    "boss",
+    "rivet",
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt, no fixing modelled",
+    "edges": "closed slab, 64 triangles",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral motif",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 2.2 x 2.4 x 1.4 cm, off skin median 33.78 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.559, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 64,
+    "centroid_cm": [
+     -9,
+     115,
+     -12
+    ]
+   },
+   "name": "octagonal stud boss with a triple-spiral motif, waist, her left lower",
+   "type": "stud",
+   "also": [
+    "boss",
+    "rivet",
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt, no fixing modelled",
+    "edges": "closed slab, 64 triangles",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral motif",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 2.3 x 2.4 x 1.2 cm, off skin median 24.83 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.647, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     1,
+     106,
+     -7
+    ]
+   },
+   "name": "belt with a long hanging strap end",
+   "type": "belt",
+   "also": [
+    "strap end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the hips",
+    "edges": "sheet (0.12)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 34.0 x 27.3 x 24.3 cm, off skin median 24.8 mm",
+    "bones Root_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.121, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 98,
+    "centroid_cm": [
+     -2,
+     105,
+     -13
+    ]
+   },
+   "name": "belt buckle prong",
+   "type": "buckle",
+   "also": [
+    "buckle",
+    "prong"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the buckle",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "98 triangles, 3.0 x 1.3 x 1.3 cm, off skin median 30.15 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.893, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 198,
+    "centroid_cm": [
+     -2,
+     104,
+     -13
+    ]
+   },
+   "name": "horseshoe-shaped buckle frame with scrolled ends",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "engraving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "198 triangles, 4.1 x 4.3 x 1.6 cm, off skin median 31.37 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.822, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     104,
+     -12
+    ]
+   },
+   "name": "riveted keeper plate gripping the strap end",
+   "type": "keeper",
+   "also": [
+    "plate",
+    "rivet",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt",
+    "edges": "open plate",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rivets",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 5.9 x 3.2 x 1.6 cm, off skin median 26.54 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.648, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Worker_Body#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Worker_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -1,
+     104,
+     -12
+    ]
+   },
+   "name": "short strap tip strip on the belt",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 0.8 x 3.6 x 0.8 cm, off skin median 28.07 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.976, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

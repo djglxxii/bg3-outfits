@@ -99,7 +99,7 @@
   {
    "status": "warn",
    "check": "faces point away from the body",
-   "detail": "47 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+   "detail": "49 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
   }
  ],
  "metrics": {
@@ -118,11 +118,11 @@
   "self_intersecting_faces": 0,
   "body": "HUM_F_NKD_Body_A_Mesh",
   "rest_offset_mm": {
-   "p5": 17.4,
-   "median": 44.9,
+   "p5": 15.4,
+   "median": 45.5,
    "p95": 94.9
   },
-  "inward_facing_faces_near_body": 47
+  "inward_facing_faces_near_body": 49
  },
  "poses": {},
  "summary": {

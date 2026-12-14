@@ -1,0 +1,440 @@
+{
+ "visual": "HUM_F_ARM_The_Cursed_Apron_Body_WPants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 818,
+    "centroid_cm": [
+     0,
+     149,
+     -4
+    ]
+   },
+   "name": "halter neck strap, one flat leather loop round the back of the neck, both ends stopping at the apron top edge",
+   "type": "halter",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "halter",
+     "note": "single U-shaped strap, no fastening"
+    },
+    {
+     "type": "strap",
+     "note": "flat leather strip about 1.5-2 cm wide (from the pictures)"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck; skinned to Chest_M (438 vertices) and Scapula_L/R (60) (measured); touches only the apron #02",
+    "edges": "open sheet, thickness share 0.012 (measured): a single surface with a slightly rolled edge line, no back face",
+    "ends": "both ends cut square and pushed just under the apron top edge (from the left panel); not stitched or riveted",
+    "closure": "none; one closed loop, goes over the head",
+    "modelled": "strap loop",
+    "in_normal_map": "edge line, leather grain",
+    "in_colour_only": "rust-brown leather with blue-green stains in the colour map"
+   },
+   "notes": "Not separable: shares the mesh with the apron by UV split. The ends meet the apron top with no joining hardware.",
+   "reference_value": 2,
+   "technique": [
+    "818 triangles for a 20 x 17 x 21 cm loop: dense for a flat strap",
+    "Chest_M plus both scapulae, max 4 influences, off skin median 4.8 mm, p90 12.4 mm (measured)",
+    "texel density 5,992/m, the highest on the mesh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 2968,
+    "centroid_cm": [
+     -2,
+     117,
+     -10
+    ]
+   },
+   "name": "bib apron, one sheet from the bust line to mid-thigh, with two small leather tabs on the front at hip level carrying the rings",
+   "type": "apron",
+   "also": [
+    "hem",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "apron",
+     "note": "full bib apron, front only, sides end at the side seams"
+    },
+    {
+     "type": "hem",
+     "note": "hem edge with a thin turned edge (from the clay)"
+    },
+    {
+     "type": "strap",
+     "note": "two short leather tabs folded over a ring at the hips, ~1.02-1.05 m (from the pictures; the rings are #06 her left, #07 her right)"
+    }
+   ],
+   "construction": {
+    "held_by": "from the halter #01 at the top corners and the side rings #04 to the back chain #03 (from the pictures); skinned to Root_M 641, Chest_M 518, Spine1/2, Hip twists (measured)",
+    "edges": "open sheet, thickness share 0.19 (measured): most of the panel single, edges carry a short turned-back band; top edge straight across the bust",
+    "ends": null,
+    "closure": "none; ties at the back by the chain #03",
+    "modelled": "drape folds from the bust and over the hips, front tabs",
+    "in_normal_map": "fine creases, cloth grain",
+    "in_colour_only": "green cloth with blue-grey stains (Cloth_Secondary 0.81 of the UV area, measured)"
+   },
+   "notes": "Measured zone 'hips' is the centroid; it spans bust to mid-thigh. From the side view the panel falls from the bust and does not follow the under-bust hollow, so it bridges it as a real apron would; chest/waist/hem gaps were not measured separately. The tabs are flat and float on the surface; no stitching modelled.",
+   "reference_value": 3,
+   "technique": [
+    "2,968 triangles, 39 x 51 x 17 cm, z 0.91-1.42 m",
+    "skinned, not cloth-simulated: cloth flag false, max 4 influences, hip twist bones carry the lower edge",
+    "off skin median 11.4 mm, p10 4.4, p90 22.2 mm (measured); per region not measured",
+    "drape folds modelled in geometry, small creases in the normal map at 3,394 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 72,
+    "centroid_cm": [
+     -1,
+     112,
+     6
+    ]
+   },
+   "name": "back waist chain, a flat card across the small of the back between the two side rings",
+   "type": "chain",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb-style links in the normal map and the colour/alpha map on a flat strip"
+    }
+   ],
+   "construction": {
+    "held_by": "between the two side rings #04 at the waist sides; Root_M only (measured)",
+    "edges": "open sheet, thickness share 0.05 (measured): flat alpha card, ~3.9 cm tall in the bounding box",
+    "ends": "each end stops inside a ring #04 (touch measured)",
+    "closure": "none; would have to unhook at a ring",
+    "modelled": "a curved strip only",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links in the colour map with alpha cut-out (rust and blue-grey)"
+   },
+   "notes": "Brief names it a waist cord; the pictures show a chain card. Same method as the Maid Dress ring-chain.",
+   "reference_value": 3,
+   "technique": [
+    "72 triangles for a 32 cm chain: one strip of quads",
+    "Root_M only, rigid in effect; does not swing",
+    "texel density 4,397/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     110,
+     0
+    ]
+   },
+   "name": "pair of round rings at the waist sides, each joining an apron side edge to the back chain, with a wrapped collar",
+   "type": "ring",
+   "also": [
+    "link"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "round tube ring about 2.3-2.6 cm across, polygonal tube"
+    },
+    {
+     "type": "wrap",
+     "note": "a short cuff wrapped round one side of the ring, modelled as a raised band (from the pictures: a wire or cloth binding)"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M only (measured); touches the apron #02, the back chain #03 and the hanging chain #09",
+    "edges": "closed tube, thickness share 0.99 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "ring tube and collar",
+    "in_normal_map": "small dents",
+    "in_colour_only": "metal grey with blue-green verdigris on the collar"
+   },
+   "notes": "The apron side edge passes through the ring (left panel), so the ring is the junction of apron and chain.",
+   "reference_value": 2,
+   "technique": [
+    "250 triangles per ring (500 the pair), 32.9 cm apart",
+    "about 12-16 tube segments round the ring (from the pictures)",
+    "closed solid, off skin 5.5-12.6 mm (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Pants",
+    "triangles": 978,
+    "centroid_cm": [
+     0,
+     105,
+     4
+    ]
+   },
+   "name": "thong with a narrow side band, studded, and a crossed lacing over the back",
+   "type": "briefs",
+   "also": [
+    "lacing",
+    "stud",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "thong, high-cut legs"
+    },
+    {
+     "type": "waistband",
+     "note": "narrow side band ~1.5 cm (from the pictures)"
+    },
+    {
+     "type": "stud",
+     "note": "small round studs along the band, modelled bumps"
+    },
+    {
+     "type": "lacing",
+     "note": "two short crossed strips at the back, modelled raised strips with ends"
+    }
+   ],
+   "construction": {
+    "held_by": "own mesh HUM_F_ARM_The_Cursed_Apron_Pants; skinned Root_M 516, hip twists 63 (measured)",
+    "edges": "open sheet, thickness share 0.09 (measured); band edge a raised turned edge",
+    "ends": "lacing strips end in short loose tips over the back (from the pictures)",
+    "closure": "none; steps into it",
+    "modelled": "thong, band, two crossed lacing strips, studs",
+    "in_normal_map": "fabric grain",
+    "in_colour_only": "green cloth, Cloth_Secondary 1.0 (measured)"
+   },
+   "notes": "The lacing is decorative: no eyelets, it closes nothing.",
+   "reference_value": 2,
+   "technique": [
+    "978 triangles, 32 x 18 x 22 cm",
+    "off skin median 5.2 mm: skin tight",
+    "crossed lacing as two modelled strips, not normal map",
+    "texel density 2,021/m, the lowest on the mesh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 184,
+    "centroid_cm": [
+     -12,
+     104,
+     -10
+    ]
+   },
+   "name": "triangular ring on the apron's leather tab at her left hip, carrying the hanging chain and the knife",
+   "type": "ring",
+   "also": [
+    "link",
+    "charm"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "rounded triangle of tube about 4 x 4 cm with two bumps at the top corners"
+    }
+   ],
+   "construction": {
+    "held_by": "through the apron tab at her left hip (touches #02); Root_M 96, Hip_L_Twist_01 19 (measured)",
+    "edges": "tube, thickness share 0.83 (measured); not separable (UV split)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "triangle tube",
+    "in_normal_map": "dents",
+    "in_colour_only": "metal with verdigris in the colour map"
+   },
+   "notes": "Touches the front chain #08 and hanging chain #09 (measured). The knife #10 has its own loop at the pommel near here but touches nothing (measured): it floats.",
+   "reference_value": 2,
+   "technique": [
+    "184 triangles, about 8 tube segments round the section (from the pictures)",
+    "max 3 influences; off skin median 15.4 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 454,
+    "centroid_cm": [
+     13,
+     103,
+     -10
+    ]
+   },
+   "name": "round ring with a cross-bar through it, on the apron's leather tab at her right hip, holding the front chain",
+   "type": "ring",
+   "also": [
+    "link"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "round tube ring ~3 cm"
+    },
+    {
+     "type": "wrap",
+     "note": "wrapped collar band on one side"
+    },
+    {
+     "type": "link",
+     "note": "short straight bar through the ring (from the pictures: a pin or toggle)"
+    }
+   ],
+   "construction": {
+    "held_by": "through the apron tab at her right hip (touches #02); Root_M 225 (measured)",
+    "edges": "closed tube, thickness share 0.99 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "ring, collar, bar",
+    "in_normal_map": "dents",
+    "in_colour_only": "verdigris on collar and bar"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "454 triangles: dense for a 3 cm ring",
+    "Root_M, max 3 influences"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 52,
+    "centroid_cm": [
+     1,
+     101,
+     -11
+    ]
+   },
+   "name": "draped chain across the apron front at the hips, between the right and left tab rings",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "diamond spiked links joined by small round links, in the normal map and alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "from ring #07 (her right) to triangular ring #06 (her left) (touch measured)",
+    "edges": "flat open card, 23 x 6 cm (measured); thickness share 0.88 is the card's both faces",
+    "ends": null,
+    "closure": "none",
+    "modelled": "a curved strip only",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links in the colour map with alpha cut-out"
+   },
+   "notes": "Same diamond-link pattern as the anklet Shoes#01.",
+   "reference_value": 3,
+   "technique": [
+    "52 triangles for a 23 cm chain",
+    "Root_M 41, max 3 influences: does not swing",
+    "off skin median 34.6 mm, p90 42.5 mm: hangs in an arc clear of the apron"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 92,
+    "centroid_cm": [
+     -18,
+     99,
+     -4
+    ]
+   },
+   "name": "loop of chain hanging at her left hip, both ends at the side ring",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb links in the normal map on a flat strip, U-shaped loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the left side ring #04 and triangular ring #06 (touch measured); Hip_L_Twist_01 60, Root_M 12 (measured)",
+    "edges": "flat open card, thickness share 0.29",
+    "ends": "both ends at the rings (from the pictures)",
+    "closure": "none",
+    "modelled": "U-shaped strip",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links in colour and alpha"
+   },
+   "notes": "Measured zone 'thigh'; it hangs from the hip.",
+   "reference_value": 3,
+   "technique": [
+    "92 triangles, 18 cm drop",
+    "weighted mostly to the left thigh twist bone, so it follows the leg; not simulated"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_ARM_The_Cursed_Apron_Body_WPants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_The_Cursed_Apron_Body",
+    "triangles": 352,
+    "centroid_cm": [
+     -14,
+     93,
+     -10
+    ]
+   },
+   "name": "kitchen knife hanging by a pommel loop at her left hip",
+   "type": "knife",
+   "also": [
+    "charm"
+   ],
+   "features": [
+    {
+     "type": "knife",
+     "note": "blade with fuller, wooden handle wrapped by a band with three rivets, small loop at the pommel"
+    }
+   ],
+   "construction": {
+    "held_by": "by a small loop at the pommel, meant to hang from the triangular ring #06 but touching nothing (measured); skinned Hip_L_Twist_01 168, _02 11, Root_M 2",
+    "edges": "open sheet, thickness share 0.16 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "blade, handle, band, rivets, loop",
+    "in_normal_map": "blade edge bevel, wood grain",
+    "in_colour_only": "rust-blue stains on the blade"
+   },
+   "notes": "Floats: its loop does not reach the ring. Off skin p90 40 mm.",
+   "reference_value": 2,
+   "technique": [
+    "352 triangles, 28.5 cm long",
+    "weighted to the left thigh twist bones, max 4 influences: moves with the thigh, not rigid to one bone"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

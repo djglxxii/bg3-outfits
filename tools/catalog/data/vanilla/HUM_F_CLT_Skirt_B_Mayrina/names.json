@@ -1,0 +1,244 @@
+{
+ "visual": "HUM_F_CLT_Skirt_B_Mayrina",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Skirt_B_Mayrina#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Skirt_B_Mayrina_Mesh",
+    "triangles": 568,
+    "centroid_cm": [
+     2,
+     100,
+     -21
+    ]
+   },
+   "name": "drawstring bow loop at the front waist, her right",
+   "type": "bow",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "flat tape folded into a twisted loop"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M, Spine1_M",
+    "edges": "closed flat tape, thickness 0.76",
+    "ends": "both ends meet under the waistband where the drawstring comes out",
+    "closure": "tied drawstring: loops #01/#02 and tails #03/#04 make one bow",
+    "modelled": "twisted loop",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Skirt_B#01.",
+   "reference_value": 2,
+   "technique": [
+    "568 triangles, 4 x 12 x 6 cm"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Skirt_B_Mayrina#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Skirt_B_Mayrina_Mesh",
+    "triangles": 434,
+    "centroid_cm": [
+     -3,
+     100,
+     -21
+    ]
+   },
+   "name": "drawstring bow loop at the front waist, her left",
+   "type": "bow",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "Root_M, Spine1_M",
+    "edges": "closed flat tape",
+    "ends": "both ends under the waistband",
+    "closure": "second loop of the drawstring bow",
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Skirt_B#02.",
+   "reference_value": 2,
+   "technique": [
+    "434 triangles"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Skirt_B_Mayrina#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Skirt_B_Mayrina_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     -2,
+     90,
+     -21
+    ]
+   },
+   "name": "drawstring tail with an overhand knot near the end, short",
+   "type": "drawstring",
+   "also": [],
+   "features": [
+    {
+     "type": "knot",
+     "note": "overhand knot 3 cm from the end, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the waist down to 75 cm",
+    "edges": "closed flat tape",
+    "ends": "overhand knot, then a short square-cut end",
+    "closure": null,
+    "modelled": "tape and knot",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Skirt_B#03.",
+   "reference_value": 2,
+   "technique": [
+    "336 triangles, 36 cm long",
+    "a knotted end stops the drawstring pulling back into its channel"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Skirt_B_Mayrina#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Skirt_B_Mayrina_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     2,
+     81,
+     -23
+    ]
+   },
+   "name": "drawstring tail with an overhand knot near the end, long",
+   "type": "drawstring",
+   "also": [],
+   "features": [
+    {
+     "type": "knot",
+     "note": "overhand knot 3 cm from the end, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the waist down to 58 cm",
+    "edges": "closed flat tape",
+    "ends": "overhand knot, then a short square-cut end",
+    "closure": null,
+    "modelled": "tape and knot",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Skirt_B#04.",
+   "reference_value": 2,
+   "technique": [
+    "368 triangles, 54 cm long"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Skirt_B_Mayrina#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Skirt_B_Mayrina_Mesh",
+    "triangles": 3014,
+    "centroid_cm": [
+     1,
+     73,
+     0
+    ]
+   },
+   "name": "long full skirt: blue underskirt, split leather overpanels laced across at the back",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "lacing",
+    "waistband",
+    "eyelet"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "leather overpanels front-side and back, open over the blue skirt"
+    },
+    {
+     "type": "lacing",
+     "note": "back panels laced across through eyelets, and side seams laced; in colour and normal map only"
+    },
+    {
+     "type": "waistband",
+     "note": "drawstring waistband, the cord coming out at centre front"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M; cloth flag plus 1,080-triangle proxy",
+    "edges": "open sheet, thickness share 0.14; panel edges turned in the normal map",
+    "ends": "overpanels stop short of the floor-length underskirt hem",
+    "closure": "drawstring at the front waist (#01-#04)",
+    "modelled": "flare, overpanel steps",
+    "in_normal_map": "eyelets, lacing bars, seams, vertical folds",
+    "in_colour_only": "leather vs blue cloth"
+   },
+   "notes": "Same construction as HUM_F_CLT_Skirt_B#05.",
+   "reference_value": 3,
+   "technique": [
+    "3,014 triangles",
+    "hangs 102 mm median, 267 p90"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Skirt_B_Mayrina#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Skirt_B_Mayrina_Mesh",
+    "triangles": 548,
+    "centroid_cm": [
+     1,
+     51,
+     35
+    ]
+   },
+   "name": "Y-shaped tie at the back, ending the painted lacing: knot and two tails",
+   "type": "ribbon",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "modelled knot wrap where the two strands meet"
+    },
+    {
+     "type": "cord",
+     "note": "two strands from the lowest eyelets of the back lacing"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee and Hip bones (measured); cloth flag on the mesh",
+    "edges": "closed flat tape",
+    "ends": "two upper ends meet the lowest painted eyelets; two tails of unequal length hang below the knot, square cut",
+    "closure": "the tie that finishes the back lacing",
+    "modelled": "strands, knot, tails",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_CLT_Skirt_B#06.",
+   "reference_value": 2,
+   "technique": [
+    "548 triangles, 15 x 35 x 12 cm, z 0.31-0.66 m",
+    "modelled cord only where it leaves the surface; the lacing above is painted"
+   ],
+   "named_from": "copied entry"
+  }
+ ]
+}

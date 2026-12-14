@@ -1,0 +1,647 @@
+{
+ "visual": "HUM_F_Check_Reim_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Check_Reim_Body#01",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_3",
+    "triangles": 3332,
+    "centroid_cm": [
+     3,
+     152,
+     -3
+    ]
+   },
+   "name": "halter neck strap end with acanthus crest, her right: curved strap tip with a modelled leaf crest and NM scrollwork",
+   "type": "strap",
+   "also": [
+    "halter",
+    "plate",
+    "embossing",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "halter",
+     "note": "end of one of the crossed halter straps where it meets the neck"
+    },
+    {
+     "type": "embossing",
+     "note": "scrollwork along the strap face, normal map"
+    },
+    {
+     "type": "leaf",
+     "note": "acanthus crest modelled as a raised plate on the strap"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M and Neck_M (measured); 8.7 mm off the skin (median, measured)",
+    "edges": "strap with a raised rim; thickness share 0.50 (measured)",
+    "ends": "strap end cut square, partly hidden under the neck strap",
+    "closure": null,
+    "modelled": "strap body, rim, leaf crest silhouette",
+    "in_normal_map": "scroll relief on strap and crest",
+    "in_colour_only": "metal-tone dye"
+   },
+   "notes": "From the picture this is the metal-trimmed end piece of the halter strap at the right side of the neck. Body_Amara #01 is the same design at 3,404 triangles.",
+   "reference_value": 2,
+   "technique": [
+    "3,332 triangles (measured), 10 x 9 x 14 cm",
+    "skinned Chest_M 1,715 / Neck_M 156 vertices (measured): moves with the chest, follows the neck a little"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#02",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_3",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     148,
+     -7
+    ]
+   },
+   "name": "tiny acanthus leaf ornament on a flat card: 72-triangle quad patch with the leaf cut out by alpha",
+   "type": "leaf",
+   "also": [
+    "trim",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "leaf",
+     "note": "leaf drawn in colour, normal map and alpha on a flat card; the card edges are transparent"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (measured); 11.7 mm off the skin (measured)",
+    "edges": "single flat card (thickness share 1.0 measured: two faces close together)",
+    "ends": null,
+    "closure": null,
+    "modelled": "a flat card only",
+    "in_normal_map": "leaf relief",
+    "in_colour_only": "leaf shape via alpha"
+   },
+   "notes": "From the picture: a decal card near the neck crossing. Body_Amara has no such part.",
+   "reference_value": 2,
+   "technique": [
+    "72 triangles (measured), 3 x 2 x 2 cm",
+    "alpha-cut card: cheapest way to add a small ornament"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#03",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_1",
+    "triangles": 5744,
+    "centroid_cm": [
+     0,
+     141,
+     -4
+    ]
+   },
+   "name": "bra cups with crossed halter straps, pair: moulded cups whose straps rise and cross at the neck",
+   "type": "bra",
+   "also": [
+    "halter",
+    "strap",
+    "bodice",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "halter",
+     "note": "two straps per side rise from the cups and cross at the front neck"
+    },
+    {
+     "type": "piping",
+     "note": "narrow metal-tone edging around cups and straps, in colour"
+    },
+    {
+     "type": "seam",
+     "note": "cup seams in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (3,067) and Neck_M (30) (measured); median 4.1 mm off the skin (measured)",
+    "edges": "single-layer shell over most of it, thickness share 0.13 (measured); rolled edge on the cup top (from the picture)",
+    "ends": "straps end under the neck strap tips (#01)",
+    "closure": "none modelled; the bodysuit is pulled on",
+    "modelled": "cups, straps",
+    "in_normal_map": "cup seams, strap ridges",
+    "in_colour_only": "black/white split and edging in the base colour"
+   },
+   "notes": "Two-colour split is in the texture: one mesh, one UB material, her right cup white and the strap/left side black (from the textured picture).",
+   "reference_value": 3,
+   "technique": [
+    "5,744 triangles the pair (measured)",
+    "UB material uses CHAR_BASE_AlphaTest_2S (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#04",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_4",
+    "triangles": 720,
+    "centroid_cm": [
+     5,
+     140,
+     -13
+    ]
+   },
+   "name": "open-grid mesh panel over the bust, her right: flat sheet with a square grid cut by alpha",
+   "type": "stocking",
+   "also": [
+    "panel",
+    "cut-out",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "square grid; the holes are alpha, the cords have NM relief"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (measured); 5.1 mm off the skin (median, measured)",
+    "edges": "single sheet, thickness share 0.01 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the panel outline only",
+    "in_normal_map": "grid cords",
+    "in_colour_only": "grid holes via alpha (Foot_dec, Dither shader)"
+   },
+   "notes": "Fills the gap between the crossed straps on her right breast (from the picture).",
+   "reference_value": 2,
+   "technique": [
+    "720 triangles (measured)",
+    "Foot_dec material with CHAR_BASE_AlphaTest_2S_Dither (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#05",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_4",
+    "triangles": 320,
+    "centroid_cm": [
+     7,
+     136,
+     7
+    ]
+   },
+   "name": "open-grid mesh panel on the upper back, her right: flat sheet with a diagonal grid cut by alpha",
+   "type": "stocking",
+   "also": [
+    "panel",
+    "cut-out",
+    "fishnet"
+   ],
+   "features": [
+    {
+     "type": "fishnet",
+     "note": "diagonal grid; holes in alpha, cord relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M (measured); 3.6 mm off the skin (median, measured)",
+    "edges": "single sheet, thickness share 0.09 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel outline only",
+    "in_normal_map": "grid cords",
+    "in_colour_only": "grid holes via alpha"
+   },
+   "notes": "Same material as #04 and the boot fishnet; the sheet is a low 320-triangle card.",
+   "reference_value": 2,
+   "technique": [
+    "320 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#06",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_3",
+    "triangles": 3072,
+    "centroid_cm": [
+     0,
+     131,
+     -14
+    ]
+   },
+   "name": "front under-bust medallion: cast mask-and-scroll plate with two side spikes",
+   "type": "medallion",
+   "also": [
+    "plaque",
+    "embossing",
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "mask face with scrolls, centre front under the bust"
+    },
+    {
+     "type": "spike",
+     "note": "two swept side spikes modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M 1,297 / Spine2_M 446 (measured); 7.0 mm off the skin (measured)",
+    "edges": "sheet with thickness, share 0.61 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate silhouette, low dome, spikes",
+    "in_normal_map": "nearly all the relief: mask, scrolls, beading",
+    "in_colour_only": "eye holes via alpha"
+   },
+   "notes": "Cast medallion: an open sheet (measured open_sheet true) with a low, smooth modelled body (clay context shows only a soft blob with two pointed side spikes); the mask, scrolls and beading are almost all in the normal map, and the eye holes are alpha cut (textured view shows them open, clay does not; from the picture). Same triangle count and size class as #07 (3,072): very likely the same mesh reused (from counts).",
+   "reference_value": 3,
+   "technique": [
+    "3,072 triangles, 14 x 10 x 1 cm (measured)",
+    "relief in the normal map over a low-relief plate"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#07",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_3",
+    "triangles": 3072,
+    "centroid_cm": [
+     0,
+     130,
+     7
+    ]
+   },
+   "name": "back under-bust medallion: the same cast mask-and-scroll plate placed at the centre back",
+   "type": "medallion",
+   "also": [
+    "plaque",
+    "embossing",
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "mask face with scrolls, centre back on the under-bust band"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M 1,548 / Spine2_M 195 (measured); 12.4 mm off the skin (measured)",
+    "edges": "thickness share 0.62 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate silhouette, spikes",
+    "in_normal_map": "the relief",
+    "in_colour_only": "eye holes via alpha"
+   },
+   "notes": "Cast medallion: an open sheet (measured open_sheet true) with a low, smooth modelled body (clay context shows only a soft blob with two pointed side spikes); the mask, scrolls and beading are almost all in the normal map, and the eye holes are alpha cut (textured view shows them open, clay does not; from the picture). Same 3,072 triangles as #06 (measured): a copy of the front medallion.",
+   "reference_value": 2,
+   "technique": [
+    "3,072 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#08",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_1",
+    "triangles": 3880,
+    "centroid_cm": [
+     0,
+     129,
+     -3
+    ]
+   },
+   "name": "under-bust band: wide double-layered band round the ribcage with a crossing strap",
+   "type": "strap",
+   "also": [
+    "bodice",
+    "piping",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "piping",
+     "note": "metal-tone edging on both edges, in colour"
+    },
+    {
+     "type": "strap",
+     "note": "a second narrower strap crosses the band at the front"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M 1,097 / Spine2_M 975 (measured); 4.1 mm off the skin (median, measured)",
+    "edges": "single layer, thickness share 0.07 (measured); edges look rolled (from the picture)",
+    "ends": "small tabs hang at each end where the band meets the side",
+    "closure": "none modelled",
+    "modelled": "band and crossing strap",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "edging"
+   },
+   "notes": "Holds the front and back medallions.",
+   "reference_value": 2,
+   "technique": [
+    "3,880 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#09",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_2",
+    "triangles": 2128,
+    "centroid_cm": [
+     0,
+     119,
+     4
+    ]
+   },
+   "name": "coiled snake ring, back hip: serpent coiled into a ring with a modelled open-mouthed head",
+   "type": "ring",
+   "also": [
+    "snake",
+    "hardware",
+    "embossing",
+    "o-ring"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "about 4-5 cm ring of a coiled snake"
+    },
+    {
+     "type": "embossing",
+     "note": "scales in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M (measured); 6.7 mm off the skin (median, measured)",
+    "edges": "solid-looking coil, thickness share 0.62 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "coil body, head, open jaw, fangs",
+    "in_normal_map": "scales",
+    "in_colour_only": "bronze dye"
+   },
+   "notes": "Silhouette is low-poly; the scale detail is entirely normal map (clay context is smooth, from the picture). Nothing passes through it in the mesh; the brief's side strap ends at it (from the picture).",
+   "reference_value": 3,
+   "technique": [
+    "2,128 triangles (measured), 22 x 4 x 2 cm across the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#10",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_2",
+    "triangles": 2128,
+    "centroid_cm": [
+     0,
+     116,
+     -10
+    ]
+   },
+   "name": "coiled snake ring, front hip: same serpent ring on the brief's front side strap",
+   "type": "ring",
+   "also": [
+    "snake",
+    "hardware",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "coiled snake ring"
+    },
+    {
+     "type": "embossing",
+     "note": "scales in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M (measured); 7.2 mm off the skin (measured)",
+    "edges": "thickness share 0.59 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "coil, head",
+    "in_normal_map": "scales",
+    "in_colour_only": "bronze dye"
+   },
+   "notes": "Same 2,128 triangles as #09 (measured): one ring mesh reused. Joins the hip strap to the brief; no strap is threaded through it (from the picture).",
+   "reference_value": 3,
+   "technique": [
+    "2,128 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#11",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_2",
+    "triangles": 3120,
+    "centroid_cm": [
+     0,
+     114,
+     8
+    ]
+   },
+   "name": "back waist medallion: cast mask plate at the centre back of the brief",
+   "type": "medallion",
+   "also": [
+    "plaque",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "mask with downswept side horns"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M 1,081 / Root_M 690 (measured); 12.4 mm off the skin (measured)",
+    "edges": "thickness share 0.82 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate silhouette",
+    "in_normal_map": "relief",
+    "in_colour_only": "eye holes via alpha"
+   },
+   "notes": "Cast medallion: an open sheet (measured open_sheet true) with a low, smooth modelled body (clay context shows only a soft blob with two pointed side spikes); the mask, scrolls and beading are almost all in the normal map, and the eye holes are alpha cut (textured view shows them open, clay does not; from the picture). 3,120 triangles: a variant with longer horizontal horns, not the same mesh as #06/#07.",
+   "reference_value": 2,
+   "technique": [
+    "3,120 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#12",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_5",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     112,
+     -1
+    ]
+   },
+   "name": "hip strap tube, back, pair: short round tube from the brief over the hip",
+   "type": "strap",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "round tube, about 2 cm across"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M and Spine1_M (measured); 2.1 mm off the skin (measured)",
+    "edges": "closed tube, open at the ends",
+    "ends": "ends tuck under the brief and the ring",
+    "closure": null,
+    "modelled": "the tube",
+    "in_normal_map": "leather grain",
+    "in_colour_only": "black"
+   },
+   "notes": "From the picture it is a side strap of the high-cut brief.",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#13",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_5",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     112,
+     -3
+    ]
+   },
+   "name": "hip strap tube, front, pair: short round tube from the brief to the snake ring",
+   "type": "strap",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "round tube"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M and Spine1_M (measured); 1.9 mm off the skin (measured)",
+    "edges": "closed tube",
+    "ends": "ends at the ring (#10) and under the brief",
+    "closure": null,
+    "modelled": "the tube",
+    "in_normal_map": "grain",
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "272 triangles the pair (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#14",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_2",
+    "triangles": 5352,
+    "centroid_cm": [
+     0,
+     111,
+     -1
+    ]
+   },
+   "name": "high-cut brief with double hip straps: V-front brief with two strap bands rising over each hip",
+   "type": "briefs",
+   "also": [
+    "strap",
+    "piping",
+    "bodysuit"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "two strap bands per side rise high over the hips"
+    },
+    {
+     "type": "piping",
+     "note": "metal-tone edge binding in colour"
+    },
+    {
+     "type": "cut-out",
+     "note": "oval cut-out at the front"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M, Root_M, Spine2_M, Hip twists (measured); 3.4 mm off the skin (median, measured)",
+    "edges": "single layer, thickness share 0.01 (measured)",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "brief and strap bands",
+    "in_normal_map": "seams",
+    "in_colour_only": "edging, black/white"
+   },
+   "notes": "Close to the skin as underwear should be.",
+   "reference_value": 2,
+   "technique": [
+    "5,352 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Body#15",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Body_2",
+    "triangles": 3536,
+    "centroid_cm": [
+     0,
+     109,
+     -1
+    ]
+   },
+   "name": "hip medallion, pair: cast mask plate at each side of the hip",
+   "type": "medallion",
+   "also": [
+    "plaque",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "mask plate, upright"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Root_M only (measured); 5.2 mm off the skin (measured)",
+    "edges": "thickness share 0.28 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate silhouette",
+    "in_normal_map": "relief",
+    "in_colour_only": "eye holes via alpha"
+   },
+   "notes": "Cast medallion: an open sheet (measured open_sheet true) with a low, smooth modelled body (clay context shows only a soft blob with two pointed side spikes); the mask, scrolls and beading are almost all in the normal map, and the eye holes are alpha cut (textured view shows them open, clay does not; from the picture). 3,536 the pair (about 1,768 each): a cheaper variant of the chest medallion, not the same mesh.",
+   "reference_value": 2,
+   "technique": [
+    "3,536 triangles the pair (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

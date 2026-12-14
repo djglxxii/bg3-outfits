@@ -1,0 +1,591 @@
+{
+  "visual": "HUM_F_CLT_Daisy_Playsuit_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 492,
+        "centroid_cm": [
+          0,
+          154,
+          4
+        ]
+      },
+      "name": "double-spiral plates lying on top of the shoulders, pair",
+      "type": "plate",
+      "also": [
+        "charm"
+      ],
+      "features": [
+        {
+          "type": "plate",
+          "note": "flat kidney-shaped plate with two spirals, raised rim; closed solid lying horizontal (1.5 cm tall)"
+        }
+      ],
+      "construction": {
+        "held_by": "on top of each shoulder, Scapula_R 125, Scapula_L 125; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed solid, bevelled rim",
+        "ends": null,
+        "closure": null,
+        "modelled": "plate and raised spiral lips",
+        "in_normal_map": "spiral grooves",
+        "in_colour_only": "dark shading in the spirals"
+      },
+      "notes": "Ornament; not a shell or an epaulette in the garment sense. Where it is fixed to the top is not visible.",
+      "reference_value": 1,
+      "technique": [
+        "492 triangles for the pair, 27.8 x 1.5 x 3.2 cm; off-skin median 11.38 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 2900,
+        "centroid_cm": [
+          0,
+          152,
+          -2
+        ]
+      },
+      "name": "vine necklace: rope-twist neck ring with branching sprigs to an oval stone medallion",
+      "type": "necklace",
+      "also": [
+        "medallion",
+        "choker"
+      ],
+      "features": [
+        {
+          "type": "necklace",
+          "note": "rope-twist ring round the neck, closed at the back by a straight bar between two forked ends"
+        },
+        {
+          "type": "medallion",
+          "note": "oval setting with a dark stone at the front, branches curling round it"
+        }
+      ],
+      "construction": {
+        "held_by": "round the neck and on the upper chest, Chest_M 1226, Neck_M 216; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed solid",
+        "ends": "branch tips curl",
+        "closure": "back bar between forked ends (fixed, not opening)",
+        "modelled": "ring, branches, medallion",
+        "in_normal_map": "rope twist",
+        "in_colour_only": "stone"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "2900 triangles, 12.4 x 13.3 x 15.3 cm; off-skin median 1.86 mm, thickness share 0.494",
+        "Twist drawn in the normal map on a smooth tube"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 1920,
+        "centroid_cm": [
+          0,
+          141,
+          5
+        ]
+      },
+      "name": "vine armlets on the upper arms: open cage of curling rope-twist branches, pair",
+      "type": "bracelet",
+      "also": [
+        "armband"
+      ],
+      "features": [
+        {
+          "type": "bracelet",
+          "note": "branches cross round the arm; ends curl into hooks and a split tail"
+        }
+      ],
+      "construction": {
+        "held_by": "round the upper arm, Shoulder twist bones about 230 each; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed solid",
+        "ends": "curled hooks",
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": "rope twist",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "1920 triangles for the pair, 66.7 x 13.7 x 10.7 cm; off-skin median 3.1 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_A_Mesh",
+        "triangles": 5927,
+        "centroid_cm": [
+          -2,
+          135,
+          -1
+        ]
+      },
+      "name": "playsuit top: sleeveless halter wrap bodice with a gathered waist and a long asymmetric front flap",
+      "type": "bodysuit",
+      "also": [
+        "wrap",
+        "bodice",
+        "cut-out"
+      ],
+      "features": [
+        {
+          "type": "halter",
+          "note": "thin band round the back of the neck holds the neckline"
+        },
+        {
+          "type": "wrap",
+          "note": "crossover front; the overlap falls to a long curved flap down to 0.88 m on her left"
+        },
+        {
+          "type": "ruching",
+          "note": "gathered waist seam below the bust, ripples modelled and in the normal map"
+        },
+        {
+          "type": "cut-out",
+          "note": "jagged notch in the wrap edge over her left bust shows the reverse side (rendered black)"
+        }
+      ],
+      "construction": {
+        "held_by": "from the neck band and shoulders, skinned chest to hips; Chest_M 673, Spine2_M 234, Root_M 186; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "mostly a single sheet (thickness share 0.261); thin rolled rim on the neckline and flap edge",
+        "ends": null,
+        "closure": "wrap, no closure modelled",
+        "modelled": "wrap drape, gathered waist, short cap shoulders",
+        "in_normal_map": "fine creases, weave",
+        "in_colour_only": null
+      },
+      "notes": "The long front flap is skinned to Root_M and the hip bones; no cloth flag and no ClothPhysics mesh (facts.json). Whether the notch is a designed cut-out or an exposed edge is not certain.",
+      "reference_value": 2,
+      "technique": [
+        "5927 triangles, 35.2 x 71.9 x 31.7 cm; off-skin median 9.17 mm, thickness share 0.261"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 4364,
+        "centroid_cm": [
+          0,
+          125,
+          1
+        ]
+      },
+      "name": "vine bracers on the forearms: open lattice of rope-twist branches, pair",
+      "type": "vambrace",
+      "also": [
+        "bracelet"
+      ],
+      "features": [
+        {
+          "type": "vambrace",
+          "note": "lattice cage from elbow to wrist, a closed ring at the wrist end"
+        }
+      ],
+      "construction": {
+        "held_by": "round the forearm, Elbow_Twist about 580 and Elbow about 470 each side; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed solid",
+        "ends": "branch tips curl",
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": "rope twist",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "4364 triangles for the pair, 117.2 x 14.7 x 14.0 cm; off-skin median 3.4 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 422,
+        "centroid_cm": [
+          8,
+          122,
+          -11
+        ]
+      },
+      "name": "vine branch on the belt, her right",
+      "type": "belt",
+      "also": [
+        "leaf"
+      ],
+      "features": [
+        {
+          "type": "belt",
+          "note": "branch ornament"
+        }
+      ],
+      "construction": {
+        "held_by": "on the twisted belt #07",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "422 triangles, 11.7 x 5.6 x 12.2 cm, Spine2_M 213; off-skin median 21.45 mm, thickness share 0.31"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 408,
+        "centroid_cm": [
+          0,
+          122,
+          -3
+        ]
+      },
+      "name": "rope-twist cord ring at the waist over the wrap top",
+      "type": "belt",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "belt",
+          "note": "thin closed ring, slightly flattened oval"
+        }
+      ],
+      "construction": {
+        "held_by": "round the waist over the wrap, Spine2_M 204; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed round tube",
+        "ends": "continuous ring, no ends",
+        "closure": "none",
+        "modelled": "ring",
+        "in_normal_map": "rope twist",
+        "in_colour_only": null
+      },
+      "notes": "Vine sprigs #06 and #08 sit on it as separate shells.",
+      "reference_value": 2,
+      "technique": [
+        "408 triangles, 23.7 x 2.4 x 23.0 cm; off-skin median 17.89 mm",
+        "A plain tube with the twist in the normal map makes a cheap rope belt"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#08",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 252,
+        "centroid_cm": [
+          -3,
+          121,
+          7
+        ]
+      },
+      "name": "vine branch on the belt, her left",
+      "type": "belt",
+      "also": [],
+      "features": [
+        {
+          "type": "belt",
+          "note": "branch ornament"
+        }
+      ],
+      "construction": {
+        "held_by": "on #07/#10",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "252 triangles, 7.2 x 3.4 x 3.0 cm, Spine1_M 93, Spine2_M 35; off-skin median 29.6 mm, thickness share 0.266"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#09",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 252,
+        "centroid_cm": [
+          -13,
+          118,
+          1
+        ]
+      },
+      "name": "vine branch on the hip belt, her left",
+      "type": "belt",
+      "also": [],
+      "features": [
+        {
+          "type": "belt",
+          "note": "branch ornament"
+        }
+      ],
+      "construction": {
+        "held_by": "on #10",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "252 triangles, 3.4 x 4.1 x 6.4 cm, Spine1_M 128; off-skin median 10.45 mm, thickness share 0.539"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#10",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 432,
+        "centroid_cm": [
+          0,
+          116,
+          -2
+        ]
+      },
+      "name": "second rope-twist cord ring, slung diagonally on the hips",
+      "type": "belt",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "belt",
+          "note": "closed ring tilted lower on one hip"
+        }
+      ],
+      "construction": {
+        "held_by": "round the hips, Spine1_M 152, Root_M 46; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "closed round tube",
+        "ends": "continuous ring",
+        "closure": "none",
+        "modelled": "ring",
+        "in_normal_map": "rope twist",
+        "in_colour_only": null
+      },
+      "notes": "Medallion #13 and vine pieces #09, #11, #12 hang on it.",
+      "reference_value": 2,
+      "technique": [
+        "432 triangles, 30.1 x 11.4 x 26.8 cm; off-skin median 23.75 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#11",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 214,
+        "centroid_cm": [
+          -6,
+          116,
+          -14
+        ]
+      },
+      "name": "forked vine end on the hip belt, her left",
+      "type": "belt",
+      "also": [],
+      "features": [
+        {
+          "type": "belt",
+          "note": "branch ornament"
+        }
+      ],
+      "construction": {
+        "held_by": "on #10",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "214 triangles, 10.2 x 4.5 x 7.6 cm, Spine1_M 109; off-skin median 37.01 mm, thickness share 0.321"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#12",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 252,
+        "centroid_cm": [
+          14,
+          113,
+          3
+        ]
+      },
+      "name": "vine branch on the hip belt, her right",
+      "type": "belt",
+      "also": [],
+      "features": [
+        {
+          "type": "belt",
+          "note": "branch ornament"
+        }
+      ],
+      "construction": {
+        "held_by": "on #10/#14",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "252 triangles, 3.0 x 3.1 x 7.9 cm, Root_M 123, Spine1_M 5; off-skin median 13.61 mm, thickness share 0.359"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#13",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 746,
+        "centroid_cm": [
+          12,
+          111,
+          -12
+        ]
+      },
+      "name": "oval belt medallion with vine arms, her right hip",
+      "type": "medallion",
+      "also": [
+        "belt"
+      ],
+      "features": [
+        {
+          "type": "medallion",
+          "note": "oval boss in a vine frame"
+        }
+      ],
+      "construction": {
+        "held_by": "on the hip belt #10",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "746 triangles, 8.5 x 7.7 x 7.5 cm, Spine1_M 371; off-skin median 35.43 mm, thickness share 0.499"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#14",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_A_Mesh",
+        "triangles": 4142,
+        "centroid_cm": [
+          0,
+          107,
+          -1
+        ]
+      },
+      "name": "loose shorts with an elastic waistband and side-curved hems",
+      "type": "shorts",
+      "also": [
+        "waistband"
+      ],
+      "features": [
+        {
+          "type": "waistband",
+          "note": "gathered elastic band, ripples in the normal map"
+        },
+        {
+          "type": "hem",
+          "note": "leg hems curve up at the sides, thin rolled rim"
+        }
+      ],
+      "construction": {
+        "held_by": "from the waist, Root_M 435, Spine1_M 251, hip twist bones; no cloth flag and no ClothPhysics mesh in this visual (facts.json): skinned only",
+        "edges": "single sheet (thickness share 0.046); inside rendered black where seen",
+        "ends": null,
+        "closure": "none; pull-on",
+        "modelled": "shorts body, waistband, curved hems",
+        "in_normal_map": "waistband gathers, weave",
+        "in_colour_only": null
+      },
+      "notes": "Thin single sheet; legs wide.",
+      "reference_value": 2,
+      "technique": [
+        "4142 triangles, 38.2 x 34.2 x 26.6 cm; off-skin median 6.35 mm, thickness share 0.046"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Daisy_Playsuit_A#15",
+      "match": {
+        "mesh": "HUM_F_CLT_Daisy_Playsuit_Accessories_Mesh",
+        "triangles": 3592,
+        "centroid_cm": [
+          0,
+          17,
+          6
+        ]
+      },
+      "name": "vine greaves over the shins, pair",
+      "type": "greave",
+      "also": [],
+      "features": [
+        {
+          "type": "greave",
+          "note": "open vine scrolls"
+        }
+      ],
+      "construction": {
+        "held_by": "round the shin, Knee/Ankle",
+        "edges": "closed solid",
+        "ends": null,
+        "closure": null,
+        "modelled": "whole",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "3592 triangles, 31.9 x 28.2 x 11.5 cm, Knee_L 635, Knee_R 635, Ankle_L 253, Ankle_R 253; off-skin median 1.37 mm, thickness share 0.182"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

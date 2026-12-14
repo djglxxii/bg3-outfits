@@ -1,0 +1,111 @@
+{
+ "visual": "HUM_F_ARM_Splint_Adamantine_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Pants_Mesh",
+    "triangles": 1512,
+    "centroid_cm": [
+     0,
+     61,
+     3
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1512 triangles, 38.6 x 103.9 x 25.5 cm, off skin median 8.58 mm",
+    "bones Knee_L, Knee_R, Root_M; max 4 influences",
+    "thickness share 0.044, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Pants_Mesh",
+    "triangles": 880,
+    "centroid_cm": [
+     0,
+     56,
+     -1
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "880 triangles, 32.3 x 21.7 x 18.7 cm, off skin median 21.51 mm",
+    "bones Hip_L, Hip_R, Knee_L; max 2 influences",
+    "thickness share 0.255, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Pants_Mesh",
+    "triangles": 592,
+    "centroid_cm": [
+     0,
+     55,
+     -5
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "592 triangles, 35.2 x 14.1 x 8.8 cm, off skin median 42.14 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 2 influences",
+    "thickness share 0.133, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

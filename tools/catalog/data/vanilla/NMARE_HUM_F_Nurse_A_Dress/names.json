@@ -1,0 +1,371 @@
+{
+ "visual": "NMARE_HUM_F_Nurse_A_Dress",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#01",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     141,
+     7
+    ]
+   },
+   "name": "thin arm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 71.4 x 3.9 x 4.7 cm, off skin median 25.2 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#02",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     141,
+     4
+    ]
+   },
+   "name": "thin arm cord, pair",
+   "type": "cord",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "200 triangles, 65.9 x 1.9 x 2.1 cm, off skin median 21.52 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.846, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#03",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     141,
+     5
+    ]
+   },
+   "name": "puffed sleeve cap, pair",
+   "type": "sleeve",
+   "also": [
+    "puff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 65.8 x 11.7 x 17.7 cm, off skin median 10.48 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R; max 3 influences",
+    "thickness share 0.325, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#04",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     0,
+     141,
+     8
+    ]
+   },
+   "name": "thin arm band, second, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 71.7 x 4.8 x 5.7 cm, off skin median 24.22 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#05",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     141,
+     1
+    ]
+   },
+   "name": "thin arm band, third, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 67.2 x 3.7 x 5.4 cm, off skin median 20.43 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#06",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     0,
+     140,
+     1
+    ]
+   },
+   "name": "thin arm band, fourth, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 66.9 x 4.8 x 5.9 cm, off skin median 22.72 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#07",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 2365,
+    "centroid_cm": [
+     -1,
+     139,
+     1
+    ]
+   },
+   "name": "dress body",
+   "type": "dress",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2365 triangles, 57.1 x 45.1 x 24.6 cm, off skin median 6.14 mm",
+    "bones Chest_M, Spine2_M, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.06, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#08",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     139,
+     5
+    ]
+   },
+   "name": "upper arm band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 58.2 x 8.0 x 11.0 cm, off skin median 8.08 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.968, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#09",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     137,
+     5
+    ]
+   },
+   "name": "arm band, lower, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 66.7 x 8.3 x 10.4 cm, off skin median 7.45 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R; max 3 influences",
+    "thickness share 0.839, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#10",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 1098,
+    "centroid_cm": [
+     0,
+     129,
+     2
+    ]
+   },
+   "name": "long sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1098 triangles, 118.8 x 22.8 x 14.6 cm, off skin median 9.71 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.173, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Dress#11",
+   "match": {
+    "mesh": "NMARE_HUM_F_Nurse_A_Dress_Mesh",
+    "triangles": 568,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "cuff band, pair",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "568 triangles, 119.2 x 9.1 x 10.1 cm, off skin median 13.75 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_R; max 3 influences",
+    "thickness share 0.944, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

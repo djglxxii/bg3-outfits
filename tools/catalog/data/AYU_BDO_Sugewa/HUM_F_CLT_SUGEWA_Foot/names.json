@@ -1,0 +1,430 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_Foot",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#01",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 324,
+    "centroid_cm": [
+     10,
+     19,
+     8
+    ]
+   },
+   "name": "ankle strap, her right, with the bow knot on its end",
+   "type": "strap",
+   "also": [
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "block-like wrapped knot at the outer ankle, one shell with the strap"
+    }
+   ],
+   "construction": {
+    "held_by": "round the ankle; Knee_R only, max 2 (measured)",
+    "edges": "thickness share 0.58 (measured)",
+    "ends": "strap end runs into the knot",
+    "closure": "ankle tie (decorative)",
+    "modelled": "strap and knot",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "324 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Foot:ankle-ties",
+    "what": "sandal ankle strap ties, one bow per foot: strap, knot + loop, loop, two tails",
+    "role": "strap with knot (right)"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#02",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 120,
+    "centroid_cm": [
+     -10,
+     18,
+     5
+    ]
+   },
+   "name": "ankle strap, her left",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "plain band"
+    }
+   ],
+   "construction": {
+    "held_by": "round the ankle; Knee_L, max 2 (measured)",
+    "edges": "thickness share 0.05 (measured)",
+    "ends": "end meets the left knot (#03)",
+    "closure": "ankle tie",
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "120 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Foot:ankle-ties",
+    "what": "sandal ankle strap ties, one bow per foot: strap, knot + loop, loop, two tails",
+    "role": "strap (left)"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#03",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 306,
+    "centroid_cm": [
+     -10,
+     18,
+     10
+    ]
+   },
+   "name": "sandal ankle bow knot with one loop, her left",
+   "type": "bow",
+   "also": [
+    "knot",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "block-like wrap about 3 cm, rigid to Knee_L (measured), one shell with a loop"
+    }
+   ],
+   "construction": {
+    "held_by": "on the outer ankle, her left; rigid Knee_L, 1 influence (measured)",
+    "edges": "thickness share 0.67 (measured)",
+    "ends": "loop ends in the knot",
+    "closure": "decorative tie",
+    "modelled": "knot and loop",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": "Plain strips: no normal-map crumple, unlike the bikini bows. Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "306 triangles",
+    "per foot the bow is about 600 triangles: knot+loop ~300, loop ~100, loop ~90, tails ~190; straps extra",
+    "tails 15-22 mm off the skin (median, measured)",
+    "rigid to one bone: the bow does not move"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Foot:ankle-ties",
+    "what": "sandal ankle strap ties, one bow per foot: strap, knot + loop, loop, two tails",
+    "role": "main: knot and loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#04",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 102,
+    "centroid_cm": [
+     9,
+     17,
+     11
+    ]
+   },
+   "name": "sandal ankle bow loop, her right",
+   "type": "bow",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "flattened loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the right knot (#01); Knee_R, max 2 (measured)",
+    "edges": "thickness share 0.19 (measured)",
+    "ends": "ends in the knot",
+    "closure": "none",
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "102 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Foot:ankle-ties",
+    "what": "sandal ankle strap ties, one bow per foot: strap, knot + loop, loop, two tails",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#05",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     17,
+     11
+    ]
+   },
+   "name": "sandal ankle bow back loops, both feet",
+   "type": "bow",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "loop"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knots; Knee_L/R, max 2 (measured)",
+    "edges": "thickness share 0.30 (measured)",
+    "ends": "ends in the knot",
+    "closure": "none",
+    "modelled": "loops",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "180 triangles for both"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Foot:ankle-ties",
+    "what": "sandal ankle strap ties, one bow per foot: strap, knot + loop, loop, two tails",
+    "role": "loop"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#06",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     16,
+     11
+    ]
+   },
+   "name": "sandal ankle bow short tails, both feet",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "twisted flat tail"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knots; Knee_L/R (measured)",
+    "edges": "thickness share 1.0 (measured): closed strip",
+    "ends": "cut straight",
+    "closure": "none",
+    "modelled": "tails",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "160 triangles for both; 15 mm off the skin (median)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Foot:ankle-ties",
+    "what": "sandal ankle strap ties, one bow per foot: strap, knot + loop, loop, two tails",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#07",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     16,
+     11
+    ]
+   },
+   "name": "sandal ankle bow long tails, both feet",
+   "type": "ribbon",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "S-curved flat tail"
+    }
+   ],
+   "construction": {
+    "held_by": "from the knots; Knee_L/R (measured)",
+    "edges": "thickness share 0.97 (measured)",
+    "ends": "cut straight, about 8 cm",
+    "closure": "none",
+    "modelled": "tails",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "224 triangles for both; 22 mm off the skin (median)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "HUM_F_CLT_SUGEWA_Foot:ankle-ties",
+    "what": "sandal ankle strap ties, one bow per foot: strap, knot + loop, loop, two tails",
+    "role": "tail"
+   }
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#08",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     13,
+     8
+    ]
+   },
+   "name": "sandal heel-to-ankle side straps, both feet",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "two straps per foot rising from the heel counter to the ankle strap"
+    }
+   ],
+   "construction": {
+    "held_by": "from the sole (#10) to the ankle strap; Knee_L/R, max 2 (measured)",
+    "edges": "thickness share 0.10 (measured)",
+    "ends": "butt the sole and the ankle strap",
+    "closure": "none",
+    "modelled": "straps",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "252 triangles for both"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#09",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     6,
+     0
+    ]
+   },
+   "name": "woven lattice vamp with small beads, both sandals",
+   "type": "sandal",
+   "also": [
+    "lacing"
+   ],
+   "features": [
+    {
+     "type": "woven",
+     "note": "diagonal lattice: alpha cut-outs (AlphaTest_2S) over a plain curved shell; relief in the normal map"
+    },
+    {
+     "type": "bead strand",
+     "note": "beads at the crossings in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "over the toes, edges on the sole (#10); Knee_L/R, max 3 (measured)",
+    "edges": "single sheet with a rolled top edge, thickness share 0.09 (measured)",
+    "ends": "sides butt the sole",
+    "closure": "slip-on",
+    "modelled": "one curved shell per foot",
+    "in_normal_map": "lattice and bead relief",
+    "in_colour_only": "openwork via alpha"
+   },
+   "notes": "Study only: port of a Black Desert Online outfit; never reuse.",
+   "reference_value": 3,
+   "technique": [
+    "460 triangles for both",
+    "the woven look is all alpha + normal map: no modelled straps"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Foot#10",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 936,
+    "centroid_cm": [
+     0,
+     4,
+     4
+    ]
+   },
+   "name": "sandal sole with a tapered heel, both feet",
+   "type": "heel",
+   "also": [
+    "sole"
+   ],
+   "features": [
+    {
+     "type": "heel",
+     "note": "tapered heel post flaring at the seat (from the back view)"
+    },
+    {
+     "type": "sole",
+     "note": "thin sole following the foot"
+    }
+   ],
+   "construction": {
+    "held_by": "under the foot; Knee_L/R, max 3 (measured)",
+    "edges": "closed mesh (open_sheet false, measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "sole and heel",
+    "in_normal_map": null,
+    "in_colour_only": "white"
+   },
+   "notes": "No foot bones in the measured weights; the whole sandal rides Knee_L/R.",
+   "reference_value": 2,
+   "technique": [
+    "936 triangles for both, 30 x 10 x 20 cm"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

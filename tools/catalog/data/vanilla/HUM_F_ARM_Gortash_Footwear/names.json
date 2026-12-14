@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Gortash_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gortash_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Footwear_Mesh",
+    "triangles": 5044,
+    "centroid_cm": [
+     0,
+     10,
+     -7
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5044 triangles, 35.0 x 43.5 x 35.6 cm, off skin median 25.16 mm",
+    "bones Toes_L, Toes_R, Knee_L; max 3 influences",
+    "thickness share 0.262, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

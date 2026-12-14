@@ -1,0 +1,859 @@
+{
+ "visual": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     154,
+     -1
+    ]
+   },
+   "name": "rosette boss at the neck, pair",
+   "type": "boss",
+   "also": [
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 23.3 x 1.9 x 2.9 cm, off skin median 24.28 mm",
+    "bones Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.511, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 254,
+    "centroid_cm": [
+     0,
+     154,
+     2
+    ]
+   },
+   "name": "padded stand collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "254 triangles, 17.0 x 8.2 x 19.2 cm, off skin median 4.93 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.404, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 270,
+    "centroid_cm": [
+     -11,
+     153,
+     8
+    ]
+   },
+   "name": "small fitting at the shoulder, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 3.2 x 2.9 x 2.4 cm, off skin median 15.07 mm",
+    "bones Scapula_L; max 3 influences",
+    "thickness share 0.577, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 270,
+    "centroid_cm": [
+     11,
+     152,
+     8
+    ]
+   },
+   "name": "small fitting, second, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 3.2 x 2.7 x 2.2 cm, off skin median 9.82 mm",
+    "bones Scapula_R; max 3 influences",
+    "thickness share 0.599, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Mesh",
+    "triangles": 374,
+    "centroid_cm": [
+     0,
+     151,
+     7
+    ]
+   },
+   "name": "high gorget",
+   "type": "gorget",
+   "also": [
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "374 triangles, 15.7 x 30.2 x 19.8 cm, off skin median 10.6 mm",
+    "bones Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.504, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Mesh",
+    "triangles": 578,
+    "centroid_cm": [
+     0,
+     149,
+     8
+    ]
+   },
+   "name": "shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "578 triangles, 30.1 x 17.2 x 11.7 cm, off skin median 7.8 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.482, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     5,
+     148,
+     5
+    ]
+   },
+   "name": "strap pieces at the shoulder, her right",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 28.8 x 19.5 x 8.0 cm, off skin median 13.77 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.9, closed, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     0,
+     145,
+     3
+    ]
+   },
+   "name": "mail drop under the arm, pair",
+   "type": "mail",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 37.3 x 13.6 x 15.0 cm, off skin median 5.13 mm",
+    "bones Scapula_L, Scapula_R, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.014, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     0,
+     142,
+     8
+    ]
+   },
+   "name": "back plate, pair",
+   "type": "plate",
+   "also": [
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 31.0 x 21.8 x 12.6 cm, off skin median 6.77 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.226, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 928,
+    "centroid_cm": [
+     0,
+     141,
+     2
+    ]
+   },
+   "name": "small strap pieces at the back, four, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "928 triangles, 25.9 x 31.3 x 14.0 cm, off skin median 17.07 mm",
+    "bones Spine2_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.95, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 1576,
+    "centroid_cm": [
+     0,
+     140,
+     5
+    ]
+   },
+   "name": "mail sleeve caps, three",
+   "type": "sleeve",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1576 triangles, 71.1 x 25.1 x 15.4 cm, off skin median 10.03 mm",
+    "bones Chest_M, Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.252, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 1184,
+    "centroid_cm": [
+     0,
+     140,
+     2
+    ]
+   },
+   "name": "buckles at the back, four, pair",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1184 triangles, 26.4 x 32.2 x 8.1 cm, off skin median 13.37 mm",
+    "bones Spine2_M, Scapula_R, Scapula_L; max 3 influences",
+    "thickness share 0.944, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Mesh",
+    "triangles": 1654,
+    "centroid_cm": [
+     0,
+     139,
+     -7
+    ]
+   },
+   "name": "breastplate",
+   "type": "breastplate",
+   "also": [
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1654 triangles, 32.0 x 38.5 x 20.5 cm, off skin median 13.08 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.205, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     138,
+     -4
+    ]
+   },
+   "name": "rosette boss on the chest, pair",
+   "type": "boss",
+   "also": [
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 31.7 x 3.2 x 3.0 cm, off skin median 32.25 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.507, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     16,
+     137,
+     1
+    ]
+   },
+   "name": "hook pin at the back, her right",
+   "type": "hook",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 0.9 x 3.8 x 3.2 cm, off skin median 28.1 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 174,
+    "centroid_cm": [
+     -15,
+     137,
+     2
+    ]
+   },
+   "name": "small fitting at the back, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "174 triangles, 4.0 x 3.7 x 8.7 cm, off skin median 27.19 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.966, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     137,
+     1
+    ]
+   },
+   "name": "strap end at the back, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 32.2 x 0.9 x 2.9 cm, off skin median 29.45 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.967, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     137,
+     3
+    ]
+   },
+   "name": "strap at the back, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 32.7 x 3.3 x 2.6 cm, off skin median 24.94 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.958, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     137,
+     2
+    ]
+   },
+   "name": "hinge plate at the back, pair",
+   "type": "hinge",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 32.9 x 5.6 x 11.8 cm, off skin median 29.01 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.95, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Mesh",
+    "triangles": 1376,
+    "centroid_cm": [
+     0,
+     132,
+     5
+    ]
+   },
+   "name": "upper arm plate, pair",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1376 triangles, 84.2 x 10.0 x 11.7 cm, off skin median 9.34 mm",
+    "bones Shoulder_R, Shoulder_L, Elbow_R; max 2 influences",
+    "thickness share 0.656, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     131,
+     5
+    ]
+   },
+   "name": "back plate centre",
+   "type": "plate",
+   "also": [
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 26.4 x 9.8 x 12.1 cm, off skin median 5.02 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.403, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 540,
+    "centroid_cm": [
+     0,
+     128,
+     6
+    ]
+   },
+   "name": "rosette boss at the back, pair",
+   "type": "boss",
+   "also": [
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "540 triangles, 16.7 x 3.3 x 1.8 cm, off skin median 11.24 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 0.496, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     0,
+     127,
+     -5
+    ]
+   },
+   "name": "rosette boss at the chest, second, pair",
+   "type": "boss",
+   "also": [
+    "rosette"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 24.1 x 2.9 x 2.9 cm, off skin median 8.05 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.464, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Mesh",
+    "triangles": 176,
+    "centroid_cm": [
+     0,
+     126,
+     3
+    ]
+   },
+   "name": "short strap at the back",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 23.0 x 9.2 x 12.8 cm, off skin median 6.13 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 0.137, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Paladin_Oathbreaker_Platemail_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_1_Body_Sleeves_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "fitted forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1090 triangles, 117.5 x 20.2 x 14.5 cm, off skin median 4.8 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 4 influences",
+    "thickness share 0.237, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

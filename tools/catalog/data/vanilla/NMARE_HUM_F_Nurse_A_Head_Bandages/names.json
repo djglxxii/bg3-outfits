@@ -1,0 +1,811 @@
+{
+ "visual": "NMARE_HUM_F_Nurse_A_Head_Bandages",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#01",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     2,
+     176,
+     -1
+    ]
+   },
+   "name": "bandage strip, 1",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 15.7 x 19.8 x 8.9 cm, off skin median 214.99 mm",
+    "bones Head_M, jaw; max 4 influences",
+    "thickness share 0.944, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#02",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     -2,
+     175,
+     -3
+    ]
+   },
+   "name": "bandage strip, 2",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 16.3 x 19.9 x 12.9 cm, off skin median 204.95 mm",
+    "bones Head_M, jaw; max 4 influences",
+    "thickness share 0.972, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#03",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     3,
+     174,
+     -5
+    ]
+   },
+   "name": "bandage strip, 3",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 13.8 x 18.9 x 12.2 cm, off skin median 216.82 mm",
+    "bones Head_M, jaw, cheek_outer_r; max 4 influences",
+    "thickness share 0.986, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#04",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 116,
+    "centroid_cm": [
+     0,
+     174,
+     8
+    ]
+   },
+   "name": "bandage strip, 4",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "116 triangles, 16.2 x 4.7 x 7.9 cm, off skin median 173.12 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#05",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 116,
+    "centroid_cm": [
+     0,
+     172,
+     8
+    ]
+   },
+   "name": "bandage strip, 5",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "116 triangles, 16.2 x 5.2 x 6.4 cm, off skin median 156.95 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.95, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#06",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     170,
+     -3
+    ]
+   },
+   "name": "bandage strip, 6",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 17.1 x 22.7 x 16.7 cm, off skin median 138.84 mm",
+    "bones Head_M, jaw, chin_l; max 4 influences",
+    "thickness share 0.98, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#07",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     170,
+     -6
+    ]
+   },
+   "name": "bandage strip, 7",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 13.6 x 18.6 x 8.4 cm, off skin median 157.48 mm",
+    "bones Head_M, jaw, cheek_outer_l; max 4 influences",
+    "thickness share 0.994, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#08",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     -3,
+     170,
+     -7
+    ]
+   },
+   "name": "bandage strip, 8",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 9.2 x 17.8 x 7.5 cm, off skin median 171.07 mm",
+    "bones Head_M, jaw, cheek_upper_l; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#09",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     170,
+     1
+    ]
+   },
+   "name": "bandage strip, 9",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 16.7 x 20.5 x 13.9 cm, off skin median 127.22 mm",
+    "bones Head_M, jaw, gullet; max 4 influences",
+    "thickness share 0.976, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#10",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     170,
+     -1
+    ]
+   },
+   "name": "bandage strip, 10",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "528 triangles, 17.4 x 21.9 x 14.7 cm, off skin median 127.24 mm",
+    "bones Head_M, jaw, gullet; max 4 influences",
+    "thickness share 0.989, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#11",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 164,
+    "centroid_cm": [
+     0,
+     169,
+     5
+    ]
+   },
+   "name": "bandage strip, 11",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "164 triangles, 17.1 x 5.7 x 10.5 cm, off skin median 128.08 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.964, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#12",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 376,
+    "centroid_cm": [
+     0,
+     169,
+     -7
+    ]
+   },
+   "name": "bandage strip, 12",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "376 triangles, 12.1 x 17.3 x 7.5 cm, off skin median 154.0 mm",
+    "bones Head_M, jaw, gullet; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#13",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 376,
+    "centroid_cm": [
+     0,
+     168,
+     -7
+    ]
+   },
+   "name": "bandage strip, 13",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "376 triangles, 11.1 x 16.0 x 6.4 cm, off skin median 145.58 mm",
+    "bones Head_M, jaw, cheek_upper_l; max 4 influences",
+    "thickness share 0.958, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#14",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     168,
+     4
+    ]
+   },
+   "name": "bandage strip, 14",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 16.5 x 2.8 x 9.2 cm, off skin median 113.24 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.98, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#15",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     166,
+     3
+    ]
+   },
+   "name": "bandage strip, 15",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 14.2 x 2.5 x 9.5 cm, off skin median 93.38 mm",
+    "bones Head_M, jaw; max 3 influences",
+    "thickness share 0.96, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#16",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     0,
+     164,
+     2
+    ]
+   },
+   "name": "bandage strip, 16",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 11.7 x 2.8 x 9.7 cm, off skin median 79.3 mm",
+    "bones Head_M, Neck_M, jaw; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#17",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     162,
+     1
+    ]
+   },
+   "name": "bandage strip, 17",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 10.2 x 5.3 x 9.9 cm, off skin median 67.27 mm",
+    "bones Neck_M, jaw, Head_M; max 4 influences",
+    "thickness share 0.946, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#18",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     162,
+     1
+    ]
+   },
+   "name": "bandage strip, 18",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 10.4 x 5.7 x 10.5 cm, off skin median 62.69 mm",
+    "bones Neck_M, Head_M, jaw; max 4 influences",
+    "thickness share 0.983, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#19",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     160,
+     1
+    ]
+   },
+   "name": "bandage strip, 19",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 9.6 x 5.3 x 9.5 cm, off skin median 50.29 mm",
+    "bones Neck_M, Head_M; max 4 influences",
+    "thickness share 0.957, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#20",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     159,
+     1
+    ]
+   },
+   "name": "bandage strip, 20",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 10.2 x 5.9 x 10.0 cm, off skin median 39.77 mm",
+    "bones Neck_M, Chest_M, Head_M; max 4 influences",
+    "thickness share 0.967, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#21",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     158,
+     2
+    ]
+   },
+   "name": "bandage strip, 21",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 10.7 x 5.2 x 10.2 cm, off skin median 30.46 mm",
+    "bones Neck_M, Chest_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#22",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     158,
+     2
+    ]
+   },
+   "name": "bandage strip, 22",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 10.9 x 5.1 x 10.6 cm, off skin median 23.93 mm",
+    "bones Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.958, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "NMARE_HUM_F_Nurse_A_Head_Bandages#23",
+   "match": {
+    "mesh": "NMARE_HUM_F_Head_A_Bandages_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     1,
+     157,
+     2
+    ]
+   },
+   "name": "bandage strip, 23",
+   "type": "bandage",
+   "also": [
+    "wrap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 10.4 x 4.8 x 10.4 cm, off skin median 9.92 mm",
+    "bones Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.983, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "visual": "HUM_F_CLT_Pants_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Pants_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_A_Mesh",
+        "triangles": 2912,
+        "centroid_cm": [
+          0,
+          65,
+          1
+        ]
+      },
+      "name": "slim full-length trousers with a folded waist and bunched ankles",
+      "type": "trousers",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "skinned to the body: waist by Spine1_M/Root_M, legs by Hip twist and Knee bones (measured); nothing models a belt or drawstring",
+        "edges": "one skin-hugging shell, thickness share 0.02 (measured); waist and hem are open rims",
+        "ends": "ankle hem bunched in modelled folds over the foot",
+        "closure": "none modelled; pulls on",
+        "modelled": "leg shape only, very little relief",
+        "in_normal_map": "seams, creases, folds at knee and ankle",
+        "in_colour_only": null
+      },
+      "notes": "Kristeen Hazel's camp outfit. Closed shell: every edge rolled in, the cheapest way to look like thick cloth.",
+      "reference_value": 2,
+      "technique": [
+        "2,912 triangles, single mesh, max 4 influences",
+        "off the skin median 7.9 mm: a second skin, not hanging cloth",
+        "not simulated (no cloth flag)",
+        "closed mesh (0 boundary edges): rims are turned in",
+        "LOD1-4 shipped (1,454 to 180)"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Demon_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 389,
+    "centroid_cm": [
+     -9,
+     193,
+     -1
+    ]
+   },
+   "name": "horn or spike, 1",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "389 triangles, 7.5 x 24.8 x 9.6 cm, off skin median 357.66 mm",
+    "bones ; max None influences",
+    "thickness share 0.025, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 409,
+    "centroid_cm": [
+     9,
+     192,
+     -1
+    ]
+   },
+   "name": "horn or spike, 2",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "409 triangles, 9.3 x 26.3 x 10.8 cm, off skin median 333.95 mm",
+    "bones ; max None influences",
+    "thickness share 0.028, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 105,
+    "centroid_cm": [
+     11,
+     186,
+     3
+    ]
+   },
+   "name": "horn or spike, 3",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "105 triangles, 4.8 x 9.8 x 4.2 cm, off skin median 304.49 mm",
+    "bones ; max None influences",
+    "thickness share 0.138, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 92,
+    "centroid_cm": [
+     -9,
+     185,
+     5
+    ]
+   },
+   "name": "horn or spike, 4",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "92 triangles, 5.5 x 8.7 x 5.6 cm, off skin median 284.89 mm",
+    "bones ; max None influences",
+    "thickness share 0.059, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 83,
+    "centroid_cm": [
+     0,
+     184,
+     -5
+    ]
+   },
+   "name": "horn or spike, 5",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "83 triangles, 8.2 x 3.4 x 6.9 cm, off skin median 290.49 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 265,
+    "centroid_cm": [
+     2,
+     182,
+     -8
+    ]
+   },
+   "name": "horn or spike, 6",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "265 triangles, 7.6 x 4.1 x 4.5 cm, off skin median 281.43 mm",
+    "bones ; max None influences",
+    "thickness share 0.148, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     -7,
+     180,
+     -3
+    ]
+   },
+   "name": "horn or spike, 7",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 10.3 x 11.4 x 15.2 cm, off skin median 245.92 mm",
+    "bones ; max None influences",
+    "thickness share 0.009, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     0,
+     180,
+     -9
+    ]
+   },
+   "name": "horn or spike, 8",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "332 triangles, 9.8 x 9.2 x 6.9 cm, off skin median 268.82 mm",
+    "bones ; max None influences",
+    "thickness share 0.111, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 371,
+    "centroid_cm": [
+     7,
+     179,
+     -5
+    ]
+   },
+   "name": "horn or spike, 9",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "371 triangles, 10.2 x 13.7 x 14.1 cm, off skin median 241.0 mm",
+    "bones ; max None influences",
+    "thickness share 0.034, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 87,
+    "centroid_cm": [
+     1,
+     176,
+     -12
+    ]
+   },
+   "name": "horn or spike, 10",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "87 triangles, 3.8 x 3.8 x 2.1 cm, off skin median 242.58 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 1592,
+    "centroid_cm": [
+     0,
+     173,
+     0
+    ]
+   },
+   "name": "inner hood",
+   "type": "hood",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1592 triangles, 21.9 x 26.6 x 23.5 cm, off skin median 152.06 mm",
+    "bones ; max None influences",
+    "thickness share 0.377, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 3643,
+    "centroid_cm": [
+     0,
+     172,
+     -6
+    ]
+   },
+   "name": "helm shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3643 triangles, 19.8 x 22.9 x 20.6 cm, off skin median 184.06 mm",
+    "bones ; max None influences",
+    "thickness share 0.058, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     -5,
+     170,
+     -10
+    ]
+   },
+   "name": "small spike",
+   "type": "spike",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 5.4 x 8.6 x 4.1 cm, off skin median 185.82 mm",
+    "bones ; max None influences",
+    "thickness share 0.862, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 102,
+    "centroid_cm": [
+     0,
+     166,
+     5
+    ]
+   },
+   "name": "small piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "102 triangles, 14.5 x 3.7 x 9.9 cm, off skin median 95.27 mm",
+    "bones ; max None influences",
+    "thickness share 0.244, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Demon_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Demon_A_Mesh",
+    "triangles": 270,
+    "centroid_cm": [
+     0,
+     165,
+     -9
+    ]
+   },
+   "name": "small piece, pair",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 13.8 x 8.0 x 8.9 cm, off skin median 130.91 mm",
+    "bones ; max None influences",
+    "thickness share 0.878, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

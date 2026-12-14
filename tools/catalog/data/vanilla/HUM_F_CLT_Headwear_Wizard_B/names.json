@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Wizard_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Wizard_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Wizard_B_Mesh",
+    "triangles": 1610,
+    "centroid_cm": [
+     0,
+     176,
+     0
+    ]
+   },
+   "name": "pointed wizard hat",
+   "type": "hat",
+   "also": [
+    "brim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1610 triangles, 36.6 x 21.8 x 39.9 cm, off skin median 216.02 mm",
+    "bones ; max None influences",
+    "thickness share 0.488, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Wizard_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Wizard_B_Mesh",
+    "triangles": 394,
+    "centroid_cm": [
+     5,
+     173,
+     -17
+    ]
+   },
+   "name": "small ornament on the hat",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "394 triangles, 8.3 x 8.2 x 11.5 cm, off skin median 248.49 mm",
+    "bones ; max None influences",
+    "thickness share 0.739, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,740 @@
+{
+  "visual": "HUM_F_FRQ_Frost_Queen_Cloak",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#01",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 32,
+        "centroid_cm": [
+          0,
+          177,
+          21
+        ]
+      },
+      "name": "pair of floating diamond shards beside the antler tips",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat diamond card"
+        }
+      ],
+      "construction": {
+        "held_by": "floats 29-33 cm off the body at head height, Chest_M only (measured)",
+        "edges": "flat card, 1 cm deep (measured), closed",
+        "ends": null,
+        "closure": null,
+        "modelled": "diamond outline",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": "Floating, held by nothing visible.",
+      "reference_value": 1,
+      "technique": [
+        "32 triangles for two (16 each), 52 cm apart, z 1.73-1.80 m"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#02",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 1036,
+        "centroid_cm": [
+          0,
+          165,
+          18
+        ]
+      },
+      "name": "antler pair rising behind the head, branching with shard tines",
+      "type": "horn",
+      "also": [
+        "crystal",
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "horn",
+          "note": "curving antler beams 46 cm tall"
+        },
+        {
+          "type": "crystal",
+          "note": "small shard tines on the beams"
+        }
+      ],
+      "construction": {
+        "held_by": "rise from the shoulder shard clusters behind the head, Chest_M only (measured): they do not follow the head",
+        "edges": "thin tapered open shell, thickness share 0.39, 6 cm deep overall (measured)",
+        "ends": "tips taper to points",
+        "closure": null,
+        "modelled": "beams and tines",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only (Cloth_Secondary 1.0, measured)"
+      },
+      "notes": "Antlers on Chest_M, not Head_M: the head turns inside them.",
+      "reference_value": 3,
+      "technique": [
+        "1,036 triangles for the pair (518 each), 50 x 46 x 6 cm, z 1.47-1.93 m",
+        "single-bone Chest_M: rigid with the torso",
+        "off skin median 164 mm (measured)"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "shoulder antler and shard crest",
+        "role": "antlers"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#03",
+      "match": {
+        "mesh": "Cloak.Acc.B",
+        "triangles": 376,
+        "centroid_cm": [
+          0,
+          159,
+          14
+        ]
+      },
+      "name": "curved blade shards at each side of the neck, three stacked crescents",
+      "type": "crystal",
+      "also": [
+        "spike",
+        "horn"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "faceted crescent blades"
+        }
+      ],
+      "construction": {
+        "held_by": "on top of the shoulders beside the neck, Chest_M only (measured); off skin median 79 mm",
+        "edges": "faceted shell, thickness share 0.02 (measured)",
+        "ends": "points",
+        "closure": null,
+        "modelled": "blades and facets",
+        "in_normal_map": "facet edge relief",
+        "in_colour_only": "dark dye"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "376 triangles for the pair, 43 x 26 x 4 cm, z 1.53-1.79 m"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "shoulder antler and shard crest",
+        "role": "neck blades"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#04",
+      "match": {
+        "mesh": "Cloak.Acc.B",
+        "triangles": 182,
+        "centroid_cm": [
+          0,
+          156,
+          16
+        ]
+      },
+      "name": "twin faceted shoulder shards pointing outward behind the shoulders",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "two-point faceted shard"
+        }
+      ],
+      "construction": {
+        "held_by": "behind the shoulders, Chest_M (measured), off skin 108 mm",
+        "edges": "faceted open shell, thickness share 0.12 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "facets",
+        "in_normal_map": "frost grain",
+        "in_colour_only": "dark dye"
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "182 triangles for the pair, z 1.49-1.64 m"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "shoulder antler and shard crest",
+        "role": "shoulder shard"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#05",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 42,
+        "centroid_cm": [
+          0,
+          154,
+          19
+        ]
+      },
+      "name": "centre back crest card, a V-shaped spread shard, front layer",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 10 x 5 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": "Pairs with #06 (two cards a few mm apart).",
+      "reference_value": 1,
+      "technique": [
+        "42 triangles, 10 x 5 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#06",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 42,
+        "centroid_cm": [
+          0,
+          154,
+          19
+        ]
+      },
+      "name": "centre back crest card, a V-shaped spread shard, front layer",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 10 x 5 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": "Pairs with #06 (two cards a few mm apart).",
+      "reference_value": 1,
+      "technique": [
+        "42 triangles, 10 x 5 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#07",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 36,
+        "centroid_cm": [
+          0,
+          152,
+          19
+        ]
+      },
+      "name": "small angled shard cards beside the centre crest, pair",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 10 x 3 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "36 triangles, 10 x 3 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#08",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 148,
+        "centroid_cm": [
+          0,
+          150,
+          19
+        ]
+      },
+      "name": "cluster of four slanted shard cards on the upper back, pair",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 10 x 6 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "148 triangles, 10 x 6 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#09",
+      "match": {
+        "mesh": "Cloak.Acc.B",
+        "triangles": 232,
+        "centroid_cm": [
+          0,
+          150,
+          15
+        ]
+      },
+      "name": "faceted shoulder block, the base the cape panels and antlers rise from",
+      "type": "crystal",
+      "also": [
+        "pauldron"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "closed faceted block with stepped shards"
+        }
+      ],
+      "construction": {
+        "held_by": "on the upper back over each shoulder blade, Chest_M (measured); off skin 51 mm",
+        "edges": "closed solid (0 boundary edges, measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "faceted block",
+        "in_normal_map": "frost grain",
+        "in_colour_only": "dark dye"
+      },
+      "notes": "Visually anchors the cape panels #17.",
+      "reference_value": 2,
+      "technique": [
+        "232 triangles for the pair, 25 x 11 x 4 cm, z 1.45-1.55 m"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "shoulder antler and shard crest",
+        "role": "base block"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#10",
+      "match": {
+        "mesh": "Cloak.Acc.B",
+        "triangles": 48,
+        "centroid_cm": [
+          0,
+          149,
+          15
+        ]
+      },
+      "name": "small fin shard on each shoulder block",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "thin triangular fin"
+        }
+      ],
+      "construction": {
+        "held_by": "on #09, Chest_M (measured)",
+        "edges": "open shell, thickness share 0.44 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "fin",
+        "in_normal_map": "mottled frost",
+        "in_colour_only": "dark dye"
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#11",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 38,
+        "centroid_cm": [
+          0,
+          148,
+          19
+        ]
+      },
+      "name": "antler-motif card at the centre back below the crest, front layer",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 3 x 7 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": "Pairs with #12.",
+      "reference_value": 1,
+      "technique": [
+        "38 triangles, 3 x 7 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#12",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 38,
+        "centroid_cm": [
+          0,
+          148,
+          19
+        ]
+      },
+      "name": "antler-motif card at the centre back below the crest, front layer",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 3 x 7 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": "Pairs with #12.",
+      "reference_value": 1,
+      "technique": [
+        "38 triangles, 3 x 7 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#13",
+      "match": {
+        "mesh": "Cloak.Acc.B",
+        "triangles": 76,
+        "centroid_cm": [
+          0,
+          147,
+          15
+        ]
+      },
+      "name": "closed faceted shard hanging under the shoulder block",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "closed faceted prism"
+        }
+      ],
+      "construction": {
+        "held_by": "hangs from #09 (measured), Chest_M",
+        "edges": "closed solid (measured)",
+        "ends": "point",
+        "closure": null,
+        "modelled": "prism",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye"
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "76 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#14",
+      "match": {
+        "mesh": "Cloak.Acc.B",
+        "triangles": 48,
+        "centroid_cm": [
+          0,
+          144,
+          16
+        ]
+      },
+      "name": "long closed shard pointing down the upper back over each cape panel",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "closed tapered shard"
+        }
+      ],
+      "construction": {
+        "held_by": "over the cape panel top, Chest_M (measured), off skin 60 mm",
+        "edges": "closed solid (measured)",
+        "ends": "point",
+        "closure": null,
+        "modelled": "shard",
+        "in_normal_map": "frost grain",
+        "in_colour_only": "dark dye"
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "48 triangles for the pair, 26 x 13 x 1 cm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#15",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 40,
+        "centroid_cm": [
+          1,
+          143,
+          19
+        ]
+      },
+      "name": "two thin sliver cards under the centre crest",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 2 x 5 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "40 triangles, 2 x 5 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#16",
+      "match": {
+        "mesh": "Cloak.Gem.B",
+        "triangles": 56,
+        "centroid_cm": [
+          -1,
+          142,
+          19
+        ]
+      },
+      "name": "three sliver cards ending the centre crest, the lowest a diamond",
+      "type": "crystal",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "crystal",
+          "note": "flat card, 3 x 8 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "floats about 9 cm behind the upper back, Chest_M only (measured); colour dyed Cloth_Secondary 1.0 (measured), near-black by default dye (measured); not touching the body",
+        "edges": "flat single card, under 0.5 cm deep (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "outline only",
+        "in_normal_map": null,
+        "in_colour_only": "dark dye only; Shader CHAR_BASE_AlphaTest (measured): opaque cut-out, no transparency or refraction."
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "56 triangles, 3 x 8 cm",
+        "flat card cut to a shard silhouette in geometry, no alpha needed"
+      ],
+      "named_from": "part picture",
+      "assembly": {
+        "id": "FRQ-crest",
+        "what": "back crest of flat shard cards behind the neck",
+        "role": "card"
+      }
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Cloak#17",
+      "match": {
+        "mesh": "Cloak.B",
+        "triangles": 744,
+        "centroid_cm": [
+          0,
+          76,
+          29
+        ]
+      },
+      "name": "long back cape panels, pair, hanging from the shoulder blocks to the calves with gathered folds at the top",
+      "type": "cape",
+      "also": [
+        "panel",
+        "pleat",
+        "hem"
+      ],
+      "features": [
+        {
+          "type": "cape",
+          "note": "two separate cape panels, open down the centre back"
+        },
+        {
+          "type": "pleat",
+          "note": "gathered folds at the top, modelled"
+        },
+        {
+          "type": "hem",
+          "note": "ragged ice-cut hem"
+        }
+      ],
+      "construction": {
+        "held_by": "from the shoulder blocks #09/#14 (from the pictures); Root_M 306, Spine2 48, Chest_M 38 (measured); cloth-simulated through a 372-triangle proxy (StretchLimit 1.2, CompressionLimit 0.8, Damping 0.02, AnimDriveSpringForce 25, no wind; facts.json)",
+        "edges": "doubled sheet, thickness share 0.74 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "gathered folds at the top, long vertical folds",
+        "in_normal_map": "fine folds, crack pattern at the hem",
+        "in_colour_only": null
+      },
+      "notes": "Top edge is buried under the faceted shoulder shards.",
+      "reference_value": 3,
+      "technique": [
+        "744 triangles (372 per panel), 90 x 127 x 34 cm, z 0.25-1.52 m",
+        "drawn mesh 744 tris driven by a 372-tri proxy",
+        "off skin median 262 mm (measured): hangs well clear"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+ "visual": "HUM_F_CLT_Rich_Dress_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Mesh",
+    "triangles": 1522,
+    "centroid_cm": [
+     0,
+     140,
+     -9
+    ]
+   },
+   "name": "embossed bodice front with round neck",
+   "type": "bodice",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "embossed bodice front with round neck"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll motif"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (559)",
+    "edges": "open sheet, thickness share 0.027 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "body",
+    "in_normal_map": "scroll relief",
+    "in_colour_only": null
+   },
+   "notes": "Single sheet (0.03).",
+   "reference_value": 2,
+   "technique": [
+    "1,522 triangles, 33.0 x 38.2 x 21.2 cm",
+    "cloth-flagged mesh, bones Chest_M (559), Spine2_M (100), Scapula_R (61), max 4 influences",
+    "off the skin median 8.07 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Mesh",
+    "triangles": 1168,
+    "centroid_cm": [
+     0,
+     138,
+     5
+    ]
+   },
+   "name": "embossed bodice back",
+   "type": "bodice",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "embossed bodice back"
+    },
+    {
+     "type": "embossing",
+     "note": "large scroll motif"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine2_M, Scapulas",
+    "edges": "open sheet, thickness share 0.047 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "body",
+    "in_normal_map": "scroll relief",
+    "in_colour_only": null
+   },
+   "notes": "Single sheet.",
+   "reference_value": 2,
+   "technique": [
+    "1,168 triangles, 32.8 x 37.5 x 21.9 cm",
+    "cloth-flagged mesh, bones Chest_M (287), Spine2_M (135), Scapula_R (92), max 4 influences",
+    "off the skin median 7.7 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Mesh",
+    "triangles": 3236,
+    "centroid_cm": [
+     0,
+     128,
+     0
+    ]
+   },
+   "name": "long fitted sleeves with point over the hand, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "long fitted sleeves with point over the hand, pair"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder twists, Wrist_L/R",
+    "edges": "open sheet, thickness share 0.048 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "sleeve",
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "3,236 tris, 3 mm off skin.",
+   "reference_value": 2,
+   "technique": [
+    "3,236 triangles, 138.6 x 42.7 x 20.2 cm",
+    "cloth-flagged mesh, bones Shoulder_R_Twist_01 (212), Shoulder_L_Twist_01 (211), Wrist_R (135), max 4 influences",
+    "off the skin median 3.18 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Mesh",
+    "triangles": 2278,
+    "centroid_cm": [
+     0,
+     75,
+     8
+    ]
+   },
+   "name": "column skirt, back shell",
+   "type": "skirt",
+   "also": [
+    "skirt"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "column skirt, back shell"
+    },
+    {
+     "type": "skirt",
+     "note": "straight floor-length"
+    }
+   ],
+   "construction": {
+    "held_by": "Knees, Root_M, Spine1_M; 384-tri proxy",
+    "edges": "open sheet, thickness share 0.91 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "double (0.91)",
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "Intertwined with #05 on one surface.",
+   "reference_value": 3,
+   "technique": [
+    "2,278 triangles, 41.9 x 108.9 x 24.4 cm",
+    "cloth-flagged mesh, bones Spine1_M (192), Knee_R (183), Knee_L (177), max 4 influences",
+    "off the skin median 32.21 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Rich_Dress_B#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Rich_Dress_B_Mesh",
+    "triangles": 1688,
+    "centroid_cm": [
+     0,
+     72,
+     -12
+    ]
+   },
+   "name": "column skirt, front panel",
+   "type": "skirt",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "column skirt, front panel"
+    },
+    {
+     "type": "panel",
+     "note": "flat front panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Knees, Root_M; proxy-driven",
+    "edges": "open sheet, thickness share 0.953 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "double (0.95)",
+    "in_normal_map": "brocade",
+    "in_colour_only": null
+   },
+   "notes": "AlphaTest cloth shader.",
+   "reference_value": 3,
+   "technique": [
+    "1,688 triangles, 32.1 x 102.1 x 7.7 cm",
+    "cloth-flagged mesh, bones Knee_L (156), Root_M (153), Knee_R (136), max 4 influences",
+    "off the skin median 65.84 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

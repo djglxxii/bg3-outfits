@@ -1,0 +1,1152 @@
+{
+ "visual": "HUM_F_EQL_Regal_Set",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_EQL_Regal_Set#01",
+   "match": {
+    "mesh": "Body.BD",
+    "triangles": 692,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "high standing collar of the breastplate: a funnel gorget with raised leaf ridges and a gold-trimmed inner rim",
+   "type": "gorget",
+   "also": [
+    "collar",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "gorget",
+     "note": "tall funnel collar"
+    },
+    {
+     "type": "embossing",
+     "note": "leaf-shaped ridges modelled and in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rises from the breastplate #11 (touches it); Neck_M (277), Chest_M, max 4",
+    "edges": "solid-looking shell, thickness share 0.52; rolled rim at the top",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "funnel, ridges, rim",
+    "in_normal_map": "small relief",
+    "in_colour_only": "gold rim and blue inner face by colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "692 triangles, 16 x 14 x 15 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#02",
+   "match": {
+    "mesh": "Body.Shoulders.CL",
+    "triangles": 1072,
+    "centroid_cm": [
+     0,
+     151,
+     5
+    ]
+   },
+   "name": "upper shoulder plate, pair: a closed curved plate with a rivet tab at the top",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "upper lame"
+    },
+    {
+     "type": "stud",
+     "note": "rivet tab"
+    }
+   ],
+   "construction": {
+    "held_by": "on the shoulder, Scapula and Shoulder_Twist_01, max 4",
+    "edges": "closed solid (0 boundary edges), thickness share 0.96",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate with thickness, tab",
+    "in_normal_map": "seam lines",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,072 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#03",
+   "match": {
+    "mesh": "Body.Shoulders.CL",
+    "triangles": 880,
+    "centroid_cm": [
+     0,
+     149,
+     5
+    ]
+   },
+   "name": "lower shoulder plate, pair: a second closed curved plate under #02 with a rivet tab",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "lame"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "second plate"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_Twist_01 (139 each), Scapula",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "seam lines",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "880 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#04",
+   "match": {
+    "mesh": "Body.Shoulders.CL",
+    "triangles": 1386,
+    "centroid_cm": [
+     1,
+     148,
+     5
+    ]
+   },
+   "name": "gold braided fringe under the shoulder plates, pair: 15 hanging braided cords per side",
+   "type": "fringe",
+   "also": [
+    "braid",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "fringe",
+     "note": "row of short braided cords"
+    },
+    {
+     "type": "braid",
+     "note": "plait shape modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hung under the shoulder plates, Shoulder_Twist_01 only (408/384), max 3",
+    "edges": "solid cords (thickness 0.97)",
+    "ends": "cut straight",
+    "closure": null,
+    "modelled": "braid",
+    "in_normal_map": "braid detail",
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Rigid with the upper arm; not simulated.",
+   "reference_value": 2,
+   "technique": [
+    "1,386 triangles for 30 cords, about 46 each",
+    "2,590 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#05",
+   "match": {
+    "mesh": "Body.Shoulders.CL",
+    "triangles": 744,
+    "centroid_cm": [
+     0,
+     147,
+     8
+    ]
+   },
+   "name": "embossed epaulette plate, pair: a rounded plate with gold acanthus scroll relief and a short braided cord at its edge",
+   "type": "pauldron",
+   "also": [
+    "embossing",
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "scrolls mostly in the normal and colour maps"
+    },
+    {
+     "type": "braid",
+     "note": "short gold braid"
+    }
+   ],
+   "construction": {
+    "held_by": "on top of the shoulder plates, Scapula and Shoulder_Twist",
+    "edges": "plate with a rolled rim",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate and rim",
+    "in_normal_map": "scroll relief",
+    "in_colour_only": "gold and navy by colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "744 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#06",
+   "match": {
+    "mesh": "Body.Neck.CL",
+    "triangles": 1468,
+    "centroid_cm": [
+     0,
+     145,
+     -9
+    ]
+   },
+   "name": "draped scarf over the chest with a twisted gold rope laid in its folds",
+   "type": "cowl",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "cowl",
+     "note": "folded swag across the chest, modelled folds"
+    },
+    {
+     "type": "cord",
+     "note": "twisted rope on top"
+    }
+   ],
+   "construction": {
+    "held_by": "lies over the breastplate from shoulder to shoulder, Chest_M, Scapula; not simulated",
+    "edges": "layered sheets, thickness share 0.68",
+    "ends": "tucked under the shoulder plates",
+    "closure": null,
+    "modelled": "folds and rope",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "navy and gold by colour"
+   },
+   "notes": "Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,468 triangles, 35 x 23 x 24 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#07",
+   "match": {
+    "mesh": "Body.Shoulders.CL",
+    "triangles": 1058,
+    "centroid_cm": [
+     -1,
+     145,
+     -1
+    ]
+   },
+   "name": "gold braided fringe on the upper arm under the epaulette, pair, 5 cords",
+   "type": "fringe",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "fringe",
+     "note": "braided cords"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_Twist_01 and Scapula",
+    "edges": "solid cords",
+    "ends": null,
+    "closure": null,
+    "modelled": "braid",
+    "in_normal_map": "braid detail",
+    "in_colour_only": "gold by colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,058 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#08",
+   "match": {
+    "mesh": "Body.Shoulders.CL",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     145,
+     5
+    ]
+   },
+   "name": "outer arm plate, pair: a shield-shaped plate with gold scroll relief over the upper arm",
+   "type": "pauldron",
+   "also": [
+    "embossing",
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "embossing",
+     "note": "scrolls in the normal and colour maps"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_Twist_01/02",
+    "edges": "single sheet plate (thickness share 0.09)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "scroll relief",
+    "in_colour_only": "gold and navy"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "572 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#09",
+   "match": {
+    "mesh": "Body.Shoulders.CL",
+    "triangles": 542,
+    "centroid_cm": [
+     0,
+     144,
+     -10
+    ]
+   },
+   "name": "cord with a hanging tassel at the front of each shoulder, pair",
+   "type": "tassel",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "ribbed cap and a modelled strand skirt"
+    },
+    {
+     "type": "cord",
+     "note": "short cord above"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulder plate #02, Chest_M (254)",
+    "edges": "solids",
+    "ends": "the tassel itself",
+    "closure": null,
+    "modelled": "cap and strands",
+    "in_normal_map": "strand lines",
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Rigid on Chest_M; it does not swing.",
+   "reference_value": 2,
+   "technique": [
+    "542 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#10",
+   "match": {
+    "mesh": "Body.Neck.CL",
+    "triangles": 1552,
+    "centroid_cm": [
+     -3,
+     142,
+     -17
+    ]
+   },
+   "name": "chest rope with three star medallions and looped cords hanging between them",
+   "type": "medallion",
+   "also": [
+    "cord",
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "twisted rope across the chest"
+    },
+    {
+     "type": "medallion",
+     "note": "three star-shaped medallions"
+    }
+   ],
+   "construction": {
+    "held_by": "over the scarf #06, Chest_M (852)",
+    "edges": "solid rope and plates",
+    "ends": "rope ends go under the shoulder plates",
+    "closure": null,
+    "modelled": "rope, stars, loops",
+    "in_normal_map": "rope twist",
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,552 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#11",
+   "match": {
+    "mesh": "Body.BD",
+    "triangles": 1296,
+    "centroid_cm": [
+     0,
+     134,
+     -3
+    ]
+   },
+   "name": "breastplate with a pointed lower edge and gold acanthus relief",
+   "type": "plate",
+   "also": [
+    "bodice",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "single breastplate shell"
+    },
+    {
+     "type": "embossing",
+     "note": "relief mostly normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Chest_M, Spine1_M, Spine2_M",
+    "edges": "single shell, 7.6 mm off the skin",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "shell shape",
+    "in_normal_map": "acanthus relief",
+    "in_colour_only": "gold by colour"
+   },
+   "notes": "Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,296 triangles, z 1.10-1.57 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#12",
+   "match": {
+    "mesh": "Body.BD",
+    "triangles": 2012,
+    "centroid_cm": [
+     0,
+     132,
+     3
+    ]
+   },
+   "name": "long sleeves of scale mail with a forearm plate (vambrace), pair",
+   "type": "sleeve",
+   "also": [
+    "vambrace",
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "scale texture in the normal map"
+    },
+    {
+     "type": "vambrace",
+     "note": "modelled plate on the forearm"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow, Elbow_Twist, Shoulder_Twist bones",
+    "edges": "single sheet sleeve, plate with rim",
+    "ends": "into the glove",
+    "closure": null,
+    "modelled": "sleeve and forearm plate",
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,012 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#13",
+   "match": {
+    "mesh": "Gloves.CL",
+    "triangles": 1266,
+    "centroid_cm": [
+     0,
+     116,
+     -6
+    ]
+   },
+   "name": "fingerless glove backs with a thumb plate, pair",
+   "type": "glove",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "glove",
+     "note": "navy cloth glove back"
+    },
+    {
+     "type": "plate",
+     "note": "thumb plate"
+    }
+   ],
+   "construction": {
+    "held_by": "hand bones, max 4",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "glove",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,266 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#14",
+   "match": {
+    "mesh": "Gloves.CL",
+    "triangles": 1408,
+    "centroid_cm": [
+     0,
+     115,
+     -4
+    ]
+   },
+   "name": "knuckle guards and finger sheaths, pair: a pointed-scallop plate over the knuckles and plated finger tubes",
+   "type": "glove",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "scalloped knuckle plate"
+    }
+   ],
+   "construction": {
+    "held_by": "finger and wrist bones",
+    "edges": "single sheets",
+    "ends": null,
+    "closure": null,
+    "modelled": "plates",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,408 triangles, 4 repeats"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#15",
+   "match": {
+    "mesh": "Gloves.CL",
+    "triangles": 736,
+    "centroid_cm": [
+     0,
+     112,
+     -4
+    ]
+   },
+   "name": "finger rings of the gauntlet, pair: ring-shaped plates on the middle finger joints, 4 per hand",
+   "type": "lame",
+   "also": [
+    "finger ring"
+   ],
+   "features": [
+    {
+     "type": "lame",
+     "note": "short plate tube per finger"
+    }
+   ],
+   "construction": {
+    "held_by": "finger second-joint bones",
+    "edges": "closed tubes with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "tubes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "736 triangles, about 92 each"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#16",
+   "match": {
+    "mesh": "Body.Waist.CL",
+    "triangles": 756,
+    "centroid_cm": [
+     0,
+     111,
+     -5
+    ]
+   },
+   "name": "hip plate (fauld) with a round button and a hanging cord, pair",
+   "type": "fauld",
+   "also": [
+    "plate",
+    "button"
+   ],
+   "features": [
+    {
+     "type": "fauld",
+     "note": "curved plate over the hip"
+    },
+    {
+     "type": "button",
+     "note": "round boss holding a cord"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M, Spine1_M",
+    "edges": "plate with thickness (share 0.80)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate, button",
+    "in_normal_map": "line relief",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "756 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#17",
+   "match": {
+    "mesh": "Gloves.CL",
+    "triangles": 656,
+    "centroid_cm": [
+     0,
+     110,
+     -5
+    ]
+   },
+   "name": "finger tip plates, pair: claw-like plates on the fingertips, 4 per hand",
+   "type": "plate",
+   "also": [
+    "glove"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "tip plate"
+    }
+   ],
+   "construction": {
+    "held_by": "finger third-joint bones",
+    "edges": "single sheets",
+    "ends": null,
+    "closure": null,
+    "modelled": "plates",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "656 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#18",
+   "match": {
+    "mesh": "Body.Waist.CL",
+    "triangles": 1616,
+    "centroid_cm": [
+     0,
+     102,
+     1
+    ]
+   },
+   "name": "two-tier tasset skirt over the hips with gold twisted ropes swagged across it, pair",
+   "type": "fauld",
+   "also": [
+    "plate",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "fauld",
+     "note": "two stacked curved plates"
+    },
+    {
+     "type": "cord",
+     "note": "two rope swags from a button"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the hip plate #16; Root_M, Hip_Twist_01; skinned, not cloth",
+    "edges": "plates with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "plates and ropes",
+    "in_normal_map": "line relief",
+    "in_colour_only": "gold by colour"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "1,616 triangles, 53 x 26 x 33 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#19",
+   "match": {
+    "mesh": "Body.Skirt.Front.CL",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     95,
+     -14
+    ]
+   },
+   "name": "front lacing loops down the centre front panel, 6 braided arcs",
+   "type": "lacing",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "6 U-shaped braided loops"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front panel #21, Root_M only; Body.Skirt.Front.CL is cloth",
+    "edges": "solid cords",
+    "ends": "both ends tucked to the panel",
+    "closure": null,
+    "modelled": "loops",
+    "in_normal_map": "braid detail",
+    "in_colour_only": "gold by colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "384 triangles, 64 per loop",
+    "cloth driven by the shared proxy Body.zSkirt.Front.BD.cloth.v2 (117 triangles)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#20",
+   "match": {
+    "mesh": "Body.Skirt.Back.BD",
+    "triangles": 3240,
+    "centroid_cm": [
+     0,
+     88,
+     3
+    ]
+   },
+   "name": "long back skirt with high-low hem and pointed side tails, cloth-simulated",
+   "type": "skirt",
+   "also": [
+    "hem",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "open front, hangs to calf at the back"
+    },
+    {
+     "type": "trim",
+     "note": "gold band at the hem by colour"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waist under the tassets; Hip_Twist_01, Root_M; cloth with a full-copy proxy (Body.Skirt.Back.BD.001)",
+    "edges": "closed double-faced sheet (thickness 0.85, 0 boundary edges)",
+    "ends": "hem with gold band",
+    "closure": null,
+    "modelled": "drape",
+    "in_normal_map": "fabric",
+    "in_colour_only": "gold hem band"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "3,240 triangles",
+    "cloth: StretchLimit 1.2, Damping 0.02, AnimDriveSpringForce 25, wind off, no virtual particles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#21",
+   "match": {
+    "mesh": "Body.Skirt.Front.BD",
+    "triangles": 366,
+    "centroid_cm": [
+     0,
+     84,
+     -13
+    ]
+   },
+   "name": "front panel strips of the skirt, pair: long narrow panels hanging at centre front",
+   "type": "panel",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "64 cm long strip with a figure-eight motif at the foot"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M; cloth through the low proxy",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "line relief",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "366 triangles",
+    "proxy of only 117 triangles drives this and #19"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#22",
+   "match": {
+    "mesh": "Body.Leg.LG",
+    "triangles": 1468,
+    "centroid_cm": [
+     0,
+     79,
+     1
+    ]
+   },
+   "name": "thigh guards over leggings, pair: braided-edge plates on the thigh and a navy legging top",
+   "type": "cuisse",
+   "also": [
+    "plate",
+    "trousers"
+   ],
+   "features": [
+    {
+     "type": "cuisse",
+     "note": "plate with braided rim"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_Twist_01, Hip",
+    "edges": "single sheet, 2 mm off the skin",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "braid rim, ridges",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,468 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#23",
+   "match": {
+    "mesh": "Body.Leg.LG",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     55,
+     0
+    ]
+   },
+   "name": "knee plates, pair: closed plates with a cable border and rivets",
+   "type": "knee guard",
+   "also": [
+    "plate",
+    "stud",
+    "poleyn"
+   ],
+   "features": [
+    {
+     "type": "poleyn",
+     "note": "knee plate"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/R only, max 2",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "rivets, cable border",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "600 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#24",
+   "match": {
+    "mesh": "Body.Leg.LG",
+    "triangles": 1420,
+    "centroid_cm": [
+     0,
+     38,
+     5
+    ]
+   },
+   "name": "shin greaves with small studs, pair",
+   "type": "greave",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "greave",
+     "note": "shin plate"
+    }
+   ],
+   "construction": {
+    "held_by": "Knee_L/R (309 each), max 3",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate, studs",
+    "in_normal_map": "lines",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,420 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  },
+  {
+   "id": "HUM_F_EQL_Regal_Set#25",
+   "match": {
+    "mesh": "Boots.LG",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     4,
+     -1
+    ]
+   },
+   "name": "armoured shoe plates (sabatons), pair: segmented plates over the foot with a pointed toe",
+   "type": "sabaton",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "sabaton",
+     "note": "segmented foot plates"
+    }
+   ],
+   "construction": {
+    "held_by": "Ankle and Toes bones, max 3",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "plates",
+    "in_normal_map": "lines",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "576 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "regal-armour",
+    "what": "plate-and-cloth armoured dress",
+    "role": null
+   }
+  }
+ ]
+}

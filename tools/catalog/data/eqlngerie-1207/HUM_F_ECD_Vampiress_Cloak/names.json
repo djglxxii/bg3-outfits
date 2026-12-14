@@ -1,0 +1,1129 @@
+{
+ "visual": "HUM_F_ECD_Vampiress_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#01",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     145,
+     20
+    ]
+   },
+   "name": "pair of long upper feathers at the top of the shoulder blades",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "272 triangles front, the same again in the backface copy",
+    "51 x 28 x 26 cm, z 1.34-1.62, off-skin median 96 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#02",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     145,
+     20
+    ]
+   },
+   "name": "pair of long upper feathers at the top of the shoulder blades",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "272 triangles front, the same again in the backface copy",
+    "51 x 28 x 26 cm, z 1.34-1.62, off-skin median 96 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#03",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     139,
+     22
+    ]
+   },
+   "name": "feather pair lying over the top of each shoulder blade",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "328 triangles front, the same again in the backface copy",
+    "37 x 20 x 30 cm, z 1.32-1.52, off-skin median 109 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#04",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     139,
+     22
+    ]
+   },
+   "name": "feather pair lying over the top of each shoulder blade",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "328 triangles front, the same again in the backface copy",
+    "37 x 20 x 30 cm, z 1.32-1.52, off-skin median 109 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#05",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     133,
+     15
+    ]
+   },
+   "name": "small feathers reaching round the sides of the ribs, three per side",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the wing roots round the side; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": "Locator inset is a front view: these show past her sides.",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles front, the same again in the backface copy",
+    "27 x 44 x 13 cm, z 1.04-1.48, off-skin median 52 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#06",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     133,
+     15
+    ]
+   },
+   "name": "small feathers reaching round the sides of the ribs, three per side",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the wing roots round the side; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": "Locator inset is a front view: these show past her sides.",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles front, the same again in the backface copy",
+    "27 x 44 x 13 cm, z 1.04-1.48, off-skin median 52 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#07",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     133,
+     18
+    ]
+   },
+   "name": "feather spray at the side of the back, three cards per side",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "456 triangles front, the same again in the backface copy",
+    "38 x 53 x 35 cm, z 1.05-1.58, off-skin median 96 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#08",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     133,
+     18
+    ]
+   },
+   "name": "feather spray at the side of the back, three cards per side",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "456 triangles front, the same again in the backface copy",
+    "38 x 53 x 35 cm, z 1.05-1.58, off-skin median 96 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#09",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 992,
+    "centroid_cm": [
+     0,
+     130,
+     24
+    ]
+   },
+   "name": "large five-feather spray fanning out under each wing",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulder blades, outward under the membrane #21 (touches it); skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": "The main feather mass; each card is a curved strip of a few quads.",
+   "reference_value": 3,
+   "technique": [
+    "992 triangles front, the same again in the backface copy",
+    "85 x 68 x 58 cm, z 0.93-1.60, off-skin median 141 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#10",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 992,
+    "centroid_cm": [
+     0,
+     130,
+     24
+    ]
+   },
+   "name": "large five-feather spray fanning out under each wing",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulder blades, outward under the membrane #21 (touches it); skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": "The main feather mass; each card is a curved strip of a few quads.",
+   "reference_value": 3,
+   "technique": [
+    "992 triangles front, the same again in the backface copy",
+    "85 x 68 x 58 cm, z 0.93-1.60, off-skin median 141 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#11",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     130,
+     20
+    ]
+   },
+   "name": "feather spray sweeping out and down from each shoulder blade",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "576 triangles front, the same again in the backface copy",
+    "79 x 49 x 31 cm, z 1.01-1.50, off-skin median 114 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#12",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     130,
+     20
+    ]
+   },
+   "name": "feather spray sweeping out and down from each shoulder blade",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "576 triangles front, the same again in the backface copy",
+    "79 x 49 x 31 cm, z 1.01-1.50, off-skin median 114 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#13",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     129,
+     25
+    ]
+   },
+   "name": "pair of long feathers trailing down beside the arms",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "248 triangles front, the same again in the backface copy",
+    "64 x 50 x 27 cm, z 0.95-1.45, off-skin median 193 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#14",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     129,
+     25
+    ]
+   },
+   "name": "pair of long feathers trailing down beside the arms",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "248 triangles front, the same again in the backface copy",
+    "64 x 50 x 27 cm, z 0.95-1.45, off-skin median 193 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#15",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     124,
+     19
+    ]
+   },
+   "name": "feather cluster hanging over the lower back and hips",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "600 triangles front, the same again in the backface copy",
+    "37 x 45 x 32 cm, z 0.91-1.36, off-skin median 103 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#16",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 600,
+    "centroid_cm": [
+     0,
+     124,
+     19
+    ]
+   },
+   "name": "feather cluster hanging over the lower back and hips",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "600 triangles front, the same again in the backface copy",
+    "37 x 45 x 32 cm, z 0.91-1.36, off-skin median 103 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#17",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     123,
+     25
+    ]
+   },
+   "name": "long single feather curving down the side to the thigh, with a short one above",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "240 triangles front, the same again in the backface copy",
+    "58 x 69 x 34 cm, z 0.78-1.47, off-skin median 162 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#18",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     123,
+     25
+    ]
+   },
+   "name": "long single feather curving down the side to the thigh, with a short one above",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the wing roots; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "240 triangles front, the same again in the backface copy",
+    "58 x 69 x 34 cm, z 0.78-1.47, off-skin median 162 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#19",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     122,
+     29
+    ]
+   },
+   "name": "pair of feathers over the lower back",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "192 triangles front, the same again in the backface copy",
+    "35 x 34 x 25 cm, z 1.00-1.34, off-skin median 231 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#20",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     122,
+     29
+    ]
+   },
+   "name": "pair of feathers over the lower back",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "192 triangles front, the same again in the backface copy",
+    "35 x 34 x 25 cm, z 1.00-1.34, off-skin median 231 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#21",
+   "match": {
+    "mesh": "Cloak.Wings.B",
+    "triangles": 5000,
+    "centroid_cm": [
+     0,
+     119,
+     46
+    ]
+   },
+   "name": "bat-wing membrane pair, modelled shell from the shoulder blades to near the floor",
+   "type": "wing",
+   "also": [],
+   "features": [
+    {
+     "type": "wings",
+     "note": "membrane with finger spurs and a hooked top, holes by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "from the shoulder blades (touches feather spray #10 only; measured), skinned Chest_M with Scapula_L/R, 3 influences on every vertex, not cloth",
+    "edges": "closed shell (0 boundary edges) yet thin: thickness share 0.06 (measured)",
+    "ends": "hooked tip at the top, points along the trailing edge",
+    "closure": null,
+    "modelled": "membrane shape, spurs and ribs",
+    "in_normal_map": "wrinkles and ribs",
+    "in_colour_only": "black; tears and holes by alpha"
+   },
+   "notes": "The largest single mesh in the outfit. The feathers hide where the wings meet the back.",
+   "reference_value": 3,
+   "technique": [
+    "5,000 triangles for the pair, 162 x 198 x 64 cm, z 0.13-2.12, 876 texels/m",
+    "off-skin median 537 mm: they stand well off the back",
+    "rigid with the chest and scapulae, no physics"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "wing membranes"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#22",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     117,
+     33
+    ]
+   },
+   "name": "single long feather over each buttock",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "168 triangles front, the same again in the backface copy",
+    "45 x 52 x 31 cm, z 0.83-1.35, off-skin median 247 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#23",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     117,
+     33
+    ]
+   },
+   "name": "single long feather over each buttock",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "168 triangles front, the same again in the backface copy",
+    "45 x 52 x 31 cm, z 0.83-1.35, off-skin median 247 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#24",
+   "match": {
+    "mesh": "Cloak.Feathers.B",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     114,
+     25
+    ]
+   },
+   "name": "two feathers over the lower back at the hip",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "184 triangles front, the same again in the backface copy",
+    "36 x 46 x 21 cm, z 0.86-1.32, off-skin median 158 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Cloak#25",
+   "match": {
+    "mesh": "Cloak.Feathers.B.backface",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     114,
+     25
+    ]
+   },
+   "name": "two feathers over the lower back at the hip",
+   "type": "feather",
+   "also": [
+    "wings"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "quad cards, feather outline by alpha, barbs in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back; skinned Chest_M with Scapula_L/R, 3 influences on every vertex (measured)",
+    "edges": "open single cards, plus a flipped backface copy (Cloak.Feathers.B.backface) for the other side",
+    "ends": "feather tips free",
+    "closure": null,
+    "modelled": "card strips only",
+    "in_normal_map": "barbs and shaft",
+    "in_colour_only": "black; feather outline by alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "184 triangles front, the same again in the backface copy",
+    "36 x 46 x 21 cm, z 0.86-1.32, off-skin median 158 mm",
+    "not cloth: rigid with the back"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-wings",
+    "what": "bat-wing membranes with feather sprays over the shoulder blades and hips",
+    "role": "feather spray"
+   }
+  }
+ ]
+}

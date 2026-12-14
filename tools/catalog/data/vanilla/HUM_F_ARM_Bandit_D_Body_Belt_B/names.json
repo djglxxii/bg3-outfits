@@ -1,0 +1,272 @@
+{
+ "visual": "HUM_F_ARM_Bandit_D_Body_Belt_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_High_Mesh",
+    "triangles": 702,
+    "centroid_cm": [
+     1,
+     118,
+     -4
+    ]
+   },
+   "name": "high belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "702 triangles, 28.6 x 6.2 x 21.5 cm, off skin median 12.58 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.307, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_Low_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     1,
+     117,
+     -13
+    ]
+   },
+   "name": "small fitting",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 3.5 x 0.4 x 1.1 cm, off skin median 11.15 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_Low_Mesh",
+    "triangles": 310,
+    "centroid_cm": [
+     1,
+     117,
+     -12
+    ]
+   },
+   "name": "belt buckle",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "310 triangles, 3.5 x 3.4 x 0.8 cm, off skin median 8.64 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.987, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_Low_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     5,
+     114,
+     9
+    ]
+   },
+   "name": "fitting at the hip",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 3.0 x 3.0 x 2.0 cm, off skin median 26.38 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.962, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_Low_Mesh",
+    "triangles": 152,
+    "centroid_cm": [
+     5,
+     113,
+     -13
+    ]
+   },
+   "name": "fitting at the waist",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "152 triangles, 2.5 x 3.3 x 1.1 cm, off skin median 22.97 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.821, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_Low_Mesh",
+    "triangles": 310,
+    "centroid_cm": [
+     -4,
+     110,
+     -14
+    ]
+   },
+   "name": "buckle at the hip",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "310 triangles, 3.5 x 5.0 x 1.7 cm, off skin median 26.9 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.845, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_Low_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -4,
+     110,
+     -14
+    ]
+   },
+   "name": "small fitting, her right",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 3.1 x 1.7 x 1.0 cm, off skin median 31.24 mm",
+    "bones Spine1_M, Root_M; max 3 influences",
+    "thickness share 0.929, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_D_Body_Belt_B#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_D_Body_Belt_B_Low_Mesh",
+    "triangles": 696,
+    "centroid_cm": [
+     -4,
+     110,
+     -5
+    ]
+   },
+   "name": "hip belt with pouch",
+   "type": "belt",
+   "also": [
+    "pouch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "696 triangles, 32.3 x 17.1 x 28.2 cm, off skin median 20.96 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.407, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

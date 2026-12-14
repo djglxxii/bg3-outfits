@@ -1,0 +1,939 @@
+{
+ "visual": "HUM_F_CLT_Mizora_Cloak_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1004,
+    "centroid_cm": [
+     -3,
+     157,
+     10
+    ]
+   },
+   "name": "braided locks at the neck, her left",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1004 triangles, 29.1 x 21.5 x 20.8 cm, off skin median 62.47 mm",
+    "bones Chest_M, Scapula_L, cloak_00_M; max 4 influences",
+    "thickness share 0.756, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 948,
+    "centroid_cm": [
+     5,
+     157,
+     10
+    ]
+   },
+   "name": "braided locks at the neck, her right",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "948 triangles, 28.9 x 14.1 x 17.9 cm, off skin median 63.14 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.801, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1012,
+    "centroid_cm": [
+     0,
+     157,
+     11
+    ]
+   },
+   "name": "braided locks at the neck, centre",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1012 triangles, 25.7 x 69.7 x 14.6 cm, off skin median 59.88 mm",
+    "bones Chest_M, Scapula_L, cloak_03_R; max 4 influences",
+    "thickness share 0.763, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Beads_A_Mesh",
+    "triangles": 944,
+    "centroid_cm": [
+     9,
+     156,
+     3
+    ]
+   },
+   "name": "bead rings and dangles at the shoulder",
+   "type": "bead",
+   "also": [
+    "ring",
+    "dangle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "944 triangles, 34.7 x 4.7 x 8.5 cm, off skin median 45.65 mm",
+    "bones Scapula_R, Scapula_L; max 2 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Collar_A_Mesh",
+    "triangles": 1706,
+    "centroid_cm": [
+     0,
+     156,
+     1
+    ]
+   },
+   "name": "spiked collar ring",
+   "type": "collar",
+   "also": [
+    "spike",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1706 triangles, 19.4 x 11.9 x 13.2 cm, off skin median 20.7 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.961, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1632,
+    "centroid_cm": [
+     -2,
+     155,
+     -1
+    ]
+   },
+   "name": "braided locks over the shoulder, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1632 triangles, 28.2 x 12.4 x 20.6 cm, off skin median 31.11 mm",
+    "bones Scapula_L, Chest_M, Scapula_R; max 3 influences",
+    "thickness share 0.883, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1390,
+    "centroid_cm": [
+     1,
+     153,
+     -1
+    ]
+   },
+   "name": "braided lock over the shoulder, layered, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1390 triangles, 33.2 x 10.4 x 18.9 cm, off skin median 23.03 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 3 influences",
+    "thickness share 0.89, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Beads_A_Mesh",
+    "triangles": 3324,
+    "centroid_cm": [
+     -3,
+     153,
+     13
+    ]
+   },
+   "name": "small beads in the locks, six",
+   "type": "bead",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3324 triangles, 32.0 x 32.6 x 13.1 cm, off skin median 84.15 mm",
+    "bones Chest_M, Scapula_L, cloak_00_R; max 4 influences",
+    "thickness share 0.996, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 2322,
+    "centroid_cm": [
+     1,
+     153,
+     13
+    ]
+   },
+   "name": "braided locks at the back of the neck",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2322 triangles, 27.9 x 71.0 x 16.9 cm, off skin median 63.01 mm",
+    "bones Chest_M, cloak_00_M, Scapula_R; max 4 influences",
+    "thickness share 0.727, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1368,
+    "centroid_cm": [
+     1,
+     152,
+     5
+    ]
+   },
+   "name": "braided locks on the shoulder, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1368 triangles, 32.6 x 26.4 x 22.3 cm, off skin median 35.57 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.808, open sheet, mirrored pair, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 944,
+    "centroid_cm": [
+     0,
+     152,
+     5
+    ]
+   },
+   "name": "braided locks on the shoulder, second, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "944 triangles, 38.4 x 20.2 x 20.6 cm, off skin median 35.56 mm",
+    "bones Scapula_R, Scapula_L, cloak_00_L; max 3 influences",
+    "thickness share 0.864, open sheet, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 868,
+    "centroid_cm": [
+     0,
+     148,
+     12
+    ]
+   },
+   "name": "braided lock ends, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "868 triangles, 36.0 x 37.7 x 12.6 cm, off skin median 40.32 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.764, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1380,
+    "centroid_cm": [
+     0,
+     147,
+     10
+    ]
+   },
+   "name": "braided lock twisting down the arm, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1380 triangles, 35.8 x 47.3 x 20.0 cm, off skin median 42.21 mm",
+    "bones Scapula_R, Scapula_L, cloak_00_L; max 4 influences",
+    "thickness share 0.699, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 784,
+    "centroid_cm": [
+     0,
+     144,
+     15
+    ]
+   },
+   "name": "braided lock at the back, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "784 triangles, 28.0 x 39.3 x 12.8 cm, off skin median 69.11 mm",
+    "bones cloak_00_M, Chest_M, cloak_01_M; max 4 influences",
+    "thickness share 0.716, open sheet, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 834,
+    "centroid_cm": [
+     -1,
+     141,
+     13
+    ]
+   },
+   "name": "braided locks at the back, centre",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "834 triangles, 21.4 x 49.2 x 19.3 cm, off skin median 81.82 mm",
+    "bones Chest_M, cloak_01_M, cloak_02_M; max 4 influences",
+    "thickness share 0.847, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1232,
+    "centroid_cm": [
+     0,
+     140,
+     13
+    ]
+   },
+   "name": "braided lock, long, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1232 triangles, 36.5 x 53.2 x 16.4 cm, off skin median 63.47 mm",
+    "bones Scapula_R, Scapula_L, cloak_00_L; max 3 influences",
+    "thickness share 0.695, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1156,
+    "centroid_cm": [
+     0,
+     140,
+     13
+    ]
+   },
+   "name": "braided lock, long, second, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1156 triangles, 35.0 x 43.9 x 11.4 cm, off skin median 47.52 mm",
+    "bones cloak_00_L, cloak_00_R, Scapula_R; max 3 influences",
+    "thickness share 0.613, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 1524,
+    "centroid_cm": [
+     0,
+     139,
+     13
+    ]
+   },
+   "name": "braided lock, long, third, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1524 triangles, 38.3 x 50.8 x 19.1 cm, off skin median 64.36 mm",
+    "bones Scapula_R, Scapula_L, cloak_00_L; max 4 influences",
+    "thickness share 0.678, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 3052,
+    "centroid_cm": [
+     0,
+     139,
+     15
+    ]
+   },
+   "name": "braided lock, plaited, down the back",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3052 triangles, 23.2 x 67.1 x 15.5 cm, off skin median 64.99 mm",
+    "bones cloak_00_M, Chest_M, cloak_01_M; max 4 influences",
+    "thickness share 0.779, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 2892,
+    "centroid_cm": [
+     0,
+     139,
+     12
+    ]
+   },
+   "name": "braided lock, long, fourth, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2892 triangles, 34.6 x 51.5 x 21.7 cm, off skin median 62.34 mm",
+    "bones Scapula_L, Scapula_R, cloak_00_L; max 4 influences",
+    "thickness share 0.827, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Beads_A_Mesh",
+    "triangles": 4736,
+    "centroid_cm": [
+     -1,
+     138,
+     15
+    ]
+   },
+   "name": "small beads along the braids, 16",
+   "type": "bead",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4736 triangles, 37.6 x 56.6 x 10.3 cm, off skin median 69.86 mm",
+    "bones Chest_M, Scapula_R, cloak_01_L; max 4 influences",
+    "thickness share 0.976, closed, 16 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 2676,
+    "centroid_cm": [
+     0,
+     136,
+     13
+    ]
+   },
+   "name": "braided lock, long, fifth, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2676 triangles, 37.8 x 49.5 x 19.8 cm, off skin median 58.53 mm",
+    "bones cloak_00_L, Scapula_R, cloak_00_R; max 3 influences",
+    "thickness share 0.81, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 2392,
+    "centroid_cm": [
+     0,
+     136,
+     13
+    ]
+   },
+   "name": "braided lock, long, sixth, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2392 triangles, 36.4 x 52.3 x 18.1 cm, off skin median 61.39 mm",
+    "bones Scapula_R, cloak_00_L, Scapula_L; max 4 influences",
+    "thickness share 0.809, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Beads_A_Mesh",
+    "triangles": 1488,
+    "centroid_cm": [
+     -2,
+     136,
+     16
+    ]
+   },
+   "name": "rings round the braid ends",
+   "type": "ring",
+   "also": [
+    "bead"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1488 triangles, 27.9 x 31.2 x 3.4 cm, off skin median 90.02 mm",
+    "bones cloak_01_M, cloak_00_L, cloak_00_R; max 4 influences",
+    "thickness share 0.961, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Mizora_Cloak_A#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Mizora_Cloak_Fur_A_Mesh",
+    "triangles": 820,
+    "centroid_cm": [
+     1,
+     100,
+     16
+    ]
+   },
+   "name": "braided lock ends at the hip, pair",
+   "type": "hair",
+   "also": [
+    "lock",
+    "fur",
+    "plait",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "820 triangles, 27.0 x 13.2 x 3.7 cm, off skin median 44.12 mm",
+    "bones cloak_03_R, cloak_03_L, cloak_02_R; max 2 influences",
+    "thickness share 0.866, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

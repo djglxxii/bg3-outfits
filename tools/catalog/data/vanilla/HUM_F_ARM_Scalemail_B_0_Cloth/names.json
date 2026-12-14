@@ -1,0 +1,114 @@
+{
+ "visual": "HUM_F_ARM_Scalemail_B_0_Cloth",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Scalemail_B_0_Cloth#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_B_0_Cloth_Mesh_LOD3",
+    "triangles": 52,
+    "centroid_cm": [
+     7,
+     113,
+     -13
+    ]
+   },
+   "name": "gathered hip skirt panel, distance version 3",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "lod"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "LOD3",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 16.0 x 42.2 x 12.9 cm, off skin median 9.75 mm",
+    "bones Spine1_M, Spine2_M, Hip_R; max 4 influences",
+    "thickness share 0.122, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_B_0_Cloth#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_B_0_Cloth_Mesh_LOD1",
+    "triangles": 215,
+    "centroid_cm": [
+     8,
+     111,
+     -13
+    ]
+   },
+   "name": "gathered hip skirt panel, distance version 1",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "lod"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "LOD1, alpha-cut ragged",
+   "reference_value": 1,
+   "technique": [
+    "215 triangles, 16.0 x 42.7 x 12.9 cm, off skin median 23.8 mm",
+    "bones Spine1_M, Hip_R, Root_M; max 4 influences",
+    "thickness share 0.459, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_B_0_Cloth#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_B_0_Cloth_Mesh_LOD2",
+    "triangles": 106,
+    "centroid_cm": [
+     8,
+     110,
+     -13
+    ]
+   },
+   "name": "gathered hip skirt panel, distance version 2",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "lod"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "LOD2",
+   "reference_value": 1,
+   "technique": [
+    "106 triangles, 16.0 x 42.5 x 12.9 cm, off skin median 22.28 mm",
+    "bones Spine1_M, Hip_R, Spine2_M; max 4 influences",
+    "thickness share 0.308, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

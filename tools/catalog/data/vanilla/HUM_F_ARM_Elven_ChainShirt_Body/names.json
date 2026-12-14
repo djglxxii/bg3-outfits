@@ -1,0 +1,378 @@
+{
+ "visual": "HUM_F_ARM_Elven_ChainShirt_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Body_Mesh",
+    "triangles": 464,
+    "centroid_cm": [
+     0,
+     156,
+     -1
+    ]
+   },
+   "name": "mail collar",
+   "type": "collar",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "464 triangles, 12.8 x 15.3 x 15.5 cm, off skin median 28.5 mm",
+    "bones Chest_M, Neck_M; max 4 influences; cloth-simulated",
+    "thickness share 0.718, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Belt_Mesh",
+    "triangles": 1520,
+    "centroid_cm": [
+     0,
+     153,
+     6
+    ]
+   },
+   "name": "shoulder guard, pair",
+   "type": "pauldron",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1520 triangles, 38.3 x 15.3 x 14.4 cm, off skin median 22.06 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.518, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Belt_Mesh",
+    "triangles": 5216,
+    "centroid_cm": [
+     0,
+     149,
+     6
+    ]
+   },
+   "name": "upper arm guard, pair",
+   "type": "rerebrace",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5216 triangles, 73.9 x 22.4 x 16.3 cm, off skin median 24.3 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.549, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Belt_Mesh",
+    "triangles": 862,
+    "centroid_cm": [
+     0,
+     147,
+     -8
+    ]
+   },
+   "name": "chest piece",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "862 triangles, 20.9 x 11.3 x 9.3 cm, off skin median 8.39 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.977, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Body_Mesh",
+    "triangles": 2386,
+    "centroid_cm": [
+     0,
+     135,
+     3
+    ]
+   },
+   "name": "long mail sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2386 triangles, 118.6 x 34.3 x 14.5 cm, off skin median 6.32 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.261, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Body_Mesh",
+    "triangles": 1683,
+    "centroid_cm": [
+     0,
+     129,
+     -8
+    ]
+   },
+   "name": "mail body",
+   "type": "shirt",
+   "also": [
+    "chainmail",
+    "hauberk"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1683 triangles, 35.1 x 107.4 x 21.1 cm, off skin median 8.85 mm",
+    "bones Chest_M, Spine2_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.322, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Body_Mesh",
+    "triangles": 526,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "forearm cuff, pair",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "526 triangles, 118.5 x 13.8 x 11.3 cm, off skin median 3.08 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences; cloth-simulated",
+    "thickness share 0.865, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Belt_Mesh",
+    "triangles": 856,
+    "centroid_cm": [
+     0,
+     117,
+     -1
+    ]
+   },
+   "name": "belt",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "856 triangles, 31.8 x 17.7 x 19.6 cm, off skin median 14.45 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.919, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_BeltDecor_Mesh",
+    "triangles": 324,
+    "centroid_cm": [
+     0,
+     116,
+     -3
+    ]
+   },
+   "name": "belt ornament, pair",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "324 triangles, 31.9 x 20.7 x 23.2 cm, off skin median 24.92 mm",
+    "bones Spine1_M, Root_M, Spine2_M; max 4 influences",
+    "thickness share 0.462, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Body_Mesh",
+    "triangles": 2334,
+    "centroid_cm": [
+     0,
+     112,
+     9
+    ]
+   },
+   "name": "mail skirt",
+   "type": "skirt",
+   "also": [
+    "chainmail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2334 triangles, 38.0 x 108.1 x 25.0 cm, off skin median 15.74 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.588, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Elven_ChainShirt_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Elven_ChainShirt_Body_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     96,
+     -12
+    ]
+   },
+   "name": "front skirt panel",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 31.2 x 66.6 x 13.3 cm, off skin median 32.28 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.697, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

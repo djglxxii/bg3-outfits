@@ -1,0 +1,105 @@
+{
+ "visual": "HUM_F_ARM_Cult_Absolute_Pants_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Pants_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Pants_B_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     111,
+     -2
+    ]
+   },
+   "name": "waistband",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 31.0 x 2.9 x 20.6 cm, off skin median 6.39 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.779, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Pants_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Pants_B_Mesh",
+    "triangles": 780,
+    "centroid_cm": [
+     0,
+     99,
+     0
+    ]
+   },
+   "name": "seat panel",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "780 triangles, 36.8 x 33.5 x 25.5 cm, off skin median 6.96 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.082, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Pants_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Pants_B_Mesh",
+    "triangles": 3980,
+    "centroid_cm": [
+     0,
+     59,
+     3
+    ]
+   },
+   "name": "trouser leg, pair",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3980 triangles, 39.0 x 107.0 x 25.0 cm, off skin median 9.85 mm",
+    "bones Knee_R, Knee_L, Root_M; max 4 influences",
+    "thickness share 0.129, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

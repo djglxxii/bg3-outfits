@@ -1,0 +1,870 @@
+{
+ "visual": "HUM_F_Spartan_Headwear_Plume",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#01",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 96,
+    "centroid_cm": [
+     -2,
+     192,
+     2
+    ]
+   },
+   "name": "horsehair plume cards",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 2.0 x 16.2 x 36.0 cm, off skin median 351.12 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.825, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#02",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 96,
+    "centroid_cm": [
+     -2,
+     192,
+     2
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 2.0 x 16.2 x 36.0 cm, off skin median 351.12 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#03",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     192,
+     2
+    ]
+   },
+   "name": "horsehair plume cards",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 3.4 x 16.3 x 37.2 cm, off skin median 350.24 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.778, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#04",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 96,
+    "centroid_cm": [
+     1,
+     192,
+     2
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 1.1 x 15.6 x 36.1 cm, off skin median 350.53 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.683, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#05",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 96,
+    "centroid_cm": [
+     1,
+     192,
+     2
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 1.1 x 15.6 x 36.1 cm, off skin median 350.53 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.889, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#06",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     191,
+     3
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 3.4 x 22.5 x 40.7 cm, off skin median 348.26 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.798, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#07",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     191,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 6.1 x 7.2 x 11.5 cm, off skin median 381.38 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.611, open sheet, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#08",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     191,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 6.1 x 7.2 x 11.5 cm, off skin median 381.38 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.63, open sheet, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#09",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     191,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 5.7 x 5.8 x 10.8 cm, off skin median 378.04 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.704, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#10",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     191,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 5.7 x 5.8 x 10.8 cm, off skin median 378.04 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.611, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#11",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     191,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 5.6 x 4.6 x 10.4 cm, off skin median 380.92 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.593, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#12",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 64,
+    "centroid_cm": [
+     0,
+     191,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "64 triangles, 5.6 x 4.6 x 10.4 cm, off skin median 380.92 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.444, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#13",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 32,
+    "centroid_cm": [
+     0,
+     190,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "32 triangles, 2.4 x 3.6 x 9.5 cm, off skin median 373.9 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.852, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#14",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 32,
+    "centroid_cm": [
+     0,
+     190,
+     -13
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "32 triangles, 2.4 x 3.6 x 9.5 cm, off skin median 373.9 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.519, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#15",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 480,
+    "centroid_cm": [
+     1,
+     181,
+     11
+    ]
+   },
+   "name": "horsehair plume cards",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 3.4 x 40.1 x 42.2 cm, off skin median 269.18 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.697, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#16",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 480,
+    "centroid_cm": [
+     1,
+     181,
+     11
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 3.4 x 40.1 x 42.2 cm, off skin median 269.18 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.35, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#17",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     177,
+     14
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 2.7 x 41.2 x 43.2 cm, off skin median 211.4 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.807, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#18",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 1392,
+    "centroid_cm": [
+     0,
+     175,
+     16
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1392 triangles, 4.4 x 41.2 x 43.2 cm, off skin median 206.82 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.775, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#19",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 576,
+    "centroid_cm": [
+     -1,
+     174,
+     17
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "576 triangles, 3.1 x 33.4 x 12.7 cm, off skin median 198.58 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.613, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#20",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     174,
+     17
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 1.9 x 32.6 x 13.3 cm, off skin median 198.63 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.868, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#21",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 24,
+    "centroid_cm": [
+     0,
+     161,
+     20
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "24 triangles, 1.6 x 4.0 x 4.9 cm, off skin median 136.44 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.81, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#22",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     161,
+     20
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 1.9 x 5.1 x 5.7 cm, off skin median 135.92 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.81, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#23",
+   "match": {
+    "mesh": "Headwear.Plume.backface",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     161,
+     20
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 2.4 x 6.2 x 6.8 cm, off skin median 133.57 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.631, open sheet, 8 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spartan_Headwear_Plume#24",
+   "match": {
+    "mesh": "Headwear.Plume",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     161,
+     20
+    ]
+   },
+   "name": "horsehair plume cards, back face",
+   "type": "plume",
+   "also": [
+    "crest",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 2.4 x 6.2 x 6.8 cm, off skin median 133.46 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.786, open sheet, 6 repeats"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "visual": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 714,
+    "centroid_cm": [
+     0,
+     154,
+     -2
+    ]
+   },
+   "name": "high pointed stand collar",
+   "type": "collar",
+   "also": [
+    "stand collar",
+    "high collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the neck",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "714 triangles, 18.9 x 15.1 x 16.7 cm, off skin median 19.5 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.58, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 716,
+    "centroid_cm": [
+     0,
+     154,
+     -2
+    ]
+   },
+   "name": "ribbed neck band",
+   "type": "band",
+   "also": [
+    "collar",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "716 triangles, 12.9 x 10.8 x 15.0 cm, off skin median 15.21 mm",
+    "bones Chest_M, Neck_M; max 3 influences; cloth-simulated",
+    "thickness share 0.774, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 324,
+    "centroid_cm": [
+     0,
+     150,
+     -7
+    ]
+   },
+   "name": "folded leather tab, pair",
+   "type": "tab",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "324 triangles, 6.6 x 2.0 x 1.3 cm, off skin median 16.8 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.976, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     0,
+     149,
+     -8
+    ]
+   },
+   "name": "double leather tab at the throat",
+   "type": "tab",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "332 triangles, 1.7 x 2.5 x 1.6 cm, off skin median 19.75 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.988, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 870,
+    "centroid_cm": [
+     0,
+     145,
+     4
+    ]
+   },
+   "name": "tooled leather shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "870 triangles, 60.9 x 11.9 x 15.1 cm, off skin median 17.83 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.456, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 1088,
+    "centroid_cm": [
+     1,
+     142,
+     4
+    ]
+   },
+   "name": "puffed shoulder cap with ragged hem, pair",
+   "type": "sleeve",
+   "also": [
+    "shoulder cap",
+    "puff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1088 triangles, 53.6 x 18.2 x 17.0 cm, off skin median 11.95 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.191, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 2090,
+    "centroid_cm": [
+     0,
+     139,
+     -3
+    ]
+   },
+   "name": "sculpted swirl-tooled leather bodice",
+   "type": "bodice",
+   "also": [
+    "cuirass",
+    "breastplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirl tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2090 triangles, 30.7 x 33.9 x 27.8 cm, off skin median 11.93 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.265, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 3740,
+    "centroid_cm": [
+     0,
+     127,
+     1
+    ]
+   },
+   "name": "long fitted sleeve with gloved hand, pair",
+   "type": "sleeve",
+   "also": [
+    "glove",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to arm and fingers",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3740 triangles, 133.0 x 33.2 x 17.7 cm, off skin median 3.99 mm",
+    "bones Elbow_R, Elbow_L, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.009, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 642,
+    "centroid_cm": [
+     0,
+     122,
+     -4
+    ]
+   },
+   "name": "tooled corset waist",
+   "type": "corset",
+   "also": [
+    "waist band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "642 triangles, 30.5 x 24.2 x 23.3 cm, off skin median 9.39 mm",
+    "bones Spine2_M, Spine1_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.063, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 704,
+    "centroid_cm": [
+     0,
+     110,
+     1
+    ]
+   },
+   "name": "tooled hip plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "704 triangles, 33.1 x 15.7 x 26.8 cm, off skin median 20.39 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.404, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 326,
+    "centroid_cm": [
+     0,
+     106,
+     -13
+    ]
+   },
+   "name": "V-shaped crest at the crotch",
+   "type": "crest",
+   "also": [
+    "plate",
+    "codpiece"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "leaf relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "326 triangles, 17.0 x 14.2 x 3.0 cm, off skin median 30.09 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.473, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 1132,
+    "centroid_cm": [
+     0,
+     97,
+     -1
+    ]
+   },
+   "name": "tooled thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1132 triangles, 44.1 x 34.6 x 27.1 cm, off skin median 26.6 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.056, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 2470,
+    "centroid_cm": [
+     0,
+     87,
+     1
+    ]
+   },
+   "name": "long front tabard with split tails",
+   "type": "tabard",
+   "also": [
+    "loincloth",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2470 triangles, 32.9 x 62.9 x 27.2 cm, off skin median 38.51 mm",
+    "bones Root_M, Hip_R_Twist_02, Hip_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.427, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Githyanki_HalfPlate_Leather_B_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Githyanki_HalfPlate_B_Body_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     84,
+     0
+    ]
+   },
+   "name": "tooled thigh plate, side, pair",
+   "type": "cuisse",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 41.4 x 27.0 x 19.9 cm, off skin median 17.1 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.099, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

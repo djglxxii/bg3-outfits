@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_CLT_Footwear_Leather_B_Twitch",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Footwear_Leather_B_Twitch#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Footwear_Low_C_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     5,
+     -1
+    ]
+   },
+   "name": "strap across the vamp",
+   "type": "strap",
+   "also": [
+    "loafer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 29.3 x 3.9 x 4.3 cm, off skin median 8.11 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 0.878, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Footwear_Leather_B_Twitch#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Footwear_Low_C_Mesh",
+    "triangles": 2296,
+    "centroid_cm": [
+     0,
+     3,
+     -1
+    ]
+   },
+   "name": "shoe (loafer), pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2296 triangles, 30.8 x 8.7 x 27.5 cm, off skin median 7.17 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 2 influences",
+    "thickness share 0.062, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

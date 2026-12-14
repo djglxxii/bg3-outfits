@@ -1,0 +1,42 @@
+{
+ "visual": "HUM_F_ARM_Magic_Monk_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Magic_Monk_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Pants_Mesh",
+    "triangles": 2486,
+    "centroid_cm": [
+     0,
+     80,
+     -1
+    ]
+   },
+   "name": "loose monk trousers",
+   "type": "trousers",
+   "also": [
+    "pants",
+    "hakama"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2486 triangles, 39.4 x 74.0 x 25.8 cm, off skin median 12.9 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.005, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

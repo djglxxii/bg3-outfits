@@ -1,0 +1,87 @@
+{
+  "visual": "HUM_F_FRQ_Frost_Queen_Headwear",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Headwear#01",
+      "match": {
+        "mesh": "Headwear.B",
+        "triangles": 964,
+        "centroid_cm": [
+          0,
+          175,
+          -7
+        ]
+      },
+      "name": "spiked ice crown floating above the head, tall central and side spires",
+      "type": "circlet",
+      "also": [
+        "crystal",
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "circlet",
+          "note": "crown ring of shards"
+        },
+        {
+          "type": "crystal",
+          "note": "faceted spires up to 24 cm tall"
+        }
+      ],
+      "construction": {
+        "held_by": "rigid on Head_M, 1 influence (measured); measured off skin 147-265 mm against the body without the head shell, so this is not reliable",
+        "edges": "faceted shell, thickness share 0.59 (measured)",
+        "ends": null,
+        "closure": null,
+        "modelled": "spires and facets",
+        "in_normal_map": "frost grain",
+        "in_colour_only": "dark dye"
+      },
+      "notes": "Underwear slot item (facts).",
+      "reference_value": 2,
+      "technique": [
+        "964 triangles, 21 x 24 x 14 cm, z 1.67-1.91 m"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_FRQ_Frost_Queen_Headwear#02",
+      "match": {
+        "mesh": "Headwear.B",
+        "triangles": 186,
+        "centroid_cm": [
+          0,
+          169,
+          -9
+        ]
+      },
+      "name": "curved side prongs of the crown sweeping down past the temples, pair",
+      "type": "circlet",
+      "also": [
+        "spike"
+      ],
+      "features": [
+        {
+          "type": "spike",
+          "note": "hooked prongs"
+        }
+      ],
+      "construction": {
+        "held_by": "Head_M (measured), hangs from #01",
+        "edges": "open sheet, thickness 0.03",
+        "ends": "point",
+        "closure": null,
+        "modelled": "prongs",
+        "in_normal_map": "crease relief",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "186 triangles for the pair"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

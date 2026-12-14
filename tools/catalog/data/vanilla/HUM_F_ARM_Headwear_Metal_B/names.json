@@ -1,0 +1,138 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Metal_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_B_Mesh",
+    "triangles": 446,
+    "centroid_cm": [
+     0,
+     185,
+     0
+    ]
+   },
+   "name": "crest",
+   "type": "crest",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "446 triangles, 8.3 x 2.4 x 9.7 cm, off skin median 281.66 mm",
+    "bones ; max None influences",
+    "thickness share 0.929, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_B_Mesh",
+    "triangles": 4804,
+    "centroid_cm": [
+     0,
+     175,
+     0
+    ]
+   },
+   "name": "helm shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4804 triangles, 25.3 x 24.4 x 28.2 cm, off skin median 218.58 mm",
+    "bones ; max None influences",
+    "thickness share 0.624, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_B_Mesh",
+    "triangles": 6938,
+    "centroid_cm": [
+     0,
+     174,
+     -8
+    ]
+   },
+   "name": "helm front shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "6938 triangles, 21.5 x 12.2 x 17.5 cm, off skin median 211.5 mm",
+    "bones ; max None influences",
+    "thickness share 0.85, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Metal_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Metal_B_Mesh",
+    "triangles": 1772,
+    "centroid_cm": [
+     0,
+     165,
+     -4
+    ]
+   },
+   "name": "cheek guard, pair",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1772 triangles, 21.6 x 16.7 x 13.3 cm, off skin median 107.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.847, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "visual": "HUM_F_CLT_Pants_Courtesan_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Pants_Courtesan_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Pants_Courtesan_A_Mesh",
+        "triangles": 1485,
+        "centroid_cm": [
+          0,
+          85,
+          1
+        ]
+      },
+      "name": "gathered knee-length bloomers with ruffled leg ends and a strapped thigh",
+      "type": "trousers",
+      "also": [
+        "ruffle",
+        "strap",
+        "shorts"
+      ],
+      "features": [
+        {
+          "type": "ruffle",
+          "note": "knee ends: elastic-look gathered band, then a short flared frill, all modelled"
+        },
+        {
+          "type": "strap",
+          "note": "three dark straps spiralling round her left thigh, raised in the mesh"
+        },
+        {
+          "type": "ruching",
+          "note": "fine gathers under a plain waist rim"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M and Hip bones (measured)",
+        "edges": "single shell, thickness share 0.01; 91 boundary edges",
+        "ends": "knee ends gathered into a band, then a short flared frill",
+        "closure": "none; elastic look at waist and knee",
+        "modelled": "gathers at the knee band, the frill flare, thigh straps in relief",
+        "in_normal_map": "fine gathers and creases",
+        "in_colour_only": "dark strap colour"
+      },
+      "notes": "Dannis. Good leg-end recipe: gathered band then flare. The thigh straps are part of the trouser shell, not separate pieces.",
+      "reference_value": 3,
+      "technique": [
+        "1,485 triangles, 65 cm tall",
+        "off the skin 12 mm median, 31 mm p90 at the frill",
+        "not simulated"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

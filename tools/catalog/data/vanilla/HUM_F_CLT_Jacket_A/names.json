@@ -1,0 +1,713 @@
+{
+ "visual": "HUM_F_CLT_Jacket_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Jacket_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 547,
+    "centroid_cm": [
+     12,
+     140,
+     -1
+    ]
+   },
+   "name": "collar and lapel, her right",
+   "type": "collar",
+   "also": [
+    "lapel"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "flat collar turned over"
+    },
+    {
+     "type": "lapel",
+     "note": "short lapel"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.812 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "collar with thickness",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "547 triangles, 16 x 36 x 27 cm",
+    "bones Chest_M, Scapula_R, Spine2_M, max 4 influences; off skin median 17.46 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 1008,
+    "centroid_cm": [
+     0,
+     127,
+     -8
+    ]
+   },
+   "name": "front facing and lapel edge, both sides",
+   "type": "lapel",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "lapel",
+     "note": "front edge facing"
+    },
+    {
+     "type": "lining",
+     "note": "inner facing of the fronts"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Scapula/Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.637 (measured)",
+    "ends": null,
+    "closure": "open front, no fastening",
+    "modelled": "facing",
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,008 triangles, 27 x 79 x 29 cm",
+    "bones Chest_M, Scapula_R, Hip_R_Twist_01, max 4 influences; off skin median 26.23 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 132,
+    "centroid_cm": [
+     10,
+     123,
+     -16
+    ]
+   },
+   "name": "small strap loop at the chest, her right",
+   "type": "belt loop",
+   "also": [],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "closed loop"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2 (measured)",
+    "edges": "closed shell, thickness share 0.864 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "132 triangles, 3 x 3 x 0 cm",
+    "bones Spine2_M, max 3 influences; off skin median 60.28 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 826,
+    "centroid_cm": [
+     10,
+     121,
+     8
+    ]
+   },
+   "name": "back panel, her right, shoulder to knee",
+   "type": "jacket",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "sleeveless long back panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Scapula/Chest/Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.794 (measured)",
+    "ends": "hem: thick edge",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "826 triangles, 21 x 85 x 18 cm",
+    "bones Scapula_R, Chest_M, Hip_R_Twist_01, max 4 influences; off skin median 19.86 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     120,
+     10
+    ]
+   },
+   "name": "half belt across the back with two buttons",
+   "type": "strap",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "back half belt"
+    },
+    {
+     "type": "button",
+     "note": "two buttons at its ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.813 (measured)",
+    "ends": "buttoned ends",
+    "closure": "buttons fix it",
+    "modelled": "strap, buttons",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Classic back half belt; real construction.",
+   "reference_value": 3,
+   "technique": [
+    "392 triangles, 22 x 3 x 3 cm",
+    "bones Spine1_M, max 4 influences; off skin median 57.78 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 142,
+    "centroid_cm": [
+     9,
+     118,
+     -16
+    ]
+   },
+   "name": "strap loop at the waist, her right",
+   "type": "belt loop",
+   "also": [],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "closed loop"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.817 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "142 triangles, 4 x 3 x 1 cm",
+    "bones Spine1_M, max 4 influences; off skin median 61.74 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 3138,
+    "centroid_cm": [
+     -11,
+     118,
+     0
+    ]
+   },
+   "name": "left side of the jacket, front and back, shoulder to knee",
+   "type": "jacket",
+   "also": [
+    "panel",
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "sleeveless long vest jacket"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Hip twist/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.85 (measured)",
+    "ends": "hem: thick edge",
+    "closure": "open front",
+    "modelled": "panel with thickness (0.85)",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "3,138 triangles; three pieces grouped.",
+   "reference_value": 2,
+   "technique": [
+    "3,138 triangles, 21 x 86 x 34 cm",
+    "bones Chest_M, Hip_L_Twist_01, Scapula_L, max 4 influences; off skin median 24.32 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 917,
+    "centroid_cm": [
+     13,
+     114,
+     -9
+    ]
+   },
+   "name": "front panel, her right, shoulder to knee",
+   "type": "jacket",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "front right"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twist/Chest (measured)",
+    "edges": "open sheet, thickness share 0.935 (measured)",
+    "ends": "hem thick",
+    "closure": "open front",
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "917 triangles, 15 x 79 x 20 cm",
+    "bones Hip_R_Twist_01, Chest_M, Root_M, max 4 influences; off skin median 30.83 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     9,
+     113,
+     -16
+    ]
+   },
+   "name": "strap loop at the waist, her right, lower",
+   "type": "belt loop",
+   "also": [],
+   "features": [
+    {
+     "type": "belt loop",
+     "note": "closed loop"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.919 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "loop",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 4 x 3 x 2 cm",
+    "bones Spine1_M, max 3 influences; off skin median 60.02 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh",
+    "triangles": 746,
+    "centroid_cm": [
+     11,
+     97,
+     1
+    ]
+   },
+   "name": "skirt panel below the waist, her right",
+   "type": "jacket",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "lower side panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip twist/Root (measured)",
+    "edges": "open sheet, thickness share 0.959 (measured)",
+    "ends": "hem thick",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Mesh carries ClothPhysics settings but no cloth flag, so it is skinned only.",
+   "reference_value": 1,
+   "technique": [
+    "746 triangles, 21 x 51 x 29 cm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M, max 4 influences; off skin median 23.12 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": [
+  {
+   "id": "HUM_F_CLT_Jacket_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 308,
+    "centroid_cm": [
+     11,
+     140,
+     -1
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 447,
+    "centroid_cm": [
+     0,
+     128,
+     -8
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 20,
+    "centroid_cm": [
+     10,
+     123,
+     -16
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 100,
+    "centroid_cm": [
+     0,
+     120,
+     10
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 471,
+    "centroid_cm": [
+     10,
+     118,
+     9
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 22,
+    "centroid_cm": [
+     9,
+     118,
+     -16
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 469,
+    "centroid_cm": [
+     -13,
+     117,
+     -8
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 1297,
+    "centroid_cm": [
+     -11,
+     116,
+     4
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 403,
+    "centroid_cm": [
+     13,
+     115,
+     -9
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 20,
+    "centroid_cm": [
+     9,
+     113,
+     -16
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  },
+  {
+   "id": "HUM_F_CLT_Jacket_A#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Jacket_A_Mesh_LOD1",
+    "triangles": 452,
+    "centroid_cm": [
+     11,
+     97,
+     3
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null,
+   "retired": "2026-12-11"
+  }
+ ]
+}

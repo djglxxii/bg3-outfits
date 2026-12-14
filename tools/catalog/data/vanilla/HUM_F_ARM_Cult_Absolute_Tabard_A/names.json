@@ -1,0 +1,79 @@
+{
+ "visual": "HUM_F_ARM_Cult_Absolute_Tabard_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Tabard_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Tabard_A_Mesh",
+    "triangles": 388,
+    "centroid_cm": [
+     0,
+     121,
+     -16
+    ]
+   },
+   "name": "tabard front: V-neck yoke with emblem splitting into two long tails",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "tails",
+    "emblem"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "emblem and woven pattern",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "388 triangles, 40.3 x 83.5 x 7.5 cm, off skin median 54.56 mm",
+    "bones Chest_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cult_Absolute_Tabard_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cult_Absolute_Tabard_A_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     0,
+     102,
+     16
+    ]
+   },
+   "name": "tabard back: shoulder panel with a pointed hem and two long side tails",
+   "type": "tabard",
+   "also": [
+    "panel",
+    "tails"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the back and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "woven pattern",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "364 triangles, 52.7 x 100.6 x 5.9 cm, off skin median 96.48 mm",
+    "bones Chest_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

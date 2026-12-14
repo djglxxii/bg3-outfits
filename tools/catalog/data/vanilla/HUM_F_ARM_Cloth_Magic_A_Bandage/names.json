@@ -1,0 +1,762 @@
+{
+ "visual": "HUM_F_ARM_Cloth_Magic_A_Bandage",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 231,
+    "centroid_cm": [
+     0,
+     158,
+     2
+    ]
+   },
+   "name": "rolled neck edge of the high collar",
+   "type": "collar",
+   "also": [
+    "neck ring",
+    "edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "closed strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "231 triangles, 11.0 x 5.0 x 11.2 cm, off skin median 28.92 mm",
+    "bones Neck_M; max 2 influences",
+    "thickness share 0.639, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 1128,
+    "centroid_cm": [
+     0,
+     140,
+     6
+    ]
+   },
+   "name": "cropped high-neck top, back half, bandage-wrapped",
+   "type": "top",
+   "also": [
+    "wrap",
+    "bandage",
+    "high neck"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet (0.26)",
+    "ends": "frayed hem",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "bandage turns, frayed edge",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1128 triangles, 41.2 x 35.8 x 14.3 cm, off skin median 5.89 mm",
+    "bones Chest_M, Spine2_M, Neck_M; max 4 influences",
+    "thickness share 0.255, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 1196,
+    "centroid_cm": [
+     0,
+     137,
+     -8
+    ]
+   },
+   "name": "cropped high-neck top, front half, with a carved breastbone medallion",
+   "type": "top",
+   "also": [
+    "wrap",
+    "bandage",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet (0.25)",
+    "ends": null,
+    "closure": null,
+    "modelled": "medallion as a low boss",
+    "in_normal_map": "bandage turns, carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1196 triangles, 40.6 x 36.9 x 19.3 cm, off skin median 11.23 mm",
+    "bones Chest_M, Spine2_M, Neck_M; max 4 influences",
+    "thickness share 0.254, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 581,
+    "centroid_cm": [
+     30,
+     137,
+     4
+    ]
+   },
+   "name": "bandage arm wrap round the upper arm, her right",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "armband"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet (0.39)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "581 triangles, 25.7 x 18.7 x 15.0 cm, off skin median 8.85 mm",
+    "bones Shoulder_R, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.387, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 649,
+    "centroid_cm": [
+     -30,
+     136,
+     4
+    ]
+   },
+   "name": "bandage arm wrap round the upper arm, her left",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "armband"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet (0.41)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "649 triangles, 27.8 x 18.7 x 14.2 cm, off skin median 9.34 mm",
+    "bones Shoulder_L, Shoulder_L_Twist_01, Elbow_L; max 4 influences",
+    "thickness share 0.413, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 127,
+    "centroid_cm": [
+     34,
+     134,
+     5
+    ]
+   },
+   "name": "padded wrap end at the elbow, her right",
+   "type": "wrap",
+   "also": [
+    "pad",
+    "bandage"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the elbow",
+    "edges": "closed (0.74)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "127 triangles, 12.6 x 7.4 x 9.8 cm, off skin median 4.82 mm",
+    "bones Shoulder_R, Shoulder_R_Twist_02, Elbow_R; max 3 influences",
+    "thickness share 0.742, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     32,
+     134,
+     1
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, right arm",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.3 x 2.8 x 1.5 cm, off skin median 4.52 mm",
+    "bones Shoulder_R; max 3 influences",
+    "thickness share 0.978, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     -32,
+     134,
+     1
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, left arm",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 2.3 x 2.9 x 1.0 cm, off skin median 2.64 mm",
+    "bones Shoulder_L; max 3 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 149,
+    "centroid_cm": [
+     -35,
+     134,
+     5
+    ]
+   },
+   "name": "padded wrap end at the elbow, her left",
+   "type": "wrap",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the elbow",
+    "edges": "closed (0.77)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "149 triangles, 13.7 x 7.8 x 10.0 cm, off skin median 5.96 mm",
+    "bones Shoulder_L, Elbow_L, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.767, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     31,
+     133,
+     1
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, right arm, lower",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 1.8 x 2.9 x 2.3 cm, off skin median 4.76 mm",
+    "bones Shoulder_R, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.933, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     -31,
+     131,
+     3
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, left arm, lower",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 1.0 x 1.3 x 2.6 cm, off skin median 7.17 mm",
+    "bones Shoulder_L; max 3 influences",
+    "thickness share 0.971, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 649,
+    "centroid_cm": [
+     0,
+     126,
+     -4
+    ]
+   },
+   "name": "waist ring of bandage under the top",
+   "type": "wrap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet (0.56)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "649 triangles, 22.6 x 9.5 x 19.7 cm, off skin median 6.24 mm",
+    "bones Spine2_M, Chest_M; max 3 influences",
+    "thickness share 0.557, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     10,
+     125,
+     1
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, back, her right",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 3.1 x 2.3 x 5.9 cm, off skin median 4.18 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.954, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     11,
+     125,
+     -2
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, chest, her right",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 2.1 x 2.6 x 6.3 cm, off skin median 5.6 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.969, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -3,
+     125,
+     5
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, back, her left",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 4.3 x 1.7 x 1.1 cm, off skin median 10.68 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.933, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     11,
+     125,
+     -4
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, chest, her right, lower",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 0.6 x 2.2 x 7.0 cm, off skin median 5.36 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.969, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -5,
+     125,
+     5
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, back, her left, lower",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 4.6 x 1.2 x 1.7 cm, off skin median 5.86 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     11,
+     125,
+     -7
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, chest, her right, crossing",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 2.2 x 2.9 x 6.1 cm, off skin median 9.94 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.954, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 70,
+    "centroid_cm": [
+     -11,
+     124,
+     -5
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, chest, her left",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "70 triangles, 0.8 x 1.4 x 6.0 cm, off skin median 7.39 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.95, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     3,
+     124,
+     -13
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, chest, her right, short",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 4.5 x 1.9 x 0.9 cm, off skin median 10.29 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.98, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Cloth_Magic_A_Bandage#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Bandage_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     3,
+     124,
+     -13
+    ]
+   },
+   "name": "thin bandage wrap strip round the body, chest, her right, diagonal",
+   "type": "wrap",
+   "also": [
+    "bandage",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "closed thin strip",
+    "ends": "ends tucked into the next turn",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 5.4 x 3.0 x 1.3 cm, off skin median 8.66 mm",
+    "bones Spine2_M; max 3 influences",
+    "thickness share 0.9, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "visual": "HUM_F_Check_Reim_Cloak_p2",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Check_Reim_Cloak_p2#01",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Cloak_3",
+    "triangles": 916,
+    "centroid_cm": [
+     -2,
+     141,
+     14
+    ]
+   },
+   "name": "draped cowl across the upper back: swag of cloth between the shoulders",
+   "type": "cowl",
+   "also": [
+    "cape",
+    "mantle"
+   ],
+   "features": [
+    {
+     "type": "cowl",
+     "note": "U-shaped swag between the shoulders"
+    }
+   ],
+   "construction": {
+    "held_by": "cloth simulated; part of the same mesh as the panels (measured)",
+    "edges": "single sheet, thickness share 0.13 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": "flat NM",
+    "in_colour_only": "soft edge"
+   },
+   "notes": "Joins the outer panels at the shoulders.",
+   "reference_value": 2,
+   "technique": [
+    "916 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Cloak_p2#02",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Cloak_3",
+    "triangles": 2872,
+    "centroid_cm": [
+     0,
+     97,
+     24
+    ]
+   },
+   "name": "long outer hanging panel, pair: cloth from shoulder to shin with a painted ornate border",
+   "type": "cape",
+   "also": [
+    "panel",
+    "mantle"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "long hanging panel with an ornate border painted in the BM"
+    }
+   ],
+   "construction": {
+    "held_by": "cloth simulated through a 3,788-triangle proxy (measured)",
+    "edges": "single sheet, thickness share 0.009 (measured)",
+    "ends": "free hem",
+    "closure": null,
+    "modelled": "the sheet",
+    "in_normal_map": "near flat",
+    "in_colour_only": "border painted in colour"
+   },
+   "notes": "Cloak_hair uses the Dither shader for soft alpha edges; the panels and cowl are one mesh.",
+   "reference_value": 3,
+   "technique": [
+    "2,872 triangles the pair (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

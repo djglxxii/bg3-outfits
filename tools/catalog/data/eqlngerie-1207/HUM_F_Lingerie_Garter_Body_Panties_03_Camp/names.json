@@ -1,0 +1,202 @@
+{
+ "visual": "HUM_F_Lingerie_Garter_Body_Panties_03_Camp",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Lingerie_Garter_Body_Panties_03_Camp#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 11786,
+    "centroid_cm": [
+     0,
+     132,
+     -7
+    ]
+   },
+   "name": "human underwear balconette bra with front hook lacing and thin straps",
+   "type": "bra",
+   "also": [
+    "lacing"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Humans_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Human#02.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "11,786 triangles, skinned, bones Chest_M, Spine2_M, Scapula_R, Scapula_L, off skin median 8 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Lingerie_Garter_Body_Panties_03_Camp#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 686,
+    "centroid_cm": [
+     1,
+     131,
+     7
+    ]
+   },
+   "name": "human underwear back lacing segment",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Humans_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Human#03.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "686 triangles, skinned, bones Chest_M, off skin median 8 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Lingerie_Garter_Body_Panties_03_Camp#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     130,
+     -14
+    ]
+   },
+   "name": "human underwear lacing end with ring",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Humans_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Human#08.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "674 triangles, skinned, bones Spine2_M, Chest_M, off skin median 9 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Lingerie_Garter_Body_Panties_03_Camp#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 430,
+    "centroid_cm": [
+     0,
+     128,
+     6
+    ]
+   },
+   "name": "human underwear back lacing segment",
+   "type": "lacing",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Humans_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Human#06.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "430 triangles, skinned, bones Chest_M, off skin median 11 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Lingerie_Garter_Body_Panties_03_Camp#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 686,
+    "centroid_cm": [
+     -1,
+     127,
+     5
+    ]
+   },
+   "name": "human underwear back lacing segment",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Humans_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Human#04.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "686 triangles, skinned, bones Spine2_M, off skin median 6 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Lingerie_Garter_Body_Panties_03_Camp#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh",
+    "triangles": 7178,
+    "centroid_cm": [
+     0,
+     113,
+     -10
+    ]
+   },
+   "name": "human underwear high-waisted briefs with front lacing",
+   "type": "briefs",
+   "also": [
+    "lacing"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's HUM_F_CLT_Humans_Underwear_A_Mesh refitted for the larger-bust body: structure only; the vanilla original is the better reference. Same object as HUM_F_Queen_Lingerie_Underwear_Human#07.",
+   "reference_value": 1,
+   "named_from": "copied entry",
+   "technique": [
+    "7,178 triangles, skinned, bones Spine1_M, Root_M, Spine2_M, Hip_L_Twist_01, off skin median 4 mm"
+   ]
+  }
+ ]
+}

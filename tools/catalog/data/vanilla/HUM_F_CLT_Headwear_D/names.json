@@ -1,0 +1,204 @@
+{
+ "visual": "HUM_F_CLT_Headwear_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_D#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_D_Mesh",
+    "triangles": 1124,
+    "centroid_cm": [
+     -1,
+     181,
+     0
+    ]
+   },
+   "name": "hat shell",
+   "type": "hat",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1124 triangles, 17.0 x 9.9 x 22.6 cm, off skin median 247.12 mm",
+    "bones ; max None influences",
+    "thickness share 0.114, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_D#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_D_Mesh",
+    "triangles": 183,
+    "centroid_cm": [
+     6,
+     179,
+     -2
+    ]
+   },
+   "name": "small side flap",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "183 triangles, 8.5 x 9.4 x 22.2 cm, off skin median 233.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.55, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_D#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_D_Mesh",
+    "triangles": 174,
+    "centroid_cm": [
+     -6,
+     178,
+     -2
+    ]
+   },
+   "name": "small side flap, second",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "174 triangles, 9.0 x 9.6 x 22.4 cm, off skin median 232.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.718, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_D#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_D_Mesh",
+    "triangles": 703,
+    "centroid_cm": [
+     6,
+     178,
+     0
+    ]
+   },
+   "name": "side flap",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "703 triangles, 8.8 x 11.7 x 23.1 cm, off skin median 232.13 mm",
+    "bones ; max None influences",
+    "thickness share 0.26, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_D#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_D_Mesh",
+    "triangles": 730,
+    "centroid_cm": [
+     -6,
+     178,
+     0
+    ]
+   },
+   "name": "side flap, second",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "730 triangles, 10.2 x 11.9 x 23.3 cm, off skin median 232.88 mm",
+    "bones ; max None influences",
+    "thickness share 0.343, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_D#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_D_Mesh",
+    "triangles": 93,
+    "centroid_cm": [
+     0,
+     176,
+     -2
+    ]
+   },
+   "name": "inner shell",
+   "type": "hat",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "93 triangles, 14.9 x 5.9 x 19.6 cm, off skin median 212.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.061, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,657 @@
+{
+ "visual": "HUM_F_ARM_Robe_C_3_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 831,
+    "centroid_cm": [
+     0,
+     155,
+     0
+    ]
+   },
+   "name": "draped cowl collar",
+   "type": "collar",
+   "also": [
+    "cowl",
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the neck",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "831 triangles, 18.9 x 15.7 x 17.8 cm, off skin median 13.73 mm",
+    "bones Chest_M, Neck_M, Scapula_R; max 4 influences",
+    "thickness share 0.764, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 8843,
+    "centroid_cm": [
+     0,
+     147,
+     -1
+    ]
+   },
+   "name": "sculpted thorny filigree yoke round the neck",
+   "type": "yoke",
+   "also": [
+    "collar",
+    "mantle",
+    "filigree",
+    "gorget"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the chest and shoulders",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "thorn filigree",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "8843 triangles, 43.0 x 24.0 x 27.7 cm, off skin median 15.48 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.427, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 1729,
+    "centroid_cm": [
+     0,
+     138,
+     -3
+    ]
+   },
+   "name": "sleeveless V-neck top",
+   "type": "top",
+   "also": [
+    "bodice",
+    "shirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1729 triangles, 35.4 x 33.9 x 25.9 cm, off skin median 8.85 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.28, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 398,
+    "centroid_cm": [
+     0,
+     136,
+     -14
+    ]
+   },
+   "name": "sculpted pointed bodice piece",
+   "type": "ornament",
+   "also": [
+    "plate",
+    "filigree"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "398 triangles, 6.6 x 4.3 x 0.7 cm, off skin median 8.61 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.727, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 1108,
+    "centroid_cm": [
+     0,
+     134,
+     -2
+    ]
+   },
+   "name": "corset side panel, pair",
+   "type": "corset",
+   "also": [
+    "bodice",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1108 triangles, 28.9 x 24.9 x 22.5 cm, off skin median 11.28 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences",
+    "thickness share 0.1, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 1524,
+    "centroid_cm": [
+     0,
+     120,
+     6
+    ]
+   },
+   "name": "sculpted thorn ornament at the waist front",
+   "type": "ornament",
+   "also": [
+    "thorn",
+    "filigree",
+    "belt ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1524 triangles, 28.6 x 7.0 x 9.0 cm, off skin median 33.48 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.772, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "curved horn claw over the hip, pair",
+   "type": "ornament",
+   "also": [
+    "horn",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 30.2 x 3.8 x 3.5 cm, off skin median 27.4 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.742, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 1440,
+    "centroid_cm": [
+     0,
+     120,
+     -3
+    ]
+   },
+   "name": "sculpted thorn ornament at the hip, pair",
+   "type": "ornament",
+   "also": [
+    "thorn",
+    "filigree"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1440 triangles, 30.5 x 3.8 x 5.9 cm, off skin median 26.04 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.966, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     120,
+     -5
+    ]
+   },
+   "name": "curved horn claw, second pair",
+   "type": "ornament",
+   "also": [
+    "horn",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 29.5 x 3.6 x 4.4 cm, off skin median 23.75 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.836, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 1462,
+    "centroid_cm": [
+     0,
+     119,
+     -2
+    ]
+   },
+   "name": "wide waist band",
+   "type": "band",
+   "also": [
+    "belt",
+    "waist band",
+    "sash"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1462 triangles, 32.2 x 7.8 x 23.4 cm, off skin median 25.64 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.832, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     119,
+     -10
+    ]
+   },
+   "name": "long curved horn spike, pair",
+   "type": "ornament",
+   "also": [
+    "horn",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 27.7 x 2.9 x 7.3 cm, off skin median 28.43 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.55, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 1296,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "hip band",
+   "type": "band",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1296 triangles, 32.9 x 11.5 x 23.7 cm, off skin median 22.85 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.822, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Body_Mesh",
+    "triangles": 1968,
+    "centroid_cm": [
+     0,
+     118,
+     -14
+    ]
+   },
+   "name": "sculpted thorn buckle ornament",
+   "type": "buckle",
+   "also": [
+    "ornament",
+    "thorn",
+    "filigree"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1968 triangles, 17.8 x 10.3 x 2.8 cm, off skin median 28.91 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.835, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Skirt_Mesh",
+    "triangles": 560,
+    "centroid_cm": [
+     0,
+     105,
+     -2
+    ]
+   },
+   "name": "front hip panel, her right",
+   "type": "panel",
+   "also": [
+    "skirt",
+    "peplum"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the hips",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "560 triangles, 44.2 x 23.1 x 24.1 cm, off skin median 23.1 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.975, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Skirt_Mesh",
+    "triangles": 560,
+    "centroid_cm": [
+     0,
+     105,
+     -2
+    ]
+   },
+   "name": "front hip panel, her left",
+   "type": "panel",
+   "also": [
+    "skirt",
+    "peplum"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "560 triangles, 43.8 x 23.1 x 24.1 cm, off skin median 21.21 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.969, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Skirt_Mesh",
+    "triangles": 580,
+    "centroid_cm": [
+     0,
+     80,
+     -14
+    ]
+   },
+   "name": "long narrow centre tabard strip",
+   "type": "panel",
+   "also": [
+    "tabard",
+    "loincloth",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "580 triangles, 11.5 x 71.2 x 2.9 cm, off skin median 85.53 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.686, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Skirt_Mesh",
+    "triangles": 2444,
+    "centroid_cm": [
+     0,
+     57,
+     0
+    ]
+   },
+   "name": "long side skirt panel, pair",
+   "type": "skirt",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2444 triangles, 50.0 x 102.2 x 36.4 cm, off skin median 87.65 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.982, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_C_3_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_C_3_Skirt_Mesh",
+    "triangles": 2020,
+    "centroid_cm": [
+     0,
+     57,
+     0
+    ]
+   },
+   "name": "long back skirt panels split at the front",
+   "type": "skirt",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2020 triangles, 49.2 x 102.0 x 35.5 cm, off skin median 82.47 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.987, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

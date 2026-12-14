@@ -1,0 +1,641 @@
+{
+ "visual": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#01",
+   "match": {
+    "mesh": "Body.Choker.002",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     157,
+     2
+    ]
+   },
+   "name": "lace choker band",
+   "type": "choker",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "choker",
+     "note": "plain cylinder band"
+    },
+    {
+     "type": "lace",
+     "note": "scalloped lace both edges, alpha + normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck, Neck_M/Chest_M (measured)",
+    "edges": "single sheet, thickness 0.0 (measured)",
+    "ends": "ends meet; no clasp",
+    "closure": "none modelled",
+    "modelled": "plain ring band",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "scallops and holes by alpha (2S Dither)"
+   },
+   "notes": "A 144-triangle band reads as lace through alpha. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "144 triangles, 3,092 texels/m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#02",
+   "match": {
+    "mesh": "Body.Bra.003",
+    "triangles": 176,
+    "centroid_cm": [
+     0,
+     141,
+     -17
+    ]
+   },
+   "name": "lace trim along the top edge of each cup, pair",
+   "type": "lace",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped alpha edge"
+    }
+   ],
+   "construction": {
+    "held_by": "on the cup top (touches #03, #04)",
+    "edges": "thickness share 0.40 (measured)",
+    "ends": "scalloped",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "alpha scallops"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "176 triangles for the pair, 6,195 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-bra",
+    "what": "underwired lace bra: lace edge #02, cups #03, band and straps #04, back hook-and-eye #05",
+    "role": "lace edge"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#03",
+   "match": {
+    "mesh": "Body.Bra.003",
+    "triangles": 1278,
+    "centroid_cm": [
+     0,
+     139,
+     -18
+    ]
+   },
+   "name": "bra cups with a vertical seam, pair",
+   "type": "bra",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "moulded cup"
+    },
+    {
+     "type": "seam",
+     "note": "vertical cup seam, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "set in the band frame #04",
+    "edges": "single sheet, thickness 0.09 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cups",
+    "in_normal_map": "cup seam, lace band at top",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "1,278 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-bra",
+    "what": "underwired lace bra: lace edge #02, cups #03, band and straps #04, back hook-and-eye #05",
+    "role": "cups"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#04",
+   "match": {
+    "mesh": "Body.Bra.003",
+    "triangles": 4412,
+    "centroid_cm": [
+     0,
+     139,
+     -2
+    ]
+   },
+   "name": "bra band, underwire frame round the cups and shoulder straps with sliders",
+   "type": "bra",
+   "also": [
+    "strap",
+    "slider",
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "band with lace"
+    },
+    {
+     "type": "strap",
+     "note": "adjustable straps"
+    },
+    {
+     "type": "slider",
+     "note": "small strap sliders at the back, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "round the ribs and over the shoulders; skinned Chest_M/Scapulas",
+    "edges": "folded edges, thickness 0.59 (measured)",
+    "ends": "straps meet the band at the back and the cup frame at the front",
+    "closure": "back hook-and-eye #05",
+    "modelled": "band, frame, straps, sliders",
+    "in_normal_map": "lace on the band",
+    "in_colour_only": null
+   },
+   "notes": "Cups meet band and straps through a raised frame round the cup. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "4,412 triangles (intertwined group of 3)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-bra",
+    "what": "underwired lace bra: lace edge #02, cups #03, band and straps #04, back hook-and-eye #05",
+    "role": "band and straps"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#05",
+   "match": {
+    "mesh": "Body.Bra.003",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     133,
+     9
+    ]
+   },
+   "name": "back hook-and-eye panel of the bra",
+   "type": "hook-and-eye",
+   "also": [
+    "closure"
+   ],
+   "features": [
+    {
+     "type": "hook-and-eye",
+     "note": "two overlapping tabs"
+    },
+    {
+     "type": "closure",
+     "note": "flower hook relief"
+    }
+   ],
+   "construction": {
+    "held_by": "at centre back on the band (touches #04)",
+    "edges": "thickness 0.68 (measured)",
+    "ends": null,
+    "closure": "hook-and-eye",
+    "modelled": "two tab plates",
+    "in_normal_map": "flowers and hook rows",
+    "in_colour_only": null
+   },
+   "notes": "Back closure as two plates with relief: real opening shown cheaply. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "96 triangles, 3.5 x 3.3 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-bra",
+    "what": "underwired lace bra: lace edge #02, cups #03, band and straps #04, back hook-and-eye #05",
+    "role": "closure"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#06",
+   "match": {
+    "mesh": "Body.Wrist",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     121,
+     -2
+    ]
+   },
+   "name": "lace wrist cuffs, pair",
+   "type": "cuff",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "band"
+    },
+    {
+     "type": "lace",
+     "note": "alpha scallops"
+    }
+   ],
+   "construction": {
+    "held_by": "round the wrists",
+    "edges": "single sheet, 0.0",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring band",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#07",
+   "match": {
+    "mesh": "Body.Garter",
+    "triangles": 1944,
+    "centroid_cm": [
+     0,
+     112,
+     0
+    ]
+   },
+   "name": "lace garter belt with bound top edge and strap tabs",
+   "type": "garter belt",
+   "also": [
+    "lace",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "garter belt",
+     "note": "lace belt, pointed at the front sides"
+    },
+    {
+     "type": "lace",
+     "note": "floral lace relief"
+    }
+   ],
+   "construction": {
+    "held_by": "round the waist/hips, 8.7 mm off (measured); Root_M/Spine1_M",
+    "edges": "bound top edge, thickness 0.15 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "belt with binding",
+    "in_normal_map": "lace",
+    "in_colour_only": "sheer by alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "1,944 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-garter-system",
+    "what": "garter belt #07, front straps #12, back straps #13, stocking top band #14",
+    "role": "belt"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#08",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 832,
+    "centroid_cm": [
+     0,
+     109,
+     0
+    ]
+   },
+   "name": "panties side strings, pair",
+   "type": "briefs",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "string from ring over hip"
+    }
+   ],
+   "construction": {
+    "held_by": "hip, from rings of #09",
+    "edges": "closed, thickness 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strings",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "832 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-panties",
+    "what": "string panties: side strings #08, front and back panels with rings #09, appliqué #10, leg lace #11",
+    "role": "side strings"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#09",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 1568,
+    "centroid_cm": [
+     0,
+     103,
+     2
+    ]
+   },
+   "name": "string panties front and back panels with metal rings at the corners",
+   "type": "briefs",
+   "also": [
+    "lace",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "front and back"
+    },
+    {
+     "type": "ring",
+     "note": "O-rings joining strings, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hips",
+    "edges": "thickness 0.38 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "panels and rings",
+    "in_normal_map": "lace",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "1,568 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-panties",
+    "what": "string panties: side strings #08, front and back panels with rings #09, appliqué #10, leg lace #11",
+    "role": "panels"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#10",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 32,
+    "centroid_cm": [
+     0,
+     102,
+     -10
+    ]
+   },
+   "name": "lace appliqué at the front waist of the panties",
+   "type": "lace",
+   "also": null,
+   "features": [
+    {
+     "type": "lace",
+     "note": "alpha appliqué"
+    }
+   ],
+   "construction": {
+    "held_by": "on the front panel",
+    "edges": "0.67",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "lace",
+    "in_colour_only": "alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 1,
+   "technique": [
+    "32 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-panties",
+    "what": "string panties: side strings #08, front and back panels with rings #09, appliqué #10, leg lace #11",
+    "role": "appliqué"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#11",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     99,
+     -8
+    ]
+   },
+   "name": "scalloped lace trim at the leg edge of the panties, pair",
+   "type": "lace",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "alpha scallops"
+    }
+   ],
+   "construction": {
+    "held_by": "on the leg edge",
+    "edges": "0.04",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "lace",
+    "in_colour_only": "alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-panties",
+    "what": "string panties: side strings #08, front and back panels with rings #09, appliqué #10, leg lace #11",
+    "role": "leg trim"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#12",
+   "match": {
+    "mesh": "Body.Garter",
+    "triangles": 2184,
+    "centroid_cm": [
+     0,
+     90,
+     -9
+    ]
+   },
+   "name": "front suspender straps with slider and clip, pair",
+   "type": "garter strap",
+   "also": [
+    "slider",
+    "clasp",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "slider",
+     "note": "modelled"
+    },
+    {
+     "type": "clasp",
+     "note": "clip at the end, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the belt to the stocking band, skinned Hip twist_01 520 each, Root_M 60, twist_02 7",
+    "edges": "thickness 1.0 (measured)",
+    "ends": "clip over the stocking band",
+    "closure": null,
+    "modelled": "strap, slider, clip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Stretches with the thigh. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 3,
+   "technique": [
+    "2,184 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-garter-system",
+    "what": "garter belt #07, front straps #12, back straps #13, stocking top band #14",
+    "role": "front straps"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#13",
+   "match": {
+    "mesh": "Body.Garter",
+    "triangles": 2232,
+    "centroid_cm": [
+     0,
+     87,
+     10
+    ]
+   },
+   "name": "back suspender straps with slider and clip, pair",
+   "type": "garter strap",
+   "also": [
+    "slider",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "slider",
+     "note": "modelled"
+    },
+    {
+     "type": "clasp",
+     "note": "modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the belt #07 down the back thigh (measured hangs_from)",
+    "edges": "1.0",
+    "ends": "clip at band",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "2,232 triangles for the pair"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-garter-system",
+    "what": "garter belt #07, front straps #12, back straps #13, stocking top band #14",
+    "role": "back straps"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#14",
+   "match": {
+    "mesh": "Body.Leg.Stocking",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     76,
+     1
+    ]
+   },
+   "name": "stocking top band, pair",
+   "type": "stocking",
+   "also": null,
+   "features": [
+    {
+     "type": "stocking",
+     "note": "ribbed band"
+    }
+   ],
+   "construction": {
+    "held_by": "round the mid-thigh",
+    "edges": "0.0",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": "rib",
+    "in_colour_only": null
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "primrose-garter-system",
+    "what": "garter belt #07, front straps #12, back straps #13, stocking top band #14",
+    "role": "stocking band"
+   }
+  }
+ ]
+}

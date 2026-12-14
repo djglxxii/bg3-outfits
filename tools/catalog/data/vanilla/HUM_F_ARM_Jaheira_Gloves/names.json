@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Jaheira_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Jaheira_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Gloves_Mesh",
+    "triangles": 2794,
+    "centroid_cm": [
+     0,
+     115,
+     -4
+    ]
+   },
+   "name": "glove, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2794 triangles, 144.9 x 14.2 x 12.8 cm, off skin median 2.67 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.097, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

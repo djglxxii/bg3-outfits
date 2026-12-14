@@ -1,0 +1,334 @@
+{
+ "visual": "HUM_F_CLT_Serenity_Shoes",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#01",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 956,
+    "centroid_cm": [
+     0,
+     22,
+     5
+    ]
+   },
+   "name": "ankle strap buckle frame, pair: square wire frame",
+   "type": "buckle",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "on the ankle strap #02; rigid on Knee_* (measured)",
+    "edges": "closed tube, thickness share 0.25 (measured)",
+    "ends": null,
+    "closure": "prong through the strap holes (from the pictures)",
+    "modelled": "frame",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "956 triangles for the pair, ~4 cm frame"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#02",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 1528,
+    "centroid_cm": [
+     0,
+     22,
+     5
+    ]
+   },
+   "name": "ankle strap, pair: punched strap with keeper loop, buckled at the side",
+   "type": "strap",
+   "also": [
+    "eyelet",
+    "buckle"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "band round the ankle with stitched edges"
+    },
+    {
+     "type": "eyelet",
+     "note": "row of punched holes, modelled rims"
+    },
+    {
+     "type": "buckle",
+     "note": "prong across the band"
+    }
+   ],
+   "construction": {
+    "held_by": "wraps the ankle above the shoe, rigid to Knee_* only, max 1 influence (measured)",
+    "edges": "open sheet with thickness, 0.30 (measured); stitched edges in the normal map",
+    "ends": "pointed strap end passes the keeper",
+    "closure": "buckle #01 with a prong into the holes (from the pictures)",
+    "modelled": "strap, keeper, hole rims, prong",
+    "in_normal_map": "edge stitching",
+    "in_colour_only": "Leather_Secondary 0.99 (measured)"
+   },
+   "notes": "Not joined to the shoe in the mesh; the heel tab #03 sits below it.",
+   "reference_value": 3,
+   "technique": [
+    "1,528 triangles for the pair, 4,066 texels/m",
+    "rigid to one bone: the whole shoe moves with the shin"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#03",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 368,
+    "centroid_cm": [
+     0,
+     21,
+     9
+    ]
+   },
+   "name": "heel back tab, pair: flat padded tab up the back of the heel",
+   "type": "panel",
+   "also": [
+    "strap"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "rises from the shoe back (touches #02, #09); rigid Knee_* (measured)",
+    "edges": "open sheet, thickness share 0.21 (measured)",
+    "ends": "top end under the ankle strap",
+    "closure": null,
+    "modelled": "tab",
+    "in_normal_map": "edge stitch",
+    "in_colour_only": "Leather_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "368 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#04",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 2040,
+    "centroid_cm": [
+     0,
+     19,
+     10
+    ]
+   },
+   "name": "back heel bow, pair: two loops, knot and two tails in one shell",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "knot",
+     "note": "knot shown as a wrap over the join; nothing is tied"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back of the heel above the shoe (touches #09); rigid Knee_* (measured)",
+    "edges": "open sheet with thickness, 0.28 (measured)",
+    "ends": "angled tail ends",
+    "closure": null,
+    "modelled": "loops, knot and tails as one piece",
+    "in_normal_map": "fold shading",
+    "in_colour_only": "Leather_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,040 triangles for the pair, ~13 cm wide each",
+    "one continuous shell, unlike the belt and panty bows"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#05",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 992,
+    "centroid_cm": [
+     0,
+     15,
+     -1
+    ]
+   },
+   "name": "heart ring on the instep, pair: wire heart joining the front strap",
+   "type": "ring",
+   "also": [
+    "charm",
+    "buckle"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "on the instep strap #06, 32 mm off skin; rigid Knee_* (measured)",
+    "edges": "closed tube (0.27)",
+    "ends": null,
+    "closure": "strap passes through it (from the left panel)",
+    "modelled": "wire heart",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "992 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#06",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 412,
+    "centroid_cm": [
+     0,
+     14,
+     0
+    ]
+   },
+   "name": "instep strap, pair: Mary Jane bar with punched holes",
+   "type": "strap",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "from the heart ring #05 over the instep to the buckle #07; rigid (measured)",
+    "edges": "open sheet, thickness share 0.10 (measured)",
+    "ends": "pointed end through the buckle",
+    "closure": "buckle #07 + prong #08 (from the pictures)",
+    "modelled": "strap, hole rims",
+    "in_normal_map": "stitched edge",
+    "in_colour_only": "Leather_Secondary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "412 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#07",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 956,
+    "centroid_cm": [
+     0,
+     13,
+     2
+    ]
+   },
+   "name": "instep strap buckle frame, pair: square wire frame set on the diagonal",
+   "type": "buckle",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "on the instep strap #06; rigid (measured)",
+    "edges": "closed tube (0.35)",
+    "ends": null,
+    "closure": "prong #08",
+    "modelled": "frame",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "956 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#08",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     13,
+     2
+    ]
+   },
+   "name": "buckle prong for the instep buckle, pair",
+   "type": "buckle",
+   "also": [
+    "stud"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": "across the frame #07 (measured: touches)",
+    "edges": "closed tube (0.66)",
+    "ends": "tapered both ends",
+    "closure": null,
+    "modelled": "prong",
+    "in_normal_map": null,
+    "in_colour_only": "Metal_Primary 1.0 (measured)"
+   },
+   "notes": "The prong does not pass through a hole in the mesh; it lies on the strap.",
+   "reference_value": 1,
+   "technique": [
+    "572 triangles for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Serenity_Shoes#09",
+   "match": {
+    "mesh": "Serenity_Shoes",
+    "triangles": 10186,
+    "centroid_cm": [
+     0,
+     6,
+     1
+    ]
+   },
+   "name": "platform wedge shoe, pair: round-toe upper with welt stitching on a ribbed wedge sole",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "wedge"
+   ],
+   "features": [
+    {
+     "type": "shoe",
+     "note": "gathered round-toe upper"
+    },
+    {
+     "type": "heel",
+     "note": "full wedge platform, horizontal ribbing in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid, Knee_* only, max 1 influence (measured)",
+    "edges": "closed except the opening, thickness share 0.15 (measured)",
+    "ends": null,
+    "closure": "slip-on, held by the straps (from the pictures)",
+    "modelled": "upper, wedge, sole lip",
+    "in_normal_map": "welt stitching, ribbing, upper gathers",
+    "in_colour_only": "Leather_Secondary 0.83, Leather_Primary 0.17 (measured)"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "10,186 triangles for the pair, 29 x 20 x 21 cm, 4,208 texels/m",
+    "the ribbed wedge is flat geometry with ribs in the normal map",
+    "rigid to Knee_*: the foot does not bend"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

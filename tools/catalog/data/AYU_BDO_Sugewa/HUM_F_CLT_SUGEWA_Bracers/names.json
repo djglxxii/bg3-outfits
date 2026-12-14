@@ -1,0 +1,124 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_Bracers",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_Bracers#01",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 22,
+    "centroid_cm": [
+     -57,
+     123,
+     -3
+    ]
+   },
+   "name": "bracelet clasp plate with ring links, left wrist",
+   "type": "clasp",
+   "also": [
+    "bracelet"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "jump rings drawn as alpha on small cards"
+    }
+   ],
+   "construction": {
+    "held_by": "on the chain bracelet (#03); Elbow_Twist_L/Wrist_L (measured)",
+    "edges": "flat plate",
+    "ends": null,
+    "closure": "clasp shown, not working",
+    "modelled": "plate and two cards",
+    "in_normal_map": "ring relief",
+    "in_colour_only": "rings via alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "22 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Bracers#02",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 82,
+    "centroid_cm": [
+     -57,
+     122,
+     -4
+    ]
+   },
+   "name": "heart charm hanging from the bracelet on ring links, left wrist",
+   "type": "charm",
+   "also": [
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "modelled faceted heart"
+    },
+    {
+     "type": "ring",
+     "note": "three rings as alpha cards"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the bracelet; Wrist_L, Elbow_Twist_L (measured)",
+    "edges": "closed heart",
+    "ends": "hangs free",
+    "closure": "none",
+    "modelled": "heart",
+    "in_normal_map": "ring relief",
+    "in_colour_only": "rings via alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "82 triangles: heart modelled, links as alpha cards"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Bracers#03",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 36,
+    "centroid_cm": [
+     -55,
+     122,
+     -1
+    ]
+   },
+   "name": "chain bracelet, left wrist",
+   "type": "bracelet",
+   "also": [
+    "chain"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "links as alpha on one flat ribbon band"
+    }
+   ],
+   "construction": {
+    "held_by": "round the left wrist; Elbow_Twist_L/Wrist_L (measured)",
+    "edges": "single band, thickness share 0.1 (measured)",
+    "ends": null,
+    "closure": "clasp (#01)",
+    "modelled": "one ribbon band",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links via alpha"
+   },
+   "notes": "Good low-cost chain trick.",
+   "reference_value": 3,
+   "technique": [
+    "36 triangles for the whole chain: a ribbon with alpha links"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

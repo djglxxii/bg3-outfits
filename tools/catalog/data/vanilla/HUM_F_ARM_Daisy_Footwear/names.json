@@ -1,0 +1,305 @@
+{
+ "visual": "HUM_F_ARM_Daisy_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     40,
+     7
+    ]
+   },
+   "name": "strap or small plate, 1",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 34.9 x 2.0 x 3.5 cm, off skin median 17.13 mm",
+    "bones Knee_R, Knee_L; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     0,
+     40,
+     8
+    ]
+   },
+   "name": "strap or small plate, 2",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 6.7 x 1.8 x 3.6 cm, off skin median 15.21 mm",
+    "bones Knee_R, Knee_L; max 1 influences; rigid",
+    "thickness share 0.959, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 4756,
+    "centroid_cm": [
+     0,
+     18,
+     2
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4756 triangles, 34.5 x 45.3 x 32.5 cm, off skin median 10.56 mm",
+    "bones Knee_R, Knee_L, Ankle_R; max 4 influences",
+    "thickness share 0.011, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     13,
+     6
+    ]
+   },
+   "name": "strap or small plate, 4",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 12.2 x 1.8 x 3.3 cm, off skin median 15.0 mm",
+    "bones Knee_R, Knee_L; max 2 influences",
+    "thickness share 0.986, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     13,
+     6
+    ]
+   },
+   "name": "strap or small plate, 5",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 27.2 x 1.8 x 3.3 cm, off skin median 10.06 mm",
+    "bones Knee_R, Knee_L; max 2 influences",
+    "thickness share 0.986, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     8,
+     6
+    ]
+   },
+   "name": "strap or small plate, 6",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "248 triangles, 10.3 x 9.9 x 7.2 cm, off skin median 25.91 mm",
+    "bones Ankle_R, Ankle_L; max 4 influences",
+    "thickness share 0.828, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     8,
+     6
+    ]
+   },
+   "name": "strap or small plate, 7",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "248 triangles, 30.1 x 10.0 x 7.2 cm, off skin median 21.56 mm",
+    "bones Ankle_R, Ankle_L; max 2 influences",
+    "thickness share 0.828, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     6,
+     3
+    ]
+   },
+   "name": "strap or small plate, 8",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 29.6 x 8.6 x 10.8 cm, off skin median 18.08 mm",
+    "bones Ankle_R, Ankle_L; max 2 influences",
+    "thickness share 0.966, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Daisy_Footwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Daisy_Footwear_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     5,
+     2
+    ]
+   },
+   "name": "strap or small plate, 9",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 29.2 x 6.3 x 11.0 cm, off skin median 13.84 mm",
+    "bones Ankle_R, Ankle_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

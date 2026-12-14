@@ -1,0 +1,436 @@
+{
+ "visual": "HUM_F_ARM_Robe_B_Undead_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     147,
+     -7
+    ]
+   },
+   "name": "zig-zag flat ribbon lacing",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "criss-cross"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the chest",
+    "edges": "sheet strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "80 triangles, 1.8 x 2.5 x 1.2 cm, off skin median 4.11 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.833, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Body_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     145,
+     -9
+    ]
+   },
+   "name": "zig-zag ribbon lacing with octagonal studs",
+   "type": "lacing",
+   "also": [
+    "ribbon",
+    "stud",
+    "eyelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet strips and closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "384 triangles, 4.3 x 3.6 x 3.0 cm, off skin median 1.43 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.691, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Body_Mesh",
+    "triangles": 253,
+    "centroid_cm": [
+     0,
+     144,
+     -8
+    ]
+   },
+   "name": "V-neck shirt front with buttons",
+   "type": "shirt",
+   "also": [
+    "dickey",
+    "placket",
+    "button"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": "buttons",
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "253 triangles, 19.0 x 31.2 x 14.8 cm, off skin median 5.43 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.445, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Body_Mesh",
+    "triangles": 2206,
+    "centroid_cm": [
+     0,
+     142,
+     2
+    ]
+   },
+   "name": "short-sleeved embroidered coat with stand collar",
+   "type": "coat",
+   "also": [
+    "jacket",
+    "robe",
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2206 triangles, 68.4 x 40.4 x 30.3 cm, off skin median 17.75 mm",
+    "bones Chest_M, Shoulder_L_Twist_01, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.235, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Sleeves_Mesh",
+    "triangles": 1327,
+    "centroid_cm": [
+     0,
+     129,
+     2
+    ]
+   },
+   "name": "fitted long sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the arm",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1327 triangles, 122.1 x 30.6 x 15.0 cm, off skin median 6.06 mm",
+    "bones Wrist_L, Elbow_L, Elbow_R; max 4 influences",
+    "thickness share 0.331, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Belt_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -5,
+     121,
+     -13
+    ]
+   },
+   "name": "bent strap end",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 3.9 x 2.5 x 1.1 cm, off skin median 19.99 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.839, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Belt_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     -2,
+     121,
+     -3
+    ]
+   },
+   "name": "tooled belt",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scroll tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 27.3 x 5.7 x 23.6 cm, off skin median 22.1 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.421, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Belt_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     -9,
+     120,
+     -13
+    ]
+   },
+   "name": "octagonal disc on the belt",
+   "type": "disc",
+   "also": [
+    "plate",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 2.0 x 2.5 x 1.3 cm, off skin median 33.86 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Belt_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     -8,
+     120,
+     -12
+    ]
+   },
+   "name": "belt keeper",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 2.8 x 4.7 x 2.3 cm, off skin median 21.88 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.896, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Belt_Mesh",
+    "triangles": 282,
+    "centroid_cm": [
+     -1,
+     120,
+     -15
+    ]
+   },
+   "name": "oval belt buckle with faceted gem",
+   "type": "buckle",
+   "also": [
+    "gem",
+    "plate",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "gem facets",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "282 triangles, 9.0 x 6.9 x 2.2 cm, off skin median 29.61 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.322, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Belt_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     -5,
+     119,
+     -13
+    ]
+   },
+   "name": "bent strap end, second",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 3.9 x 2.5 x 0.8 cm, off skin median 24.29 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.839, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_B_Undead_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Wizard_Body_Mesh",
+    "triangles": 1252,
+    "centroid_cm": [
+     0,
+     64,
+     2
+    ]
+   },
+   "name": "long split robe skirt",
+   "type": "skirt",
+   "also": [
+    "robe skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "embroidery",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1252 triangles, 65.1 x 109.9 x 57.6 cm, off skin median 119.07 mm",
+    "bones Hip_R_Twist_01, Hip_R_Twist_02, Hip_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

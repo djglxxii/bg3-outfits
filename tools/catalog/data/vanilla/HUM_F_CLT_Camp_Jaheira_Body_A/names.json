@@ -1,0 +1,434 @@
+{
+ "visual": "HUM_F_CLT_Camp_Jaheira_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "mandarin stand collar, inside face",
+   "type": "collar",
+   "also": [],
+   "features": [
+    {
+     "type": "collar",
+     "note": "inside face of the stand collar; the outside grows from the front #05 and back #07 and opens in a V at the front"
+    }
+   ],
+   "construction": {
+    "held_by": "Neck_M, Chest_M",
+    "edges": "single sheet backing the outer stand, thickness share 0.39; the two meet at a narrow binding along the top",
+    "ends": null,
+    "closure": "open in a V at centre front",
+    "modelled": "stand",
+    "in_normal_map": "damask brocade",
+    "in_colour_only": "green ground; binding colour along the top"
+   },
+   "notes": "The collar is two layers: the outer stand is part of the body panels, this separate inside layer gives it thickness.",
+   "reference_value": 2,
+   "technique": [
+    "110 tris, 11 x 8 x 10 cm, z 1.53-1.61 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     0,
+     153,
+     -4
+    ]
+   },
+   "name": "frog closure at the neck",
+   "type": "frog closure",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "each bar is two cords side by side, capped at both ends; a ball button sits at the centre on the front edge"
+    },
+    {
+     "type": "button",
+     "note": "ball button modelled as a round lump with creases"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only (max 2 influences); sits on the front edge of #05",
+    "edges": "closed solids, thickness share 0.66",
+    "ends": "each bar ends in a tan cap (colour plus a modelled step)",
+    "closure": "decorative: no loop and no opening; the front #05 is a closed sheet",
+    "modelled": "two cord bars, end caps, ball",
+    "in_normal_map": "cord braid, creases on the ball",
+    "in_colour_only": "red cord, tan caps and ball"
+   },
+   "notes": "Same 402-tri mesh repeated six times (#02 #03 #04 #06 #08 #09). Worth cutting for any frog closure.",
+   "reference_value": 3,
+   "technique": [
+    "402 tris, 7 x 2 x 2 cm, 15 mm off the skin",
+    "bar = two cord tubes side by side; the ball sits on the closure line"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     0,
+     147,
+     -9
+    ]
+   },
+   "name": "frog closure upper chest",
+   "type": "frog closure",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "twisted cord bar with a ball button in the middle"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M / Spine bones, rigid on the front",
+    "edges": "closed, thickness ~0.5",
+    "ends": "cord ends rounded",
+    "closure": "decorative frog across the centre front",
+    "modelled": "bar and ball",
+    "in_normal_map": "twist of the cord",
+    "in_colour_only": null
+   },
+   "notes": "Six identical frogs; same mesh repeated.",
+   "reference_value": 1,
+   "technique": [
+    "402 tris each"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     0,
+     141,
+     -15
+    ]
+   },
+   "name": "frog closure mid chest",
+   "type": "frog closure",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "twisted cord bar with a ball button in the middle"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M / Spine bones, rigid on the front",
+    "edges": "closed, thickness ~0.5",
+    "ends": "cord ends rounded",
+    "closure": "decorative frog across the centre front",
+    "modelled": "bar and ball",
+    "in_normal_map": "twist of the cord",
+    "in_colour_only": null
+   },
+   "notes": "Six identical frogs; same mesh repeated.",
+   "reference_value": 1,
+   "technique": [
+    "402 tris each"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 1510,
+    "centroid_cm": [
+     0,
+     132,
+     -7
+    ]
+   },
+   "name": "fitted sleeveless tunic front with stand collar and cut-away hem",
+   "type": "tunic",
+   "also": [
+    "panel",
+    "collar",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "shaped front with raised appliqué bands in arches over the bust"
+    },
+    {
+     "type": "collar",
+     "note": "outer face of the stand collar grows from the panel"
+    },
+    {
+     "type": "hem",
+     "note": "curved cut-away hem in two points, bound with a narrow binding"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Spine1/2_M, Neck_M, Root_M, Scapula_R",
+    "edges": "single sheet, thickness share 0.11; edges bound with a narrow binding drawn in the maps",
+    "ends": null,
+    "closure": "centre-front edge-to-edge closure drawn as a seam line; the six closures #02-#09 sit over it; no opening is modelled",
+    "modelled": "body shape, collar, hem points",
+    "in_normal_map": "appliqué bands, seam lines, binding, damask",
+    "in_colour_only": "green ground, brown bands, tan binding"
+   },
+   "notes": "Closure shown by the six separate closure meshes; no opening is modelled.",
+   "reference_value": 3,
+   "technique": [
+    "1,510 tris, 40 x 62 x 20 cm, z 0.97-1.59 m, 11 mm off the skin",
+    "appliqué and binding are only in the maps; the silhouette carries the hem points"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     0,
+     132,
+     -16
+    ]
+   },
+   "name": "frog closure below the bust",
+   "type": "frog closure",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "twisted cord bar with a ball button in the middle"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M / Spine bones, rigid on the front",
+    "edges": "closed, thickness ~0.5",
+    "ends": "cord ends rounded",
+    "closure": "decorative frog across the centre front",
+    "modelled": "bar and ball",
+    "in_normal_map": "twist of the cord",
+    "in_colour_only": null
+   },
+   "notes": "Six identical frogs; same mesh repeated.",
+   "reference_value": 1,
+   "technique": [
+    "402 tris each"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 1396,
+    "centroid_cm": [
+     0,
+     131,
+     7
+    ]
+   },
+   "name": "fitted sleeveless tunic, back with centre vent",
+   "type": "tunic",
+   "also": [],
+   "features": [
+    {
+     "type": "tunic",
+     "note": "back with high split"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, Root_M, Scapula",
+    "edges": "open, thickness 0.20",
+    "ends": null,
+    "closure": null,
+    "modelled": "body",
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,396 tris"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     0,
+     124,
+     -14
+    ]
+   },
+   "name": "frog closure at the waist",
+   "type": "frog closure",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "twisted cord bar with a ball button in the middle"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M / Spine bones, rigid on the front",
+    "edges": "closed, thickness ~0.5",
+    "ends": "cord ends rounded",
+    "closure": "decorative frog across the centre front",
+    "modelled": "bar and ball",
+    "in_normal_map": "twist of the cord",
+    "in_colour_only": null
+   },
+   "notes": "Six identical frogs; same mesh repeated.",
+   "reference_value": 1,
+   "technique": [
+    "402 tris each"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "frog closure lowest",
+   "type": "frog closure",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "frog closure",
+     "note": "twisted cord bar with a ball button in the middle"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M / Spine bones, rigid on the front",
+    "edges": "closed, thickness ~0.5",
+    "ends": "cord ends rounded",
+    "closure": "decorative frog across the centre front",
+    "modelled": "bar and ball",
+    "in_normal_map": "twist of the cord",
+    "in_colour_only": null
+   },
+   "notes": "Six identical frogs; same mesh repeated.",
+   "reference_value": 1,
+   "technique": [
+    "402 tris each"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 358,
+    "centroid_cm": [
+     0,
+     112,
+     -7
+    ]
+   },
+   "name": "inside face (lining) of the front skirt, below the waist",
+   "type": "lining",
+   "also": [],
+   "features": [
+    {
+     "type": "lining",
+     "note": "lower front lining from waist to hem, with the hem binding repeated on this face"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1_M, Root_M, Spine2_M, Hip_L/R_Twist_01",
+    "edges": "single sheet facing inward, thickness share 0.26",
+    "ends": null,
+    "closure": null,
+    "modelled": "lining shape following the front",
+    "in_normal_map": "damask, binding",
+    "in_colour_only": null
+   },
+   "notes": "Measured in the front half (z -12.8 to +0.4 cm; she faces -Z); the first pass had it as the back vent facing. Larian lines only the lower skirt, where the inside shows.",
+   "reference_value": 1,
+   "technique": [
+    "358 tris, 39 x 26 x 13 cm, z 0.97-1.24 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Jaheira_Body_A#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Jaheira_Body_A_Mesh",
+    "triangles": 394,
+    "centroid_cm": [
+     0,
+     110,
+     7
+    ]
+   },
+   "name": "inside face (lining) of the back skirt, below the waist",
+   "type": "lining",
+   "also": [
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "lower back lining from waist to hem; its alone render is empty because it faces inward"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M, Spine1/2_M, Hip_L/R_Twist_01",
+    "edges": "single sheet facing inward, thickness share 0.52",
+    "ends": null,
+    "closure": null,
+    "modelled": "lining shape following the back",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Measured in the back half (z -1.3 to +15 cm, back facing share 0.46); the first pass had it as the front split facing.",
+   "reference_value": 1,
+   "technique": [
+    "394 tris, 39 x 27 x 16 cm, z 0.97-1.24 m"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

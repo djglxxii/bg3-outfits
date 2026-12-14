@@ -1,0 +1,337 @@
+{
+ "visual": "HUM_F_CLT_Alfira_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 868,
+    "centroid_cm": [
+     0,
+     104,
+     0
+    ]
+   },
+   "name": "dagged hip overskirt open at the front, ball on each point",
+   "type": "skirt",
+   "also": [
+    "hem",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "deep pointed (dagged) hem, contrast colour on the points"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M, Hip twists, Spine1_M (measured); cloth flag on the mesh",
+    "edges": "open sheet, thickness share 0.14; 4 boundary edges",
+    "ends": "dagged points, each tipped with a ball #02-#08",
+    "closure": "none: open at centre front, wraps the hips at the sides and back",
+    "modelled": "pointed hem",
+    "in_normal_map": "soft creases",
+    "in_colour_only": "two-colour points"
+   },
+   "notes": "Alfira. Material named Bard_Skirt_A_V2.",
+   "reference_value": 3,
+   "technique": [
+    "868 triangles, 30 cm deep",
+    "20 mm off the hips"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     93,
+     10
+    ]
+   },
+   "name": "balls on the overskirt points, pair",
+   "type": "charm",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "hang from the points of #01",
+    "edges": "closed spheres",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "160 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     1,
+     92,
+     16
+    ]
+   },
+   "name": "balls on the overskirt points, pair",
+   "type": "charm",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "points of #01",
+    "edges": "closed spheres",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "160 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     91,
+     16
+    ]
+   },
+   "name": "balls on the overskirt points, back pair",
+   "type": "charm",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "points of #01",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "160 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     91,
+     0
+    ]
+   },
+   "name": "balls on the overskirt points, pair",
+   "type": "charm",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "points of #01",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "160 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     89,
+     -9
+    ]
+   },
+   "name": "balls on the overskirt points, pair",
+   "type": "charm",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "points of #01",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "160 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     15,
+     87,
+     -13
+    ]
+   },
+   "name": "ball on an overskirt point, her right",
+   "type": "charm",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "point of #01",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "80 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     -16,
+     87,
+     -14
+    ]
+   },
+   "name": "ball on an overskirt point, her left",
+   "type": "charm",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "point of #01",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "80 triangles"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 394,
+    "centroid_cm": [
+     21,
+     71,
+     0
+    ]
+   },
+   "name": "long simulated side panel, her right, open at front",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "panel skirt"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "ankle-length panel hanging from the hip"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_R_Twist_01 and Knee_R (measured), from under the overskirt #01; cloth flag, 560-triangle ClothPhysics proxy",
+    "edges": "closed mesh with almost no thickness (0.02): two-sided sheet",
+    "ends": "straight hem at the shin, a contrast band painted with a dagged line",
+    "closure": null,
+    "modelled": "flat panel with soft vertical folds",
+    "in_normal_map": "vertical folds, pattern",
+    "in_colour_only": "printed pattern, hem band"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "394 triangles, 97 cm",
+    "simulated: hangs 68 mm median, 206 mm p90 off the leg"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Alfira_Skirt#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Alfira_Skirt_A_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     -21,
+     71,
+     -1
+    ]
+   },
+   "name": "long simulated side panel, her left",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "panel skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "as #09",
+    "edges": "closed mesh",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #09.",
+   "reference_value": 2,
+   "technique": [
+    "396 triangles"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

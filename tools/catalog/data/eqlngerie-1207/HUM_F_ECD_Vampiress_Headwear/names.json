@@ -1,0 +1,725 @@
+{
+ "visual": "HUM_F_ECD_Vampiress_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#01",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     187,
+     -3
+    ]
+   },
+   "name": "tall swept horn spike pair rising from the crown",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "horn",
+     "note": "long tapering spike with a back spur"
+    }
+   ],
+   "construction": {
+    "held_by": "rises from the crown side (touches #07); rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid, thickness 0.47",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 2,
+   "technique": [
+    "180 triangles",
+    "28 x 15 x 5 cm, z 1.80-1.96",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#02",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 86,
+    "centroid_cm": [
+     0,
+     183,
+     14
+    ]
+   },
+   "name": "small spike at the top centre of the crown",
+   "type": "spike",
+   "also": [
+    "horn"
+   ],
+   "features": [
+    {
+     "type": "spike",
+     "note": "short point"
+    }
+   ],
+   "construction": {
+    "held_by": "on the centre arch #04; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "86 triangles",
+    "1 x 3 x 1 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#03",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 108,
+    "centroid_cm": [
+     0,
+     180,
+     12
+    ]
+   },
+   "name": "short curved horn pair on the crown",
+   "type": "horn",
+   "also": [],
+   "features": [
+    {
+     "type": "horn",
+     "note": "curved point"
+    }
+   ],
+   "construction": {
+    "held_by": "on the centre arch #04; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles",
+    "12 x 8 x 2 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#04",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     178,
+     12
+    ]
+   },
+   "name": "V-shaped thorn arch at the centre of the crown",
+   "type": "circlet",
+   "also": [
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "thorned branch arch"
+    }
+   ],
+   "construction": {
+    "held_by": "centre front of the crown; carries #02, #03, #05, #06, #08; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid, thickness 0.77",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 2,
+   "technique": [
+    "384 triangles",
+    "14 x 8 x 5 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#05",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     178,
+     14
+    ]
+   },
+   "name": "small V-shaped bridge piece under the centre arch",
+   "type": "circlet",
+   "also": [],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "bridge piece"
+    }
+   ],
+   "construction": {
+    "held_by": "joins arch #04 and branches #06; rigid Head_M, 1 influence (measured)",
+    "edges": "open, thickness 0.86",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles",
+    "3 x 3 x 1 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#06",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     177,
+     13
+    ]
+   },
+   "name": "small forked branch pair beside the centre arch",
+   "type": "horn",
+   "also": [],
+   "features": [
+    {
+     "type": "horn",
+     "note": "forked antler-like branch"
+    }
+   ],
+   "construction": {
+    "held_by": "touches #04 and #05; rigid Head_M, 1 influence (measured)",
+    "edges": "open, thickness 0.91",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles",
+    "8 x 3 x 2 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#07",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 1852,
+    "centroid_cm": [
+     0,
+     174,
+     1
+    ]
+   },
+   "name": "openwork thorn ring ornament on each side of the crown",
+   "type": "circlet",
+   "also": [
+    "filigree",
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "curved thorn struts forming an open ring"
+    }
+   ],
+   "construction": {
+    "held_by": "on the crown sides, carries horn #01; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid, thickness 0.64",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 3,
+   "technique": [
+    "1852 triangles",
+    "34 x 18 x 12 cm, z 1.65-1.83",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#08",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 230,
+    "centroid_cm": [
+     0,
+     174,
+     11
+    ]
+   },
+   "name": "curved thorn branch pair sweeping back from the centre",
+   "type": "horn",
+   "also": [
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "horn",
+     "note": "thorned branch"
+    }
+   ],
+   "construction": {
+    "held_by": "from arch #04 to #10; rigid Head_M, 1 influence (measured)",
+    "edges": "open, thickness 0.64",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "230 triangles",
+    "16 x 7 x 6 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#09",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 3588,
+    "centroid_cm": [
+     0,
+     172,
+     13
+    ]
+   },
+   "name": "main thorny crown mass over each side of the head, with spikes and a crescent hook",
+   "type": "circlet",
+   "also": [
+    "horn",
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "jagged thorn mass"
+    },
+    {
+     "type": "horn",
+     "note": "crescent hook on top"
+    }
+   ],
+   "construction": {
+    "held_by": "over the sides of the head; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid, thickness 0.02 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Largest crown piece: rocky relief in the mesh and the normal map. Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 3,
+   "technique": [
+    "3588 triangles",
+    "55 x 26 x 17 cm, z 1.62-1.88",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#10",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 100,
+    "centroid_cm": [
+     0,
+     171,
+     14
+    ]
+   },
+   "name": "small horn segment pair",
+   "type": "horn",
+   "also": [],
+   "features": [
+    {
+     "type": "horn",
+     "note": "short bent segment"
+    }
+   ],
+   "construction": {
+    "held_by": "between branch #08 and spur #11; rigid Head_M, 1 influence (measured)",
+    "edges": "open, thickness 0.61",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles",
+    "10 x 4 x 2 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#11",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     170,
+     14
+    ]
+   },
+   "name": "small blade spur pair",
+   "type": "spike",
+   "also": [],
+   "features": [
+    {
+     "type": "spike",
+     "note": "flat blade spur"
+    }
+   ],
+   "construction": {
+    "held_by": "on #10; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles",
+    "12 x 2 x 5 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#12",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     166,
+     17
+    ]
+   },
+   "name": "curved thorn pair at the temples",
+   "type": "horn",
+   "also": [],
+   "features": [
+    {
+     "type": "horn",
+     "note": "hooked thorn"
+    }
+   ],
+   "construction": {
+    "held_by": "near the forehead band #15; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid, thickness 0.86",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles",
+    "6 x 6 x 2 cm, z 1.63-1.70",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#13",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     165,
+     16
+    ]
+   },
+   "name": "curved thorn pair with a side spur at the temples",
+   "type": "horn",
+   "also": [],
+   "features": [
+    {
+     "type": "horn",
+     "note": "thorn with spur"
+    }
+   ],
+   "construction": {
+    "held_by": "touches the forehead band #15; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid, thickness 0.94",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles",
+    "10 x 6 x 4 cm",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#14",
+   "match": {
+    "mesh": "Headwear.Piercing.A",
+    "triangles": 2192,
+    "centroid_cm": [
+     0,
+     164,
+     0
+    ]
+   },
+   "name": "star earring pair with a black cabochon, two jump rings and a crystal drop",
+   "type": "earring",
+   "also": [
+    "gem",
+    "ring",
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "earring",
+     "note": "hook loop at the top"
+    },
+    {
+     "type": "gem",
+     "note": "domed black cabochon and a bipyramid drop"
+    },
+    {
+     "type": "ring",
+     "note": "two jump rings between star and drop"
+    }
+   ],
+   "construction": {
+    "held_by": "at the ears, rigid Head_M, 1 influence (measured); separate mesh Headwear.Piercing.A",
+    "edges": "open sheet, thickness 0.67, 652 boundary edges (measured)",
+    "ends": "hook at the top, crystal point at the bottom",
+    "closure": null,
+    "modelled": "openwork star, cabochon, rings, crystal",
+    "in_normal_map": "petal detail",
+    "in_colour_only": "brown frame, black stone"
+   },
+   "notes": "Same star outline as the chest brooch (Body_v3 #12).",
+   "reference_value": 3,
+   "technique": [
+    "2,192 triangles for the pair, 17 x 9 x 3 cm, 6,905 texels/m",
+    "the drop is fixed: no physics on the headwear"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "earrings"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#15",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     164,
+     17
+    ]
+   },
+   "name": "narrow arc band across the forehead",
+   "type": "circlet",
+   "also": [],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "thin curved band"
+    }
+   ],
+   "construction": {
+    "held_by": "across the brow (touches #12, #13, #16); rigid Head_M, 1 influence (measured)",
+    "edges": "open, thickness 1.0 (measured): doubled",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles",
+    "4 x 2 x 0 cm, z 1.63-1.65",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Headwear#16",
+   "match": {
+    "mesh": "Headwear.A",
+    "triangles": 162,
+    "centroid_cm": [
+     0,
+     162,
+     15
+    ]
+   },
+   "name": "pointed jewel ornament at the centre of the forehead",
+   "type": "medallion",
+   "also": [
+    "spike"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "faceted pointed ornament"
+    }
+   ],
+   "construction": {
+    "held_by": "centre of the brow under the band #15; rigid Head_M, 1 influence (measured)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "the whole shape",
+    "in_normal_map": null,
+    "in_colour_only": "brown or black"
+   },
+   "notes": "Off-skin figures for the head are against the body without a head: ignore them.",
+   "reference_value": 2,
+   "technique": [
+    "162 triangles",
+    "4 x 8 x 8 cm, z 1.59-1.67",
+    "one material shared with the arms, gloves and boots (EQL_ECD_A)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-crown",
+    "what": "thorn and horn crown round the head, with star earrings",
+    "role": "crown part"
+   }
+  }
+ ]
+}

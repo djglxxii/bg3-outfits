@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Myrkul_Plate_Headwear_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Headwear_C#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Headwear_C_Mesh",
+    "triangles": 2737,
+    "centroid_cm": [
+     0,
+     171,
+     -1
+    ]
+   },
+   "name": "spiked hood",
+   "type": "hood",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2737 triangles, 22.9 x 29.7 x 22.6 cm, off skin median 161.61 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.401, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

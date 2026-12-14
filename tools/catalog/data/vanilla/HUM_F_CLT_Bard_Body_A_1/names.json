@@ -1,0 +1,329 @@
+{
+ "visual": "HUM_F_CLT_Bard_Body_A_1",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     156,
+     0
+    ]
+   },
+   "name": "stand collar with a frilled top edge and a jabot, over the jerkin's leather neck",
+   "type": "collar",
+   "also": [
+    "jabot",
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "frill round the top of the stand collar, normal map only"
+    },
+    {
+     "type": "ruffle",
+     "note": "jabot: one smooth modelled lump at the throat; its folds are in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck, Neck_M, Chest_M (measured)",
+    "edges": "open sheet, thickness share 0; top edge plain in the mesh",
+    "ends": "jabot ends on the chest over #05",
+    "closure": "none visible",
+    "modelled": "stand collar tube, the jerkin's leather neck, and the jabot as one rounded volume",
+    "in_normal_map": "the top frill and all jabot folds",
+    "in_colour_only": "Custom_2 shirt 0.56, leather 0.44"
+   },
+   "notes": "Clay without the normal map shows a smooth tube and a smooth lump: frill and jabot folds are all normal map.",
+   "reference_value": 3,
+   "technique": [
+    "492 triangles, 14 cm",
+    "jabot = one modelled lump with folds painted in the normal map"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 670,
+    "centroid_cm": [
+     0,
+     144,
+     3
+    ]
+   },
+   "name": "leather shoulder caps of the jerkin, pair",
+   "type": "sleeve",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "short leather cap over the shirt sleeve"
+    }
+   ],
+   "construction": {
+    "held_by": "over the shoulder, shoulder twists and Chest_M (measured)",
+    "edges": "open sheet, thickness share 0.54",
+    "ends": "cap hem free over the shirt sleeve",
+    "closure": "none",
+    "modelled": "flaps",
+    "in_normal_map": "grain",
+    "in_colour_only": "leather primary 1.0"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "670 triangles for the pair, intertwined group",
+    "mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 1982,
+    "centroid_cm": [
+     0,
+     133,
+     3
+    ]
+   },
+   "name": "full shirt sleeves, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "full sleeve with folds at the elbow"
+    }
+   ],
+   "construction": {
+    "held_by": "shoulder to wrist, Shoulder, Elbow and twist bones (measured)",
+    "edges": "open sheet, thickness share 0.017",
+    "ends": "end in the cuffs #07/#08",
+    "closure": "none",
+    "modelled": "sleeve tube with folds",
+    "in_normal_map": "creases",
+    "in_colour_only": "cloth primary/tertiary mix"
+   },
+   "notes": "The shirt is only its sleeves; the torso is cut away under the jerkin.",
+   "reference_value": 2,
+   "technique": [
+    "1,982 triangles for the pair",
+    "elbow folds modelled; skinned to Elbow and Elbow_Twist"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 636,
+    "centroid_cm": [
+     0,
+     130,
+     8
+    ]
+   },
+   "name": "quilted jerkin, back panel with a centre vent",
+   "type": "waistcoat",
+   "also": [
+    "quilting",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "quilting",
+     "note": "diamond quilting in the normal map"
+    },
+    {
+     "type": "panel",
+     "note": "back vent at the hem"
+    }
+   ],
+   "construction": {
+    "held_by": "on the torso, Chest_M, Root_M, spine (measured)",
+    "edges": "open single sheet, thickness share 0",
+    "ends": "hem free with a centre back vent",
+    "closure": "none",
+    "modelled": "flat panel and vent",
+    "in_normal_map": "diamond quilting",
+    "in_colour_only": "leather primary 0.57, metal 0.43"
+   },
+   "notes": "Quilting entirely in the normal map.",
+   "reference_value": 2,
+   "technique": [
+    "636 triangles, 56 cm tall"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     128,
+     -6
+    ]
+   },
+   "name": "quilted jerkin, front panel with V neck and split skirts",
+   "type": "waistcoat",
+   "also": [
+    "quilting",
+    "placket"
+   ],
+   "features": [
+    {
+     "type": "quilting",
+     "note": "diamond quilting in the normal map"
+    },
+    {
+     "type": "placket",
+     "note": "centre front band"
+    }
+   ],
+   "construction": {
+    "held_by": "on the torso, Chest_M, spine, Root_M, hip twists (measured)",
+    "edges": "open single sheet, thickness share 0",
+    "ends": "front skirts split at centre",
+    "closure": "centre front; fastening only drawn",
+    "modelled": "V neck and split hem",
+    "in_normal_map": "quilting, placket",
+    "in_colour_only": "leather 0.57"
+   },
+   "notes": "Single sheet with no thickness at the hem.",
+   "reference_value": 2,
+   "technique": [
+    "896 triangles, 62 cm tall",
+    "median 10 mm off the skin"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 322,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "ruffled wrist frills, pair",
+   "type": "ruffle",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "flared frill round the hand"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wrist, Wrist_L/R and thumb (measured)",
+    "edges": "open sheet, thickness share 0.31",
+    "ends": "free outer edge",
+    "closure": "none",
+    "modelled": "flare",
+    "in_normal_map": "edge waves",
+    "in_colour_only": "accent colour 0.72"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "322 triangles for the pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 132,
+    "centroid_cm": [
+     -59,
+     119,
+     -3
+    ]
+   },
+   "name": "flared shirt cuff at the wrist, her left",
+   "type": "cuff",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "band about 8 cm, flaring towards the hand, thin turned lip at the lower edge"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wrist, Wrist_L (measured)",
+    "edges": "open sheet, thickness share 0.31; a narrow turned lip at the hand edge",
+    "ends": "lower edge free over the wrist frill #06",
+    "closure": "none",
+    "modelled": "flared band",
+    "in_normal_map": "none",
+    "in_colour_only": "accent 1.0"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "132 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_Bard_Body_A_1#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Bard_Body_A_Mesh2",
+    "triangles": 132,
+    "centroid_cm": [
+     59,
+     119,
+     -2
+    ]
+   },
+   "name": "flared turn-back sleeve cuff, her right",
+   "type": "cuff",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "wide flared cuff"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wrist, Wrist_R (measured)",
+    "edges": "open sheet, thickness share 0.27",
+    "ends": null,
+    "closure": "none",
+    "modelled": "flared band",
+    "in_normal_map": "none",
+    "in_colour_only": "accent 1.0"
+   },
+   "notes": "Mirror of #07.",
+   "reference_value": 1,
+   "technique": [
+    "132 triangles"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

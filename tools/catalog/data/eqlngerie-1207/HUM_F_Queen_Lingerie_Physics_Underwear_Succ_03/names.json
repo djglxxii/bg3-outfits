@@ -1,0 +1,781 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#01",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 178,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "succubus harness shoulder strap, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#01. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "178 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#02",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 262,
+    "centroid_cm": [
+     0,
+     146,
+     -11
+    ]
+   },
+   "name": "succubus harness strap with O-ring, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#03. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "262 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#03",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 218,
+    "centroid_cm": [
+     4,
+     146,
+     -13
+    ]
+   },
+   "name": "succubus harness chest chain, low-poly",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#04. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "218 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#04",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 147,
+    "centroid_cm": [
+     0,
+     144,
+     9
+    ]
+   },
+   "name": "succubus harness back shoulder strap, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#07. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "147 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#05",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 304,
+    "centroid_cm": [
+     -1,
+     143,
+     -13
+    ]
+   },
+   "name": "succubus harness centre gore strap with ring and chain, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#08. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "304 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#06",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 360,
+    "centroid_cm": [
+     0,
+     143,
+     0
+    ]
+   },
+   "name": "succubus harness front ring junction with three straps, low-poly",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#05. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "360 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#07",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 212,
+    "centroid_cm": [
+     0,
+     141,
+     -15
+    ]
+   },
+   "name": "succubus harness cup-edge strap, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#06. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "212 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#08",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 130,
+    "centroid_cm": [
+     0,
+     141,
+     -11
+    ]
+   },
+   "name": "succubus harness cup-edge strap, short, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#06. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "130 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#09",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     139,
+     -16
+    ]
+   },
+   "name": "succubus harness bra cup, low-poly",
+   "type": "bra",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#09. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "232 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#10",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 222,
+    "centroid_cm": [
+     0,
+     135,
+     -5
+    ]
+   },
+   "name": "succubus harness side band with ring, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#11. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "222 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#11",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 222,
+    "centroid_cm": [
+     0,
+     133,
+     6
+    ]
+   },
+   "name": "succubus harness back strap with ring, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#13. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "222 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#12",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     131,
+     -13
+    ]
+   },
+   "name": "succubus harness underbust band and drop strap, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#12. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "200 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#13",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 268,
+    "centroid_cm": [
+     0,
+     129,
+     -4
+    ]
+   },
+   "name": "succubus harness small rings and tabs, low-poly",
+   "type": "ring",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#17. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "268 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#14",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     121,
+     -3
+    ]
+   },
+   "name": "succubus harness waist belt with buckle, low-poly",
+   "type": "belt",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#15. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "260 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#15",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 441,
+    "centroid_cm": [
+     1,
+     119,
+     0
+    ]
+   },
+   "name": "succubus harness belt hanger pieces, low-poly",
+   "type": "tab",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#16. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "441 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#16",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 276,
+    "centroid_cm": [
+     11,
+     115,
+     6
+    ]
+   },
+   "name": "succubus harness hip chain with ring end, her right, low-poly",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#18. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "276 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#17",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 190,
+    "centroid_cm": [
+     -12,
+     114,
+     6
+    ]
+   },
+   "name": "succubus harness hip chain, her left, low-poly",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#21. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "190 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#18",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 204,
+    "centroid_cm": [
+     -11,
+     114,
+     -8
+    ]
+   },
+   "name": "succubus harness hip chain, front left, low-poly",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#19. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "204 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#19",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     113,
+     -10
+    ]
+   },
+   "name": "succubus harness hip strap with clip, low-poly",
+   "type": "strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#18. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "280 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#20",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     110,
+     5
+    ]
+   },
+   "name": "succubus harness back hip chain, low-poly",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#20. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "336 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#21",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     108,
+     2
+    ]
+   },
+   "name": "succubus harness short chain segment, low-poly",
+   "type": "chain",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#20. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "208 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#22",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 1247,
+    "centroid_cm": [
+     1,
+     107,
+     -2
+    ]
+   },
+   "name": "succubus harness strappy thong, low-poly",
+   "type": "briefs",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#22. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "1,247 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#23",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 197,
+    "centroid_cm": [
+     0,
+     101,
+     -10
+    ]
+   },
+   "name": "succubus harness garter drop strap with ring, front, low-poly",
+   "type": "garter strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#23. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "197 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#24",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 202,
+    "centroid_cm": [
+     0,
+     101,
+     13
+    ]
+   },
+   "name": "succubus harness garter drop strap with ring, back, low-poly",
+   "type": "garter strap",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#24. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "202 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Succ_03#25",
+   "match": {
+    "mesh": "Body.Underwear.Succ",
+    "triangles": 394,
+    "centroid_cm": [
+     0,
+     90,
+     -1
+    ]
+   },
+   "name": "succubus harness thigh band with buckle, low-poly",
+   "type": "garter",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's succubus underwear harness, a reduced 7,190-triangle version refitted by Skirbie and cloth-flagged with a proxy of the same count; see the vanilla original for construction. Same construction as HUM_F_Queen_Lingerie_Underwear_Succ#25. Cut for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "394 triangles, cloth-simulated, mesh Body.Underwear.Succ"
+   ]
+  }
+ ]
+}

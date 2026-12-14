@@ -1,0 +1,1170 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Pillar_Body_Base",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#01",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 1208,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "stiff standing collar with a front opening, patterned band between raised metal edges",
+   "type": "collar",
+   "also": [
+    "choker",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stiff band 12 x 11 cm round the neck, closed shell, open at centre front with pointed tips"
+    },
+    {
+     "type": "piping",
+     "note": "raised rolled metal edge top and bottom, modelled"
+    },
+    {
+     "type": "interlace",
+     "note": "woven strand pattern on the band, normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "sits round the neck, skinned to Neck_M (450 verts) and Chest_M (156), max 3 influences (measured)",
+    "edges": "closed shell, thickness share 0.90 (measured); rolled edges modelled",
+    "ends": null,
+    "closure": "none modelled; the gap at the front would carry the gem #02 as the fastening (from the pictures)",
+    "modelled": "band, rolled edges, front tips",
+    "in_normal_map": "interlace pattern",
+    "in_colour_only": "metal 0.55 / leather 0.45 of UV area (measured)"
+   },
+   "notes": "The halter straps #03 and the gem #02 hang from it. Same Larian material name family as the Flaming Fist tabard (material name, measured).",
+   "reference_value": 3,
+   "technique": [
+    "1,208 triangles, 12 x 6 x 11 cm, off skin 17 mm median (stands off the neck)",
+    "pattern only in the normal map at 945 texels/m; edges as geometry"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-support",
+    "what": "collar, gem, halter straps, cups and back strap",
+    "role": "anchor of the halter at the neck"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#02",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     153,
+     -4
+    ]
+   },
+   "name": "teardrop gem in a raised setting at the collar front",
+   "type": "gem",
+   "also": [
+    "pendant",
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "oval cabochon in a teardrop bezel, 2 x 3 cm, modelled"
+    },
+    {
+     "type": "clasp",
+     "note": "covers the collar's front opening and the halter junction"
+    }
+   ],
+   "construction": {
+    "held_by": "on the collar front over the meeting point of the halter straps #03; Chest_M 154, Neck_M 88, max 2 influences (measured)",
+    "edges": "closed shell, thickness share 0.62 (measured)",
+    "ends": null,
+    "closure": "reads as the collar's front fastening (from the pictures)",
+    "modelled": "bezel and domed stone",
+    "in_normal_map": "bead rim on the bezel",
+    "in_colour_only": "metal 1.0 of UV area (measured)"
+   },
+   "notes": "Hides the joint where both halter straps meet the collar; the straps do not pass through anything here.",
+   "reference_value": 3,
+   "technique": [
+    "480 triangles, 2 x 3 x 1 cm",
+    "touches collar #01 and halter #03 (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-support",
+    "what": "collar, gem, halter straps, cups and back strap",
+    "role": "front ornament hiding the strap joint"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#03",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 1360,
+    "centroid_cm": [
+     0,
+     146,
+     -9
+    ]
+   },
+   "name": "halter straps in a V from the collar front to small rings at the cup tips",
+   "type": "halter",
+   "also": [
+    "strap",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "two flat leather straps, one piece, meeting at a fold under the gem"
+    },
+    {
+     "type": "ring",
+     "note": "small modelled ring at each lower end; the cup tip hangs from it"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the collar #01 at the gem #02; Chest_M 670, Neck_M 14 (measured)",
+    "edges": "closed flat strap, thickness share 0.91 (measured)",
+    "ends": "top: both straps fold together under the gem; bottom: strap wraps a small ring, the cup tip #05 hooks into that ring (from the pictures)",
+    "closure": "none; would come off with the collar",
+    "modelled": "straps and both rings",
+    "in_normal_map": null,
+    "in_colour_only": "leather 0.95, metal 0.05 (rings) (measured)"
+   },
+   "notes": "The ring-to-cup link is a real strap end: strap round the ring, cup point through it.",
+   "reference_value": 3,
+   "technique": [
+    "1,360 triangles for both straps with their rings, 14 x 11 x 8 cm",
+    "off skin 5.5 mm median: laid close over the chest"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-support",
+    "what": "collar, gem, halter straps, cups and back strap",
+    "role": "carries the cups from the collar"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#04",
+   "match": {
+    "mesh": "Body.Arms.Bands",
+    "triangles": 1144,
+    "centroid_cm": [
+     0,
+     139,
+     5
+    ]
+   },
+   "name": "upper-arm bands, wide patterned cuffs with raised metal rims, pair",
+   "type": "armband",
+   "also": [
+    "cuff",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "armband",
+     "note": "rigid-looking tube 9.5 cm tall round the upper arm, closed shell"
+    },
+    {
+     "type": "piping",
+     "note": "raised rolled rim at both edges, metal colour"
+    },
+    {
+     "type": "embossing",
+     "note": "diamond and chevron relief, normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "round the upper arm, skinned to Shoulder_*_Twist_01 and _02 (about 150 and 135 verts per side), max 3 influences (measured)",
+    "edges": "closed tube with rolled rims, thickness share 0.47 (measured)",
+    "ends": null,
+    "closure": "none; slides over the hand",
+    "modelled": "tube and rims",
+    "in_normal_map": "diamond pattern",
+    "in_colour_only": "leather 0.57 / metal 0.43 of UV area (measured)"
+   },
+   "notes": "Same pattern family as the forearm cuffs #09/#10. Separate mesh Body.Arms.Bands.",
+   "reference_value": 2,
+   "technique": [
+    "1,144 triangles for the pair (572 each), off skin 3.9 mm median",
+    "skinned across both twist bones so it turns with the arm, not rigid"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-arm-jewellery",
+    "what": "upper-arm bands, forearm cuffs and bangles",
+    "role": "upper-arm band"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#05",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 3968,
+    "centroid_cm": [
+     0,
+     138,
+     -14
+    ]
+   },
+   "name": "triangle bikini cups, pair, smooth leather with a pinched point",
+   "type": "bra",
+   "also": [
+    "bikini"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "triangle cups 11 cm tall, gathered at the top point, modelled folds"
+    },
+    {
+     "type": "trim",
+     "note": "thin raised edge round each cup"
+    }
+   ],
+   "construction": {
+    "held_by": "cup point hangs from the halter ring #03; sides held by the back strap #08 and the centre bridge #06/#07; Chest_M only (measured)",
+    "edges": "closed shell, thickness share 0.96 (measured); rolled edge",
+    "ends": null,
+    "closure": "the back strap clasp (#08) opens it",
+    "modelled": "cup volume, point gathers, edge",
+    "in_normal_map": "soft creases",
+    "in_colour_only": "cloth 1.0 of UV area (measured)"
+   },
+   "notes": "Skin tight as a real cup would be; the gathers at the point show the ring pulling.",
+   "reference_value": 3,
+   "technique": [
+    "3,968 triangles for the pair (1,984 each), the densest part of the set",
+    "off skin 4 mm median: tight on the breast, all on Chest_M"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-support",
+    "what": "collar, gem, halter straps, cups and back strap",
+    "role": "cups"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#06",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 168,
+    "centroid_cm": [
+     -2,
+     133,
+     -14
+    ]
+   },
+   "name": "centre-front bridge strip, her left half, from the left cup to the centre ring",
+   "type": "strap",
+   "also": [
+    "bra"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "short flat strip 4 x 1 cm"
+    }
+   ],
+   "construction": {
+    "held_by": "between the left cup #05 and the ring on #07 (touches both, measured)",
+    "edges": "open strip, thickness share 0.96 (measured)",
+    "ends": "cup end tucked under the cup; ring end butts the ring (from the pictures)",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": "leather 1.0 (measured)"
+   },
+   "notes": "Half of the centre bridge; the other half and the ring are #07.",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 4 x 1 x 0.5 cm, Chest_M"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-support",
+    "what": "collar, gem, halter straps, cups and back strap",
+    "role": "centre bridge, left half"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#07",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 456,
+    "centroid_cm": [
+     1,
+     133,
+     -14
+    ]
+   },
+   "name": "centre-front bridge strip with the centre ring, her right half",
+   "type": "ring",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "round ring about 1 cm across joining the two bridge halves"
+    },
+    {
+     "type": "strap",
+     "note": "flat strip from the right cup, wrapped round the ring"
+    }
+   ],
+   "construction": {
+    "held_by": "between the right cup #05 and the left half #06 (measured touches)",
+    "edges": "strip closed, thickness share 0.98 (measured)",
+    "ends": "strip end wraps round the ring; the left half #06 butts the ring without passing through (from the pictures)",
+    "closure": null,
+    "modelled": "strip and ring",
+    "in_normal_map": null,
+    "in_colour_only": "leather 0.70 / metal 0.30 (measured)"
+   },
+   "notes": "The classic ring-front bikini join; only one side really loops through it.",
+   "reference_value": 2,
+   "technique": [
+    "456 triangles, 5 x 1 x 0.5 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-support",
+    "what": "collar, gem, halter straps, cups and back strap",
+    "role": "centre ring"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#08",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 1808,
+    "centroid_cm": [
+     0,
+     132,
+     4
+    ]
+   },
+   "name": "back strap round the ribcage with a figure-eight clasp at the centre back",
+   "type": "strap",
+   "also": [
+    "clasp",
+    "link"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat leather band 25 x 20 cm footprint, from cup side to cup side round the back"
+    },
+    {
+     "type": "clasp",
+     "note": "figure-eight (two-loop) metal clasp at centre back, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the outer edge of each cup #05 round the back; Chest_M only (measured)",
+    "edges": "open band, thickness share 0.89 (measured)",
+    "ends": "ends tucked under the cup sides (from the pictures)",
+    "closure": "figure-eight clasp at centre back: the strap halves would hook into its two loops",
+    "modelled": "band and clasp",
+    "in_normal_map": null,
+    "in_colour_only": "leather 0.90 / metal 0.10 (measured)"
+   },
+   "notes": "Gives the set a believable opening: the back clasp.",
+   "reference_value": 2,
+   "technique": [
+    "1,808 triangles with the clasp, off skin 12 mm median (sits off the skin at the spine)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-support",
+    "what": "collar, gem, halter straps, cups and back strap",
+    "role": "back strap and closure"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#09",
+   "match": {
+    "mesh": "Body.Arms",
+    "triangles": 540,
+    "centroid_cm": [
+     47,
+     126,
+     2
+    ]
+   },
+   "name": "forearm cuff near the elbow, her right, patterned with metal rims",
+   "type": "cuff",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "short flared tube 9 cm long"
+    },
+    {
+     "type": "piping",
+     "note": "raised rims both ends"
+    },
+    {
+     "type": "embossing",
+     "note": "diamond relief, normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "round the forearm by the elbow, Elbow_R 217, Elbow_Twist_R 53, max 2 influences (measured)",
+    "edges": "closed tube, thickness share 0.83 (measured)",
+    "ends": null,
+    "closure": "none; slides on",
+    "modelled": "tube, rims",
+    "in_normal_map": "diamond pattern",
+    "in_colour_only": "leather 0.55 / metal 0.45 (measured)"
+   },
+   "notes": "Only her right arm has this short cuff and the bangles; her left has the long bracer #10 (asymmetric).",
+   "reference_value": 2,
+   "technique": [
+    "540 triangles, off skin 3.7 mm median"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-arm-jewellery",
+    "what": "upper-arm bands, forearm cuffs and bangles",
+    "role": "short cuff, right"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#10",
+   "match": {
+    "mesh": "Body.Arms",
+    "triangles": 1080,
+    "centroid_cm": [
+     -51,
+     124,
+     1
+    ]
+   },
+   "name": "long forearm bracer, her left, elbow to wrist, fine meander pattern",
+   "type": "cuff",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "tapered tube 13 cm tall"
+    },
+    {
+     "type": "piping",
+     "note": "raised rims both ends"
+    },
+    {
+     "type": "embossing",
+     "note": "fine key pattern, normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "on the left forearm, Elbow_Twist_L 276, Elbow_L 188, Wrist_L 76, max 3 influences (measured)",
+    "edges": "closed tube, thickness share 0.86 (measured)",
+    "ends": null,
+    "closure": "none; slides on",
+    "modelled": "tube, rims",
+    "in_normal_map": "key pattern",
+    "in_colour_only": "leather 0.75 / metal 0.25 (measured)"
+   },
+   "notes": "Asymmetric set: long bracer left, short cuff plus bangles right.",
+   "reference_value": 2,
+   "technique": [
+    "1,080 triangles, off skin 2.3 mm median: skin tight",
+    "weights spread over three bones so it twists with the wrist"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-arm-jewellery",
+    "what": "upper-arm bands, forearm cuffs and bangles",
+    "role": "long bracer, left"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#11",
+   "match": {
+    "mesh": "Body.Arms",
+    "triangles": 576,
+    "centroid_cm": [
+     54,
+     122,
+     0
+    ]
+   },
+   "name": "loose bangle, her right forearm, the upper of the two plain rings",
+   "type": "bangle",
+   "also": [
+    "bracelet",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "bangle",
+     "note": "plain round-section metal ring 6 cm across"
+    }
+   ],
+   "construction": {
+    "held_by": "around the forearm, skinned only to Elbow_Twist_R (288 verts) (measured)",
+    "edges": "solid ring, thickness share 0.0 (measured: no inner surface within 6 mm, a thick closed torus)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "whole ring",
+    "in_normal_map": null,
+    "in_colour_only": "metal 1.0 (measured)"
+   },
+   "notes": "One bone only, so it moves rigidly with the forearm twist; it does not slide.",
+   "reference_value": 2,
+   "technique": [
+    "576 triangles, 4.5 x 6 x 6 cm",
+    "off skin 6.5 mm median, p90 11 mm: hangs loose off the arm, tilted"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-arm-jewellery",
+    "what": "upper-arm bands, forearm cuffs and bangles",
+    "role": "loose bangle"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#12",
+   "match": {
+    "mesh": "Body.Arms",
+    "triangles": 504,
+    "centroid_cm": [
+     56,
+     121,
+     -1
+    ]
+   },
+   "name": "wrist cuff, her right, short patterned band with metal rims",
+   "type": "cuff",
+   "also": [
+    "bracelet"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "short tube 6 cm"
+    },
+    {
+     "type": "piping",
+     "note": "rims both ends"
+    },
+    {
+     "type": "embossing",
+     "note": "chevron relief, normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "at the wrist, Elbow_Twist_R 142, Wrist_R 110 (measured)",
+    "edges": "closed tube, thickness share 0.75 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "tube, rims",
+    "in_normal_map": "chevron pattern",
+    "in_colour_only": "metal 0.5 / leather 0.5 (measured)"
+   },
+   "notes": "The two bangles #11/#13 sit either side of it.",
+   "reference_value": 2,
+   "technique": [
+    "504 triangles, off skin 3.6 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-arm-jewellery",
+    "what": "upper-arm bands, forearm cuffs and bangles",
+    "role": "wrist cuff, right"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#13",
+   "match": {
+    "mesh": "Body.Arms",
+    "triangles": 576,
+    "centroid_cm": [
+     57,
+     120,
+     -1
+    ]
+   },
+   "name": "loose bangle at the wrist, her right, the lower plain ring",
+   "type": "bangle",
+   "also": [
+    "bracelet",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "bangle",
+     "note": "plain round-section metal ring"
+    }
+   ],
+   "construction": {
+    "held_by": "round the wrist, Elbow_Twist_R 165, Wrist_R 123 (measured)",
+    "edges": "solid ring, thickness share 0.37 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "metal 1.0 (measured)"
+   },
+   "notes": "Touches the wrist cuff #12 (measured).",
+   "reference_value": 2,
+   "technique": [
+    "576 triangles, off skin 7.2 mm median, p90 12.5 mm: loose, tilted"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-arm-jewellery",
+    "what": "upper-arm bands, forearm cuffs and bangles",
+    "role": "loose bangle"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#14",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 860,
+    "centroid_cm": [
+     0,
+     117,
+     -3
+    ]
+   },
+   "name": "thin metal waist chain, open at the front where the plaque sits",
+   "type": "chain",
+   "also": [
+    "belt",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "single round strand, 24 x 17 cm loop; twisted texture, no modelled links"
+    }
+   ],
+   "construction": {
+    "held_by": "round the waist, Spine1_M only (measured)",
+    "edges": "single closed strand, thickness share 1.0 (measured)",
+    "ends": "both ends butt the plaque #15 (from the pictures)",
+    "closure": "none real; the plaque would be the clasp",
+    "modelled": "strand",
+    "in_normal_map": "twist",
+    "in_colour_only": "metal 1.0 (measured)"
+   },
+   "notes": "Decoration only: nothing hangs from it (touches only #15, measured).",
+   "reference_value": 2,
+   "technique": [
+    "860 triangles, off skin 1.4 mm median: lies on the skin"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "waist chain"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#15",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 270,
+    "centroid_cm": [
+     0,
+     112,
+     -12
+    ]
+   },
+   "name": "small octagonal plaque on the waist chain, centre front",
+   "type": "plate",
+   "also": [
+    "clasp"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "flat bevelled plate 4 x 1.4 cm, recessed centre"
+    }
+   ],
+   "construction": {
+    "held_by": "joins the two ends of the waist chain #14; Spine1_M (measured)",
+    "edges": "closed, thickness share 0.77 (measured)",
+    "ends": null,
+    "closure": "reads as the chain's clasp (from the pictures)",
+    "modelled": "plate, bevel",
+    "in_normal_map": "recess",
+    "in_colour_only": "metal 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 3.9 x 1.4 x 0.5 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "chain plaque"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#16",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     112,
+     -1
+    ]
+   },
+   "name": "hip rings, one each side, where four straps meet",
+   "type": "ring",
+   "also": [
+    "d-ring"
+   ],
+   "features": [
+    {
+     "type": "ring",
+     "note": "round metal ring about 2.5 cm across, 16-sided section"
+    }
+   ],
+   "construction": {
+    "held_by": "at each hip, Root_M only (measured); joins the panty straps #18 and the panel straps #17/#19",
+    "edges": "solid ring, thickness share 1.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "metal (dye mask none, measured)"
+   },
+   "notes": "The junction of the hip harness. Straps wrap it (from the pictures of #17, #18).",
+   "reference_value": 2,
+   "technique": [
+    "432 triangles for the pair (216 each)",
+    "off skin 2.8 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "hip junction ring"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#17",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     111,
+     5
+    ]
+   },
+   "name": "back panel strap, from each hip ring to the back flap",
+   "type": "strap",
+   "also": [
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap 3.6 cm tall footprint, one per side"
+    }
+   ],
+   "construction": {
+    "held_by": "from the hip ring #16 to the back flap #20 (touches both, measured); Root_M",
+    "edges": "open strap, thickness share 0.64 (measured)",
+    "ends": "ring end wraps the ring; other end ends under the flap (from the pictures)",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": "leather 1.0 (measured)"
+   },
+   "notes": "Holds up the back panel #24 by way of its flap.",
+   "reference_value": 2,
+   "technique": [
+    "428 triangles for the pair, off skin 5.9 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "back panel strap"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#18",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 2848,
+    "centroid_cm": [
+     0,
+     110,
+     0
+    ]
+   },
+   "name": "high-cut panty side straps, front and back strap to each hip ring, each ending in a small ring",
+   "type": "strap",
+   "also": [
+    "briefs",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "two flat straps per side, from the pouch corners up to the hip"
+    },
+    {
+     "type": "ring",
+     "note": "small ring at each strap end, hooked to the hip ring #16"
+    }
+   ],
+   "construction": {
+    "held_by": "from the panty pouch #22 up to the hip ring #16; Root_M 957, Spine1_M 475 (measured)",
+    "edges": "closed straps, thickness share 0.93 (measured)",
+    "ends": "pouch end continuous with the pouch; hip end through a small ring (from the pictures)",
+    "closure": null,
+    "modelled": "straps, small rings",
+    "in_normal_map": null,
+    "in_colour_only": "leather 0.90 / metal 0.10 (measured)"
+   },
+   "notes": "The panty is a pouch #22 plus these straps; the larger-bust fit splits them into front and back pieces.",
+   "reference_value": 2,
+   "technique": [
+    "2,848 triangles for the pair (1,424 each)",
+    "off skin 2.9 mm: tight"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "panty side straps"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#19",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 588,
+    "centroid_cm": [
+     0,
+     109,
+     -6
+    ]
+   },
+   "name": "front panel strap, from each hip ring down to the front flap",
+   "type": "strap",
+   "also": null,
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat strap angled down to the front, one per side"
+    }
+   ],
+   "construction": {
+    "held_by": "from the hip ring #16 to the front flap #21 (touches #16, #21, #25, measured); Root_M",
+    "edges": "open strap, thickness share 0.82 (measured)",
+    "ends": "ends under the flap (from the pictures)",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": "leather 1.0 (measured)"
+   },
+   "notes": "Carries the front panel #25 (hangs_from, measured).",
+   "reference_value": 2,
+   "technique": [
+    "588 triangles for the pair, off skin 4.7 mm median, p90 14 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "front panel strap"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#20",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     109,
+     11
+    ]
+   },
+   "name": "back flaps, small pointed tabs where the back straps meet the back panel",
+   "type": "tab",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "shield-shaped tab 8 x 3 cm, raised rim in the colour map"
+    }
+   ],
+   "construction": {
+    "held_by": "covers the joint of the back strap #17 and the back panel #24 (touches both, measured); Root_M",
+    "edges": "closed, thickness share 0.48 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "tab",
+    "in_normal_map": "rim stitching",
+    "in_colour_only": "metal colour (measured 1.0)"
+   },
+   "notes": "Hides the panel's top edge; nothing visibly sews it on.",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles for the pair, off skin 10 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "back joint cover"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#21",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     104,
+     -11
+    ]
+   },
+   "name": "front flaps, small pointed tabs where the front straps meet the front panel",
+   "type": "tab",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "tab",
+     "note": "shield-shaped tab 7 x 2.4 cm"
+    }
+   ],
+   "construction": {
+    "held_by": "covers the joint of front strap #19 and front panel #25 (touches both, measured); Root_M",
+    "edges": "closed, thickness share 0.89 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "tab",
+    "in_normal_map": "rim stitching",
+    "in_colour_only": "metal colour (measured 1.0)"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "432 triangles for the pair, off skin 16.5 mm (stands on the panel top)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "front joint cover"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#22",
+   "match": {
+    "mesh": "Body.Panties",
+    "triangles": 2240,
+    "centroid_cm": [
+     0,
+     98,
+     3
+    ]
+   },
+   "name": "panty pouch, front and back triangles, smooth cloth with a rolled top edge",
+   "type": "briefs",
+   "also": [
+    "bikini"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "front triangle and narrow back, one piece through the crotch"
+    },
+    {
+     "type": "hem",
+     "note": "rolled top edge, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "held by the side straps #18; Root_M 966, hip twists 156 (measured)",
+    "edges": "closed shell, thickness share 0.88 (measured)",
+    "ends": null,
+    "closure": "none; the strap rings at the hip would unhook",
+    "modelled": "pouch, rolled edge",
+    "in_normal_map": "creases",
+    "in_colour_only": "cloth 1.0 (measured)"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,240 triangles, off skin 4 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "panty pouch"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#23",
+   "match": {
+    "mesh": "Body.Set.Base",
+    "triangles": 672,
+    "centroid_cm": [
+     -10,
+     83,
+     0
+    ]
+   },
+   "name": "plain thigh band, her left thigh",
+   "type": "garter",
+   "also": [
+    "armband"
+   ],
+   "features": [
+    {
+     "type": "garter",
+     "note": "flat band 2.6 cm tall round the thigh, metal-coloured rims"
+    }
+   ],
+   "construction": {
+    "held_by": "round the left thigh, Hip_L_Twist_01 only (measured)",
+    "edges": "closed, thickness share 0.68 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "band, rims",
+    "in_normal_map": null,
+    "in_colour_only": "metal 1.0 (measured)"
+   },
+   "notes": "Free-standing: touches nothing (measured).",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 17 x 19 cm round, off skin 6 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#24",
+   "match": {
+    "mesh": "Body.Skirt.Fabric",
+    "triangles": 2080,
+    "centroid_cm": [
+     0,
+     81,
+     14
+    ]
+   },
+   "name": "long back fabric panel, 60 cm, hanging from the back flaps, cloth-simulated",
+   "type": "loincloth",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "loincloth",
+     "note": "straight panel 15 cm wide, hem at 0.49 m, gentle vertical folds"
+    },
+    {
+     "type": "hem",
+     "note": "rounded closed bottom edge"
+    }
+   ],
+   "construction": {
+    "held_by": "from the back flaps #20 (touches #20, measured); skinned Root_M 485, Hip_L_Twist_01 237, Hip_R_Twist_01 142, _02 109/69, plus cloth weights on 79 % of verts (141 levels) (measured)",
+    "edges": "doubled: closed shell, thickness share 0.97 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel with folds",
+    "in_normal_map": "fine folds",
+    "in_colour_only": "cloth 1.0 (measured)"
+   },
+   "notes": "Same mesh as the front panel; both are one drawn mesh with a same-count physics twin.",
+   "reference_value": 3,
+   "technique": [
+    "2,080 triangles drawn; simulated through a separate ClothPhysics copy of Body.Skirt.Fabric (4,220 triangles, not drawn)",
+    "off body 60 mm median, p10 10 mm, p90 83 mm: hangs clear of the buttocks"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "back panel"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Pillar_Body_Base#25",
+   "match": {
+    "mesh": "Body.Skirt.Fabric",
+    "triangles": 2140,
+    "centroid_cm": [
+     0,
+     78,
+     -10
+    ]
+   },
+   "name": "long front fabric panel, 57 cm, hanging from the front flaps, cloth-simulated",
+   "type": "loincloth",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "loincloth",
+     "note": "straight panel 13 cm wide, dipped top between the two flaps, hem at 0.49 m"
+    },
+    {
+     "type": "hem",
+     "note": "rounded closed bottom edge"
+    }
+   ],
+   "construction": {
+    "held_by": "from the front straps #19 at the flaps #21 (hangs_from #19, measured); skinned Root_M only (1,072 verts) plus cloth weights on 82 % of verts (121 levels) (measured)",
+    "edges": "doubled: closed shell, thickness share 0.97 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel with folds",
+    "in_normal_map": "fine folds",
+    "in_colour_only": "cloth 1.0 (measured)"
+   },
+   "notes": "Front panel uses Root_M only, back panel also the hip twists: the back follows the legs more.",
+   "reference_value": 3,
+   "technique": [
+    "2,140 triangles drawn; physics twin as #24",
+    "off body 54 mm median, p90 92 mm: bridges the thighs"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "pillar-hip-harness",
+    "what": "waist chain, hip rings, panty straps, panel straps, flaps, panels",
+    "role": "front panel"
+   }
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+ "visual": "HUM_F_ARM_Bane_Headwear_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     183,
+     0
+    ]
+   },
+   "name": "upper side horn, pair",
+   "type": "horn",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "400 triangles, 18.7 x 7.3 x 2.5 cm, off skin median 273.27 mm",
+    "bones ; max None influences",
+    "thickness share 0.229, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 774,
+    "centroid_cm": [
+     0,
+     181,
+     0
+    ]
+   },
+   "name": "side horn, pair",
+   "type": "horn",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "774 triangles, 18.8 x 5.6 x 6.5 cm, off skin median 245.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.181, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     0,
+     175,
+     8
+    ]
+   },
+   "name": "brow piece",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 16.0 x 1.9 x 8.7 cm, off skin median 180.51 mm",
+    "bones ; max None influences",
+    "thickness share 0.832, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 3364,
+    "centroid_cm": [
+     0,
+     169,
+     -7
+    ]
+   },
+   "name": "mask",
+   "type": "mask",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3364 triangles, 20.2 x 21.3 x 17.7 cm, off skin median 157.92 mm",
+    "bones ; max None influences",
+    "thickness share 0.429, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     165,
+     -12
+    ]
+   },
+   "name": "tiny rivet, 1",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 0.7 x 2.4 x 0.8 cm, off skin median 154.15 mm",
+    "bones ; max None influences",
+    "thickness share 0.565, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     165,
+     -12
+    ]
+   },
+   "name": "tiny rivet, 2",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 0.7 x 2.4 x 0.8 cm, off skin median 154.15 mm",
+    "bones ; max None influences",
+    "thickness share 0.565, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     -1,
+     165,
+     -12
+    ]
+   },
+   "name": "tiny rivet, 3",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 0.7 x 2.3 x 0.8 cm, off skin median 152.33 mm",
+    "bones ; max None influences",
+    "thickness share 0.588, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Headwear_D#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Headwear_D_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     1,
+     165,
+     -12
+    ]
+   },
+   "name": "tiny rivet, 4",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 0.7 x 2.3 x 0.8 cm, off skin median 152.33 mm",
+    "bones ; max None influences",
+    "thickness share 0.588, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

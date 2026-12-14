@@ -1,0 +1,698 @@
+{
+ "visual": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#01",
+   "match": {
+    "mesh": "top.009",
+    "triangles": 461,
+    "centroid_cm": [
+     9,
+     145,
+     3
+    ]
+   },
+   "name": "shoulder strap, her right, from the front cup point over the shoulder to the back panel",
+   "type": "strap",
+   "also": [
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "narrow folded strip"
+    }
+   ],
+   "construction": {
+    "held_by": "cup point of #09 to the back panel; skinned Scapula_R/Chest_M (measured)",
+    "edges": "folded strip, thickness share 0.76 (measured)",
+    "ends": "back end cut square",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #01. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#02; this fit is for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "461 triangles, 5 x 22 x 20 cm, max 3 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-body",
+    "what": "night gown shell: straps #01/#02, front #09, back #15, inner pieces #12/#16; one Cloth mesh of 7,348 triangles",
+    "role": "shoulder strap, her right, from the front cup point over the shoulder to the back panel"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#02",
+   "match": {
+    "mesh": "top.009",
+    "triangles": 460,
+    "centroid_cm": [
+     -10,
+     145,
+     3
+    ]
+   },
+   "name": "shoulder strap, her left, from the front cup point over the shoulder to the back panel",
+   "type": "strap",
+   "also": [
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "narrow folded strip, flat end where it meets the back"
+    }
+   ],
+   "construction": {
+    "held_by": "runs from the point of the front V cup (#09) over the shoulder to the back panel #15 (measured touches); skinned Scapula_L/Chest_M",
+    "edges": "folded strip, thickness share 0.79 (measured): reads as a doubled strap",
+    "ends": "front end continues the cup point; back end cut square at the back panel top",
+    "closure": null,
+    "modelled": "strap",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "The cup narrows to a point and the strap grows out of it, so there is no join to hide. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#01; this fit is for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "460 triangles, 6 x 22 x 20 cm, max 3 influences",
+    "part of the Cloth-flagged mesh; 5.7 mm off the skin (median)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-body",
+    "what": "night gown shell: straps #01/#02, front #09, back #15, inner pieces #12/#16; one Cloth mesh of 7,348 triangles",
+    "role": "shoulder strap, her left, from the front cup point over the shoulder to the back panel"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#03",
+   "match": {
+    "mesh": "top.016",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     131,
+     6
+    ]
+   },
+   "name": "narrow band across the upper back between the strap ends, carrying the back tie bows",
+   "type": "strap",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "flat arched band"
+    },
+    {
+     "type": "knot",
+     "note": "the tie loops #08 hang over it; no knot is modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "lies across the top of the back panel #15 between the straps (measured touches #01, #02, #08, #15)",
+    "edges": "flat strip, thickness share 0.90 (measured)",
+    "ends": "ends meet the straps",
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Gives the back bows something to tie round. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#03; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 20 x 2 x 3 cm, Chest_M only",
+    "not cloth: skinned rigidly to the chest"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-ties",
+    "what": "tie bows of the night gown: back band #03, front bar #05, loops #08",
+    "role": "narrow band across the upper back between the strap ends, carrying the back tie bows"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#04",
+   "match": {
+    "mesh": "top.006",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     131,
+     -6
+    ]
+   },
+   "name": "top horizontal strip of the side lacing at the underarm, pair",
+   "type": "lacing",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "top bar across the open side"
+    }
+   ],
+   "construction": {
+    "held_by": "spans the open side between the front #09 and back #15 at underarm height (touches #07, #11, #12, #15)",
+    "edges": "flat strip, thickness share 0.74 (measured)",
+    "ends": "both ends cut square and butt into the panel edges; no eyelets",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Not cloth: the lacing is skinned while the panels it joins simulate. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#04; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles for the pair, 25 x 1 x 13 cm, Chest_M only, max 4 influences"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-side-lacing",
+    "what": "criss-cross side lacing of the night gown (#04, #07, #10, #11, #13)",
+    "role": "top horizontal strip of the side lacing at the underarm, pair"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#05",
+   "match": {
+    "mesh": "HUM_F_NKD_Body_A_Mesh.011",
+    "triangles": 10,
+    "centroid_cm": [
+     1,
+     130,
+     -16
+    ]
+   },
+   "name": "lace modesty patch filling the bottom of the V neckline",
+   "type": "lace",
+   "also": [
+    "patch"
+   ],
+   "features": [
+    {
+     "type": "lace",
+     "note": "scalloped lace edge cut by the alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "sits on the skin under the V (mesh HUM_F_NKD_Body_A_Mesh, skinned Chest_M/Spine2_M, measured); touches nothing",
+    "edges": "single quad strip, thickness share 0.17 (measured)",
+    "ends": "top edge scalloped by the alpha",
+    "closure": null,
+    "modelled": "a 5-quad strip",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace shape cut by alpha (socks lace material, CHAR_BASE_AlphaTest_2S_Dither)"
+   },
+   "notes": "A 10-triangle card with the stocking lace closes the deep V without modelling an insert. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#06; this fit is for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "10 triangles, 8 x 2 x 1 cm, 4,276 texels/m",
+    "borrows the stocking's lace texture"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#06",
+   "match": {
+    "mesh": "top.016",
+    "triangles": 36,
+    "centroid_cm": [
+     0,
+     130,
+     -16
+    ]
+   },
+   "name": "short curved tie bar across the bottom of the front V, where the front bow hangs",
+   "type": "ribbon",
+   "also": [
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "curved strip across the V point"
+    },
+    {
+     "type": "knot",
+     "note": "the bow loops #08 hang from its middle; the knot is a crossing, not a wrap"
+    }
+   ],
+   "construction": {
+    "held_by": "across the V of the front #09 (touches #08)",
+    "edges": "flat strip, thickness share 0.88 (measured)",
+    "ends": "ends tuck into the V edges",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#05 with fewer triangles; this fit is for this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles (84 on the standard fit), 7 x 2 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-ties",
+    "what": "tie bows of the night gown: back band #03, front bar #05, loops #08",
+    "role": "short curved tie bar across the bottom of the front V, where the front bow hangs"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#07",
+   "match": {
+    "mesh": "top.006",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     129,
+     -7
+    ]
+   },
+   "name": "diagonal strip of the side lacing, upper, pair",
+   "type": "lacing",
+   "also": null,
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing strip"
+    }
+   ],
+   "construction": {
+    "held_by": "between front and back panel edges (touches #04, #10)",
+    "edges": "flat strip, thickness share 0.76 (measured)",
+    "ends": "ends cut square at the panel edges",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#07; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles for the pair, Chest_M/Spine2_M"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-side-lacing",
+    "what": "criss-cross side lacing of the night gown (#04, #07, #10, #11, #13)",
+    "role": "diagonal strip of the side lacing, upper, pair"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#08",
+   "match": {
+    "mesh": "top.016",
+    "triangles": 2340,
+    "centroid_cm": [
+     0,
+     128,
+     0
+    ]
+   },
+   "name": "tie bows as hanging loop pairs with tails, six pieces: two at the back strap corners, one at the front V",
+   "type": "bow",
+   "also": [
+    "ribbon",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "each piece is a long loop and a tail hanging from a pinch; two pieces make one bow"
+    },
+    {
+     "type": "knot",
+     "note": "no knot wrap is modelled; the loops meet in a small gap over the band"
+    }
+   ],
+   "construction": {
+    "held_by": "hang from the back band #03 and the front bar #05 (measured touches); skinned Chest_M/Spine2_M, not cloth",
+    "edges": "flat ribbon, thickness share 0.98 (measured)",
+    "ends": "tails cut square, hanging to about 10 cm below the band",
+    "closure": "none; decorative ties",
+    "modelled": "loops and tails",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Hanging loops, not flat bows on the cloth. The missing knot wrap leaves the top of each bow a bare gap. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#08; this fit is for the larger-bust body: structure only.",
+   "reference_value": 3,
+   "technique": [
+    "2,340 triangles for 6 pieces (390 each), 20 x 10 x 24 cm overall",
+    "hang 17 mm off the body (median, measured)",
+    "skinned, not simulated: they hang in the bind pose and move with the chest"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-ties",
+    "what": "tie bows of the night gown: back band #03, front bar #05, loops #08",
+    "role": "tie bows as hanging loop pairs with tails, six pieces: two at the back strap corners, one at the front V"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#09",
+   "match": {
+    "mesh": "top.009",
+    "triangles": 3825,
+    "centroid_cm": [
+     0,
+     126,
+     -16
+    ]
+   },
+   "name": "front panel of the night gown, deep V bodice with pointed cups, falling straight to below the knee",
+   "type": "dress",
+   "also": [
+    "bodice"
+   ],
+   "features": [
+    {
+     "type": "dress",
+     "note": "straight column front from bust to mid-shin"
+    },
+    {
+     "type": "bodice",
+     "note": "deep V with cups that end in the strap points"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the straps #01/#02; tight over the bust, then falls straight (7.6 mm off the skin median, measured)",
+    "edges": "thickness share 0.70 (measured); from the pictures a single sheet, the inner pieces #12/#16 sit behind it; no hem finish modelled",
+    "ends": null,
+    "closure": "none modelled; the sides are open under the lacing",
+    "modelled": "shell, V cups",
+    "in_normal_map": "creases, fabric grain",
+    "in_colour_only": "plain cloth dye"
+   },
+   "notes": "Cloth-simulated front and back panels joined at the sides only by the skinned strips #04-#13. A physics proxy of the same 7,348 triangles (Cloth + ClothPhysics, not drawn) drives it. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#09; this fit is for the larger-bust body: structure only.",
+   "reference_value": 3,
+   "technique": [
+    "3,825 triangles (group of 2), 24 x 84 x 8 cm, z 0.61-1.45 m",
+    "Cloth flag on the mesh, skinned Chest_M/Root_M/Spine1-2_M, max 4 influences",
+    "the mesh carries graded red vertex colour, probably the cloth pin weights (from facts.json)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-body",
+    "what": "night gown shell: straps #01/#02, front #09, back #15, inner pieces #12/#16; one Cloth mesh of 7,348 triangles",
+    "role": "front panel of the night gown, deep V bodice with pointed cups, falling straight to below the knee"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#10",
+   "match": {
+    "mesh": "top.006",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     125,
+     -6
+    ]
+   },
+   "name": "diagonal strip of the side lacing, lower, pair",
+   "type": "lacing",
+   "also": null,
+   "features": [
+    {
+     "type": "lacing",
+     "note": "one crossing strip"
+    }
+   ],
+   "construction": {
+    "held_by": "between the panel edges (touches #07, #11, #12, #15); hangs_from #07 (measured)",
+    "edges": "flat strip, thickness share 0.75 (measured)",
+    "ends": "ends cut square",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#10; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles for the pair, Spine2_M"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-side-lacing",
+    "what": "criss-cross side lacing of the night gown (#04, #07, #10, #11, #13)",
+    "role": "diagonal strip of the side lacing, lower, pair"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#11",
+   "match": {
+    "mesh": "top.006",
+    "triangles": 864,
+    "centroid_cm": [
+     0,
+     122,
+     -4
+    ]
+   },
+   "name": "criss-cross side lacing, six flat strips per side making three X crossings down the open side",
+   "type": "lacing",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "flat ribbon strips crossing in X over bare skin"
+    }
+   ],
+   "construction": {
+    "held_by": "spans the open side from underarm to waist (touches #04, #09, #10, #12, #15); skinned Spine1-2_M/Chest_M, not cloth",
+    "edges": "flat strips, thickness share 0.88 (measured)",
+    "ends": "each strip ends square at a panel edge or at the next strip; no eyelets, no threading",
+    "closure": "the lacing is the only join of front and back at the sides",
+    "modelled": "strips",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Real lacing would pass through eyelets in both edges; here the strips stop at the edges. Reads right from a distance. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#11; this fit is for the larger-bust body: structure only.",
+   "reference_value": 3,
+   "technique": [
+    "864 triangles for 12 strips (72 each), 27 x 17 x 15 cm",
+    "5.4 mm off the skin (median): lies on the skin across the open side"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-side-lacing",
+    "what": "criss-cross side lacing of the night gown (#04, #07, #10, #11, #13)",
+    "role": "criss-cross side lacing, six flat strips per side making three X crossings down the open side"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#12",
+   "match": {
+    "mesh": "top.009",
+    "triangles": 325,
+    "centroid_cm": [
+     0,
+     122,
+     6
+    ]
+   },
+   "name": "inner panel with a cut-out at the bodice sides and back, seen through the open sides",
+   "type": "panel",
+   "also": [
+    "bodice"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "panel with a rectangular cut-out"
+    }
+   ],
+   "construction": {
+    "held_by": "behind the side strips and the back top (touches the straps, #04, #08, #10, #11, #15); Cloth-flagged, skinned Spine1_M/Chest_M",
+    "edges": "thickness share 0.99 (measured): sits against another layer",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Purpose not clear from the pictures: probably an inner facing so the panels show a back side through the open sides. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#12; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "325 triangles, 24 x 21 x 10 cm, z 1.12-1.33 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-body",
+    "what": "night gown shell: straps #01/#02, front #09, back #15, inner pieces #12/#16; one Cloth mesh of 7,348 triangles",
+    "role": "inner panel with a cut-out at the bodice sides and back, seen through the open lacing"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#13",
+   "match": {
+    "mesh": "top.006",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     115,
+     -2
+    ]
+   },
+   "name": "bottom horizontal strip of the side lacing at the waist, pair",
+   "type": "lacing",
+   "also": [
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "bottom bar"
+    }
+   ],
+   "construction": {
+    "held_by": "at the waist across the open side; touches nothing (measured), Spine1_M",
+    "edges": "flat strip, thickness share 0.82 (measured)",
+    "ends": "ends cut square, a little proud of the panel edges",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Closes the lacing at the bottom. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#13; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles for the pair, 28 x 1 x 14 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-side-lacing",
+    "what": "criss-cross side lacing of the night gown (#04, #07, #10, #11, #13)",
+    "role": "bottom horizontal strip of the side lacing at the waist, pair"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Underwear_A_Mesh.002",
+    "triangles": 1861,
+    "centroid_cm": [
+     0,
+     107,
+     -5
+    ]
+   },
+   "name": "Larian's vanilla human underwear briefs, included under the gown",
+   "type": "briefs",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": "Larian mesh HUM_F_CLT_Humans_Underwear_A_Mesh, skinned Root_M/Hip twists (measured)",
+    "edges": "thickness share 0.49 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "Larian's briefs",
+    "in_normal_map": "small bow at the front",
+    "in_colour_only": "Larian material HUM_F_CLT_Humans_Underwear_B (VertCut_VT shader)"
+   },
+   "notes": "Larian's mesh: not the modder's work. Put in so the sheer gown has underwear under it. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#14; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "1,861 triangles, Larian's mesh reused unchanged"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#15",
+   "match": {
+    "mesh": "top.009",
+    "triangles": 1809,
+    "centroid_cm": [
+     0,
+     99,
+     12
+    ]
+   },
+   "name": "back panel of the night gown, from the upper back to below the knee",
+   "type": "dress",
+   "also": null,
+   "features": [
+    {
+     "type": "dress",
+     "note": "straight column back, flared over the seat"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the straps #01 (measured hangs_from) and the back band; Cloth-flagged, skinned Root_M and both Hip twists",
+    "edges": "thickness share 0.94 (measured): another surface within 6 mm behind it; no hem finish modelled",
+    "ends": null,
+    "closure": null,
+    "modelled": "back panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Hangs as cloth should: taut over the seat, not following into the leg hollow. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#15; this fit is for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "1,809 triangles, 24 x 71 x 16 cm, z 0.62-1.33 m",
+    "25.5 mm off the skin (median): hangs from the seat, bridging the hollow under it"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-body",
+    "what": "night gown shell: straps #01/#02, front #09, back #15, inner pieces #12/#16; one Cloth mesh of 7,348 triangles",
+    "role": "back panel of the night gown, from the upper back to below the knee"
+   }
+  },
+  {
+   "id": "HUM_F_SLG_Lingerie_Pack_04_Gown_Queen_Squished_Ribbed_02#16",
+   "match": {
+    "mesh": "top.009",
+    "triangles": 468,
+    "centroid_cm": [
+     0,
+     87,
+     -13
+    ]
+   },
+   "name": "inner lining panel behind the lower front of the gown",
+   "type": "panel",
+   "also": [
+    "dress"
+   ],
+   "features": [
+    {
+     "type": "panel",
+     "note": "flat rectangle hanging between the legs behind the front"
+    }
+   ],
+   "construction": {
+    "held_by": "behind #09 (touches #09 only); Cloth-flagged, skinned Root_M (measured)",
+    "edges": "thickness share 0.99 (measured): against the front panel",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Probably a back face for the front skirt so its inside shows cloth from below. Same construction as HUM_F_Lingerie_Pack_04_No_BT1_SLG_Gown#16; this fit is for the larger-bust body: structure only.",
+   "reference_value": 1,
+   "technique": [
+    "468 triangles, 22 x 47 x 4 cm, z 0.61-1.08 m",
+    "51 mm off the skin (median): hangs free between the legs"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "gown-body",
+    "what": "night gown shell: straps #01/#02, front #09, back #15, inner pieces #12/#16; one Cloth mesh of 7,348 triangles",
+    "role": "inner lining panel behind the lower front of the gown"
+   }
+  }
+ ]
+}

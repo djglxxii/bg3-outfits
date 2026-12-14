@@ -1,0 +1,276 @@
+{
+ "visual": "HUM_F_ARM_Mindflayer_Skirt_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Belt_Mesh",
+    "triangles": 3280,
+    "centroid_cm": [
+     0,
+     111,
+     -1
+    ]
+   },
+   "name": "hip belt plate, pair",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3280 triangles, 34.0 x 16.3 x 29.2 cm, off skin median 20.67 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.076, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Belt_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     108,
+     11
+    ]
+   },
+   "name": "belt clasp at the front",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 15.5 x 22.8 x 10.7 cm, off skin median 8.07 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.143, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Belt_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     108,
+     -12
+    ]
+   },
+   "name": "small fitting at the front",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 16.4 x 16.5 x 5.5 cm, off skin median 17.21 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.059, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Belt_Mesh",
+    "triangles": 766,
+    "centroid_cm": [
+     0,
+     103,
+     3
+    ]
+   },
+   "name": "hip plate, pair",
+   "type": "tasset",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "766 triangles, 42.4 x 23.0 x 26.2 cm, off skin median 21.02 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.126, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Mesh",
+    "triangles": 1148,
+    "centroid_cm": [
+     0,
+     72,
+     -5
+    ]
+   },
+   "name": "hanging skirt panel, pair",
+   "type": "skirt",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1148 triangles, 60.5 x 89.6 x 27.4 cm, off skin median 58.58 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.05, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     69,
+     -19
+    ]
+   },
+   "name": "long front strip",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 15.6 x 82.2 x 20.3 cm, off skin median 142.85 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.808, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     64,
+     19
+    ]
+   },
+   "name": "hanging skirt panel, back, pair",
+   "type": "skirt",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 38.6 x 83.0 x 16.9 cm, off skin median 106.68 mm",
+    "bones Knee_L, Knee_R, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.04, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Mindflayer_Skirt_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Mindflayer_Skirt_A_Mesh",
+    "triangles": 760,
+    "centroid_cm": [
+     0,
+     54,
+     -8
+    ]
+   },
+   "name": "hanging tentacle strip, pair",
+   "type": "strip",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "760 triangles, 31.7 x 92.4 x 5.7 cm, off skin median 50.38 mm",
+    "bones Knee_L, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.772, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

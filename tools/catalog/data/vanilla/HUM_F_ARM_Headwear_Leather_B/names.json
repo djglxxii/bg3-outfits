@@ -1,0 +1,383 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Leather_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Mesh",
+    "triangles": 855,
+    "centroid_cm": [
+     0,
+     187,
+     11
+    ]
+   },
+   "name": "crest piece",
+   "type": "crest",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "855 triangles, 3.1 x 7.1 x 9.2 cm, off skin median 298.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.002, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Mesh",
+    "triangles": 106,
+    "centroid_cm": [
+     0,
+     186,
+     1
+    ]
+   },
+   "name": "small piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "106 triangles, 2.4 x 2.3 x 0.9 cm, off skin median 292.1 mm",
+    "bones ; max None influences",
+    "thickness share 0.299, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Mesh",
+    "triangles": 1022,
+    "centroid_cm": [
+     0,
+     184,
+     7
+    ]
+   },
+   "name": "crest piece, second",
+   "type": "crest",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1022 triangles, 4.0 x 4.8 x 6.0 cm, off skin median 270.07 mm",
+    "bones ; max None influences",
+    "thickness share 0.42, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Mesh",
+    "triangles": 331,
+    "centroid_cm": [
+     0,
+     184,
+     12
+    ]
+   },
+   "name": "small piece, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "331 triangles, 2.0 x 3.2 x 2.6 cm, off skin median 271.43 mm",
+    "bones ; max None influences",
+    "thickness share 0.017, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Braids_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     1,
+     181,
+     12
+    ]
+   },
+   "name": "braided hair plait end",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 1.1 x 2.2 x 0.7 cm, off skin median 247.44 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Braids_Mesh",
+    "triangles": 1902,
+    "centroid_cm": [
+     -1,
+     180,
+     14
+    ]
+   },
+   "name": "braided hair plait",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1902 triangles, 2.4 x 5.6 x 5.3 cm, off skin median 242.75 mm",
+    "bones ; max None influences",
+    "thickness share 0.976, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Braids_Mesh",
+    "triangles": 1490,
+    "centroid_cm": [
+     2,
+     179,
+     13
+    ]
+   },
+   "name": "braided hair plait, second",
+   "type": "hair",
+   "also": [
+    "plait",
+    "hair",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "strands",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1490 triangles, 4.2 x 6.6 x 1.5 cm, off skin median 225.88 mm",
+    "bones ; max None influences",
+    "thickness share 0.976, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Mesh",
+    "triangles": 5946,
+    "centroid_cm": [
+     0,
+     174,
+     0
+    ]
+   },
+   "name": "leather helm shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5946 triangles, 21.0 x 27.3 x 28.1 cm, off skin median 202.62 mm",
+    "bones ; max None influences",
+    "thickness share 0.352, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Mesh",
+    "triangles": 1058,
+    "centroid_cm": [
+     0,
+     170,
+     0
+    ]
+   },
+   "name": "inner shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1058 triangles, 20.6 x 24.2 x 26.4 cm, off skin median 142.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.654, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_G_Mesh2",
+    "triangles": 330,
+    "centroid_cm": [
+     0,
+     169,
+     1
+    ]
+   },
+   "name": "leather cheek guard, pair",
+   "type": "cheek guard",
+   "also": [
+    "helmet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "330 triangles, 17.6 x 9.2 x 6.4 cm, off skin median 131.85 mm",
+    "bones ; max None influences",
+    "thickness share 0.895, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_B#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_B_Mesh",
+    "triangles": 1020,
+    "centroid_cm": [
+     0,
+     156,
+     -7
+    ]
+   },
+   "name": "neck piece, pair",
+   "type": "neck guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1020 triangles, 13.7 x 7.8 x 1.3 cm, off skin median 67.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.51, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

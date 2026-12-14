@@ -1,0 +1,755 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Leather_G",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     0,
+     122,
+     4
+    ]
+   },
+   "name": "pebbled flap with a stud",
+   "type": "flap",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 97.4 x 1.3 x 3.3 cm, off skin median 12.46 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.778, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     122,
+     2
+    ]
+   },
+   "name": "rectangular buckle frame",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 95.5 x 1.3 x 2.9 cm, off skin median 11.99 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.958, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 8124,
+    "centroid_cm": [
+     -1,
+     121,
+     -1
+    ]
+   },
+   "name": "studded gauntlet glove",
+   "type": "glove",
+   "also": [
+    "gauntlet",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "8124 triangles, 144.4 x 28.9 x 20.5 cm, off skin median 9.28 mm",
+    "bones Elbow_R, Elbow_L, Wrist_L; max 4 influences",
+    "thickness share 0.498, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     0,
+     120,
+     2
+    ]
+   },
+   "name": "pebbled flap with a stud, second",
+   "type": "flap",
+   "also": [
+    "leather"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 108.8 x 1.1 x 3.2 cm, off skin median 12.24 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.778, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "rectangular buckle frame, second",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 107.5 x 1.5 x 2.5 cm, off skin median 8.24 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences",
+    "thickness share 0.949, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 62,
+    "centroid_cm": [
+     0,
+     119,
+     -1
+    ]
+   },
+   "name": "cuff band",
+   "type": "cuff",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "62 triangles, 114.4 x 1.9 x 5.0 cm, off skin median 4.65 mm",
+    "bones Wrist_R, Wrist_L; max 2 influences",
+    "thickness share 0.783, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     117,
+     -9
+    ]
+   },
+   "name": "shield-shaped knuckle plate",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 120.5 x 3.7 x 3.2 cm, off skin median 6.15 mm",
+    "bones ThumbFinger2_R, ThumbFinger2_L; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 372,
+    "centroid_cm": [
+     0,
+     116,
+     -5
+    ]
+   },
+   "name": "shield-shaped knuckle plate with a dome boss",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "372 triangles, 136.0 x 2.8 x 2.4 cm, off skin median 5.68 mm",
+    "bones MiddleFinger1_R, MiddleFinger1_L; max 3 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     116,
+     -7
+    ]
+   },
+   "name": "shield-shaped knuckle plate, 9",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 133.1 x 3.2 x 2.3 cm, off skin median 3.44 mm",
+    "bones Wrist_R, Wrist_L; max 3 influences",
+    "thickness share 0.977, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "shield-shaped knuckle plate, 10",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 136.1 x 2.8 x 2.3 cm, off skin median 5.46 mm",
+    "bones RingFinger0_R, RingFinger0_L; max 4 influences",
+    "thickness share 0.977, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     0,
+     116,
+     0
+    ]
+   },
+   "name": "shield-shaped knuckle plate, 11",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 135.9 x 3.1 x 1.8 cm, off skin median 4.97 mm",
+    "bones PinkyFinger1_R, PinkyFinger1_L; max 3 influences",
+    "thickness share 0.977, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     66,
+     115,
+     -7
+    ]
+   },
+   "name": "round dome boss with a plate",
+   "type": "stud",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 4.4 x 4.9 x 3.4 cm, off skin median 3.65 mm",
+    "bones IndexFinger1_R, Wrist_R; max 3 influences",
+    "thickness share 0.892, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     0,
+     114,
+     0
+    ]
+   },
+   "name": "shield-shaped knuckle plate, finger, 13",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 137.8 x 2.8 x 2.2 cm, off skin median 2.26 mm",
+    "bones PinkyFinger1_R, PinkyFinger1_L; max 2 influences",
+    "thickness share 0.844, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     114,
+     -5
+    ]
+   },
+   "name": "shield-shaped knuckle plate, finger, 14",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 140.3 x 3.4 x 2.5 cm, off skin median 3.64 mm",
+    "bones MiddleFinger1_R, MiddleFinger1_L; max 1 influences; rigid",
+    "thickness share 0.881, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 118,
+    "centroid_cm": [
+     -67,
+     114,
+     -8
+    ]
+   },
+   "name": "shield-shaped knuckle plate, thumb",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "118 triangles, 4.4 x 3.7 x 3.4 cm, off skin median 1.99 mm",
+    "bones IndexFinger1_L; max 1 influences; rigid",
+    "thickness share 0.914, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     114,
+     -3
+    ]
+   },
+   "name": "shield-shaped knuckle plate, finger, 16",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 140.5 x 3.3 x 2.5 cm, off skin median 2.1 mm",
+    "bones RingFinger1_R, RingFinger1_L; max 1 influences; rigid",
+    "thickness share 0.881, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     113,
+     -10
+    ]
+   },
+   "name": "finger plate rim",
+   "type": "plate",
+   "also": [
+    "knuckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 124.7 x 3.8 x 2.5 cm, off skin median 2.3 mm",
+    "bones ThumbFinger3_R, ThumbFinger3_L; max 2 influences",
+    "thickness share 0.855, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     0,
+     112,
+     0
+    ]
+   },
+   "name": "shield-shaped knuckle plate, finger, 18",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 140.4 x 2.3 x 1.8 cm, off skin median 2.47 mm",
+    "bones PinkyFinger3_R, PinkyFinger3_L; max 1 influences; rigid",
+    "thickness share 0.906, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     111,
+     -9
+    ]
+   },
+   "name": "shield-shaped knuckle plate, finger, 19",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 140.9 x 2.6 x 2.7 cm, off skin median 2.51 mm",
+    "bones IndexFinger3_R, IndexFinger3_L; max 2 influences",
+    "thickness share 0.882, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     111,
+     -3
+    ]
+   },
+   "name": "shield-shaped knuckle plate, finger, 20",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 144.0 x 2.9 x 2.1 cm, off skin median 2.4 mm",
+    "bones RingFinger3_R, RingFinger3_L; max 2 influences",
+    "thickness share 0.866, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Leather_G#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Leather_G_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     111,
+     -6
+    ]
+   },
+   "name": "shield-shaped knuckle plate, finger, 21",
+   "type": "plate",
+   "also": [
+    "knuckle",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 145.0 x 2.8 x 2.5 cm, off skin median 2.98 mm",
+    "bones MiddleFinger3_R, MiddleFinger3_L; max 2 influences",
+    "thickness share 0.868, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

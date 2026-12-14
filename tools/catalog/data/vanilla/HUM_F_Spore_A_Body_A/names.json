@@ -1,0 +1,546 @@
+{
+ "visual": "HUM_F_Spore_A_Body_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Spore_A_Body_A#01",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1016,
+    "centroid_cm": [
+     0,
+     186,
+     1
+    ]
+   },
+   "name": "fungus cap or cluster, 1",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1016 triangles, 11.1 x 9.8 x 10.7 cm, off skin median 294.38 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.092, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#02",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     12,
+     155,
+     1
+    ]
+   },
+   "name": "fungus cap or cluster, 2",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1090 triangles, 6.8 x 8.9 x 11.4 cm, off skin median 34.8 mm",
+    "bones Scapula_R; max 2 influences",
+    "thickness share 0.071, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#03",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1016,
+    "centroid_cm": [
+     27,
+     145,
+     5
+    ]
+   },
+   "name": "fungus cap or cluster, 3",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1016 triangles, 10.7 x 12.9 x 16.2 cm, off skin median 41.99 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.063, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#04",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     -32,
+     145,
+     11
+    ]
+   },
+   "name": "fungus cap or cluster, 4",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1090 triangles, 14.2 x 15.0 x 21.0 cm, off skin median 92.58 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01, Shoulder_L; max 3 influences",
+    "thickness share 0.04, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#05",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1016,
+    "centroid_cm": [
+     -28,
+     144,
+     3
+    ]
+   },
+   "name": "fungus cap or cluster, 5",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1016 triangles, 6.7 x 8.9 x 12.1 cm, off skin median 34.89 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.108, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#06",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1016,
+    "centroid_cm": [
+     -5,
+     132,
+     -13
+    ]
+   },
+   "name": "fungus cap or cluster, 6",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1016 triangles, 10.1 x 7.2 x 9.1 cm, off skin median 13.52 mm",
+    "bones Chest_M, Spine2_M; max 2 influences",
+    "thickness share 0.165, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#07",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 3048,
+    "centroid_cm": [
+     6,
+     126,
+     1
+    ]
+   },
+   "name": "fungus cap or cluster, 7",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3048 triangles, 33.5 x 112.3 x 36.6 cm, off skin median 50.71 mm",
+    "bones Head_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.039, closed, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#08",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1180,
+    "centroid_cm": [
+     -9,
+     121,
+     -9
+    ]
+   },
+   "name": "fungus cap or cluster, 8",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1180 triangles, 9.9 x 4.9 x 10.7 cm, off skin median 18.54 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.179, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#09",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1090,
+    "centroid_cm": [
+     -2,
+     115,
+     -12
+    ]
+   },
+   "name": "fungus cap or cluster, 9",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1090 triangles, 15.1 x 9.3 x 12.8 cm, off skin median 18.48 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.068, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#10",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 12980,
+    "centroid_cm": [
+     -5,
+     95,
+     3
+    ]
+   },
+   "name": "fungus cap or cluster, 10",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12980 triangles, 88.0 x 161.4 x 35.9 cm, off skin median 30.3 mm",
+    "bones Hip_L_Twist_01, Knee_L, Head_M; max 4 influences",
+    "thickness share 0.075, closed, 11 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#11",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1180,
+    "centroid_cm": [
+     -20,
+     79,
+     -1
+    ]
+   },
+   "name": "fungus cap or cluster, 11",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1180 triangles, 7.0 x 4.4 x 10.9 cm, off skin median 33.09 mm",
+    "bones Hip_L_Twist_01; max 3 influences",
+    "thickness share 0.182, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#12",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 4720,
+    "centroid_cm": [
+     9,
+     71,
+     0
+    ]
+   },
+   "name": "fungus cap or cluster, 12",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4720 triangles, 70.5 x 118.6 x 28.0 cm, off skin median 29.7 mm",
+    "bones Elbow_R, Knee_L, Hip_R; max 3 influences",
+    "thickness share 0.092, closed, 4 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#13",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1180,
+    "centroid_cm": [
+     15,
+     71,
+     1
+    ]
+   },
+   "name": "fungus cap or cluster, 13",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1180 triangles, 19.0 x 12.9 x 32.5 cm, off skin median 49.88 mm",
+    "bones Hip_R_Twist_02, Hip_R_Twist_01, Hip_R; max 3 influences",
+    "thickness share 0.008, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#14",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 9440,
+    "centroid_cm": [
+     1,
+     59,
+     4
+    ]
+   },
+   "name": "fungus cap or cluster, 14",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "9440 triangles, 117.7 x 125.5 x 34.7 cm, off skin median 52.03 mm",
+    "bones Knee_R, Knee_L, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.033, closed, 8 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_Spore_A_Body_A#15",
+   "match": {
+    "mesh": "HUM_F_Spore_A_Body_A_Mesh",
+    "triangles": 1180,
+    "centroid_cm": [
+     -17,
+     43,
+     3
+    ]
+   },
+   "name": "fungus cap or cluster, 15",
+   "type": "fungus",
+   "also": [
+    "mushroom",
+    "growth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1180 triangles, 18.1 x 12.2 x 27.5 cm, off skin median 45.56 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.02, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

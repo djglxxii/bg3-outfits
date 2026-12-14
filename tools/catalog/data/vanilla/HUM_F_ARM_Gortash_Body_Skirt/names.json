@@ -1,0 +1,831 @@
+{
+ "visual": "HUM_F_ARM_Gortash_Body_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     119,
+     -4
+    ]
+   },
+   "name": "waistband",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 29.8 x 9.2 x 22.5 cm, off skin median 17.75 mm",
+    "bones Spine1_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.108, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 904,
+    "centroid_cm": [
+     0,
+     119,
+     -5
+    ]
+   },
+   "name": "belt, pair",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "904 triangles, 30.1 x 4.7 x 5.1 cm, off skin median 21.09 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.888, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 2976,
+    "centroid_cm": [
+     0,
+     119,
+     -11
+    ]
+   },
+   "name": "wide belt, pair",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2976 triangles, 25.9 x 5.1 x 3.3 cm, off skin median 30.38 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.532, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 1362,
+    "centroid_cm": [
+     -6,
+     117,
+     -14
+    ]
+   },
+   "name": "belt buckle",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1362 triangles, 3.4 x 5.2 x 2.8 cm, off skin median 29.89 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.56, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 2060,
+    "centroid_cm": [
+     -1,
+     117,
+     -14
+    ]
+   },
+   "name": "belt plaque at the front",
+   "type": "plaque",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2060 triangles, 8.7 x 11.9 x 1.3 cm, off skin median 28.68 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.583, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 1702,
+    "centroid_cm": [
+     6,
+     116,
+     -14
+    ]
+   },
+   "name": "belt buckle, second",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1702 triangles, 3.7 x 12.4 x 2.8 cm, off skin median 30.61 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.593, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 780,
+    "centroid_cm": [
+     0,
+     116,
+     -8
+    ]
+   },
+   "name": "thin belt, pair",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "780 triangles, 28.9 x 2.4 x 5.9 cm, off skin median 20.86 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.995, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 378,
+    "centroid_cm": [
+     5,
+     114,
+     -12
+    ]
+   },
+   "name": "small fitting",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "378 triangles, 2.7 x 2.3 x 1.1 cm, off skin median 13.8 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.979, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     113,
+     -9
+    ]
+   },
+   "name": "thin belt, second, pair",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 30.8 x 2.9 x 2.2 cm, off skin median 23.46 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.826, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     5,
+     113,
+     -13
+    ]
+   },
+   "name": "small fitting, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 2.7 x 1.4 x 0.8 cm, off skin median 20.0 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 356,
+    "centroid_cm": [
+     5,
+     111,
+     -13
+    ]
+   },
+   "name": "small fitting, third",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "356 triangles, 1.5 x 2.6 x 1.3 cm, off skin median 24.24 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.933, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     -7,
+     111,
+     -12
+    ]
+   },
+   "name": "hanging strap",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 3.1 x 11.3 x 1.6 cm, off skin median 17.81 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.883, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     -5,
+     110,
+     -13
+    ]
+   },
+   "name": "hanging strap, second",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 1.7 x 8.4 x 1.3 cm, off skin median 20.88 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.896, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 1076,
+    "centroid_cm": [
+     3,
+     108,
+     -14
+    ]
+   },
+   "name": "hip plate, her right",
+   "type": "tasset",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1076 triangles, 22.7 x 15.8 x 5.1 cm, off skin median 40.79 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.805, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 376,
+    "centroid_cm": [
+     1,
+     107,
+     -15
+    ]
+   },
+   "name": "small pendant, pair",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "376 triangles, 5.4 x 6.2 x 1.1 cm, off skin median 40.04 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.892, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 130,
+    "centroid_cm": [
+     4,
+     104,
+     -15
+    ]
+   },
+   "name": "tiny pendant",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "130 triangles, 1.3 x 5.0 x 0.6 cm, off skin median 55.95 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.97, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     6,
+     104,
+     -15
+    ]
+   },
+   "name": "tiny pendant, second",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 1.4 x 3.5 x 0.5 cm, off skin median 58.52 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.949, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 246,
+    "centroid_cm": [
+     10,
+     103,
+     -15
+    ]
+   },
+   "name": "small pendant",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "246 triangles, 1.7 x 5.2 x 0.6 cm, off skin median 60.58 mm",
+    "bones Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.866, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     8,
+     103,
+     -14
+    ]
+   },
+   "name": "tiny pendant, third",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 1.2 x 3.9 x 0.4 cm, off skin median 61.19 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Skirt_Mesh",
+    "triangles": 3504,
+    "centroid_cm": [
+     0,
+     73,
+     3
+    ]
+   },
+   "name": "long open skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3504 triangles, 58.2 x 95.6 x 44.0 cm, off skin median 70.64 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.073, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     9,
+     71,
+     -16
+    ]
+   },
+   "name": "long hanging panel, her right",
+   "type": "tabard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 46.0 x 93.4 x 9.4 cm, off skin median 111.0 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.807, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     -15,
+     70,
+     -16
+    ]
+   },
+   "name": "long hanging strip, her right",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 12.9 x 92.0 x 8.7 cm, off skin median 106.17 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.696, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 2796,
+    "centroid_cm": [
+     0,
+     61,
+     2
+    ]
+   },
+   "name": "trousers",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2796 triangles, 41.2 x 107.9 x 26.4 cm, off skin median 9.87 mm",
+    "bones Knee_R, Knee_L, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.114, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 1474,
+    "centroid_cm": [
+     0,
+     49,
+     -3
+    ]
+   },
+   "name": "knee strap, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1474 triangles, 24.1 x 4.3 x 1.3 cm, off skin median 22.98 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.606, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Body_Skirt#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Body_Pants_Mesh",
+    "triangles": 2228,
+    "centroid_cm": [
+     0,
+     48,
+     1
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2228 triangles, 34.8 x 11.5 x 16.3 cm, off skin median 19.3 mm",
+    "bones Knee_L, Knee_R; max 2 influences; cloth-simulated",
+    "thickness share 0.831, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

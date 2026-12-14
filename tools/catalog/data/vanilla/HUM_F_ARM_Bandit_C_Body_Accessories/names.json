@@ -1,0 +1,309 @@
+{
+ "visual": "HUM_F_ARM_Bandit_C_Body_Accessories",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 906,
+    "centroid_cm": [
+     -24,
+     145,
+     4
+    ]
+   },
+   "name": "shoulder pad, her right",
+   "type": "pauldron",
+   "also": [
+    "pad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "906 triangles, 25.4 x 19.4 x 16.8 cm, off skin median 19.26 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.145, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     -23,
+     138,
+     3
+    ]
+   },
+   "name": "buckle on the arm strap",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 4.3 x 8.7 x 10.9 cm, off skin median 10.5 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.866, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     -23,
+     137,
+     3
+    ]
+   },
+   "name": "buckle on the arm strap, second",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 5.1 x 7.6 x 11.0 cm, off skin median 11.63 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.862, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 1254,
+    "centroid_cm": [
+     -1,
+     135,
+     -1
+    ]
+   },
+   "name": "chest harness",
+   "type": "harness",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1254 triangles, 27.2 x 35.5 x 31.0 cm, off skin median 30.44 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences",
+    "thickness share 0.442, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     -26,
+     135,
+     3
+    ]
+   },
+   "name": "buckle on the arm strap, third",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 4.8 x 6.3 x 10.8 cm, off skin median 12.12 mm",
+    "bones Shoulder_L_Twist_02; max 2 influences",
+    "thickness share 0.858, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 294,
+    "centroid_cm": [
+     6,
+     126,
+     -3
+    ]
+   },
+   "name": "strap across the chest",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "294 triangles, 17.6 x 14.4 x 27.8 cm, off skin median 27.29 mm",
+    "bones Spine2_M, Chest_M, Spine1_M; max 4 influences",
+    "thickness share 0.242, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     -4,
+     112,
+     -15
+    ]
+   },
+   "name": "belt buckle",
+   "type": "buckle",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 3.2 x 5.0 x 2.7 cm, off skin median 35.61 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.618, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 610,
+    "centroid_cm": [
+     -2,
+     110,
+     -8
+    ]
+   },
+   "name": "hip belt with pouch",
+   "type": "belt",
+   "also": [
+    "pouch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "610 triangles, 32.7 x 27.0 x 29.3 cm, off skin median 30.69 mm",
+    "bones Spine1_M, Root_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.036, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bandit_C_Body_Accessories#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bandit_C_Body_Accesoire_Mesh",
+    "triangles": 656,
+    "centroid_cm": [
+     -10,
+     51,
+     -2
+    ]
+   },
+   "name": "knee pad, her right",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "656 triangles, 14.9 x 27.4 x 10.4 cm, off skin median 21.75 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.103, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

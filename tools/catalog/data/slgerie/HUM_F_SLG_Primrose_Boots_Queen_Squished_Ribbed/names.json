@@ -1,0 +1,48 @@
+{
+ "visual": "HUM_F_SLG_Primrose_Boots_Queen_Squished_Ribbed",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_SLG_Primrose_Boots_Queen_Squished_Ribbed#01",
+   "match": {
+    "mesh": "Boots.Leg.Stocking",
+    "triangles": 4042,
+    "centroid_cm": [
+     0,
+     18,
+     -4
+    ]
+   },
+   "name": "Primrose thigh-high stockings with lace top",
+   "type": "stocking",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "stocking",
+     "note": "leg copy"
+    },
+    {
+     "type": "lace",
+     "note": "alpha top"
+    }
+   ],
+   "construction": {
+    "held_by": "on the skin, 3 mm",
+    "edges": "0.01",
+    "ends": null,
+    "closure": null,
+    "modelled": "leg shell",
+    "in_normal_map": "lace",
+    "in_colour_only": "alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "4,042 triangles"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

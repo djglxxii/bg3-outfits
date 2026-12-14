@@ -1,0 +1,891 @@
+{
+ "visual": "HUM_F_ARM_Dark_Justiciar_A_0_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "thin bar inside the back frame, pair",
+   "type": "fitting",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 22.3 x 0.5 x 2.4 cm, off skin median 14.12 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     154,
+     0
+    ]
+   },
+   "name": "square frame at the back, pair",
+   "type": "buckle",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 25.3 x 1.6 x 2.8 cm, off skin median 13.11 mm",
+    "bones Scapula_R, Scapula_L; max 3 influences; cloth-simulated",
+    "thickness share 0.9, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 682,
+    "centroid_cm": [
+     23,
+     142,
+     4
+    ]
+   },
+   "name": "pointed sleeve cap, her right",
+   "type": "pauldron",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "682 triangles, 33.7 x 17.0 x 15.2 cm, off skin median 12.33 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.29, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 682,
+    "centroid_cm": [
+     -23,
+     142,
+     4
+    ]
+   },
+   "name": "pointed sleeve cap, her left",
+   "type": "pauldron",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "682 triangles, 35.3 x 16.7 x 15.8 cm, off skin median 12.83 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.275, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 5694,
+    "centroid_cm": [
+     0,
+     139,
+     0
+    ]
+   },
+   "name": "sculpted breastplate with round sockets",
+   "type": "breastplate",
+   "also": [
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5694 triangles, 32.0 x 36.9 x 30.3 cm, off skin median 10.73 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.159, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     -13,
+     138,
+     5
+    ]
+   },
+   "name": "small shard spikes, eleven, her left",
+   "type": "spike",
+   "also": [
+    "shard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 75.8 x 11.2 x 17.0 cm, off skin median 31.43 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_R_Twist_02, Shoulder_L_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.968, closed, 11 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 180,
+    "centroid_cm": [
+     26,
+     137,
+     5
+    ]
+   },
+   "name": "shard spikes, five, her right",
+   "type": "spike",
+   "also": [
+    "shard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "180 triangles, 12.0 x 9.0 x 16.7 cm, off skin median 24.24 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.89, closed, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 560,
+    "centroid_cm": [
+     30,
+     136,
+     5
+    ]
+   },
+   "name": "angled arm plate, her right",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "560 triangles, 12.9 x 13.2 x 16.0 cm, off skin median 15.37 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R; max 4 influences; cloth-simulated",
+    "thickness share 0.972, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 560,
+    "centroid_cm": [
+     -31,
+     135,
+     5
+    ]
+   },
+   "name": "angled arm plate, her left",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "560 triangles, 13.7 x 14.0 x 16.5 cm, off skin median 19.02 mm",
+    "bones Shoulder_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.911, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 2772,
+    "centroid_cm": [
+     0,
+     130,
+     3
+    ]
+   },
+   "name": "fitted long sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2772 triangles, 119.3 x 32.7 x 15.0 cm, off skin median 5.23 mm",
+    "bones Elbow_L, Elbow_R, Elbow_Twist_R; max 4 influences; cloth-simulated",
+    "thickness share 0.023, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     13,
+     120,
+     -4
+    ]
+   },
+   "name": "plain round disc at the waist, her right",
+   "type": "disc",
+   "also": [
+    "stud",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 0.6 x 2.1 x 1.8 cm, off skin median 19.37 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.879, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -13,
+     120,
+     -4
+    ]
+   },
+   "name": "plain round discs, three, her left",
+   "type": "disc",
+   "also": [
+    "stud",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 1.1 x 3.3 x 5.1 cm, off skin median 19.06 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.778, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     13,
+     120,
+     -6
+    ]
+   },
+   "name": "plain round disc, second, her right",
+   "type": "disc",
+   "also": [
+    "stud",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 0.8 x 2.2 x 2.0 cm, off skin median 17.51 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.758, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     118,
+     -9
+    ]
+   },
+   "name": "plain round discs at the front, four",
+   "type": "disc",
+   "also": [
+    "stud",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 25.6 x 3.7 x 4.8 cm, off skin median 18.66 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.515, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     117,
+     -12
+    ]
+   },
+   "name": "plain round disc, large, pair",
+   "type": "disc",
+   "also": [
+    "stud",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 18.4 x 3.4 x 2.1 cm, off skin median 22.07 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.076, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     4,
+     117,
+     -13
+    ]
+   },
+   "name": "plain round disc, large, her right",
+   "type": "disc",
+   "also": [
+    "stud",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 3.8 x 4.0 x 1.7 cm, off skin median 18.52 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.171, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 150,
+    "centroid_cm": [
+     -2,
+     117,
+     -13
+    ]
+   },
+   "name": "plain round discs with a boss, two",
+   "type": "disc",
+   "also": [
+    "stud",
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "150 triangles, 8.4 x 4.4 x 2.4 cm, off skin median 17.79 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.102, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 1286,
+    "centroid_cm": [
+     0,
+     106,
+     8
+    ]
+   },
+   "name": "hip panel",
+   "type": "panel",
+   "also": [
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1286 triangles, 47.2 x 21.9 x 18.6 cm, off skin median 21.59 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.55, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 1765,
+    "centroid_cm": [
+     0,
+     100,
+     -7
+    ]
+   },
+   "name": "long tapered front tabard with socket and point",
+   "type": "tabard",
+   "also": [
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1765 triangles, 33.9 x 86.2 x 26.4 cm, off skin median 30.17 mm",
+    "bones Spine1_M, Hip_L_Twist_01, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.285, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 1776,
+    "centroid_cm": [
+     0,
+     98,
+     -7
+    ]
+   },
+   "name": "sculpted hip plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1776 triangles, 50.9 x 42.5 x 16.4 cm, off skin median 28.8 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.561, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     79,
+     15
+    ]
+   },
+   "name": "front skirt of four pointed strips",
+   "type": "skirt",
+   "also": [
+    "strip",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 37.8 x 55.8 x 10.0 cm, off skin median 82.32 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L; max 4 influences; cloth-simulated",
+    "thickness share 0.047, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     0,
+     72,
+     -12
+    ]
+   },
+   "name": "pointed hanging strip, pair",
+   "type": "tasset",
+   "also": [
+    "strip",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 39.8 x 90.6 x 6.4 cm, off skin median 65.83 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.069, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     68,
+     9
+    ]
+   },
+   "name": "pointed hanging strip, second, pair",
+   "type": "tasset",
+   "also": [
+    "strip",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "248 triangles, 50.7 x 73.7 x 11.6 cm, off skin median 79.71 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.041, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     65,
+     1
+    ]
+   },
+   "name": "pointed hanging strip, third, pair",
+   "type": "tasset",
+   "also": [
+    "strip",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 54.8 x 74.4 x 10.6 cm, off skin median 95.42 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.033, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     64,
+     -7
+    ]
+   },
+   "name": "pointed hanging strip, fourth, pair",
+   "type": "tasset",
+   "also": [
+    "strip",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 52.6 x 76.8 x 7.2 cm, off skin median 88.53 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.141, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

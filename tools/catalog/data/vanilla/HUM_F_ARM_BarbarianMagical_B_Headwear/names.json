@@ -1,0 +1,879 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_B_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 536,
+    "centroid_cm": [
+     0,
+     181,
+     0
+    ]
+   },
+   "name": "helm plate or horn, 1",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "536 triangles, 16.2 x 7.4 x 2.3 cm, off skin median 252.86 mm",
+    "bones ; max None influences",
+    "thickness share 0.368, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     181,
+     -2
+    ]
+   },
+   "name": "helm plate or horn, 2",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 16.0 x 7.0 x 3.3 cm, off skin median 257.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.219, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 532,
+    "centroid_cm": [
+     0,
+     181,
+     3
+    ]
+   },
+   "name": "helm plate or horn, 3",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "532 triangles, 16.4 x 7.2 x 2.4 cm, off skin median 247.19 mm",
+    "bones ; max None influences",
+    "thickness share 0.296, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 444,
+    "centroid_cm": [
+     0,
+     180,
+     5
+    ]
+   },
+   "name": "helm plate or horn, 4",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "444 triangles, 16.5 x 6.7 x 3.8 cm, off skin median 233.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.274, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 258,
+    "centroid_cm": [
+     0,
+     180,
+     8
+    ]
+   },
+   "name": "helm plate or horn, 5",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "258 triangles, 9.3 x 4.1 x 3.2 cm, off skin median 225.21 mm",
+    "bones ; max None influences",
+    "thickness share 0.229, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 1076,
+    "centroid_cm": [
+     0,
+     180,
+     12
+    ]
+   },
+   "name": "helm plate or horn, 6",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1076 triangles, 24.4 x 12.8 x 21.3 cm, off skin median 239.79 mm",
+    "bones ; max None influences",
+    "thickness share 0.27, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 1112,
+    "centroid_cm": [
+     0,
+     178,
+     2
+    ]
+   },
+   "name": "helm plate or horn, 7",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1112 triangles, 15.9 x 6.6 x 18.2 cm, off skin median 213.84 mm",
+    "bones ; max None influences",
+    "thickness share 0.504, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 1160,
+    "centroid_cm": [
+     0,
+     177,
+     -1
+    ]
+   },
+   "name": "helm plate or horn, 8",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1160 triangles, 15.9 x 10.9 x 22.3 cm, off skin median 206.89 mm",
+    "bones ; max None influences",
+    "thickness share 0.547, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 518,
+    "centroid_cm": [
+     0,
+     176,
+     -8
+    ]
+   },
+   "name": "helm plate or horn, 9",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "518 triangles, 16.0 x 11.1 x 9.3 cm, off skin median 231.96 mm",
+    "bones ; max None influences",
+    "thickness share 0.601, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 338,
+    "centroid_cm": [
+     0,
+     175,
+     10
+    ]
+   },
+   "name": "helm plate or horn, 10",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "338 triangles, 3.4 x 7.9 x 1.3 cm, off skin median 175.91 mm",
+    "bones ; max None influences",
+    "thickness share 0.719, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 658,
+    "centroid_cm": [
+     0,
+     175,
+     10
+    ]
+   },
+   "name": "helm plate or horn, 11",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "658 triangles, 28.7 x 8.8 x 5.8 cm, off skin median 192.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.218, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     0,
+     174,
+     -1
+    ]
+   },
+   "name": "helm plate or horn, 12",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 20.7 x 5.1 x 5.5 cm, off skin median 185.65 mm",
+    "bones ; max None influences",
+    "thickness share 0.827, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 412,
+    "centroid_cm": [
+     0,
+     173,
+     7
+    ]
+   },
+   "name": "helm plate or horn, 13",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "412 triangles, 17.9 x 3.9 x 11.6 cm, off skin median 160.54 mm",
+    "bones ; max None influences",
+    "thickness share 0.533, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 1024,
+    "centroid_cm": [
+     0,
+     170,
+     -2
+    ]
+   },
+   "name": "helm plate or horn, 14",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1024 triangles, 19.8 x 10.1 x 6.9 cm, off skin median 153.43 mm",
+    "bones ; max None influences",
+    "thickness share 0.51, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 472,
+    "centroid_cm": [
+     0,
+     169,
+     -7
+    ]
+   },
+   "name": "helm plate or horn, 15",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "472 triangles, 15.9 x 6.8 x 5.1 cm, off skin median 152.17 mm",
+    "bones ; max None influences",
+    "thickness share 0.6, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 1128,
+    "centroid_cm": [
+     0,
+     168,
+     7
+    ]
+   },
+   "name": "helm plate or horn, 16",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1128 triangles, 29.5 x 19.0 x 13.0 cm, off skin median 141.99 mm",
+    "bones ; max None influences",
+    "thickness share 0.314, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 396,
+    "centroid_cm": [
+     0,
+     168,
+     9
+    ]
+   },
+   "name": "helm plate or horn, 17",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "396 triangles, 6.8 x 7.0 x 2.7 cm, off skin median 105.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.713, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 1832,
+    "centroid_cm": [
+     0,
+     168,
+     1
+    ]
+   },
+   "name": "helm",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1832 triangles, 17.1 x 24.5 x 22.9 cm, off skin median 104.46 mm",
+    "bones ; max None influences",
+    "thickness share 0.476, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     0,
+     167,
+     6
+    ]
+   },
+   "name": "helm plate or horn, 19",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 37.4 x 8.8 x 16.1 cm, off skin median 131.1 mm",
+    "bones ; max None influences",
+    "thickness share 0.193, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     167,
+     7
+    ]
+   },
+   "name": "helm plate or horn, 20",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 10.5 x 5.7 x 2.3 cm, off skin median 96.14 mm",
+    "bones ; max None influences",
+    "thickness share 0.581, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 424,
+    "centroid_cm": [
+     0,
+     166,
+     6
+    ]
+   },
+   "name": "helm plate or horn, 21",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "424 triangles, 14.0 x 7.3 x 2.3 cm, off skin median 86.27 mm",
+    "bones ; max None influences",
+    "thickness share 0.389, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     165,
+     4
+    ]
+   },
+   "name": "helm plate or horn, 22",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 16.1 x 7.5 x 2.1 cm, off skin median 82.34 mm",
+    "bones ; max None influences",
+    "thickness share 0.708, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 916,
+    "centroid_cm": [
+     0,
+     164,
+     -5
+    ]
+   },
+   "name": "helm plate or horn, 23",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "916 triangles, 16.5 x 6.0 x 7.4 cm, off skin median 100.72 mm",
+    "bones ; max None influences",
+    "thickness share 0.476, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 1532,
+    "centroid_cm": [
+     0,
+     162,
+     -9
+    ]
+   },
+   "name": "helm plate or horn, 24",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1532 triangles, 14.2 x 16.2 x 7.0 cm, off skin median 101.35 mm",
+    "bones ; max None influences",
+    "thickness share 0.576, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_B_Headwear#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Headwear_Mesh",
+    "triangles": 628,
+    "centroid_cm": [
+     0,
+     160,
+     -6
+    ]
+   },
+   "name": "helm plate or horn, 25",
+   "type": "helmet",
+   "also": [
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "628 triangles, 10.0 x 4.5 x 3.0 cm, off skin median 75.69 mm",
+    "bones ; max None influences",
+    "thickness share 0.679, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

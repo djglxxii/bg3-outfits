@@ -1,0 +1,343 @@
+{
+  "visual": "HUM_F_CLT_Skirt_C",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Skirt_C#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 1535,
+        "centroid_cm": [
+          0,
+          86,
+          -2
+        ]
+      },
+      "name": "floor-length A-line skirt, dark overskirt panels open over a gathered underskirt",
+      "type": "skirt",
+      "also": [
+        "panel"
+      ],
+      "features": [
+        {
+          "type": "panel",
+          "note": "overskirt panels with button loops"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M at the waist; cloth flag plus 900-triangle proxy",
+        "edges": "open sheet, thickness 0.15; 103 boundary edges",
+        "ends": "hem band",
+        "closure": null,
+        "modelled": "flare",
+        "in_normal_map": "quilted diamond, panel seams",
+        "in_colour_only": null
+      },
+      "notes": "Puffy Skirt, Servant Naiske, Sally Flymm. Set 5,401 triangles drawn; sash bows cost 3,866.",
+      "reference_value": 3,
+      "technique": [
+        "1,535 triangles",
+        "hangs 31 mm median, 262 p90"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 340,
+        "centroid_cm": [
+          -28,
+          70,
+          -2
+        ]
+      },
+      "name": "side-seam tie, V of tape from the hip to the centre wrap, her left",
+      "type": "ribbon",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "ribbon",
+          "note": "one flat tape folded into a V, the point held in the centre wrap #04"
+        }
+      ],
+      "construction": {
+        "held_by": "Hip_L_Twist_01 only (measured); cloth flag on the mesh",
+        "edges": "closed doubled strip, thickness share 0.79",
+        "ends": "both upper ends stop flat against the side seam at 0.78 m, nothing modelled where they enter",
+        "closure": "decorative: ties nothing",
+        "modelled": "flat tape",
+        "in_normal_map": "crumple",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "340 triangles, 17 x 19 cm",
+        "131 mm off the leg median: it sits on the skirt flare, not the body"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 340,
+        "centroid_cm": [
+          28,
+          70,
+          -2
+        ]
+      },
+      "name": "side-seam tie, V of tape from the hip to the centre wrap, her right",
+      "type": "ribbon",
+      "also": [
+        "cord"
+      ],
+      "features": [
+        {
+          "type": "ribbon",
+          "note": "one flat tape folded into a V, the point held in the centre wrap of #05"
+        }
+      ],
+      "construction": {
+        "held_by": "Hip_R_Twist_01 (measured); cloth flag on the mesh",
+        "edges": "closed doubled strip, thickness share 0.77",
+        "ends": "both upper ends stop flat against the side seam",
+        "closure": "decorative",
+        "modelled": "flat tape",
+        "in_normal_map": "crumple",
+        "in_colour_only": null
+      },
+      "notes": "Mirror of #02.",
+      "reference_value": 2,
+      "technique": [
+        "340 triangles"
+      ],
+      "named_from": "copied entry"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 349,
+        "centroid_cm": [
+          -31,
+          62,
+          -3
+        ]
+      },
+      "name": "knot wrap of the side-seam bow, her left",
+      "type": "knot",
+      "also": [
+        "bow"
+      ],
+      "features": [
+        {
+          "type": "knot",
+          "note": "a short strip folded over the V point, open underneath"
+        }
+      ],
+      "construction": {
+        "held_by": "Hip_L_Twist_01 (measured)",
+        "edges": "open folded strip, thickness share 0.31, 39 boundary edges",
+        "ends": "hidden: the V #02, loops and tails all start inside it",
+        "closure": null,
+        "modelled": "folded band over the meeting point",
+        "in_normal_map": "creases",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "349 triangles for a 2 cm wrap: dense for its size",
+        "a fold of tape over the point where all strands meet stands in for a tied knot"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 987,
+        "centroid_cm": [
+          32,
+          58,
+          -1
+        ]
+      },
+      "name": "sash bow knot, loops and tail, her right",
+      "type": "bow",
+      "also": [
+        "knot",
+        "ribbon"
+      ],
+      "features": [
+        {
+          "type": "knot",
+          "note": "ring wrap at the top"
+        },
+        {
+          "type": "bow",
+          "note": "long loops"
+        }
+      ],
+      "construction": {
+        "held_by": "Hip_R_Twist_01, Knee_R; cloth",
+        "edges": "doubled strips",
+        "ends": "angle-cut tail",
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "987 triangles"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 142,
+        "centroid_cm": [
+          -32,
+          58,
+          0
+        ]
+      },
+      "name": "side-seam bow tail, her left",
+      "type": "ribbon",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip_L_Twist_01 and Knee_L, from inside the centre wrap #04",
+        "edges": "closed doubled strip, thickness share 0.90",
+        "ends": "angle-cut point",
+        "closure": null,
+        "modelled": "flat strip",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 1,
+      "technique": [
+        "142 triangles, 11 cm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#07",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 316,
+        "centroid_cm": [
+          0,
+          56,
+          -6
+        ]
+      },
+      "name": "side-seam bow tails, one each side, pair",
+      "type": "ribbon",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Hip twist and Knee bones, from the centre wrap",
+        "edges": "closed doubled strips, thickness share 0.80",
+        "ends": "angle-cut points",
+        "closure": null,
+        "modelled": "flat strips",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "Same strip as #06; each bow has two tails.",
+      "reference_value": 1,
+      "technique": [
+        "316 triangles for the pair, 15 cm"
+      ],
+      "named_from": "copied entry"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#08",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 496,
+        "centroid_cm": [
+          -33,
+          55,
+          -1
+        ]
+      },
+      "name": "side-seam bow loop, long and narrow, her left",
+      "type": "bow",
+      "also": [
+        "ribbon"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "tape doubled into a long hanging loop, 15 cm"
+        }
+      ],
+      "construction": {
+        "held_by": "Hip_L_Twist_01 and Knee_L (measured), from inside the centre wrap #04",
+        "edges": "closed doubled strip, thickness share 0.82",
+        "ends": "both ends inside the centre wrap",
+        "closure": null,
+        "modelled": "loop hanging straight down, not spread like a bow",
+        "in_normal_map": "crumple",
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "496 triangles, 15 cm long",
+        "loops hang down along the skirt instead of standing out: no clipping as the leg moves"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Skirt_C#09",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_C_Mesh",
+        "triangles": 896,
+        "centroid_cm": [
+          0,
+          55,
+          -4
+        ]
+      },
+      "name": "side-seam bow loops, one each side, pair",
+      "type": "bow",
+      "also": [
+        "ribbon"
+      ],
+      "features": [
+        {
+          "type": "bow",
+          "note": "flattened hanging loops"
+        }
+      ],
+      "construction": {
+        "held_by": "Hip twist and Knee bones (measured), from the centre wrap",
+        "edges": "closed doubled strips, thickness share 0.82",
+        "ends": "both ends inside the centre wrap",
+        "closure": null,
+        "modelled": "flattened loop, both layers almost touching",
+        "in_normal_map": "crumple",
+        "in_colour_only": null
+      },
+      "notes": "Each side's bow: V #02/#03, centre wrap #04 (left) or in #05 (right), two loops (#08 + one of #09), two tails (#06 + one of #07).",
+      "reference_value": 2,
+      "technique": [
+        "896 triangles for the pair (448 each), 13 cm long"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+ "visual": "HUM_F_ARM_ExplosiveCollar",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 137,
+    "centroid_cm": [
+     -4,
+     159,
+     9
+    ]
+   },
+   "name": "collar block or band, 1",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "137 triangles, 6.0 x 7.1 x 4.4 cm, off skin median 39.44 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.747, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#02",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 173,
+    "centroid_cm": [
+     3,
+     159,
+     10
+    ]
+   },
+   "name": "collar block or band, 2",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "173 triangles, 12.1 x 7.1 x 4.6 cm, off skin median 41.38 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.753, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#03",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 266,
+    "centroid_cm": [
+     0,
+     158,
+     5
+    ]
+   },
+   "name": "collar block or band, 3",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "266 triangles, 22.0 x 7.4 x 5.3 cm, off skin median 29.16 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.736, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#04",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 694,
+    "centroid_cm": [
+     -5,
+     158,
+     2
+    ]
+   },
+   "name": "collar block or band, 4",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "694 triangles, 12.0 x 6.6 x 18.2 cm, off skin median 36.55 mm",
+    "bones Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.93, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#05",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 486,
+    "centroid_cm": [
+     0,
+     158,
+     0
+    ]
+   },
+   "name": "collar block or band, 5",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "486 triangles, 20.4 x 7.0 x 18.6 cm, off skin median 46.12 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.508, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#06",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 530,
+    "centroid_cm": [
+     7,
+     157,
+     0
+    ]
+   },
+   "name": "collar block or band, 6",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "530 triangles, 7.6 x 5.7 x 16.6 cm, off skin median 37.27 mm",
+    "bones Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.982, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#07",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 356,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "collar block or band, 7",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "356 triangles, 19.7 x 6.6 x 18.3 cm, off skin median 35.61 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.755, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#08",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 270,
+    "centroid_cm": [
+     0,
+     157,
+     0
+    ]
+   },
+   "name": "collar block or band, 8",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 24.7 x 8.1 x 5.7 cm, off skin median 30.92 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.753, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#09",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     155,
+     -5
+    ]
+   },
+   "name": "collar block or band, 9",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 22.6 x 9.0 x 5.6 cm, off skin median 41.04 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.73, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#10",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 322,
+    "centroid_cm": [
+     0,
+     155,
+     -8
+    ]
+   },
+   "name": "collar block or band, 10",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "322 triangles, 7.0 x 1.1 x 2.1 cm, off skin median 52.1 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.716, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#11",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 206,
+    "centroid_cm": [
+     0,
+     154,
+     -9
+    ]
+   },
+   "name": "collar block or band, 11",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "206 triangles, 14.7 x 9.9 x 5.9 cm, off skin median 47.83 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.768, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_ExplosiveCollar#12",
+   "match": {
+    "mesh": "HUM_F_ARM_ExplosiveCollar_mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     154,
+     -9
+    ]
+   },
+   "name": "collar block or band, 12",
+   "type": "collar",
+   "also": [
+    "charge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 7.5 x 3.2 x 2.2 cm, off skin median 58.65 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.261, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+Copies Underwear_Bikini_Base (13 entries), cut for the larger-bust body; same 14,896 triangles. The split differs: the neck knot and loops are one part (#01) with separate tails (#02/#03), and the centre connector is a link (#06) with separate bridge strips (#07).

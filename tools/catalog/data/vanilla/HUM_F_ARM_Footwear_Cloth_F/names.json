@@ -1,0 +1,404 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Cloth_F",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     36,
+     6
+    ]
+   },
+   "name": "knee band",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 33.0 x 24.9 x 14.2 cm, off skin median 8.16 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.13, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     25,
+     0
+    ]
+   },
+   "name": "shin piece",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 27.2 x 23.5 x 7.1 cm, off skin median 12.8 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.861, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 1976,
+    "centroid_cm": [
+     0,
+     19,
+     2
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1976 triangles, 35.2 x 43.3 x 32.6 cm, off skin median 15.1 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.308, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     16,
+     -1
+    ]
+   },
+   "name": "thin strap, 4",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 20.4 x 4.3 x 1.3 cm, off skin median 25.02 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.985, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 1286,
+    "centroid_cm": [
+     0,
+     16,
+     4
+    ]
+   },
+   "name": "shin piece, second",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1286 triangles, 31.7 x 27.3 x 17.3 cm, off skin median 20.77 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.423, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     16,
+     -1
+    ]
+   },
+   "name": "thin strap, 6",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 24.5 x 4.6 x 1.7 cm, off skin median 33.38 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.963, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     11,
+     -2
+    ]
+   },
+   "name": "thin strap, 7",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 24.2 x 3.4 x 3.3 cm, off skin median 34.23 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.963, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     11,
+     -3
+    ]
+   },
+   "name": "thin strap, 8",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 19.7 x 3.8 x 4.0 cm, off skin median 34.06 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.954, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     8,
+     -5
+    ]
+   },
+   "name": "thin strap, 9",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 24.4 x 3.7 x 5.7 cm, off skin median 24.86 mm",
+    "bones Ankle_L, Ankle_R; max 3 influences",
+    "thickness share 0.908, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     8,
+     -5
+    ]
+   },
+   "name": "thin strap, 10",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 24.4 x 3.7 x 5.7 cm, off skin median 24.86 mm",
+    "bones Ankle_L, Ankle_R; max 3 influences",
+    "thickness share 0.908, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     6,
+     -9
+    ]
+   },
+   "name": "thin strap, 11",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 24.8 x 3.4 x 5.4 cm, off skin median 27.71 mm",
+    "bones Toes_L, Toes_R, Ankle_L; max 2 influences",
+    "thickness share 0.923, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Cloth_F#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Cloth_F_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     6,
+     -9
+    ]
+   },
+   "name": "thin strap, 12",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 25.4 x 3.4 x 5.1 cm, off skin median 23.61 mm",
+    "bones Toes_L, Toes_R, Ankle_L; max 3 influences",
+    "thickness share 0.908, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

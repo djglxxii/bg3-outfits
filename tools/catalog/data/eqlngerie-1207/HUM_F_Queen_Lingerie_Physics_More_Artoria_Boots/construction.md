@@ -1,0 +1,1 @@
+Pieces: thigh-high stirrup stockings, 5,080 triangles for the pair (measured). Skin tight (3.9 mm), skinned to Knee and Ankle bones, max 3 influences. Open heel and toes: no shoe or heel is modelled despite the item name Artoria Heels. Beige rim by colour. Pull on. Lesson: a stirrup stocking leaves the foot to the body mesh and needs no shoe.

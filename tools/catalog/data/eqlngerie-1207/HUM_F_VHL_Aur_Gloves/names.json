@@ -1,0 +1,266 @@
+{
+ "visual": "HUM_F_VHL_Aur_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Aur_Gloves#01",
+   "match": {
+    "mesh": "Gloves.BD",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     131,
+     3
+    ]
+   },
+   "name": "elbow plate, engraved lame at the back of the elbow, pair",
+   "type": "couter",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "couter",
+     "note": "plate over the elbow point"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow 75, Elbow_Twist 20, max 2 (measured)",
+    "edges": "open sheet, thickness 0.82 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "grooves",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "336 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-gloves",
+    "what": "plated gloves: skin-tight hand, scale vambrace tube, outer plates",
+    "role": "elbow"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Gloves#02",
+   "match": {
+    "mesh": "Gloves.BD",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     129,
+     2
+    ]
+   },
+   "name": "second lame below the elbow plate, pair",
+   "type": "plate",
+   "also": [
+    "vambrace"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "pointed lame"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist 51, Elbow 44 (measured)",
+    "edges": "open sheet, thickness 0.63 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "grooves",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "336 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-gloves",
+    "what": "plated gloves: skin-tight hand, scale vambrace tube, outer plates",
+    "role": "lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Gloves#03",
+   "match": {
+    "mesh": "Gloves.BD",
+    "triangles": 876,
+    "centroid_cm": [
+     0,
+     127,
+     2
+    ]
+   },
+   "name": "outer forearm plate tapering to the wrist, pair",
+   "type": "vambrace",
+   "also": [
+    "plate"
+   ],
+   "features": [
+    {
+     "type": "vambrace",
+     "note": "long tapered plate on the outer forearm"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow 142, Elbow_Twist 57, Wrist 31, max 4 (measured)",
+    "edges": "open sheet, thickness 0.71 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "rib engraving",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "876 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-gloves",
+    "what": "plated gloves: skin-tight hand, scale vambrace tube, outer plates",
+    "role": "forearm plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Gloves#04",
+   "match": {
+    "mesh": "Gloves.BD",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     124,
+     1
+    ]
+   },
+   "name": "scale-textured vambrace tube on the forearm, pair",
+   "type": "vambrace",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "vambrace",
+     "note": "close tube"
+    },
+    {
+     "type": "embossing",
+     "note": "scale pattern in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow 74, Elbow_Twist 54, Wrist 32 (measured)",
+    "edges": "tube with a turned edge, thickness 0.73 (measured)",
+    "ends": null,
+    "closure": "none; pulls on",
+    "modelled": "tube",
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "576 triangles for the pair, off skin 3 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-gloves",
+    "what": "plated gloves: skin-tight hand, scale vambrace tube, outer plates",
+    "role": "sleeve"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Gloves#05",
+   "match": {
+    "mesh": "Gloves.BD",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     121,
+     -2
+    ]
+   },
+   "name": "back-of-hand plate, pair",
+   "type": "plate",
+   "also": [
+    "glove"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "pointed shield plate on the back of the hand"
+    }
+   ],
+   "construction": {
+    "held_by": "Wrist 41, Elbow_Twist 18, small finger weights (measured)",
+    "edges": "open sheet, thickness 0.83 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plate",
+    "in_normal_map": "grooves",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "208 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-gloves",
+    "what": "plated gloves: skin-tight hand, scale vambrace tube, outer plates",
+    "role": "hand plate"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Aur_Gloves#06",
+   "match": {
+    "mesh": "Gloves.Hands.BD",
+    "triangles": 5996,
+    "centroid_cm": [
+     0,
+     113,
+     -5
+    ]
+   },
+   "name": "skin-tight black glove hand",
+   "type": "glove",
+   "also": [],
+   "features": [
+    {
+     "type": "glove",
+     "note": "body hand copied and pushed out 2 mm"
+    }
+   ],
+   "construction": {
+    "held_by": "full hand skinning, max 4 (measured)",
+    "edges": "single sheet, thickness 0.03 (measured)",
+    "ends": "open at the wrist",
+    "closure": null,
+    "modelled": "hand shape",
+    "in_normal_map": null,
+    "in_colour_only": "black colour"
+   },
+   "notes": "A copy of the body hand: 2,998 triangles each, the most expensive part of the set.",
+   "reference_value": 2,
+   "technique": [
+    "5,996 triangles for the pair, off skin 2.0 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "aur-gloves",
+    "what": "plated gloves: skin-tight hand, scale vambrace tube, outer plates",
+    "role": "glove"
+   }
+  }
+ ]
+}

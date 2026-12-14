@@ -1,0 +1,880 @@
+{
+ "visual": "HUM_F_ARM_Bhaal_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 2416,
+    "centroid_cm": [
+     0,
+     155,
+     2
+    ]
+   },
+   "name": "spiked shoulder band, fourteen pieces, pair",
+   "type": "pauldron",
+   "also": [
+    "spike",
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2416 triangles, 38.8 x 12.6 x 16.7 cm, off skin median 23.59 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.477, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     12,
+     148,
+     10
+    ]
+   },
+   "name": "skull medallion with ring, her right",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 6.2 x 7.0 x 2.8 cm, off skin median 10.91 mm",
+    "bones Scapula_R; max 3 influences",
+    "thickness share 0.477, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 2456,
+    "centroid_cm": [
+     0,
+     147,
+     0
+    ]
+   },
+   "name": "ruffled collar yoke with ring medallions, four pieces",
+   "type": "collar",
+   "also": [
+    "yoke",
+    "ruffle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2456 triangles, 36.7 x 19.1 x 28.4 cm, off skin median 9.72 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.941, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 412,
+    "centroid_cm": [
+     -12,
+     146,
+     10
+    ]
+   },
+   "name": "skull medallion with ring with studs, her left",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "412 triangles, 6.2 x 25.6 x 9.0 cm, off skin median 11.04 mm",
+    "bones Scapula_L, Chest_M; max 3 influences",
+    "thickness share 0.526, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 1166,
+    "centroid_cm": [
+     -1,
+     146,
+     -9
+    ]
+   },
+   "name": "bone-tooth necklace on a twisted cord, six pieces",
+   "type": "necklace",
+   "also": [
+    "tooth",
+    "cord",
+    "trophy"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1166 triangles, 16.0 x 5.1 x 6.5 cm, off skin median 6.77 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.917, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     145,
+     11
+    ]
+   },
+   "name": "O-ring with square clamps, pair",
+   "type": "ring",
+   "also": [
+    "o-ring",
+    "clamp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "688 triangles, 19.8 x 2.2 x 0.6 cm, off skin median 7.71 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 3 influences",
+    "thickness share 0.929, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 976,
+    "centroid_cm": [
+     10,
+     145,
+     -9
+    ]
+   },
+   "name": "skull medallion with ring with hook, her right",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "976 triangles, 8.2 x 8.6 x 9.8 cm, off skin median 14.79 mm",
+    "bones Chest_M, Scapula_R; max 3 influences",
+    "thickness share 0.721, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 464,
+    "centroid_cm": [
+     1,
+     145,
+     -10
+    ]
+   },
+   "name": "knotted cord at the back",
+   "type": "cord",
+   "also": [
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "464 triangles, 4.3 x 3.2 x 3.8 cm, off skin median 11.24 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.971, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     144,
+     -10
+    ]
+   },
+   "name": "skull medallion with ring, pair",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 21.3 x 3.4 x 3.7 cm, off skin median 12.29 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.94, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 1020,
+    "centroid_cm": [
+     -10,
+     144,
+     -9
+    ]
+   },
+   "name": "skull medallion with ring with studs, her left",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1020 triangles, 8.3 x 25.5 x 13.9 cm, off skin median 14.59 mm",
+    "bones Chest_M, Scapula_L, Spine2_M; max 3 influences",
+    "thickness share 0.76, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     141,
+     11
+    ]
+   },
+   "name": "skull medallion with ring at the back, four pieces, pair",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1004 triangles, 18.0 x 20.6 x 6.4 cm, off skin median 12.55 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.908, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 675,
+    "centroid_cm": [
+     -1,
+     139,
+     -15
+    ]
+   },
+   "name": "plaque of hanging tabs with studs, seven pieces",
+   "type": "plaque",
+   "also": [
+    "tab",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "675 triangles, 16.2 x 17.1 x 4.7 cm, off skin median 17.45 mm",
+    "bones Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.84, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 452,
+    "centroid_cm": [
+     2,
+     138,
+     10
+    ]
+   },
+   "name": "skull medallion with ring with studs at the back, her right",
+   "type": "medallion",
+   "also": [
+    "skull",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "452 triangles, 17.3 x 19.8 x 9.7 cm, off skin median 23.35 mm",
+    "bones Chest_M, Scapula_R, Spine2_M; max 3 influences",
+    "thickness share 0.56, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 2442,
+    "centroid_cm": [
+     0,
+     137,
+     -3
+    ]
+   },
+   "name": "low-cut sleeveless bodice with laced front, two pieces",
+   "type": "bodice",
+   "also": [
+    "vest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2442 triangles, 30.8 x 33.6 x 27.0 cm, off skin median 6.81 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.355, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 692,
+    "centroid_cm": [
+     -1,
+     135,
+     -6
+    ]
+   },
+   "name": "leather strip down the body, pair",
+   "type": "strip",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "692 triangles, 29.2 x 30.2 x 10.5 cm, off skin median 12.15 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.991, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     -12,
+     134,
+     6
+    ]
+   },
+   "name": "leather strip at the back, her left",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 6.5 x 30.3 x 9.9 cm, off skin median 9.24 mm",
+    "bones Chest_M, Scapula_L, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.973, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 620,
+    "centroid_cm": [
+     -1,
+     133,
+     -13
+    ]
+   },
+   "name": "leather strip down the front, pair",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "620 triangles, 19.7 x 25.9 x 9.1 cm, off skin median 6.43 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.92, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     12,
+     133,
+     5
+    ]
+   },
+   "name": "leather strip at the back, her right",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 6.9 x 29.5 x 9.8 cm, off skin median 10.34 mm",
+    "bones Chest_M, Scapula_R, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.959, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     130,
+     7
+    ]
+   },
+   "name": "leather strip at the back, pair",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 17.9 x 23.8 x 8.4 cm, off skin median 7.37 mm",
+    "bones Chest_M, Spine2_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.909, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     129,
+     -2
+    ]
+   },
+   "name": "leather strip at the side, pair",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 28.5 x 17.0 x 6.4 cm, off skin median 11.28 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.928, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 900,
+    "centroid_cm": [
+     0,
+     125,
+     -3
+    ]
+   },
+   "name": "ragged waistband with a strap, two pieces",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "900 triangles, 25.6 x 22.5 x 25.5 cm, off skin median 9.8 mm",
+    "bones Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.854, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_BodyMetal_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     3,
+     123,
+     -12
+    ]
+   },
+   "name": "studs with a skull medallion at the waist, her right",
+   "type": "stud",
+   "also": [
+    "skull"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 17.2 x 24.7 x 16.2 cm, off skin median 15.52 mm",
+    "bones Spine1_M, Chest_M, Spine2_M; max 3 influences",
+    "thickness share 0.526, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     4,
+     123,
+     2
+    ]
+   },
+   "name": "ragged trim at the back, her right",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 23.9 x 5.6 x 14.2 cm, off skin median 15.1 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.9, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 1197,
+    "centroid_cm": [
+     0,
+     118,
+     -4
+    ]
+   },
+   "name": "ragged waistband",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1197 triangles, 32.9 x 12.5 x 21.2 cm, off skin median 10.83 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.457, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Body_Mesh",
+    "triangles": 1800,
+    "centroid_cm": [
+     0,
+     101,
+     -2
+    ]
+   },
+   "name": "ragged short skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1800 triangles, 40.1 x 46.4 x 28.8 cm, off skin median 18.25 mm",
+    "bones Hip_R_Twist_01, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.537, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

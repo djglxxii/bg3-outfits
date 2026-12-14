@@ -1,0 +1,274 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Chainmail_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 1010,
+    "centroid_cm": [
+     0,
+     33,
+     6
+    ]
+   },
+   "name": "mail shin piece",
+   "type": "greave",
+   "also": [
+    "mail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1010 triangles, 33.9 x 23.5 x 18.0 cm, off skin median 13.62 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.507, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     31,
+     6
+    ]
+   },
+   "name": "small plate or strap, 2",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 8.5 x 4.9 x 2.6 cm, off skin median 14.06 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.889, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 1462,
+    "centroid_cm": [
+     0,
+     15,
+     1
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1462 triangles, 33.3 x 44.0 x 29.9 cm, off skin median 11.74 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.043, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     11,
+     2
+    ]
+   },
+   "name": "small plate or strap, 4",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 28.7 x 10.3 x 6.5 cm, off skin median 14.03 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.93, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 187,
+    "centroid_cm": [
+     0,
+     6,
+     -3
+    ]
+   },
+   "name": "small plate or strap, 5",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "187 triangles, 29.9 x 9.0 x 11.6 cm, off skin median 14.95 mm",
+    "bones Ankle_R, Ankle_L, Toes_L; max 2 influences",
+    "thickness share 0.626, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     4,
+     -8
+    ]
+   },
+   "name": "small plate or strap, 6",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 31.2 x 8.6 x 7.5 cm, off skin median 22.86 mm",
+    "bones Ankle_L, Ankle_R, Toes_L; max 2 influences",
+    "thickness share 0.769, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     4,
+     2
+    ]
+   },
+   "name": "small plate or strap, 7",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 29.5 x 7.0 x 4.2 cm, off skin median 13.91 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 0.762, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Chainmail_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Chainmail_A_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     0,
+     4,
+     0
+    ]
+   },
+   "name": "small plate or strap, 8",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 15.1 x 6.3 x 4.8 cm, off skin median 15.13 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 0.714, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

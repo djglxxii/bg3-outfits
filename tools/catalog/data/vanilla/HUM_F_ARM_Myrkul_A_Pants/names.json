@@ -1,0 +1,72 @@
+{
+ "visual": "HUM_F_ARM_Myrkul_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Pants_Mesh",
+    "triangles": 1831,
+    "centroid_cm": [
+     8,
+     72,
+     2
+    ]
+   },
+   "name": "trouser leg, her side, first",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1831 triangles, 33.1 x 109.5 x 25.6 cm, off skin median 6.2 mm",
+    "bones Knee_R, Hip_R_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_A_Pants_Mesh",
+    "triangles": 1749,
+    "centroid_cm": [
+     -9,
+     68,
+     2
+    ]
+   },
+   "name": "trouser leg, her side, second",
+   "type": "trousers",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1749 triangles, 19.8 x 105.8 x 25.5 cm, off skin median 6.48 mm",
+    "bones Knee_L, Hip_L_Twist_01, Root_M; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

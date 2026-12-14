@@ -1,0 +1,890 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Leather_E",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 2028,
+    "centroid_cm": [
+     0,
+     190,
+     1
+    ]
+   },
+   "name": "flat feather card, cluster 1",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2028 triangles, 29.5 x 21.8 x 35.0 cm, off skin median 341.41 mm",
+    "bones ; max None influences",
+    "thickness share 0.049, closed, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 1080,
+    "centroid_cm": [
+     0,
+     190,
+     -1
+    ]
+   },
+   "name": "flat feather card, cluster 2",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1080 triangles, 23.2 x 21.8 x 21.6 cm, off skin median 339.05 mm",
+    "bones ; max None influences",
+    "thickness share 0.06, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 696,
+    "centroid_cm": [
+     0,
+     190,
+     -3
+    ]
+   },
+   "name": "flat feather card, cluster 3",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "696 triangles, 20.6 x 20.0 x 7.8 cm, off skin median 328.52 mm",
+    "bones ; max None influences",
+    "thickness share 0.095, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     0,
+     189,
+     -4
+    ]
+   },
+   "name": "flat feather card, cluster 4",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 34.8 x 12.0 x 3.3 cm, off skin median 339.59 mm",
+    "bones ; max None influences",
+    "thickness share 0.051, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 664,
+    "centroid_cm": [
+     0,
+     189,
+     3
+    ]
+   },
+   "name": "flat feather card, cluster 5",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "664 triangles, 40.3 x 10.5 x 16.0 cm, off skin median 335.01 mm",
+    "bones ; max None influences",
+    "thickness share 0.057, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 372,
+    "centroid_cm": [
+     -10,
+     188,
+     -7
+    ]
+   },
+   "name": "flat feather card, cluster 6",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "372 triangles, 15.1 x 15.1 x 8.5 cm, off skin median 325.61 mm",
+    "bones ; max None influences",
+    "thickness share 0.058, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 676,
+    "centroid_cm": [
+     2,
+     187,
+     2
+    ]
+   },
+   "name": "flat feather card, cluster 7",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "676 triangles, 21.8 x 13.5 x 13.7 cm, off skin median 293.97 mm",
+    "bones ; max None influences",
+    "thickness share 0.05, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 952,
+    "centroid_cm": [
+     0,
+     187,
+     11
+    ]
+   },
+   "name": "flat feather card, cluster 8",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "952 triangles, 13.9 x 12.7 x 26.5 cm, off skin median 293.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.029, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 992,
+    "centroid_cm": [
+     0,
+     187,
+     -1
+    ]
+   },
+   "name": "flat feather card, cluster 9",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "992 triangles, 35.7 x 6.9 x 10.0 cm, off skin median 305.59 mm",
+    "bones ; max None influences",
+    "thickness share 0.1, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 464,
+    "centroid_cm": [
+     0,
+     185,
+     -2
+    ]
+   },
+   "name": "flat feather card, cluster 10",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "464 triangles, 13.2 x 8.8 x 11.8 cm, off skin median 278.81 mm",
+    "bones ; max None influences",
+    "thickness share 0.083, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     0,
+     185,
+     5
+    ]
+   },
+   "name": "flat feather card, cluster 11",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 37.6 x 7.6 x 13.6 cm, off skin median 292.15 mm",
+    "bones ; max None influences",
+    "thickness share 0.094, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 2072,
+    "centroid_cm": [
+     2,
+     184,
+     3
+    ]
+   },
+   "name": "flat feather card, cluster 12",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2072 triangles, 35.0 x 30.0 x 32.5 cm, off skin median 278.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.058, closed, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 804,
+    "centroid_cm": [
+     0,
+     184,
+     11
+    ]
+   },
+   "name": "flat feather card, cluster 13",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "804 triangles, 42.0 x 16.8 x 23.0 cm, off skin median 310.09 mm",
+    "bones ; max None influences",
+    "thickness share 0.004, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Mesh",
+    "triangles": 884,
+    "centroid_cm": [
+     0,
+     184,
+     -2
+    ]
+   },
+   "name": "comb over the top",
+   "type": "crest",
+   "also": [
+    "comb"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "884 triangles, 2.1 x 15.2 x 24.2 cm, off skin median 287.42 mm",
+    "bones ; max None influences",
+    "thickness share 0.732, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 1500,
+    "centroid_cm": [
+     2,
+     184,
+     14
+    ]
+   },
+   "name": "flat feather card, cluster 15",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1500 triangles, 37.8 x 20.4 x 29.2 cm, off skin median 294.63 mm",
+    "bones ; max None influences",
+    "thickness share 0.032, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     -3,
+     184,
+     -2
+    ]
+   },
+   "name": "flat feather card, cluster 16",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 24.9 x 4.4 x 15.5 cm, off skin median 275.02 mm",
+    "bones ; max None influences",
+    "thickness share 0.081, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Mesh",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     182,
+     0
+    ]
+   },
+   "name": "side wing, pair",
+   "type": "wing",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "932 triangles, 17.4 x 10.0 x 19.7 cm, off skin median 258.59 mm",
+    "bones ; max None influences",
+    "thickness share 0.865, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     182,
+     19
+    ]
+   },
+   "name": "flat feather card, cluster 18",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 28.8 x 11.2 x 27.8 cm, off skin median 309.28 mm",
+    "bones ; max None influences",
+    "thickness share 0.038, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 452,
+    "centroid_cm": [
+     -6,
+     182,
+     11
+    ]
+   },
+   "name": "flat feather card, cluster 19",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "452 triangles, 27.6 x 12.2 x 22.7 cm, off skin median 261.76 mm",
+    "bones ; max None influences",
+    "thickness share 0.059, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Mesh",
+    "triangles": 976,
+    "centroid_cm": [
+     0,
+     179,
+     -4
+    ]
+   },
+   "name": "cheek guard, pair",
+   "type": "cheek guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "976 triangles, 14.5 x 6.3 x 20.6 cm, off skin median 244.3 mm",
+    "bones ; max None influences",
+    "thickness share 0.997, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 362,
+    "centroid_cm": [
+     9,
+     178,
+     16
+    ]
+   },
+   "name": "flat feather card, cluster 21",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "362 triangles, 8.7 x 16.4 x 20.6 cm, off skin median 253.98 mm",
+    "bones ; max None influences",
+    "thickness share 0.025, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Feathers_Mesh",
+    "triangles": 382,
+    "centroid_cm": [
+     -9,
+     177,
+     16
+    ]
+   },
+   "name": "flat feather card, cluster 22",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs in alpha",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "382 triangles, 6.8 x 17.0 x 18.6 cm, off skin median 246.82 mm",
+    "bones ; max None influences",
+    "thickness share 0.031, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Mesh",
+    "triangles": 583,
+    "centroid_cm": [
+     0,
+     174,
+     -6
+    ]
+   },
+   "name": "rim band, pair",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "583 triangles, 18.0 x 2.8 x 7.0 cm, off skin median 201.68 mm",
+    "bones ; max None influences",
+    "thickness share 0.98, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Mesh",
+    "triangles": 3124,
+    "centroid_cm": [
+     0,
+     173,
+     -12
+    ]
+   },
+   "name": "brow ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3124 triangles, 16.1 x 11.8 x 8.1 cm, off skin median 225.55 mm",
+    "bones ; max None influences",
+    "thickness share 0.86, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Leather_E#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Leather_E_Mesh",
+    "triangles": 6410,
+    "centroid_cm": [
+     0,
+     169,
+     -5
+    ]
+   },
+   "name": "leather helm shell",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "6410 triangles, 18.7 x 27.5 x 24.6 cm, off skin median 160.94 mm",
+    "bones ; max None influences",
+    "thickness share 0.784, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

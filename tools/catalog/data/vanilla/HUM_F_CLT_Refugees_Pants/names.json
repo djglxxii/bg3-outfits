@@ -1,0 +1,39 @@
+{
+  "visual": "HUM_F_CLT_Refugees_Pants",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Refugees_Pants#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Refugees_Pants_Mesh",
+        "triangles": 2056,
+        "centroid_cm": [
+          0,
+          63,
+          2
+        ]
+      },
+      "name": "worn slim trousers, full length, creased at knee and ankle",
+      "type": "trousers",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "skinned to the body: waist by Spine1_M/Root_M, legs by Hip twist and Knee bones (measured); nothing models a belt or drawstring",
+        "edges": "one skin-hugging shell, thickness share 0.06 (measured); waist and hem are open rims",
+        "ends": "ankle hem slightly bunched, plain rim",
+        "closure": "none modelled; pulls on",
+        "modelled": "leg shape only, very little relief",
+        "in_normal_map": "heavy crumpled creases, knee and ankle folds",
+        "in_colour_only": null
+      },
+      "notes": "Arne Jacobson and refugees. Creases at knee and ankle are mainly normal map over a smooth shell.",
+      "reference_value": 2,
+      "technique": [
+        "2,056 triangles, single mesh, max 4 influences",
+        "off the skin median 7.8 mm: a second skin, not hanging cloth",
+        "not simulated (no cloth flag)"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

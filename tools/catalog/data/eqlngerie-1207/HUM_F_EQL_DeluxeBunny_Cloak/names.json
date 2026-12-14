@@ -1,0 +1,325 @@
+{
+ "visual": "HUM_F_EQL_DeluxeBunny_Cloak",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Cloak#01",
+   "match": {
+    "mesh": "Cloak.Jacket.Bunny",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     155,
+     3
+    ]
+   },
+   "name": "jacket collar band round the back of the neck, running down into the lapels",
+   "type": "collar",
+   "also": [
+    "jacket",
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "turned band"
+    },
+    {
+     "type": "lining",
+     "note": "tan inner edge by colour"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 224, Scapula 75 each (measured)",
+    "edges": "doubled, thickness share 0.95, open sheet (measured)",
+    "ends": "runs into the lapels #02",
+    "closure": null,
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": "tan facing edge"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "688 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-jacket",
+    "what": "Deluxe Bunny cropped jacket: back, lining, collar, lapels, sleeves, half-belt",
+    "role": "collar"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Cloak#02",
+   "match": {
+    "mesh": "Cloak.Jacket.Bunny",
+    "triangles": 840,
+    "centroid_cm": [
+     0,
+     141,
+     -8
+    ]
+   },
+   "name": "jacket lapel and front edge, pair, curving past the bust",
+   "type": "jacket",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "lapel facing"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 309, Scapula 78 each (measured)",
+    "edges": "doubled, thickness share 0.93 (measured)",
+    "ends": "runs down to the front tips",
+    "closure": "open front, worn open",
+    "modelled": "lapel",
+    "in_normal_map": null,
+    "in_colour_only": "tan facing"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are against the standard body and mean little at the bust.",
+   "reference_value": 2,
+   "technique": [
+    "840 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-jacket",
+    "what": "Deluxe Bunny cropped jacket: back, lining, collar, lapels, sleeves, half-belt",
+    "role": "lapels"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Cloak#03",
+   "match": {
+    "mesh": "Cloak.Jacket.Bunny",
+    "triangles": 2630,
+    "centroid_cm": [
+     0,
+     139,
+     2
+    ]
+   },
+   "name": "jacket lining, purple, visible inside the open front",
+   "type": "lining",
+   "also": [
+    "jacket"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "full body lining with a centre back seam"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M 617, Scapula 258 each, Spine2_M 226 (measured)",
+    "edges": "doubled, thickness share 0.996 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "lining shell",
+    "in_normal_map": null,
+    "in_colour_only": "purple"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,630 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-jacket",
+    "what": "Deluxe Bunny cropped jacket: back, lining, collar, lapels, sleeves, half-belt",
+    "role": "lining"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Cloak#04",
+   "match": {
+    "mesh": "Cloak.Jacket.Bunny",
+    "triangles": 2824,
+    "centroid_cm": [
+     0,
+     138,
+     2
+    ]
+   },
+   "name": "cropped jacket back with princess seams and a pointed split tail at centre back",
+   "type": "jacket",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "jacket",
+     "note": "cropped tailcoat back"
+    },
+    {
+     "type": "seam",
+     "note": "princess seams and a centre back seam, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned, Chest_M 640, Spine2_M 332, Scapula 255 each (measured)",
+    "edges": "doubled with the lining #03, thickness share 0.96 (measured)",
+    "ends": "two tail points at the back hem",
+    "closure": "open front",
+    "modelled": "panels, seams, split tail",
+    "in_normal_map": "seam relief",
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 3,
+   "technique": [
+    "2,824 triangles (measured)",
+    "body regions 65 and 80 hidden (facts)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-jacket",
+    "what": "Deluxe Bunny cropped jacket: back, lining, collar, lapels, sleeves, half-belt",
+    "role": "back"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Cloak#05",
+   "match": {
+    "mesh": "Cloak.Jacket.Bunny",
+    "triangles": 6473,
+    "centroid_cm": [
+     -2,
+     134,
+     4
+    ]
+   },
+   "name": "fitted long sleeve with two cuff buttons, pair",
+   "type": "sleeve",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "set-in fitted sleeve, folds at the elbow modelled"
+    },
+    {
+     "type": "button",
+     "note": "two buttons near the cuff, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist ~470, Shoulder_Twist_01 ~420, Elbow ~270 each side, max 4 influences (measured)",
+    "edges": "open sheet, thickness share 0.20 (measured)",
+    "ends": "wrist end lined by #07",
+    "closure": null,
+    "modelled": "sleeve, elbow folds, buttons",
+    "in_normal_map": "creases",
+    "in_colour_only": "tan buttons"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "6,473 triangles for the pair, 7 mm off the skin median (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-jacket",
+    "what": "Deluxe Bunny cropped jacket: back, lining, collar, lapels, sleeves, half-belt",
+    "role": "sleeves"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Cloak#06",
+   "match": {
+    "mesh": "Cloak.Jacket.Bunny",
+    "triangles": 616,
+    "centroid_cm": [
+     0,
+     133,
+     9
+    ]
+   },
+   "name": "back half-belt with two buttons",
+   "type": "belt",
+   "also": [
+    "button"
+   ],
+   "features": [
+    {
+     "type": "belt",
+     "note": "short tab across the back waist"
+    },
+    {
+     "type": "button",
+     "note": "two buttons, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (measured)",
+    "edges": "open sheet, thickness share 0.81 (measured)",
+    "ends": "pointed ends",
+    "closure": null,
+    "modelled": "tab, buttons",
+    "in_normal_map": null,
+    "in_colour_only": "tan buttons"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "616 triangles (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-jacket",
+    "what": "Deluxe Bunny cropped jacket: back, lining, collar, lapels, sleeves, half-belt",
+    "role": "half-belt"
+   }
+  },
+  {
+   "id": "HUM_F_EQL_DeluxeBunny_Cloak#07",
+   "match": {
+    "mesh": "Cloak.Jacket.Bunny",
+    "triangles": 283,
+    "centroid_cm": [
+     0,
+     122,
+     0
+    ]
+   },
+   "name": "sleeve-end inner facing at the wrist, pair",
+   "type": "lining",
+   "also": [
+    "sleeve"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "facing ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Elbow_Twist (measured)",
+    "edges": "open sheet, thickness share 0.69 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "ring",
+    "in_normal_map": null,
+    "in_colour_only": "dark"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "283 triangles for the pair (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "deluxe-bunny-jacket",
+    "what": "Deluxe Bunny cropped jacket: back, lining, collar, lapels, sleeves, half-belt",
+    "role": "wrist facing"
+   }
+  }
+ ]
+}

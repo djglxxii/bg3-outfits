@@ -1,0 +1,436 @@
+{
+ "visual": "HUM_F_ARM_Padded_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     2,
+     104,
+     -11
+    ]
+   },
+   "name": "twisted cord bar, bent",
+   "type": "cord",
+   "also": [
+    "lacing",
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hip",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 2.8 x 2.1 x 1.3 cm, off skin median 18.02 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 72,
+    "centroid_cm": [
+     -2,
+     104,
+     -11
+    ]
+   },
+   "name": "twisted cord bar",
+   "type": "cord",
+   "also": [
+    "lacing",
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "72 triangles, 3.3 x 2.0 x 1.6 cm, off skin median 15.3 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.619, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     -3,
+     101,
+     -10
+    ]
+   },
+   "name": "twisted cord bar, bent, second",
+   "type": "cord",
+   "also": [
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 3.8 x 1.7 x 1.7 cm, off skin median 18.13 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.944, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     2,
+     101,
+     -11
+    ]
+   },
+   "name": "twisted cord bar, bent, third",
+   "type": "cord",
+   "also": [
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 3.2 x 1.7 x 1.4 cm, off skin median 22.21 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.917, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 848,
+    "centroid_cm": [
+     0,
+     98,
+     -2
+    ]
+   },
+   "name": "short padded breeches over the seat",
+   "type": "trousers",
+   "also": [
+    "shorts",
+    "trunk hose",
+    "breeches"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the pelvis",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "848 triangles, 37.5 x 37.5 x 24.7 cm, off skin median 7.42 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.124, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 66,
+    "centroid_cm": [
+     -2,
+     98,
+     -11
+    ]
+   },
+   "name": "twisted cord tail",
+   "type": "cord",
+   "also": [
+    "tail",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "66 triangles, 4.2 x 8.5 x 1.0 cm, off skin median 45.55 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.946, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 66,
+    "centroid_cm": [
+     1,
+     98,
+     -12
+    ]
+   },
+   "name": "twisted cord tail, second",
+   "type": "cord",
+   "also": [
+    "tail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "66 triangles, 2.8 x 9.6 x 1.4 cm, off skin median 50.28 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.946, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     -2,
+     97,
+     -11
+    ]
+   },
+   "name": "twisted cord loop",
+   "type": "cord",
+   "also": [
+    "loop",
+    "bow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "156 triangles, 3.8 x 7.6 x 1.3 cm, off skin median 43.04 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.738, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 156,
+    "centroid_cm": [
+     0,
+     97,
+     -11
+    ]
+   },
+   "name": "twisted cord loop, second",
+   "type": "cord",
+   "also": [
+    "loop",
+    "bow"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "156 triangles, 2.2 x 7.9 x 1.1 cm, off skin median 46.95 mm",
+    "bones Root_M; max 3 influences",
+    "thickness share 0.762, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 850,
+    "centroid_cm": [
+     10,
+     56,
+     2
+    ]
+   },
+   "name": "fitted legging, her right",
+   "type": "legging",
+   "also": [
+    "hose",
+    "trousers"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the leg",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribbing",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "850 triangles, 18.1 x 108.0 x 21.7 cm, off skin median 4.79 mm",
+    "bones Knee_R, Hip_R_Twist_01, Ankle_R; max 4 influences",
+    "thickness share 0.108, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 873,
+    "centroid_cm": [
+     -10,
+     54,
+     2
+    ]
+   },
+   "name": "fitted legging, her left",
+   "type": "legging",
+   "also": [
+    "hose",
+    "trousers"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the leg",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "873 triangles, 18.2 x 108.5 x 21.7 cm, off skin median 5.24 mm",
+    "bones Knee_L, Hip_L_Twist_01, Ankle_L; max 4 influences",
+    "thickness share 0.118, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_Pants_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     2,
+     4
+    ]
+   },
+   "name": "woven foot strap, pair",
+   "type": "strap",
+   "also": [
+    "stirrup",
+    "foot strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the foot",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 27.4 x 8.1 x 6.0 cm, off skin median 3.42 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 0.706, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

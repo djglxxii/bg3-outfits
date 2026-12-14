@@ -1,0 +1,391 @@
+{
+ "visual": "HUM_F_ARM_StuddedLeather_A_0_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     106,
+     -13
+    ]
+   },
+   "name": "strap fitting at the hip, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 10.9 x 5.2 x 2.3 cm, off skin median 31.8 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.702, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 100,
+    "centroid_cm": [
+     0,
+     105,
+     -14
+    ]
+   },
+   "name": "strap tongue at the hip, pair",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles, 9.5 x 3.4 x 1.9 cm, off skin median 43.09 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.964, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 436,
+    "centroid_cm": [
+     0,
+     104,
+     -13
+    ]
+   },
+   "name": "buckle at the hip, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "436 triangles, 14.5 x 5.4 x 2.7 cm, off skin median 38.1 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.974, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 2158,
+    "centroid_cm": [
+     0,
+     67,
+     0
+    ]
+   },
+   "name": "fitted leather trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2158 triangles, 35.6 x 108.1 x 26.9 cm, off skin median 10.1 mm",
+    "bones Knee_R, Knee_L, Root_M; max 4 influences",
+    "thickness share 0.002, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     59,
+     3
+    ]
+   },
+   "name": "strap round the thigh, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 29.9 x 2.5 x 7.0 cm, off skin median 10.42 mm",
+    "bones Hip_L, Hip_R; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     59,
+     1
+    ]
+   },
+   "name": "buckle on the thigh strap, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 30.7 x 3.8 x 4.3 cm, off skin median 14.67 mm",
+    "bones Hip_L, Hip_R; max 3 influences",
+    "thickness share 0.429, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     54,
+     4
+    ]
+   },
+   "name": "strap round the knee, pair",
+   "type": "strap",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 29.4 x 2.5 x 6.7 cm, off skin median 8.71 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     54,
+     2
+    ]
+   },
+   "name": "buckle on the knee strap, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 30.4 x 3.8 x 4.3 cm, off skin median 13.79 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.607, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     10,
+     7
+    ]
+   },
+   "name": "strap fitting at the shin, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 12.3 x 4.7 x 3.0 cm, off skin median 17.54 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.746, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 100,
+    "centroid_cm": [
+     0,
+     9,
+     7
+    ]
+   },
+   "name": "strap tongue at the shin, pair",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "100 triangles, 11.1 x 3.2 x 1.2 cm, off skin median 24.85 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.964, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_0_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_0_Pants_Mesh",
+    "triangles": 436,
+    "centroid_cm": [
+     0,
+     8,
+     5
+    ]
+   },
+   "name": "buckle at the foot, pair",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "436 triangles, 11.5 x 5.1 x 2.3 cm, off skin median 19.79 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.974, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

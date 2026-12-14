@@ -1,0 +1,49 @@
+{
+ "visual": "HUM_F_CLT_Camp_Karlach_Bra",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Karlach_Bra#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Karlach_Bra_Mesh",
+    "triangles": 1923,
+    "centroid_cm": [
+     -1,
+     140,
+     -3
+    ]
+   },
+   "name": "one-shoulder bandeau top",
+   "type": "top",
+   "also": [
+    "strap",
+    "bandeau"
+   ],
+   "features": [
+    {
+     "type": "bandeau",
+     "note": "asymmetric, one strap over her left shoulder"
+    },
+    {
+     "type": "strap",
+     "note": "wide strap cut in one with the front"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, scapulae",
+    "edges": "single sheet, thickness 0.04; edges stitched in the normal map",
+    "ends": null,
+    "closure": "pull-on",
+    "modelled": "cup shape",
+    "in_normal_map": "edge stitching, wrinkles",
+    "in_colour_only": "distressed paint flakes in colour"
+   },
+   "notes": "Skin-tight single sheet; all finish in the maps.",
+   "reference_value": 2,
+   "technique": [
+    "1,923 tris, 29 x 22 x 28 cm, 3.4 mm off the skin"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

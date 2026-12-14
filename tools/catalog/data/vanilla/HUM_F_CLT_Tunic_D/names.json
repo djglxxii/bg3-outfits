@@ -1,0 +1,614 @@
+{
+ "visual": "HUM_F_CLT_Tunic_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Tunic_D#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Bane_Shirt_A_Mesh",
+    "triangles": 750,
+    "centroid_cm": [
+     0,
+     142,
+     -3
+    ]
+   },
+   "name": "plain sleeveless undershirt, borrowed from Bane's shirt mesh",
+   "type": "shirt",
+   "also": [
+    "undershirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "paper-thin (0.01)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "750 triangles, 26.4 x 40.5 x 25.1 cm, off skin median 3.15 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.012, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     140,
+     -13
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, top bar across the neck",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "144 triangles, 3.5 x 1.2 x 0.6 cm, off skin median 9.39 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.813, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     139,
+     -14
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, upper, with stud",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "248 triangles, 6.4 x 3.5 x 2.5 cm, off skin median 12.26 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.755, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     1,
+     139,
+     -15
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, upper crossing",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "208 triangles, 5.1 x 2.5 x 2.1 cm, off skin median 14.42 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.769, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     136,
+     -14
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, second bar",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "96 triangles, 3.2 x 1.5 x 0.8 cm, off skin median 10.74 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.952, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     1,
+     135,
+     -15
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, crossing with stud",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "208 triangles, 4.9 x 2.8 x 1.9 cm, off skin median 13.33 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.777, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     0,
+     135,
+     -15
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, lower crossing",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "220 triangles, 4.0 x 2.7 x 1.7 cm, off skin median 16.1 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.759, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     131,
+     -13
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, lower bar",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "60 triangles, 2.6 x 1.0 x 0.8 cm, off skin median 4.97 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.857, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     0,
+     130,
+     -14
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, diagonal with studs",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "224 triangles, 5.7 x 4.3 x 1.8 cm, off skin median 10.69 mm",
+    "bones Chest_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.801, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 236,
+    "centroid_cm": [
+     0,
+     130,
+     -14
+    ]
+   },
+   "name": "lacing cord segment crossing the tunic front, bottom diagonal with studs",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "lace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest, cloth-flagged mesh",
+    "edges": "round tube",
+    "ends": "ends bent into the opening edge; separate stud bumps mark eyelets",
+    "closure": "crossed lacing",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "236 triangles, 6.1 x 4.0 x 2.1 cm, off skin median 8.73 mm",
+    "bones Chest_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.743, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     0,
+     117,
+     -4
+    ]
+   },
+   "name": "belt with a row of punched holes",
+   "type": "belt",
+   "also": [
+    "holes"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist",
+    "edges": "closed band (0.91)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "608 triangles, 28.3 x 6.1 x 19.7 cm, off skin median 12.5 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.906, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     0,
+     117,
+     -13
+    ]
+   },
+   "name": "thin curved edge strip on the O-ring",
+   "type": "trim",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the pelvis",
+    "edges": "thin strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 2.5 x 2.1 x 1.0 cm, off skin median 15.9 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.786, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     2,
+     116,
+     -13
+    ]
+   },
+   "name": "riveted rectangular belt plate",
+   "type": "plate",
+   "also": [
+    "belt",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the belt",
+    "edges": "open plate",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rivets, wear",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 4.9 x 5.4 x 2.0 cm, off skin median 17.02 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.597, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     3,
+     114,
+     -13
+    ]
+   },
+   "name": "short curved strap tip by the O-ring",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "thin strip",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 2.5 x 2.3 x 0.5 cm, off skin median 17.81 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.929, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     2,
+     114,
+     -13
+    ]
+   },
+   "name": "O-ring buckle with its strap end",
+   "type": "ring",
+   "also": [
+    "O-ring",
+    "buckle",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "on the belt front, rigid",
+    "edges": "closed ring",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "336 triangles, 6.0 x 13.5 x 2.2 cm, off skin median 19.93 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.548, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 11050,
+    "centroid_cm": [
+     0,
+     112,
+     -1
+    ]
+   },
+   "name": "studded short-sleeved tunic dress with a front split skirt and torn patches",
+   "type": "dress",
+   "also": [
+    "tunic",
+    "stud",
+    "skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to torso and legs, cloth-flagged",
+    "edges": "single sheet (0.35)",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs as bumps, split skirt",
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "11050 triangles, 63.5 x 102.9 x 35.5 cm, off skin median 26.84 mm",
+    "bones Chest_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.345, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Tunic_D#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Tunic_D_Mesh",
+    "triangles": 317,
+    "centroid_cm": [
+     -2,
+     107,
+     -15
+    ]
+   },
+   "name": "long pointed strap end with rivets hanging from the belt",
+   "type": "strap end",
+   "also": [
+    "belt",
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "hangs from the belt, rigid",
+    "edges": "closed slab",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "317 triangles, 7.5 x 16.1 x 2.2 cm, off skin median 44.01 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.679, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

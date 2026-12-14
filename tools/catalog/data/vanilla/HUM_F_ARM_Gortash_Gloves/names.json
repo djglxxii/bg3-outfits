@@ -1,0 +1,741 @@
+{
+ "visual": "HUM_F_ARM_Gortash_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 6368,
+    "centroid_cm": [
+     62,
+     119,
+     -3
+    ]
+   },
+   "name": "sculpted netherstone mount on the back of the hand",
+   "type": "ornament",
+   "also": [
+    "netherstone",
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "6368 triangles, 8.6 x 6.8 x 9.5 cm, off skin median 5.01 mm",
+    "bones Wrist_R, PinkyFinger0_R, RingFinger0_R; max 4 influences",
+    "thickness share 0.813, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 544,
+    "centroid_cm": [
+     59,
+     117,
+     -8
+    ]
+   },
+   "name": "tentacle plate",
+   "type": "ornament",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "544 triangles, 3.8 x 4.5 x 3.6 cm, off skin median 3.69 mm",
+    "bones ThumbFinger1_R, Wrist_R; max 3 influences",
+    "thickness share 0.938, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 476,
+    "centroid_cm": [
+     59,
+     117,
+     -8
+    ]
+   },
+   "name": "tentacle ornament",
+   "type": "ornament",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "476 triangles, 2.4 x 1.9 x 0.9 cm, off skin median 2.79 mm",
+    "bones ThumbFinger2_R, ThumbFinger1_R; max 3 influences",
+    "thickness share 0.975, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     60,
+     116,
+     -9
+    ]
+   },
+   "name": "tentacle ornament, second",
+   "type": "ornament",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 2.6 x 1.9 x 1.2 cm, off skin median 1.24 mm",
+    "bones ThumbFinger2_R, ThumbFinger1_R; max 3 influences",
+    "thickness share 0.979, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     60,
+     116,
+     -9
+    ]
+   },
+   "name": "pointed plate with tendrils",
+   "type": "plate",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "334 triangles, 2.5 x 3.1 x 1.6 cm, off skin median 3.25 mm",
+    "bones ThumbFinger2_R; max 3 influences",
+    "thickness share 0.982, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1616,
+    "centroid_cm": [
+     67,
+     116,
+     -4
+    ]
+   },
+   "name": "crest and small skull",
+   "type": "ornament",
+   "also": [
+    "skull"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1616 triangles, 2.6 x 3.2 x 4.4 cm, off skin median 4.18 mm",
+    "bones MiddleFinger1_R, Wrist_R, RingFinger1_R; max 3 influences",
+    "thickness share 0.94, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 652,
+    "centroid_cm": [
+     -67,
+     115,
+     -3
+    ]
+   },
+   "name": "tentacle crest",
+   "type": "ornament",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "652 triangles, 1.8 x 2.7 x 2.1 cm, off skin median 4.38 mm",
+    "bones RingFinger1_L, RingFinger0_L; max 4 influences",
+    "thickness share 0.991, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1500,
+    "centroid_cm": [
+     -65,
+     115,
+     -7
+    ]
+   },
+   "name": "clawed ring with curled tendrils",
+   "type": "ring",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1500 triangles, 3.0 x 3.4 x 2.7 cm, off skin median 4.21 mm",
+    "bones IndexFinger1_L, Wrist_L, MiddleFinger1_L; max 3 influences",
+    "thickness share 0.978, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1500,
+    "centroid_cm": [
+     65,
+     115,
+     -8
+    ]
+   },
+   "name": "clawed ring with curled tendrils, second",
+   "type": "ring",
+   "also": [
+    "tentacle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1500 triangles, 2.4 x 3.4 x 2.6 cm, off skin median 4.84 mm",
+    "bones IndexFinger1_R, Wrist_R; max 3 influences",
+    "thickness share 0.979, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     0,
+     114,
+     0
+    ]
+   },
+   "name": "pointed thumb cap",
+   "type": "plate",
+   "also": [
+    "finger"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 136.4 x 2.3 x 1.8 cm, off skin median 4.71 mm",
+    "bones PinkyFinger1_R, PinkyFinger1_L, PinkyFinger2_R; max 2 influences",
+    "thickness share 0.897, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 932,
+    "centroid_cm": [
+     0,
+     114,
+     -3
+    ]
+   },
+   "name": "ring with a sculpted crest",
+   "type": "ring",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "932 triangles, 136.5 x 2.1 x 2.1 cm, off skin median 1.74 mm",
+    "bones RingFinger1_R, RingFinger1_L; max 4 influences",
+    "thickness share 0.983, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 426,
+    "centroid_cm": [
+     67,
+     114,
+     -5
+    ]
+   },
+   "name": "ring with a sculpted crest, second",
+   "type": "ring",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "426 triangles, 2.3 x 2.3 x 2.0 cm, off skin median 1.73 mm",
+    "bones MiddleFinger1_R; max 2 influences",
+    "thickness share 0.977, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 508,
+    "centroid_cm": [
+     61,
+     114,
+     -10
+    ]
+   },
+   "name": "pointed finger cap",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "508 triangles, 2.7 x 4.7 x 3.2 cm, off skin median 2.85 mm",
+    "bones ThumbFinger3_R; max 2 influences",
+    "thickness share 0.988, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 414,
+    "centroid_cm": [
+     68,
+     113,
+     -6
+    ]
+   },
+   "name": "ring with a sculpted crest, third",
+   "type": "ring",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "414 triangles, 2.2 x 1.7 x 2.0 cm, off skin median 1.05 mm",
+    "bones MiddleFinger1_R; max 2 influences",
+    "thickness share 0.981, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 346,
+    "centroid_cm": [
+     69,
+     113,
+     -3
+    ]
+   },
+   "name": "finger cap with curled sides",
+   "type": "plate",
+   "also": [
+    "finger"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "346 triangles, 2.6 x 2.9 x 1.8 cm, off skin median 1.64 mm",
+    "bones RingFinger1_R, RingFinger2_R; max 2 influences",
+    "thickness share 0.965, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 346,
+    "centroid_cm": [
+     -69,
+     113,
+     -3
+    ]
+   },
+   "name": "finger cap with curled sides, second",
+   "type": "plate",
+   "also": [
+    "finger"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "346 triangles, 2.7 x 3.1 x 1.8 cm, off skin median 1.59 mm",
+    "bones RingFinger2_L, RingFinger1_L; max 2 influences",
+    "thickness share 0.977, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 892,
+    "centroid_cm": [
+     0,
+     113,
+     0
+    ]
+   },
+   "name": "finger claw with tendrils",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "892 triangles, 140.2 x 4.5 x 1.7 cm, off skin median 2.12 mm",
+    "bones PinkyFinger2_R, PinkyFinger2_L, PinkyFinger3_R; max 3 influences",
+    "thickness share 0.989, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 354,
+    "centroid_cm": [
+     69,
+     113,
+     -6
+    ]
+   },
+   "name": "finger sleeve band",
+   "type": "band",
+   "also": [
+    "finger"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "354 triangles, 2.8 x 2.9 x 1.8 cm, off skin median 1.46 mm",
+    "bones MiddleFinger2_R; max 2 influences",
+    "thickness share 0.955, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 410,
+    "centroid_cm": [
+     68,
+     112,
+     -9
+    ]
+   },
+   "name": "finger claw with tendrils, second",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "410 triangles, 3.7 x 5.2 x 2.7 cm, off skin median 2.05 mm",
+    "bones IndexFinger2_R, IndexFinger3_R; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 1004,
+    "centroid_cm": [
+     0,
+     111,
+     -3
+    ]
+   },
+   "name": "finger claw with tendrils, third",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1004 triangles, 143.7 x 4.9 x 2.0 cm, off skin median 2.42 mm",
+    "bones RingFinger2_R, RingFinger2_L, RingFinger3_L; max 3 influences",
+    "thickness share 0.966, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Gortash_Gloves#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Gortash_Gloves_Mesh",
+    "triangles": 514,
+    "centroid_cm": [
+     70,
+     111,
+     -6
+    ]
+   },
+   "name": "finger claw with tendrils, fourth",
+   "type": "plate",
+   "also": [
+    "finger",
+    "claw"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "514 triangles, 3.1 x 4.3 x 2.0 cm, off skin median 1.4 mm",
+    "bones MiddleFinger3_R, MiddleFinger2_R; max 2 influences",
+    "thickness share 0.992, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

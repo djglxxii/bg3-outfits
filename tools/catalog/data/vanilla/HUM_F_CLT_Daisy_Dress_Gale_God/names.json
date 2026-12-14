@@ -1,0 +1,241 @@
+{
+ "visual": "HUM_F_CLT_Daisy_Dress_Gale_God",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Gale_God#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_A_Mesh",
+    "triangles": 1888,
+    "centroid_cm": [
+     0,
+     150,
+     7
+    ]
+   },
+   "name": "draped cowl collar round the shoulders, layered folds",
+   "type": "cowl",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "cowl",
+     "note": "stacked modelled folds round the neck"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Scapula (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "folds",
+    "in_normal_map": "fine creases",
+    "in_colour_only": null
+   },
+   "notes": "1,888 triangles for the collar alone; folds modelled.",
+   "reference_value": 3,
+   "technique": [
+    "1,888 triangles, 30 x 13 x 17 cm",
+    "bones Chest_M, Scapula_L, Scapula_R, max 4 influences; off skin median 6.59 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Gale_God#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_A_Mesh",
+    "triangles": 1126,
+    "centroid_cm": [
+     -6,
+     148,
+     -4
+    ]
+   },
+   "name": "wrap bodice panel, her left, from shoulder across the bust",
+   "type": "wrap",
+   "also": [
+    "bodice"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "diagonal wrap panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": "wrap crosses over, no fastening shown",
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,126 triangles, 13 x 31 x 24 cm",
+    "bones Chest_M, Scapula_L, Neck_M, max 4 influences; off skin median 7.35 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Gale_God#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_A_Mesh",
+    "triangles": 1678,
+    "centroid_cm": [
+     3,
+     141,
+     -5
+    ]
+   },
+   "name": "wrap bodice panel, her right, crossing over to the waist",
+   "type": "wrap",
+   "also": [
+    "bodice"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "outer wrap panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Spine2 (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,678 triangles, 24 x 39 x 24 cm",
+    "bones Chest_M, Spine2_M, Scapula_R, max 4 influences; off skin median 9.5 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Gale_God#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_A_Mesh",
+    "triangles": 238,
+    "centroid_cm": [
+     8,
+     124,
+     -1
+    ]
+   },
+   "name": "wrap end tucked at the right waist",
+   "type": "wrap",
+   "also": [],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "tail of the wrap panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2 (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": "tucked end",
+    "closure": null,
+    "modelled": "fold",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "238 triangles, 12 x 8 x 19 cm",
+    "bones Spine2_M, max 4 influences; off skin median 11.94 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Gale_God#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_A_Mesh",
+    "triangles": 828,
+    "centroid_cm": [
+     0,
+     108,
+     1
+    ]
+   },
+   "name": "gathered hip drape over the skirt top",
+   "type": "wrap",
+   "also": [
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "gathers at the waist"
+    },
+    {
+     "type": "wrap",
+     "note": "hip drape with pointed ends"
+    }
+   ],
+   "construction": {
+    "held_by": "Root/Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": "pointed ends at the sides",
+    "closure": null,
+    "modelled": "drape",
+    "in_normal_map": "gathers",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "828 triangles, 34 x 30 x 27 cm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01, max 4 influences; off skin median 10.65 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Gale_God#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_A_Mesh",
+    "triangles": 2048,
+    "centroid_cm": [
+     0,
+     81,
+     -2
+    ]
+   },
+   "name": "floor-length skirt gathered at the waist, simulated",
+   "type": "skirt",
+   "also": [],
+   "features": [
+    {
+     "type": "skirt",
+     "note": "straight long skirt with gathers at the waist"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Knee/Root plus a 644-triangle cloth proxy (measured)",
+    "edges": "closed shell, thickness share 0.0 (measured)",
+    "ends": "hem: plain edge",
+    "closure": null,
+    "modelled": "skirt volume",
+    "in_normal_map": "creases, gathers",
+    "in_colour_only": null
+   },
+   "notes": "Only simulated piece in this list: cloth proxy 644 triangles, AnimDriveSpringForce 75, damping 0.025, StretchLimit 1.2.",
+   "reference_value": 3,
+   "technique": [
+    "2,048 triangles, 61 x 118 x 42 cm",
+    "bones Spine1_M, Knee_L, Root_M, max 4 influences; off skin median 45.32 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

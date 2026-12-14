@@ -1,0 +1,833 @@
+{
+ "visual": "HUM_F_ARM_DrowLeather_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 869,
+    "centroid_cm": [
+     0,
+     156,
+     0
+    ]
+   },
+   "name": "high stand collar with V-cut yoke",
+   "type": "collar",
+   "also": [
+    "stand collar",
+    "yoke",
+    "gorget"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the neck and chest",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "869 triangles, 17.8 x 14.5 x 21.5 cm, off skin median 17.45 mm",
+    "bones Neck_M, Chest_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.564, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 125,
+    "centroid_cm": [
+     -9,
+     152,
+     -2
+    ]
+   },
+   "name": "braided leather shoulder strip, her left",
+   "type": "strap",
+   "also": [
+    "braid",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulder",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "herringbone braid",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "125 triangles, 6.8 x 7.3 x 12.6 cm, off skin median 14.56 mm",
+    "bones Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 123,
+    "centroid_cm": [
+     9,
+     152,
+     -2
+    ]
+   },
+   "name": "braided leather shoulder strip, her right",
+   "type": "strap",
+   "also": [
+    "braid",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulder",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "herringbone braid",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "123 triangles, 6.3 x 6.7 x 12.4 cm, off skin median 13.8 mm",
+    "bones Scapula_R, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 194,
+    "centroid_cm": [
+     -11,
+     150,
+     9
+    ]
+   },
+   "name": "pointed shoulder flap, her left",
+   "type": "flap",
+   "also": [
+    "pauldron",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "194 triangles, 10.6 x 15.7 x 9.3 cm, off skin median 13.22 mm",
+    "bones Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.102, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 203,
+    "centroid_cm": [
+     11,
+     149,
+     9
+    ]
+   },
+   "name": "pointed shoulder flap, her right",
+   "type": "flap",
+   "also": [
+    "pauldron",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "203 triangles, 10.9 x 15.7 x 8.7 cm, off skin median 12.55 mm",
+    "bones Scapula_R, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.203, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 1562,
+    "centroid_cm": [
+     0,
+     149,
+     -12
+    ]
+   },
+   "name": "demon-face crest plate at the chest",
+   "type": "crest",
+   "also": [
+    "plate",
+    "brooch",
+    "mask"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the chest",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "face relief",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "1562 triangles, 18.3 x 12.4 x 5.9 cm, off skin median 50.13 mm",
+    "bones Chest_M; max 1 influences; cloth-simulated; rigid",
+    "thickness share 0.402, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 103,
+    "centroid_cm": [
+     10,
+     146,
+     -7
+    ]
+   },
+   "name": "thin curved leather sliver, her right",
+   "type": "trim",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "103 triangles, 14.6 x 15.4 x 7.1 cm, off skin median 21.67 mm",
+    "bones Chest_M, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.068, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 149,
+    "centroid_cm": [
+     -11,
+     145,
+     -7
+    ]
+   },
+   "name": "thin curved leather sliver, her left",
+   "type": "trim",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "149 triangles, 15.2 x 16.8 x 11.0 cm, off skin median 22.09 mm",
+    "bones Chest_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.028, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 123,
+    "centroid_cm": [
+     6,
+     144,
+     -13
+    ]
+   },
+   "name": "wing-shaped tooled leather overlay on the chest, her right",
+   "type": "panel",
+   "also": [
+    "overlay",
+    "wing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "123 triangles, 12.1 x 11.4 x 4.2 cm, off skin median 27.24 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.289, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 291,
+    "centroid_cm": [
+     -1,
+     141,
+     -13
+    ]
+   },
+   "name": "wing-shaped tooled leather overlay on the chest, centre",
+   "type": "panel",
+   "also": [
+    "overlay",
+    "wing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "291 triangles, 22.4 x 20.7 x 9.5 cm, off skin median 18.4 mm",
+    "bones Chest_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.12, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 98,
+    "centroid_cm": [
+     -13,
+     140,
+     -9
+    ]
+   },
+   "name": "wing-shaped tooled leather overlay on the chest, her left",
+   "type": "panel",
+   "also": [
+    "overlay",
+    "wing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "98 triangles, 7.8 x 9.6 x 8.1 cm, off skin median 25.47 mm",
+    "bones Chest_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.197, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 1217,
+    "centroid_cm": [
+     0,
+     138,
+     3
+    ]
+   },
+   "name": "laced fitted leather sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lacing up the arm",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1217 triangles, 113.4 x 33.8 x 19.2 cm, off skin median 9.57 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.003, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 1247,
+    "centroid_cm": [
+     -1,
+     137,
+     -9
+    ]
+   },
+   "name": "crossed wing-shaped leather bust wrap",
+   "type": "bodice",
+   "also": [
+    "wrap",
+    "bust plate",
+    "overlay"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the chest",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1247 triangles, 32.3 x 31.1 x 15.6 cm, off skin median 16.0 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.084, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 824,
+    "centroid_cm": [
+     0,
+     132,
+     0
+    ]
+   },
+   "name": "spiked strap mount with rivets, pair",
+   "type": "strap",
+   "also": [
+    "mount",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "824 triangles, 31.0 x 3.8 x 19.6 cm, off skin median 29.07 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.913, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 824,
+    "centroid_cm": [
+     0,
+     128,
+     0
+    ]
+   },
+   "name": "spiked strap mount with rivets, pair",
+   "type": "strap",
+   "also": [
+    "mount",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "824 triangles, 28.6 x 3.8 x 19.1 cm, off skin median 25.69 mm",
+    "bones Spine2_M, Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.897, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 242,
+    "centroid_cm": [
+     2,
+     124,
+     -12
+    ]
+   },
+   "name": "buckled strap tab on the chest",
+   "type": "strap end",
+   "also": [
+    "tab",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "242 triangles, 16.2 x 4.7 x 3.4 cm, off skin median 3.8 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.218, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 1692,
+    "centroid_cm": [
+     0,
+     123,
+     10
+    ]
+   },
+   "name": "long sculpted back panel with ragged hem",
+   "type": "panel",
+   "also": [
+    "back plate",
+    "tabard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the back",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1692 triangles, 31.2 x 79.7 x 20.1 cm, off skin median 28.74 mm",
+    "bones Chest_M, Root_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.036, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 242,
+    "centroid_cm": [
+     2,
+     119,
+     -12
+    ]
+   },
+   "name": "buckled strap tab at the waist",
+   "type": "strap end",
+   "also": [
+    "tab",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "242 triangles, 16.4 x 4.6 x 3.1 cm, off skin median 13.01 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.372, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 242,
+    "centroid_cm": [
+     2,
+     112,
+     -13
+    ]
+   },
+   "name": "buckled strap tab at the waist, second",
+   "type": "strap end",
+   "also": [
+    "tab",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "242 triangles, 16.4 x 4.6 x 2.6 cm, off skin median 14.23 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.378, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 2393,
+    "centroid_cm": [
+     0,
+     100,
+     0
+    ]
+   },
+   "name": "ragged leather skirt front over the thighs",
+   "type": "skirt",
+   "also": [
+    "tasset",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips and thighs",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "feather veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2393 triangles, 43.5 x 54.7 x 28.0 cm, off skin median 21.81 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.042, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 88,
+    "centroid_cm": [
+     -1,
+     88,
+     16
+    ]
+   },
+   "name": "narrow V-shaped hip strip",
+   "type": "trim",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "88 triangles, 12.4 x 16.7 x 2.3 cm, off skin median 73.73 mm",
+    "bones Root_M, Hip_L_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.109, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 916,
+    "centroid_cm": [
+     0,
+     84,
+     14
+    ]
+   },
+   "name": "leaf-shaped front apron panel",
+   "type": "loincloth",
+   "also": [
+    "panel",
+    "apron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "916 triangles, 22.3 x 36.3 x 3.6 cm, off skin median 66.31 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.021, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Body_Mesh",
+    "triangles": 1238,
+    "centroid_cm": [
+     0,
+     79,
+     0
+    ]
+   },
+   "name": "ragged wing-shaped hip tassets, pair",
+   "type": "tasset",
+   "also": [
+    "panel",
+    "skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the thighs",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1238 triangles, 45.1 x 23.6 x 24.8 cm, off skin median 19.99 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.018, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

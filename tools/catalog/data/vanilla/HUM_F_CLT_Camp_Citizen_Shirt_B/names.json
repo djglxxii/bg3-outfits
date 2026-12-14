@@ -1,0 +1,196 @@
+{
+ "visual": "HUM_F_CLT_Camp_Citizen_Shirt_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Camp_Citizen_Shirt_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Citizen_Shirt_B_Mesh",
+    "triangles": 582,
+    "centroid_cm": [
+     0,
+     147,
+     3
+    ]
+   },
+   "name": "armhole piping, both shoulders",
+   "type": "piping",
+   "also": [],
+   "features": [
+    {
+     "type": "piping",
+     "note": "raised round cord along the armholes"
+    }
+   ],
+   "construction": {
+    "held_by": "Scapula (measured)",
+    "edges": "open sheet, thickness share 0.854 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "piping cord",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "582 triangles, 36 x 15 x 13 cm",
+    "bones Scapula_R, Scapula_L, max 4 influences; off skin median 8.7 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Citizen_Shirt_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Citizen_Shirt_B_Mesh",
+    "triangles": 1200,
+    "centroid_cm": [
+     0,
+     139,
+     -9
+    ]
+   },
+   "name": "plunging front panel of a sleeveless bodice",
+   "type": "bodice",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "deep U neckline to the waist"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.515 (measured)",
+    "ends": "edges finished by piping #03",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "Shader CHAR_BASE_AlphaTest_ClothModel.",
+   "reference_value": 2,
+   "technique": [
+    "1,200 triangles, 35 x 45 x 21 cm",
+    "bones Chest_M, Spine2_M, Scapula_R, max 4 influences; off skin median 5.89 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Citizen_Shirt_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Citizen_Shirt_B_Mesh",
+    "triangles": 429,
+    "centroid_cm": [
+     0,
+     137,
+     -9
+    ]
+   },
+   "name": "neckline piping along the plunging front",
+   "type": "piping",
+   "also": [],
+   "features": [
+    {
+     "type": "piping",
+     "note": "thin edge cord"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest (measured)",
+    "edges": "open sheet, thickness share 0.756 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "piping",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "429 triangles, 34 x 45 x 21 cm",
+    "bones Chest_M, Spine2_M, Spine1_M, max 4 influences; off skin median 3.15 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Citizen_Shirt_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Citizen_Shirt_B_Mesh",
+    "triangles": 411,
+    "centroid_cm": [
+     0,
+     137,
+     4
+    ]
+   },
+   "name": "back neckline piping",
+   "type": "piping",
+   "also": [],
+   "features": [
+    {
+     "type": "piping",
+     "note": "edge cord round the open back"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.77 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "piping",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "411 triangles, 34 x 41 x 21 cm",
+    "bones Chest_M, Spine2_M, Scapula_R, max 4 influences; off skin median 1.57 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Camp_Citizen_Shirt_B#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Citizen_Shirt_B_Mesh",
+    "triangles": 910,
+    "centroid_cm": [
+     0,
+     136,
+     3
+    ]
+   },
+   "name": "open back panel with a deep U cut-out",
+   "type": "bodice",
+   "also": [
+    "cut-out"
+   ],
+   "features": [
+    {
+     "type": "cut-out",
+     "note": "deep U open back"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.705 (measured)",
+    "ends": "edges finished by piping #04",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "910 triangles, 35 x 42 x 21 cm",
+    "bones Chest_M, Spine2_M, Scapula_R, max 4 influences; off skin median 4.95 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

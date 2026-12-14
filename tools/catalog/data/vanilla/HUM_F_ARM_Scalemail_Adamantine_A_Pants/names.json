@@ -1,0 +1,177 @@
+{
+ "visual": "HUM_F_ARM_Scalemail_Adamantine_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Pants_Mesh",
+    "triangles": 1890,
+    "centroid_cm": [
+     0,
+     69,
+     -1
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1890 triangles, 39.3 x 110.6 x 25.6 cm, off skin median 10.3 mm",
+    "bones Knee_R, Knee_L, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.036, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Pants_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     61,
+     0
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 32.9 x 4.1 x 18.3 cm, off skin median 16.95 mm",
+    "bones Hip_L, Hip_R; max 4 influences",
+    "thickness share 0.091, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Pants_Mesh",
+    "triangles": 1172,
+    "centroid_cm": [
+     0,
+     53,
+     -4
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1172 triangles, 35.2 x 19.7 x 14.5 cm, off skin median 44.48 mm",
+    "bones Knee_R, Knee_L, Hip_L; max 4 influences",
+    "thickness share 0.481, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Pants_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     53,
+     -10
+    ]
+   },
+   "name": "knee wing, pair",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 22.9 x 6.4 x 2.0 cm, off skin median 64.98 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.202, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Pants_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     53,
+     4
+    ]
+   },
+   "name": "strap round the knee, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 31.8 x 5.3 x 15.2 cm, off skin median 14.86 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.697, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

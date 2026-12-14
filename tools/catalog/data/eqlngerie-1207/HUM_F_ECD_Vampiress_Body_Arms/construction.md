@@ -1,0 +1,2 @@
+Pieces: 2 meshes, 8,870 triangles (measured). Upper arm (Body.Arms.A, 4,028): lace sleeve with jagged alpha edges (#04), lace armband card (#05), chain loops as alpha strips (#06-#08), star medallion (#01) in an openwork frame (#02) over a pointed flap (#03), all rigid on Shoulder_*_Twist_01 with one influence, so the sleeve cannot bend.
+Wrist (Body.Wrist.A, 4,842): modelled openwork filigree bracer to a hand plate (#09, 3,950, Elbow/Elbow_Twist/Wrist, max 3), snake bracelet with head (#10) and plain coil bangle (#11), closed solids.

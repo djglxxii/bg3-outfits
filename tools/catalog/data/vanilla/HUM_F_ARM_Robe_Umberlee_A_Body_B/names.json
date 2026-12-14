@@ -1,0 +1,897 @@
+{
+ "visual": "HUM_F_ARM_Robe_Umberlee_A_Body_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 1848,
+    "centroid_cm": [
+     0,
+     154,
+     -2
+    ]
+   },
+   "name": "sculpted coral collar with a pearl boss",
+   "type": "collar",
+   "also": [
+    "gorget",
+    "coral",
+    "necklace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the neck",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "coral and pearl",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "1848 triangles, 12.1 x 9.7 x 12.2 cm, off skin median 14.77 mm",
+    "bones Chest_M, Neck_M; max 4 influences; cloth-simulated",
+    "thickness share 0.464, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 2748,
+    "centroid_cm": [
+     0,
+     154,
+     2
+    ]
+   },
+   "name": "filigree shoulder yoke",
+   "type": "yoke",
+   "also": [
+    "mantle",
+    "filigree"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "filigree",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2748 triangles, 39.0 x 14.5 x 17.3 cm, off skin median 14.55 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.099, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     150,
+     -5
+    ]
+   },
+   "name": "ring hanging from the collar",
+   "type": "ring",
+   "also": [
+    "hoop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 2.3 x 2.0 x 1.5 cm, off skin median 6.26 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 85,
+    "centroid_cm": [
+     0,
+     149,
+     -6
+    ]
+   },
+   "name": "forked coral strap piece",
+   "type": "ornament",
+   "also": [
+    "coral",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "85 triangles, 2.6 x 2.0 x 1.9 cm, off skin median 7.77 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.463, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 1136,
+    "centroid_cm": [
+     0,
+     144,
+     4
+    ]
+   },
+   "name": "fish-scale shoulder cap, pair",
+   "type": "pauldron",
+   "also": [
+    "scale",
+    "shoulder cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1136 triangles, 56.2 x 20.0 x 13.2 cm, off skin median 5.97 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.431, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_B2_Mesh",
+    "triangles": 1552,
+    "centroid_cm": [
+     0,
+     143,
+     4
+    ]
+   },
+   "name": "ragged seaweed panel on the arm, pair",
+   "type": "panel",
+   "also": [
+    "seaweed",
+    "ragged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1552 triangles, 63.7 x 22.6 x 11.4 cm, off skin median 10.05 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.012, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_B2_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     141,
+     4
+    ]
+   },
+   "name": "ragged seaweed panel on the upper arm, pair",
+   "type": "panel",
+   "also": [
+    "seaweed",
+    "ragged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "896 triangles, 65.5 x 21.0 x 10.8 cm, off skin median 6.78 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.006, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 190,
+    "centroid_cm": [
+     0,
+     138,
+     -12
+    ]
+   },
+   "name": "hanging coral strap with knot end",
+   "type": "strap",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "190 triangles, 2.0 x 14.3 x 7.2 cm, off skin median 5.1 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.137, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     135,
+     -13
+    ]
+   },
+   "name": "coral clasp with pearl, pair",
+   "type": "clasp",
+   "also": [
+    "coral",
+    "pearl",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "572 triangles, 6.3 x 2.8 x 1.1 cm, off skin median 2.85 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.411, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_B2_Mesh",
+    "triangles": 2432,
+    "centroid_cm": [
+     0,
+     133,
+     -12
+    ]
+   },
+   "name": "ragged seaweed panels down the front",
+   "type": "panel",
+   "also": [
+    "seaweed",
+    "lapel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2432 triangles, 17.7 x 45.5 x 16.1 cm, off skin median 6.81 mm",
+    "bones Chest_M, Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.004, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 2310,
+    "centroid_cm": [
+     0,
+     132,
+     2
+    ]
+   },
+   "name": "long fitted sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2310 triangles, 123.3 x 33.7 x 16.1 cm, off skin median 3.39 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Elbow_Twist_R; max 4 influences; cloth-simulated",
+    "thickness share 0.128, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     131,
+     -12
+    ]
+   },
+   "name": "coral relief strap, pair",
+   "type": "strap",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "coral relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 23.1 x 6.2 x 8.1 cm, off skin median 6.69 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.818, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     0,
+     126,
+     -3
+    ]
+   },
+   "name": "coral relief panel, pair",
+   "type": "panel",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 24.5 x 9.4 x 9.8 cm, off skin median 8.04 mm",
+    "bones Spine2_M, Chest_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.886, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 916,
+    "centroid_cm": [
+     0,
+     121,
+     -2
+    ]
+   },
+   "name": "sleeve flare over the back of the hand, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff",
+    "flare"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "916 triangles, 129.8 x 7.4 x 10.2 cm, off skin median 5.6 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences; cloth-simulated",
+    "thickness share 0.004, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_B2_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     121,
+     5
+    ]
+   },
+   "name": "V-shaped back band",
+   "type": "band",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 21.5 x 13.5 x 8.2 cm, off skin median 12.12 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     119,
+     -7
+    ]
+   },
+   "name": "coral relief strap with pearl, pair",
+   "type": "strap",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 24.1 x 5.5 x 4.5 cm, off skin median 7.92 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.045, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 93,
+    "centroid_cm": [
+     1,
+     118,
+     -13
+    ]
+   },
+   "name": "coral relief belt plate",
+   "type": "plate",
+   "also": [
+    "coral",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "93 triangles, 4.4 x 2.8 x 0.7 cm, off skin median 10.92 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.763, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     116,
+     -3
+    ]
+   },
+   "name": "coral relief strap at the waist, pair",
+   "type": "strap",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 29.5 x 2.6 x 6.9 cm, off skin median 10.09 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     115,
+     -6
+    ]
+   },
+   "name": "coral relief strap, second, pair",
+   "type": "strap",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 28.6 x 8.9 x 7.4 cm, off skin median 10.56 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     111,
+     -5
+    ]
+   },
+   "name": "coral relief strap on the hips, pair",
+   "type": "strap",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 30.7 x 11.2 x 10.1 cm, off skin median 9.73 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.012, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     105,
+     -6
+    ]
+   },
+   "name": "ragged coral strap on the hips, pair",
+   "type": "strap",
+   "also": [
+    "coral",
+    "ragged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 32.9 x 16.7 x 11.9 cm, off skin median 11.14 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 6570,
+    "centroid_cm": [
+     0,
+     104,
+     -1
+    ]
+   },
+   "name": "long sleeveless gown with keyhole back",
+   "type": "dress",
+   "also": [
+    "gown",
+    "robe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the body",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "6570 triangles, 39.0 x 149.5 x 35.2 cm, off skin median 10.18 mm",
+    "bones Chest_M, Hip_L_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.13, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Body_B_Mesh",
+    "triangles": 296,
+    "centroid_cm": [
+     0,
+     99,
+     -6
+    ]
+   },
+   "name": "coral relief strap on the thigh, pair",
+   "type": "strap",
+   "also": [
+    "coral"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "296 triangles, 35.2 x 22.3 x 13.5 cm, off skin median 12.21 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.026, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_B2_Mesh",
+    "triangles": 4032,
+    "centroid_cm": [
+     0,
+     86,
+     -5
+    ]
+   },
+   "name": "long ragged front panels",
+   "type": "panel",
+   "also": [
+    "seaweed",
+    "ragged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4032 triangles, 28.1 x 151.3 x 23.3 cm, off skin median 19.46 mm",
+    "bones Hip_L_Twist_01, Chest_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.005, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Umberlee_A_Body_B#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Umberlee_A_Accessories_B2_Mesh",
+    "triangles": 2416,
+    "centroid_cm": [
+     0,
+     59,
+     8
+    ]
+   },
+   "name": "long ragged side trim down the gown",
+   "type": "trim",
+   "also": [
+    "seaweed",
+    "ragged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2416 triangles, 44.7 x 113.5 x 25.1 cm, off skin median 39.66 mm",
+    "bones Knee_R, Knee_L, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

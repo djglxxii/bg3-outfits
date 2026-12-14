@@ -1,0 +1,307 @@
+{
+ "visual": "HUM_F_CLT_Humans_Shirt_A2",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     143,
+     -5
+    ]
+   },
+   "name": "front neckline edging, both sides",
+   "type": "trim",
+   "also": [],
+   "features": [
+    {
+     "type": "trim",
+     "note": "edge band along the V neck"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Scapula (measured)",
+    "edges": "closed shell, thickness share 0.01 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "500 triangles, 20 x 28 x 27 cm",
+    "bones Chest_M, Scapula_R, Scapula_L, max 4 influences; off skin median 4.89 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     0,
+     141,
+     3
+    ]
+   },
+   "name": "crossed back straps, loop",
+   "type": "strap",
+   "also": [],
+   "features": [
+    {
+     "type": "strap",
+     "note": "crossed straps over the back"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.011 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "straps",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "624 triangles, 25 x 26 x 20 cm",
+    "bones Chest_M, Scapula_R, Scapula_L, max 4 influences; off skin median 5.29 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 3292,
+    "centroid_cm": [
+     0,
+     130,
+     -6
+    ]
+   },
+   "name": "cropped halter top body with deep V and front tie",
+   "type": "bodice",
+   "also": [
+    "camisole"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "cropped top, plunging front"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest/Spine (measured)",
+    "edges": "open sheet, thickness share 0.009 (measured)",
+    "ends": null,
+    "closure": "front tie",
+    "modelled": "body",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "3,292 triangles; AlphaTest shader.",
+   "reference_value": 2,
+   "technique": [
+    "3,292 triangles, 28 x 43 x 27 cm",
+    "bones Chest_M, Spine2_M, Spine1_M, max 4 influences; off skin median 5.04 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     130,
+     -14
+    ]
+   },
+   "name": "V band at the front tie",
+   "type": "bow",
+   "also": [
+    "ribbon"
+   ],
+   "features": [
+    {
+     "type": "bow",
+     "note": "wrap of the front tie"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2/Chest (measured)",
+    "edges": "closed shell, thickness share 0.064 (measured)",
+    "ends": null,
+    "closure": "tie",
+    "modelled": "band",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "112 triangles, 4 x 4 x 2 cm",
+    "bones Spine2_M, Chest_M, max 3 influences; off skin median 13.81 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     0,
+     125,
+     -13
+    ]
+   },
+   "name": "hanging tie end",
+   "type": "ribbon",
+   "also": [],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "hanging end"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.879 (measured)",
+    "ends": "cut end",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 1 x 5 x 1 cm",
+    "bones Spine2_M, max 3 influences; off skin median 7.04 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 60,
+    "centroid_cm": [
+     -1,
+     125,
+     -13
+    ]
+   },
+   "name": "hanging tie end",
+   "type": "ribbon",
+   "also": [],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "as #05"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.909 (measured)",
+    "ends": "cut end",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "60 triangles, 1 x 6 x 1 cm",
+    "bones Spine2_M, max 3 influences; off skin median 8.34 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     1,
+     125,
+     -13
+    ]
+   },
+   "name": "hanging tie ends, two",
+   "type": "ribbon",
+   "also": [],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "as #05"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.949 (measured)",
+    "ends": "cut ends",
+    "closure": null,
+    "modelled": "strips",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 1 x 7 x 1 cm",
+    "bones Spine2_M, max 3 influences; off skin median 7.63 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Humans_Shirt_A2#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Humans_Shirt_A_mesh",
+    "triangles": 84,
+    "centroid_cm": [
+     0,
+     123,
+     -13
+    ]
+   },
+   "name": "hanging tie end, longest",
+   "type": "ribbon",
+   "also": [],
+   "features": [
+    {
+     "type": "ribbon",
+     "note": "as #05"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2/Spine1 (measured)",
+    "edges": "open sheet, thickness share 0.933 (measured)",
+    "ends": "cut end",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "84 triangles, 1 x 9 x 1 cm",
+    "bones Spine2_M, Spine1_M, max 4 influences; off skin median 4.87 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

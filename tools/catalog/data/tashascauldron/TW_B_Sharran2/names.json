@@ -1,0 +1,881 @@
+{
+ "visual": "TW_B_Sharran2",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Sharran2#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "pointed spikes on the shoulder mantle",
+   "type": "mantle",
+   "also": [
+    "from Larian's Robe Shar Body A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Body_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1920 triangles, 42.9 x 4.4 x 11.8 cm, off skin median 27.82 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.371, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Magic_Monk_Body_Mesh",
+    "triangles": 1040,
+    "centroid_cm": [
+     0,
+     153,
+     0
+    ]
+   },
+   "name": "flat link chain at the neck",
+   "type": "chain",
+   "also": [
+    "from Larian's Magic Monk Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Magic_Monk_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1040 triangles, 10.1 x 6.1 x 12.5 cm, off skin median 2.78 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.892, closed, 13 repeats"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 3852,
+    "centroid_cm": [
+     0,
+     151,
+     2
+    ]
+   },
+   "name": "spread collar of the Sharran robe",
+   "type": "robe",
+   "also": [
+    "from Larian's Robe Shar Body A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Body_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3852 triangles, 39.6 x 22.3 x 23.8 cm, off skin median 14.07 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.105, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2572,
+    "centroid_cm": [
+     0,
+     148,
+     -6
+    ]
+   },
+   "name": "strap with an octagonal ring and studs",
+   "type": "stud",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2572 triangles, 19.7 x 7.2 x 6.3 cm, off skin median 4.18 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.699, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 2936,
+    "centroid_cm": [
+     0,
+     145,
+     5
+    ]
+   },
+   "name": "spiked shoulder mantle with jagged edge",
+   "type": "mantle",
+   "also": [
+    "from Larian's Robe Shar Body A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Body_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2936 triangles, 39.1 x 19.8 x 28.3 cm, off skin median 14.14 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.242, closed, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1492,
+    "centroid_cm": [
+     1,
+     143,
+     -10
+    ]
+   },
+   "name": "centre strap with octagonal ring and chain",
+   "type": "chain",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1492 triangles, 9.0 x 13.3 x 7.5 cm, off skin median 2.9 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.752, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1333,
+    "centroid_cm": [
+     3,
+     142,
+     -11
+    ]
+   },
+   "name": "curved strap with a ring",
+   "type": "ring",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1333 triangles, 20.5 x 11.3 x 6.9 cm, off skin median 3.1 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.735, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1257,
+    "centroid_cm": [
+     -4,
+     142,
+     -11
+    ]
+   },
+   "name": "strap with a chain",
+   "type": "chain",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1257 triangles, 8.2 x 11.4 x 6.0 cm, off skin median 2.64 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.712, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2870,
+    "centroid_cm": [
+     0,
+     140,
+     -10
+    ]
+   },
+   "name": "underwear cup, pair",
+   "type": "bra",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "2870 triangles, 25.3 x 12.5 x 10.5 cm, off skin median 2.59 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.545, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "TW_B_Sharran2#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 2624,
+    "centroid_cm": [
+     0,
+     138,
+     5
+    ]
+   },
+   "name": "curved strap round the shoulder blade with a buckle",
+   "type": "buckle",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2624 triangles, 26.2 x 22.0 x 16.6 cm, off skin median 2.62 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.54, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Camp_Shar_Body_Mesh",
+    "triangles": 1667,
+    "centroid_cm": [
+     0,
+     135,
+     -2
+    ]
+   },
+   "name": "sleeveless bodice with a jagged neckline",
+   "type": "neckline",
+   "also": [
+    "from Larian's Camp Shar Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Camp_Shar_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1667 triangles, 33.0 x 48.4 x 28.6 cm, off skin median 9.23 mm",
+    "bones Chest_M, Spine1_M, Scapula_R; max 4 influences",
+    "thickness share 0.392, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 1792,
+    "centroid_cm": [
+     0,
+     133,
+     -10
+    ]
+   },
+   "name": "curved strap with a ring end",
+   "type": "strap",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1792 triangles, 25.1 x 5.5 x 9.6 cm, off skin median 3.33 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.586, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Succubus_Underwear_A_Mesh",
+    "triangles": 3490,
+    "centroid_cm": [
+     -4,
+     132,
+     3
+    ]
+   },
+   "name": "thin strap down the back",
+   "type": "strap",
+   "also": [
+    "from Larian's Succubus Underwear A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Succubus_Underwear_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3490 triangles, 29.7 x 68.4 x 20.2 cm, off skin median 5.13 mm",
+    "bones Chest_M, Hip_L_Twist_01, Spine2_M; max 4 influences",
+    "thickness share 0.567, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_A_Accessories_Mesh",
+    "triangles": 3142,
+    "centroid_cm": [
+     -26,
+     130,
+     3
+    ]
+   },
+   "name": "thorny bracelet and small rings on the forearm",
+   "type": "ring",
+   "also": [
+    "from Larian's Daisy Dress A Accessories"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_CLT_Daisy_Dress_A_Accessories_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3142 triangles, 92.0 x 29.8 x 14.3 cm, off skin median 3.36 mm",
+    "bones Elbow_Twist_L, Elbow_L, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.503, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 2444,
+    "centroid_cm": [
+     0,
+     123,
+     6
+    ]
+   },
+   "name": "hook rings and discs at the back",
+   "type": "disc",
+   "also": [
+    "from Larian's Orin Jewelry Player"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Orin_Jewelry_Player_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2444 triangles, 19.8 x 4.4 x 4.1 cm, off skin median 19.77 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.847, closed, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 3388,
+    "centroid_cm": [
+     0,
+     122,
+     -3
+    ]
+   },
+   "name": "chain of rings and horns round the waist",
+   "type": "chain",
+   "also": [
+    "from Larian's Orin Jewelry Player"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Orin_Jewelry_Player_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3388 triangles, 25.1 x 4.0 x 15.9 cm, off skin median 11.73 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.943, open sheet, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 1508,
+    "centroid_cm": [
+     0,
+     120,
+     -12
+    ]
+   },
+   "name": "large hook ring with beads on the hip",
+   "type": "ring",
+   "also": [
+    "from Larian's Orin Jewelry Player"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Orin_Jewelry_Player_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1508 triangles, 20.7 x 5.9 x 3.6 cm, off skin median 24.35 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.571, closed, mirrored pair"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Orin_Jewelry_Player_Mesh",
+    "triangles": 1768,
+    "centroid_cm": [
+     0,
+     119,
+     -14
+    ]
+   },
+   "name": "waist ornament of hook rings and a cushion bead",
+   "type": "bead",
+   "also": [
+    "from Larian's Orin Jewelry Player"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Orin_Jewelry_Player_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1768 triangles, 13.0 x 6.9 x 2.0 cm, off skin median 21.73 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.561, closed"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_B_Mesh",
+    "triangles": 2291,
+    "centroid_cm": [
+     -63,
+     116,
+     -4
+    ]
+   },
+   "name": "glove with a thorn cuff, her left",
+   "type": "cuff",
+   "also": [
+    "from Larian's Gloves Shar B"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gloves_Shar_B_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2291 triangles, 16.7 x 13.9 x 12.3 cm, off skin median 2.11 mm",
+    "bones Wrist_L, IndexFinger1_L, ThumbFinger2_L; max 4 influences",
+    "thickness share 0.569, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_A_Mesh",
+    "triangles": 5663,
+    "centroid_cm": [
+     65,
+     115,
+     -4
+    ]
+   },
+   "name": "clawed gauntlet with jointed finger caps, her right",
+   "type": "cap",
+   "also": [
+    "from Larian's Gloves Shar A"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gloves_Shar_A_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "5663 triangles, 19.9 x 18.6 x 15.1 cm, off skin median 2.29 mm",
+    "bones Wrist_R, RingFinger2_R, PinkyFinger2_R; max 4 influences",
+    "thickness share 0.784, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_B_Mesh",
+    "triangles": 1750,
+    "centroid_cm": [
+     -67,
+     113,
+     -4
+    ]
+   },
+   "name": "pointed finger plates",
+   "type": "plate",
+   "also": [
+    "from Larian's Gloves Shar B"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gloves_Shar_B_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1750 triangles, 5.1 x 6.2 x 10.3 cm, off skin median 2.06 mm",
+    "bones RingFinger2_L, PinkyFinger1_L, MiddleFinger2_L; max 4 influences",
+    "thickness share 0.999, closed, 4 repeats"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Shar_B_Mesh",
+    "triangles": 1270,
+    "centroid_cm": [
+     -67,
+     112,
+     -6
+    ]
+   },
+   "name": "pointed claw caps, her left",
+   "type": "cap",
+   "also": [
+    "from Larian's Gloves Shar B"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Gloves_Shar_B_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1270 triangles, 14.3 x 9.7 x 12.5 cm, off skin median 2.22 mm",
+    "bones RingFinger3_L, PinkyFinger3_L, MiddleFinger3_L; max 3 influences",
+    "thickness share 0.965, closed, 5 repeats"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#23",
+   "match": {
+    "mesh": "MMY_HUM_F_ARM_Laces_D_Mesh",
+    "triangles": 1682,
+    "centroid_cm": [
+     -4,
+     109,
+     4
+    ]
+   },
+   "name": "small lace wraps on the arm and leg",
+   "type": "wrap",
+   "also": [
+    "from Larian's Laces D"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh MMY_HUM_F_ARM_Laces_D_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1682 triangles, 86.1 x 110.6 x 16.5 cm, off skin median 7.35 mm",
+    "bones Shoulder_L_Twist_01, Knee_R, Shoulder_L_Twist_02; max 3 influences",
+    "thickness share 0.227, open sheet, 4 repeats"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#24",
+   "match": {
+    "mesh": "WPN_HUM_Dagger_B_0_Mesh",
+    "triangles": 1110,
+    "centroid_cm": [
+     -14,
+     97,
+     -9
+    ]
+   },
+   "name": "dagger in a thigh sheath",
+   "type": "sheath",
+   "also": [
+    "from Larian's Dagger B 0"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh WPN_HUM_Dagger_B_0_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1110 triangles, 6.7 x 28.9 x 6.5 cm, off skin median 13.81 mm",
+    "bones Hip_L_Twist_01; max 1 influences; rigid",
+    "thickness share 0.313, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  },
+  {
+   "id": "TW_B_Sharran2#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Jaheira_Skirt_Mesh",
+    "triangles": 1988,
+    "centroid_cm": [
+     0,
+     76,
+     7
+    ]
+   },
+   "name": "long split panel skirt",
+   "type": "skirt",
+   "also": [
+    "from Larian's Jaheira Skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Jaheira_Skirt_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1988 triangles, 43.7 x 108.0 x 35.8 cm, off skin median 56.26 mm",
+    "bones Hip_L_Twist_01, Knee_R, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.683, open sheet"
+   ],
+   "named_from": "same part in another outfit of this mod"
+  }
+ ]
+}

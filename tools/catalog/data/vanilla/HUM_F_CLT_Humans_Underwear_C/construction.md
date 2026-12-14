@@ -1,0 +1,3 @@
+Human underwear C (FearTaylor 8): a ribbed bra with moulded cups (#06) and a ribbed back band (#07), and high-cut ribbed briefs (#20). Both lace up: the bra down the front (#10, #11) and at the sides of the waist (#16, #17, #19), the briefs at the back (#21), each lacing one piece of crossing cords between short bars. Every lacing ends in a cord bow: separate loops each with a ball knot (#02, #03, #05, #08, #09, #12-14) and thin tails (#04, #15, #18). Ribbed shoulder straps (#01). Sheet read.
+
+Lesson: a cord bow is two separate loops with a ball knot plus loose tail tubes, 82 to 940 triangles a piece.

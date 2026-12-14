@@ -1,0 +1,894 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_A_Headwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 688,
+    "centroid_cm": [
+     1,
+     183,
+     2
+    ]
+   },
+   "name": "fur card cluster, 1",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "688 triangles, 22.5 x 10.5 x 20.7 cm, off skin median 262.54 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.834, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 624,
+    "centroid_cm": [
+     -6,
+     180,
+     0
+    ]
+   },
+   "name": "fur card cluster, 2",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "624 triangles, 21.1 x 17.7 x 17.3 cm, off skin median 247.46 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.837, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 1220,
+    "centroid_cm": [
+     0,
+     178,
+     -8
+    ]
+   },
+   "name": "strap or bone piece, 3",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1220 triangles, 18.0 x 12.4 x 9.6 cm, off skin median 239.22 mm",
+    "bones ; max None influences",
+    "thickness share 0.388, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 1172,
+    "centroid_cm": [
+     5,
+     178,
+     6
+    ]
+   },
+   "name": "fur card cluster, 4",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1172 triangles, 22.6 x 20.2 x 20.8 cm, off skin median 215.69 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.835, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 1336,
+    "centroid_cm": [
+     0,
+     178,
+     3
+    ]
+   },
+   "name": "strap or bone piece, 5",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1336 triangles, 24.9 x 14.5 x 21.9 cm, off skin median 220.84 mm",
+    "bones ; max None influences",
+    "thickness share 0.513, open sheet, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     -5,
+     176,
+     8
+    ]
+   },
+   "name": "fur card cluster, 6",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 24.5 x 13.2 x 18.1 cm, off skin median 198.72 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.868, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 620,
+    "centroid_cm": [
+     -4,
+     176,
+     9
+    ]
+   },
+   "name": "fur card cluster, 7",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "620 triangles, 25.0 x 12.4 x 19.3 cm, off skin median 196.04 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.855, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 404,
+    "centroid_cm": [
+     0,
+     175,
+     2
+    ]
+   },
+   "name": "strap or bone piece, 8",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "404 triangles, 22.1 x 2.5 x 6.4 cm, off skin median 193.89 mm",
+    "bones ; max None influences",
+    "thickness share 0.755, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 356,
+    "centroid_cm": [
+     -9,
+     175,
+     0
+    ]
+   },
+   "name": "fur card cluster, 9",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "356 triangles, 14.9 x 18.0 x 19.1 cm, off skin median 194.19 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.835, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 404,
+    "centroid_cm": [
+     0,
+     175,
+     11
+    ]
+   },
+   "name": "strap or bone piece, 10",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "404 triangles, 16.1 x 4.9 x 6.2 cm, off skin median 185.99 mm",
+    "bones ; max None influences",
+    "thickness share 0.708, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     171,
+     -6
+    ]
+   },
+   "name": "strap or bone piece, 11",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 17.6 x 3.3 x 3.8 cm, off skin median 165.71 mm",
+    "bones ; max None influences",
+    "thickness share 0.981, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     170,
+     -12
+    ]
+   },
+   "name": "strap or bone piece, 12",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 5.4 x 14.2 x 2.8 cm, off skin median 199.19 mm",
+    "bones ; max None influences",
+    "thickness share 0.958, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 1016,
+    "centroid_cm": [
+     -2,
+     170,
+     9
+    ]
+   },
+   "name": "fur card cluster, 13",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1016 triangles, 27.6 x 17.8 x 21.1 cm, off skin median 148.01 mm",
+    "bones Head_M; max 4 influences",
+    "thickness share 0.788, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 434,
+    "centroid_cm": [
+     0,
+     170,
+     11
+    ]
+   },
+   "name": "strap or bone piece, 14",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "434 triangles, 12.1 x 4.4 x 5.8 cm, off skin median 137.47 mm",
+    "bones ; max None influences",
+    "thickness share 0.487, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 5102,
+    "centroid_cm": [
+     0,
+     170,
+     -4
+    ]
+   },
+   "name": "pelt hood",
+   "type": "hood",
+   "also": [
+    "pelt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5102 triangles, 18.9 x 27.8 x 28.3 cm, off skin median 143.94 mm",
+    "bones ; max None influences",
+    "thickness share 0.309, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     -6,
+     169,
+     12
+    ]
+   },
+   "name": "fur card cluster, 16",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 19.8 x 15.6 x 15.0 cm, off skin median 142.79 mm",
+    "bones Head_M; max 3 influences",
+    "thickness share 0.728, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     10,
+     169,
+     4
+    ]
+   },
+   "name": "fur card cluster, 17",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 12.0 x 17.2 x 18.0 cm, off skin median 141.57 mm",
+    "bones Head_M; max 4 influences",
+    "thickness share 0.809, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 460,
+    "centroid_cm": [
+     0,
+     169,
+     3
+    ]
+   },
+   "name": "strap or bone piece, 18",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "460 triangles, 26.8 x 3.7 x 7.5 cm, off skin median 139.06 mm",
+    "bones ; max None influences",
+    "thickness share 0.447, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 1140,
+    "centroid_cm": [
+     10,
+     167,
+     1
+    ]
+   },
+   "name": "fur card cluster, 19",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1140 triangles, 10.8 x 20.6 x 19.9 cm, off skin median 115.82 mm",
+    "bones Head_M, Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.73, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 540,
+    "centroid_cm": [
+     -10,
+     166,
+     -1
+    ]
+   },
+   "name": "fur card cluster, 20",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "540 triangles, 11.6 x 23.2 x 15.3 cm, off skin median 117.94 mm",
+    "bones Head_M, Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.722, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 458,
+    "centroid_cm": [
+     0,
+     162,
+     -9
+    ]
+   },
+   "name": "strap or bone piece, 21",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "458 triangles, 15.4 x 2.8 x 3.5 cm, off skin median 113.41 mm",
+    "bones ; max None influences",
+    "thickness share 0.301, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 2068,
+    "centroid_cm": [
+     -3,
+     161,
+     10
+    ]
+   },
+   "name": "fur card cluster, 22",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2068 triangles, 26.0 x 20.6 x 21.5 cm, off skin median 81.31 mm",
+    "bones Head_M, Chest_M, Neck_M; max 4 influences",
+    "thickness share 0.711, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Fur_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     -3,
+     161,
+     11
+    ]
+   },
+   "name": "fur card cluster, 23",
+   "type": "fur",
+   "also": [
+    "card",
+    "tuft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "608 triangles, 25.7 x 22.5 x 14.7 cm, off skin median 71.82 mm",
+    "bones Chest_M, Head_M, Neck_M; max 4 influences",
+    "thickness share 0.702, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 394,
+    "centroid_cm": [
+     0,
+     160,
+     -6
+    ]
+   },
+   "name": "strap or bone piece, 24",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "394 triangles, 16.4 x 4.1 x 4.1 cm, off skin median 87.03 mm",
+    "bones ; max None influences",
+    "thickness share 0.236, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Headwear#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Headwear_Mesh",
+    "triangles": 446,
+    "centroid_cm": [
+     0,
+     159,
+     -8
+    ]
+   },
+   "name": "strap or bone piece, 25",
+   "type": "strap",
+   "also": [
+    "bone"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "446 triangles, 4.7 x 2.8 x 3.2 cm, off skin median 83.15 mm",
+    "bones ; max None influences",
+    "thickness share 0.378, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

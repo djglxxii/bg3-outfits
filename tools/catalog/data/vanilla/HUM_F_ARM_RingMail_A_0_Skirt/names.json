@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_ARM_RingMail_A_0_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_RingMail_A_0_Skirt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_0_Skirt_Mesh",
+    "triangles": 1616,
+    "centroid_cm": [
+     0,
+     100,
+     1
+    ]
+   },
+   "name": "ring-mail skirt",
+   "type": "skirt",
+   "also": [
+    "ring mail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1616 triangles, 47.4 x 37.8 x 35.2 cm, off skin median 19.76 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.658, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_RingMail_A_0_Skirt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_RingMail_A_0_Skirt_Mesh",
+    "triangles": 930,
+    "centroid_cm": [
+     0,
+     95,
+     -12
+    ]
+   },
+   "name": "ring-mail side panel, pair",
+   "type": "panel",
+   "also": [
+    "ring mail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "930 triangles, 44.8 x 33.6 x 13.2 cm, off skin median 56.83 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.714, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

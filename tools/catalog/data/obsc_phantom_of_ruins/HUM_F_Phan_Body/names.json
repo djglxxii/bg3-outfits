@@ -1,0 +1,353 @@
+{
+ "visual": "HUM_F_Phan_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Phan_Body#01",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_1",
+    "triangles": 1408,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "narrow shoulder-top strip, pair, along the tunic's shoulder line",
+   "type": "strap",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "strap",
+     "note": "thin curved band about 2-3 cm wide running over the shoulder top"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Scapula_L/R and Chest_M (measured); sits on the shoulder where front #06 and back #05 meet (touches both, measured)",
+    "edges": "open sheet, thickness share 0.92 (measured): edges rolled or doubled",
+    "ends": null,
+    "closure": null,
+    "modelled": "the band only",
+    "in_normal_map": null,
+    "in_colour_only": "dark leather-like colour"
+   },
+   "notes": "From the pictures it reads as a shoulder strap or a cover over the shoulder join of the tunic; its exact role is not clear in the dark context view.",
+   "reference_value": 1,
+   "technique": [
+    "1,408 triangles the pair, 25 x 21 x 21 cm overall, 2.7 mm off the skin (median, measured)",
+    "skinned, max 4 influences, Scapula 335 each + Chest_M 221 (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Body#02",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_1",
+    "triangles": 1584,
+    "centroid_cm": [
+     0,
+     135,
+     -4
+    ]
+   },
+   "name": "bust shell under the tunic front, a hidden filler moulded over the breasts",
+   "type": "panel",
+   "also": null,
+   "features": [
+    {
+     "type": "panel",
+     "note": "smooth one-piece shell over the bust, no edges finished"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only (872 vertices, measured), 4 mm off the skin",
+    "edges": "open sheet, thickness share 0.40 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the bust shape only",
+    "in_normal_map": "faint creases",
+    "in_colour_only": "plain dark"
+   },
+   "notes": "From the pictures a smoothing or anti-clip layer, not a garment piece; the tunic front covers it.",
+   "reference_value": 1,
+   "technique": [
+    "1,584 triangles, 27 x 12 x 25 cm, rigid-like on Chest_M only (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Body#03",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_2",
+    "triangles": 1536,
+    "centroid_cm": [
+     0,
+     133,
+     8
+    ]
+   },
+   "name": "small pad at the upper back, centre, about 4 x 2 cm",
+   "type": "panel",
+   "also": null,
+   "features": [
+    {
+     "type": "panel",
+     "note": "small cushion-like square"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only (measured); 14.5 mm off the skin",
+    "edges": "open sheet, thickness share 0.17 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the pad",
+    "in_normal_map": null,
+    "in_colour_only": "plain dark"
+   },
+   "notes": "Could not tell its job from the pictures; likely a filler or a leftover. Not visible in the context view.",
+   "reference_value": 1,
+   "technique": [
+    "1,536 triangles for a 4 x 2 x 2 cm pad (measured): dense for what it is"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Body#04",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_5",
+    "triangles": 7388,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "long lace undershirt sleeves with a finger loop over the back of the hand, pair",
+   "type": "sleeve",
+   "also": [
+    "lace",
+    "glove"
+   ],
+   "features": [
+    {
+     "type": "sleeve",
+     "note": "fitted tube from the shoulder to past the wrist"
+    },
+    {
+     "type": "lace",
+     "note": "floral lace pattern in the colour and normal maps; the surface is solid, no alpha holes visible in the clay"
+    },
+    {
+     "type": "cuff",
+     "note": "extends over the hand as a loop, leaving the fingers and thumb free"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned along the arm: Shoulder_Twist_01 ~400 each, Elbow ~400 each, Elbow_Twist (measured), max 4 influences; tucks under the tunic armhole at the top",
+    "edges": "single sheet, thickness share 0.0 (measured); top edge hidden under the tunic",
+    "ends": null,
+    "closure": "none; pulls on over the hand",
+    "modelled": "the tube and the hand loop",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "lace pattern and dark colour"
+   },
+   "notes": "Measured zone 'upper arm' is right for the top only; it runs to the hand. Only outfit v.1 (HUM_F_Phan_Body) has it; v.2 is sleeveless.",
+   "reference_value": 3,
+   "technique": [
+    "7,388 triangles the pair, 5 mm off the skin (median, measured)",
+    "same mesh as the tunic (HUM_F_Phan_Body_Mesh_5), split only by UV, not separable (measured)",
+    "lace as texture on a skin-tight tube, no modelled holes"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Body#05",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_5",
+    "triangles": 3760,
+    "centroid_cm": [
+     3,
+     123,
+     6
+    ]
+   },
+   "name": "tunic back panel, sleeveless, hem falling to a long point on her right",
+   "type": "tunic",
+   "also": [
+    "dress",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "asymmetric hem, high on her left, long point on her right at about z 0.74 m"
+    },
+    {
+     "type": "seam",
+     "note": "joins the front at the side and shoulder (from the pictures)"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned: Chest_M 567, Root_M 357, Hip_R_Twist_01 319, Spine1/2 (measured), max 4 influences; not cloth-simulated (measured); hangs from the shoulders",
+    "edges": "single sheet, thickness share 0.0 (measured); edges unfinished in geometry",
+    "ends": null,
+    "closure": "none; pulls over the head",
+    "modelled": "panel shape and hem",
+    "in_normal_map": "soft fabric grain, small creases",
+    "in_colour_only": "dark colour"
+   },
+   "notes": "Measured side 'her right' comes from the long hem point; the panel covers the whole back. Front #06 and back #05 are cut as separate parts in one mesh with the sleeves.",
+   "reference_value": 2,
+   "technique": [
+    "3,760 triangles, 38 x 80 x 20 cm, 11.6 mm off the skin (median, measured)",
+    "skinned to Hip_R_Twist_01 so the long point follows the right thigh"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Body#06",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_5",
+    "triangles": 3552,
+    "centroid_cm": [
+     3,
+     122,
+     -10
+    ]
+   },
+   "name": "tunic front panel, sleeveless with a scoop neck, hem falling to a long point on her right",
+   "type": "tunic",
+   "also": [
+    "dress",
+    "hem"
+   ],
+   "features": [
+    {
+     "type": "hem",
+     "note": "asymmetric diagonal hem from high on her left to a point on her right"
+    },
+    {
+     "type": "collar",
+     "note": "scoop neckline, no binding modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned: Chest_M 561, Root_M 298, Hip_R_Twist_01 283, Spine1/2 ~240 (measured), max 4 influences; not cloth (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured): neckline, armholes and hem are raw edges in the mesh",
+    "ends": null,
+    "closure": "none; pulls over the head",
+    "modelled": "panel shape, bust shaping, hem",
+    "in_normal_map": "fabric grain, folds at the bust and waist",
+    "in_colour_only": "dark colour"
+   },
+   "notes": "Front and back join at the shoulder and side lines (touching, measured); from the pictures there is no seam allowance or binding.",
+   "reference_value": 3,
+   "technique": [
+    "3,552 triangles, 37 x 80 x 21 cm, 10.6 mm off the skin (median, measured)",
+    "single-sided sheet, no rolled edges: cheap but paper-thin at the hem"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Body#07",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_3",
+    "triangles": 2840,
+    "centroid_cm": [
+     0,
+     97,
+     -1
+    ]
+   },
+   "name": "mini skirt with a waistband and two front slits, under the tunic",
+   "type": "skirt",
+   "also": [
+    "waistband",
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "waistband",
+     "note": "raised band at the top"
+    },
+    {
+     "type": "panel",
+     "note": "front panel framed by two vertical slit-like lines; panel lines in geometry with a mesh weave in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned: Root_M 604, Hip_L/R_Twist_01 ~455 each (measured); sits on the hips",
+    "edges": "open sheet, thickness share 0.20 (measured); hem and band edges thickened in places",
+    "ends": null,
+    "closure": "side lacing #08 on her right, from the pictures; decorative in the mesh",
+    "modelled": "tube, waistband, panel step lines",
+    "in_normal_map": "woven texture",
+    "in_colour_only": "dark colour"
+   },
+   "notes": "The slits read as modelled insets rather than real openings (from the pictures).",
+   "reference_value": 2,
+   "technique": [
+    "2,840 triangles, 40 x 32 x 26 cm, 11.7 mm off the skin (median, measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Phan_Body#08",
+   "match": {
+    "mesh": "HUM_F_Phan_Body_Mesh_4",
+    "triangles": 16056,
+    "centroid_cm": [
+     0,
+     92,
+     -10
+    ]
+   },
+   "name": "crossed side lacing on the skirt, her right hip, with a tied bow at the bottom",
+   "type": "lacing",
+   "also": [
+    "eyelet",
+    "bow",
+    "cord",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "9 eyelet pairs, criss-cross cord between them; one continuous-looking round cord"
+    },
+    {
+     "type": "eyelet",
+     "note": "modelled metal rings, part of this lacing part, sitting on top of the skirt"
+    },
+    {
+     "type": "bow",
+     "note": "tied bow at the bottom: two loops and two tails with tipped ends (aglets)"
+    },
+    {
+     "type": "knot",
+     "note": "small knot lump at the centre of the bow"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Hip_L/R_Twist_01 3,700 each and Root_M 670 (measured), max 4 influences; sits 16 mm off the skin on the skirt surface",
+    "edges": "round tube cord; open sheet ends, thickness share 0.40 (measured)",
+    "ends": "two tails with metal-coloured aglets hang below the bow",
+    "closure": "laces a side opening of the skirt (from the pictures)",
+    "modelled": "cord, eyelet rings, bow loops, knot, aglets",
+    "in_normal_map": "cord twist texture",
+    "in_colour_only": "dark cord, grey eyelets"
+   },
+   "notes": "Measured 'pair' is a mirrored copy: a lacing on each side of the skirt in the mesh; the textured view shows one per side (from the pictures). Measured zone 'thigh' is the hip/upper thigh at the skirt side.",
+   "reference_value": 3,
+   "technique": [
+    "16,056 triangles 'pair' (measured): about 8,000 per lacing; 8 crossings + bow, so roughly 700-800 per crossing including its eyelets (estimate)",
+    "eyelets are rings sitting on the cloth, not through holes; the cord crosses on top between them",
+    "bow = two loops + knot lump + two aglet tails in the same part"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

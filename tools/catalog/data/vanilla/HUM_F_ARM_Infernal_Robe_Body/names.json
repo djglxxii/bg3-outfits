@@ -1,0 +1,875 @@
+{
+ "visual": "HUM_F_ARM_Infernal_Robe_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 2486,
+    "centroid_cm": [
+     0,
+     155,
+     2
+    ]
+   },
+   "name": "tall stand collar with pointed bib and side spikes",
+   "type": "collar",
+   "also": [
+    "stand collar",
+    "bib"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the neck",
+    "edges": "closed shell",
+    "ends": null,
+    "closure": null,
+    "modelled": "spikes",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "2486 triangles, 30.9 x 18.3 x 23.5 cm, off skin median 15.8 mm",
+    "bones Neck_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.972, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 1240,
+    "centroid_cm": [
+     0,
+     150,
+     3
+    ]
+   },
+   "name": "curved studded shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "shoulder plate",
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1240 triangles, 44.4 x 9.0 x 16.3 cm, off skin median 15.54 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.997, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -1,
+     149,
+     -8
+    ]
+   },
+   "name": "lacing cord stitch with ring grommet",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "grommet",
+    "eyelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tube",
+    "ends": "ring grommet",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "144 triangles, 2.6 x 1.0 x 1.4 cm, off skin median 26.69 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.942, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 139,
+    "centroid_cm": [
+     -1,
+     148,
+     -9
+    ]
+   },
+   "name": "lacing cord stitch with ring grommet, second",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "grommet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "139 triangles, 2.6 x 1.0 x 1.5 cm, off skin median 28.53 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.928, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     148,
+     5
+    ]
+   },
+   "name": "pointed arm flap, pair",
+   "type": "flap",
+   "also": [
+    "point",
+    "dag"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 54.6 x 5.5 x 2.5 cm, off skin median 18.88 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.948, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 898,
+    "centroid_cm": [
+     0,
+     146,
+     -11
+    ]
+   },
+   "name": "crossed and single lacing stitches with grommets, group",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "grommet",
+    "eyelet",
+    "criss-cross"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the chest",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "898 triangles, 3.4 x 6.6 x 6.1 cm, off skin median 28.77 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.917, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     146,
+     -1
+    ]
+   },
+   "name": "curved arm band, pair",
+   "type": "band",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "200 triangles, 53.1 x 5.6 x 3.6 cm, off skin median 15.18 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.942, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 560,
+    "centroid_cm": [
+     0,
+     145,
+     5
+    ]
+   },
+   "name": "pointed shield-shaped arm plate with tooling, pair",
+   "type": "plate",
+   "also": [
+    "arm plate",
+    "pauldron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper arm",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "560 triangles, 63.4 x 6.6 x 8.8 cm, off skin median 15.25 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 3 influences",
+    "thickness share 0.923, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 401,
+    "centroid_cm": [
+     0,
+     144,
+     -12
+    ]
+   },
+   "name": "lacing cord stitches, group of three",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "grommet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "401 triangles, 3.3 x 7.4 x 5.9 cm, off skin median 29.04 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.88, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 644,
+    "centroid_cm": [
+     0,
+     144,
+     -12
+    ]
+   },
+   "name": "lacing cord stitches, group of four",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "grommet",
+    "criss-cross"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tubes",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "644 triangles, 3.3 x 5.9 x 5.3 cm, off skin median 27.82 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.939, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 200,
+    "centroid_cm": [
+     0,
+     144,
+     9
+    ]
+   },
+   "name": "curved arm band, second, pair",
+   "type": "band",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "200 triangles, 49.5 x 5.7 x 2.3 cm, off skin median 7.84 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 3 influences",
+    "thickness share 0.962, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     1,
+     141,
+     -14
+    ]
+   },
+   "name": "long lacing cord with grommet",
+   "type": "lacing",
+   "also": [
+    "cord",
+    "grommet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 3.1 x 1.2 x 2.0 cm, off skin median 21.59 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.89, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 4046,
+    "centroid_cm": [
+     0,
+     141,
+     -1
+    ]
+   },
+   "name": "crescent breast plate beside the lacing, pair",
+   "type": "plate",
+   "also": [
+    "breast plate",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the chest",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooled lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4046 triangles, 28.7 x 27.3 x 28.2 cm, off skin median 10.74 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.731, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 4860,
+    "centroid_cm": [
+     0,
+     141,
+     1
+    ]
+   },
+   "name": "fitted long-sleeved under-jacket",
+   "type": "shirt",
+   "also": [
+    "jacket",
+    "sleeve",
+    "top"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso and arms",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4860 triangles, 119.6 x 43.8 x 25.9 cm, off skin median 5.73 mm",
+    "bones Neck_M, Chest_M, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.216, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     0,
+     140,
+     -14
+    ]
+   },
+   "name": "short twisted cord bar across the lacing",
+   "type": "lacing",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 2.8 x 0.4 x 0.4 cm, off skin median 19.45 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.917, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Decal_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     0,
+     134,
+     -3
+    ]
+   },
+   "name": "thin curved trim strip on the coat edge, pair",
+   "type": "trim",
+   "also": [
+    "piping",
+    "edge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 25.5 x 15.2 x 27.9 cm, off skin median 10.37 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.947, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 2608,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "four-point star studs on the belt, eight",
+   "type": "stud",
+   "also": [
+    "star",
+    "rivet",
+    "belt ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2608 triangles, 26.0 x 5.5 x 19.4 cm, off skin median 7.95 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.961, closed, 8 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 652,
+    "centroid_cm": [
+     0,
+     119,
+     -10
+    ]
+   },
+   "name": "ringed four-point star ornament, pair",
+   "type": "ornament",
+   "also": [
+    "star",
+    "compass",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "652 triangles, 21.8 x 3.1 x 3.3 cm, off skin median 15.16 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.955, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     -3,
+     118,
+     -13
+    ]
+   },
+   "name": "bar slide on the belt",
+   "type": "buckle",
+   "also": [
+    "slide",
+    "keeper"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 0.8 x 4.5 x 1.9 cm, off skin median 22.02 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.75, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 90,
+    "centroid_cm": [
+     0,
+     118,
+     -13
+    ]
+   },
+   "name": "cord toggle bar",
+   "type": "toggle",
+   "also": [
+    "cord",
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "90 triangles, 3.7 x 0.4 x 1.3 cm, off skin median 18.3 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 668,
+    "centroid_cm": [
+     0,
+     118,
+     -13
+    ]
+   },
+   "name": "thorned C-ring",
+   "type": "ring",
+   "also": [
+    "thorn",
+    "hoop",
+    "hardware"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the waist",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "thorns",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "668 triangles, 4.1 x 6.3 x 1.1 cm, off skin median 13.55 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.771, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Body_Mesh",
+    "triangles": 1019,
+    "centroid_cm": [
+     -4,
+     116,
+     -9
+    ]
+   },
+   "name": "studded belt with round drop tab",
+   "type": "belt",
+   "also": [
+    "strap",
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": "studs and tab",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1019 triangles, 25.9 x 12.3 x 20.7 cm, off skin median 16.05 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.514, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Skirt_A_Mesh",
+    "triangles": 113,
+    "centroid_cm": [
+     0,
+     113,
+     -12
+    ]
+   },
+   "name": "short quilted front flap",
+   "type": "flap",
+   "also": [
+    "apron",
+    "panel",
+    "loincloth"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "113 triangles, 9.7 x 8.1 x 3.0 cm, off skin median 11.01 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.739, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Infernal_Robe_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Robe_Skirt_A_Mesh",
+    "triangles": 3666,
+    "centroid_cm": [
+     0,
+     87,
+     0
+    ]
+   },
+   "name": "long A-line skirt",
+   "type": "skirt",
+   "also": [
+    "robe skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "single sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "hem border",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3666 triangles, 62.3 x 90.7 x 49.4 cm, off skin median 42.18 mm",
+    "bones Root_M, Spine1_M, Hip_L; max 4 influences; cloth-simulated",
+    "thickness share 0.023, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

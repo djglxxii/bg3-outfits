@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_DrowLeather_A_Bracers",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_DrowLeather_A_Bracers#01",
+   "match": {
+    "mesh": "HUM_F_ARM_DrowLeather_A_Bracers_Mesh",
+    "triangles": 3480,
+    "centroid_cm": [
+     0,
+     125,
+     0
+    ]
+   },
+   "name": "bracer and glove, pair",
+   "type": "bracer",
+   "also": [
+    "glove"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3480 triangles, 138.6 x 22.5 x 16.8 cm, off skin median 12.98 mm",
+    "bones Elbow_R, Elbow_L, Wrist_R; max 4 influences",
+    "thickness share 0.443, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

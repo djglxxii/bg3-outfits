@@ -1,0 +1,181 @@
+{
+ "visual": "HUM_F_ARM_Bane_Light_Pants_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bane_Light_Pants_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Pants_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "waistband",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 23.1 x 3.6 x 16.2 cm, off skin median -1.32 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.443, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Pants_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Pants_A_Mesh",
+    "triangles": 798,
+    "centroid_cm": [
+     -9,
+     71,
+     -4
+    ]
+   },
+   "name": "trouser leg, outer",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "798 triangles, 18.9 x 110.8 x 18.8 cm, off skin median 9.13 mm",
+    "bones Knee_L, Hip_L_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.107, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Pants_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Pants_A_Mesh",
+    "triangles": 708,
+    "centroid_cm": [
+     9,
+     69,
+     6
+    ]
+   },
+   "name": "trouser leg, inner",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "708 triangles, 18.9 x 112.0 x 16.8 cm, off skin median 6.76 mm",
+    "bones Knee_R, Hip_R_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.1, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Pants_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Pants_A_Mesh",
+    "triangles": 823,
+    "centroid_cm": [
+     9,
+     67,
+     -3
+    ]
+   },
+   "name": "trouser leg, second outer",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "823 triangles, 19.4 x 111.1 x 22.8 cm, off skin median 8.24 mm",
+    "bones Knee_R, Hip_R_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.132, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bane_Light_Pants_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bane_Light_Pants_A_Mesh",
+    "triangles": 789,
+    "centroid_cm": [
+     -9,
+     66,
+     6
+    ]
+   },
+   "name": "trouser leg, second inner",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "789 triangles, 19.0 x 111.9 x 16.8 cm, off skin median 6.64 mm",
+    "bones Knee_L, Hip_L_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.119, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,918 @@
+{
+ "visual": "HUM_F_ARM_Hide_A_1_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 1292,
+    "centroid_cm": [
+     5,
+     154,
+     2
+    ]
+   },
+   "name": "fur tuft cards round the collar and shoulders",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1292 triangles, 48.2 x 50.0 x 34.0 cm, off skin median 38.54 mm",
+    "bones Scapula_R, Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.658, open sheet, 17 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 700,
+    "centroid_cm": [
+     6,
+     152,
+     -2
+    ]
+   },
+   "name": "fur tuft cards on the shoulder",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "700 triangles, 43.7 x 53.9 x 32.4 cm, off skin median 44.28 mm",
+    "bones Scapula_R, Chest_M, Scapula_L; max 4 influences",
+    "thickness share 0.577, open sheet, 13 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 445,
+    "centroid_cm": [
+     -5,
+     150,
+     9
+    ]
+   },
+   "name": "fur tuft cards at the neck",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "445 triangles, 38.5 x 50.0 x 24.1 cm, off skin median 39.9 mm",
+    "bones Chest_M, Scapula_L, Root_M; max 4 influences",
+    "thickness share 0.723, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 484,
+    "centroid_cm": [
+     -3,
+     145,
+     0
+    ]
+   },
+   "name": "fur tuft cards on the shoulder, her left",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "484 triangles, 44.9 x 58.5 x 32.6 cm, off skin median 44.62 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.59, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 654,
+    "centroid_cm": [
+     -1,
+     144,
+     -1
+    ]
+   },
+   "name": "fur tuft cards, collar front",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "654 triangles, 47.2 x 50.7 x 30.9 cm, off skin median 32.65 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.565, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 616,
+    "centroid_cm": [
+     0,
+     143,
+     -13
+    ]
+   },
+   "name": "rope cord across the chest with knots, pair",
+   "type": "cord",
+   "also": [
+    "rope",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "616 triangles, 21.7 x 12.8 x 15.2 cm, off skin median 24.19 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.494, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 566,
+    "centroid_cm": [
+     -1,
+     143,
+     4
+    ]
+   },
+   "name": "fur tuft cards, back",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "566 triangles, 37.2 x 52.5 x 35.1 cm, off skin median 30.82 mm",
+    "bones Chest_M, Scapula_R, Spine1_M; max 4 influences",
+    "thickness share 0.577, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 3449,
+    "centroid_cm": [
+     0,
+     141,
+     -1
+    ]
+   },
+   "name": "short-sleeved stitched hide shirt",
+   "type": "shirt",
+   "also": [
+    "top",
+    "tunic"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "patch stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3449 triangles, 64.6 x 39.1 x 28.4 cm, off skin median 12.23 mm",
+    "bones Chest_M, Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.556, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 790,
+    "centroid_cm": [
+     1,
+     138,
+     -3
+    ]
+   },
+   "name": "fur tuft cards on the collar and bust band",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "790 triangles, 39.8 x 52.4 x 31.1 cm, off skin median 24.03 mm",
+    "bones Chest_M, Spine1_M, Scapula_L; max 4 influences",
+    "thickness share 0.728, open sheet, 17 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 752,
+    "centroid_cm": [
+     0,
+     128,
+     2
+    ]
+   },
+   "name": "fitted hide sleeve to the wrist, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "752 triangles, 118.7 x 23.2 x 14.9 cm, off skin median 5.91 mm",
+    "bones Elbow_L, Elbow_R, Elbow_Twist_R; max 4 influences; cloth-simulated",
+    "thickness share 0.231, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 1744,
+    "centroid_cm": [
+     -3,
+     126,
+     -1
+    ]
+   },
+   "name": "fur tuft cards on the bust band",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1744 triangles, 38.7 x 52.9 x 34.5 cm, off skin median 17.36 mm",
+    "bones Spine2_M, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.684, open sheet, 10 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 570,
+    "centroid_cm": [
+     -7,
+     124,
+     -3
+    ]
+   },
+   "name": "fur tuft cards, her left",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "570 triangles, 33.5 x 50.4 x 34.1 cm, off skin median 18.89 mm",
+    "bones Root_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.625, open sheet, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     2,
+     121,
+     -11
+    ]
+   },
+   "name": "fur tuft cards at the waist",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 36.8 x 49.4 x 14.4 cm, off skin median 20.46 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.779, open sheet, 6 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Top_Mesh",
+    "triangles": 574,
+    "centroid_cm": [
+     11,
+     119,
+     -4
+    ]
+   },
+   "name": "fur tuft cards on the bust band and hips",
+   "type": "fur",
+   "also": [
+    "tuft",
+    "card",
+    "trim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "574 triangles, 24.9 x 23.4 x 28.1 cm, off skin median 15.86 mm",
+    "bones Spine2_M, Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.62, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     119,
+     -3
+    ]
+   },
+   "name": "hide waist band with pointed front",
+   "type": "belt",
+   "also": [
+    "waist band",
+    "corset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 30.5 x 15.8 x 25.9 cm, off skin median 19.23 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.327, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 1068,
+    "centroid_cm": [
+     0,
+     114,
+     -11
+    ]
+   },
+   "name": "ball toggle through a braided rope loop, group",
+   "type": "toggle",
+   "also": [
+    "button",
+    "loop",
+    "rope",
+    "closure"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": "braid",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1068 triangles, 26.1 x 3.6 x 3.3 cm, off skin median 29.71 mm",
+    "bones Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.803, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     0,
+     114,
+     -13
+    ]
+   },
+   "name": "ball toggle on a rope, pair",
+   "type": "toggle",
+   "also": [
+    "button",
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 15.1 x 1.7 x 2.8 cm, off skin median 30.9 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.52, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 708,
+    "centroid_cm": [
+     0,
+     113,
+     -14
+    ]
+   },
+   "name": "braided rope loop, pair",
+   "type": "loop",
+   "also": [
+    "rope",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "708 triangles, 15.3 x 2.9 x 1.5 cm, off skin median 33.78 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.953, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 608,
+    "centroid_cm": [
+     0,
+     112,
+     -15
+    ]
+   },
+   "name": "diamond bone ornament with ring on the belt",
+   "type": "ornament",
+   "also": [
+    "bone",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "608 triangles, 7.8 x 13.4 x 3.7 cm, off skin median 36.72 mm",
+    "bones Spine1_M, Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.664, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Hang_Mesh",
+    "triangles": 764,
+    "centroid_cm": [
+     1,
+     106,
+     -14
+    ]
+   },
+   "name": "long fur strips hanging from the belt, fourteen",
+   "type": "fur",
+   "also": [
+    "tassel",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "764 triangles, 28.7 x 17.4 x 8.0 cm, off skin median 47.72 mm",
+    "bones Root_M, Spine1_M, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.688, open sheet, 14 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Fur_Hang_Mesh",
+    "triangles": 330,
+    "centroid_cm": [
+     0,
+     106,
+     -13
+    ]
+   },
+   "name": "long fur strips hanging from the belt, four",
+   "type": "fur",
+   "also": [
+    "tassel",
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "alpha-cut cards",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "330 triangles, 30.6 x 17.5 x 8.5 cm, off skin median 42.53 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences",
+    "thickness share 0.681, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 332,
+    "centroid_cm": [
+     -12,
+     95,
+     -10
+    ]
+   },
+   "name": "ragged hide skirt panel, her left",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet with ragged hem",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "patch stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "332 triangles, 25.6 x 37.5 x 13.4 cm, off skin median 36.47 mm",
+    "bones Hip_L_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.988, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 588,
+    "centroid_cm": [
+     9,
+     94,
+     -12
+    ]
+   },
+   "name": "ragged hide skirt panel, her right",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet with ragged hem",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "patch stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "588 triangles, 27.4 x 47.3 x 15.0 cm, off skin median 55.16 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.926, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 520,
+    "centroid_cm": [
+     12,
+     92,
+     10
+    ]
+   },
+   "name": "ragged hide skirt panel, front, her right",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet with ragged hem",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "patch stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "520 triangles, 21.2 x 53.4 x 20.4 cm, off skin median 25.08 mm",
+    "bones Hip_R_Twist_01, Root_M, Hip_R; max 4 influences; cloth-simulated",
+    "thickness share 0.973, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Hide_A_1_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Hide_A_1_Body_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     -10,
+     92,
+     11
+    ]
+   },
+   "name": "ragged hide skirt panel, front, her left",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet with ragged hem",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "patch stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 26.9 x 60.6 x 20.0 cm, off skin median 29.09 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_L; max 4 influences; cloth-simulated",
+    "thickness share 0.988, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

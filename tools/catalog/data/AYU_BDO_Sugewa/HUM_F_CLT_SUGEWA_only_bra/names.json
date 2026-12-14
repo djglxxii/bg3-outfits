@@ -1,0 +1,276 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_only_bra",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#01",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 192,
+    "centroid_cm": [
+     1,
+     159,
+     7
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#02",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 114,
+    "centroid_cm": [
+     -2,
+     159,
+     8
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#03",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 342,
+    "centroid_cm": [
+     0,
+     158,
+     8
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#04",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 180,
+    "centroid_cm": [
+     0,
+     154,
+     0
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#05",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 776,
+    "centroid_cm": [
+     0,
+     138,
+     -12
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#06",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     135,
+     -15
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#07",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     130,
+     1
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#08",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 618,
+    "centroid_cm": [
+     0,
+     129,
+     7
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#09",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 104,
+    "centroid_cm": [
+     1,
+     127,
+     8
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_only_bra#10",
+   "match": {
+    "mesh": "PVW_10_UB_0095__Mesh_",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     126,
+     7
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  }
+ ]
+}

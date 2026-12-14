@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Circlet_Silver_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Circlet_Silver_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Circlet_Silver_A_Mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     174,
+     -3
+    ]
+   },
+   "name": "circlet band",
+   "type": "circlet",
+   "also": [
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "500 triangles, 15.5 x 6.0 x 16.3 cm, off skin median 184.83 mm",
+    "bones ; max None influences",
+    "thickness share 0.996, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Circlet_Silver_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_Circlet_Silver_A_Mesh",
+    "triangles": 436,
+    "centroid_cm": [
+     0,
+     174,
+     -3
+    ]
+   },
+   "name": "circlet band, second",
+   "type": "circlet",
+   "also": [
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "436 triangles, 15.8 x 6.7 x 16.1 cm, off skin median 192.19 mm",
+    "bones ; max None influences",
+    "thickness share 0.991, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

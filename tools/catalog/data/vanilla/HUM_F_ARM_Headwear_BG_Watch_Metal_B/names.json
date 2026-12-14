@@ -1,0 +1,242 @@
+{
+ "visual": "HUM_F_ARM_Headwear_BG_Watch_Metal_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_B_Mesh",
+    "triangles": 169,
+    "centroid_cm": [
+     0,
+     178,
+     3
+    ]
+   },
+   "name": "thin comb on top",
+   "type": "helmet",
+   "also": [
+    "comb",
+    "crest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "169 triangles, 1.0 x 24.5 x 23.5 cm, off skin median 252.14 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.217, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_B_Mesh",
+    "triangles": 169,
+    "centroid_cm": [
+     0,
+     178,
+     3
+    ]
+   },
+   "name": "thin comb on top, second copy",
+   "type": "helmet",
+   "also": [
+    "comb"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "169 triangles, 1.0 x 24.5 x 23.5 cm, off skin median 252.14 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.217, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_B_Mesh",
+    "triangles": 626,
+    "centroid_cm": [
+     0,
+     178,
+     0
+    ]
+   },
+   "name": "helm piece, side, pair",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "626 triangles, 16.6 x 14.2 x 21.8 cm, off skin median 228.66 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.736, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_B_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     174,
+     -10
+    ]
+   },
+   "name": "helm piece, brow",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 15.7 x 7.7 x 11.2 cm, off skin median 224.91 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.718, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_B_Mesh",
+    "triangles": 988,
+    "centroid_cm": [
+     0,
+     172,
+     1
+    ]
+   },
+   "name": "helm piece, skull, pair",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "988 triangles, 17.4 x 24.0 x 22.2 cm, off skin median 178.17 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.75, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_B_Mesh",
+    "triangles": 270,
+    "centroid_cm": [
+     0,
+     170,
+     3
+    ]
+   },
+   "name": "helm piece, cheek guard, pair",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "270 triangles, 17.4 x 11.9 x 13.8 cm, off skin median 139.99 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.488, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_BG_Watch_Metal_B#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_BG_Watch_Metal_B_Mesh",
+    "triangles": 748,
+    "centroid_cm": [
+     0,
+     170,
+     -3
+    ]
+   },
+   "name": "helm piece, neck guard, pair",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "748 triangles, 16.3 x 9.0 x 9.6 cm, off skin median 151.44 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.841, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

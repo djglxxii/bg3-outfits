@@ -1,0 +1,883 @@
+{
+ "visual": "TW_B_Barbarian",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "TW_B_Barbarian#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Shoulderpad_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     15,
+     153,
+     3
+    ]
+   },
+   "name": "layered shoulder pad",
+   "type": "pad",
+   "also": [
+    "from Larian's Barbarian A Shoulderpad"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Shoulderpad_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 16.1 x 10.3 x 19.0 cm, off skin median 33.75 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.317, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 1702,
+    "centroid_cm": [
+     12,
+     152,
+     5
+    ]
+   },
+   "name": "fur card collar cluster",
+   "type": "fur",
+   "also": [
+    "from Larian's Barbarian A Body Fur",
+    "cluster"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Body_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1702 triangles, 23.3 x 16.0 x 21.4 cm, off skin median 24.03 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.831, open sheet, 4 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 1170,
+    "centroid_cm": [
+     13,
+     151,
+     4
+    ]
+   },
+   "name": "fur card clusters over the shoulder",
+   "type": "fur",
+   "also": [
+    "from Larian's Barbarian A Body Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Body_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1170 triangles, 23.4 x 17.4 x 22.2 cm, off skin median 24.24 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.814, open sheet, 22 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 1734,
+    "centroid_cm": [
+     17,
+     150,
+     1
+    ]
+   },
+   "name": "fur card clusters on the upper arm",
+   "type": "fur",
+   "also": [
+    "from Larian's Barbarian A Body Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Body_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1734 triangles, 23.1 x 14.6 x 23.2 cm, off skin median 24.12 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.836, open sheet, 14 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1523,
+    "centroid_cm": [
+     -15,
+     149,
+     4
+    ]
+   },
+   "name": "pitted bone shoulder plate",
+   "type": "plate",
+   "also": [
+    "from Larian's BarbarianMagical A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1523 triangles, 20.2 x 10.2 x 19.6 cm, off skin median 18.01 mm",
+    "bones Scapula_L, Shoulder_L_Twist_01, Chest_M; max 4 influences",
+    "thickness share 0.26, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 2902,
+    "centroid_cm": [
+     12,
+     149,
+     4
+    ]
+   },
+   "name": "small bone fittings with rings",
+   "type": "ring",
+   "also": [
+    "from Larian's BarbarianMagical A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2902 triangles, 47.5 x 15.3 x 19.1 cm, off skin median 10.75 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.521, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1034,
+    "centroid_cm": [
+     25,
+     147,
+     4
+    ]
+   },
+   "name": "bone plate with a ring and toggle",
+   "type": "toggle",
+   "also": [
+    "from Larian's BarbarianMagical A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1034 triangles, 8.9 x 7.5 x 7.9 cm, off skin median 17.29 mm",
+    "bones Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.807, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1006,
+    "centroid_cm": [
+     0,
+     144,
+     9
+    ]
+   },
+   "name": "pitted back plate",
+   "type": "plate",
+   "also": [
+    "from Larian's BarbarianMagical A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Body_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1006 triangles, 28.9 x 20.1 x 7.2 cm, off skin median 7.26 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.325, open sheet, mirrored pair"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Chest_Mesh",
+    "triangles": 2813,
+    "centroid_cm": [
+     0,
+     143,
+     -8
+    ]
+   },
+   "name": "bone bra cups with a crossed harness",
+   "type": "harness",
+   "also": [
+    "from Larian's BarbarianMagical B Chest"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_B_Chest_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2813 triangles, 27.6 x 20.5 x 26.4 cm, off skin median 9.5 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.38, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1038,
+    "centroid_cm": [
+     20,
+     142,
+     6
+    ]
+   },
+   "name": "small bone tab at the arm",
+   "type": "tab",
+   "also": [
+    "from Larian's BarbarianMagical A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1038 triangles, 55.5 x 17.8 x 13.1 cm, off skin median 8.81 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.608, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 816,
+    "centroid_cm": [
+     -33,
+     141,
+     5
+    ]
+   },
+   "name": "creased leather upper sleeve",
+   "type": "sleeve",
+   "also": [
+    "from Larian's BarbarianMagical B Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_B_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "816 triangles, 11.1 x 12.1 x 8.2 cm, off skin median 22.12 mm",
+    "bones Shoulder_L_Twist_02, Shoulder_L, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.156, closed"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_B_Body_Mesh",
+    "triangles": 1468,
+    "centroid_cm": [
+     -26,
+     140,
+     5
+    ]
+   },
+   "name": "leather arm guard with straps",
+   "type": "strap",
+   "also": [
+    "from Larian's BarbarianMagical B Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_B_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1468 triangles, 25.8 x 22.7 x 13.7 cm, off skin median 4.52 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02, Shoulder_L; max 4 influences",
+    "thickness share 0.548, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Body_Mesh",
+    "triangles": 1458,
+    "centroid_cm": [
+     29,
+     140,
+     5
+    ]
+   },
+   "name": "pitted chest plate with rings",
+   "type": "ring",
+   "also": [
+    "from Larian's BarbarianMagical A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1458 triangles, 7.9 x 10.6 x 10.5 cm, off skin median 10.57 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_R_Twist_01; max 3 influences",
+    "thickness share 0.939, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Bra_Mesh",
+    "triangles": 1782,
+    "centroid_cm": [
+     0,
+     137,
+     -5
+    ]
+   },
+   "name": "bandeau top",
+   "type": "top",
+   "also": [
+    "from Larian's BarbarianMagical A Bra"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_BarbarianMagical_A_Bra_Mesh; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "1782 triangles, 29.0 x 12.2 x 26.7 cm, off skin median 3.46 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.548, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Gloves_Mesh",
+    "triangles": 1460,
+    "centroid_cm": [
+     46,
+     127,
+     2
+    ]
+   },
+   "name": "chain links with a toggle bar",
+   "type": "fitting",
+   "also": [
+    "from Larian's Barbarian A Gloves",
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1460 triangles, 7.9 x 8.4 x 10.0 cm, off skin median 5.34 mm",
+    "bones Elbow_R; max 2 influences",
+    "thickness share 0.546, closed, 3 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Gloves_Mesh",
+    "triangles": 3606,
+    "centroid_cm": [
+     8,
+     122,
+     -1
+    ]
+   },
+   "name": "fingerless glove cuff with chain bracelet",
+   "type": "bracelet",
+   "also": [
+    "from Larian's Barbarian A Gloves"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Gloves_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "3606 triangles, 122.6 x 12.6 x 12.1 cm, off skin median 5.7 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Wrist_R; max 4 influences",
+    "thickness share 0.657, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Gloves_Fur_Mesh",
+    "triangles": 1460,
+    "centroid_cm": [
+     57,
+     121,
+     -1
+    ]
+   },
+   "name": "fur card cluster on the forearm",
+   "type": "fur",
+   "also": [
+    "from Larian's Barbarian A Gloves Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Gloves_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1460 triangles, 9.8 x 9.2 x 11.7 cm, off skin median 9.73 mm",
+    "bones Elbow_Twist_R, Wrist_R; max 3 influences",
+    "thickness share 0.885, open sheet, 9 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Gloves_Fur_Mesh",
+    "triangles": 1616,
+    "centroid_cm": [
+     57,
+     120,
+     -1
+    ]
+   },
+   "name": "fur card cuff with chain",
+   "type": "chain",
+   "also": [
+    "from Larian's Barbarian A Gloves Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Gloves_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1616 triangles, 10.9 x 9.9 x 12.1 cm, off skin median 10.84 mm",
+    "bones Elbow_Twist_R, Wrist_R; max 3 influences",
+    "thickness share 0.867, open sheet, 5 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 2016,
+    "centroid_cm": [
+     3,
+     118,
+     -1
+    ]
+   },
+   "name": "double rope belt with lashed ends",
+   "type": "belt",
+   "also": [
+    "from Larian's Barbarian A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2016 triangles, 35.7 x 16.0 x 27.8 cm, off skin median 18.05 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.229, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Mesh",
+    "triangles": 1410,
+    "centroid_cm": [
+     4,
+     110,
+     -6
+    ]
+   },
+   "name": "hip wrap with knotted rope and hanging ends",
+   "type": "wrap",
+   "also": [
+    "from Larian's Barbarian A Body"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Body_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1410 triangles, 35.5 x 33.4 x 32.7 cm, off skin median 30.74 mm",
+    "bones Root_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.293, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Panties",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     105,
+     1
+    ]
+   },
+   "name": "briefs",
+   "type": "briefs",
+   "also": [
+    "from Larian's Robe Shar Panties"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Robe_Shar_Panties; named from matched to the vanilla part.",
+   "reference_value": 1,
+   "technique": [
+    "674 triangles, 33.5 x 19.2 x 24.4 cm, off skin median 3.26 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.151, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Body_Fur_Mesh",
+    "triangles": 1088,
+    "centroid_cm": [
+     12,
+     103,
+     -9
+    ]
+   },
+   "name": "fur card cluster on the hip",
+   "type": "fur",
+   "also": [
+    "from Larian's Barbarian A Body Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Body_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1088 triangles, 28.2 x 30.6 x 18.3 cm, off skin median 16.62 mm",
+    "bones Root_M, Hip_R_Twist_01, Spine1_M; max 4 influences",
+    "thickness share 0.768, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Skirt_Mesh",
+    "triangles": 1002,
+    "centroid_cm": [
+     -2,
+     80,
+     3
+    ]
+   },
+   "name": "long side panel skirt",
+   "type": "skirt",
+   "also": [
+    "from Larian's Barbarian A Skirt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Skirt_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1002 triangles, 48.8 x 105.6 x 44.2 cm, off skin median 51.47 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.096, open sheet"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Footwear_Fur_Mesh",
+    "triangles": 2028,
+    "centroid_cm": [
+     -10,
+     67,
+     0
+    ]
+   },
+   "name": "fur card cluster on the thigh",
+   "type": "fur",
+   "also": [
+    "from Larian's Barbarian A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "2028 triangles, 19.6 x 25.2 x 25.6 cm, off skin median 21.23 mm",
+    "bones Hip_L_Twist_02, Hip_L, Knee_L; max 3 influences",
+    "thickness share 0.702, open sheet, 15 repeats"
+   ],
+   "named_from": "parts sheet"
+  },
+  {
+   "id": "TW_B_Barbarian#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Barbarian_A_Footwear_Fur_Mesh",
+    "triangles": 1204,
+    "centroid_cm": [
+     -10,
+     64,
+     0
+    ]
+   },
+   "name": "fur card cluster on the thigh, second",
+   "type": "fur",
+   "also": [
+    "from Larian's Barbarian A Footwear Fur"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian mesh HUM_F_ARM_Barbarian_A_Footwear_Fur_Mesh; named from source mesh and position.",
+   "reference_value": 1,
+   "technique": [
+    "1204 triangles, 20.1 x 26.6 x 22.8 cm, off skin median 24.82 mm",
+    "bones Hip_L_Twist_02, Hip_L, Knee_L; max 3 influences",
+    "thickness share 0.628, open sheet, 8 repeats"
+   ],
+   "named_from": "parts sheet"
+  }
+ ]
+}

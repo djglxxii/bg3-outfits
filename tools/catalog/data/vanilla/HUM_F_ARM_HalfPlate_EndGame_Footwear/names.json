@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_HalfPlate_EndGame_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_HalfPlate_EndGame_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_EndGame_Footwear_Mesh",
+    "triangles": 3240,
+    "centroid_cm": [
+     0,
+     22,
+     2
+    ]
+   },
+   "name": "boot, pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3240 triangles, 33.9 x 49.8 x 31.4 cm, off skin median 16.73 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.002, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

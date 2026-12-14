@@ -1,0 +1,385 @@
+{
+ "visual": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 551,
+    "centroid_cm": [
+     0,
+     151,
+     9
+    ]
+   },
+   "name": "neckline frill, back and shoulders",
+   "type": "ruffle",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "wavy frill standing up round the wide neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "on the neckline edge of the body panels, Chest_M/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.661 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill waves modelled",
+    "in_normal_map": "frill gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#01.",
+   "reference_value": 2,
+   "technique": [
+    "551 triangles, 25.0 x 5.4 x 7.7 cm, z 1.487-1.541 m",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 654,
+    "centroid_cm": [
+     0,
+     147,
+     -6
+    ]
+   },
+   "name": "neckline frill, front, round the scoop",
+   "type": "ruffle",
+   "also": [
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "wavy frill standing up round the wide neckline"
+    }
+   ],
+   "construction": {
+    "held_by": "on the neckline edge of the body panels, Chest_M/Scapula (measured)",
+    "edges": "open sheet, thickness share 0.646 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "frill waves modelled",
+    "in_normal_map": "frill gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#02.",
+   "reference_value": 2,
+   "technique": [
+    "654 triangles, 25.3 x 12.7 x 17.3 cm, z 1.415-1.542 m",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 285,
+    "centroid_cm": [
+     22,
+     141,
+     3
+    ]
+   },
+   "name": "puffed short sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "puff sleeve"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "balloon puff gathered at both ends"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole, Shoulder_R_Twist_01/02 (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "puff volume",
+    "in_normal_map": "gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#03.",
+   "reference_value": 2,
+   "technique": [
+    "285 triangles, 15.8 x 18.7 x 15.0 cm, z 1.337-1.524 m",
+    "bones Shoulder_R_Twist_01, Shoulder_R_Twist_02, Scapula_R; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 285,
+    "centroid_cm": [
+     -23,
+     141,
+     4
+    ]
+   },
+   "name": "puffed short sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "sleeve",
+    "puff sleeve"
+   ],
+   "features": [
+    {
+     "type": "puff sleeve",
+     "note": "balloon puff"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_L_Twist bones",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#04.",
+   "reference_value": 1,
+   "technique": [
+    "285 triangles, 18.3 x 19.7 x 16.3 cm, z 1.33-1.527 m",
+    "bones Shoulder_L_Twist_02, Shoulder_L_Twist_01, Scapula_L, Shoulder_L; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 286,
+    "centroid_cm": [
+     30,
+     136,
+     4
+    ]
+   },
+   "name": "sleeve frill below the gathered band, her right",
+   "type": "ruffle",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "flared frill hanging from the puff's band"
+    }
+   ],
+   "construction": {
+    "held_by": "hem of puff #03, Shoulder_R_Twist_02 (measured)",
+    "edges": "open sheet, thickness share 0.394 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flare and elastic band",
+    "in_normal_map": "gathers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#05.",
+   "reference_value": 2,
+   "technique": [
+    "286 triangles, 9.8 x 11.6 x 11.8 cm, z 1.295-1.412 m",
+    "bones Shoulder_R_Twist_02, Shoulder_R; max 3 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 286,
+    "centroid_cm": [
+     -32,
+     135,
+     5
+    ]
+   },
+   "name": "sleeve frill, her left",
+   "type": "ruffle",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "ruffle",
+     "note": "flared frill"
+    }
+   ],
+   "construction": {
+    "held_by": "hem of puff #04",
+    "edges": "open sheet, thickness share 0.36 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#06.",
+   "reference_value": 1,
+   "technique": [
+    "286 triangles, 10.1 x 11.0 x 11.7 cm, z 1.29-1.401 m",
+    "bones Shoulder_L, Shoulder_L_Twist_02; max 3 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 574,
+    "centroid_cm": [
+     0,
+     132,
+     6
+    ]
+   },
+   "name": "back body of the puffy shirt, ruched in tiers, frilled hem",
+   "type": "panel",
+   "also": [
+    "ruching",
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "tiered shirring bands, normal map"
+    },
+    {
+     "type": "ruffle",
+     "note": "short peplum frill at the hem"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders",
+    "edges": "open sheet, thickness share 0.195 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "body and hem frill",
+    "in_normal_map": "shirring tiers",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#07. Here kept whole under the corset, median 3 mm off the skin (pulled in).",
+   "reference_value": 2,
+   "technique": [
+    "574 triangles, 32.4 x 41.0 x 13.3 cm, z 1.123-1.533 m",
+    "bones Chest_M, Spine1_M, Spine2_M, Scapula_R; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B_Mesh",
+    "triangles": 715,
+    "centroid_cm": [
+     0,
+     129,
+     -8
+    ]
+   },
+   "name": "front body of the puffy shirt, gathered under the bust, shirred midriff, frilled hem",
+   "type": "panel",
+   "also": [
+    "ruching",
+    "ruffle"
+   ],
+   "features": [
+    {
+     "type": "ruching",
+     "note": "shirred midriff tiers, normal map"
+    },
+    {
+     "type": "ruffle",
+     "note": "peplum frill at the hem"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders",
+    "edges": "open sheet, thickness share 0.225 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "bust shape, hem frill",
+    "in_normal_map": "shirring",
+    "in_colour_only": null
+   },
+   "notes": "same construction as HUM_F_CLT_Shirt_Courtesan_A#08. Kept whole under the corset, median 3 mm off the skin.",
+   "reference_value": 2,
+   "technique": [
+    "715 triangles, 32.4 x 44.4 x 17.8 cm, z 1.089-1.533 m",
+    "bones Chest_M, Spine1_M, Spine2_M, Scapula_R; max 4 influences"
+   ],
+   "named_from": "copied entry"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_Courtesan_A_Corset_B#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Corset_B_Mesh",
+    "triangles": 1576,
+    "centroid_cm": [
+     0,
+     124,
+     -4
+    ]
+   },
+   "name": "rigid underbust waist corset, front-laced with an underlay, pointed top and bottom, flourish embossing",
+   "type": "corset",
+   "also": [
+    "lacing",
+    "eyelet",
+    "embossing",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "lacing",
+     "note": "X lacing modelled in low relief over a modesty panel"
+    },
+    {
+     "type": "eyelet",
+     "note": "metal eyelets in relief"
+    },
+    {
+     "type": "embossing",
+     "note": "flourish pattern in the normal map"
+    },
+    {
+     "type": "piping",
+     "note": "rolled top and bottom edges"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Chest/Spine2 (measured); mesh flagged Rigid",
+    "edges": "closed rolled edges, thickness share 0.29",
+    "ends": null,
+    "closure": "front lacing over an underlay",
+    "modelled": "corset shell, rolled edges, lacing relief",
+    "in_normal_map": "boning seams, embossing",
+    "in_colour_only": "lacing and underlay by dye"
+   },
+   "notes": "The shirt under it is not cut away; the corset is a 1,576-triangle separate mesh over the full puffy shirt.",
+   "reference_value": 3,
+   "technique": [
+    "1,576 triangles, 28.8 x 25.4 x 23.7 cm, z 1.11-1.364 m",
+    "bones Spine1_M, Chest_M, Spine2_M; max 4 influences"
+   ],
+   "named_from": "part picture"
+  }
+ ],
+ "retired": []
+}

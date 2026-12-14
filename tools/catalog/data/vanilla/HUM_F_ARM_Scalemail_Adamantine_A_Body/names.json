@@ -1,0 +1,854 @@
+{
+ "visual": "HUM_F_ARM_Scalemail_Adamantine_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 832,
+    "centroid_cm": [
+     0,
+     152,
+     0
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [
+    "stand collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "832 triangles, 24.4 x 16.2 x 23.3 cm, off skin median 19.12 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.321, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 1328,
+    "centroid_cm": [
+     0,
+     151,
+     4
+    ]
+   },
+   "name": "shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1328 triangles, 47.0 x 12.4 x 25.3 cm, off skin median 39.93 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.437, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 1296,
+    "centroid_cm": [
+     0,
+     149,
+     3
+    ]
+   },
+   "name": "shoulder plate, lower, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1296 triangles, 45.3 x 23.1 x 26.2 cm, off skin median 30.94 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.554, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 110,
+    "centroid_cm": [
+     0,
+     148,
+     -10
+    ]
+   },
+   "name": "clasp at the chest",
+   "type": "clasp",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "110 triangles, 10.5 x 4.6 x 6.3 cm, off skin median 25.39 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.544, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 1142,
+    "centroid_cm": [
+     0,
+     143,
+     0
+    ]
+   },
+   "name": "cuirass",
+   "type": "breastplate",
+   "also": [
+    "breastplate",
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1142 triangles, 33.8 x 37.5 x 26.1 cm, off skin median 13.41 mm",
+    "bones Chest_M, Neck_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.099, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     141,
+     10
+    ]
+   },
+   "name": "back plate",
+   "type": "plate",
+   "also": [
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 10.1 x 28.5 x 8.7 cm, off skin median 9.59 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.105, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     136,
+     -14
+    ]
+   },
+   "name": "front plate",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "500 triangles, 11.3 x 23.4 x 6.1 cm, off skin median 20.09 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.428, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     134,
+     -16
+    ]
+   },
+   "name": "rivet at the chest",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 1.4 x 2.1 x 0.5 cm, off skin median 33.24 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.905, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     128,
+     -15
+    ]
+   },
+   "name": "rivet at the chest, second",
+   "type": "rivet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 1.4 x 2.2 x 0.5 cm, off skin median 26.49 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.762, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     1,
+     121,
+     5
+    ]
+   },
+   "name": "strap round the waist, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 20.5 x 3.9 x 3.1 cm, off skin median 22.31 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.821, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     4,
+     121,
+     7
+    ]
+   },
+   "name": "small fitting at the back",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 2.4 x 3.6 x 1.5 cm, off skin median 30.66 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.619, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     121,
+     0
+    ]
+   },
+   "name": "strap round the waist, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 26.3 x 3.7 x 3.6 cm, off skin median 19.85 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.798, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     121,
+     -2
+    ]
+   },
+   "name": "plate at the chest",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 26.7 x 10.7 x 23.6 cm, off skin median 19.16 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.335, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     121,
+     -5
+    ]
+   },
+   "name": "strap round the waist, third, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 25.9 x 3.7 x 3.1 cm, off skin median 16.2 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.786, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 214,
+    "centroid_cm": [
+     0,
+     120,
+     -14
+    ]
+   },
+   "name": "small plate at the chest",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "214 triangles, 12.6 x 7.3 x 2.2 cm, off skin median 27.66 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.839, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     120,
+     -10
+    ]
+   },
+   "name": "strap round the waist, fourth, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 21.9 x 3.6 x 2.5 cm, off skin median 19.99 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.881, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     120,
+     -12
+    ]
+   },
+   "name": "thin strap at the waist, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 18.0 x 1.0 x 2.5 cm, off skin median 24.54 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.226, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 504,
+    "centroid_cm": [
+     0,
+     109,
+     3
+    ]
+   },
+   "name": "hip plate",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "504 triangles, 39.5 x 27.7 x 29.7 cm, off skin median 24.72 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.796, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 784,
+    "centroid_cm": [
+     0,
+     100,
+     1
+    ]
+   },
+   "name": "thigh plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "784 triangles, 44.7 x 36.2 x 29.9 cm, off skin median 22.74 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.677, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     97,
+     11
+    ]
+   },
+   "name": "front hip skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 31.0 x 43.9 x 13.0 cm, off skin median 19.28 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.167, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     0,
+     96,
+     -13
+    ]
+   },
+   "name": "front hanging strip",
+   "type": "strip",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 12.5 x 41.6 x 3.4 cm, off skin median 49.19 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.246, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     95,
+     -13
+    ]
+   },
+   "name": "hanging tassets, three, pair",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "768 triangles, 24.0 x 43.2 x 6.1 cm, off skin median 48.63 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.788, closed, mirrored pair, 3 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 372,
+    "centroid_cm": [
+     0,
+     94,
+     10
+    ]
+   },
+   "name": "thigh panel, pair",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "372 triangles, 34.8 x 47.1 x 6.2 cm, off skin median 14.63 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.763, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     93,
+     -12
+    ]
+   },
+   "name": "hanging strip, pair",
+   "type": "strip",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 27.2 x 53.3 x 4.0 cm, off skin median 33.19 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.776, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Scalemail_Adamantine_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Scalemail_Adamantine_A_Body_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     88,
+     11
+    ]
+   },
+   "name": "hanging strip, centre",
+   "type": "strip",
+   "also": [
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 14.2 x 53.0 x 6.5 cm, off skin median 36.17 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.829, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

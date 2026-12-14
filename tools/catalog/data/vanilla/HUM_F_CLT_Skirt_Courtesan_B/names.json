@@ -1,0 +1,55 @@
+{
+  "visual": "HUM_F_CLT_Skirt_Courtesan_B",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Skirt_Courtesan_B#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Skirt_Courtesan_B_Mesh",
+        "triangles": 1271,
+        "centroid_cm": [
+          3,
+          65,
+          -7
+        ]
+      },
+      "name": "bustled gathered skirt, ruched up at one side, ruffled hem",
+      "type": "skirt",
+      "also": [
+        "ruching",
+        "ruffle"
+      ],
+      "features": [
+        {
+          "type": "ruching",
+          "note": "gathered waist, folds modelled"
+        },
+        {
+          "type": "ruching",
+          "note": "drawn up along one side, so the hem rises on that side"
+        },
+        {
+          "type": "ruffle",
+          "note": "narrow modelled frill along the hem, contrast colour"
+        }
+      ],
+      "construction": {
+        "held_by": "waist on Spine1_M, legs on Hip twist bones; cloth flag on, driven by a ClothPhysics proxy",
+        "edges": "single sheet, back faces show black (thickness share ~0)",
+        "ends": "ruffled hem, the frill modelled as small crimped folds",
+        "closure": "none modelled; gathered waist",
+        "modelled": "waist gathers, deep draped folds, hem frill",
+        "in_normal_map": "fine creases, worn hem",
+        "in_colour_only": "frill in a contrast colour"
+      },
+      "notes": "Ha-Yoon Kim, Skulla. Ruching drawn up the side, modelled.",
+      "reference_value": 3,
+      "technique": [
+        "1,271 triangles drawn",
+        "proxy 782 triangles, not drawn",
+        "hangs 130 mm median, 249 mm p90 off the body"
+      ],
+      "named_from": "part picture"
+    }
+  ]
+}

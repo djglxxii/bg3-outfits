@@ -1,0 +1,149 @@
+{
+ "visual": "HUM_F_CLT_Headwear_J",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_J#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_J_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     -3,
+     187,
+     5
+    ]
+   },
+   "name": "ostrich feather card",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 13.9 x 10.1 x 17.4 cm, off skin median 307.4 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_J#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_J_Mesh",
+    "triangles": 262,
+    "centroid_cm": [
+     -13,
+     182,
+     3
+    ]
+   },
+   "name": "curled ostrich feather card",
+   "type": "feather",
+   "also": [
+    "plume",
+    "card"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "barbs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "262 triangles, 19.3 x 25.2 x 20.6 cm, off skin median 276.92 mm",
+    "bones ; max None influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_J#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_J_Mesh",
+    "triangles": 810,
+    "centroid_cm": [
+     -2,
+     181,
+     -8
+    ]
+   },
+   "name": "cameo brooch on a pleated ribbon rosette",
+   "type": "brooch",
+   "also": [
+    "rosette",
+    "cameo"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "810 triangles, 11.1 x 10.0 x 7.4 cm, off skin median 265.76 mm",
+    "bones ; max None influences",
+    "thickness share 0.542, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_J#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_J_Mesh",
+    "triangles": 1864,
+    "centroid_cm": [
+     0,
+     177,
+     1
+    ]
+   },
+   "name": "round brimmed hat",
+   "type": "hat",
+   "also": [
+    "brim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "felt",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1864 triangles, 27.2 x 18.6 x 30.1 cm, off skin median 219.01 mm",
+    "bones ; max None influences",
+    "thickness share 0.044, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

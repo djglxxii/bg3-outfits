@@ -1,0 +1,892 @@
+{
+ "visual": "HUM_F_ARM_Leather_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 765,
+    "centroid_cm": [
+     -2,
+     156,
+     0
+    ]
+   },
+   "name": "closed cylindrical cap inside the neck",
+   "type": "cap",
+   "also": [
+    "plug"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "purpose not determined; probably hidden",
+   "reference_value": 1,
+   "technique": [
+    "765 triangles, 12.5 x 7.9 x 11.5 cm, off skin median 17.9 mm",
+    "bones Neck_M, Chest_M; max 3 influences",
+    "thickness share 0.713, open sheet"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#01"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 94,
+    "centroid_cm": [
+     -5,
+     156,
+     -1
+    ]
+   },
+   "name": "small strap tab at the neck",
+   "type": "strap end",
+   "also": [
+    "tab"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "not opened",
+   "reference_value": 1,
+   "technique": [
+    "94 triangles, 1.2 x 2.1 x 3.4 cm, off skin median 14.33 mm",
+    "bones Neck_M; max 3 influences",
+    "thickness share 0.733, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 2682,
+    "centroid_cm": [
+     0,
+     145,
+     0
+    ]
+   },
+   "name": "sleeveless leather jerkin top with stitched V front",
+   "type": "vest",
+   "also": [
+    "jerkin",
+    "bodice"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2682 triangles, 35.8 x 33.6 x 26.3 cm, off skin median 10.5 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.227, open sheet"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#03"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 888,
+    "centroid_cm": [
+     -1,
+     143,
+     3
+    ]
+   },
+   "name": "quilted armhole sleeve cap, pair",
+   "type": "sleeve",
+   "also": [
+    "shoulder cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "888 triangles, 31.9 x 22.6 x 17.6 cm, off skin median 4.37 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.246, open sheet, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#04"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 232,
+    "centroid_cm": [
+     5,
+     135,
+     0
+    ]
+   },
+   "name": "rolled leather tube strap over the shoulder, three",
+   "type": "strap",
+   "also": [
+    "roll",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "232 triangles, 27.7 x 2.5 x 5.6 cm, off skin median 9.71 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.926, closed, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#05"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     134,
+     0
+    ]
+   },
+   "name": "rolled leather tube strap, back, pair",
+   "type": "strap",
+   "also": [
+    "roll",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 28.3 x 2.2 x 6.0 cm, off skin median 11.61 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.842, closed, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#06"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 182,
+    "centroid_cm": [
+     1,
+     133,
+     0
+    ]
+   },
+   "name": "rolled leather tube strap, back, second pair",
+   "type": "strap",
+   "also": [
+    "roll",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "182 triangles, 27.2 x 3.7 x 5.3 cm, off skin median 10.53 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.947, closed, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#07"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 178,
+    "centroid_cm": [
+     -2,
+     133,
+     0
+    ]
+   },
+   "name": "rolled leather tube strap, back, third pair",
+   "type": "strap",
+   "also": [
+    "roll",
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "178 triangles, 26.7 x 2.7 x 5.3 cm, off skin median 8.6 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.957, closed, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#08"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 212,
+    "centroid_cm": [
+     14,
+     130,
+     -2
+    ]
+   },
+   "name": "plain rectangular roller buckle frame, her right",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "212 triangles, 1.2 x 2.3 x 2.0 cm, off skin median 18.69 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#09"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     -14,
+     130,
+     -2
+    ]
+   },
+   "name": "plain rectangular roller buckle frame, her left",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 1.1 x 2.1 x 2.0 cm, off skin median 18.9 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#10"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 502,
+    "centroid_cm": [
+     -1,
+     130,
+     -1
+    ]
+   },
+   "name": "buckled leather strap with punched holes and snaps across the chest, group",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "502 triangles, 28.2 x 2.0 x 14.5 cm, off skin median 16.62 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.935, closed, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#11"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 730,
+    "centroid_cm": [
+     0,
+     128,
+     5
+    ]
+   },
+   "name": "leather corset, back and sides",
+   "type": "corset",
+   "also": [
+    "waist cincher"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "730 triangles, 28.6 x 19.0 x 12.6 cm, off skin median 16.44 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.635, open sheet"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#12"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 292,
+    "centroid_cm": [
+     0,
+     127,
+     -2
+    ]
+   },
+   "name": "corset side panel, pair",
+   "type": "corset",
+   "also": [
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "292 triangles, 28.5 x 12.8 x 9.9 cm, off skin median 12.92 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.495, open sheet, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#13"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 702,
+    "centroid_cm": [
+     0,
+     127,
+     -10
+    ]
+   },
+   "name": "leather corset front with flame badge",
+   "type": "corset",
+   "also": [
+    "waist cincher",
+    "badge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "badge relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "702 triangles, 26.4 x 16.7 x 10.0 cm, off skin median 7.84 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.623, open sheet"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#14"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     12,
+     123,
+     0
+    ]
+   },
+   "name": "strap with two snaps",
+   "type": "strap",
+   "also": [
+    "snap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 3.1 x 1.9 x 5.7 cm, off skin median 19.99 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.973, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#15"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     13,
+     123,
+     -3
+    ]
+   },
+   "name": "plain rectangular roller buckle frame, second, her right",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 0.9 x 2.1 x 2.0 cm, off skin median 21.33 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#16"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     123,
+     -2
+    ]
+   },
+   "name": "buckled leather strap with punched holes and snaps with pointed tongue, pair",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 26.0 x 2.4 x 13.7 cm, off skin median 20.68 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.905, closed, mirrored pair"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#17"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Body_Mesh",
+    "triangles": 306,
+    "centroid_cm": [
+     -12,
+     123,
+     -1
+    ]
+   },
+   "name": "buckled leather strap with punched holes and snaps at the waist, her left",
+   "type": "strap",
+   "also": [
+    "buckle",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "306 triangles, 3.5 x 2.1 x 7.7 cm, off skin median 21.02 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.957, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#18"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     -11,
+     119,
+     -8
+    ]
+   },
+   "name": "plain rectangular roller buckle frame on the belt",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 4.2 x 3.6 x 2.2 cm, off skin median 14.15 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.932, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#19"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     -9,
+     118,
+     -10
+    ]
+   },
+   "name": "leather strap keeper",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 3.4 x 3.0 x 1.8 cm, off skin median 12.68 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.844, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#20"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 1130,
+    "centroid_cm": [
+     -4,
+     118,
+     -7
+    ]
+   },
+   "name": "narrow belt with buckle and hanging tongue",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1130 triangles, 27.0 x 10.1 x 20.5 cm, off skin median 11.82 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences",
+    "thickness share 0.714, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#21"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     -13,
+     116,
+     -8
+    ]
+   },
+   "name": "plain rectangular roller buckle frame on the belt, second",
+   "type": "buckle",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 4.4 x 3.7 x 1.8 cm, off skin median 14.23 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.898, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#22"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     -11,
+     116,
+     -9
+    ]
+   },
+   "name": "leather strap keeper, second",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 3.5 x 3.3 x 2.2 cm, off skin median 12.3 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.938, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#23"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 1582,
+    "centroid_cm": [
+     -1,
+     115,
+     -8
+    ]
+   },
+   "name": "wide belt with a ring and hanging tongue",
+   "type": "belt",
+   "also": [
+    "ring",
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the waist",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1582 triangles, 29.6 x 11.6 x 22.0 cm, off skin median 16.73 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.649, closed"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#24"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_Body#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_Skirt_Mesh",
+    "triangles": 1057,
+    "centroid_cm": [
+     0,
+     111,
+     -1
+    ]
+   },
+   "name": "split leather hip skirt over shorts",
+   "type": "skirt",
+   "also": [
+    "peplum",
+    "tasset"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1057 triangles, 35.0 x 23.0 x 25.2 cm, off skin median 9.82 mm",
+    "bones Root_M, Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.093, open sheet"
+   ],
+   "named_from": "part counts, matched to HUM_F_ARM_FlamingFist_Leather_Body#25"
+  }
+ ]
+}

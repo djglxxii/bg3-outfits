@@ -1,0 +1,402 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Cloth_Magic_B",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 1078,
+    "centroid_cm": [
+     0,
+     179,
+     0
+    ]
+   },
+   "name": "helm piece or horn, 1",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1078 triangles, 16.5 x 9.7 x 20.7 cm, off skin median 233.04 mm",
+    "bones ; max None influences",
+    "thickness share 0.312, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 974,
+    "centroid_cm": [
+     0,
+     177,
+     4
+    ]
+   },
+   "name": "helm piece or horn, 2",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "974 triangles, 18.7 x 15.0 x 18.9 cm, off skin median 200.47 mm",
+    "bones ; max None influences",
+    "thickness share 0.098, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 904,
+    "centroid_cm": [
+     0,
+     177,
+     7
+    ]
+   },
+   "name": "helm piece or horn, 3",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "904 triangles, 17.9 x 22.7 x 6.7 cm, off skin median 214.54 mm",
+    "bones ; max None influences",
+    "thickness share 0.224, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 222,
+    "centroid_cm": [
+     0,
+     176,
+     -10
+    ]
+   },
+   "name": "helm piece or horn, 4",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "222 triangles, 7.4 x 4.8 x 1.8 cm, off skin median 234.54 mm",
+    "bones ; max None influences",
+    "thickness share 0.77, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 900,
+    "centroid_cm": [
+     0,
+     175,
+     9
+    ]
+   },
+   "name": "helm piece or horn, 5",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "900 triangles, 14.6 x 17.3 x 5.8 cm, off skin median 188.55 mm",
+    "bones ; max None influences",
+    "thickness share 0.282, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 1154,
+    "centroid_cm": [
+     0,
+     175,
+     -8
+    ]
+   },
+   "name": "helm piece or horn, 6",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1154 triangles, 23.4 x 5.4 x 13.0 cm, off skin median 220.73 mm",
+    "bones ; max None influences",
+    "thickness share 0.249, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 820,
+    "centroid_cm": [
+     0,
+     175,
+     -11
+    ]
+   },
+   "name": "helm piece or horn, 7",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "820 triangles, 18.7 x 13.7 x 6.3 cm, off skin median 212.13 mm",
+    "bones ; max None influences",
+    "thickness share 0.237, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 1260,
+    "centroid_cm": [
+     0,
+     173,
+     -4
+    ]
+   },
+   "name": "helm piece or horn, 8",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1260 triangles, 26.6 x 23.3 x 15.4 cm, off skin median 192.76 mm",
+    "bones ; max None influences",
+    "thickness share 0.202, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 988,
+    "centroid_cm": [
+     0,
+     173,
+     -10
+    ]
+   },
+   "name": "helm piece or horn, 9",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "988 triangles, 15.0 x 17.4 x 6.2 cm, off skin median 207.74 mm",
+    "bones ; max None influences",
+    "thickness share 0.414, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 1248,
+    "centroid_cm": [
+     0,
+     173,
+     -5
+    ]
+   },
+   "name": "helm piece or horn, 10",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1248 triangles, 18.4 x 17.8 x 11.0 cm, off skin median 183.25 mm",
+    "bones ; max None influences",
+    "thickness share 0.36, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 3188,
+    "centroid_cm": [
+     0,
+     171,
+     -2
+    ]
+   },
+   "name": "helm piece or horn, 11",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3188 triangles, 18.6 x 26.7 x 20.9 cm, off skin median 166.06 mm",
+    "bones ; max None influences",
+    "thickness share 0.93, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_B#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Cloth_Magic_B_Mesh",
+    "triangles": 640,
+    "centroid_cm": [
+     0,
+     168,
+     -9
+    ]
+   },
+   "name": "helm piece or horn, 12",
+   "type": "helmet",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "640 triangles, 13.8 x 10.0 x 5.6 cm, off skin median 162.77 mm",
+    "bones ; max None influences",
+    "thickness share 0.386, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

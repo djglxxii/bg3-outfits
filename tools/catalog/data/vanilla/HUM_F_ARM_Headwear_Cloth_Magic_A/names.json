@@ -1,0 +1,878 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Cloth_Magic_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 644,
+    "centroid_cm": [
+     2,
+     181,
+     7
+    ]
+   },
+   "name": "thin hoop with a petal drop",
+   "type": "ornament",
+   "also": [
+    "hoop",
+    "petal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "644 triangles, 11.7 x 10.7 x 4.3 cm, off skin median 236.24 mm",
+    "bones Headwear1_M, Head_M, Headwear2_M; max 3 influences",
+    "thickness share 0.44, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 728,
+    "centroid_cm": [
+     0,
+     180,
+     -10
+    ]
+   },
+   "name": "crescent horn",
+   "type": "horn",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "728 triangles, 13.6 x 7.4 x 2.8 cm, off skin median 263.84 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.793, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 878,
+    "centroid_cm": [
+     0,
+     179,
+     13
+    ]
+   },
+   "name": "small round disc, cone and disc cluster",
+   "type": "disc",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "878 triangles, 4.2 x 5.0 x 7.5 cm, off skin median 229.82 mm",
+    "bones Headwear1_M, Headwear2_M; max 3 influences",
+    "thickness share 0.836, closed, 5 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 692,
+    "centroid_cm": [
+     0,
+     179,
+     5
+    ]
+   },
+   "name": "lobed petal plate",
+   "type": "panel",
+   "also": [
+    "petal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "692 triangles, 16.2 x 4.5 x 2.9 cm, off skin median 220.32 mm",
+    "bones Head_M, Headwear1_M; max 3 influences",
+    "thickness share 0.869, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     1,
+     179,
+     12
+    ]
+   },
+   "name": "pitted rough block at the crown",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pits",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "428 triangles, 6.1 x 4.9 x 4.9 cm, off skin median 223.06 mm",
+    "bones Headwear1_M, Headwear2_M; max 3 influences",
+    "thickness share 0.55, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 748,
+    "centroid_cm": [
+     0,
+     178,
+     -11
+    ]
+   },
+   "name": "T-shaped ornament with a long point",
+   "type": "ornament",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "748 triangles, 7.3 x 6.6 x 2.0 cm, off skin median 261.94 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.817, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 2034,
+    "centroid_cm": [
+     -1,
+     177,
+     4
+    ]
+   },
+   "name": "rough domed skull cap with leaf sprigs",
+   "type": "cap",
+   "also": [
+    "hat",
+    "crown"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2034 triangles, 16.0 x 20.3 x 21.4 cm, off skin median 221.01 mm",
+    "bones Head_M, Headwear1_M, Neck_M; max 3 influences",
+    "thickness share 0.343, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     177,
+     15
+    ]
+   },
+   "name": "long lobed petal plate",
+   "type": "panel",
+   "also": [
+    "petal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 7.6 x 5.5 x 3.8 cm, off skin median 218.01 mm",
+    "bones Headwear2_M, Headwear1_M; max 3 influences",
+    "thickness share 0.578, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 844,
+    "centroid_cm": [
+     0,
+     176,
+     -4
+    ]
+   },
+   "name": "round dished plate",
+   "type": "plate",
+   "also": [
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lumps",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "844 triangles, 25.0 x 10.8 x 6.7 cm, off skin median 213.13 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.634, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 1544,
+    "centroid_cm": [
+     0,
+     176,
+     -11
+    ]
+   },
+   "name": "curved crest with spiky points",
+   "type": "crest",
+   "also": [
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1544 triangles, 18.3 x 9.9 x 3.3 cm, off skin median 242.42 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.899, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 738,
+    "centroid_cm": [
+     0,
+     174,
+     16
+    ]
+   },
+   "name": "front shield block with a point",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "738 triangles, 6.9 x 11.7 x 9.2 cm, off skin median 192.17 mm",
+    "bones Headwear2_M, Headwear3_M, Headwear1_M; max 3 influences",
+    "thickness share 0.313, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 1532,
+    "centroid_cm": [
+     0,
+     173,
+     1
+    ]
+   },
+   "name": "curved brim band round the back",
+   "type": "band",
+   "also": [
+    "brim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1532 triangles, 33.0 x 25.8 x 16.1 cm, off skin median 180.9 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.031, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 3704,
+    "centroid_cm": [
+     0,
+     171,
+     -8
+    ]
+   },
+   "name": "sculpted face mask with eye holes and forehead hoop",
+   "type": "mask",
+   "also": [
+    "face"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "wrinkles",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3704 triangles, 21.3 x 31.1 x 12.3 cm, off skin median 182.72 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.836, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 424,
+    "centroid_cm": [
+     -1,
+     167,
+     -12
+    ]
+   },
+   "name": "narrow petal plate",
+   "type": "panel",
+   "also": [
+    "petal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "424 triangles, 2.6 x 8.4 x 1.8 cm, off skin median 186.01 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.953, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 424,
+    "centroid_cm": [
+     1,
+     167,
+     -12
+    ]
+   },
+   "name": "narrow petal plate, second",
+   "type": "panel",
+   "also": [
+    "petal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "424 triangles, 2.6 x 8.4 x 1.8 cm, off skin median 186.01 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.953, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 1424,
+    "centroid_cm": [
+     0,
+     167,
+     5
+    ]
+   },
+   "name": "cowl over the nape",
+   "type": "cowl",
+   "also": [
+    "hood"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1424 triangles, 16.8 x 18.1 x 12.0 cm, off skin median 91.19 mm",
+    "bones Head_M, Neck_M; max 2 influences",
+    "thickness share 0.892, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 520,
+    "centroid_cm": [
+     0,
+     162,
+     -5
+    ]
+   },
+   "name": "pointed petal plate",
+   "type": "panel",
+   "also": [
+    "petal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "520 triangles, 13.4 x 4.3 x 3.0 cm, off skin median 91.67 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.955, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 2128,
+    "centroid_cm": [
+     0,
+     162,
+     18
+    ]
+   },
+   "name": "stacked chevron scale tail with a ring of discs",
+   "type": "tail",
+   "also": [
+    "scale",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2128 triangles, 7.2 x 14.9 x 6.5 cm, off skin median 130.25 mm",
+    "bones Headwear3_M, Headwear4_M, Headwear2_M; max 3 influences",
+    "thickness share 0.616, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 1708,
+    "centroid_cm": [
+     0,
+     160,
+     -2
+    ]
+   },
+   "name": "pitted pointed flap",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pits",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1708 triangles, 14.9 x 13.6 x 10.8 cm, off skin median 60.14 mm",
+    "bones Neck_M, Head_M; max 2 influences",
+    "thickness share 0.921, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 516,
+    "centroid_cm": [
+     0,
+     160,
+     -7
+    ]
+   },
+   "name": "pointed petal plate, second",
+   "type": "panel",
+   "also": [
+    "petal"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "516 triangles, 9.7 x 3.9 x 3.2 cm, off skin median 85.31 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.908, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 372,
+    "centroid_cm": [
+     0,
+     152,
+     19
+    ]
+   },
+   "name": "stacked chevron scale segment",
+   "type": "tail",
+   "also": [
+    "scale"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "372 triangles, 5.9 x 13.8 x 5.1 cm, off skin median 95.7 mm",
+    "bones Headwear4_M, Headwear5_M, Headwear3_M; max 3 influences",
+    "thickness share 0.109, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 726,
+    "centroid_cm": [
+     0,
+     143,
+     19
+    ]
+   },
+   "name": "chevron scale segment with a disc ring",
+   "type": "tail",
+   "also": [
+    "scale",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "726 triangles, 5.3 x 9.1 x 4.3 cm, off skin median 91.77 mm",
+    "bones Headwear5_M, Headwear4_M; max 3 influences",
+    "thickness share 0.538, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 750,
+    "centroid_cm": [
+     1,
+     141,
+     20
+    ]
+   },
+   "name": "chevron plate with a round disc",
+   "type": "plate",
+   "also": [
+    "scale",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "750 triangles, 5.3 x 7.0 x 4.0 cm, off skin median 99.11 mm",
+    "bones Headwear5_M, Headwear6_M; max 3 influences",
+    "thickness share 0.439, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     135,
+     19
+    ]
+   },
+   "name": "pointed shield end of the tail",
+   "type": "tail",
+   "also": [
+    "scale"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 4.4 x 8.4 x 3.4 cm, off skin median 118.34 mm",
+    "bones Headwear6_M, Headwear5_M; max 3 influences",
+    "thickness share 0.371, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Cloth_Magic_A#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Cloth_Magic_A_Headwear_Mesh",
+    "triangles": 556,
+    "centroid_cm": [
+     0,
+     131,
+     20
+    ]
+   },
+   "name": "pointed shield plate with a ring stud",
+   "type": "plate",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "556 triangles, 5.6 x 7.4 x 2.2 cm, off skin median 130.63 mm",
+    "bones Headwear6_M; max 3 influences",
+    "thickness share 0.716, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

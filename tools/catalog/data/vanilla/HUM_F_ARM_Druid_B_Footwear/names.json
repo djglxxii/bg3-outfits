@@ -1,0 +1,338 @@
+{
+ "visual": "HUM_F_ARM_Druid_B_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Mesh",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     20,
+     8
+    ]
+   },
+   "name": "shin wrap",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "160 triangles, 32.0 x 17.3 x 2.6 cm, off skin median 16.33 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.833, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Leaves_Mesh",
+    "triangles": 12,
+    "centroid_cm": [
+     -11,
+     20,
+     0
+    ]
+   },
+   "name": "flat leaf card, 2",
+   "type": "leaf",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12 triangles, 3.0 x 5.1 x 1.0 cm, off skin median 21.25 mm",
+    "bones Knee_L; max 2 influences",
+    "thickness share 0.583, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Leaves_Mesh",
+    "triangles": 12,
+    "centroid_cm": [
+     10,
+     20,
+     12
+    ]
+   },
+   "name": "flat leaf card, 3",
+   "type": "leaf",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12 triangles, 3.9 x 8.0 x 2.1 cm, off skin median 18.39 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.5, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Leaves_Mesh",
+    "triangles": 12,
+    "centroid_cm": [
+     -9,
+     20,
+     1
+    ]
+   },
+   "name": "flat leaf card, 4",
+   "type": "leaf",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12 triangles, 4.7 x 7.7 x 1.6 cm, off skin median 16.52 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.417, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Leaves_Mesh",
+    "triangles": 12,
+    "centroid_cm": [
+     -9,
+     19,
+     11
+    ]
+   },
+   "name": "flat leaf card, 5",
+   "type": "leaf",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12 triangles, 5.2 x 10.1 x 3.3 cm, off skin median 16.4 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.083, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     19,
+     5
+    ]
+   },
+   "name": "shin wrap, second",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 32.2 x 20.0 x 2.9 cm, off skin median 19.3 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.854, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Leaves_Mesh",
+    "triangles": 12,
+    "centroid_cm": [
+     -11,
+     19,
+     0
+    ]
+   },
+   "name": "flat leaf card, 7",
+   "type": "leaf",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12 triangles, 4.9 x 9.7 x 2.1 cm, off skin median 21.57 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.25, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Leaves_Mesh",
+    "triangles": 12,
+    "centroid_cm": [
+     9,
+     19,
+     10
+    ]
+   },
+   "name": "flat leaf card, 8",
+   "type": "leaf",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12 triangles, 4.8 x 11.5 x 3.7 cm, off skin median 10.2 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.333, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Mesh",
+    "triangles": 2358,
+    "centroid_cm": [
+     0,
+     17,
+     1
+    ]
+   },
+   "name": "shoe or foot and shin, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2358 triangles, 34.0 x 45.1 x 28.5 cm, off skin median 10.53 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.133, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Druid_B_Footwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Druid_B_Footwear_Leaves_Mesh",
+    "triangles": 12,
+    "centroid_cm": [
+     12,
+     17,
+     1
+    ]
+   },
+   "name": "flat leaf card, 10",
+   "type": "leaf",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "12 triangles, 4.9 x 13.8 x 3.8 cm, off skin median 21.69 mm",
+    "bones Knee_R, Ankle_R; max 2 influences",
+    "thickness share 0.083, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

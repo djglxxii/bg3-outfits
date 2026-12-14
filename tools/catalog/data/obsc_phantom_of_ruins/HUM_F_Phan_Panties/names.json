@@ -1,0 +1,48 @@
+{
+ "visual": "HUM_F_Phan_Panties",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Phan_Panties#01",
+   "match": {
+    "mesh": "HUM_F_Phan_Panties_Mesh_1",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     104,
+     -1
+    ]
+   },
+   "name": "thong with a leaf panel front",
+   "type": "briefs",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "seam",
+     "note": "leaf-shaped panel lines in the normal map"
+    },
+    {
+     "type": "piping",
+     "note": "edge binding in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M 208 (measured), skin tight, 1.9 mm off the skin",
+    "edges": "single sheet, thickness share 0.0 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "the shell",
+    "in_normal_map": "panel seams, edge binding",
+    "in_colour_only": "dark colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "288 triangles (measured): all detail in the normal map"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

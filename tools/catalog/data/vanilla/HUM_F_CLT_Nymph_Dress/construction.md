@@ -1,0 +1,3 @@
+# Nymph dress (HUM_F_CLT_Nymph_Dress)
+Camp item Nymph. A halter bodice with an embossed leaf pattern, petal-shaped overskirts and a floor-length column skirt. Total 37,889 triangles: 24,252 drawn, made up of the dress (9,030) and a full naked body mesh HUM_F_CLT_Nymph_Body_Skin_A_Mesh (15,222, CHAR_Skin_Body). The rest are LOD1 copies (12,629) and the 1,008-tri proxy (AnimDriveSpringForce 25, the softest in this batch). The skirts are doubled shells (thickness share 0.88-0.95). The bodice sits 4 mm off the skin.
+Lessons: most of the triangle count is the bundled body, not the cloth, so cut only the dress mesh. The bodice relief comes from the NM.

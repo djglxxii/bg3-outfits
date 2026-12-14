@@ -1,0 +1,268 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_Underwear_Human",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#01",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 942,
+    "centroid_cm": [
+     0,
+     133,
+     8
+    ]
+   },
+   "name": "human underwear back lacing, braided cord between eyelets",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "942 triangles, cloth-simulated, bones Chest_M, off skin median 15 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#02",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 10588,
+    "centroid_cm": [
+     0,
+     132,
+     -10
+    ]
+   },
+   "name": "human underwear balconette bra with front hook lacing and thin straps",
+   "type": "bra",
+   "also": [
+    "lacing"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "10,588 triangles, cloth-simulated, bones Chest_M, Spine2_M, Scapula_R, off skin median 27 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#03",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 686,
+    "centroid_cm": [
+     1,
+     131,
+     7
+    ]
+   },
+   "name": "human underwear back lacing segment",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "686 triangles, cloth-simulated, bones Chest_M, off skin median 13 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#04",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 686,
+    "centroid_cm": [
+     1,
+     129,
+     7
+    ]
+   },
+   "name": "human underwear back lacing segment",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "686 triangles, cloth-simulated, bones Chest_M, off skin median 11 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#05",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 930,
+    "centroid_cm": [
+     0,
+     128,
+     -15
+    ]
+   },
+   "name": "human underwear lacing segment with end rings",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "930 triangles, cloth-simulated, bones Spine2_M, off skin median 20 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#06",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 430,
+    "centroid_cm": [
+     0,
+     127,
+     6
+    ]
+   },
+   "name": "human underwear back lacing segment",
+   "type": "lacing",
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "430 triangles, cloth-simulated, bones Spine2_M, Chest_M, off skin median 17 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#07",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 6504,
+    "centroid_cm": [
+     0,
+     113,
+     -10
+    ]
+   },
+   "name": "human underwear high-waisted briefs with front lacing",
+   "type": "briefs",
+   "also": [
+    "lacing"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 2,
+   "named_from": "parts sheet",
+   "technique": [
+    "6,504 triangles, cloth-simulated, bones Spine1_M, Root_M, Spine2_M, off skin median 4 mm"
+   ]
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_Underwear_Human#08",
+   "match": {
+    "mesh": "Body.Underwear.Human",
+    "triangles": 674,
+    "centroid_cm": [
+     0,
+     113,
+     -12
+    ]
+   },
+   "name": "human underwear lacing end with ring",
+   "type": "lacing",
+   "also": [
+    "eyelet"
+   ],
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Larian's human underwear mesh refitted for the larger-bust body by Skirbie; see the vanilla original for construction.",
+   "reference_value": 1,
+   "named_from": "parts sheet",
+   "technique": [
+    "674 triangles, cloth-simulated, bones Spine1_M, off skin median 5 mm"
+   ]
+  }
+ ]
+}

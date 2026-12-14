@@ -1,0 +1,748 @@
+{
+ "visual": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 692,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "scroll-tooled pointed shoulder plate, pair",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "692 triangles, 53.7 x 11.4 x 18.7 cm, off skin median 29.72 mm",
+    "bones Scapula_R, Scapula_L, Shoulder_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.329, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 736,
+    "centroid_cm": [
+     0,
+     152,
+     4
+    ]
+   },
+   "name": "strap frame under the shoulder plate, pair",
+   "type": "strap",
+   "also": [
+    "frame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "736 triangles, 53.3 x 11.7 x 17.9 cm, off skin median 21.68 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.645, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 358,
+    "centroid_cm": [
+     0,
+     149,
+     3
+    ]
+   },
+   "name": "scroll-tooled upper arm plate, pair",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "358 triangles, 47.7 x 10.0 x 13.9 cm, off skin median 11.91 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.441, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 42,
+    "centroid_cm": [
+     0,
+     147,
+     -9
+    ]
+   },
+   "name": "faceted gem on the chest",
+   "type": "gem",
+   "also": [
+    "jewel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "42 triangles, 3.6 x 3.1 x 3.2 cm, off skin median 21.3 mm",
+    "bones Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.5, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     0,
+     145,
+     4
+    ]
+   },
+   "name": "scroll-tooled arm plate, second, pair",
+   "type": "rerebrace",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "402 triangles, 63.1 x 11.5 x 14.0 cm, off skin median 4.91 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.288, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     141,
+     -12
+    ]
+   },
+   "name": "scroll-tooled chest plate with gem setting",
+   "type": "breastplate",
+   "also": [
+    "plate",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "408 triangles, 27.1 x 19.5 x 11.1 cm, off skin median 16.32 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.284, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 1444,
+    "centroid_cm": [
+     0,
+     139,
+     1
+    ]
+   },
+   "name": "back pieces with curled ends",
+   "type": "plate",
+   "also": [
+    "backplate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1444 triangles, 28.5 x 30.2 x 27.8 cm, off skin median 9.28 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.289, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 3446,
+    "centroid_cm": [
+     0,
+     133,
+     -2
+    ]
+   },
+   "name": "short-sleeved scale bodysuit with high collar",
+   "type": "bodysuit",
+   "also": [
+    "scale",
+    "leotard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3446 triangles, 52.0 x 69.5 x 28.4 cm, off skin median 8.69 mm",
+    "bones Chest_M, Spine1_M, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.206, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 1194,
+    "centroid_cm": [
+     0,
+     133,
+     4
+    ]
+   },
+   "name": "long forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1194 triangles, 108.2 x 23.6 x 12.1 cm, off skin median 3.41 mm",
+    "bones Elbow_R, Elbow_L, Shoulder_R_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.084, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 164,
+    "centroid_cm": [
+     0,
+     132,
+     1
+    ]
+   },
+   "name": "square buckle with strap end, pair",
+   "type": "buckle",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "164 triangles, 93.2 x 1.7 x 2.6 cm, off skin median 7.42 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences; cloth-simulated",
+    "thickness share 0.78, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 304,
+    "centroid_cm": [
+     0,
+     131,
+     4
+    ]
+   },
+   "name": "strap on the upper arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "304 triangles, 73.7 x 7.6 x 2.1 cm, off skin median 3.32 mm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Elbow_R; max 4 influences; cloth-simulated",
+    "thickness share 0.625, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "band cuff on the forearm, pair",
+   "type": "cuff",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 114.0 x 4.6 x 6.0 cm, off skin median 2.56 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 3 influences; cloth-simulated",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 440,
+    "centroid_cm": [
+     0,
+     110,
+     -4
+    ]
+   },
+   "name": "curved scroll hip plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "440 triangles, 29.8 x 19.2 x 25.3 cm, off skin median 30.35 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.054, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     109,
+     -13
+    ]
+   },
+   "name": "V-shaped front band",
+   "type": "band",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 21.0 x 10.6 x 4.5 cm, off skin median 29.1 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.325, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 548,
+    "centroid_cm": [
+     0,
+     107,
+     2
+    ]
+   },
+   "name": "curved tooled hip plate, pair",
+   "type": "tasset",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "548 triangles, 42.2 x 19.8 x 26.3 cm, off skin median 19.8 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.194, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     0,
+     98,
+     -10
+    ]
+   },
+   "name": "riveted hanging strip, pair",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 28.3 x 31.2 x 3.1 cm, off skin median 14.76 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.825, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     0,
+     95,
+     10
+    ]
+   },
+   "name": "riveted hanging strip, second, pair",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 28.0 x 41.0 x 8.4 cm, off skin median 13.52 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.87, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 366,
+    "centroid_cm": [
+     0,
+     90,
+     -10
+    ]
+   },
+   "name": "riveted hanging strips, front group",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "366 triangles, 20.0 x 40.7 x 1.5 cm, off skin median 32.6 mm",
+    "bones Hip_L_Twist_01, Root_M, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.855, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 518,
+    "centroid_cm": [
+     0,
+     85,
+     12
+    ]
+   },
+   "name": "riveted hanging strips, centre group",
+   "type": "strip",
+   "also": [
+    "fringe",
+    "lappet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "518 triangles, 19.8 x 66.1 x 6.1 cm, off skin median 39.34 mm",
+    "bones Root_M, Hip_R_Twist_01, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.903, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 626,
+    "centroid_cm": [
+     0,
+     82,
+     1
+    ]
+   },
+   "name": "scroll-tooled thigh plate, pair",
+   "type": "cuisse",
+   "also": [
+    "plate",
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scrollwork",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "626 triangles, 38.9 x 41.8 x 21.6 cm, off skin median 9.78 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.079, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Laezel_Githyanki_HalfPlate_A_Body_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     77,
+     1
+    ]
+   },
+   "name": "Z-shaped strapping on the thigh, pair",
+   "type": "strap",
+   "also": [
+    "garter"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 27.1 x 20.9 x 18.8 cm, off skin median 4.5 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.007, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -1,0 +1,309 @@
+{
+ "visual": "HUM_F_ARM_Ketheric_Gloves_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 1032,
+    "centroid_cm": [
+     0,
+     127,
+     -1
+    ]
+   },
+   "name": "strap or plate, 1",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1032 triangles, 83.8 x 5.2 x 2.7 cm, off skin median 20.01 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.962, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     127,
+     -1
+    ]
+   },
+   "name": "strap or plate, 2",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 82.5 x 3.0 x 1.6 cm, off skin median 19.41 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.929, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 3840,
+    "centroid_cm": [
+     0,
+     126,
+     2
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [
+    "forearm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3840 triangles, 116.8 x 17.2 x 14.1 cm, off skin median 13.46 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences",
+    "thickness share 0.226, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     124,
+     -4
+    ]
+   },
+   "name": "strap or plate, 4",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 105.4 x 1.9 x 0.5 cm, off skin median 12.53 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.985, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     123,
+     -3
+    ]
+   },
+   "name": "strap or plate, 5",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 105.0 x 4.2 x 1.4 cm, off skin median 12.73 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.969, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 104,
+    "centroid_cm": [
+     0,
+     123,
+     -3
+    ]
+   },
+   "name": "strap or plate, 6",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "104 triangles, 103.9 x 3.1 x 1.6 cm, off skin median 10.53 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 564,
+    "centroid_cm": [
+     0,
+     118,
+     -7
+    ]
+   },
+   "name": "strap or plate, 7",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "564 triangles, 120.0 x 4.6 x 4.6 cm, off skin median 6.74 mm",
+    "bones ThumbFinger1_R, ThumbFinger1_L, Wrist_R; max 4 influences",
+    "thickness share 0.699, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 1064,
+    "centroid_cm": [
+     0,
+     116,
+     -4
+    ]
+   },
+   "name": "back-of-hand plate",
+   "type": "plate",
+   "also": [
+    "gauntlet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1064 triangles, 135.8 x 3.3 x 9.6 cm, off skin median 10.08 mm",
+    "bones Wrist_R, Wrist_L, MiddleFinger1_R; max 4 influences",
+    "thickness share 0.989, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Ketheric_Gloves_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Ketheric_Gloves_A_Mesh",
+    "triangles": 5862,
+    "centroid_cm": [
+     0,
+     114,
+     -4
+    ]
+   },
+   "name": "glove, pair",
+   "type": "glove",
+   "also": [
+    "hand"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5862 triangles, 144.5 x 17.4 x 15.4 cm, off skin median 3.39 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.013, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

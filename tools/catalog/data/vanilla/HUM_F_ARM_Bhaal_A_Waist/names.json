@@ -1,0 +1,175 @@
+{
+ "visual": "HUM_F_ARM_Bhaal_A_Waist",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Waist#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Waist_Mesh",
+    "triangles": 700,
+    "centroid_cm": [
+     0,
+     125,
+     -6
+    ]
+   },
+   "name": "band under the bust",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "700 triangles, 24.9 x 7.3 x 20.7 cm, off skin median 3.57 mm",
+    "bones Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.793, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Waist#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Waist_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     3,
+     125,
+     2
+    ]
+   },
+   "name": "ragged trim at the back, her right",
+   "type": "trim",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 23.1 x 5.6 x 14.0 cm, off skin median 10.0 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.882, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Waist#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_WaistMetal_Mesh",
+    "triangles": 380,
+    "centroid_cm": [
+     0,
+     120,
+     -14
+    ]
+   },
+   "name": "skull stud at the waist",
+   "type": "stud",
+   "also": [
+    "skull"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "380 triangles, 5.7 x 5.3 x 1.5 cm, off skin median 20.0 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.354, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Waist#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Waist_Mesh",
+    "triangles": 1197,
+    "centroid_cm": [
+     0,
+     119,
+     -4
+    ]
+   },
+   "name": "ragged waistband",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1197 triangles, 33.2 x 13.0 x 21.8 cm, off skin median 10.63 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.47, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_A_Waist#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_A_Waist_Mesh",
+    "triangles": 1800,
+    "centroid_cm": [
+     0,
+     102,
+     -1
+    ]
+   },
+   "name": "ragged short skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1800 triangles, 41.2 x 47.1 x 28.4 cm, off skin median 20.21 mm",
+    "bones Hip_R_Twist_01, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.532, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

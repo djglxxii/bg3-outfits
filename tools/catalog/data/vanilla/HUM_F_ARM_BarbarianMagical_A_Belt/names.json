@@ -1,0 +1,885 @@
+{
+ "visual": "HUM_F_ARM_BarbarianMagical_A_Belt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     127,
+     -4
+    ]
+   },
+   "name": "thin band under the bust",
+   "type": "band",
+   "also": [
+    "sash"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "528 triangles, 24.6 x 6.2 x 20.6 cm, off skin median 5.76 mm",
+    "bones Spine2_M, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.192, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 804,
+    "centroid_cm": [
+     0,
+     125,
+     -4
+    ]
+   },
+   "name": "ragged band at the waist",
+   "type": "band",
+   "also": [
+    "sash"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "804 triangles, 27.0 x 7.1 x 21.6 cm, off skin median 12.13 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.483, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     121,
+     6
+    ]
+   },
+   "name": "plain disc at the front",
+   "type": "disc",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 2.0 x 2.1 x 0.4 cm, off skin median 19.62 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.992, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 2592,
+    "centroid_cm": [
+     0,
+     121,
+     5
+    ]
+   },
+   "name": "plain disc with two C-hooks, pair",
+   "type": "disc",
+   "also": [
+    "chain",
+    "hook"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2592 triangles, 18.4 x 2.2 x 1.5 cm, off skin median 17.06 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.992, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 1440,
+    "centroid_cm": [
+     0,
+     121,
+     6
+    ]
+   },
+   "name": "sunburst disc with ring, pair",
+   "type": "disc",
+   "also": [
+    "sunburst",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1440 triangles, 11.1 x 4.1 x 1.0 cm, off skin median 17.01 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.938, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 384,
+    "centroid_cm": [
+     0,
+     121,
+     4
+    ]
+   },
+   "name": "sunburst disc, pair",
+   "type": "disc",
+   "also": [
+    "sunburst"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "ribs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "384 triangles, 23.5 x 4.1 x 2.3 cm, off skin median 22.16 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.755, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 1536,
+    "centroid_cm": [
+     0,
+     121,
+     2
+    ]
+   },
+   "name": "plain disc with C-hooks and ring, pair",
+   "type": "disc",
+   "also": [
+    "chain",
+    "hook"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1536 triangles, 26.1 x 2.2 x 2.6 cm, off skin median 23.73 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.99, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#08",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 1056,
+    "centroid_cm": [
+     0,
+     120,
+     1
+    ]
+   },
+   "name": "C-shaped hook with ring, pair",
+   "type": "hook",
+   "also": [
+    "chain",
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1056 triangles, 27.0 x 2.0 x 1.4 cm, off skin median 22.89 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.996, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#09",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 1216,
+    "centroid_cm": [
+     14,
+     120,
+     -4
+    ]
+   },
+   "name": "sunburst and plain disc pair with rings, her right",
+   "type": "disc",
+   "also": [
+    "chain",
+    "sunburst"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1216 triangles, 1.6 x 4.2 x 6.3 cm, off skin median 19.59 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.95, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#10",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 1472,
+    "centroid_cm": [
+     -14,
+     119,
+     -4
+    ]
+   },
+   "name": "sunburst and plain disc pair with rings, her left",
+   "type": "disc",
+   "also": [
+    "chain",
+    "sunburst"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1472 triangles, 1.6 x 4.2 x 8.1 cm, off skin median 19.44 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.959, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#11",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 751,
+    "centroid_cm": [
+     4,
+     119,
+     -5
+    ]
+   },
+   "name": "wide waist band",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "751 triangles, 29.5 x 15.8 x 20.6 cm, off skin median 14.56 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.51, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#12",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 480,
+    "centroid_cm": [
+     0,
+     119,
+     -6
+    ]
+   },
+   "name": "plain disc with rod stubs, pair",
+   "type": "disc",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "480 triangles, 27.4 x 2.5 x 1.8 cm, off skin median 19.05 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.934, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#13",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     118,
+     -9
+    ]
+   },
+   "name": "carved S-scroll plaque, pair",
+   "type": "plaque",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 26.6 x 4.7 x 4.2 cm, off skin median 16.26 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.487, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#14",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 984,
+    "centroid_cm": [
+     0,
+     117,
+     -12
+    ]
+   },
+   "name": "carved scroll plaque with hook, pair",
+   "type": "plaque",
+   "also": [
+    "scroll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "984 triangles, 21.1 x 5.8 x 3.7 cm, off skin median 17.66 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.494, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#15",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 784,
+    "centroid_cm": [
+     0,
+     116,
+     -13
+    ]
+   },
+   "name": "ribbed horseshoe handle with knob ends",
+   "type": "ornament",
+   "also": [
+    "horseshoe",
+    "handle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "784 triangles, 6.9 x 5.9 x 1.9 cm, off skin median 15.21 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.114, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#16",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 334,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "leaf plaque at the front",
+   "type": "plaque",
+   "also": [
+    "leaf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "334 triangles, 4.2 x 5.1 x 1.8 cm, off skin median 15.3 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.308, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#17",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 2048,
+    "centroid_cm": [
+     0,
+     115,
+     -13
+    ]
+   },
+   "name": "interlinked ring chain, pair",
+   "type": "chain",
+   "also": [
+    "ring",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2048 triangles, 9.2 x 1.1 x 1.3 cm, off skin median 12.79 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#18",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     113,
+     8
+    ]
+   },
+   "name": "round disc at the hip, pair",
+   "type": "disc",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 21.9 x 2.5 x 1.9 cm, off skin median 15.83 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.385, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#19",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 317,
+    "centroid_cm": [
+     2,
+     110,
+     -11
+    ]
+   },
+   "name": "ragged band at the hips",
+   "type": "band",
+   "also": [
+    "sash"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "317 triangles, 26.4 x 7.7 x 6.7 cm, off skin median 19.87 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.357, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#20",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     103,
+     -12
+    ]
+   },
+   "name": "domed disc at the hip, pair",
+   "type": "disc",
+   "also": [
+    "boss"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 17.6 x 2.4 x 1.1 cm, off skin median 38.95 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.585, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#21",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     98,
+     -12
+    ]
+   },
+   "name": "thick torus ring, pair",
+   "type": "ring",
+   "also": [
+    "torus"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 27.4 x 3.0 x 1.9 cm, off skin median 32.46 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.547, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#22",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     95,
+     -13
+    ]
+   },
+   "name": "rod under the ring, pair",
+   "type": "fitting",
+   "also": [
+    "rod"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 23.5 x 4.9 x 1.6 cm, off skin median 42.18 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.875, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#23",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 96,
+    "centroid_cm": [
+     0,
+     95,
+     -13
+    ]
+   },
+   "name": "rod under the ring, second, pair",
+   "type": "fitting",
+   "also": [
+    "rod"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "96 triangles, 25.2 x 4.2 x 1.5 cm, off skin median 41.8 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.812, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#24",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     90,
+     -13
+    ]
+   },
+   "name": "shield-shaped plaque on the thigh, pair",
+   "type": "plaque",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 28.4 x 9.0 x 2.4 cm, off skin median 49.44 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.159, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_BarbarianMagical_A_Belt#25",
+   "match": {
+    "mesh": "HUM_F_ARM_BarbarianMagical_A_Belt_Mesh",
+    "triangles": 5092,
+    "centroid_cm": [
+     0,
+     83,
+     -3
+    ]
+   },
+   "name": "carved loincloth with long strip fringe",
+   "type": "loincloth",
+   "also": [
+    "skirt",
+    "fringe",
+    "tabard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "5092 triangles, 43.4 x 68.4 x 31.1 cm, off skin median 46.32 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.36, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

@@ -108,9 +108,9 @@
   "self_intersecting_faces": 0,
   "body": "HUM_F_NKD_Body_A_Mesh",
   "rest_offset_mm": {
-   "p5": 46.5,
-   "median": 58.9,
-   "p95": 85.1
+   "p5": 44.9,
+   "median": 55.1,
+   "p95": 84.9
   },
   "inward_facing_faces_near_body": 0
  },

@@ -1,0 +1,424 @@
+{
+ "visual": "HUM_F_ARM_Footwear_Leather_D",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 2606,
+    "centroid_cm": [
+     0,
+     36,
+     6
+    ]
+   },
+   "name": "creased turned-down knee cuff",
+   "type": "cuff",
+   "also": [
+    "boot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2606 triangles, 35.6 x 18.9 x 16.8 cm, off skin median 14.52 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.413, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 536,
+    "centroid_cm": [
+     0,
+     35,
+     8
+    ]
+   },
+   "name": "strap with a stud",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "536 triangles, 35.1 x 3.1 x 10.7 cm, off skin median 16.87 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.831, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 23,
+    "centroid_cm": [
+     -11,
+     35,
+     14
+    ]
+   },
+   "name": "short cord piece",
+   "type": "cord",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "23 triangles, 2.1 x 1.0 x 1.5 cm, off skin median 18.69 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.467, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 23,
+    "centroid_cm": [
+     11,
+     35,
+     13
+    ]
+   },
+   "name": "short cord piece, other side",
+   "type": "cord",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "23 triangles, 2.4 x 1.0 x 1.8 cm, off skin median 15.04 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.733, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 46,
+    "centroid_cm": [
+     0,
+     35,
+     13
+    ]
+   },
+   "name": "short cord piece at the strap",
+   "type": "cord",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "46 triangles, 20.0 x 1.0 x 2.0 cm, off skin median 15.33 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.7, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 154,
+    "centroid_cm": [
+     -10,
+     34,
+     14
+    ]
+   },
+   "name": "cord knot lump",
+   "type": "knot",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "154 triangles, 2.4 x 2.3 x 1.6 cm, off skin median 22.77 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.684, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 154,
+    "centroid_cm": [
+     10,
+     34,
+     14
+    ]
+   },
+   "name": "cord knot lump, other side",
+   "type": "knot",
+   "also": [
+    "cord"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "154 triangles, 2.6 x 2.2 x 1.7 cm, off skin median 19.93 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.62, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     -11,
+     31,
+     14
+    ]
+   },
+   "name": "twisted cord tail",
+   "type": "cord",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 2.3 x 6.8 x 1.4 cm, off skin median 25.43 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.7, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     11,
+     31,
+     14
+    ]
+   },
+   "name": "twisted cord tail, second",
+   "type": "cord",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 1.9 x 6.8 x 2.1 cm, off skin median 24.07 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.7, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     9,
+     29,
+     15
+    ]
+   },
+   "name": "twisted cord tail, third",
+   "type": "cord",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 2.5 x 10.7 x 2.2 cm, off skin median 43.35 mm",
+    "bones Knee_R; max 1 influences; rigid",
+    "thickness share 0.8, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     -9,
+     28,
+     15
+    ]
+   },
+   "name": "twisted cord tail, fourth",
+   "type": "cord",
+   "also": [
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 2.1 x 10.7 x 1.4 cm, off skin median 39.4 mm",
+    "bones Knee_L; max 1 influences; rigid",
+    "thickness share 0.95, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Footwear_Leather_D#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Footwear_Leather_D_Mesh",
+    "triangles": 1520,
+    "centroid_cm": [
+     0,
+     10,
+     0
+    ]
+   },
+   "name": "riding boot",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1520 triangles, 33.0 x 43.0 x 29.9 cm, off skin median 11.37 mm",
+    "bones Ankle_L, Ankle_R, Knee_R; max 3 influences",
+    "thickness share 0.058, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

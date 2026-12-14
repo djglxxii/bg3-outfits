@@ -1,0 +1,602 @@
+{
+ "visual": "HUM_F_ARM_Headwear_Hide_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 619,
+    "centroid_cm": [
+     0,
+     188,
+     -6
+    ]
+   },
+   "name": "horn, tusk or piece, 1",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "619 triangles, 4.9 x 17.6 x 12.3 cm, off skin median 331.37 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.103, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 632,
+    "centroid_cm": [
+     0,
+     186,
+     1
+    ]
+   },
+   "name": "horn, tusk or piece, 2",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "632 triangles, 6.5 x 4.0 x 5.4 cm, off skin median 288.1 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.564, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 538,
+    "centroid_cm": [
+     0,
+     185,
+     -5
+    ]
+   },
+   "name": "horn, tusk or piece, 3",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "538 triangles, 11.4 x 6.0 x 6.3 cm, off skin median 303.01 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.314, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 672,
+    "centroid_cm": [
+     0,
+     185,
+     -2
+    ]
+   },
+   "name": "horn, tusk or piece, 4",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "672 triangles, 9.0 x 6.0 x 5.1 cm, off skin median 290.69 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.58, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 622,
+    "centroid_cm": [
+     0,
+     185,
+     3
+    ]
+   },
+   "name": "horn, tusk or piece, 5",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "622 triangles, 5.6 x 2.4 x 4.4 cm, off skin median 282.19 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.755, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 904,
+    "centroid_cm": [
+     0,
+     185,
+     4
+    ]
+   },
+   "name": "horn, tusk or piece, 6",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "904 triangles, 40.2 x 18.0 x 12.7 cm, off skin median 297.66 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.051, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     3,
+     183,
+     -5
+    ]
+   },
+   "name": "horn, tusk or piece, 7",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 1.0 x 2.1 x 1.8 cm, off skin median 285.71 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.9, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 310,
+    "centroid_cm": [
+     -4,
+     183,
+     -5
+    ]
+   },
+   "name": "horn, tusk or piece, 8",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "310 triangles, 1.2 x 2.5 x 2.0 cm, off skin median 282.35 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.929, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     4,
+     183,
+     -5
+    ]
+   },
+   "name": "horn, tusk or piece, 9",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 1.2 x 2.7 x 1.8 cm, off skin median 279.96 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.901, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     0,
+     179,
+     3
+    ]
+   },
+   "name": "horn, tusk or piece, 10",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 32.5 x 6.2 x 6.9 cm, off skin median 233.74 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 376,
+    "centroid_cm": [
+     0,
+     176,
+     -7
+    ]
+   },
+   "name": "horn, tusk or piece, 11",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "376 triangles, 21.3 x 5.9 x 10.0 cm, off skin median 226.46 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 1012,
+    "centroid_cm": [
+     0,
+     176,
+     -12
+    ]
+   },
+   "name": "horn, tusk or piece, 12",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1012 triangles, 10.3 x 15.3 x 6.1 cm, off skin median 244.92 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.261, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 1710,
+    "centroid_cm": [
+     0,
+     176,
+     1
+    ]
+   },
+   "name": "hide cap",
+   "type": "helmet",
+   "also": [
+    "hide",
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1710 triangles, 20.6 x 19.0 x 23.4 cm, off skin median 191.05 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.517, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 374,
+    "centroid_cm": [
+     0,
+     173,
+     0
+    ]
+   },
+   "name": "horn, tusk or piece, 14",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "374 triangles, 16.3 x 11.7 x 20.7 cm, off skin median 169.33 mm",
+    "bones Head_M; max 2 influences",
+    "thickness share 0.036, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     -12,
+     173,
+     4
+    ]
+   },
+   "name": "horn, tusk or piece, 15",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 8.6 x 7.4 x 4.7 cm, off skin median 170.38 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.094, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 114,
+    "centroid_cm": [
+     12,
+     173,
+     4
+    ]
+   },
+   "name": "horn, tusk or piece, 16",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "114 triangles, 8.6 x 7.4 x 4.1 cm, off skin median 170.38 mm",
+    "bones Head_M; max 1 influences; rigid",
+    "thickness share 0.094, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Headwear_Hide_A#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Headwear_Hide_A_Mesh",
+    "triangles": 809,
+    "centroid_cm": [
+     0,
+     167,
+     4
+    ]
+   },
+   "name": "horn, tusk or piece, 17",
+   "type": "horn",
+   "also": [
+    "hide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "809 triangles, 18.6 x 15.9 x 15.0 cm, off skin median 98.94 mm",
+    "bones Head_M, Neck_M; max 3 influences",
+    "thickness share 0.575, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

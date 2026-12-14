@@ -1,0 +1,173 @@
+{
+  "visual": "HUM_F_CLT_Rich_D_Pants",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Rich_D_Pants#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Rich_D_Pants_Mesh",
+        "triangles": 168,
+        "centroid_cm": [
+          0,
+          114,
+          5
+        ]
+      },
+      "name": "waistband, back",
+      "type": "waistband",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Spine1_M, Root_M",
+        "edges": "single sheet, thickness share 0.0",
+        "ends": null,
+        "closure": null,
+        "modelled": "band",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "168 triangles, 30 x 5 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Rich_D_Pants#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Rich_D_Pants_Mesh",
+        "triangles": 300,
+        "centroid_cm": [
+          0,
+          113,
+          -5
+        ]
+      },
+      "name": "front waistband with a flat cap across the waist opening",
+      "type": "waistband",
+      "also": [
+        "lining"
+      ],
+      "features": [
+        {
+          "type": "lining",
+          "note": "oval cap across the top of the trousers, dark lining colour"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M, Root_M (measured)",
+        "edges": "band rim turned in, then a flat oval cap 32 x 18 cm; open sheet, 48 boundary edges",
+        "ends": "band ends meet the back waistband #01 at the sides",
+        "closure": null,
+        "modelled": "band and flat cap",
+        "in_normal_map": null,
+        "in_colour_only": "dark cap, small skin-coloured patches baked at the hip corners"
+      },
+      "notes": "The cap hides the gap between band and body from above; same trick as Skirt_A#01.",
+      "reference_value": 2,
+      "technique": [
+        "300 triangles",
+        "4.5 mm off the skin: the band hugs the waist"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Rich_D_Pants#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Rich_D_Pants_Mesh",
+        "triangles": 548,
+        "centroid_cm": [
+          0,
+          90,
+          8
+        ]
+      },
+      "name": "thigh panel, outer, pair",
+      "type": "panel",
+      "also": [
+        "trousers"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "Root_M, Hip twist bones",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "Two-colour panelled breeches.",
+      "reference_value": 2,
+      "technique": [
+        "548 triangles, 48 cm"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Rich_D_Pants#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Rich_D_Pants_Mesh",
+        "triangles": 430,
+        "centroid_cm": [
+          0,
+          87,
+          -6
+        ]
+      },
+      "name": "thigh panel, front and inner, pair",
+      "type": "panel",
+      "also": [
+        "trousers"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "Root_M, Hip twist bones",
+        "edges": "single sheet",
+        "ends": null,
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": null,
+      "reference_value": 2,
+      "technique": [
+        "430 triangles"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Rich_D_Pants#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Rich_D_Pants_Mesh",
+        "triangles": 2048,
+        "centroid_cm": [
+          0,
+          52,
+          3
+        ]
+      },
+      "name": "full-length leg tubes, pair, rolled ankle hem",
+      "type": "trousers",
+      "also": [],
+      "features": [],
+      "construction": {
+        "held_by": "Knee and Hip twist bones",
+        "edges": "single sheet, thickness 0.02",
+        "ends": "rolled ankle rim",
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "Worn by Baldur's Gate Robe/Doublet V1, Astarion and Gale. Set 3,494 triangles.",
+      "reference_value": 2,
+      "technique": [
+        "2,048 triangles, 101 cm"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

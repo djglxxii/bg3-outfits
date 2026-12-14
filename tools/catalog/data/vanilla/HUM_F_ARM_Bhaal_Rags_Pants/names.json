@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_ARM_Bhaal_Rags_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bhaal_Rags_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_Rags_Pants_Mesh",
+    "triangles": 1897,
+    "centroid_cm": [
+     2,
+     66,
+     1
+    ]
+   },
+   "name": "ragged trousers",
+   "type": "trousers",
+   "also": [
+    "rags"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1897 triangles, 40.2 x 111.5 x 26.5 cm, off skin median 10.65 mm",
+    "bones Knee_R, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.031, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Bhaal_Rags_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bhaal_Rags_Pants_Mesh",
+    "triangles": 302,
+    "centroid_cm": [
+     -10,
+     32,
+     5
+    ]
+   },
+   "name": "shin wrap, her right",
+   "type": "wrap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "302 triangles, 11.8 x 51.6 x 17.5 cm, off skin median 5.56 mm",
+    "bones Knee_L, Ankle_L, Hip_L; max 3 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

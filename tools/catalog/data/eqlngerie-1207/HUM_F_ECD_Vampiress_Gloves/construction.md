@@ -1,0 +1,2 @@
+Pieces: one mesh, 2,248 triangles (measured). Not a glove: jewellery for a bare hand. Claw sheaths on each fingertip (#05-#08, the index claw in two jointed plates), a thumb claw with a short chain (#02, 754), a middle-finger ring (#03) set with a black lozenge stone (#04), and a 16-triangle alpha chain from the wrist to the ring (#01).
+Claws and ring are rigid, one finger bone per vertex (measured).

@@ -1,0 +1,234 @@
+{
+  "visual": "HUM_F_CLT_Humans_Pants_A",
+  "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+  "entries": [
+    {
+      "id": "HUM_F_CLT_Humans_Pants_A#01",
+      "match": {
+        "mesh": "HUM_F_CLT_Humans_pants_A_mesh",
+        "triangles": 96,
+        "centroid_cm": [
+          0,
+          118,
+          -4
+        ]
+      },
+      "name": "cap across the waist opening, inside the waistband, seen only from above",
+      "type": "lining",
+      "also": [
+        "waistband"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "Spine1_M only (measured), inside the rim of the waistband #03",
+        "edges": "flat piece 26 x 21 cm, open sheet, 42 boundary edges",
+        "ends": null,
+        "closure": null,
+        "modelled": "flat cap",
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "The part picture shows nothing in the alone views (its faces point down into the trousers) and only a light oval patch in context: read as a cap across the waist opening, like Skirt_A#01 and Rich_D_Pants#02, but not confirmed.",
+      "reference_value": 1,
+      "technique": [
+        "96 triangles",
+        "off the skin 13 mm"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Humans_Pants_A#02",
+      "match": {
+        "mesh": "HUM_F_CLT_Humans_pants_A_mesh",
+        "triangles": 424,
+        "centroid_cm": [
+          0,
+          114,
+          -13
+        ]
+      },
+      "name": "knotted bow on the front of the waistband, two loops",
+      "type": "bow",
+      "also": [
+        "knot"
+      ],
+      "features": [
+        {
+          "type": "knot",
+          "note": "modelled knot wrap at the centre"
+        },
+        {
+          "type": "bow",
+          "note": "two flat loops hanging down"
+        }
+      ],
+      "construction": {
+        "held_by": "sits on the waistband #03, Spine1_M only, rigid in practice (measured)",
+        "edges": "flat strips with thickness share 0.95: doubled faces",
+        "ends": "tails are the hanging strips #04/#05",
+        "closure": null,
+        "modelled": "knot and loops",
+        "in_normal_map": "crumple and edge creases",
+        "in_colour_only": "pink leather dye"
+      },
+      "notes": "A compact bow whose tails are separate meshes. Good small bow to cut from.",
+      "reference_value": 3,
+      "technique": [
+        "424 triangles, 4 x 5 x 1 cm",
+        "skinned to one bone, so it never swings"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Humans_Pants_A#03",
+      "match": {
+        "mesh": "HUM_F_CLT_Humans_pants_A_mesh",
+        "triangles": 627,
+        "centroid_cm": [
+          0,
+          113,
+          -3
+        ]
+      },
+      "name": "wide tooled leather waistband, split at centre front",
+      "type": "waistband",
+      "also": [
+        "embossing",
+        "interlace"
+      ],
+      "features": [
+        {
+          "type": "interlace",
+          "note": "Celtic interlace and stud bosses, in the normal map and colour"
+        },
+        {
+          "type": "piping",
+          "note": "rope-twist rolled edges top and bottom, in the normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Spine1_M and Root_M (measured); tops the legs #06",
+        "edges": "open sheet, thickness share 0.24; rolled rope edges painted in the normal map, not modelled",
+        "ends": "the two front ends meet with a small gap at centre front",
+        "closure": "centre front split; the bow #02 sits over it",
+        "modelled": "band shape, curved lower edge dipping at the back",
+        "in_normal_map": "interlace tooling, studs, rope edges, stitch lines",
+        "in_colour_only": "gold interlace, silver studs"
+      },
+      "notes": null,
+      "reference_value": 3,
+      "technique": [
+        "627 triangles, 33 x 15 x 25 cm, z 1.06-1.20 m",
+        "off the skin 12 mm",
+        "all ornament is in the maps on a plain band: copy this to dress a waistband cheaply"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Humans_Pants_A#04",
+      "match": {
+        "mesh": "HUM_F_CLT_Humans_pants_A_mesh",
+        "triangles": 100,
+        "centroid_cm": [
+          1,
+          113,
+          -14
+        ]
+      },
+      "name": "bow tail, short strip hanging from the centre wrap",
+      "type": "ribbon",
+      "also": [
+        "bow"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "from the centre wrap of the bow #02, Spine1_M",
+        "edges": "flat strip, doubled",
+        "ends": "square cut, slightly frayed in the colour",
+        "closure": null,
+        "modelled": "curved strip",
+        "in_normal_map": "crumple",
+        "in_colour_only": null
+      },
+      "notes": "Tail starts inside the centre wrap of #02; the loops lie either side of it.",
+      "reference_value": 1,
+      "technique": [
+        "100 triangles, 6 cm long"
+      ],
+      "named_from": "part picture"
+    },
+    {
+      "id": "HUM_F_CLT_Humans_Pants_A#05",
+      "match": {
+        "mesh": "HUM_F_CLT_Humans_pants_A_mesh",
+        "triangles": 100,
+        "centroid_cm": [
+          0,
+          112,
+          -13
+        ]
+      },
+      "name": "bow tail, second strip hanging from the centre wrap",
+      "type": "ribbon",
+      "also": [
+        "bow"
+      ],
+      "features": [],
+      "construction": {
+        "held_by": "from the bow #02, Spine1_M",
+        "edges": "flat strip, doubled",
+        "ends": "cut end",
+        "closure": null,
+        "modelled": null,
+        "in_normal_map": null,
+        "in_colour_only": null
+      },
+      "notes": "Pair with #04.",
+      "reference_value": 1,
+      "technique": [
+        "100 triangles, 7 cm long"
+      ],
+      "named_from": "tiled sheet"
+    },
+    {
+      "id": "HUM_F_CLT_Humans_Pants_A#06",
+      "match": {
+        "mesh": "HUM_F_CLT_Humans_pants_A_mesh",
+        "triangles": 2356,
+        "centroid_cm": [
+          0,
+          70,
+          3
+        ]
+      },
+      "name": "skin-tight leather leggings, both legs, with tooled panels",
+      "type": "trousers",
+      "also": [
+        "embossing"
+      ],
+      "features": [
+        {
+          "type": "embossing",
+          "note": "tooled ornament on the thighs, normal map"
+        }
+      ],
+      "construction": {
+        "held_by": "Root_M, Hip twist and Knee bones (measured); top meets the waistband #03",
+        "edges": "single shell, thickness share 0.0",
+        "ends": "plain ankle rim",
+        "closure": null,
+        "modelled": "leg shape",
+        "in_normal_map": "tooling, seams, knee creases",
+        "in_colour_only": null
+      },
+      "notes": "Halsin's Grove Garments and others.",
+      "reference_value": 2,
+      "technique": [
+        "2,356 triangles",
+        "off the skin 7 mm",
+        "not simulated"
+      ],
+      "named_from": "tiled sheet"
+    }
+  ]
+}

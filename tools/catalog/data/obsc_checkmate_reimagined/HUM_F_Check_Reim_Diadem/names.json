@@ -1,0 +1,87 @@
+{
+ "visual": "HUM_F_Check_Reim_Diadem",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Check_Reim_Diadem#01",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Diadem_1",
+    "triangles": 5424,
+    "centroid_cm": [
+     0,
+     183,
+     -7
+    ]
+   },
+   "name": "tiara crest: modelled scroll crest with a pointed finial and a gem",
+   "type": "circlet",
+   "also": [
+    "gem",
+    "filigree"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "scrolls modelled"
+    },
+    {
+     "type": "gem",
+     "note": "gem in the BM"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Head_M, 1 influence (measured)",
+    "edges": "thickness share 0.16 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "crest, scrolls",
+    "in_normal_map": "fine relief",
+    "in_colour_only": "gem colour"
+   },
+   "notes": "Off-skin distance is not meaningful (no head in the measure).",
+   "reference_value": 3,
+   "technique": [
+    "5,424 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Check_Reim_Diadem#02",
+   "match": {
+    "mesh": "HUM_F_Check_Reim_Diadem_1",
+    "triangles": 488,
+    "centroid_cm": [
+     0,
+     178,
+     -2
+    ]
+   },
+   "name": "tiara band ends: thin side arms ending in curled tips",
+   "type": "circlet",
+   "also": [
+    "hairpin"
+   ],
+   "features": [
+    {
+     "type": "circlet",
+     "note": "thin wire arms"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid to Head_M (measured)",
+    "edges": "thickness share 0.23 (measured)",
+    "ends": "curled tips",
+    "closure": null,
+    "modelled": "arms",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "488 triangles (measured)"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

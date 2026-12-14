@@ -1,0 +1,74 @@
+{
+ "visual": "HUM_F_CLT_Headwear_FloppyHat_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_FloppyHat_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_FloppyHat_A_Mesh",
+    "triangles": 224,
+    "centroid_cm": [
+     -2,
+     177,
+     -10
+    ]
+   },
+   "name": "small piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "224 triangles, 2.1 x 2.4 x 1.7 cm, off skin median 245.57 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_FloppyHat_A#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_FloppyHat_A_Mesh",
+    "triangles": 2348,
+    "centroid_cm": [
+     0,
+     174,
+     0
+    ]
+   },
+   "name": "floppy hat",
+   "type": "hat",
+   "also": [
+    "brim"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2348 triangles, 35.1 x 17.7 x 36.5 cm, off skin median 199.66 mm",
+    "bones ; max None influences",
+    "thickness share 0.492, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,507 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Metal_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 328,
+    "centroid_cm": [
+     0,
+     130,
+     4
+    ]
+   },
+   "name": "small plate or strap, 1",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "328 triangles, 91.9 x 10.7 x 11.1 cm, off skin median 9.34 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.484, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 524,
+    "centroid_cm": [
+     0,
+     128,
+     -2
+    ]
+   },
+   "name": "small plate or strap, 2",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "524 triangles, 88.7 x 5.4 x 2.6 cm, off skin median 17.9 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.809, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     0,
+     127,
+     8
+    ]
+   },
+   "name": "small plate or strap, 3",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "128 triangles, 92.7 x 1.9 x 1.2 cm, off skin median 12.5 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.674, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     126,
+     8
+    ]
+   },
+   "name": "small plate or strap, 4",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 91.4 x 1.7 x 1.3 cm, off skin median 11.44 mm",
+    "bones Elbow_R, Elbow_L; max 2 influences",
+    "thickness share 0.69, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 1366,
+    "centroid_cm": [
+     0,
+     125,
+     0
+    ]
+   },
+   "name": "bracer, pair",
+   "type": "bracer",
+   "also": [
+    "forearm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1366 triangles, 118.4 x 16.6 x 14.6 cm, off skin median 14.22 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L, Elbow_R; max 3 influences",
+    "thickness share 0.368, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     0,
+     125,
+     -3
+    ]
+   },
+   "name": "small plate or strap, 6",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 99.8 x 3.6 x 1.7 cm, off skin median 16.64 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.6, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     125,
+     -4
+    ]
+   },
+   "name": "small plate or strap, 7",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 99.4 x 2.7 x 0.7 cm, off skin median 19.84 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.988, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 208,
+    "centroid_cm": [
+     0,
+     123,
+     4
+    ]
+   },
+   "name": "small plate or strap, 8",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "208 triangles, 105.4 x 2.5 x 1.4 cm, off skin median 10.04 mm",
+    "bones Elbow_Twist_R, Elbow_Twist_L; max 2 influences",
+    "thickness share 0.653, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     62,
+     119,
+     -2
+    ]
+   },
+   "name": "small plate or strap, 9",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 10.4 x 8.9 x 10.5 cm, off skin median 8.2 mm",
+    "bones Wrist_R, PinkyFinger0_R, RingFinger0_R; max 4 influences",
+    "thickness share 0.631, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     118,
+     -8
+    ]
+   },
+   "name": "small plate or strap, 10",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 121.5 x 6.3 x 4.9 cm, off skin median 5.89 mm",
+    "bones ThumbFinger1_L, ThumbFinger1_R, ThumbFinger2_R; max 3 influences",
+    "thickness share 0.709, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 584,
+    "centroid_cm": [
+     0,
+     117,
+     -4
+    ]
+   },
+   "name": "small plate or strap, 11",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "584 triangles, 135.2 x 3.4 x 9.7 cm, off skin median 9.58 mm",
+    "bones Wrist_R, Wrist_L, PinkyFinger0_R; max 4 influences",
+    "thickness share 0.926, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 684,
+    "centroid_cm": [
+     0,
+     115,
+     -3
+    ]
+   },
+   "name": "small plate or strap, 12",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "684 triangles, 136.6 x 3.9 x 8.9 cm, off skin median 4.82 mm",
+    "bones PinkyFinger1_R, PinkyFinger2_L, PinkyFinger1_L; max 4 influences",
+    "thickness share 0.937, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     0,
+     114,
+     -10
+    ]
+   },
+   "name": "small plate or strap, 13",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 123.9 x 2.2 x 1.6 cm, off skin median 4.41 mm",
+    "bones ThumbFinger3_L, ThumbFinger3_R, ThumbFinger2_R; max 2 influences",
+    "thickness share 0.865, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 2100,
+    "centroid_cm": [
+     -66,
+     114,
+     -4
+    ]
+   },
+   "name": "gauntlet hand",
+   "type": "gauntlet",
+   "also": [
+    "glove"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2100 triangles, 20.3 x 16.3 x 14.2 cm, off skin median 2.55 mm",
+    "bones Wrist_L, PinkyFinger3_L, IndexFinger3_L; max 4 influences",
+    "thickness share 0.42, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Gloves_Metal_A#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Metal_A_Mesh",
+    "triangles": 1844,
+    "centroid_cm": [
+     67,
+     113,
+     -5
+    ]
+   },
+   "name": "gauntlet hand, other side",
+   "type": "gauntlet",
+   "also": [
+    "glove"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1844 triangles, 20.3 x 16.3 x 14.2 cm, off skin median 2.54 mm",
+    "bones Wrist_R, PinkyFinger3_R, IndexFinger3_R; max 4 influences",
+    "thickness share 0.392, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

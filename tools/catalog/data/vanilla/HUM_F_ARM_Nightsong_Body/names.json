@@ -1,0 +1,850 @@
+{
+ "visual": "HUM_F_ARM_Nightsong_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 135,
+    "centroid_cm": [
+     0,
+     158,
+     0
+    ]
+   },
+   "name": "inner ring of the collar",
+   "type": "collar",
+   "also": [
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "135 triangles, 11.3 x 5.4 x 11.0 cm, off skin median 31.14 mm",
+    "bones Neck_M; max 3 influences",
+    "thickness share 0.524, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 537,
+    "centroid_cm": [
+     0,
+     157,
+     0
+    ]
+   },
+   "name": "stand collar of scales",
+   "type": "collar",
+   "also": [
+    "stand collar",
+    "scale"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "537 triangles, 13.5 x 9.6 x 13.4 cm, off skin median 18.45 mm",
+    "bones Neck_M, Chest_M; max 4 influences",
+    "thickness share 0.274, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 244,
+    "centroid_cm": [
+     0,
+     155,
+     -4
+    ]
+   },
+   "name": "buckled strap across the collar",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "244 triangles, 5.2 x 1.5 x 1.3 cm, off skin median 27.32 mm",
+    "bones Neck_M; max 2 influences",
+    "thickness share 0.667, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     153,
+     8
+    ]
+   },
+   "name": "gorget plate",
+   "type": "gorget",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 24.4 x 9.9 x 9.7 cm, off skin median 7.32 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.069, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 238,
+    "centroid_cm": [
+     0,
+     153,
+     -4
+    ]
+   },
+   "name": "buckled strap across the collar, lower",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "238 triangles, 5.3 x 1.6 x 1.3 cm, off skin median 14.18 mm",
+    "bones Chest_M, Neck_M; max 3 influences",
+    "thickness share 0.61, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 2656,
+    "centroid_cm": [
+     0,
+     136,
+     3
+    ]
+   },
+   "name": "scaled arm sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "scale"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2656 triangles, 117.2 x 34.8 x 16.6 cm, off skin median 5.59 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_R_Twist_01, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.075, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Elbow_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     132,
+     4
+    ]
+   },
+   "name": "arm band with a round stud, pair",
+   "type": "band",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 79.4 x 9.4 x 6.3 cm, off skin median 11.47 mm",
+    "bones Shoulder_R, Shoulder_L; max 3 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Elbow_Mesh",
+    "triangles": 1440,
+    "centroid_cm": [
+     0,
+     132,
+     6
+    ]
+   },
+   "name": "elbow cop, pair",
+   "type": "couter",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1440 triangles, 86.0 x 13.9 x 10.0 cm, off skin median 20.84 mm",
+    "bones Shoulder_L, Shoulder_R, Elbow_R; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 4841,
+    "centroid_cm": [
+     0,
+     132,
+     -5
+    ]
+   },
+   "name": "scaled cuirass with cut-out front",
+   "type": "breastplate",
+   "also": [
+    "breastplate",
+    "scale",
+    "cuirass"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales and tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4841 triangles, 37.8 x 65.8 x 28.2 cm, off skin median 10.03 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.04, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     123,
+     -13
+    ]
+   },
+   "name": "pointed chest plate",
+   "type": "plate",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 13.2 x 7.4 x 2.8 cm, off skin median 6.8 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.736, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Waist_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     120,
+     -12
+    ]
+   },
+   "name": "small bar toggle at the waist",
+   "type": "toggle",
+   "also": [
+    "bar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 10.4 x 0.8 x 0.8 cm, off skin median 4.75 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.359, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 182,
+    "centroid_cm": [
+     0,
+     119,
+     -13
+    ]
+   },
+   "name": "crescent moon plate at the waist",
+   "type": "crescent",
+   "also": [
+    "moon",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rim and studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "182 triangles, 4.6 x 4.5 x 0.6 cm, off skin median 11.65 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.667, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Waist_Mesh",
+    "triangles": 470,
+    "centroid_cm": [
+     0,
+     104,
+     -8
+    ]
+   },
+   "name": "buckled strap hanger at the hip, pair",
+   "type": "strap",
+   "also": [
+    "hanger",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "470 triangles, 31.2 x 5.7 x 2.2 cm, off skin median 12.06 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.417, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Waist_Mesh",
+    "triangles": 470,
+    "centroid_cm": [
+     0,
+     104,
+     -3
+    ]
+   },
+   "name": "buckled strap hanger on the thigh, pair",
+   "type": "strap",
+   "also": [
+    "hanger",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "470 triangles, 38.5 x 5.6 x 2.1 cm, off skin median 17.68 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.444, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Skirt_Mesh",
+    "triangles": 580,
+    "centroid_cm": [
+     0,
+     102,
+     -13
+    ]
+   },
+   "name": "front tabard strip",
+   "type": "tabard",
+   "also": [
+    "strip"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "580 triangles, 9.0 x 61.1 x 2.9 cm, off skin median 22.3 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.017, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 593,
+    "centroid_cm": [
+     0,
+     101,
+     10
+    ]
+   },
+   "name": "sculpted seat plate",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "593 triangles, 39.2 x 28.1 x 17.6 cm, off skin median 12.92 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.075, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Waist_Mesh",
+    "triangles": 1480,
+    "centroid_cm": [
+     0,
+     97,
+     -6
+    ]
+   },
+   "name": "shield-shaped thigh plate, pair",
+   "type": "tasset",
+   "also": [
+    "shield"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "carving",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1480 triangles, 43.6 x 21.4 x 13.1 cm, off skin median 19.39 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.211, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Skirt_Mesh",
+    "triangles": 476,
+    "centroid_cm": [
+     0,
+     88,
+     9
+    ]
+   },
+   "name": "side hanging strip, pair",
+   "type": "strip",
+   "also": [
+    "tabard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "476 triangles, 82.7 x 51.3 x 21.3 cm, off skin median 56.92 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Body_Mesh",
+    "triangles": 3030,
+    "centroid_cm": [
+     0,
+     64,
+     2
+    ]
+   },
+   "name": "fitted scaled bodysuit leg, pair",
+   "type": "legging",
+   "also": [
+    "scale"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "scales",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "3030 triangles, 40.4 x 99.0 x 25.1 cm, off skin median 10.54 mm",
+    "bones Knee_L, Knee_R, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.014, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Waist_Mesh",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     58,
+     18
+    ]
+   },
+   "name": "crescent moon plate at the hip, pair",
+   "type": "crescent",
+   "also": [
+    "moon",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rim and studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "528 triangles, 87.9 x 8.5 x 8.9 cm, off skin median 302.05 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences; cloth-simulated",
+    "thickness share 0.269, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Knee_Mesh",
+    "triangles": 900,
+    "centroid_cm": [
+     0,
+     56,
+     -3
+    ]
+   },
+   "name": "folded knee plate, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "900 triangles, 34.1 x 15.6 x 13.8 cm, off skin median 24.68 mm",
+    "bones Hip_R, Hip_L, Knee_L; max 3 influences",
+    "thickness share 0.811, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Waist_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     56,
+     -14
+    ]
+   },
+   "name": "crescent moon plate at the back",
+   "type": "crescent",
+   "also": [
+    "moon",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "rim and studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 11.9 x 11.2 x 0.9 cm, off skin median 112.46 mm",
+    "bones Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.293, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Knee_Mesh",
+    "triangles": 528,
+    "centroid_cm": [
+     0,
+     53,
+     5
+    ]
+   },
+   "name": "knee band, pair",
+   "type": "knee guard",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "528 triangles, 30.2 x 4.5 x 10.7 cm, off skin median 16.33 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_Body#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_Knee_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     51,
+     -4
+    ]
+   },
+   "name": "domed knee cop, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "896 triangles, 31.0 x 15.1 x 12.5 cm, off skin median 33.83 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.973, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

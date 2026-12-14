@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_ChainMail_A_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_ChainMail_A_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ChainMail_A_Pants_Mesh",
+    "triangles": 2602,
+    "centroid_cm": [
+     0,
+     68,
+     3
+    ]
+   },
+   "name": "fitted trousers",
+   "type": "trousers",
+   "also": [
+    "pants"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to pelvis and legs",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2602 triangles, 40.1 x 106.5 x 24.6 cm, off skin median 10.18 mm",
+    "bones Knee_L, Knee_R, Hip_R_Twist_01; max 4 influences",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

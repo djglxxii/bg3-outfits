@@ -23,7 +23,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CATALOG, ROOT, read_json, write_json  # noqa: E402
 
-NAME_KEYS = ("name", "type", "also", "features", "construction", "notes", "reference_value")
+NAME_KEYS = ("name", "type", "also", "features", "construction", "notes", "reference_value", "named_from")
+
+
+def seen(names):
+    """False when the part was named from its measurements, not from a picture of it."""
+    return not str((names or {}).get("named_from") or "").lower().startswith("measurements")
 VOCAB = ROOT / "tools" / "catalog" / "vocabulary.json"
 
 
@@ -158,3 +163,7 @@ def vocabulary():
 
 if __name__ == "__main__":
     rebuild()
+    import backup  # noqa: E402
+    behind = [1 for s, d in backup.pairs() if backup.text(s) != backup.text(d)]
+    if behind:
+        print(f"{len(behind)} names or notes files are not backed up in tools/catalog/data: run tools/catalog/backup.py")

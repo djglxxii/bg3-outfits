@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Monk_A_Gloves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Monk_A_Gloves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Monk_A_Gloves_Mesh",
+    "triangles": 4544,
+    "centroid_cm": [
+     0,
+     122,
+     -1
+    ]
+   },
+   "name": "handwraps, pair",
+   "type": "wrap",
+   "also": [
+    "bandage"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "4544 triangles, 130.5 x 21.2 x 18.0 cm, off skin median 6.41 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.374, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

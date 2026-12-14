@@ -1,0 +1,316 @@
+{
+ "visual": "HUM_F_CLT_Cape_Long_C_1",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     10,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the cape",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 2.5 x 1.1 x 3.1 cm, off skin median 11.87 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 0.993, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 446,
+    "centroid_cm": [
+     -10,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the cape, second",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "446 triangles, 3.0 x 1.7 x 5.6 cm, off skin median 11.93 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.918, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 182,
+    "centroid_cm": [
+     10,
+     154,
+     2
+    ]
+   },
+   "name": "strap tab holding the cape, third",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "182 triangles, 1.4 x 1.4 x 3.0 cm, off skin median 13.17 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 0.763, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 272,
+    "centroid_cm": [
+     -11,
+     153,
+     8
+    ]
+   },
+   "name": "shoulder piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "272 triangles, 1.6 x 7.9 x 9.4 cm, off skin median 20.19 mm",
+    "bones Scapula_L, Chest_M; max 2 influences; cloth-simulated",
+    "thickness share 0.764, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 600,
+    "centroid_cm": [
+     -11,
+     148,
+     13
+    ]
+   },
+   "name": "small fitting at the back",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "600 triangles, 2.2 x 2.4 x 1.7 cm, off skin median 27.76 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.97, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 192,
+    "centroid_cm": [
+     -10,
+     147,
+     14
+    ]
+   },
+   "name": "small fitting at the back, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "192 triangles, 4.8 x 4.6 x 3.1 cm, off skin median 33.49 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.902, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 350,
+    "centroid_cm": [
+     -9,
+     146,
+     15
+    ]
+   },
+   "name": "small fitting at the back, third",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "350 triangles, 2.8 x 2.9 x 1.6 cm, off skin median 41.57 mm",
+    "bones Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.966, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 1400,
+    "centroid_cm": [
+     0,
+     144,
+     13
+    ]
+   },
+   "name": "shoulder mantle",
+   "type": "mantle",
+   "also": [
+    "capelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1400 triangles, 27.9 x 31.6 x 15.8 cm, off skin median 37.72 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.024, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Cape_Long_C_1#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Cape_Long_C_1_Mesh",
+    "triangles": 1834,
+    "centroid_cm": [
+     2,
+     123,
+     17
+    ]
+   },
+   "name": "cape, one-sided",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1834 triangles, 40.3 x 84.5 x 21.3 cm, off skin median 97.57 mm",
+    "bones Chest_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.004, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

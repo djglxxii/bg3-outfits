@@ -1,0 +1,142 @@
+{
+ "visual": "HUM_F_ARM_Isobel_A_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Isobel_A_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Footwear_Mesh",
+    "triangles": 2046,
+    "centroid_cm": [
+     0,
+     41,
+     6
+    ]
+   },
+   "name": "knee piece",
+   "type": "cuff",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2046 triangles, 34.6 x 31.4 x 16.0 cm, off skin median 10.5 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.342, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Isobel_A_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Footwear_Mesh",
+    "triangles": 1628,
+    "centroid_cm": [
+     0,
+     18,
+     6
+    ]
+   },
+   "name": "boot shaft, pair",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1628 triangles, 31.0 x 34.9 x 14.1 cm, off skin median 7.72 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.255, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Isobel_A_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Footwear_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     0,
+     11,
+     6
+    ]
+   },
+   "name": "shin panel",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 35.4 x 12.8 x 10.4 cm, off skin median 22.78 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.655, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Isobel_A_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Isobel_A_Footwear_Mesh",
+    "triangles": 1692,
+    "centroid_cm": [
+     0,
+     7,
+     -1
+    ]
+   },
+   "name": "shoe or foot, pair",
+   "type": "shoe",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1692 triangles, 30.7 x 18.0 x 27.1 cm, off skin median 8.78 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.032, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

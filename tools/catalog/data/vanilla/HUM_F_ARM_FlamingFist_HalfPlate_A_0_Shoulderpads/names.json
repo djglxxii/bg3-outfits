@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_FlamingFist_Halfplate_A_0_Shoulderpads_Mesh",
+    "triangles": 3024,
+    "centroid_cm": [
+     0,
+     154,
+     4
+    ]
+   },
+   "name": "large pauldron, pair",
+   "type": "pauldron",
+   "also": [
+    "spaulder"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3024 triangles, 54.0 x 15.0 x 20.5 cm, off skin median 52.1 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 3 influences",
+    "thickness share 0.417, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_FlamingFist_HalfPlate_A_0_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_ARM_FlamingFist_Halfplate_A_0_Shoulderpads_Mesh",
+    "triangles": 1028,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "lower pauldron lame, pair",
+   "type": "pauldron",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1028 triangles, 57.0 x 14.5 x 15.5 cm, off skin median 27.69 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.394, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

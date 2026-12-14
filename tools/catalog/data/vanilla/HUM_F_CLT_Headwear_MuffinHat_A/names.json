@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_CLT_Headwear_MuffinHat_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_A_Mesh",
+    "triangles": 894,
+    "centroid_cm": [
+     1,
+     179,
+     3
+    ]
+   },
+   "name": "muffin hat",
+   "type": "hat",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "894 triangles, 26.1 x 14.9 x 25.1 cm, off skin median 236.89 mm",
+    "bones ; max None influences",
+    "thickness share 0.091, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

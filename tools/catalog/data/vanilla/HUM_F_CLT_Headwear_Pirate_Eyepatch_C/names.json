@@ -1,0 +1,76 @@
+{
+ "visual": "HUM_F_CLT_Headwear_Pirate_Eyepatch_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_Pirate_Eyepatch_C#01",
+   "match": {
+    "mesh": "REDCAP_Pirate_Headwear_Eyepatch_C_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     0,
+     173,
+     -1
+    ]
+   },
+   "name": "eyepatch strap round the head",
+   "type": "strap",
+   "also": [
+    "eyepatch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 13.7 x 14.1 x 20.0 cm, off skin median 179.98 mm",
+    "bones ; max None influences",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_Pirate_Eyepatch_C#02",
+   "match": {
+    "mesh": "REDCAP_Pirate_Headwear_Eyepatch_C_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     -4,
+     171,
+     -9
+    ]
+   },
+   "name": "eyepatch",
+   "type": "eyepatch",
+   "also": [
+    "patch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 4.9 x 4.5 x 3.0 cm, off skin median 187.08 mm",
+    "bones ; max None influences",
+    "thickness share 0.804, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

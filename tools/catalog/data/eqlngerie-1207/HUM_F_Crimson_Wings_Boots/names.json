@@ -1,0 +1,391 @@
+{
+ "visual": "HUM_F_Crimson_Wings_Boots",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#01",
+   "match": {
+    "mesh": "Boots.UV1",
+    "triangles": 20884,
+    "centroid_cm": [
+     0,
+     16,
+     0
+    ]
+   },
+   "name": "ankle cord wraps with a flower medallion and small knot, pair",
+   "type": "wrap",
+   "also": [
+    "cord",
+    "medallion",
+    "knot"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "three cord rings round the ankle and two loops down under the shoe"
+    },
+    {
+     "type": "medallion",
+     "note": "scalloped flower plate with a cord cage"
+    },
+    {
+     "type": "knot",
+     "note": "small knot under the medallion"
+    }
+   ],
+   "construction": {
+    "held_by": "round the ankle; rigid to Knee_L/R, 1 influence (measured)",
+    "edges": "closed tubes",
+    "ends": "wrapped into the medallion",
+    "closure": null,
+    "modelled": "cords, medallion, cage",
+    "in_normal_map": "rope twist, plate weave",
+    "in_colour_only": "red cord, gold plate"
+   },
+   "notes": "Where the shoes' triangles go.",
+   "reference_value": 3,
+   "technique": [
+    "20,884 tris for the pair, 10,442 per foot: 61% of the shoes",
+    "rigid"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#02",
+   "match": {
+    "mesh": "Boots.UV1",
+    "triangles": 3392,
+    "centroid_cm": [
+     0,
+     11,
+     -2
+    ]
+   },
+   "name": "tassel caps, pair of pairs",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "banded cap"
+    }
+   ],
+   "construction": {
+    "held_by": "below the medallion, rigid Knee",
+    "edges": "thickness 0.238",
+    "ends": null,
+    "closure": null,
+    "modelled": "caps, bands",
+    "in_normal_map": "strands",
+    "in_colour_only": "red, grey bands"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "3,392 tris for four caps"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#03",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 144,
+    "centroid_cm": [
+     11,
+     8,
+     -2
+    ]
+   },
+   "name": "tassel skirt card, her right",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "strands by alpha on a card"
+    }
+   ],
+   "construction": {
+    "held_by": "under the cap, rigid",
+    "edges": "card",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "strands",
+    "in_colour_only": "red, alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "144 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#04",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     8,
+     -2
+    ]
+   },
+   "name": "tassel skirt cards, pair",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "alpha strands"
+    }
+   ],
+   "construction": {
+    "held_by": "under the caps, rigid",
+    "edges": "card",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "strands",
+    "in_colour_only": "red, alpha"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "576 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#05",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 144,
+    "centroid_cm": [
+     -8,
+     8,
+     -2
+    ]
+   },
+   "name": "tassel skirt card, her left",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "alpha strands"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "card",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "strands",
+    "in_colour_only": "red"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "144 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#06",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 576,
+    "centroid_cm": [
+     0,
+     8,
+     -2
+    ]
+   },
+   "name": "tassel skirt cards, pair",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "alpha strands"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "card",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "strands",
+    "in_colour_only": "red"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "576 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#07",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     8,
+     -2
+    ]
+   },
+   "name": "main tassel skirts, pair",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "two hanging strand skirts on cards"
+    }
+   ],
+   "construction": {
+    "held_by": "under the caps, rigid Knee",
+    "edges": "card",
+    "ends": null,
+    "closure": null,
+    "modelled": "card shape",
+    "in_normal_map": "strands",
+    "in_colour_only": "red, alpha cut"
+   },
+   "notes": "Rigid: the tassels do not swing.",
+   "reference_value": 3,
+   "technique": [
+    "1,920 tris for the pair"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#08",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     8,
+     -3
+    ]
+   },
+   "name": "tassel skirt cards, pair",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "alpha strands"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "card",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "strands",
+    "in_colour_only": "red"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "192 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#09",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 192,
+    "centroid_cm": [
+     0,
+     8,
+     -3
+    ]
+   },
+   "name": "tassel skirt cards, pair",
+   "type": "tassel",
+   "also": [],
+   "features": [
+    {
+     "type": "tassel",
+     "note": "alpha strands"
+    }
+   ],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "card",
+    "ends": null,
+    "closure": null,
+    "modelled": "card",
+    "in_normal_map": "strands",
+    "in_colour_only": "red"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "192 tris"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Crimson_Wings_Boots#10",
+   "match": {
+    "mesh": "Boots.UV2",
+    "triangles": 6296,
+    "centroid_cm": [
+     0,
+     7,
+     4
+    ]
+   },
+   "name": "platform pumps with a cut-out heel, pair",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "sole"
+   ],
+   "features": [
+    {
+     "type": "shoe",
+     "note": "closed pump, high back"
+    },
+    {
+     "type": "heel",
+     "note": "sculpted heel with a window"
+    },
+    {
+     "type": "sole",
+     "note": "platform"
+    }
+   ],
+   "construction": {
+    "held_by": "on the foot, rigid Knee_L/R, 1 influence (measured)",
+    "edges": "closed, thickness 0.103",
+    "ends": null,
+    "closure": "slip-on",
+    "modelled": "upper, heel, platform",
+    "in_normal_map": "seams",
+    "in_colour_only": "black"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "6,296 tris for the pair: 18% of the shoes",
+    "off the skin 9.2 mm median"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

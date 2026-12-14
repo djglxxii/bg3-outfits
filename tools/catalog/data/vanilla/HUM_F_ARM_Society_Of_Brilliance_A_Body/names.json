@@ -1,0 +1,468 @@
+{
+ "visual": "HUM_F_ARM_Society_Of_Brilliance_A_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Society_Of_Brilliance_A_Body_Mesh",
+    "triangles": 434,
+    "centroid_cm": [
+     0,
+     159,
+     5
+    ]
+   },
+   "name": "collar",
+   "type": "collar",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "434 triangles, 27.5 x 8.0 x 12.4 cm, off skin median 45.51 mm",
+    "bones Neck_M, Chest_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.835, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 411,
+    "centroid_cm": [
+     0,
+     143,
+     -10
+    ]
+   },
+   "name": "chest panel",
+   "type": "panel",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "411 triangles, 19.4 x 29.6 x 14.1 cm, off skin median 11.93 mm",
+    "bones Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.387, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 2553,
+    "centroid_cm": [
+     0,
+     142,
+     0
+    ]
+   },
+   "name": "bodice with sleeves",
+   "type": "bodice",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2553 triangles, 66.0 x 40.6 x 28.6 cm, off skin median 13.92 mm",
+    "bones Chest_M, Shoulder_R_Twist_01, Shoulder_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.316, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Society_Of_Brilliance_A_Body_Mesh",
+    "triangles": 1918,
+    "centroid_cm": [
+     0,
+     141,
+     -1
+    ]
+   },
+   "name": "chest body",
+   "type": "bodice",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1918 triangles, 31.4 x 35.7 x 30.3 cm, off skin median 21.95 mm",
+    "bones Chest_M, Spine2_M, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.189, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Society_Of_Brilliance_A_Body_Mesh",
+    "triangles": 744,
+    "centroid_cm": [
+     0,
+     124,
+     -2
+    ]
+   },
+   "name": "waist band",
+   "type": "belt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "744 triangles, 25.4 x 4.0 x 25.4 cm, off skin median 26.94 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.417, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 20,
+    "centroid_cm": [
+     8,
+     124,
+     -12
+    ]
+   },
+   "name": "tiny fitting",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "20 triangles, 4.1 x 1.2 x 0.3 cm, off skin median 20.69 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 0.833, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 140,
+    "centroid_cm": [
+     8,
+     123,
+     -11
+    ]
+   },
+   "name": "small brooch",
+   "type": "brooch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "140 triangles, 5.6 x 5.6 x 2.2 cm, off skin median 14.0 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.333, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Society_Of_Brilliance_A_Body_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     -1,
+     123,
+     -15
+    ]
+   },
+   "name": "small ornament at the chest",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 3.0 x 3.7 x 1.0 cm, off skin median 26.14 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.866, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 233,
+    "centroid_cm": [
+     1,
+     123,
+     -6
+    ]
+   },
+   "name": "chest band",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "233 triangles, 24.4 x 6.7 x 21.9 cm, off skin median 12.84 mm",
+    "bones Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.562, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Society_Of_Brilliance_A_Body_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     120,
+     -16
+    ]
+   },
+   "name": "hanging ornament at the chest",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "492 triangles, 5.4 x 15.5 x 5.1 cm, off skin median 32.16 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.511, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 126,
+    "centroid_cm": [
+     1,
+     118,
+     -14
+    ]
+   },
+   "name": "small chest strip",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "126 triangles, 6.7 x 17.3 x 4.2 cm, off skin median 15.94 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.439, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Society_Of_Brilliance_A_Body_Mesh",
+    "triangles": 860,
+    "centroid_cm": [
+     0,
+     83,
+     19
+    ]
+   },
+   "name": "long hanging skirt panel",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "860 triangles, 35.3 x 94.4 x 23.5 cm, off skin median 103.72 mm",
+    "bones Root_M, Hip_R_Twist_01, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.006, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Society_Of_Brilliance_A_Body_Mesh",
+    "triangles": 828,
+    "centroid_cm": [
+     -1,
+     79,
+     -19
+    ]
+   },
+   "name": "long hanging skirt panel, second",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "828 triangles, 39.3 x 101.2 x 18.0 cm, off skin median 121.21 mm",
+    "bones Spine1_M, Knee_R, Knee_L; max 4 influences; cloth-simulated",
+    "thickness share 0.047, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Society_Of_Brilliance_A_Body#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_B_Body_Mesh",
+    "triangles": 1208,
+    "centroid_cm": [
+     0,
+     76,
+     -3
+    ]
+   },
+   "name": "long skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1208 triangles, 61.7 x 104.0 x 52.5 cm, off skin median 98.81 mm",
+    "bones Knee_R, Knee_L, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.036, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

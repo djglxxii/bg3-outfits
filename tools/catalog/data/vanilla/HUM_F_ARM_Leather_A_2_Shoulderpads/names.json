@@ -1,0 +1,185 @@
+{
+ "visual": "HUM_F_ARM_Leather_A_2_Shoulderpads",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Shoulderpads#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Shoulderpads_Mesh",
+    "triangles": 1762,
+    "centroid_cm": [
+     0,
+     154,
+     4
+    ]
+   },
+   "name": "domed tooled leather shoulder cap, pair",
+   "type": "pauldron",
+   "also": [
+    "shoulder cap",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirl tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1762 triangles, 38.2 x 10.3 x 17.2 cm, off skin median 28.73 mm",
+    "bones Scapula_R, Scapula_L, Neck_M; max 4 influences",
+    "thickness share 0.424, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Shoulderpads#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Shoulderpads_Mesh",
+    "triangles": 1376,
+    "centroid_cm": [
+     0,
+     152,
+     1
+    ]
+   },
+   "name": "curved leather flap over the shoulder, pair",
+   "type": "pauldron",
+   "also": [
+    "flap",
+    "collar"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1376 triangles, 33.4 x 10.1 x 16.3 cm, off skin median 20.13 mm",
+    "bones Scapula_R, Scapula_L, Neck_M; max 4 influences",
+    "thickness share 0.884, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Shoulderpads#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Shoulderpads_Mesh",
+    "triangles": 2500,
+    "centroid_cm": [
+     0,
+     151,
+     4
+    ]
+   },
+   "name": "tooled leather lame with crossed-strap emblem, pair",
+   "type": "pauldron",
+   "also": [
+    "lame",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "emblem and swirls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2500 triangles, 50.0 x 8.4 x 13.3 cm, off skin median 28.2 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.488, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Shoulderpads#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Shoulderpads_Mesh",
+    "triangles": 120,
+    "centroid_cm": [
+     0,
+     149,
+     -5
+    ]
+   },
+   "name": "buckled strap, pair",
+   "type": "strap",
+   "also": [
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "120 triangles, 26.7 x 3.0 x 1.7 cm, off skin median 18.3 mm",
+    "bones Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.938, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Leather_A_2_Shoulderpads#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Leather_A_2_Shoulderpads_Mesh",
+    "triangles": 2076,
+    "centroid_cm": [
+     0,
+     147,
+     4
+    ]
+   },
+   "name": "lower leather lame with pointed hem, pair",
+   "type": "pauldron",
+   "also": [
+    "lame",
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "2076 triangles, 53.0 x 10.6 x 15.8 cm, off skin median 17.68 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.312, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

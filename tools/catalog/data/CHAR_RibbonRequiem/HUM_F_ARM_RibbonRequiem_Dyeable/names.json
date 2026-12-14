@@ -1,0 +1,385 @@
+{
+ "visual": "HUM_F_ARM_RibbonRequiem_Dyeable",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#01",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2508,
+    "centroid_cm": [
+     -26,
+     144,
+     5
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#02",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2952,
+    "centroid_cm": [
+     -26,
+     139,
+     5
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#03",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2136,
+    "centroid_cm": [
+     -28,
+     137,
+     4
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#04",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 13398,
+    "centroid_cm": [
+     0,
+     134,
+     -7
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#05",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 11352,
+    "centroid_cm": [
+     47,
+     126,
+     2
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#06",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2328,
+    "centroid_cm": [
+     49,
+     125,
+     1
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#07",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 19800,
+    "centroid_cm": [
+     -52,
+     123,
+     0
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#08",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 6120,
+    "centroid_cm": [
+     61,
+     117,
+     -4
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#09",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 4296,
+    "centroid_cm": [
+     -1,
+     108,
+     0
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#10",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 5892,
+    "centroid_cm": [
+     0,
+     107,
+     0
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#11",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 4248,
+    "centroid_cm": [
+     0,
+     100,
+     4
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#12",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 37128,
+    "centroid_cm": [
+     10,
+     60,
+     2
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#13",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 2892,
+    "centroid_cm": [
+     10,
+     32,
+     7
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  },
+  {
+   "id": "HUM_F_ARM_RibbonRequiem_Dyeable#14",
+   "match": {
+    "mesh": "HUM_F_ARM_ErinBandage",
+    "triangles": 16716,
+    "centroid_cm": [
+     -10,
+     30,
+     6
+    ]
+   },
+   "name": null,
+   "type": null,
+   "also": null,
+   "features": null,
+   "construction": {
+    "held_by": null,
+    "edges": null,
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": null
+  }
+ ],
+ "retired": []
+}

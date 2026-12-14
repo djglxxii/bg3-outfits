@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Gloves_Bracelet_L",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Gloves_Bracelet_L#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Gloves_Bracelet_L_Mesh",
+    "triangles": 360,
+    "centroid_cm": [
+     -56,
+     121,
+     -1
+    ]
+   },
+   "name": "bracelet",
+   "type": "bracelet",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "360 triangles, 3.5 x 3.7 x 5.2 cm, off skin median 1.58 mm",
+    "bones Elbow_Twist_L; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

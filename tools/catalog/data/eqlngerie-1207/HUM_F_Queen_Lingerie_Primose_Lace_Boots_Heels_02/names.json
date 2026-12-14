@@ -1,0 +1,97 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Primose_Lace_Boots_Heels_02",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Boots_Heels_02#01",
+   "match": {
+    "mesh": "Boots.HighHeels.Leg.Stocking",
+    "triangles": 4042,
+    "centroid_cm": [
+     0,
+     22,
+     1
+    ]
+   },
+   "name": "Primrose thigh-high stockings with lace top",
+   "type": "stocking",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "stocking",
+     "note": "leg copy"
+    },
+    {
+     "type": "lace",
+     "note": "alpha top"
+    }
+   ],
+   "construction": {
+    "held_by": "on the skin, 3 mm",
+    "edges": "0.01",
+    "ends": null,
+    "closure": null,
+    "modelled": "leg shell",
+    "in_normal_map": "lace",
+    "in_colour_only": "alpha"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Boots_Queen_Squished_Ribbed#01 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 2,
+   "technique": [
+    "4,042 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Boots_Heels_02#02",
+   "match": {
+    "mesh": "Boots.HighHeels.Leg.Heels",
+    "triangles": 2180,
+    "centroid_cm": [
+     0,
+     6,
+     2
+    ]
+   },
+   "name": "platform court shoe with a slim stiletto heel, closed toe, pair",
+   "type": "shoe",
+   "also": [
+    "heel",
+    "sole"
+   ],
+   "features": [
+    {
+     "type": "shoe",
+     "note": "plain pump, low-cut vamp, high back counter"
+    },
+    {
+     "type": "heel",
+     "note": "slender tapered stiletto"
+    },
+    {
+     "type": "sole",
+     "note": "thin platform under the toe"
+    }
+   ],
+   "construction": {
+    "held_by": "encloses the foot; rigid, weights only on Knee_L and Knee_R, 547 vertices each (measured)",
+    "edges": "closed shell, thickness share 0.57 (measured), plain top line",
+    "ends": null,
+    "closure": "none; slip-on",
+    "modelled": "upper, platform, heel",
+    "in_normal_map": null,
+    "in_colour_only": "flat black"
+   },
+   "notes": "A plain, low-poly pump. Rigid weighting to the knee bones means the foot never bends in it; fine for a heel pose, stiff in a walk.",
+   "reference_value": 2,
+   "technique": [
+    "2,180 triangles for the pair, 30 x 18 x 24 cm, rigid, mesh Boots.HighHeels.Leg.Heels",
+    "1 influence per vertex on the knee bones (measured), so the shoe does not flex at the ankle or toes",
+    "off skin median 9 mm, p90 21 mm"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

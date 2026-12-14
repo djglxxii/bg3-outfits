@@ -1,0 +1,447 @@
+{
+ "visual": "HUM_F_ARM_HalfPlate_A_1_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#01",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     87,
+     4
+    ]
+   },
+   "name": "thin strap round the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 38.8 x 2.4 x 2.2 cm, off skin median 13.61 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.621, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#02",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     87,
+     3
+    ]
+   },
+   "name": "thin strap, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 39.2 x 2.1 x 0.6 cm, off skin median 12.75 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.857, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#03",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     87,
+     1
+    ]
+   },
+   "name": "thin strap, third, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 39.0 x 2.3 x 2.1 cm, off skin median 11.55 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 2 influences",
+    "thickness share 0.655, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#04",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 1232,
+    "centroid_cm": [
+     0,
+     83,
+     1
+    ]
+   },
+   "name": "short breeches",
+   "type": "trousers",
+   "also": [
+    "breeches"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1232 triangles, 37.4 x 58.5 x 24.8 cm, off skin median 7.23 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_L; max 4 influences",
+    "thickness share 0.069, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#05",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     78,
+     9
+    ]
+   },
+   "name": "strap round the thigh, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 23.1 x 2.4 x 0.5 cm, off skin median 11.12 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01; max 3 influences",
+    "thickness share 0.988, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#06",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 1494,
+    "centroid_cm": [
+     0,
+     78,
+     0
+    ]
+   },
+   "name": "fitted thigh leg, pair",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1494 triangles, 39.8 x 38.8 x 19.1 cm, off skin median 8.43 mm",
+    "bones Hip_L_Twist_01, Hip_R_Twist_01, Hip_L; max 4 influences",
+    "thickness share 0.085, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#07",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     72,
+     4
+    ]
+   },
+   "name": "thin strap, lower, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 32.1 x 2.4 x 1.9 cm, off skin median 7.72 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.759, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#08",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 80,
+    "centroid_cm": [
+     0,
+     72,
+     2
+    ]
+   },
+   "name": "thin strap, lower second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "80 triangles, 32.7 x 2.4 x 2.0 cm, off skin median 7.7 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.621, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#09",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     72,
+     3
+    ]
+   },
+   "name": "thin strap, lower third, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "48 triangles, 32.5 x 2.1 x 0.6 cm, off skin median 6.67 mm",
+    "bones Hip_L_Twist_02, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.857, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#10",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 924,
+    "centroid_cm": [
+     0,
+     56,
+     2
+    ]
+   },
+   "name": "knee cop, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "924 triangles, 38.3 x 9.3 x 10.8 cm, off skin median 35.04 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 2 influences",
+    "thickness share 0.811, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#11",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 548,
+    "centroid_cm": [
+     0,
+     55,
+     1
+    ]
+   },
+   "name": "knee cop wing, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "548 triangles, 11.4 x 13.0 x 8.7 cm, off skin median 22.12 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 2 influences",
+    "thickness share 0.653, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#12",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 1072,
+    "centroid_cm": [
+     0,
+     55,
+     -3
+    ]
+   },
+   "name": "knee plate, pair",
+   "type": "knee guard",
+   "also": [
+    "poleyn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1072 triangles, 34.5 x 18.8 x 10.8 cm, off skin median 29.69 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 4 influences",
+    "thickness share 0.293, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_HalfPlate_A_1_Pants#13",
+   "match": {
+    "mesh": "HUM_F_ARM_HalfPlate_A_Pants_Mesh",
+    "triangles": 1018,
+    "centroid_cm": [
+     0,
+     39,
+     4
+    ]
+   },
+   "name": "lower leg under the knee, pair",
+   "type": "trousers",
+   "also": [
+    "leg"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1018 triangles, 32.2 x 50.6 x 16.4 cm, off skin median 5.67 mm",
+    "bones Knee_L, Knee_R, Hip_L; max 2 influences",
+    "thickness share 0.034, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

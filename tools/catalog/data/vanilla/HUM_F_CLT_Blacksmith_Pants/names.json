@@ -1,0 +1,50 @@
+{
+ "visual": "HUM_F_CLT_Blacksmith_Pants",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Blacksmith_Pants#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Blacksmith_Pants_Mesh",
+    "triangles": 1584,
+    "centroid_cm": [
+     0,
+     65,
+     1
+    ]
+   },
+   "name": "slim trousers, waist to ankle, one piece",
+   "type": "trousers",
+   "also": [
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "trousers",
+     "note": "close fit, skin-following leg"
+    },
+    {
+     "type": "seam",
+     "note": "side and inseam lines in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Knee/Root/Hip twist (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured)",
+    "ends": "ankle: plain cut edge",
+    "closure": "no fly or waistband modelled",
+    "modelled": "leg shape only",
+    "in_normal_map": "seams, creases at knee and hip",
+    "in_colour_only": null
+   },
+   "notes": "Plain base trousers: 1,584 triangles, single sheet (thickness share 0.0), 46 boundary edges. Good starting shell for skin-tight trousers.",
+   "reference_value": 2,
+   "technique": [
+    "1,584 triangles, 38 x 106 x 25 cm",
+    "bones Knee_R, Knee_L, Root_M, max 4 influences; off skin median 6.81 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,208 @@
+{
+ "visual": "HUM_F_CLT_Headwear_MuffinHat_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_C#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_C_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     -3,
+     185,
+     -8
+    ]
+   },
+   "name": "side ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 22.2 x 14.7 x 19.0 cm, off skin median 312.53 mm",
+    "bones ; max None influences",
+    "thickness share 0.829, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_C#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_C_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     184,
+     -10
+    ]
+   },
+   "name": "top ornament",
+   "type": "ornament",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 23.7 x 10.9 x 9.1 cm, off skin median 311.01 mm",
+    "bones ; max None influences",
+    "thickness share 0.705, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_C#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_C_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     -9,
+     177,
+     -9
+    ]
+   },
+   "name": "small side piece",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 4.2 x 6.8 x 2.1 cm, off skin median 241.91 mm",
+    "bones ; max None influences",
+    "thickness share 0.716, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_C#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_C_Mesh",
+    "triangles": 312,
+    "centroid_cm": [
+     -10,
+     177,
+     -9
+    ]
+   },
+   "name": "small side piece, second",
+   "type": "fitting",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "312 triangles, 2.0 x 2.7 x 1.1 cm, off skin median 243.09 mm",
+    "bones ; max None influences",
+    "thickness share 0.771, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_C#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_C_Mesh",
+    "triangles": 409,
+    "centroid_cm": [
+     0,
+     175,
+     0
+    ]
+   },
+   "name": "hat band",
+   "type": "band",
+   "also": [
+    "hat"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "409 triangles, 18.6 x 6.2 x 22.1 cm, off skin median 187.68 mm",
+    "bones ; max None influences",
+    "thickness share 0.281, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_CLT_Headwear_MuffinHat_C#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Headwear_MuffinHat_C_Mesh",
+    "triangles": 5842,
+    "centroid_cm": [
+     1,
+     175,
+     0
+    ]
+   },
+   "name": "muffin hat body",
+   "type": "hat",
+   "also": [
+    "cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "5842 triangles, 29.9 x 17.8 x 35.0 cm, off skin median 202.09 mm",
+    "bones ; max None influences",
+    "thickness share 0.101, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

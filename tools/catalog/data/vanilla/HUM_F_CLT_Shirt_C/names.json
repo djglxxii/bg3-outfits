@@ -1,0 +1,436 @@
+{
+ "visual": "HUM_F_CLT_Shirt_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Shirt_C#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 19,
+    "centroid_cm": [
+     3,
+     150,
+     -6
+    ]
+   },
+   "name": "button loop over a toggle button on the front opening, top, at the collar",
+   "type": "closure",
+   "also": [
+    "button",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "closure",
+     "note": "flat loop of cord over a button, button bump at the tip"
+    },
+    {
+     "type": "button",
+     "note": "small button in relief at the loop end"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the right front edge, Chest_M only (measured)",
+    "edges": "flat 19-triangle card, two-sided (thickness share 0.5-0.74, measured)",
+    "ends": "loop end over the button, root tucked under the front edge",
+    "closure": "loop-and-button, one of four",
+    "modelled": "loop as a flat cut card",
+    "in_normal_map": "cord twist and button",
+    "in_colour_only": null
+   },
+   "notes": "Repeated 4 times in Shirt_C (#01, #02, #04, #05); a cheap way to model a looped closure: 19 triangles each.",
+   "reference_value": 2,
+   "technique": [
+    "19 triangles, 3.5 x 1.0 x 1.3 cm, z 1.496-1.506 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 19,
+    "centroid_cm": [
+     2,
+     146,
+     -10
+    ]
+   },
+   "name": "button loop over a toggle button on the front opening, second",
+   "type": "closure",
+   "also": [
+    "button",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "closure",
+     "note": "flat loop of cord over a button, button bump at the tip"
+    },
+    {
+     "type": "button",
+     "note": "small button in relief at the loop end"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the right front edge, Chest_M only (measured)",
+    "edges": "flat 19-triangle card, two-sided (thickness share 0.5-0.74, measured)",
+    "ends": "loop end over the button, root tucked under the front edge",
+    "closure": "loop-and-button, one of four",
+    "modelled": "loop as a flat cut card",
+    "in_normal_map": "cord twist and button",
+    "in_colour_only": null
+   },
+   "notes": "Repeated 4 times in Shirt_C (#01, #02, #04, #05); a cheap way to model a looped closure: 19 triangles each.",
+   "reference_value": 2,
+   "technique": [
+    "19 triangles, 2.9 x 1.1 x 0.9 cm, z 1.454-1.465 m",
+    "bones Chest_M; max 2 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 137,
+    "centroid_cm": [
+     0,
+     146,
+     -7
+    ]
+   },
+   "name": "underlap facing showing inside the open neckline",
+   "type": "panel",
+   "also": [
+    "lining"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face filling the V of the opening"
+    }
+   ],
+   "construction": {
+    "held_by": "behind the front edges, Chest_M (measured)",
+    "edges": "open sheet, thickness share 0.7 (measured)",
+    "ends": null,
+    "closure": "sits behind the loop closure",
+    "modelled": "tapered panel",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Fills the gap between the loops so the skin is not seen through the opening.",
+   "reference_value": 2,
+   "technique": [
+    "137 triangles, 12.0 x 25.2 x 20.7 cm, z 1.321-1.573 m",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.7"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 19,
+    "centroid_cm": [
+     1,
+     142,
+     -12
+    ]
+   },
+   "name": "button loop over a toggle button on the front opening, third",
+   "type": "closure",
+   "also": [
+    "button",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "closure",
+     "note": "flat loop of cord over a button, button bump at the tip"
+    },
+    {
+     "type": "button",
+     "note": "small button in relief at the loop end"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the right front edge, Chest_M only (measured)",
+    "edges": "flat 19-triangle card, two-sided (thickness share 0.5-0.74, measured)",
+    "ends": "loop end over the button, root tucked under the front edge",
+    "closure": "loop-and-button, one of four",
+    "modelled": "loop as a flat cut card",
+    "in_normal_map": "cord twist and button",
+    "in_colour_only": null
+   },
+   "notes": "Repeated 4 times in Shirt_C (#01, #02, #04, #05); a cheap way to model a looped closure: 19 triangles each.",
+   "reference_value": 2,
+   "technique": [
+    "19 triangles, 2.8 x 1.0 x 0.6 cm, z 1.416-1.426 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 19,
+    "centroid_cm": [
+     1,
+     138,
+     -15
+    ]
+   },
+   "name": "button loop over a toggle button on the front opening, fourth, lowest",
+   "type": "closure",
+   "also": [
+    "button",
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "closure",
+     "note": "flat loop of cord over a button, button bump at the tip"
+    },
+    {
+     "type": "button",
+     "note": "small button in relief at the loop end"
+    }
+   ],
+   "construction": {
+    "held_by": "lies on the right front edge, Chest_M only (measured)",
+    "edges": "flat 19-triangle card, two-sided (thickness share 0.5-0.74, measured)",
+    "ends": "loop end over the button, root tucked under the front edge",
+    "closure": "loop-and-button, one of four",
+    "modelled": "loop as a flat cut card",
+    "in_normal_map": "cord twist and button",
+    "in_colour_only": null
+   },
+   "notes": "Repeated 4 times in Shirt_C (#01, #02, #04, #05); a cheap way to model a looped closure: 19 triangles each.",
+   "reference_value": 2,
+   "technique": [
+    "19 triangles, 2.5 x 1.0 x 0.4 cm, z 1.377-1.386 m",
+    "bones Chest_M; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 1341,
+    "centroid_cm": [
+     0,
+     133,
+     6
+    ]
+   },
+   "name": "back bodice with stand collar back, shoulder yoke gathers and a centre-back vent",
+   "type": "panel",
+   "also": [
+    "collar",
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "back half of the stand collar"
+    },
+    {
+     "type": "ruching",
+     "note": "gathers under the back yoke, NM"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders; Chest/Root/Neck/Spine2 (measured)",
+    "edges": "open sheet, thickness share 0.17 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "stand collar, back vent, slight flare",
+    "in_normal_map": "yoke gathers, waist creases, seams",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,341 triangles, 36.2 x 59.8 x 17.9 cm, z 1.011-1.608 m",
+    "bones Chest_M, Root_M, Neck_M, Spine2_M; max 4 influences",
+    "thickness share 0.17"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 1383,
+    "centroid_cm": [
+     1,
+     132,
+     -7
+    ]
+   },
+   "name": "front bodice halves with stand collar and front opening, side vents, pair",
+   "type": "panel",
+   "also": [
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "stand collar front"
+    },
+    {
+     "type": "closure",
+     "note": "front opening closed by loops"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the shoulders",
+    "edges": "open sheet, thickness share 0.288 (measured)",
+    "ends": null,
+    "closure": "loops #01-#05 over buttons",
+    "modelled": "stand collar, front edges, hem vents",
+    "in_normal_map": "gathers below the yoke, seams, placket",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,383 triangles, 37.9 x 61.8 x 18.6 cm, z 0.975-1.592 m",
+    "bones Chest_M, Root_M, Spine1_M, Neck_M; max 4 influences",
+    "thickness share 0.29"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 2392,
+    "centroid_cm": [
+     0,
+     130,
+     2
+    ]
+   },
+   "name": "long sleeves, full at the elbow, gathered into a long fitted cuff, pair",
+   "type": "sleeve",
+   "also": [
+    "cuff",
+    "ruching"
+   ],
+   "features": [
+    {
+     "type": "cuff",
+     "note": "long fitted cuff on the forearm with buttoned slit"
+    },
+    {
+     "type": "ruching",
+     "note": "gathers at the cuff head"
+    }
+   ],
+   "construction": {
+    "held_by": "set into the armhole; Elbow_Twist/Wrist bones (measured)",
+    "edges": "open sheet, thickness share 0.314 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "full upper sleeve, gathers above the cuff",
+    "in_normal_map": "gathers, cuff seams",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "2,392 triangles, 124.1 x 36.9 x 18.5 cm, z 1.153-1.522 m",
+    "bones Elbow_Twist_R, Wrist_L, Elbow_Twist_L, Wrist_R; max 3 influences",
+    "thickness share 0.31"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 278,
+    "centroid_cm": [
+     -54,
+     122,
+     -1
+    ]
+   },
+   "name": "cuff slit facing, her left, inside the open cuff",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the slit cuff"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the cuff of #08",
+    "edges": "open sheet, thickness share 0.975 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "facing",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "The cuff is left open on the underside and faced, so the slit shows a second layer.",
+   "reference_value": 2,
+   "technique": [
+    "278 triangles, 18.5 x 14.7 x 12.3 cm, z 1.155-1.302 m",
+    "bones Elbow_Twist_L, Wrist_L, Elbow_L; max 3 influences",
+    "thickness share 0.98: doubles the cuff"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Shirt_C#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Shirt_C_Mesh",
+    "triangles": 293,
+    "centroid_cm": [
+     54,
+     122,
+     0
+    ]
+   },
+   "name": "cuff slit facing, her right",
+   "type": "lining",
+   "also": [
+    "cuff"
+   ],
+   "features": [
+    {
+     "type": "lining",
+     "note": "inner face of the slit cuff"
+    }
+   ],
+   "construction": {
+    "held_by": "inside the cuff of #08",
+    "edges": "open sheet, thickness share 0.808 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "Mirror of #09.",
+   "reference_value": 1,
+   "technique": [
+    "293 triangles, 18.8 x 13.5 x 11.4 cm, z 1.158-1.293 m",
+    "bones Elbow_Twist_R, Wrist_R, Elbow_R; max 3 influences"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

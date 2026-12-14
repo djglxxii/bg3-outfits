@@ -1,0 +1,346 @@
+{
+ "visual": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 492,
+    "centroid_cm": [
+     0,
+     154,
+     4
+    ]
+   },
+   "name": "spiral disc ornaments on both shoulders",
+   "type": "brooch",
+   "also": [],
+   "features": [
+    {
+     "type": "brooch",
+     "note": "double spiral disc"
+    }
+   ],
+   "construction": {
+    "held_by": "Scapula (measured)",
+    "edges": "closed shell, thickness share 0.216 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "discs",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "492 triangles, 28 x 2 x 3 cm",
+    "bones Scapula_R, Scapula_L, max 4 influences; off skin median 11.68 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     141,
+     5
+    ]
+   },
+   "name": "vine-like armbands on both upper arms",
+   "type": "armband",
+   "also": [],
+   "features": [
+    {
+     "type": "armband",
+     "note": "open curling branches round the arm"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder twist 02 (measured)",
+    "edges": "closed shell, thickness share 0.405 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "curling tubes",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": "1,920 triangles for the pair.",
+   "reference_value": 2,
+   "technique": [
+    "1,920 triangles, 67 x 14 x 11 cm",
+    "bones Shoulder_R_Twist_02, Shoulder_L_Twist_02, Shoulder_R, max 3 influences; off skin median 3.1 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 422,
+    "centroid_cm": [
+     8,
+     122,
+     -11
+    ]
+   },
+   "name": "branch charm at the chest cord, her right",
+   "type": "charm",
+   "also": [
+    "cord"
+   ],
+   "features": [
+    {
+     "type": "charm",
+     "note": "twisted branch piece on the cord"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2 (measured)",
+    "edges": "closed shell, thickness share 0.211 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "branch",
+    "in_normal_map": "grain",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "422 triangles, 12 x 6 x 12 cm",
+    "bones Spine2_M, Spine1_M, max 4 influences; off skin median 22.87 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 408,
+    "centroid_cm": [
+     0,
+     122,
+     -3
+    ]
+   },
+   "name": "thin cord ring round the upper waist",
+   "type": "cord",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "twisted cord ring"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine2 (measured)",
+    "edges": "closed shell, thickness share 0.132 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cord",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "408 triangles, 24 x 2 x 24 cm",
+    "bones Spine2_M, Spine1_M, max 4 influences; off skin median 20.47 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     -3,
+     121,
+     8
+    ]
+   },
+   "name": "branch charm on the cord, her left",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "forked branch"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Spine2 (measured)",
+    "edges": "closed shell, thickness share 0.25 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "branch",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 7 x 3 x 3 cm",
+    "bones Spine1_M, Spine2_M, max 4 influences; off skin median 35.99 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     -13,
+     119,
+     1
+    ]
+   },
+   "name": "branch charm on the cord, her left, back",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "curved branch"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.219 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "branch",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 4 x 4 x 7 cm",
+    "bones Spine1_M, max 4 influences; off skin median 16.68 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 432,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "thin cord ring slung round the hips",
+   "type": "cord",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "cord",
+     "note": "twisted cord ring, lower at one side"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1/Root (measured)",
+    "edges": "closed shell, thickness share 0.13 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cord",
+    "in_normal_map": "twist",
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "432 triangles, 32 x 12 x 28 cm",
+    "bones Spine1_M, Root_M, Spine2_M, max 4 influences; off skin median 29.26 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 214,
+    "centroid_cm": [
+     -6,
+     115,
+     -14
+    ]
+   },
+   "name": "forked branch charm on the hip cord, her left",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "forked twig"
+    }
+   ],
+   "construction": {
+    "held_by": "Spine1 (measured)",
+    "edges": "closed shell, thickness share 0.248 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "branch",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "214 triangles, 10 x 4 x 8 cm",
+    "bones Spine1_M, max 3 influences; off skin median 37.33 mm"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Daisy_Dress_Accessories_Gale_God_Mesh",
+    "triangles": 252,
+    "centroid_cm": [
+     15,
+     113,
+     3
+    ]
+   },
+   "name": "branch charm on the hip cord, her right",
+   "type": "charm",
+   "also": [],
+   "features": [
+    {
+     "type": "charm",
+     "note": "curved branch"
+    }
+   ],
+   "construction": {
+    "held_by": "Root (measured)",
+    "edges": "closed shell, thickness share 0.312 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "branch",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "252 triangles, 3 x 3 x 8 cm",
+    "bones Root_M, Spine1_M, max 4 influences; off skin median 21.62 mm"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ],
+ "retired": []
+}

@@ -1,0 +1,901 @@
+{
+ "visual": "HUM_F_CLT_Doublet_Rich_C_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 2184,
+    "centroid_cm": [
+     7,
+     149,
+     10
+    ]
+   },
+   "name": "chain finial: trumpet bell end on a star medallion with a pair of links, at her right shoulder",
+   "type": "ornament",
+   "also": [
+    "chain",
+    "medallion",
+    "finial"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solid",
+    "ends": "bell end lies on the shoulder seam",
+    "closure": null,
+    "modelled": "bell, star plate, links",
+    "in_normal_map": "spiral boss",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2184 triangles, 8.1 x 5.9 x 3.6 cm, off skin median 5.78 mm",
+    "bones Scapula_R, Chest_M; max 4 influences",
+    "thickness share 0.975, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#02",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     -5,
+     148,
+     11
+    ]
+   },
+   "name": "pair of interlocked oval chain links, upper back her left",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": "two linked rings with a carved band",
+    "in_normal_map": "band pattern",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "456 triangles, 2.2 x 1.2 x 0.6 cm, off skin median 6.66 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#03",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 4046,
+    "centroid_cm": [
+     4,
+     148,
+     -3
+    ]
+   },
+   "name": "ornamental shoulder chain: star medallions and links over the shoulder, three sections",
+   "type": "chain",
+   "also": [
+    "medallion",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solids",
+    "ends": "runs from collar to back",
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "4046 triangles, 27.0 x 11.1 x 23.2 cm, off skin median 17.48 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.962, closed, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#04",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 2224,
+    "centroid_cm": [
+     -10,
+     148,
+     -7
+    ]
+   },
+   "name": "ornamental chain section with a bell finial, her left shoulder",
+   "type": "chain",
+   "also": [
+    "finial",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2224 triangles, 26.5 x 8.2 x 9.8 cm, off skin median 18.87 mm",
+    "bones Scapula_L, Chest_M, Scapula_R; max 3 influences",
+    "thickness share 0.971, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#05",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 1780,
+    "centroid_cm": [
+     -1,
+     147,
+     12
+    ]
+   },
+   "name": "two star medallions joined by oval links, centre back",
+   "type": "chain",
+   "also": [
+    "medallion",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral bosses",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1780 triangles, 7.7 x 3.6 x 1.2 cm, off skin median 16.01 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#06",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 1736,
+    "centroid_cm": [
+     0,
+     147,
+     1
+    ]
+   },
+   "name": "small four-pointed star studs round the back of the collar, four",
+   "type": "stud",
+   "also": [
+    "ornament",
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lie on the collar and yoke, rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1736 triangles, 20.6 x 6.2 x 23.8 cm, off skin median 15.65 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 3 influences",
+    "thickness share 0.997, closed, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#07",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     -6,
+     144,
+     -12
+    ]
+   },
+   "name": "pair of interlocked oval chain links, chest her left",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 2.4 x 1.3 x 1.4 cm, off skin median 14.62 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.965, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#08",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 434,
+    "centroid_cm": [
+     5,
+     143,
+     -13
+    ]
+   },
+   "name": "four-pointed star medallion with spiral boss, chest her right",
+   "type": "medallion",
+   "also": [
+    "star",
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solid, domed centre",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral grooves",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "434 triangles, 3.5 x 2.6 x 2.3 cm, off skin median 14.89 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#09",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 890,
+    "centroid_cm": [
+     -3,
+     143,
+     -13
+    ]
+   },
+   "name": "star medallion with two hanging links, chest her left",
+   "type": "medallion",
+   "also": [
+    "chain",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "890 triangles, 5.4 x 2.6 x 2.2 cm, off skin median 16.59 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.996, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#10",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 456,
+    "centroid_cm": [
+     2,
+     142,
+     -13
+    ]
+   },
+   "name": "pair of interlocked oval chain links, chest her right",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "456 triangles, 3.0 x 1.1 x 0.9 cm, off skin median 16.86 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.987, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#11",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 434,
+    "centroid_cm": [
+     0,
+     142,
+     -14
+    ]
+   },
+   "name": "four-pointed star medallion with spiral boss, centre front",
+   "type": "medallion",
+   "also": [
+    "star"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid ornament riding the chest bones with the doublet (measured, no fixing modelled)",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral grooves",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "434 triangles, 4.0 x 3.2 x 2.2 cm, off skin median 23.74 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.995, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#12",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 1140,
+    "centroid_cm": [
+     0,
+     142,
+     -10
+    ]
+   },
+   "name": "shank buttons down the front button stand, three groups",
+   "type": "button",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "sit on the button stand, rigid on chest bones",
+    "edges": "closed solids with a short shank",
+    "ends": null,
+    "closure": "decorative; no buttonholes modelled",
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1140 triangles, 2.8 x 21.1 x 8.4 cm, off skin median 14.48 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.864, open sheet, 3 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#13",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 5390,
+    "centroid_cm": [
+     0,
+     139,
+     -2
+    ]
+   },
+   "name": "short-sleeved doublet with stand collar, button stand and short peplum",
+   "type": "bodice",
+   "also": [
+    "doublet",
+    "collar",
+    "jacket",
+    "peplum"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to spine, chest and upper-arm bones",
+    "edges": "single sheet, peplum hem turned",
+    "ends": null,
+    "closure": "centre-front button stand, buttons separate (#12)",
+    "modelled": "stand collar, sleeve caps, peplum",
+    "in_normal_map": "quilting and seams",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "5390 triangles, 72.8 x 47.8 x 29.0 cm, off skin median 19.18 mm",
+    "bones Neck_M, Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.271, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#14",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 7566,
+    "centroid_cm": [
+     0,
+     128,
+     3
+    ]
+   },
+   "name": "long fitted under-sleeves with stud buttons down the outer forearm, pair",
+   "type": "sleeve",
+   "also": [
+    "button",
+    "cuff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to arm bones",
+    "edges": "mostly single sheet (0.62)",
+    "ends": "top tucked under the short sleeve",
+    "closure": null,
+    "modelled": "sleeve and buttons",
+    "in_normal_map": "creases",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "7566 triangles, 120.2 x 25.9 x 16.8 cm, off skin median 7.92 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_L; max 4 influences",
+    "thickness share 0.622, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#15",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     120,
+     7
+    ]
+   },
+   "name": "spiral seal disc on the belt cord, pair",
+   "type": "medallion",
+   "also": [
+    "belt",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "sits on the cord join, rigid on the pelvis",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "spiral relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 10.4 x 2.2 x 0.9 cm, off skin median 20.02 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.89, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#16",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     0,
+     120,
+     5
+    ]
+   },
+   "name": "twisted belt cord with a spiral seal disc, pair",
+   "type": "cord",
+   "also": [
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist, rigid",
+    "edges": "cord a thin tube, disc a closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "cord twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "496 triangles, 21.8 x 2.3 x 3.3 cm, off skin median 19.3 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.912, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#17",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     0,
+     120,
+     0
+    ]
+   },
+   "name": "twisted belt cord with a spiral seal disc, lower pair",
+   "type": "cord",
+   "also": [
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist, rigid",
+    "edges": "thin tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "cord twist",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 27.1 x 2.3 x 6.8 cm, off skin median 15.47 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.938, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#18",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 320,
+    "centroid_cm": [
+     -2,
+     119,
+     -4
+    ]
+   },
+   "name": "thin curved chain lengths round the belt, four",
+   "type": "chain",
+   "also": [
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "lie on the belt line",
+    "edges": "thin strips",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "320 triangles, 26.9 x 4.2 x 20.7 cm, off skin median 17.22 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.983, open sheet, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#19",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     119,
+     -9
+    ]
+   },
+   "name": "spiral seal disc, pair, at the side belt joins",
+   "type": "medallion",
+   "also": [
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the pelvis",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 24.5 x 2.3 x 2.1 cm, off skin median 18.81 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.948, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#20",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     118,
+     2
+    ]
+   },
+   "name": "pendant disc hanging on two twisted cords from the belt, pair",
+   "type": "pendant",
+   "also": [
+    "cord",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cords looped over the belt; pendant rigid, not simulated",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles, 27.0 x 2.3 x 1.8 cm, off skin median 16.04 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.939, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#21",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     118,
+     6
+    ]
+   },
+   "name": "pendant disc on two twisted cords, second pair",
+   "type": "pendant",
+   "also": [
+    "cord",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 17.3 x 2.5 x 1.2 cm, off skin median 17.04 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.912, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#22",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 1784,
+    "centroid_cm": [
+     0,
+     117,
+     -3
+    ]
+   },
+   "name": "belt chain round the waist with small round studs and hanging drops",
+   "type": "chain",
+   "also": [
+    "belt",
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "round the waist on the belt line, rigid",
+    "edges": "thin tubes and closed beads",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1784 triangles, 29.9 x 7.2 x 21.5 cm, off skin median 17.93 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.976, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#23",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     117,
+     -14
+    ]
+   },
+   "name": "spiral seal disc, back pair",
+   "type": "medallion",
+   "also": [
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the pelvis",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 12.5 x 2.3 x 1.2 cm, off skin median 27.65 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.988, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#24",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 606,
+    "centroid_cm": [
+     1,
+     116,
+     -13
+    ]
+   },
+   "name": "curled leaf plate on the belt at centre front, with a stem tendril",
+   "type": "ornament",
+   "also": [
+    "leaf",
+    "belt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "laid over the belt, rigid",
+    "edges": "open curved plate",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "leaf veins",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "606 triangles, 15.3 x 6.0 x 4.9 cm, off skin median 21.73 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.891, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_CLT_Doublet_Rich_C_Body#25",
+   "match": {
+    "mesh": "HUM_F_CLT_Doublet_Rich_C_Body_Mesh",
+    "triangles": 734,
+    "centroid_cm": [
+     0,
+     116,
+     -15
+    ]
+   },
+   "name": "spiral boss buckle at centre front with the cord ends running into it",
+   "type": "buckle",
+   "also": [
+    "belt",
+    "medallion"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "sits on the belt front, rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": "decorative buckle; nothing threads through",
+    "modelled": null,
+    "in_normal_map": "spiral relief",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "734 triangles, 9.9 x 3.9 x 1.9 cm, off skin median 34.37 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.974, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

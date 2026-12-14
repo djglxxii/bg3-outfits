@@ -1,0 +1,184 @@
+{
+ "visual": "HUM_F_ARM_Cape_Protection",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Cape_Protection#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Protection_Mesh",
+    "triangles": 364,
+    "centroid_cm": [
+     0,
+     155,
+     3
+    ]
+   },
+   "name": "strap tab holding the capes, pair",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "364 triangles, 24.7 x 1.6 x 3.1 cm, off skin median 14.28 mm",
+    "bones Scapula_R, Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.602, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Protection#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Protection_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     10,
+     154,
+     1
+    ]
+   },
+   "name": "strap tab holding the cape, her side",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 2.7 x 1.3 x 3.4 cm, off skin median 14.74 mm",
+    "bones Scapula_R; max 2 influences; cloth-simulated",
+    "thickness share 0.825, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Protection#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Protection_Mesh",
+    "triangles": 172,
+    "centroid_cm": [
+     -10,
+     154,
+     1
+    ]
+   },
+   "name": "strap tab holding the cape, second",
+   "type": "strap",
+   "also": [
+    "tab",
+    "clasp"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "172 triangles, 2.6 x 1.2 x 3.2 cm, off skin median 14.58 mm",
+    "bones Scapula_L; max 2 influences; cloth-simulated",
+    "thickness share 0.887, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Protection#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Protection_Mesh",
+    "triangles": 851,
+    "centroid_cm": [
+     0,
+     149,
+     11
+    ]
+   },
+   "name": "shoulder mantle",
+   "type": "mantle",
+   "also": [
+    "capelet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "851 triangles, 29.4 x 17.2 x 13.8 cm, off skin median 21.03 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.598, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Cape_Protection#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Cape_Protection_Mesh",
+    "triangles": 1645,
+    "centroid_cm": [
+     0,
+     113,
+     17
+    ]
+   },
+   "name": "cape",
+   "type": "cape",
+   "also": [
+    "cloak"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1645 triangles, 56.7 x 91.8 x 28.0 cm, off skin median 92.33 mm",
+    "bones Root_M, Chest_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.252, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

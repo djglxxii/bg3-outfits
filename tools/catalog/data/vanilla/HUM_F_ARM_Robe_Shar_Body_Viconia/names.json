@@ -1,0 +1,900 @@
+{
+ "visual": "HUM_F_ARM_Robe_Shar_Body_Viconia",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 960,
+    "centroid_cm": [
+     0,
+     153,
+     3
+    ]
+   },
+   "name": "spiked pauldron fins, four",
+   "type": "pauldron",
+   "also": [
+    "fin",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the shoulder",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "960 triangles, 42.9 x 4.3 x 11.9 cm, off skin median 29.37 mm",
+    "bones Scapula_R, Shoulder_R_Twist_01, Scapula_L; max 4 influences",
+    "thickness share 0.863, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 3236,
+    "centroid_cm": [
+     0,
+     152,
+     5
+    ]
+   },
+   "name": "sculpted shoulder mantle with filigree and spikes, pair",
+   "type": "mantle",
+   "also": [
+    "pauldron",
+    "collar",
+    "filigree"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the shoulders",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "filigree",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 3,
+   "technique": [
+    "3236 triangles, 39.6 x 21.5 x 22.6 cm, off skin median 8.58 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.894, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 696,
+    "centroid_cm": [
+     0,
+     151,
+     11
+    ]
+   },
+   "name": "winged crest at the throat",
+   "type": "crest",
+   "also": [
+    "collar",
+    "brooch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid on the neck",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "696 triangles, 9.9 x 12.6 x 3.5 cm, off skin median 13.83 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.835, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 2484,
+    "centroid_cm": [
+     0,
+     150,
+     -5
+    ]
+   },
+   "name": "thorn chain over the shoulder, pair",
+   "type": "chain",
+   "also": [
+    "thorn",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "2484 triangles, 29.2 x 8.5 x 16.6 cm, off skin median 16.97 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.939, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 940,
+    "centroid_cm": [
+     0,
+     148,
+     3
+    ]
+   },
+   "name": "rounded shoulder cap, pair",
+   "type": "pauldron",
+   "also": [
+    "shoulder cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "lines",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "940 triangles, 55.7 x 10.7 x 13.4 cm, off skin median 8.96 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Scapula_R; max 4 influences",
+    "thickness share 0.827, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 1282,
+    "centroid_cm": [
+     0,
+     146,
+     0
+    ]
+   },
+   "name": "filigree back plate with spikes, pair",
+   "type": "plate",
+   "also": [
+    "filigree",
+    "back plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the upper back",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "filigree",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1282 triangles, 39.1 x 19.5 x 26.7 cm, off skin median 8.61 mm",
+    "bones Chest_M, Scapula_R, Scapula_L; max 4 influences",
+    "thickness share 0.203, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 1388,
+    "centroid_cm": [
+     0,
+     145,
+     -11
+    ]
+   },
+   "name": "thorn link with a gem on the chest, pair",
+   "type": "chain",
+   "also": [
+    "thorn",
+    "gem",
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1388 triangles, 16.8 x 3.3 x 4.0 cm, off skin median 16.66 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.925, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     144,
+     4
+    ]
+   },
+   "name": "upper-arm band, pair",
+   "type": "band",
+   "also": [
+    "arm band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "572 triangles, 72.3 x 13.6 x 12.7 cm, off skin median 5.62 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_R_Twist_02; max 4 influences",
+    "thickness share 0.908, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 676,
+    "centroid_cm": [
+     0,
+     142,
+     -13
+    ]
+   },
+   "name": "spider-leg crest on the chest",
+   "type": "crest",
+   "also": [
+    "brooch",
+    "spider"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "676 triangles, 9.8 x 17.8 x 8.0 cm, off skin median 22.65 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.936, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     142,
+     11
+    ]
+   },
+   "name": "spike on the back, pair",
+   "type": "spike",
+   "also": [
+    "thorn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 18.3 x 3.0 x 1.4 cm, off skin median 8.73 mm",
+    "bones Chest_M; max 2 influences",
+    "thickness share 0.823, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 3158,
+    "centroid_cm": [
+     0,
+     135,
+     -1
+    ]
+   },
+   "name": "deep-V bodice with pointed peplum front",
+   "type": "bodice",
+   "also": [
+    "vest",
+    "plunge"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "3158 triangles, 32.7 x 42.9 x 28.5 cm, off skin median 4.51 mm",
+    "bones Chest_M, Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.249, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 1552,
+    "centroid_cm": [
+     0,
+     131,
+     2
+    ]
+   },
+   "name": "fitted long sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1552 triangles, 119.2 x 34.9 x 14.5 cm, off skin median 3.45 mm",
+    "bones Elbow_R, Elbow_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.141, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 516,
+    "centroid_cm": [
+     0,
+     122,
+     6
+    ]
+   },
+   "name": "crescent horn on the back, pair",
+   "type": "ornament",
+   "also": [
+    "crescent",
+    "horn"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "516 triangles, 6.6 x 4.8 x 1.0 cm, off skin median 11.43 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.969, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 344,
+    "centroid_cm": [
+     0,
+     122,
+     5
+    ]
+   },
+   "name": "small arch ornament on the back, pair",
+   "type": "ornament",
+   "also": [
+    "arch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "344 triangles, 11.9 x 2.7 x 0.8 cm, off skin median 8.55 mm",
+    "bones Spine2_M; max 4 influences",
+    "thickness share 0.977, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 876,
+    "centroid_cm": [
+     0,
+     121,
+     4
+    ]
+   },
+   "name": "pointed arch ornament with leaf front, back, pair",
+   "type": "ornament",
+   "also": [
+    "arch",
+    "leaf"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "876 triangles, 20.0 x 5.0 x 3.5 cm, off skin median 10.74 mm",
+    "bones Spine2_M, Spine1_M; max 4 influences",
+    "thickness share 0.881, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 1516,
+    "centroid_cm": [
+     0,
+     121,
+     -1
+    ]
+   },
+   "name": "double arch ornament with ring mounts at the waist, pair",
+   "type": "ornament",
+   "also": [
+    "arch",
+    "belt ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1516 triangles, 25.3 x 4.9 x 8.5 cm, off skin median 7.04 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences",
+    "thickness share 0.932, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 764,
+    "centroid_cm": [
+     0,
+     120,
+     -7
+    ]
+   },
+   "name": "arch ornament with ring mount at the waist, pair",
+   "type": "ornament",
+   "also": [
+    "arch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "764 triangles, 24.0 x 4.3 x 4.8 cm, off skin median 5.2 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.939, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 756,
+    "centroid_cm": [
+     0,
+     118,
+     -10
+    ]
+   },
+   "name": "large arch ornament at the waist side, pair",
+   "type": "ornament",
+   "also": [
+    "arch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "756 triangles, 18.7 x 4.3 x 2.6 cm, off skin median 7.08 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.913, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 352,
+    "centroid_cm": [
+     0,
+     117,
+     -12
+    ]
+   },
+   "name": "small arch ornament with ring cups, pair",
+   "type": "ornament",
+   "also": [
+    "arch"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "352 triangles, 13.1 x 2.9 x 1.6 cm, off skin median 6.34 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.979, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 406,
+    "centroid_cm": [
+     0,
+     117,
+     -12
+    ]
+   },
+   "name": "centre arch ornament with leaf front",
+   "type": "ornament",
+   "also": [
+    "arch",
+    "buckle"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "406 triangles, 5.5 x 6.9 x 0.8 cm, off skin median 8.04 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.803, closed"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 1332,
+    "centroid_cm": [
+     0,
+     116,
+     -2
+    ]
+   },
+   "name": "bead-and-disc belt chain round the hips",
+   "type": "chain",
+   "also": [
+    "belt",
+    "bead",
+    "disc"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solids",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1332 triangles, 35.6 x 8.8 x 18.1 cm, off skin median 18.1 mm",
+    "bones Spine1_M, Root_M; max 4 influences",
+    "thickness share 0.918, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     113,
+     -12
+    ]
+   },
+   "name": "embossed disc and bead, pair",
+   "type": "disc",
+   "also": [
+    "coin",
+    "bead"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 19.2 x 1.9 x 1.3 cm, off skin median 20.08 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.83, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 896,
+    "centroid_cm": [
+     0,
+     113,
+     -3
+    ]
+   },
+   "name": "loose embossed discs on the hip chain",
+   "type": "disc",
+   "also": [
+    "coin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "896 triangles, 35.3 x 5.3 x 15.1 cm, off skin median 26.66 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 1.0, closed, mirrored pair, 4 repeats"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 256,
+    "centroid_cm": [
+     0,
+     113,
+     -3
+    ]
+   },
+   "name": "large embossed disc, pair",
+   "type": "disc",
+   "also": [
+    "medallion",
+    "coin"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "256 triangles, 37.5 x 3.4 x 4.2 cm, off skin median 33.11 mm",
+    "bones Root_M; max 4 influences",
+    "thickness share 0.924, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Robe_Shar_Body_Viconia#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Robe_Shar_Body_A_Mesh",
+    "triangles": 982,
+    "centroid_cm": [
+     0,
+     110,
+     -6
+    ]
+   },
+   "name": "pointed front flap with tooled swirls",
+   "type": "loincloth",
+   "also": [
+    "flap",
+    "panel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the hips",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "swirls",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "982 triangles, 36.1 x 27.3 x 27.2 cm, off skin median 26.22 mm",
+    "bones Root_M, Spine1_M; max 4 influences",
+    "thickness share 0.418, closed"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

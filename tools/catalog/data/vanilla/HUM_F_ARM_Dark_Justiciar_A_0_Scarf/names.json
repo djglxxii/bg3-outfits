@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_ARM_Dark_Justiciar_A_0_Scarf",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Dark_Justiciar_A_0_Scarf#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Dark_Justiciar_A_0_Scarf_Mesh",
+    "triangles": 1295,
+    "centroid_cm": [
+     0,
+     157,
+     1
+    ]
+   },
+   "name": "wrapped scarf at the neck",
+   "type": "scarf",
+   "also": [
+    "cowl"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1295 triangles, 16.8 x 17.1 x 18.5 cm, off skin median 29.26 mm",
+    "bones Neck_M, Chest_M, Scapula_R; max 4 influences",
+    "thickness share 0.115, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

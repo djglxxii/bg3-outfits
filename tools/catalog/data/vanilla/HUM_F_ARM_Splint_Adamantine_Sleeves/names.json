@@ -1,0 +1,72 @@
+{
+ "visual": "HUM_F_ARM_Splint_Adamantine_Sleeves",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Sleeves#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Sleeves_Mesh",
+    "triangles": 342,
+    "centroid_cm": [
+     0,
+     132,
+     8
+    ]
+   },
+   "name": "strap down the arm, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "342 triangles, 87.2 x 10.5 x 4.3 cm, off skin median 8.26 mm",
+    "bones Shoulder_R, Shoulder_L, Elbow_R; max 4 influences",
+    "thickness share 0.456, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Splint_Adamantine_Sleeves#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Splint_Adamantine_Sleeves_Mesh",
+    "triangles": 902,
+    "centroid_cm": [
+     0,
+     126,
+     1
+    ]
+   },
+   "name": "fitted forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "902 triangles, 124.4 x 22.6 x 15.4 cm, off skin median 5.29 mm",
+    "bones Wrist_R, Wrist_L, Elbow_Twist_R; max 4 influences",
+    "thickness share 0.165, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

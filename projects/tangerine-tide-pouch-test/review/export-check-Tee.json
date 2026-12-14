@@ -37,14 +37,14 @@
    "detail": ""
   },
   {
-   "status": "ok",
+   "status": "fail",
    "check": "every face has UV area",
-   "detail": ""
+   "detail": "6 faces collapse to a point or line in UV space"
   },
   {
    "status": "warn",
    "check": "no UV overlaps",
-   "detail": "75.00% of used texels are shared by two faces; baked detail needs unique UVs"
+   "detail": "77.25% of used texels are shared by two faces; baked detail needs unique UVs"
   },
   {
    "status": "ok",
@@ -79,7 +79,7 @@
   {
    "status": "ok",
    "check": "no local dents on dense cloth",
-   "detail": "18118 dense vertices judged"
+   "detail": "40265 dense vertices judged"
   },
   {
    "status": "ok",
@@ -94,35 +94,35 @@
   {
    "status": "warn",
    "check": "faces point away from the body",
-   "detail": "9304 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+   "detail": "20182 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
   }
  ],
  "metrics": {
-  "vertices": 18992,
-  "faces": 18996,
+  "vertices": 40313,
+  "faces": 40366,
   "bones": 82,
   "uv_fill_percent": 0.1,
-  "uv_overlap_percent": 75.0,
+  "uv_overlap_percent": 77.25,
   "uv_folded_triangles": 0,
   "uv_triangles_wound_against_their_side": 0,
   "texels_per_metre_at_2048": 126,
-  "triangles": 37992,
-  "edge_length_p95_mm": 9.5,
-  "edges_over_15mm_percent": 0.1,
-  "dense_vertices_judged_for_dents": 18118,
+  "triangles": 80634,
+  "edge_length_p95_mm": 6.1,
+  "edges_over_15mm_percent": 0.0,
+  "dense_vertices_judged_for_dents": 40265,
   "self_intersecting_faces": 0,
   "body": "HUM_F_NKD_Body_A_Mesh",
   "rest_offset_mm": {
-   "p5": 2.2,
-   "median": 5.7,
-   "p95": 21.3
+   "p5": 2.1,
+   "median": 4.5,
+   "p95": 17.1
   },
-  "inward_facing_faces_near_body": 9304
+  "inward_facing_faces_near_body": 20182
  },
  "poses": {},
  "summary": {
-  "fail": 0,
+  "fail": 1,
   "warn": 4,
-  "ok": 15
+  "ok": 14
  }
 }

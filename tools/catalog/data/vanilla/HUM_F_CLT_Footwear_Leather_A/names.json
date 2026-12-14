@@ -1,0 +1,41 @@
+{
+ "visual": "HUM_F_CLT_Footwear_Leather_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_Footwear_Leather_A#01",
+   "match": {
+    "mesh": "HUM_F_CLT_Footwear_Leather_A_Mesh",
+    "triangles": 1896,
+    "centroid_cm": [
+     0,
+     9,
+     3
+    ]
+   },
+   "name": "boot (ankle bootie), pair",
+   "type": "boot",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1896 triangles, 31.1 x 17.3 x 28.2 cm, off skin median 10.9 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 3 influences",
+    "thickness share 0.162, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

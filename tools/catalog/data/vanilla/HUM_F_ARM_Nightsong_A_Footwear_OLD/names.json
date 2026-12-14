@@ -1,0 +1,305 @@
+{
+ "visual": "HUM_F_ARM_Nightsong_A_Footwear_OLD",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 1736,
+    "centroid_cm": [
+     0,
+     26,
+     5
+    ]
+   },
+   "name": "boot shaft, pair",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1736 triangles, 31.0 x 30.3 x 12.6 cm, off skin median 4.05 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.153, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 852,
+    "centroid_cm": [
+     0,
+     22,
+     11
+    ]
+   },
+   "name": "shin band",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "852 triangles, 23.1 x 1.9 x 1.1 cm, off skin median 8.67 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.943, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     0,
+     21,
+     11
+    ]
+   },
+   "name": "strap, 3",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 18.4 x 2.4 x 0.4 cm, off skin median 8.73 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 1112,
+    "centroid_cm": [
+     0,
+     13,
+     6
+    ]
+   },
+   "name": "shin band, second",
+   "type": "band",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1112 triangles, 25.5 x 3.8 x 8.8 cm, off skin median 2.98 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.971, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     12,
+     2
+    ]
+   },
+   "name": "strap, 5",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 16.5 x 2.6 x 2.0 cm, off skin median 4.43 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     12,
+     6
+    ]
+   },
+   "name": "strap, 6",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 13.6 x 2.6 x 2.6 cm, off skin median 6.92 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     11,
+     3
+    ]
+   },
+   "name": "strap, 7",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 25.1 x 2.6 x 2.4 cm, off skin median 1.88 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     11,
+     10
+    ]
+   },
+   "name": "strap, 8",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 20.3 x 2.6 x 0.7 cm, off skin median 4.48 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Nightsong_A_Footwear_OLD#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Nightsong_A_Footwear_Mesh",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     11,
+     7
+    ]
+   },
+   "name": "strap, 9",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "144 triangles, 25.3 x 2.6 x 2.5 cm, off skin median 2.88 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,874 @@
+{
+ "visual": "HUM_F_ARM_Myrkul_Plate_Body_C",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 864,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "spiked round disc plates on the collar, eight",
+   "type": "boss",
+   "also": [
+    "stud",
+    "spike"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "864 triangles, 20.6 x 9.0 x 16.9 cm, off skin median 14.31 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.701, closed, 8 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 472,
+    "centroid_cm": [
+     0,
+     154,
+     1
+    ]
+   },
+   "name": "thin wire ring round the collar",
+   "type": "trim",
+   "also": [
+    "ring"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "472 triangles, 18.4 x 6.8 x 14.4 cm, off skin median 9.96 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 1.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     153,
+     10
+    ]
+   },
+   "name": "spiked disc plate at the neck, pair",
+   "type": "boss",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 15.9 x 4.3 x 3.4 cm, off skin median 14.93 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.42, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 1188,
+    "centroid_cm": [
+     0,
+     152,
+     2
+    ]
+   },
+   "name": "shoulder yoke plate",
+   "type": "plate",
+   "also": [
+    "yoke"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1188 triangles, 30.9 x 9.9 x 21.8 cm, off skin median 14.06 mm",
+    "bones Scapula_R, Scapula_L, Chest_M; max 4 influences",
+    "thickness share 0.704, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     149,
+     -7
+    ]
+   },
+   "name": "spiked disc plate on the chest, pair",
+   "type": "boss",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 18.8 x 3.5 x 3.8 cm, off skin median 12.95 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences",
+    "thickness share 0.509, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 216,
+    "centroid_cm": [
+     0,
+     147,
+     -9
+    ]
+   },
+   "name": "spiked disc plate on the chest, second, pair",
+   "type": "boss",
+   "also": [
+    "stud"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "216 triangles, 9.8 x 3.7 x 3.7 cm, off skin median 16.2 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.375, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 228,
+    "centroid_cm": [
+     0,
+     143,
+     -9
+    ]
+   },
+   "name": "pointed plate on the chest, pair",
+   "type": "plate",
+   "also": [
+    "shield"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "228 triangles, 29.8 x 9.2 x 6.5 cm, off skin median 15.84 mm",
+    "bones Chest_M; max 4 influences",
+    "thickness share 0.898, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 336,
+    "centroid_cm": [
+     0,
+     142,
+     -11
+    ]
+   },
+   "name": "strap slide on the chest, pair",
+   "type": "keeper",
+   "also": [
+    "slide"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "336 triangles, 24.1 x 4.1 x 3.5 cm, off skin median 11.73 mm",
+    "bones Chest_M; max 3 influences",
+    "thickness share 0.36, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     138,
+     0
+    ]
+   },
+   "name": "pointed couter plate, pair",
+   "type": "couter",
+   "also": [
+    "elbow cop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "572 triangles, 52.1 x 4.9 x 2.0 cm, off skin median 11.65 mm",
+    "bones Shoulder_R_Twist_01, Shoulder_L_Twist_01, Shoulder_L_Twist_02; max 4 influences",
+    "thickness share 0.917, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 6110,
+    "centroid_cm": [
+     0,
+     136,
+     1
+    ]
+   },
+   "name": "long-sleeved padded tunic",
+   "type": "tunic",
+   "also": [
+    "gambeson"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "6110 triangles, 120.3 x 51.6 x 28.3 cm, off skin median 7.53 mm",
+    "bones Spine1_M, Chest_M, Shoulder_R_Twist_01; max 4 influences",
+    "thickness share 0.145, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 1500,
+    "centroid_cm": [
+     0,
+     136,
+     -13
+    ]
+   },
+   "name": "chest plate",
+   "type": "breastplate",
+   "also": [
+    "plate"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1500 triangles, 26.6 x 21.1 x 11.4 cm, off skin median 15.79 mm",
+    "bones Chest_M, Spine2_M; max 4 influences",
+    "thickness share 0.481, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 572,
+    "centroid_cm": [
+     0,
+     130,
+     0
+    ]
+   },
+   "name": "pointed vambrace plate, pair",
+   "type": "vambrace",
+   "also": [
+    "bracer"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "572 triangles, 81.4 x 4.8 x 1.5 cm, off skin median 9.38 mm",
+    "bones Elbow_R, Elbow_L; max 3 influences",
+    "thickness share 0.917, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     0,
+     116,
+     3
+    ]
+   },
+   "name": "strap round the waist, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 28.2 x 5.7 x 3.6 cm, off skin median 10.29 mm",
+    "bones Spine1_M; max 4 influences",
+    "thickness share 0.901, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Upperbody_C_Mesh",
+    "triangles": 732,
+    "centroid_cm": [
+     0,
+     115,
+     -8
+    ]
+   },
+   "name": "strap round the waist, second, pair",
+   "type": "strap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "732 triangles, 27.9 x 6.3 x 3.0 cm, off skin median 10.47 mm",
+    "bones Spine1_M; max 3 influences",
+    "thickness share 0.914, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     110,
+     -15
+    ]
+   },
+   "name": "skull at the waist",
+   "type": "skull",
+   "also": [
+    "ornament"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 8.9 x 8.6 x 2.4 cm, off skin median 38.07 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.199, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     -9,
+     109,
+     -2
+    ]
+   },
+   "name": "riveted strap across the hip, her left",
+   "type": "strap",
+   "also": [
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 19.3 x 13.4 x 23.1 cm, off skin median 7.75 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.654, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 308,
+    "centroid_cm": [
+     0,
+     106,
+     -1
+    ]
+   },
+   "name": "long side panel, pair",
+   "type": "panel",
+   "also": [
+    "tabard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "308 triangles, 48.7 x 23.6 x 7.0 cm, off skin median 36.49 mm",
+    "bones Root_M, Hip_L_Twist_01, Hip_R_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.038, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 1644,
+    "centroid_cm": [
+     0,
+     105,
+     -1
+    ]
+   },
+   "name": "shield-shaped thigh plate, pair",
+   "type": "tasset",
+   "also": [
+    "shield"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1644 triangles, 46.8 x 28.8 x 18.9 cm, off skin median 25.11 mm",
+    "bones Root_M, Spine1_M, Hip_L_Twist_01; max 4 influences; cloth-simulated",
+    "thickness share 0.339, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 280,
+    "centroid_cm": [
+     0,
+     104,
+     -13
+    ]
+   },
+   "name": "chevron plate at the hip, pair",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "280 triangles, 11.8 x 14.1 x 2.1 cm, off skin median 32.87 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.34, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     0,
+     103,
+     -12
+    ]
+   },
+   "name": "chevron plate, second, pair",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 17.9 x 16.9 x 3.2 cm, off skin median 37.39 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.162, closed, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 368,
+    "centroid_cm": [
+     10,
+     103,
+     -1
+    ]
+   },
+   "name": "riveted strap across the hip, her right",
+   "type": "strap",
+   "also": [
+    "rivet"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "368 triangles, 20.4 x 25.3 x 25.8 cm, off skin median 7.8 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.75, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 616,
+    "centroid_cm": [
+     0,
+     96,
+     -13
+    ]
+   },
+   "name": "front plate at the hips",
+   "type": "plate",
+   "also": [
+    "fauld"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "616 triangles, 18.4 x 27.6 x 4.7 cm, off skin median 64.95 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.786, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 474,
+    "centroid_cm": [
+     0,
+     81,
+     -13
+    ]
+   },
+   "name": "pendant strip at the front",
+   "type": "pendant",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "474 triangles, 12.1 x 35.8 x 2.2 cm, off skin median 90.54 mm",
+    "bones Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.707, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 802,
+    "centroid_cm": [
+     0,
+     80,
+     -12
+    ]
+   },
+   "name": "long front panel",
+   "type": "panel",
+   "also": [
+    "tabard"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "802 triangles, 21.3 x 90.5 x 5.9 cm, off skin median 80.9 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.198, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_Myrkul_Plate_Body_C#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Myrkul_Plate_Lowerbody_C_Mesh",
+    "triangles": 1582,
+    "centroid_cm": [
+     0,
+     71,
+     6
+    ]
+   },
+   "name": "long back skirt",
+   "type": "skirt",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1582 triangles, 55.1 x 102.7 x 31.5 cm, off skin median 67.06 mm",
+    "bones Knee_R, Knee_L, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.041, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

@@ -1,0 +1,1198 @@
+{
+ "visual": "HUM_F_ECD_Vampiress_Body_v3",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#01",
+   "match": {
+    "mesh": "Body.Choker.v3",
+    "triangles": 538,
+    "centroid_cm": [
+     0,
+     159,
+     1
+    ]
+   },
+   "name": "embossed lace choker band, a plain tube with scalloped lace cut by alpha",
+   "type": "choker",
+   "also": [
+    "lace",
+    "collar"
+   ],
+   "features": [
+    {
+     "type": "choker",
+     "note": "tube round the neck, 12 cm across, flaring away from the neck"
+    },
+    {
+     "type": "lace",
+     "note": "scalloped openwork top and bottom edges and lace body by alpha; relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "closed ring round the neck, skinned Neck_M 249 / Chest_M 28 / Head_M 21, max 3 (measured)",
+    "edges": "open sheet, thickness share 0.0 (measured): one paper layer, the lace edges are alpha cut-outs",
+    "ends": null,
+    "closure": "none modelled; a continuous ring",
+    "modelled": "a smooth tube only",
+    "in_normal_map": "lace scrolls, beads and rows of dots",
+    "in_colour_only": "lace openwork by alpha (from the textured view)"
+   },
+   "notes": "Cheap way to get a detailed lace collar: a low tube plus an alpha-tested lace texture. Single sided with no inner layer.",
+   "reference_value": 3,
+   "technique": [
+    "538 triangles, 12 x 13 x 11 cm, own material and 1024 maps (Choker_V3 BM/NM/PM), 4,927 texels/m",
+    "CHAR_BASE_AlphaTest: the lace outline is alpha, the mesh is a plain tube",
+    "off-skin median 46 mm, p10 11, p90 77 (measured): it flares well clear of the neck"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "base band; the scroll ornaments #02, #03, #05 touch it"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#02",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 248,
+    "centroid_cm": [
+     0,
+     157,
+     7
+    ]
+   },
+   "name": "scroll ornament pair at the collar, two curled spirals joined by a point",
+   "type": "medallion",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "twin spiral scroll with a pointed centre"
+    },
+    {
+     "type": "embossing",
+     "note": "ribbed spiral relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "touches the choker #01 and the other scrolls #03, #04 (measured); Chest_M only, max 3",
+    "edges": "open sheet (open back), thickness share 0.35 (measured): a relief shell, no back face",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat outline with raised spiral edges",
+    "in_normal_map": "ribbing and spiral grooves",
+    "in_colour_only": "dark metal colour"
+   },
+   "notes": "Locator inset shows it at the back of the collar (from the picture). Modelled solid front, open behind against the skin.",
+   "reference_value": 2,
+   "technique": [
+    "248 triangles for the pair, 12 x 4 x 4 cm, off-skin 7.5 mm",
+    "Body.Neck.C material, 4,042 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "ornament on the collar"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#03",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 252,
+    "centroid_cm": [
+     0,
+     156,
+     2
+    ]
+   },
+   "name": "scroll ornament pair at the side of the collar",
+   "type": "medallion",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "twin spiral scroll"
+    },
+    {
+     "type": "embossing",
+     "note": "spiral ribbing in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "touches the choker #01 and scrolls #02, #05 (measured); Neck_M 130 / Chest_M 64, max 3",
+    "edges": "open sheet, thickness share 0.45 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "outline and raised spirals",
+    "in_normal_map": "ribbing",
+    "in_colour_only": "dark metal colour"
+   },
+   "notes": "Same scroll as #02, turned and placed further round; the side position is from the locator inset.",
+   "reference_value": 2,
+   "technique": [
+    "252 triangles for the pair, 16 x 4 x 6 cm, off-skin 7.3 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "ornament on the collar"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#04",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 164,
+    "centroid_cm": [
+     0,
+     156,
+     8
+    ]
+   },
+   "name": "teardrop plaque with three bead drops at the back of the collar",
+   "type": "medallion",
+   "also": [
+    "pendant",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "teardrop plaque with a flower and scroll motif"
+    },
+    {
+     "type": "pendant",
+     "note": "three short drops on wire loops under the plaque, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "touches scroll #02 (measured); Chest_M only, max 2",
+    "edges": "open sheet, thickness share 0.16 (measured): front shell only",
+    "ends": "three bead drops, fixed in place",
+    "closure": null,
+    "modelled": "plaque, wire loops and three beads",
+    "in_normal_map": "flower and scroll motif",
+    "in_colour_only": "dark metal colour"
+   },
+   "notes": "Locator inset is a back view, so this sits at the back of the collar (from the picture). Drops are modelled but rigid with the plaque.",
+   "reference_value": 2,
+   "technique": [
+    "164 triangles, 3 x 5 x 2 cm, off-skin 5.4 mm, 4,387 texels/m",
+    "the motif is normal map only on a flat plaque"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "ornament"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#05",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 348,
+    "centroid_cm": [
+     0,
+     153,
+     -3
+    ]
+   },
+   "name": "scroll ornament pair at the front of the collar, under the butterfly",
+   "type": "medallion",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "large open scroll with two spirals"
+    },
+    {
+     "type": "embossing",
+     "note": "ribbed relief in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "touches choker #01, scroll #03, butterfly #08 and plaque #09 (measured); Chest_M only",
+    "edges": "open sheet, thickness share 0.44 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "outline and raised spirals",
+    "in_normal_map": "ribbing",
+    "in_colour_only": "dark metal colour"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "348 triangles for the pair, 10 x 5 x 4 cm, off-skin 10.6 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "ornament linking the collar to the butterfly"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#06",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     153,
+     4
+    ]
+   },
+   "name": "thin neck chain, flat strip with the links in alpha, draped from the collar sides over the collarbones",
+   "type": "chain",
+   "also": [
+    "necklace"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "one flat strip, links drawn by alpha and normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "ends at the collar sides and runs to the back (touches #07, #10, #11, #17; measured); Chest_M 113 / Scapula 55+20, max 4",
+    "edges": "open sheet, thickness share 0.54 (measured, it overlaps #07)",
+    "ends": "ends cut square into the collar ornaments (from the picture)",
+    "closure": null,
+    "modelled": "a flat strip only",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links by alpha; brown metal"
+   },
+   "notes": "The usual cheap chain: a ribbon with an alpha link pattern. Seen edge-on it vanishes.",
+   "reference_value": 3,
+   "technique": [
+    "184 triangles for 20 x 5 x 16 cm of chain: about 9 triangles per cm",
+    "a card chain: 1 quad strip, links in the texture"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "upper of two neck chains"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#07",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     153,
+     2
+    ]
+   },
+   "name": "second thin neck chain, flat alpha strip with a small ring at one end",
+   "type": "chain",
+   "also": [
+    "necklace",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "flat strip, links in alpha"
+    },
+    {
+     "type": "ring",
+     "note": "small ring at one end that the blade drop hangs on (from the picture)"
+    }
+   ],
+   "construction": {
+    "held_by": "from the collar sides round the back; touches #06, #10, #11, #17, #18 (measured); Chest_M 152 / Scapula, max 4",
+    "edges": "open sheet, thickness share 0.62 (measured)",
+    "ends": "one end a ring carrying drop #10/#11, the other runs into the back chains #17 (from the pictures)",
+    "closure": null,
+    "modelled": "flat strip; end ring",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links by alpha"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "264 triangles, 20 x 5 x 17 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "lower neck chain carrying the blade drops"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#08",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     152,
+     -5
+    ]
+   },
+   "name": "butterfly brooch at the centre front of the collar",
+   "type": "brooch",
+   "also": [
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "brooch",
+     "note": "butterfly with open wing panels, antennae and side spurs, all modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "centre front under the collar; touches scrolls #05 and the star #12 and snake drops #13 below it (measured); Chest_M only, max 3",
+    "edges": "open sheet, thickness share 0.13 (measured): front shell, raised rims",
+    "ends": null,
+    "closure": null,
+    "modelled": "outline, body, antennae, rimmed wing cells",
+    "in_normal_map": "rim detail",
+    "in_colour_only": "two-tone: brown rims, black wing panels"
+   },
+   "notes": "The same butterfly design returns on the heels (Boots #01) at about twice the triangles.",
+   "reference_value": 3,
+   "technique": [
+    "312 triangles, 6 x 5 x 3 cm, off-skin 17.6 mm, 4,397 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "centre brooch; the star #12 hangs from it"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#09",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 164,
+    "centroid_cm": [
+     0,
+     151,
+     -5
+    ]
+   },
+   "name": "teardrop plaque with three bead drops at the front of the collar",
+   "type": "medallion",
+   "also": [
+    "pendant"
+   ],
+   "features": [
+    {
+     "type": "medallion",
+     "note": "teardrop plaque, flower motif"
+    },
+    {
+     "type": "pendant",
+     "note": "three modelled bead drops"
+    }
+   ],
+   "construction": {
+    "held_by": "touches scroll #05 (measured); Chest_M only, max 3",
+    "edges": "open sheet, thickness share 0.01 (measured)",
+    "ends": "fixed bead drops",
+    "closure": null,
+    "modelled": "plaque and beads",
+    "in_normal_map": "flower motif",
+    "in_colour_only": "dark metal"
+   },
+   "notes": "Same mesh as #04, at the front (locator inset is a front view).",
+   "reference_value": 1,
+   "technique": [
+    "164 triangles, 3 x 6 x 2 cm, off-skin 8.6 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "ornament"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#10",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 256,
+    "centroid_cm": [
+     4,
+     150,
+     -7
+    ]
+   },
+   "name": "curved blade drop hung on a ring, her right, at the top of the chest",
+   "type": "pendant",
+   "also": [
+    "ring",
+    "charm"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "s-curved blade with a hooked tip and a ball end"
+    },
+    {
+     "type": "ring",
+     "note": "modelled jump ring at the top"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs on the end of the neck chain (touches #06, #07, #12, #13; measured); Chest_M only, max 3, not cloth",
+    "edges": "closed solid (0 boundary edges), thickness share 0.93 (measured)",
+    "ends": "ring at the top, ball at the tip",
+    "closure": null,
+    "modelled": "ring, blade and ball",
+    "in_normal_map": null,
+    "in_colour_only": "brown metal"
+   },
+   "notes": "A hanging piece that does not swing: it is a closed solid skinned to the chest.",
+   "reference_value": 2,
+   "technique": [
+    "256 triangles, 4 x 4 x 4 cm, 5,945 texels/m",
+    "fixed, not simulated: skinned rigidly to Chest_M"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "drop"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#11",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 176,
+    "centroid_cm": [
+     -3,
+     149,
+     -7
+    ]
+   },
+   "name": "curved blade drop hung on a ring, her left",
+   "type": "pendant",
+   "also": [
+    "ring",
+    "charm"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "s-curved blade with ball end"
+    },
+    {
+     "type": "ring",
+     "note": "jump ring at the top"
+    }
+   ],
+   "construction": {
+    "held_by": "on the neck chain end (touches #06, #07, #12, #13; measured); Chest_M only",
+    "edges": "closed solid, thickness share 0.91 (measured)",
+    "ends": "ring at the top, ball at the tip",
+    "closure": null,
+    "modelled": "ring, blade, ball",
+    "in_normal_map": null,
+    "in_colour_only": "brown metal"
+   },
+   "notes": "Mirror of #10 with fewer triangles (176 against 256).",
+   "reference_value": 1,
+   "technique": [
+    "176 triangles, 4 x 4 x 4 cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "drop"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#12",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 668,
+    "centroid_cm": [
+     0,
+     148,
+     -8
+    ]
+   },
+   "name": "star brooch with a domed cabochon ringed by twelve beads, between the breasts",
+   "type": "brooch",
+   "also": [
+    "gem",
+    "medallion"
+   ],
+   "features": [
+    {
+     "type": "brooch",
+     "note": "eight-point openwork star"
+    },
+    {
+     "type": "gem",
+     "note": "domed centre cabochon and a ring of 12 beads, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs below the butterfly #08 (measured hangs_from #08); Chest_M only, max 2",
+    "edges": "open sheet (back open), thickness share 0.70 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "openwork star, cabochon, 12 beads",
+    "in_normal_map": "rim bevels",
+    "in_colour_only": "black star, brown cabochon and beads"
+   },
+   "notes": "Small but fully modelled; the star outline is the same as the earrings (Headwear #14). cut for the larger-bust body: structure only.",
+   "reference_value": 3,
+   "technique": [
+    "668 triangles, 4 x 3 x 3 cm, 10,108 texels/m: the densest texture in the outfit",
+    "openwork cut in the mesh, not alpha"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "centre jewel"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#13",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 312,
+    "centroid_cm": [
+     0,
+     148,
+     -9
+    ]
+   },
+   "name": "snake-head drop pair, scaled heads hanging from the star",
+   "type": "pendant",
+   "also": [
+    "charm"
+   ],
+   "features": [
+    {
+     "type": "pendant",
+     "note": "snake head and neck"
+    },
+    {
+     "type": "charm",
+     "note": "scales in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the butterfly/star cluster (measured hangs_from #08; touches #12, #14); Chest_M only, max 3",
+    "edges": "closed solid, thickness share 0.50 (measured)",
+    "ends": "head up, tapering tail down",
+    "closure": null,
+    "modelled": "head and body",
+    "in_normal_map": "scales",
+    "in_colour_only": "brown"
+   },
+   "notes": "Called snake-scale drops in the brief; the picture shows snake heads. cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "312 triangles for the pair, 6 x 4 x 4 cm",
+    "rigid on Chest_M, not cloth"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "drops"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#14",
+   "match": {
+    "mesh": "Body.Neck.C",
+    "triangles": 264,
+    "centroid_cm": [
+     0,
+     146,
+     -11
+    ]
+   },
+   "name": "black crystal drop on two linked rings, at the bottom of the chest cluster",
+   "type": "pendant",
+   "also": [
+    "gem",
+    "ring"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "bipyramid crystal, flat shaded"
+    },
+    {
+     "type": "ring",
+     "note": "three interlocked rings, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the snake drops (measured hangs_from #13); Chest_M only, max 3, not cloth",
+    "edges": "closed solid, thickness share 0.95 (measured)",
+    "ends": "rings at the top, crystal point at the bottom",
+    "closure": null,
+    "modelled": "three rings and the crystal",
+    "in_normal_map": null,
+    "in_colour_only": "black crystal, brown rings"
+   },
+   "notes": "Modelled interlocked rings, but nothing swings: the whole chain of drops is rigid on Chest_M.",
+   "reference_value": 3,
+   "technique": [
+    "264 triangles, 1 x 4 x 2 cm, off-skin 27 mm",
+    "fixed: no cloth flag or physics proxy for Body.Neck.C"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-neck-jewel",
+    "what": "jewelled collar and chest cluster: lace choker, scroll ornaments, plaques, chains, butterfly, star, snake drops, crystal",
+    "role": "lowest drop"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#15",
+   "match": {
+    "mesh": "Body.Main.A",
+    "triangles": 1646,
+    "centroid_cm": [
+     0,
+     136,
+     -8
+    ]
+   },
+   "name": "lace cup frame pair with a long side wing running round under the arm",
+   "type": "bra",
+   "also": [
+    "lace",
+    "strap"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "lace cup over each breast"
+    },
+    {
+     "type": "lace",
+     "note": "scalloped lace top edge by alpha, motif in the normal map"
+    },
+    {
+     "type": "strap",
+     "note": "long tapered side band ending in a spur toward the back"
+    }
+   ],
+   "construction": {
+    "held_by": "on the breasts, Chest_M only 928, max 3 (measured); the gown panels and vines meet its edge (touches #16, #20, #22)",
+    "edges": "open sheet, thickness share 0.55 (measured)",
+    "ends": "side band ends in a pointed spur (from the picture)",
+    "closure": "none modelled",
+    "modelled": "cup shell and side band",
+    "in_normal_map": "lace motif and bead rows",
+    "in_colour_only": "black lace"
+   },
+   "notes": "cut for the larger-bust body: structure only. The cups are where the gown and vines start; nothing visible holds them but the body.",
+   "reference_value": 2,
+   "technique": [
+    "1,646 triangles for the pair, 28 x 15 x 31 cm",
+    "off-skin median 28 mm: not meaningful at the bust"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-gown",
+    "what": "panelled floor-length gown skirt on cloth physics, open at the front over the filigree panel and lace briefs",
+    "role": "bodice cups"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#16",
+   "match": {
+    "mesh": "Body.Main.A",
+    "triangles": 720,
+    "centroid_cm": [
+     0,
+     131,
+     -17
+    ]
+   },
+   "name": "front vine pair running from the top of each cup down to meet at the navel",
+   "type": "filigree",
+   "also": [
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "two thorny vines with snake-head tops, joined into one stem low down"
+    }
+   ],
+   "construction": {
+    "held_by": "lies over the cups and abdomen (touches #15, #17, #19, #20, #23; measured); Chest_M 222 / Spine1 88 / Spine2 52, max 3",
+    "edges": "closed tubes (0 boundary edges), thickness share 0.19 (measured)",
+    "ends": "snake-head tops at the cup tops, single point at the navel",
+    "closure": null,
+    "modelled": "round tubes with thorns",
+    "in_normal_map": "scale texture",
+    "in_colour_only": "brown"
+   },
+   "notes": "cut for the larger-bust body: structure only. Reads as a frame round the bust and the front opening.",
+   "reference_value": 3,
+   "technique": [
+    "720 triangles, 14 x 34 x 7 cm, off-skin median 37 mm (bust: not meaningful), 2,572 texels/m",
+    "modelled tubes, not cards"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-vines",
+    "what": "filigree vines and chains over the front, back and hips",
+    "role": "front vines"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#17",
+   "match": {
+    "mesh": "Body.Main.A",
+    "triangles": 332,
+    "centroid_cm": [
+     2,
+     130,
+     -1
+    ]
+   },
+   "name": "back chains: flat alpha chain strips crossing the back from the neck to the waist",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "three flat strips, links by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "from the neck chains #06/#07 down the back to the waist chain (touches #06, #07, #16, #18, #19, #20; measured); Spine2 184 / Chest 122 / Spine1 38, max 4",
+    "edges": "open sheet, thickness share 0.55 (measured)",
+    "ends": "ends run into the neck chains and the waist vines",
+    "closure": null,
+    "modelled": "flat strips",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links by alpha"
+   },
+   "notes": "Group of 3 touching strips.",
+   "reference_value": 2,
+   "technique": [
+    "332 triangles, 21 x 32 x 28 cm, off-skin 16 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-vines",
+    "what": "filigree vines and chains over the front, back and hips",
+    "role": "back chains"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#18",
+   "match": {
+    "mesh": "Body.Main.A",
+    "triangles": 1216,
+    "centroid_cm": [
+     3,
+     129,
+     7
+    ]
+   },
+   "name": "back filigree vine on her right with a chain looped down to the hip",
+   "type": "filigree",
+   "also": [
+    "chain",
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "flame-like vine sprays up the back"
+    },
+    {
+     "type": "chain",
+     "note": "alpha chain strip draped from the vine to the hip"
+    },
+    {
+     "type": "gem",
+     "note": "two small black diamond drops on the chain"
+    }
+   ],
+   "construction": {
+    "held_by": "on the back, Chest_M 361 / Root_M 118 / Spine1 97 / Spine2 78, max 4 (measured); chain end touches the skirt #25 at the hip",
+    "edges": "open sheet, thickness share 0.68 (measured)",
+    "ends": "vine tips free; chain from vine to hip",
+    "closure": null,
+    "modelled": "vine branches, two diamond drops",
+    "in_normal_map": "chain links",
+    "in_colour_only": "chain links by alpha"
+   },
+   "notes": "Measured side is her right; only one side has the vine (from the picture).",
+   "reference_value": 3,
+   "technique": [
+    "1,216 triangles, 26 x 51 x 30 cm, z 1.02-1.53, off-skin 17.6 mm (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-vines",
+    "what": "filigree vines and chains over the front, back and hips",
+    "role": "back vine"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#19",
+   "match": {
+    "mesh": "Body.Main.A",
+    "triangles": 236,
+    "centroid_cm": [
+     -9,
+     115,
+     -1
+    ]
+   },
+   "name": "hip chain swags on her left, three alpha strips with diamond drops",
+   "type": "chain",
+   "also": [
+    "belt",
+    "gem"
+   ],
+   "features": [
+    {
+     "type": "chain",
+     "note": "three flat alpha strips in swags round the hip"
+    },
+    {
+     "type": "gem",
+     "note": "three small black diamonds hanging off the lowest swag"
+    }
+   ],
+   "construction": {
+    "held_by": "round the left hip over the skirt top (touches #16-#18, #20, #25; measured); Root_M 75 / Spine2 72 / Spine1 64 / Hip_L_Twist_01 34, max 4",
+    "edges": "open sheet, thickness share 0.62 (measured)",
+    "ends": "ends tuck under the vines and the skirt edge",
+    "closure": null,
+    "modelled": "flat strips, diamonds",
+    "in_normal_map": "link relief",
+    "in_colour_only": "links by alpha"
+   },
+   "notes": "These are what the waist reads as; there is no waistband.",
+   "reference_value": 2,
+   "technique": [
+    "236 triangles, 20 x 28 x 29 cm, off-skin 26 mm",
+    "about 79 triangles per strip"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-vines",
+    "what": "filigree vines and chains over the front, back and hips",
+    "role": "hip chains"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#20",
+   "match": {
+    "mesh": "Body.Main.A",
+    "triangles": 3532,
+    "centroid_cm": [
+     0,
+     113,
+     -14
+    ]
+   },
+   "name": "front filigree tree panel from the cups down over the abdomen to the pubis",
+   "type": "filigree",
+   "also": [
+    "panel"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "branching thorn tree, cut out in the mesh, with a central stem"
+    }
+   ],
+   "construction": {
+    "held_by": "on the abdomen between the front skirt panels; Root_M 991 / Spine1 726 / Spine2 301 / Chest 224, max 4 (measured); top branches reach the cups #15",
+    "edges": "open sheet, thickness share 0.16, 1,016 boundary edges (measured): a cut-out silhouette in geometry",
+    "ends": "branch tips free, point at the bottom",
+    "closure": null,
+    "modelled": "the whole branching silhouette",
+    "in_normal_map": "stem texture",
+    "in_colour_only": "black"
+   },
+   "notes": "The front opening of the gown is filled by this panel and the briefs.",
+   "reference_value": 3,
+   "technique": [
+    "3,532 triangles, 19 x 43 x 4 cm, z 0.88-1.31, off-skin 30 mm",
+    "1,016 boundary edges show the openwork is modelled, not alpha"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-vines",
+    "what": "filigree vines and chains over the front, back and hips",
+    "role": "front panel"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#21",
+   "match": {
+    "mesh": "Body.Panties.A",
+    "triangles": 816,
+    "centroid_cm": [
+     0,
+     102,
+     3
+    ]
+   },
+   "name": "lace briefs with a scalloped waist edge",
+   "type": "briefs",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "low briefs"
+    },
+    {
+     "type": "lace",
+     "note": "lace pattern in the normal map, scalloped edges by alpha"
+    }
+   ],
+   "construction": {
+    "held_by": "on the hips, Root_M 324 / Hip twists, max 4 (measured)",
+    "edges": "open sheet, thickness share 0.24 (measured)",
+    "ends": null,
+    "closure": "none",
+    "modelled": "brief shell",
+    "in_normal_map": "lace motif",
+    "in_colour_only": "scallops by alpha"
+   },
+   "notes": "Seen through the front opening of the gown.",
+   "reference_value": 2,
+   "technique": [
+    "816 triangles, 37 x 17 x 26 cm, off-skin 12.7 mm; 13 % of vertices more than 1 mm inside the body (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-gown",
+    "what": "panelled floor-length gown skirt on cloth physics, open at the front over the filigree panel and lace briefs",
+    "role": "under layer"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#22",
+   "match": {
+    "mesh": "Body.Skirt.Main.B",
+    "triangles": 1028,
+    "centroid_cm": [
+     0,
+     76,
+     27
+    ]
+   },
+   "name": "centre back gown panel from the shoulder blades to the floor, with a short trailing point",
+   "type": "skirt",
+   "also": [
+    "dress",
+    "panel",
+    "panel skirt"
+   ],
+   "features": [
+    {
+     "type": "panel skirt",
+     "note": "full-length centre back panel, two points at the top"
+    },
+    {
+     "type": "panel",
+     "note": "root-like veining near the hem in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "tucked under the cup frame #15 at the top (touches #15; measured); skinned Root_M 160 / Knee_R 124 / Knee_L 98 / Hip_R_Twist_01 71, max 4; part of the cloth mesh Body.Skirt.Main.B",
+    "edges": "doubled: thickness share 0.77 (measured)",
+    "ends": "pointed train tip at the bottom",
+    "closure": null,
+    "modelled": "panel and train point",
+    "in_normal_map": "veins, folds",
+    "in_colour_only": "dark purple"
+   },
+   "notes": "Locator inset is a back view. Off-skin median 62 mm.",
+   "reference_value": 3,
+   "technique": [
+    "1,028 of Body.Skirt.Main.B's 4,068 triangles, 55 x 132 x 94 cm, z 0 to 1.32",
+    "drawn mesh flagged Cloth; driven by a 4,068-triangle ClothPhysics copy of itself",
+    "cloth params: LinearStiffness 1, BendingStiffness 1, Damping 0.02, StretchLimit 1.2, AnimDriveSpringForce 25, wind off"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-gown",
+    "what": "panelled floor-length gown skirt on cloth physics, open at the front over the filigree panel and lace briefs",
+    "role": "centre back panel"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#23",
+   "match": {
+    "mesh": "Body.Skirt.Front.B",
+    "triangles": 502,
+    "centroid_cm": [
+     0,
+     70,
+     -16
+    ]
+   },
+   "name": "outer front gown panel pair, single sheet from the bust side to the floor",
+   "type": "skirt",
+   "also": [
+    "panel",
+    "panel skirt"
+   ],
+   "features": [
+    {
+     "type": "panel skirt",
+     "note": "long tapered side-front panel, one each side of the opening"
+    }
+   ],
+   "construction": {
+    "held_by": "from the bust side (top z 1.31) to the floor, Root_M 258 / Spine1 56 / Spine2 26 (measured); driven by the zSkirt.Front.All proxy",
+    "edges": "single sheet, thickness share 0.11 (measured), two-sided dither shader (CHAR_BASE_AlphaTest_2S_Dither)",
+    "ends": "plain straight hem",
+    "closure": null,
+    "modelled": "panel",
+    "in_normal_map": "cloth grain",
+    "in_colour_only": "black"
+   },
+   "notes": "The only gown piece that is one layer with a two-sided shader instead of a doubled mesh.",
+   "reference_value": 3,
+   "technique": [
+    "502 triangles for the pair, 85 x 129 x 42 cm, off-skin median 92 mm",
+    "material HUM_F_ARM_Desire_Feathers..._EQL_ECD_B (renamed reuse)",
+    "Cloth flag; the 461-triangle proxy Body.zSkirt.Front.All.cloth simulates it and #24"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-gown",
+    "what": "panelled floor-length gown skirt on cloth physics, open at the front over the filigree panel and lace briefs",
+    "role": "outer front panels"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#24",
+   "match": {
+    "mesh": "Body.Skirt.Main.Front.B",
+    "triangles": 740,
+    "centroid_cm": [
+     0,
+     70,
+     -14
+    ]
+   },
+   "name": "inner front gown panel pair with a ragged lace hem",
+   "type": "skirt",
+   "also": [
+    "lace",
+    "hem",
+    "panel skirt"
+   ],
+   "features": [
+    {
+     "type": "panel skirt",
+     "note": "narrow panel either side of the front opening"
+    },
+    {
+     "type": "hem",
+     "note": "jagged lace-edged hem"
+    }
+   ],
+   "construction": {
+    "held_by": "from the waist (z 1.27) to the floor, Root_M 412 / Spine1 72 / Spine2 40, max 4 (measured); simulated by the zSkirt.Front.All proxy",
+    "edges": "doubled, thickness share 0.71 (measured)",
+    "ends": "ragged hem with points: 288 boundary edges on 740 triangles (measured) suggest the points are cut in the mesh",
+    "closure": null,
+    "modelled": "panel and jagged hem",
+    "in_normal_map": "lace at the hem",
+    "in_colour_only": "dark purple"
+   },
+   "notes": "The two inner panels frame the front opening; between them only the filigree panel and briefs.",
+   "reference_value": 2,
+   "technique": [
+    "740 triangles, 51 x 124 x 21 cm, off-skin 69 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-gown",
+    "what": "panelled floor-length gown skirt on cloth physics, open at the front over the filigree panel and lace briefs",
+    "role": "inner front panels"
+   }
+  },
+  {
+   "id": "HUM_F_ECD_Vampiress_Body_v3#25",
+   "match": {
+    "mesh": "Body.Skirt.Main.B",
+    "triangles": 3040,
+    "centroid_cm": [
+     0,
+     60,
+     14
+    ]
+   },
+   "name": "side and back gown panel pair with a bat-wing scalloped hem",
+   "type": "skirt",
+   "also": [
+    "hem",
+    "dress",
+    "panel skirt"
+   ],
+   "features": [
+    {
+     "type": "panel skirt",
+     "note": "wide panels from the hip, flaring to the floor"
+    },
+    {
+     "type": "hem",
+     "note": "bat-wing scallops with points, modelled"
+    }
+   ],
+   "construction": {
+    "held_by": "from the hip line under the hip chains (touches #18, #19; measured) to the floor; Knee_L/R 370 each, Hip twists 244/236, max 4",
+    "edges": "closed: 0 boundary edges, thickness share 0.67 (measured), a doubled sealed sheet",
+    "ends": "bat-wing points",
+    "closure": null,
+    "modelled": "panel, scalloped hem",
+    "in_normal_map": "fold detail",
+    "in_colour_only": "dark purple"
+   },
+   "notes": "No waistband: the panels start at the hip and are held by skinning to Root/Spine/hip bones plus the cloth sim.",
+   "reference_value": 3,
+   "technique": [
+    "3,040 triangles, 112 x 114 x 84 cm, off-skin median 123 mm",
+    "part of Body.Skirt.Main.B, simulated by its ClothPhysics copy"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "vampiress-gown",
+    "what": "panelled floor-length gown skirt on cloth physics, open at the front over the filigree panel and lace briefs",
+    "role": "side panels"
+   }
+  }
+ ]
+}

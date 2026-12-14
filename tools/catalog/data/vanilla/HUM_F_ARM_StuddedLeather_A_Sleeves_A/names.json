@@ -1,0 +1,77 @@
+{
+ "visual": "HUM_F_ARM_StuddedLeather_A_Sleeves_A",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_Sleeves_A#01",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_Sleeves_A_Mesh",
+    "triangles": 1120,
+    "centroid_cm": [
+     0,
+     133,
+     5
+    ]
+   },
+   "name": "fitted upper sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "arm"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1120 triangles, 86.4 x 16.1 x 11.0 cm, off skin median 8.4 mm",
+    "bones Elbow_R, Elbow_L, Shoulder_R; max 4 influences",
+    "thickness share 0.0, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_StuddedLeather_A_Sleeves_A#02",
+   "match": {
+    "mesh": "HUM_F_ARM_StuddedLeather_A_Sleeves_A_Mesh",
+    "triangles": 1554,
+    "centroid_cm": [
+     0,
+     125,
+     1
+    ]
+   },
+   "name": "studded leather forearm sleeve, pair",
+   "type": "sleeve",
+   "also": [
+    "bracer",
+    "vambrace"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1554 triangles, 127.3 x 22.8 x 17.8 cm, off skin median 14.91 mm",
+    "bones Elbow_L, Elbow_R, Elbow_Twist_R; max 3 influences",
+    "thickness share 0.463, open sheet, mirrored pair"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

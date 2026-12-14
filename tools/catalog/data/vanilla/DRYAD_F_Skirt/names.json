@@ -1,0 +1,689 @@
+{
+ "visual": "DRYAD_F_Skirt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "DRYAD_F_Skirt#01",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     85,
+     -14
+    ]
+   },
+   "name": "long hanging bark strip, 1",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 26.3 x 31.2 x 7.2 cm, off skin median 72.23 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.121, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#02",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 250,
+    "centroid_cm": [
+     0,
+     85,
+     -15
+    ]
+   },
+   "name": "long hanging bark strip, 2",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "250 triangles, 27.7 x 30.2 x 9.2 cm, off skin median 62.95 mm",
+    "bones Hip_R_Twist_01, Hip_L_Twist_01, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.063, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#03",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 196,
+    "centroid_cm": [
+     -21,
+     79,
+     -11
+    ]
+   },
+   "name": "long hanging bark strip, 3",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "196 triangles, 13.3 x 36.3 x 10.7 cm, off skin median 88.49 mm",
+    "bones Hip_L_Twist_01, Hip_L_Twist_02, Hip_L; max 3 influences",
+    "thickness share 0.41, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#04",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 220,
+    "centroid_cm": [
+     -21,
+     78,
+     9
+    ]
+   },
+   "name": "long hanging bark strip, 4",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "220 triangles, 16.3 x 61.4 x 19.0 cm, off skin median 122.34 mm",
+    "bones Hip_L_Twist_01, Hip_L_Twist_02, Root_M; max 4 influences",
+    "thickness share 0.107, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#05",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 238,
+    "centroid_cm": [
+     -23,
+     76,
+     4
+    ]
+   },
+   "name": "long hanging bark strip, 5",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "238 triangles, 17.0 x 71.9 x 11.0 cm, off skin median 96.54 mm",
+    "bones Hip_L_Twist_01, Knee_L, Root_M; max 4 influences",
+    "thickness share 0.066, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#06",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     10,
+     71,
+     18
+    ]
+   },
+   "name": "long hanging bark strip, 6",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 14.8 x 50.5 x 9.7 cm, off skin median 102.28 mm",
+    "bones Hip_R_Twist_01, Knee_R, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#07",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 262,
+    "centroid_cm": [
+     -22,
+     70,
+     -1
+    ]
+   },
+   "name": "long hanging bark strip, 7",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "262 triangles, 16.8 x 84.6 x 18.3 cm, off skin median 74.94 mm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.03, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#08",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     12,
+     66,
+     -22
+    ]
+   },
+   "name": "long hanging bark strip, 8",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 23.4 x 48.4 x 5.5 cm, off skin median 174.64 mm",
+    "bones Hip_R_Twist_01, Hip_R_Twist_02, Hip_R; max 3 influences",
+    "thickness share 0.842, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#09",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     22,
+     66,
+     1
+    ]
+   },
+   "name": "long hanging bark strip, 9",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 12.5 x 92.2 x 15.7 cm, off skin median 84.37 mm",
+    "bones Hip_R_Twist_01, Knee_R, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.064, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#10",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 204,
+    "centroid_cm": [
+     18,
+     66,
+     -18
+    ]
+   },
+   "name": "long hanging bark strip, 10",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "204 triangles, 15.5 x 65.4 x 6.7 cm, off skin median 144.04 mm",
+    "bones Hip_R_Twist_01, Knee_R, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.106, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#11",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 300,
+    "centroid_cm": [
+     14,
+     64,
+     -20
+    ]
+   },
+   "name": "long hanging bark strip, 11",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "300 triangles, 25.5 x 67.0 x 7.6 cm, off skin median 169.93 mm",
+    "bones Knee_R, Hip_R_Twist_01, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.197, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#12",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 284,
+    "centroid_cm": [
+     21,
+     63,
+     -5
+    ]
+   },
+   "name": "long hanging bark strip, 12",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "284 triangles, 10.8 x 82.1 x 6.7 cm, off skin median 78.55 mm",
+    "bones Knee_R, Hip_R_Twist_01, Hip_R_Twist_02; max 3 influences",
+    "thickness share 0.049, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#13",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 288,
+    "centroid_cm": [
+     -21,
+     60,
+     -8
+    ]
+   },
+   "name": "long hanging bark strip, 13",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "288 triangles, 14.8 x 80.5 x 11.9 cm, off skin median 96.48 mm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.034, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#14",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 290,
+    "centroid_cm": [
+     20,
+     60,
+     -2
+    ]
+   },
+   "name": "long hanging bark strip, 14",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "290 triangles, 16.7 x 87.5 x 16.3 cm, off skin median 88.17 mm",
+    "bones Knee_R, Hip_R_Twist_01, Hip_R; max 3 influences",
+    "thickness share 0.068, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#15",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 236,
+    "centroid_cm": [
+     -5,
+     59,
+     19
+    ]
+   },
+   "name": "long hanging bark strip, 15",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "236 triangles, 20.0 x 68.3 x 6.8 cm, off skin median 98.02 mm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.067, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#16",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 242,
+    "centroid_cm": [
+     15,
+     58,
+     -19
+    ]
+   },
+   "name": "long hanging bark strip, 16",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "242 triangles, 24.3 x 72.6 x 10.6 cm, off skin median 190.64 mm",
+    "bones Knee_R, Hip_R_Twist_01, Hip_R; max 4 influences",
+    "thickness share 0.154, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#17",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 316,
+    "centroid_cm": [
+     -7,
+     58,
+     19
+    ]
+   },
+   "name": "long hanging bark strip, 17",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "316 triangles, 20.2 x 80.6 x 7.0 cm, off skin median 108.62 mm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L_Twist_02; max 4 influences",
+    "thickness share 0.056, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#18",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 242,
+    "centroid_cm": [
+     -9,
+     55,
+     18
+    ]
+   },
+   "name": "long hanging bark strip, 18",
+   "type": "strip",
+   "also": [
+    "bark",
+    "fringe"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "242 triangles, 6.5 x 37.6 x 3.2 cm, off skin median 99.74 mm",
+    "bones Knee_L, Hip_L_Twist_02, Hip_L; max 4 influences",
+    "thickness share 0.057, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "DRYAD_F_Skirt#19",
+   "match": {
+    "mesh": "DRYAD_F_Skirt_Mesh",
+    "triangles": 860,
+    "centroid_cm": [
+     -12,
+     50,
+     3
+    ]
+   },
+   "name": "long vine down the leg, her right",
+   "type": "vine",
+   "also": [
+    "tendril"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "860 triangles, 15.1 x 69.1 x 16.2 cm, off skin median 4.47 mm",
+    "bones Knee_L, Hip_L_Twist_01, Hip_L_Twist_02; max 3 influences",
+    "thickness share 0.095, closed"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

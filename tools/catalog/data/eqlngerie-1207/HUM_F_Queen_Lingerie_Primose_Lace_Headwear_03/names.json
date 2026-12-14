@@ -1,0 +1,48 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Primose_Lace_Headwear_03",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Primose_Lace_Headwear_03#01",
+   "match": {
+    "mesh": "Body.Choker",
+    "triangles": 144,
+    "centroid_cm": [
+     0,
+     157,
+     2
+    ]
+   },
+   "name": "lace choker band",
+   "type": "choker",
+   "also": [
+    "lace"
+   ],
+   "features": [
+    {
+     "type": "choker",
+     "note": "plain cylinder band"
+    },
+    {
+     "type": "lace",
+     "note": "scalloped lace both edges, alpha + normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "round the neck, Neck_M/Chest_M (measured)",
+    "edges": "single sheet, thickness 0.0 (measured)",
+    "ends": "ends meet; no clasp",
+    "closure": "none modelled",
+    "modelled": "plain ring band",
+    "in_normal_map": "lace relief",
+    "in_colour_only": "scallops and holes by alpha (2S Dither)"
+   },
+   "notes": "A 144-triangle band reads as lace through alpha. Cut for the larger-bust body: structure only; off-skin numbers are measured against the standard body and are not meaningful at the bust.; same object as HUM_F_SLG_Primrose_Body_Queen_Squished_Ribbed#01 in Comfy Clothie (Skirbie ships it in both mods)",
+   "reference_value": 3,
+   "technique": [
+    "144 triangles, 3,092 texels/m"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

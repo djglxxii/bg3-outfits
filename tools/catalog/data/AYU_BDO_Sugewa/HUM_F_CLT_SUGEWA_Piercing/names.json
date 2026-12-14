@@ -1,0 +1,82 @@
+{
+ "visual": "HUM_F_CLT_SUGEWA_Piercing",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_CLT_SUGEWA_Piercing#01",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     118,
+     -12
+    ]
+   },
+   "name": "navel piercing upper gem",
+   "type": "piercing",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "stud",
+     "note": "octagonal cut gem"
+    }
+   ],
+   "construction": {
+    "held_by": "at the navel; Spine1_M (measured)",
+    "edges": "closed",
+    "ends": null,
+    "closure": "none",
+    "modelled": "gem",
+    "in_normal_map": "facets",
+    "in_colour_only": "blue colour"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "48 triangles"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_CLT_SUGEWA_Piercing#02",
+   "match": {
+    "mesh": "PVW_10_Sho_0095__Mesh_",
+    "triangles": 48,
+    "centroid_cm": [
+     0,
+     116,
+     -12
+    ]
+   },
+   "name": "navel piercing lower round gem",
+   "type": "piercing",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "stud",
+     "note": "round brilliant cut gem"
+    }
+   ],
+   "construction": {
+    "held_by": "below #01 at the navel; Spine1_M (measured)",
+    "edges": "closed",
+    "ends": null,
+    "closure": "none",
+    "modelled": "gem",
+    "in_normal_map": "facets",
+    "in_colour_only": "blue colour"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "48 triangles"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}

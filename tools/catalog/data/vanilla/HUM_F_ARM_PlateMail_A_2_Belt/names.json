@@ -1,0 +1,667 @@
+{
+ "visual": "HUM_F_ARM_PlateMail_A_2_Belt",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#01",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 1123,
+    "centroid_cm": [
+     1,
+     119,
+     -5
+    ]
+   },
+   "name": "wide belt band",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1123 triangles, 32.0 x 14.4 x 27.9 cm, off skin median 19.75 mm",
+    "bones Spine1_M, Spine2_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.158, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#02",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 496,
+    "centroid_cm": [
+     0,
+     119,
+     -4
+    ]
+   },
+   "name": "second belt band",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "496 triangles, 29.2 x 7.3 x 26.5 cm, off skin median 28.53 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.258, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#03",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     11,
+     118,
+     -14
+    ]
+   },
+   "name": "small hanging chain piece, 1",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 3.1 x 3.3 x 3.2 cm, off skin median 52.75 mm",
+    "bones Spine1_M; max 3 influences; cloth-simulated",
+    "thickness share 0.237, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#04",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 512,
+    "centroid_cm": [
+     0,
+     117,
+     -4
+    ]
+   },
+   "name": "third belt band",
+   "type": "belt",
+   "also": [
+    "band"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "512 triangles, 30.1 x 6.9 x 26.2 cm, off skin median 27.04 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.383, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#05",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 148,
+    "centroid_cm": [
+     13,
+     110,
+     -14
+    ]
+   },
+   "name": "small hanging chain piece, 2",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "148 triangles, 4.4 x 12.6 x 2.1 cm, off skin median 53.67 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.154, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#06",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 1092,
+    "centroid_cm": [
+     1,
+     109,
+     -6
+    ]
+   },
+   "name": "hanging tasset plates, group of nine",
+   "type": "tasset",
+   "also": [
+    "lame"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1092 triangles, 31.3 x 53.0 x 28.5 cm, off skin median 45.58 mm",
+    "bones Spine1_M, Hip_R_Twist_01, Hip_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.221, open sheet, 9 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#07",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 138,
+    "centroid_cm": [
+     10,
+     109,
+     -14
+    ]
+   },
+   "name": "small hanging chain piece, 3",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "138 triangles, 2.2 x 14.3 x 3.2 cm, off skin median 53.57 mm",
+    "bones Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.247, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#08",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Alpha_Mesh",
+    "triangles": 168,
+    "centroid_cm": [
+     7,
+     103,
+     -15
+    ]
+   },
+   "name": "flat alpha-cut chain strip, group",
+   "type": "chain",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "168 triangles, 7.1 x 27.6 x 4.1 cm, off skin median 61.44 mm",
+    "bones Hip_R_Twist_01, Root_M, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#09",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 130,
+    "centroid_cm": [
+     15,
+     101,
+     -14
+    ]
+   },
+   "name": "small hanging chain piece, 4",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "130 triangles, 4.0 x 8.3 x 3.5 cm, off skin median 62.75 mm",
+    "bones Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.056, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#10",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 108,
+    "centroid_cm": [
+     11,
+     100,
+     -16
+    ]
+   },
+   "name": "small hanging chain piece, 5",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "108 triangles, 3.8 x 8.6 x 4.4 cm, off skin median 68.28 mm",
+    "bones Hip_R_Twist_01, Root_M; max 3 influences; cloth-simulated",
+    "thickness share 0.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#11",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Alpha_Mesh",
+    "triangles": 264,
+    "centroid_cm": [
+     -5,
+     96,
+     -16
+    ]
+   },
+   "name": "long flat alpha-cut chain strip, group",
+   "type": "chain",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "264 triangles, 5.8 x 41.5 x 3.1 cm, off skin median 75.66 mm",
+    "bones Hip_L_Twist_01, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.0, closed, 6 repeats"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#12",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     8,
+     90,
+     -17
+    ]
+   },
+   "name": "small hanging chain piece, 6",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 6.9 x 2.8 x 1.6 cm, off skin median 90.49 mm",
+    "bones Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.05, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#13",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     10,
+     83,
+     -17
+    ]
+   },
+   "name": "small hanging chain piece, 7",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 2.2 x 9.1 x 0.9 cm, off skin median 81.68 mm",
+    "bones Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.967, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#14",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     8,
+     83,
+     -17
+    ]
+   },
+   "name": "small hanging chain piece, 8",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 1.6 x 5.0 x 0.6 cm, off skin median 84.68 mm",
+    "bones Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#15",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     6,
+     82,
+     -17
+    ]
+   },
+   "name": "small hanging chain piece, 9",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 1.6 x 8.7 x 1.3 cm, off skin median 92.79 mm",
+    "bones Hip_R_Twist_01; max 3 influences; cloth-simulated",
+    "thickness share 0.75, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#16",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 36,
+    "centroid_cm": [
+     -6,
+     76,
+     -17
+    ]
+   },
+   "name": "small hanging chain piece, 10",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "36 triangles, 6.8 x 2.6 x 2.1 cm, off skin median 101.61 mm",
+    "bones Hip_L_Twist_01, Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.0, closed"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#17",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 52,
+    "centroid_cm": [
+     -3,
+     70,
+     -17
+    ]
+   },
+   "name": "small hanging chain piece, 11",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "52 triangles, 2.0 x 9.1 x 0.7 cm, off skin median 120.13 mm",
+    "bones Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.967, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#18",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     -5,
+     69,
+     -17
+    ]
+   },
+   "name": "small hanging chain piece, 12",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 1.6 x 5.0 x 0.8 cm, off skin median 112.24 mm",
+    "bones Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "measurements"
+  },
+  {
+   "id": "HUM_F_ARM_PlateMail_A_2_Belt#19",
+   "match": {
+    "mesh": "HUM_F_ARM_PlateMail_A_2_Belt_Mesh",
+    "triangles": 40,
+    "centroid_cm": [
+     -7,
+     69,
+     -16
+    ]
+   },
+   "name": "small hanging chain piece, 13",
+   "type": "chain",
+   "also": [
+    "link"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned, cloth-simulated",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "40 triangles, 1.9 x 8.7 x 1.0 cm, off skin median 104.98 mm",
+    "bones Hip_L_Twist_02; max 3 influences; cloth-simulated",
+    "thickness share 0.792, open sheet"
+   ],
+   "named_from": "measurements"
+  }
+ ]
+}

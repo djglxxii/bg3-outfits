@@ -1,0 +1,883 @@
+{
+ "visual": "HUM_F_VHL_Bif_Body_Queen",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#01",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 928,
+    "centroid_cm": [
+     0,
+     155,
+     2
+    ]
+   },
+   "name": "engraved gorget: standing collar flaring onto the upper chest and back",
+   "type": "gorget",
+   "also": [
+    "collar",
+    "interlace",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "gorget",
+     "note": "high collar with a centre seam rib and flared yoke"
+    },
+    {
+     "type": "interlace",
+     "note": "interlace bands along the yoke edges, relief"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Neck_M, Chest_M, Scapula_L/R and Head_M, max 4 influences (measured)",
+    "edges": "open sheet with turned edges, thickness share 0.72 (measured)",
+    "ends": null,
+    "closure": "none shown; the centre rib reads as a seam (from the pictures)",
+    "modelled": "collar and yoke shape",
+    "in_normal_map": "interlace bands, scroll fields, centre rib beading",
+    "in_colour_only": "dark recessed fields"
+   },
+   "notes": "Like Aur's gorget #01 (832, neck/chest/scapula) but taller and with a centre rib.",
+   "reference_value": 2,
+   "technique": [
+    "928 triangles, 26 x 17 x 18 cm, z 1.47-1.64 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#02",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 634,
+    "centroid_cm": [
+     0,
+     151,
+     -6
+    ]
+   },
+   "name": "swirl ornament at the base of the neck, pair",
+   "type": "filigree",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "S-scroll with a curled end and grooves"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M mostly, max 4 influences (measured); touches the gorget #01 and the shield #05",
+    "edges": "open sheet, 152 boundary edges, thickness share 0.42 (measured)",
+    "ends": "curled ends",
+    "closure": null,
+    "modelled": "S-scroll volume",
+    "in_normal_map": "grooves",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 2,
+   "technique": [
+    "634 triangles for the pair, 16 x 4 x 6 cm across both, z 1.49-1.53 m",
+    "volume modelled; only the grooves are normal map"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#03",
+   "match": {
+    "mesh": "Cloak.Shoulder.Cover.BD",
+    "triangles": 1296,
+    "centroid_cm": [
+     0,
+     151,
+     4
+    ]
+   },
+   "name": "top shoulder lame, outermost of three, pair",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "curved lame with a beaded rim"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll field with a central flame ornament"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_*_Twist_01 (171/168 verts), Scapula (110), Twist_02 (58) (measured)",
+    "edges": "open sheet with a rolled rim, thickness share 0.81 (measured)",
+    "ends": null,
+    "closure": "none; bone-held",
+    "modelled": "lame shell and rolled rim",
+    "in_normal_map": "scroll field, centre ornament",
+    "in_colour_only": "bronze with darker centre"
+   },
+   "notes": "Aur's pauldron is rigid on one bone; Bif's lames are skinned over twist and scapula with up to 4 influences.",
+   "reference_value": 3,
+   "technique": [
+    "1,296 triangles for the pair, z 1.47-1.57 m",
+    "off the skin 40 mm median (measured); 7 mm further out than #04",
+    "same bones as #04 and #06: the three lames move as one"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-shoulder-lames",
+    "what": "three stacked shoulder lames per side",
+    "role": "top lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#04",
+   "match": {
+    "mesh": "Cloak.Shoulder.Cover.BD",
+    "triangles": 1248,
+    "centroid_cm": [
+     0,
+     149,
+     4
+    ]
+   },
+   "name": "middle shoulder lame, pair",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "same lame shape, a step smaller and lower"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_*_Twist_01 (155/148), Twist_02 (95/88), Scapula (82) (measured)",
+    "edges": "open sheet with rolled rim, thickness share 0.79 (measured)",
+    "ends": null,
+    "closure": "none; bone-held",
+    "modelled": "lame and rim",
+    "in_normal_map": "same scroll field",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,248 triangles for the pair, z 1.46-1.55 m, 33 mm off the skin median (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-shoulder-lames",
+    "what": "three stacked shoulder lames per side",
+    "role": "middle lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#05",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     149,
+     -10
+    ]
+   },
+   "name": "small shield plate with a dark pyramid stone at the base of the throat",
+   "type": "gem",
+   "also": [
+    "plate",
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "gem",
+     "note": "faceted dark stone, modelled as a low pyramid"
+    },
+    {
+     "type": "interlace",
+     "note": "two looped strands under the stone, relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only, max 2 influences (measured); touches the swirls #02 and straps #07",
+    "edges": "open sheet, thickness share 0.14 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "shield outline and stone pyramid",
+    "in_normal_map": "loop strands",
+    "in_colour_only": "black stone"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 2,
+   "technique": [
+    "112 triangles, 5 x 4 x 4 cm, z 1.47-1.50 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#06",
+   "match": {
+    "mesh": "Cloak.Shoulder.Cover.BD",
+    "triangles": 1360,
+    "centroid_cm": [
+     0,
+     148,
+     4
+    ]
+   },
+   "name": "bottom shoulder lame, innermost of three, pair",
+   "type": "pauldron",
+   "also": [
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "pauldron",
+     "note": "largest drop of the three, sits under #04"
+    }
+   ],
+   "construction": {
+    "held_by": "Shoulder_*_Twist_01 (189/185), Twist_02 (97/95), Scapula (38), Shoulder_L/R (27) (measured)",
+    "edges": "open sheet with rolled rim, thickness share 0.84 (measured)",
+    "ends": null,
+    "closure": "none; bone-held",
+    "modelled": "lame and rim",
+    "in_normal_map": "same scroll field",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "1,360 triangles for the pair, z 1.43-1.54 m, 27 mm off the skin median (measured)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-shoulder-lames",
+    "what": "three stacked shoulder lames per side",
+    "role": "bottom lame"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#07",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 72,
+    "centroid_cm": [
+     0,
+     146,
+     -12
+    ]
+   },
+   "name": "narrow interlace strap from the throat shield down to the chest ornaments, pair",
+   "type": "strap",
+   "also": [
+    "interlace"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "plaited strand pattern, normal map only"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M, max 3 influences (measured); between shield #05 and swirls #08",
+    "edges": "open single-sided strip, thickness share 0.0 (measured)",
+    "ends": "tucked under the shield and swirl",
+    "closure": null,
+    "modelled": "flat strip",
+    "in_normal_map": "interlace",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Paper-thin: one-sided strip, no thickness. Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 2,
+   "technique": [
+    "72 triangles for the pair, 11 cm long"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#08",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 634,
+    "centroid_cm": [
+     0,
+     142,
+     -16
+    ]
+   },
+   "name": "swirl ornament over the bust, below the strap, pair",
+   "type": "filigree",
+   "also": [
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "long S-scroll with curled ends, same kit as #02"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M only, max 3 influences (measured)",
+    "edges": "open sheet, 154 boundary edges, thickness share 0.28 (measured)",
+    "ends": "curled ends",
+    "closure": null,
+    "modelled": "scroll volume",
+    "in_normal_map": "grooves",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little.",
+   "reference_value": 2,
+   "technique": [
+    "634 triangles for the pair, z 1.39-1.45 m",
+    "same triangle count as #02: one scroll mesh reused at two sizes"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#09",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 1356,
+    "centroid_cm": [
+     0,
+     123,
+     -14
+    ]
+   },
+   "name": "bust cups joined to a centre-front spine of stacked beads running down to the crotch panel",
+   "type": "plate",
+   "also": [
+    "bra",
+    "embossing",
+    "bead strand"
+   ],
+   "features": [
+    {
+     "type": "bra",
+     "note": "two carved cups"
+    },
+    {
+     "type": "bead strand",
+     "note": "about 9 stacked bead lobes down the centre front, modelled"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll and interlace on cups and crotch panel"
+    }
+   ],
+   "construction": {
+    "held_by": "Chest_M (321), Spine1_M (190), Root_M (147), Spine2_M (90), hip twists, max 4 influences (measured)",
+    "edges": "open sheet, 188 boundary edges, thickness share 0.03 (measured): a single shell",
+    "ends": null,
+    "closure": "none; pulls on as one piece only with the thong",
+    "modelled": "cups, bead lobes, crotch panel outline",
+    "in_normal_map": "scroll relief on each bead and the panel",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Cut for the larger-bust body: structure only; off-skin numbers at the bust mean little. Like Aur's front fan, it ties chest to crotch, but here it is one solid centre spine, not cords.",
+   "reference_value": 3,
+   "technique": [
+    "1,356 triangles, 49 cm tall, z 0.94-1.43 m",
+    "bead lobes are real volume (they break the side silhouette) at about 100 triangles per bead",
+    "one surface, no back: the bead stack is a relief shell on the skin, 16 mm off it median"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#10",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 510,
+    "centroid_cm": [
+     0,
+     113,
+     -1
+    ]
+   },
+   "name": "hip belt band with interlace, dipping to a V at the back",
+   "type": "belt",
+   "also": [
+    "interlace",
+    "waistband"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "running interlace band, relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M and Spine1_M, max 4 influences (measured)",
+    "edges": "open sheet with turned top edge, thickness share 0.02 (measured)",
+    "ends": null,
+    "closure": "none visible",
+    "modelled": "V-cut band with a lip",
+    "in_normal_map": "interlace",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Measured zone 'hips' is right; the V sits at the back over the thong.",
+   "reference_value": 2,
+   "technique": [
+    "510 triangles, 31 x 17 x 24 cm, z 1.04-1.21 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#11",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 384,
+    "centroid_cm": [
+     1,
+     112,
+     -3
+    ]
+   },
+   "name": "twisted cord ring round the hips, low at the front",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "rope twist, mostly normal map with a faceted profile"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M and Spine1_M (measured); passes through the front binding #15",
+    "edges": "closed loop, 0 boundary edges, thickness share 0.19 (measured)",
+    "ends": "no ends: a closed ring",
+    "closure": null,
+    "modelled": "round tube",
+    "in_normal_map": "twist",
+    "in_colour_only": "black"
+   },
+   "notes": "Not skinned to the hips, so it does not swing; only the hanging cord #20 is cloth.",
+   "reference_value": 2,
+   "technique": [
+    "384 triangles for a 32 x 22 cm loop; about 4 triangles per cm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-front-cord",
+    "what": "ring cord with a simulated hanging braided cord and end cap",
+    "role": "ring cord"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#12",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 1644,
+    "centroid_cm": [
+     0,
+     112,
+     10
+    ]
+   },
+   "name": "cast clasp at the back of the belt band where the hip chains meet, pair",
+   "type": "clasp",
+   "also": [
+    "stud"
+   ],
+   "features": [
+    {
+     "type": "clasp",
+     "note": "oval lobed plaque with dimpled panel, same cast kit as the cloak mounts"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M only, max 4 influences (measured); on the belt band #10",
+    "edges": "closed solid, 0 boundary edges, thickness share 0.83 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "plaque and strap bridge",
+    "in_normal_map": "dots",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Identical to Cloak #01/#04/#06 (1,644 each). Bif reuses one junction kit across items, as Aur does with its three clasp blocks.",
+   "reference_value": 2,
+   "technique": [
+    "1,644 triangles for the pair: the costliest small part on the body (822 for a 7 x 3 cm plaque)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#13",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 160,
+    "centroid_cm": [
+     0,
+     105,
+     -12
+    ]
+   },
+   "name": "interlace disc on the front hip where the chains join, pair",
+   "type": "medallion",
+   "also": [
+    "interlace",
+    "coin"
+   ],
+   "features": [
+    {
+     "type": "interlace",
+     "note": "looped strands in relief"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (measured); touches belt #10, chains #16, #19",
+    "edges": "open single sheet, thickness share 0.98 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "flat disc with a rim",
+    "in_normal_map": "interlace",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Aur's hip coins are 80-triangle modelled 10-sided discs; these are flat discs with the relief in the normal map.",
+   "reference_value": 2,
+   "technique": [
+    "160 triangles for the pair, 18 cm apart, z 1.02-1.07 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#14",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 376,
+    "centroid_cm": [
+     0,
+     104,
+     1
+    ]
+   },
+   "name": "thong",
+   "type": "briefs",
+   "also": [
+    "embossing",
+    "piping"
+   ],
+   "features": [
+    {
+     "type": "briefs",
+     "note": "high-cut thong"
+    },
+    {
+     "type": "piping",
+     "note": "raised bound edges"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M and hip twists (measured); under the crotch panel of #09 and the belt #10",
+    "edges": "open sheet with turned edges, thickness share 0.07 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "thong shape and edge roll",
+    "in_normal_map": "scroll field",
+    "in_colour_only": "bronze-leather"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "376 triangles, 9 mm off the skin median (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#15",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 107,
+    "centroid_cm": [
+     7,
+     101,
+     -13
+    ]
+   },
+   "name": "small wrapped cord binding where the hanging cord leaves the hip ring, her right",
+   "type": "cord",
+   "also": [
+    "wrap"
+   ],
+   "features": [
+    {
+     "type": "wrap",
+     "note": "a few turns of cord wrapped round the ring, modelled as a lumpy sleeve"
+    }
+   ],
+   "construction": {
+    "held_by": "Root_M (measured); round the ring cord #11 at the top of the hanging cord #20",
+    "edges": "open lumpy sleeve, thickness share 0.25 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "sleeve volume",
+    "in_normal_map": "twist grooves",
+    "in_colour_only": "black, as the cord"
+   },
+   "notes": "A cord binding, not a pelt. Whether it is wrapped or tied cannot be told from the picture.",
+   "reference_value": 1,
+   "technique": [
+    "107 triangles, 3 x 3 x 3 cm, z 1.00-1.03 m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-front-cord",
+    "what": "ring cord with a simulated hanging braided cord and end cap",
+    "role": "binding"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#16",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 400,
+    "centroid_cm": [
+     0,
+     99,
+     1
+    ]
+   },
+   "name": "curb chain swags from the back clasp round the hip, upper pair of strands, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb links in the profile and normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_*_Twist_01 and Root_M (measured)",
+    "edges": "open-ended tube, 16 boundary edges, thickness share 0.97 (measured)",
+    "ends": "ends tuck under the clasps #12 and disc #13",
+    "closure": null,
+    "modelled": "strip with link profile",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": "Chain, not braid: curb links.",
+   "reference_value": 2,
+   "technique": [
+    "400 triangles for 4 strands (about 100 per 40 cm strand)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#17",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 2248,
+    "centroid_cm": [
+     0,
+     96,
+     -3
+    ]
+   },
+   "name": "feathered thigh plate on the side of each thigh",
+   "type": "cuisse",
+   "also": [
+    "feather",
+    "plate",
+    "embossing"
+   ],
+   "features": [
+    {
+     "type": "feather",
+     "note": "plume-like swept flames along the edges, modelled as separate fingers"
+    },
+    {
+     "type": "embossing",
+     "note": "scroll relief and stippled panels"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_*_Twist_01 (363), Root_M (346), Twist_02 (28) (measured); held under the chains #16/#18/#19",
+    "edges": "closed solid, 0 boundary edges, thickness share 0.89 (measured)",
+    "ends": "pointed feather tips",
+    "closure": null,
+    "modelled": "plate, swept feather fingers",
+    "in_normal_map": "scrolls, stippling",
+    "in_colour_only": "bronze with darker panels"
+   },
+   "notes": "Not real feathers: a cast plate in feather form.",
+   "reference_value": 3,
+   "technique": [
+    "2,248 triangles for the pair, 43 cm tall, z 0.73-1.16 m",
+    "22 mm off the skin median (measured)"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#18",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 464,
+    "centroid_cm": [
+     0,
+     94,
+     1
+    ]
+   },
+   "name": "curb chain swag round the thigh, middle strands, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb links"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_*_Twist_01 and Root_M (measured)",
+    "edges": "open-ended tube, thickness share 0.99 (measured)",
+    "ends": "under the clasps",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "464 triangles for 4 strands"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#19",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 688,
+    "centroid_cm": [
+     0,
+     91,
+     1
+    ]
+   },
+   "name": "curb chain swag round the thigh, lowest strands, pair",
+   "type": "chain",
+   "also": [],
+   "features": [
+    {
+     "type": "chain",
+     "note": "curb links"
+    }
+   ],
+   "construction": {
+    "held_by": "Hip_*_Twist_01 (140) and Root_M (measured)",
+    "edges": "open-ended tube, thickness share 0.99 (measured)",
+    "ends": "under the clasps",
+    "closure": null,
+    "modelled": "strip",
+    "in_normal_map": "links",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 1,
+   "technique": [
+    "688 triangles for 4 strands, z 0.80-1.11 m"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#20",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 96,
+    "centroid_cm": [
+     7,
+     86,
+     -12
+    ]
+   },
+   "name": "simulated braided cord hanging from the hip ring at the front, her right",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [
+    {
+     "type": "braid",
+     "note": "plait in the normal map on an 8-sided tube"
+    }
+   ],
+   "construction": {
+    "held_by": "from the binding #15; Root_M and hip twists, cloth-flagged and driven by an 18-triangle ClothPhysics proxy strip (measured)",
+    "edges": "open tube, 8 boundary edges, thickness share 0.08 (measured)",
+    "ends": "end cap #21",
+    "closure": null,
+    "modelled": "tube",
+    "in_normal_map": "braid",
+    "in_colour_only": "black"
+   },
+   "notes": "The only simulated part of the body.",
+   "reference_value": 3,
+   "technique": [
+    "96 triangles for 33 cm",
+    "drawn mesh Body.Top.Bd (Cloth), vertex red 255 on most and 0 on 36 entries (measured)",
+    "proxy Cloth.Body.Skirt.Bd.cloth: 18 triangles, 20 vertices, not drawn: about 9 segments for the cord"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-front-cord",
+    "what": "ring cord with a simulated hanging braided cord and end cap",
+    "role": "hanging cord"
+   }
+  },
+  {
+   "id": "HUM_F_VHL_Bif_Body_Queen#21",
+   "match": {
+    "mesh": "Body.Top.Bd",
+    "triangles": 500,
+    "centroid_cm": [
+     7,
+     68,
+     -11
+    ]
+   },
+   "name": "carved end cap at the foot of the hanging cord, her right",
+   "type": "pendant",
+   "also": [
+    "filigree"
+   ],
+   "features": [
+    {
+     "type": "filigree",
+     "note": "two scroll lobes under a banded collar"
+    }
+   ],
+   "construction": {
+    "held_by": "on cord #20; its own cloth-flagged mesh, vertex red 255 throughout (measured), follows the proxy",
+    "edges": "thin plate, thickness share 0.49 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "collar and lobes",
+    "in_normal_map": "scrolls",
+    "in_colour_only": "bronze"
+   },
+   "notes": null,
+   "reference_value": 2,
+   "technique": [
+    "500 triangles for a 4 x 4 cm cap"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "bif-front-cord",
+    "what": "ring cord with a simulated hanging braided cord and end cap",
+    "role": "end cap"
+   }
+  }
+ ]
+}

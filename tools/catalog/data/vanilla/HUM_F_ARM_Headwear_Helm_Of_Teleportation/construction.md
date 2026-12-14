@@ -1,0 +1,3 @@
+Helm of Teleportation: a domed skull with a top spike and engraved rim (#04), a split-ring arch over the brow (#03), swept fan crests at the sides (#02), an antler-like brow ornament (#06), a pointed nose ornament (#05) and an octahedral gem (#01). Around the face, quilted padded cheek and neck lames with round studs (#09, #11, #13-16), a curved rim band with modelled staples along its top (#08), a framing strip (#07), a mail cowl with the rings in the normal map (#10) and a pointed brow band (#12). Sheet read.
+
+Lesson: quilted cheek lames with studs as sheets of 630 to 5,000 triangles; the mail is a plain sheet with rings in the normal map.

@@ -1,0 +1,727 @@
+{
+ "visual": "HUM_F_ARM_Padded_A_0_Body_Broken",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 586,
+    "centroid_cm": [
+     0,
+     156,
+     0
+    ]
+   },
+   "name": "open shirt collar with points and placket",
+   "type": "collar",
+   "also": [
+    "shirt collar",
+    "placket"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the neck",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave, buttons",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "586 triangles, 16.1 x 16.6 x 18.8 cm, off skin median 19.04 mm",
+    "bones Chest_M, Neck_M; max 4 influences; cloth-simulated",
+    "thickness share 0.446, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 294,
+    "centroid_cm": [
+     16,
+     145,
+     3
+    ]
+   },
+   "name": "torn upper sleeve, her right",
+   "type": "sleeve",
+   "also": [
+    "torn",
+    "ragged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "weave",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "294 triangles, 7.7 x 15.5 x 16.2 cm, off skin median 6.41 mm",
+    "bones Shoulder_R_Twist_01, Scapula_R, Chest_M; max 4 influences; cloth-simulated",
+    "thickness share 0.24, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 311,
+    "centroid_cm": [
+     2,
+     144,
+     -12
+    ]
+   },
+   "name": "buckled strap tab with stud, hanging loose",
+   "type": "tab",
+   "also": [
+    "strap",
+    "buckle",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, rigid on the chest",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and stud",
+    "in_normal_map": "hammered leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "311 triangles, 3.3 x 4.0 x 3.6 cm, off skin median 26.11 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.844, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 211,
+    "centroid_cm": [
+     -22,
+     144,
+     4
+    ]
+   },
+   "name": "torn corded upper sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "torn",
+    "puff"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "cording",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "211 triangles, 15.3 x 16.7 x 13.6 cm, off skin median 7.61 mm",
+    "bones Shoulder_L_Twist_01, Shoulder_L_Twist_02, Scapula_L; max 4 influences; cloth-simulated",
+    "thickness share 0.736, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 1884,
+    "centroid_cm": [
+     0,
+     144,
+     -2
+    ]
+   },
+   "name": "torn sleeveless padded jerkin with stand collar",
+   "type": "jerkin",
+   "also": [
+    "gambeson",
+    "torn",
+    "padded"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the torso",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "quilting",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1884 triangles, 34.3 x 37.2 x 29.0 cm, off skin median 19.71 mm",
+    "bones Chest_M, Scapula_L, Scapula_R; max 4 influences; cloth-simulated",
+    "thickness share 0.44, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 442,
+    "centroid_cm": [
+     -21,
+     142,
+     4
+    ]
+   },
+   "name": "short upper sleeve with turned cuff, her left",
+   "type": "sleeve",
+   "also": [
+    "sleeve cap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "442 triangles, 25.5 x 23.4 x 16.0 cm, off skin median 8.25 mm",
+    "bones Shoulder_L_Twist_01, Scapula_L, Shoulder_L_Twist_02; max 4 influences; cloth-simulated",
+    "thickness share 0.071, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 135,
+    "centroid_cm": [
+     0,
+     141,
+     -15
+    ]
+   },
+   "name": "buckled strap tab with stud, second",
+   "type": "tab",
+   "also": [
+    "strap",
+    "buckle",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, rigid on the chest",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and stud",
+    "in_normal_map": "hammered leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "135 triangles, 5.6 x 2.4 x 1.1 cm, off skin median 23.61 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.793, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Sleeves_Broken_Mesh",
+    "triangles": 972,
+    "centroid_cm": [
+     -33,
+     135,
+     5
+    ]
+   },
+   "name": "torn long sleeve, her left",
+   "type": "sleeve",
+   "also": [
+    "torn",
+    "ragged"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned to the arm",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "972 triangles, 23.2 x 26.0 x 13.2 cm, off skin median 12.16 mm",
+    "bones Elbow_L, Shoulder_L_Twist_02, Shoulder_L_Twist_01; max 4 influences",
+    "thickness share 0.495, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 135,
+    "centroid_cm": [
+     0,
+     135,
+     -15
+    ]
+   },
+   "name": "buckled strap tab with stud, third",
+   "type": "tab",
+   "also": [
+    "strap",
+    "buckle",
+    "frog"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, rigid on the chest",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": "buckle and stud",
+    "in_normal_map": "hammered leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "135 triangles, 5.7 x 2.6 x 1.6 cm, off skin median 18.38 mm",
+    "bones Chest_M; max 3 influences; cloth-simulated",
+    "thickness share 0.707, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 428,
+    "centroid_cm": [
+     0,
+     129,
+     -14
+    ]
+   },
+   "name": "cord bow loops",
+   "type": "bow",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "428 triangles, 2.8 x 2.8 x 0.8 cm, off skin median 7.81 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 124,
+    "centroid_cm": [
+     0,
+     127,
+     -13
+    ]
+   },
+   "name": "twisted cord bar under the bow",
+   "type": "cord",
+   "also": [
+    "lacing",
+    "rope"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": "twist",
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "124 triangles, 3.7 x 0.6 x 0.7 cm, off skin median 2.04 mm",
+    "bones Spine2_M; max 3 influences; cloth-simulated",
+    "thickness share 1.0, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 276,
+    "centroid_cm": [
+     0,
+     126,
+     -13
+    ]
+   },
+   "name": "cord bow tail with knot",
+   "type": "cord",
+   "also": [
+    "tail",
+    "knot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "276 triangles, 1.2 x 5.9 x 1.3 cm, off skin median 7.28 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.979, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 78,
+    "centroid_cm": [
+     0,
+     124,
+     -14
+    ]
+   },
+   "name": "cord bow tail",
+   "type": "cord",
+   "also": [
+    "tail"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "78 triangles, 0.5 x 5.0 x 1.6 cm, off skin median 20.72 mm",
+    "bones Spine2_M; max 2 influences; cloth-simulated",
+    "thickness share 0.977, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 112,
+    "centroid_cm": [
+     0,
+     121,
+     9
+    ]
+   },
+   "name": "rounded pocket flap with stud",
+   "type": "pocket",
+   "also": [
+    "flap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "112 triangles, 6.6 x 7.2 x 1.6 cm, off skin median 38.08 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.649, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 613,
+    "centroid_cm": [
+     0,
+     121,
+     -5
+    ]
+   },
+   "name": "front-laced waist corset, worn",
+   "type": "corset",
+   "also": [
+    "waist cincher",
+    "bodice",
+    "lacing"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the waist",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "boning, panels",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "613 triangles, 27.8 x 26.6 x 24.2 cm, off skin median 15.01 mm",
+    "bones Spine2_M, Spine1_M, Root_M; max 4 influences; cloth-simulated",
+    "thickness share 0.261, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 78,
+    "centroid_cm": [
+     -8,
+     120,
+     -12
+    ]
+   },
+   "name": "belt keeper",
+   "type": "keeper",
+   "also": [
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "closed band",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "78 triangles, 1.9 x 5.2 x 1.6 cm, off skin median 22.25 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.62, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 402,
+    "centroid_cm": [
+     2,
+     120,
+     -6
+    ]
+   },
+   "name": "studded belt with holes",
+   "type": "belt",
+   "also": [
+    "strap"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth, skinned to the waist",
+    "edges": "closed band with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "holes, studs",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "402 triangles, 27.6 x 5.4 x 25.8 cm, off skin median 23.09 mm",
+    "bones Spine1_M, Spine2_M; max 4 influences; cloth-simulated",
+    "thickness share 0.387, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 128,
+    "centroid_cm": [
+     -1,
+     120,
+     -13
+    ]
+   },
+   "name": "angular arrow-shaped belt buckle frame",
+   "type": "buckle",
+   "also": [
+    "frame",
+    "hardware",
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "rigid",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "128 triangles, 6.2 x 6.7 x 2.4 cm, off skin median 12.99 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.455, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 56,
+    "centroid_cm": [
+     1,
+     120,
+     -14
+    ]
+   },
+   "name": "pointed tab",
+   "type": "tab",
+   "also": [
+    "strap end"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth",
+    "edges": "sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "56 triangles, 3.4 x 0.8 x 2.4 cm, off skin median 22.3 mm",
+    "bones Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.871, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Padded_A_0_Body_Broken#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Padded_A_0_Body_Broken_Mesh",
+    "triangles": 1012,
+    "centroid_cm": [
+     2,
+     105,
+     -1
+    ]
+   },
+   "name": "ripped short skirt with ragged panels",
+   "type": "skirt",
+   "also": [
+    "torn",
+    "ragged",
+    "kilt"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "cloth from the waist",
+    "edges": "ragged sheet",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "folds",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 2,
+   "technique": [
+    "1012 triangles, 40.1 x 37.9 x 34.2 cm, off skin median 25.65 mm",
+    "bones Root_M, Hip_R_Twist_01, Spine1_M; max 4 influences; cloth-simulated",
+    "thickness share 0.743, open sheet"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

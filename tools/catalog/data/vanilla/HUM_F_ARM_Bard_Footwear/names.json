@@ -1,0 +1,875 @@
+{
+ "visual": "HUM_F_ARM_Bard_Footwear",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#01",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 1444,
+    "centroid_cm": [
+     0,
+     37,
+     5
+    ]
+   },
+   "name": "turned-down tooled cuff",
+   "type": "cuff",
+   "also": [
+    "boot"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "tooling",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1444 triangles, 36.6 x 10.4 x 18.8 cm, off skin median 20.97 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.305, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#02",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     31,
+     15
+    ]
+   },
+   "name": "V-shaped leather chevron strip",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 21.9 x 2.8 x 1.6 cm, off skin median 37.55 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.9, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#03",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     31,
+     11
+    ]
+   },
+   "name": "V-shaped leather chevron strip, 3",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 7.0 x 3.3 x 2.9 cm, off skin median 33.61 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.85, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#04",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     31,
+     11
+    ]
+   },
+   "name": "V-shaped leather chevron strip, 4",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 36.1 x 2.9 x 3.0 cm, off skin median 36.14 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.75, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#05",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 136,
+    "centroid_cm": [
+     0,
+     30,
+     2
+    ]
+   },
+   "name": "V-shaped leather chevron strip, 5",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "136 triangles, 36.7 x 3.9 x 2.7 cm, off skin median 34.51 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.775, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#06",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     30,
+     2
+    ]
+   },
+   "name": "V-shaped leather chevron strip, 6",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 7.4 x 3.9 x 2.6 cm, off skin median 44.73 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.827, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#07",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 184,
+    "centroid_cm": [
+     0,
+     30,
+     -3
+    ]
+   },
+   "name": "V-shaped leather chevron strip, 7",
+   "type": "trim",
+   "also": [
+    "chevron"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "184 triangles, 23.0 x 4.5 x 1.1 cm, off skin median 37.1 mm",
+    "bones Knee_L, Knee_R; max 1 influences; rigid",
+    "thickness share 0.75, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#08",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 920,
+    "centroid_cm": [
+     0,
+     23,
+     5
+    ]
+   },
+   "name": "stitched boot shaft",
+   "type": "boot",
+   "also": [
+    "shaft"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "stitching",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "920 triangles, 32.5 x 28.9 x 14.9 cm, off skin median 11.26 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.548, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#09",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 500,
+    "centroid_cm": [
+     0,
+     13,
+     0
+    ]
+   },
+   "name": "spade-shaped pebbled flap",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "500 triangles, 25.2 x 8.8 x 3.2 cm, off skin median 22.39 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.802, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#10",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     12,
+     4
+    ]
+   },
+   "name": "braided cord round the ankle",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 27.8 x 3.4 x 10.3 cm, off skin median 16.65 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.911, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#11",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     11,
+     4
+    ]
+   },
+   "name": "braided cord round the ankle, second",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 17.8 x 3.2 x 10.5 cm, off skin median 18.58 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.804, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#12",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     10,
+     10
+    ]
+   },
+   "name": "braided cord end",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 25.2 x 3.7 x 1.5 cm, off skin median 15.26 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#13",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 240,
+    "centroid_cm": [
+     0,
+     10,
+     10
+    ]
+   },
+   "name": "braided cord end, second",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "240 triangles, 24.8 x 3.8 x 1.6 cm, off skin median 12.58 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#14",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 680,
+    "centroid_cm": [
+     0,
+     10,
+     11
+    ]
+   },
+   "name": "braided cord loop with a knot",
+   "type": "knot",
+   "also": [
+    "cord",
+    "loop"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "680 triangles, 20.7 x 1.7 x 1.6 cm, off skin median 15.61 mm",
+    "bones Knee_L, Knee_R; max 2 influences",
+    "thickness share 0.809, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#15",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     10,
+     9
+    ]
+   },
+   "name": "rolled cord end",
+   "type": "cord",
+   "also": [
+    "roll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 26.5 x 2.9 x 1.5 cm, off skin median 17.27 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.83, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#16",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 1642,
+    "centroid_cm": [
+     0,
+     10,
+     5
+    ]
+   },
+   "name": "pebbled side flap",
+   "type": "flap",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": "pebbled leather",
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1642 triangles, 29.7 x 17.2 x 15.8 cm, off skin median 13.31 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.806, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#17",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 416,
+    "centroid_cm": [
+     0,
+     10,
+     9
+    ]
+   },
+   "name": "rolled cord end, second",
+   "type": "cord",
+   "also": [
+    "roll"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed solid",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "416 triangles, 14.6 x 2.9 x 1.3 cm, off skin median 17.66 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.849, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#18",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 448,
+    "centroid_cm": [
+     0,
+     9,
+     -1
+    ]
+   },
+   "name": "square patch on the instep",
+   "type": "patch",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "448 triangles, 22.8 x 2.4 x 2.0 cm, off skin median 19.27 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 1.0, closed, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#19",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 876,
+    "centroid_cm": [
+     0,
+     9,
+     11
+    ]
+   },
+   "name": "braided hanging loop",
+   "type": "cord",
+   "also": [
+    "loop",
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "876 triangles, 27.5 x 3.6 x 2.6 cm, off skin median 17.05 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 0.748, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#20",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 260,
+    "centroid_cm": [
+     0,
+     9,
+     12
+    ]
+   },
+   "name": "braided cord tail",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "260 triangles, 19.7 x 2.5 x 3.9 cm, off skin median 26.82 mm",
+    "bones Knee_L, Knee_R, Ankle_L; max 2 influences",
+    "thickness share 1.0, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#21",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 420,
+    "centroid_cm": [
+     0,
+     8,
+     5
+    ]
+   },
+   "name": "braided cord over the foot",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "420 triangles, 29.2 x 3.1 x 11.4 cm, off skin median 19.41 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 0.902, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#22",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 392,
+    "centroid_cm": [
+     0,
+     8,
+     5
+    ]
+   },
+   "name": "braided cord over the foot, second",
+   "type": "cord",
+   "also": [
+    "braid"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "closed tube",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "392 triangles, 17.9 x 3.2 x 11.5 cm, off skin median 16.62 mm",
+    "bones Ankle_L, Ankle_R, Knee_L; max 2 influences",
+    "thickness share 0.752, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#23",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 238,
+    "centroid_cm": [
+     0,
+     7,
+     -3
+    ]
+   },
+   "name": "instep strip",
+   "type": "strip",
+   "also": [],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "238 triangles, 27.1 x 2.0 x 3.8 cm, off skin median 10.3 mm",
+    "bones Ankle_L, Ankle_R; max 2 influences",
+    "thickness share 0.573, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#24",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 760,
+    "centroid_cm": [
+     0,
+     6,
+     -5
+    ]
+   },
+   "name": "heel cap with a toothed hem",
+   "type": "cap",
+   "also": [
+    "heel"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "760 triangles, 28.0 x 3.0 x 5.8 cm, off skin median 15.41 mm",
+    "bones Ankle_L, Ankle_R; max 3 influences",
+    "thickness share 0.825, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  },
+  {
+   "id": "HUM_F_ARM_Bard_Footwear#25",
+   "match": {
+    "mesh": "HUM_F_ARM_Bard_Footwear_Mesh",
+    "triangles": 1378,
+    "centroid_cm": [
+     0,
+     3,
+     -7
+    ]
+   },
+   "name": "sole",
+   "type": "sole",
+   "also": [
+    "footwear"
+   ],
+   "features": [],
+   "construction": {
+    "held_by": "skinned",
+    "edges": "sheet with thickness",
+    "ends": null,
+    "closure": null,
+    "modelled": null,
+    "in_normal_map": null,
+    "in_colour_only": null
+   },
+   "notes": "",
+   "reference_value": 1,
+   "technique": [
+    "1378 triangles, 32.5 x 8.0 x 30.9 cm, off skin median 15.45 mm",
+    "bones Toes_L, Toes_R, Ankle_L; max 2 influences",
+    "thickness share 0.229, open sheet, mirrored pair"
+   ],
+   "named_from": "tiled sheet"
+  }
+ ]
+}

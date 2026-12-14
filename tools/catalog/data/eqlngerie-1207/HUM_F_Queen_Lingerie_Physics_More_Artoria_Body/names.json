@@ -1,0 +1,499 @@
+{
+ "visual": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body",
+ "_comment": "Filled by a naming pass; parts.py only re-keys it by match.",
+ "entries": [
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#01",
+   "match": {
+    "mesh": "Body.Suit",
+    "triangles": 1390,
+    "centroid_cm": [
+     0,
+     150,
+     -5
+    ]
+   },
+   "name": "high stand collar and shoulder yoke of the bodysuit, pair: collar band round the neck, panels running down over the collarbone to the bust top, framing the chest cut-out",
+   "type": "collar",
+   "also": [
+    "bodysuit",
+    "piping",
+    "cut-out"
+   ],
+   "features": [
+    {
+     "type": "collar",
+     "note": "high stand collar, closed round the neck with the back panel #03"
+    },
+    {
+     "type": "cut-out",
+     "note": "inner edges of the two yoke panels frame the open chest window down to the bust band #02"
+    },
+    {
+     "type": "piping",
+     "note": "rolled beige edge on every outer edge, raised in the clay view"
+    }
+   ],
+   "construction": {
+    "held_by": "part of the skin-tight bodysuit; skinned to Chest_M 445, Neck_M 177, Scapula_L/R 80 each (measured); joins #03 at the back of the collar and #04 at the bust top",
+    "edges": "edges finished with a rolled piping bead (from the pictures); thickness share 0.40 (measured)",
+    "ends": null,
+    "closure": "none modelled; a real one would need a back zip or hook at the collar",
+    "modelled": "collar band, yoke panels, rolled edge piping",
+    "in_normal_map": "seam line splitting each yoke panel, fabric grain",
+    "in_colour_only": "navy cloth and beige piping by colour (Metal_Secondary 0.54, Cloth_Primary 0.45 of UV area, measured)"
+   },
+   "notes": "The collar and yoke are cut as one with the suit; the chest cut-out is the gap between this yoke and the bust band. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#01. Cut for the larger-bust body: structure only.",
+   "reference_value": 3,
+   "technique": [
+    "1,390 triangles for the pair (695 each), 26 x 23 x 12 cm, z 1.36-1.59 m",
+    "off skin median 4.5 mm, p90 33 mm (the collar stands off the neck)",
+    "UV split from the rest of Body.Suit, not separable; 1,455 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-bodysuit",
+    "what": "high-collared sleeveless bodysuit, Body.Suit 7,148 triangles",
+    "role": "collar and shoulder yoke"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#02",
+   "match": {
+    "mesh": "Body.Suit",
+    "triangles": 936,
+    "centroid_cm": [
+     0,
+     136,
+     -16
+    ]
+   },
+   "name": "bust band of the bodysuit: strapless cup front with a V notch at the centre and ruching between the cups",
+   "type": "bodice",
+   "also": [
+    "bodysuit",
+    "piping",
+    "cut-out"
+   ],
+   "features": [
+    {
+     "type": "bodice",
+     "note": "cup front shaped over the bust"
+    },
+    {
+     "type": "ruffle",
+     "note": "ruching gathers between the cups, modelled shallow folds"
+    },
+    {
+     "type": "piping",
+     "note": "beige top edge and vertical side lines"
+    }
+   ],
+   "construction": {
+    "held_by": "part of the skin-tight bodysuit; Chest_M only, 509 vertices (measured); joins the front #04 below",
+    "edges": "top edge rolled with piping and cut with a V notch (from the pictures); thickness share 0.95 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "cup shape, V notch, rolled top edge, shallow ruching",
+    "in_normal_map": "wing motif relief on each cup, fine ruching creases, side seam lines",
+    "in_colour_only": "wing motifs and piping beige by colour (Cloth_Primary 0.84, Metal_Secondary 0.16, measured)"
+   },
+   "notes": "Its top edge is the lower edge of the chest cut-out. The wing motifs are flat (normal and colour), not geometry. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#02. Cut for the larger-bust body: structure only.",
+   "reference_value": 3,
+   "technique": [
+    "936 triangles, 24 x 8 x 9 cm, z 1.32-1.41 m",
+    "off skin median 0.7 mm: skin tight",
+    "higher texel density than the rest of the suit: 2,058 texels/m"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-bodysuit",
+    "what": "high-collared sleeveless bodysuit, Body.Suit 7,148 triangles",
+    "role": "bust band"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#03",
+   "match": {
+    "mesh": "Body.Suit",
+    "triangles": 2066,
+    "centroid_cm": [
+     0,
+     127,
+     7
+    ]
+   },
+   "name": "back of the bodysuit with the back of the high collar, racer-cut armholes and a high-cut leg",
+   "type": "bodysuit",
+   "also": [
+    "collar",
+    "piping",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bodysuit",
+     "note": "one back panel from the collar to the crotch"
+    },
+    {
+     "type": "piping",
+     "note": "beige edges round the armholes, collar and leg openings"
+    },
+    {
+     "type": "seam",
+     "note": "princess panel lines down the back in the normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight; skinned to Chest_M 327, Root_M 279, Spine1_M 133, Spine2_M 131 (measured); joins #01 at the collar and #04 at the sides",
+    "edges": "armholes, collar top and leg openings piped (from the pictures); thickness share 0.39 (measured)",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "panel, armhole cut, rolled edge piping",
+    "in_normal_map": "back panel seam lines, grain",
+    "in_colour_only": "navy and beige by colour (Cloth_Primary 0.79, measured)"
+   },
+   "notes": "Measured zone 'upper back' covers the whole back down to the crotch. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#03. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "2,066 triangles, 26 x 66 x 15 cm, z 0.94-1.59 m",
+    "off skin median 3.2 mm, p90 12 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-bodysuit",
+    "what": "high-collared sleeveless bodysuit, Body.Suit 7,148 triangles",
+    "role": "back"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#04",
+   "match": {
+    "mesh": "Body.Suit",
+    "triangles": 2756,
+    "centroid_cm": [
+     0,
+     126,
+     -11
+    ]
+   },
+   "name": "front of the bodysuit from the bust band to the crotch, high-cut leg, panel lines down the front",
+   "type": "bodysuit",
+   "also": [
+    "piping",
+    "seam"
+   ],
+   "features": [
+    {
+     "type": "bodysuit",
+     "note": "front panel, leotard cut at the leg"
+    },
+    {
+     "type": "piping",
+     "note": "beige edges at the leg openings and along the panel seams"
+    },
+    {
+     "type": "seam",
+     "note": "curved panel seams from the bust to the hips and a centre panel to the crotch"
+    }
+   ],
+   "construction": {
+    "held_by": "skin tight; skinned to Chest_M 801, Spine1_M 211, Spine2_M 207, Root_M 184 (measured); joins #02 at the bust, #01 at the yoke, #03 at the sides; the skirt #08 and plate #05 sit over it at the waist",
+    "edges": "leg openings piped (from the pictures); thickness share 0.53 (measured)",
+    "ends": null,
+    "closure": "none modelled; a real bodysuit would need a back zip and a crotch fastening",
+    "modelled": "panel shape, raised piping on the panel seams",
+    "in_normal_map": "seam lines, navel and body shape, grain",
+    "in_colour_only": "navy and beige by colour (Cloth_Primary 0.80, measured)"
+   },
+   "notes": "The piping on the panel seams reads as raised relief in the clay view; the panel shapes follow the body. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#04. Cut for the larger-bust body: structure only.",
+   "reference_value": 2,
+   "technique": [
+    "2,756 triangles, 26 x 47 x 20 cm, z 0.94-1.41 m",
+    "off skin median 3.5 mm, p90 10 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-bodysuit",
+    "what": "high-collared sleeveless bodysuit, Body.Suit 7,148 triangles",
+    "role": "front"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#05",
+   "match": {
+    "mesh": "Body.Skirt.Plate",
+    "triangles": 768,
+    "centroid_cm": [
+     0,
+     116,
+     -1
+    ]
+   },
+   "name": "side arc of the metal hip girdle, pair: a curved strip round each hip joining the front point #07 to the back point #06",
+   "type": "plate",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "narrow curved metal strip, closed solid"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M 314, Root_M 74 (measured); sits over the top edge of the skirt #08 and the suit #04 (touches both)",
+    "edges": "closed solid, thickness share 0.81 (measured); bevelled edge (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "curved strip with thickness",
+    "in_normal_map": "metal scuffs",
+    "in_colour_only": "grey metal by colour (Metal_Primary 1.0, measured)"
+   },
+   "notes": "Shown against the skirt it reads as a thin metal belt; in the picture it does not reach the front point #07 (no touch measured). Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#05.",
+   "reference_value": 2,
+   "technique": [
+    "768 triangles for the pair, 26 x 10 x 19 cm, z 1.10-1.21 m",
+    "off skin median 9.8 mm, p90 24 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-hip-plate",
+    "what": "metal hip girdle of three pieces, Body.Skirt.Plate 1,768 triangles",
+    "role": "side arc"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#06",
+   "match": {
+    "mesh": "Body.Skirt.Plate",
+    "triangles": 452,
+    "centroid_cm": [
+     0,
+     116,
+     10
+    ]
+   },
+   "name": "back point of the metal hip girdle: a downward V plate at the small of the back over the skirt",
+   "type": "plate",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "V-shaped plate with a raised centre ridge and bevelled rim"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M 126, Root_M 102 (measured); touches the side arc #05",
+    "edges": "closed solid, thickness share 0.84 (measured); bevelled rim (from the pictures)",
+    "ends": null,
+    "closure": null,
+    "modelled": "V plate, centre ridge, bevel",
+    "in_normal_map": "scratches",
+    "in_colour_only": "grey metal by colour (Metal_Primary 1.0)"
+   },
+   "notes": "Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#06.",
+   "reference_value": 2,
+   "technique": [
+    "452 triangles, 14 x 8 x 4 cm, z 1.10-1.18 m",
+    "off skin median 35 mm (sits on the skirt)"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-hip-plate",
+    "what": "metal hip girdle of three pieces, Body.Skirt.Plate 1,768 triangles",
+    "role": "back point"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#07",
+   "match": {
+    "mesh": "Body.Skirt.Plate",
+    "triangles": 548,
+    "centroid_cm": [
+     0,
+     110,
+     -12
+    ]
+   },
+   "name": "front point of the metal hip girdle: a downward V plate at the front of the waist over the skirt",
+   "type": "plate",
+   "also": [
+    "belt"
+   ],
+   "features": [
+    {
+     "type": "plate",
+     "note": "V-shaped plate with a raised centre ridge and bevelled rim, the 'pointed hip plate'"
+    }
+   ],
+   "construction": {
+    "held_by": "skinned to Spine1_M 151, Root_M 125 (measured); no touch measured, it floats over the skirt front",
+    "edges": "closed solid, thickness share 0.83 (measured)",
+    "ends": null,
+    "closure": null,
+    "modelled": "V plate, centre ridge, bevel",
+    "in_normal_map": "scratches",
+    "in_colour_only": "grey metal by colour (Metal_Primary 1.0)"
+   },
+   "notes": "Nothing joins it to the side arcs in the mesh: it is held in place by skinning only. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#07.",
+   "reference_value": 3,
+   "technique": [
+    "548 triangles, 19 x 13 x 3 cm, z 1.01-1.13 m",
+    "off skin median 18 mm, p90 30 mm"
+   ],
+   "named_from": "part picture",
+   "assembly": {
+    "id": "artoria-hip-plate",
+    "what": "metal hip girdle of three pieces, Body.Skirt.Plate 1,768 triangles",
+    "role": "front point"
+   }
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#08",
+   "match": {
+    "mesh": "Body.Skirt",
+    "triangles": 2244,
+    "centroid_cm": [
+     0,
+     105,
+     -1
+    ]
+   },
+   "name": "pleated mini skirt: flat front panel with a pointed hem, knife pleats round the sides and back, gold band and flourish at the hem",
+   "type": "skirt",
+   "also": [
+    "pleat",
+    "hem",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "pleat",
+     "note": "knife pleats modelled as folds round the sides and back, about 8 visible (estimate from the picture); flat front panel"
+    },
+    {
+     "type": "hem",
+     "note": "pointed at centre front, gold double band in the colour map"
+    },
+    {
+     "type": "trim",
+     "note": "gold flourish at the front hem, colour and normal map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the waist under the hip girdle (touches #04 and #05); skinned to Root_M 710, Hip_L_Twist_01 216, Hip_R_Twist_01 207, Spine1_M 91 (measured); no cloth flag",
+    "edges": "single sheet, thickness share 0.079 (measured): the inside is the back face of the same surface",
+    "ends": null,
+    "closure": "none modelled",
+    "modelled": "pleat folds, waist shaping, pointed front hem",
+    "in_normal_map": "gold band relief at the hem, flourish",
+    "in_colour_only": "navy cloth, gold band (Cloth_Primary 0.95, Metal_Secondary 0.05, measured)"
+   },
+   "notes": "Pleat depth could not be measured from the picture. Skinned to Hip twist bones so the pleats follow the thigh without physics. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Base_03#08.",
+   "reference_value": 3,
+   "technique": [
+    "2,244 triangles, 39 x 30 x 29 cm, z 0.89-1.18 m (about 29 cm long)",
+    "off skin median 21 mm, p90 39 mm: hangs clear of the hips",
+    "pleats in geometry, skinned to the hip twist bones, not simulated"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#09",
+   "match": {
+    "mesh": "Body.Skirt.Cape",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     79,
+     7
+    ]
+   },
+   "name": "long cape panels hanging from the skirt waist to mid-calf, open at front and back, gold border and corner flourishes (drawn copy 1 of 2)",
+   "type": "cape",
+   "also": [
+    "panel skirt",
+    "panel",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "two long panels, one per side, wrapping the hips and falling to mid-calf"
+    },
+    {
+     "type": "trim",
+     "note": "gold border along the edges and leaf flourishes at the corners, colour map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the skirt waist (top edge at z 1.19 m); Cloth-flagged and driven by a third Body.Skirt.Cape mesh, the ClothPhysics proxy (not drawn); skinned to Root_M 225, Knee_L 150, Knee_R 148, Hip_L_Twist_01 140 (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured); edges unfinished in geometry, gold border by colour",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel shape and soft drape",
+    "in_normal_map": "faint folds",
+    "in_colour_only": "navy and gold border by colour (Cloth_Primary 0.93, measured)"
+   },
+   "notes": "The two drawn copies are the same geometry (same shape key); from the pictures they are the outer and inner faces of one panel set. Measured zone 'thigh' is right for the length but they hang from the waist. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Cloth#01.",
+   "reference_value": 3,
+   "technique": [
+    "1,920 triangles per copy, 72 x 89 x 48 cm, z 0.30-1.19 m",
+    "3 meshes named Body.Skirt.Cape: 2 drawn (Cloth flag) + 1 ClothPhysics proxy; 3,840 drawn of 5,760 triangles (measured)",
+    "proxy: LinearStiffness 1, BendingStiffness 1, StretchLimit 1.2, CompressionLimit 0.8, wind off",
+    "off skin median 96 mm, p90 176 mm"
+   ],
+   "named_from": "part picture"
+  },
+  {
+   "id": "HUM_F_Queen_Lingerie_Physics_More_Artoria_Body#10",
+   "match": {
+    "mesh": "Body.Skirt.Cape",
+    "triangles": 1920,
+    "centroid_cm": [
+     0,
+     79,
+     7
+    ]
+   },
+   "name": "long cape panels hanging from the skirt waist to mid-calf, open at front and back, gold border and corner flourishes (drawn copy 1 of 2)",
+   "type": "cape",
+   "also": [
+    "panel skirt",
+    "panel",
+    "trim"
+   ],
+   "features": [
+    {
+     "type": "cape",
+     "note": "two long panels, one per side, wrapping the hips and falling to mid-calf"
+    },
+    {
+     "type": "trim",
+     "note": "gold border along the edges and leaf flourishes at the corners, colour map"
+    }
+   ],
+   "construction": {
+    "held_by": "hangs from the skirt waist (top edge at z 1.19 m); Cloth-flagged and driven by a third Body.Skirt.Cape mesh, the ClothPhysics proxy (not drawn); skinned to Root_M 225, Knee_L 150, Knee_R 148, Hip_L_Twist_01 140 (measured)",
+    "edges": "single sheet, thickness share 0.0 (measured); edges unfinished in geometry, gold border by colour",
+    "ends": null,
+    "closure": null,
+    "modelled": "panel shape and soft drape",
+    "in_normal_map": "faint folds",
+    "in_colour_only": "navy and gold border by colour (Cloth_Primary 0.93, measured)"
+   },
+   "notes": "The two drawn copies are the same geometry (same shape key); from the pictures they are the outer and inner faces of one panel set. Measured zone 'thigh' is right for the length but they hang from the waist. Same construction as HUM_F_Queen_Lingerie_Physics_More_Artoria_Body_Cloth#01.",
+   "reference_value": 3,
+   "technique": [
+    "1,920 triangles per copy, 72 x 89 x 48 cm, z 0.30-1.19 m",
+    "3 meshes named Body.Skirt.Cape: 2 drawn (Cloth flag) + 1 ClothPhysics proxy; 3,840 drawn of 5,760 triangles (measured)",
+    "proxy: LinearStiffness 1, BendingStiffness 1, StretchLimit 1.2, CompressionLimit 0.8, wind off",
+    "off skin median 96 mm, p90 176 mm"
+   ],
+   "named_from": "part picture"
+  }
+ ]
+}
