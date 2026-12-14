@@ -12070,3 +12070,14 @@ so its tone went to 0.56 of the strand tone before it blended in. A rerun of the
 roughness pixels changed across the whole atlas instead of one patch). The script's docstring now names the options.
 Lesson: after re-texturing an approved item, diff the maps against the last commit and expect only the patch you meant.
 - Status: folded into the skill's references/painted-textures.md (section 3, lettering on a plate) and texturing.md (section 4) (2026-12-14)
+
+### 2026-12-14 · Process · Skill audit: the load was the required reading, not the always-loaded files
+The user asked whether the skills overload the context. [measured] AGENTS.md 14 KB and the memory index 20 KB load every
+session; the outfit skill's references are 931 KB in 26 files, and `SKILL.md` told a session to read about 260 KB
+before modelling (the art workflow doc, lessons, stages, guides by kind), with `modelling.md` and `failure-modes.md`
+over 100 KB each on top. Changed: guides are opened by section, never read whole; the garment review's questions are
+written once, in `docs/garment-review.md`, with AGENTS.md and `SKILL.md` pointing at it; seven conflicting rules were
+brought to the user's latest word (split items, deploy, route order, tight pieces, the tailor experiment, handbook
+citations, Primal Furs). Not done: splitting rules from per-outfit evidence in the guides, and trimming the memory
+index; both wait until Tangerine Tide is finished (the user).
+- Status: folded into AGENTS.md ("Garment review", "First question") and the outfit skill's SKILL.md ("Where the facts are", "How this skill is laid out") (2026-12-14)

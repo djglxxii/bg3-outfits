@@ -8,7 +8,8 @@ setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here
 
 Ask it before starting any piece, texture, tool or page, and again whenever something goes wrong. Then look, don't
 answer from memory: `.claude/skills/bg3-outfit-blender/references/made-before.md` for garment pieces, the skill's
-references and `tools/` for methods and scripts, the skill's `references/failure-modes.md` for faults. If we have, start from that
+references and `tools/` for methods and scripts, the skill's `references/failure-modes.md` for faults. Search these
+by heading or by word; don't read a guide whole. If we have, start from that
 and say which one. If we have not, say so, and say what you searched. (The user, 2026-12-12.)
 
 ## The reference image is a guide, not a spec to copy 1-to-1
@@ -107,33 +108,18 @@ modelled; "image-model textures" means surfaces the image model produces.
 
 ## Garment review: before showing any change to a garment
 
-After every change to a garment's mesh, and before showing a render, a clay sheet or a build, answer these from the
-built mesh. A good render or a passing gate is not this check. A question without a real answer is a fault: fix it
-first. The rules, the table and the record are in `docs/garment-review.md`; read it before the first garment change
-of a session and again after a context summary.
+After every change to a garment's mesh, and before showing a render, a clay sheet or a build, review it from the
+built mesh. A good render or a passing gate is not this check, and a question without a real answer is a fault: fix
+it first. The four questions and their rules are written once, in `docs/garment-review.md`: could it exist, does it
+fit as this garment would, is each piece constructed, and fresh eyes. Read its sections 1 to 4 before the first
+garment change of a session; a hook prints them again after a context summary.
 
-1. **Could it exist?** Could it be cut and sewn from real material, and would a garment designer do it this way?
-   Does every piece have a job? Does it read as the garment it is meant to be? How does she put it on? Which part
-   of the costume is it: an outfit is designed as one costume. Camp clothes are the top half, camp shoes the bottom
-   half (with what is fitted over them), Underwear items optional extras that the costume makes sense without.
-   Where a piece can stand alone it also ships as a camp clothes item of its own (the user, 2026-12-14).
-2. **Does it fit as this garment would?** Which pieces hang and which are skin tight. Hanging cloth falls from what
-   holds it and bridges hollows on the tape-measure line, never following the skin into them; a skin-tight piece
-   shows the form under it. Ribbons and ties hang. Where a piece crosses a joint (knee, ankle, elbow, wrist, hand),
-   does it crease there, and does the texture show it?
-3. **Is each piece constructed?** One row per piece: what holds it, which layer is on top at each overlap and what
-   holds the two together there, its thickness (never a paper-thin sheet), how each edge is finished, where each
-   cord ends. Then how the garment opens.
-4. **Fresh eyes.** Look at the raking-light glossy close-ups of every dense cloth piece yourself
-   (`tools/render_raking.py`). Then have the `garment-reviewer` agent (an expert seamstress, tailor and costume
-   designer) look at the item on its own: its renders and the measurements of the body area it fits, never the source
-   picture, your table or your opinion. Its only job is whether the item fits that part of the body naturally and
-   makes sense (can it be put on). Record what it found. **When it reports a fault, stop: tell the user what it
-   found and change nothing.** No fix and no second attempt until the user has said which findings they agree with
-   (the user, 2026-12-12).
-
-Write it in `projects/<item>/review/audit.md` (`python outfit.py audit <item> --new`, then `--stamp`). `outfit.py
-build` warns and `deploy` refuses while it is missing or older than the mesh; `--skip-audit` only on the user's word.
+- **Fresh eyes** is the `garment-reviewer` agent, given one item's renders and the measurements of the body area it
+  fits, never the source picture, your table or your opinion. **When it reports a fault, stop: tell the user what it
+  found and change nothing** until the user has said which findings they agree with (the user, 2026-12-12).
+- Write the review in `projects/<item>/review/audit.md` (`python outfit.py audit <item> --new`, then `--stamp`).
+  `outfit.py build` warns and `deploy` refuses while it is missing or older than the mesh; `--skip-audit` only on
+  the user's word.
 
 ## Repository rules
 

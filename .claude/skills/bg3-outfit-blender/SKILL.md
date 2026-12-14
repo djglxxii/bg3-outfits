@@ -21,42 +21,30 @@ repo docs, which are the source of truth and are updated after each in-game test
 ## First, every time: the garment review
 
 **After every change to a garment's mesh, and before showing any render, clay sheet or build, review it as a real
-garment.** The rules, the table, the record and the evidence are in `docs/garment-review.md`: read that file now, and
-again after a context summary. A render that looks right, a clean crossing
-count or a passing gate is not this review.
+garment.** The four questions (could it exist, does it fit as this garment would, is each piece constructed, fresh
+eyes), their rules and the record are in `docs/garment-review.md`, the only place they are written: read its sections
+1 to 4 before the first garment change of a session. A render that looks right, a clean crossing count or a passing
+gate is not this review. Record it with `python outfit.py audit <item> --new`, then `--stamp`.
 
-1. **Design: could it exist?** Could it be cut and sewn, would a garment designer do it this way, does every piece
-   have a job, does it read as the garment it is meant to be, how does she put it on.
-2. **Fit: does it sit as this garment would?** Hanging pieces fall from what holds them and lie on the tape-measure
-   line across hollows (`mdsew.hull_depth`, at most 5 mm [mine] inside the hull); skin-tight pieces show the form
-   under them; ribbons and ties hang.
-3. **Construction: one row per piece.** Held by, over/under at each overlap and what holds the two there, thickness,
-   edge finish, where each cord ends; then how the garment opens. Read each row off the built mesh.
-4. **Fresh eyes.** Look at the raking-light close-ups yourself (`tools/render_raking.py`). The `garment-reviewer`
-   agent (seamstress, tailor, costume designer) sees one item alone with the body area's measurements, never the source
-   (`docs/garment-review.md` §4).
+## Where the facts are
 
-Write it in `projects/<item>/review/audit.md`: `python outfit.py audit <item> --new` for the form, `--stamp` when
-every heading is answered. `outfit.py build` warns and `deploy` refuses while it is missing, unfinished or older than
-the mesh. A question without a real answer is a fault: fix it before showing anything.
+Nothing here is read whole before starting. Open the section that answers the question in hand.
 
-## Read before starting
-
-- `AGENTS.md`: the hard rules (preserve UUIDs and handles, no Larian assets in Git, camp clothes have no AC).
-- `docs/outfit-art-workflow.md`: the stage checklist, map conventions, see-through materials.
-- `docs/windows-workflow.md`, the "Fit and skin original art" and "Paint textures" sections: export names, settings, body prefixes, `material.json`.
-- `docs/validation.md`: what has been proven in game and what has not. Read the section for the outfit you're touching.
-- `references/mod-patterns.md` when planning a new outfit: what six well-made mods do (shaders, dye coverage, triangle budget, rigid parts, body coverage) and which of it needs builder work. The evidence is in `docs/third-party-mod-study.md`.
-- The project's `README.md` and `outfit.json`, and any memory notes about the outfit.
+- `docs/windows-workflow.md`: export names, settings, body prefixes, `material.json` ("Fit and skin original art", "Paint textures").
+- `docs/outfit-art-workflow.md`: facts per stage (map conventions, see-through materials), cited by section from `references/stages.md`.
+- `docs/validation.md`: what has been proven in game. Only the section for the outfit you're touching.
+- The project's `README.md` and `outfit.json`, and the memory note for the outfit: these you do read.
 
 If this skill and the docs disagree, follow the docs and fix the skill.
 
 ## How this skill is laid out
 
 This file is the map: each rule in one line, each stage in a few. The full text, the numbers and the evidence are in
-`references/`. Before a stage, read its section in `references/stages.md` and the stage guide it names. When a rule
-here is not enough to act on, open the file it points to; don't work from the one line alone. After a context
-summary, read this file again.
+`references/`, which together are far larger than a session can hold (over 900 KB; `modelling.md` and
+`failure-modes.md` are over 100 KB each). **Never read a guide from top to bottom.** Before a stage, read that stage's
+section in `references/stages.md`, and no other. In a guide, list its headings first (Grep for `^## ` and `^\*\*`),
+then read the one section for the piece or the fault in hand. When a rule here is not enough to act on, open the
+passage it points to; don't work from the one line alone. After a context summary, read this file again.
 
 ## Working with the user
 
@@ -85,7 +73,7 @@ Full text, with the user's words: `references/working-with-the-user.md`.
 
 ## Lessons that hold on every outfit
 
-Full text and evidence: `references/lessons.md`. Read it at stage 1 of every outfit.
+The lines are the rules. Full text and evidence for any one of them: `references/lessons.md`.
 
 Making the garment:
 - Name the 3D object first: say what object the piece is and its few numbers, build that, then fit it.
@@ -136,7 +124,7 @@ Testing:
 Stages 3 to 7 are headless scripts under `tools/` (`create_`, `skin_`, `uv_`, `texture_`, `export_`) on
 the libraries in `scripts/`. The library for each stage, the conventions later stages rely on (always pass
 `--`, `--save`, left-first pairs, `build-` caches, one piece list per item) and how to start a new outfit from the
-nearest one: `references/pipeline-scripts.md`. Read it before writing one.
+nearest one: `references/pipeline-scripts.md`. Open it when writing one.
 
 | Stage | Library | Guide |
 |---|---|---|
@@ -153,8 +141,8 @@ nearest one: `references/pipeline-scripts.md`. Read it before writing one.
 
 Do not move past a stage until its gate passes. Every gate includes the garment review at the top of this file
 (`docs/garment-review.md`); from stage 3 on, `python outfit.py audit <item>` must report it current before the
-stage's result is shown. **Read the stage's full section in `references/stages.md` before starting it:** the lines
-below only name the stage and its gate.
+stage's result is shown. **Read that stage's section in `references/stages.md` before starting it** (that one
+section, not the file): the lines below only name the stage and its gate.
 
 - **0. Project.** `python outfit.py new <slug> --name "<Name>" --kind <kind>`; a `bundle.json` for several items.
    Never write UUIDs or handles by hand.
@@ -217,7 +205,7 @@ It uses a different, Collada-based pipeline, so treat it as leads to verify, not
 
 ## References
 
-Stage guides (read the one for the stage you are on):
+Stage guides (open the section you need, found by its heading):
 - `references/stages.md`: every stage, what to settle, its gate; the pre-export check.
 - `references/made-before.md`: released outfits' pieces, by kind. Stage 1 looks here first.
 - `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: stages 3 to 6.
@@ -232,7 +220,7 @@ Rules and how the user works:
 - `references/lessons.md`: the lessons above in full, with their evidence.
 - `references/working-with-the-user.md`: the working rules above in full.
 
-By kind of garment (read at stage 1 when the outfit has one):
+By kind of garment (open the sections that match the piece being planned or built):
 - `references/close-fitting.md`: skin-tight garments (leotards, leggings, tight tops).
 - `references/trousers.md`: trousers and wide legs.
 - `references/cloth.md`: parts the game simulates, from tails to full skirts.
@@ -248,7 +236,7 @@ Technique:
   the reference pack; `docs/pieces-file.md` for the pieces file written at intake.
 - `references/mod-patterns.md`: what well-made mods do, and which of it needs builder work.
 - `references/blender-recipes.md`: tested bpy snippets (weights, posing, the export scene, LODs).
-- `references/failure-modes.md`: symptom, cause, fix. Read it as soon as something goes wrong.
+- `references/failure-modes.md`: symptom, cause, fix. Search it for the symptom as soon as something goes wrong.
 
 Read-only scripts (system Python): `scripts/inspect_build.py` (GLBs, DDS headers, the deployed pak),
 `scripts/nm_bands.py` and `scripts/nm_region.py` (a normal map's folds and weave, per panel or body region).
