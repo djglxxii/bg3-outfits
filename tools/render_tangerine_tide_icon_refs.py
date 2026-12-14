@@ -44,6 +44,19 @@ def clothes():
     return objs, floats("dir", "-.40,1.0,.15")
 
 
+def tee():
+    objs = [ir.still(bpy.data.objects["TT_Tee"])]
+    ir.paint(objs, mat("clothes", "build-tangerine-tide-tex-clothes", "tangerine-tide-clothes"))
+    return objs, floats("dir", "-.40,1.0,.15")
+
+
+def skirt():
+    names = ["TT_Skirt", "TT_Rings", "TT_RingTabs", "TT_Belt", "TT_Buckle", "TT_BeltLoops"]
+    objs = [ir.still(bpy.data.objects[n]) for n in names]
+    ir.paint(objs, mat("clothes", "build-tangerine-tide-tex-clothes", "tangerine-tide-clothes"))
+    return objs, floats("dir", "-.40,1.0,.35")
+
+
 def boots():
     src = [o for o in bpy.data.collections["TT_BootsItem"].objects if o.type == "MESH" and o.name != "TT_Leg_Skin"]
     left = [ir.still(o, keep=lambda c: c.x > 0) for o in src]
@@ -58,10 +71,10 @@ def boots():
     return left + right, floats("dir", "-.75,1.0,.40")
 
 
-SLUG = dict(clothes="tangerine-tide-clothes", boots="tangerine-tide-boots")
+SLUG = dict(clothes="tangerine-tide-clothes", boots="tangerine-tide-boots", tee="tangerine-tide-tee", skirt="tangerine-tide-skirt")
 key = OPTS.get("item", "clothes")
 cam = ir.setup(int(OPTS.get("size", 1024)), int(OPTS.get("samples", 128)), env=OPTS.get("env", "studio.exr"),
                env_power=float(OPTS.get("envpower", .30)))
-objs, direction = dict(clothes=clothes, boots=boots)[key]()
+objs, direction = dict(clothes=clothes, boots=boots, tee=tee, skirt=skirt)[key]()
 out = Path(OPTS["out"]).resolve() / f"icon-{key}.png" if "out" in OPTS else ROOT / "projects" / SLUG[key] / "review/icon-reference.png"
 print("OUT", key, out, ir.render(objs, cam, direction, out, exposure=float(OPTS.get("exposure", 0.0))))

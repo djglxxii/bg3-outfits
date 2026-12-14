@@ -118,6 +118,11 @@ if BOOTS:
     shot("close-boot-inner", -90, scale=0.28, at=Vector((0.1, 0.0, 0.17)))
     print("OUT rendered to", out)
     raise SystemExit
+if args.get("only") == "badge":            # the maker's badge on the belt, her right back (2026-12-14)
+    shot("close-badge", -139.6, scale=0.16, at=Vector((-0.10, -0.115, 1.14)))
+    shot("badge-back-right", -150, scale=0.55, at=Vector((0.0, 0.0, 1.10)))
+    print("OUT rendered to", out)
+    raise SystemExit
 for n_, yaw in dict(front=0, three_quarter=40, left=90, back=180, right=270).items():
     shot(f"worn-{n_}", yaw)
 shot("close-chest", 15, scale=0.36, at=Vector((0.0, 0.05, 1.36)))

@@ -617,7 +617,11 @@ Use a prefix such as `HUM_F_BM.png` for body-specific UV textures. Shared `BM.pn
 resolve to the same texture file share one DDS and one TextureBank entry, named after
 the first body in `RACES` order, so a body refitted with the same UVs costs only its
 GR2s (Derethee's two-body pak: 110 MB before this, 59.2 MB after; `bg3outfits/assets.py`
-`shared_textures`, 2026-11-20). Custom meshes
+`shared_textures`, 2026-11-20). An item split from another on the same UV layout reads that item's maps
+instead of keeping copies: `"textures_from": "<sibling project>"` in its `material.json` (it must then have no textures
+of its own). In a bundle, members whose DDS files are byte for byte the same keep one copy and one TextureBank entry,
+and the others' materials are pointed at it (`bg3outfits/bundle.py` `share_textures`; the Tangerine Tide Tee and Skirt
+split from the Tee and Skirt item: 104 MB to 54 MB, 2026-12-14). Custom meshes
 require BM/NM/PM; the build refuses partial art rather than producing an item with
 missing texture references. Materials use vanilla `CHAR_BASE.lsf` and bind the
 parameters `basecolor`, `normalmap`, `physicalmap` and optional `MSKColor`.

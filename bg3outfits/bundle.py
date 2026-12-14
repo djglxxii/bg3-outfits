@@ -557,8 +557,67 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("\n".join(fragments), encoding="utf-8")
     (public / "Stats/Generated/TreasureTable.txt").write_text("\n".join(treasures), encoding="utf-8")
+    share_textures(src, module)
     _finish_src(project, m, src, dep, dependencies.values(), localization)
     return src
+
+
+def share_textures(src: Path, module: str) -> int:
+    """Members whose DDS files are byte for byte the same keep one: the first member's file and texture resource stay,
+    the others' resources are dropped and every reference to their IDs is pointed at the kept one. So items split from
+    one garment on the same maps (material.json "textures_from") add no texture weight to the pak (the Tangerine Tide
+    Tee and Skirt, 2026-12-14), as bodies of one item already share (assets.build_assets). Returns the files dropped."""
+    import hashlib
+    banks = [f for f in src.rglob("*.lsx")]
+    resources = {}                                   # SourceFile -> [(bank file, resource node, its ID)]
+    trees = {}
+    for bank in banks:
+        tree = ET.parse(bank)
+        found = False
+        for node in tree.iter("node"):
+            if node.get("id") != "Resource":
+                continue
+            values = {a.get("id"): a.get("value") for a in node.findall("attribute")}
+            source = values.get("SourceFile") or ""
+            if source.upper().endswith(".DDS") and values.get("ID"):
+                resources.setdefault(source, []).append((bank, node, values["ID"]))
+                found = True
+        if found:
+            trees[bank] = tree
+    kept = {}                                        # digest -> (SourceFile, ID)
+    renames = {}                                     # dropped ID -> kept ID
+    dropped = []
+    root = src / "Public" / module / "Assets"
+    for source in sorted(resources):
+        rel = source.split(f"Public/{module}/Assets/", 1)
+        if len(rel) != 2 or not (root / rel[1]).is_file():
+            continue
+        dds = root / rel[1]
+        digest = hashlib.sha256(dds.read_bytes()).hexdigest()
+        if digest not in kept:
+            kept[digest] = (source, resources[source][0][2])
+            continue
+        for bank, node, rid in resources[source]:
+            renames[rid] = kept[digest][1]
+            for parent in trees[bank].iter():
+                if node in list(parent):
+                    parent.remove(node)
+                    break
+        dds.unlink()
+        dropped.append(source)
+    if not renames:
+        return 0
+    for bank, tree in trees.items():
+        write(bank, tree.getroot())
+    for bank in banks:
+        text = bank.read_text(encoding="utf-8")
+        new = text
+        for old, keep in renames.items():
+            new = new.replace(f'"{old}"', f'"{keep}"')
+        if new != text:
+            bank.write_text(new, encoding="utf-8")
+    print(f"Shared textures: {len(dropped)} duplicate DDS file(s) dropped", file=sys.stderr)
+    return len(dropped)
 
 
 def build_bundle(project: Path, *, source_only=False, settings=None) -> Path:

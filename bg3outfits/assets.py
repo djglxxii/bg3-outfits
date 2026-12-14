@@ -459,8 +459,14 @@ def meshes(project: Path, m: dict) -> dict[str, Path]:
     return found
 
 
+def texture_folder(project: Path) -> Path:
+    """The item's own art/textures, or the sibling project's that material.json "textures_from" names."""
+    other = material_settings(project)["textures_from"]
+    return project.parent / other / "art/textures" if other else project / "art/textures"
+
+
 def texture_source(project: Path, body: str, kind: str) -> Path | None:
-    folder = project / "art/textures"
+    folder = texture_folder(project)
     for stem in (body + "_" + kind, kind):
         matches = [p for p in folder.glob(stem + ".*") if p.suffix.lower() in {".png", ".tga"}]
         if len(matches) > 1:
@@ -576,7 +582,7 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                 raise ValueError(f"{body} has a second garment ({authored['layer_suffix']}) and needs "
                                  f"{authored['layer_suffix'][1:]}_{kind}.png/.tga (or a shared one)")
     if not authored["glass_suffix"] and not any(own.get("glass_suffix") for own in authored["bodies"].values()):
-        stray = [p.name for p in (project / "art/textures").glob("*Glass_*") if p.suffix.lower() in {".png", ".tga"}]
+        stray = [p.name for p in texture_folder(project).glob("*Glass_*") if p.suffix.lower() in {".png", ".tga"}]
         if stray:
             raise ValueError("Glass textures are present but material.json has no glass_suffix: " + ", ".join(stray))
     module = m["module"]

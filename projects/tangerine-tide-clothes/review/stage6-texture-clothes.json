@@ -25,6 +25,17 @@
   "side": "her right (-X)",
   "length_mm": 150
  },
+ "badge": {
+  "loops_deg": [
+   -177.9,
+   -101.4
+  ],
+  "centre_deg": -139.6,
+  "radius_mm": 93.4,
+  "scale": 0.62,
+  "plate_texels": 12119,
+  "ink_texels": 1444
+ },
  "belt_end": {
   "texels": 13307,
   "top": 6240
@@ -236,7 +247,7 @@
   "Study_Briefs": 0.59,
   "TT_Rings": 0.0,
   "TT_RingTabs": 5.61,
-  "TT_Belt": 15.53,
+  "TT_Belt": 15.3,
   "TT_Buckle": 9.2,
   "TT_BeltLoops": 6.06
  },
@@ -262,9 +273,9 @@
    0.0282
   ],
   "Leather_Secondary": [
-   0.4417,
-   0.2172,
-   0.0742
+   0.4495,
+   0.221,
+   0.0756
   ],
   "Metal_Primary": [
    0.7781,

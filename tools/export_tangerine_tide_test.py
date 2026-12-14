@@ -36,7 +36,11 @@ rig = bpy.data.objects['HUM_F_NKD_Body_A_Mesh'].find_armature()
 mat = bpy.data.materials.new('FitCheck')
 parts = []
 # Temporary swatch coordinates only. Keep every position and bone influence.
-for i, key in enumerate(['Tee', 'Skirt', 'Briefs', 'Rings', 'RingTabs', 'Belt', 'Buckle', 'BeltLoops']):   # the pouch dropped 2026-12-14
+_keys = ['Tee', 'Skirt', 'Briefs', 'Rings', 'RingTabs', 'Belt', 'Buckle', 'BeltLoops']   # the pouch dropped 2026-12-14
+_only = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--pieces=')]
+if _only:                                    # --pieces=Tee: the separate Tee and Skirt items (2026-12-14)
+    _keys = [k for k in _keys if k in _only[0].split(',')]
+for i, key in enumerate(_keys):
     ob = bpy.data.objects[{'Tee': 'TT_Tee', 'Skirt': 'TT_Skirt', 'Rings': 'TT_Rings', 'RingTabs': 'TT_RingTabs', 'Belt': 'TT_Belt', 'Buckle': 'TT_Buckle', 'BeltLoops': 'TT_BeltLoops'}.get(key, 'Study_'+key)]
     me = ob.data
     matrix = ob.matrix_world.copy()

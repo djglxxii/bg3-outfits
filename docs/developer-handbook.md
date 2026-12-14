@@ -12019,3 +12019,20 @@ The sheathed staff stands above her head, and `crop.py`'s fixed band (170-1970 o
 `--band 20,2160` keeps it. The controller now opens Photo Mode through HotBar or HudIndicator. Raw captures and face
 close-ups (3840 px PNGs) go to the ignored `reference/game/<outfit>/ingame-<date>/`, not `art/promo`, which is tracked.
 Status: open (fold into the bg3-ingame-photos skill).
+
+### 2026-12-14 · Builder · Split items share one texture set
+The user wants items split so players can mix them with other outfits (the Tangerine Tide Tee and Skirt beside the
+combined Tee and Skirt, all camp clothes; "only for players that might want to use a tool to copy them to another slot").
+Each split item carried its own copy of the textures (104 MB pak, and 59 MB of PNGs per copy in Git). Now a split item
+names the textures it reads (`material.json` `textures_from`) and the bundle keeps one copy of identical DDS files
+(`bundle.share_textures`): 54 MB. The split item's own `mask_slots` keep the other half of the underwear showing.
+Docs: `docs/windows-workflow.md` "Paint textures". Status: open (fold into the outfit skill's release/pipeline notes).
+Also seen: `tools/smoke_test.py` stops at the quarterstaff kind (a weapon needs art/mesh/WPN.glb); not from this change.
+
+### 2026-12-14 · Textures · A badge on a braided belt, and a rerun that dropped the wear
+Tangerine Tide's badge (shared/badge): the braid would break the letters, so they are pressed into a small plate where
+the braid is pressed flat. The plate first read lighter than the braid (the braid's grooves shade it darker in render),
+so its tone went to 0.56 of the strand tone before it blended in. A rerun of the texture script without
+`--wear`/`--wear-tee` quietly wrote maps without the painted wear; caught by diffing the maps against HEAD (73,000
+roughness pixels changed across the whole atlas instead of one patch). The script's docstring now names the options.
+Lesson: after re-texturing an approved item, diff the maps against the last commit and expect only the patch you meant.

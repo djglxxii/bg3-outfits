@@ -4,6 +4,8 @@ their tabs (TT_RingTabs), on one 4096 atlas (tools/uv_tangerine_tide.py --item=c
 
   tools\\bin\\blender.cmd --background reference\\game\\workbench\\tangerine-tide-copper-study.blend --python-exit-code 1
       --python tools\\texture_tangerine_tide_clothes.py -- [--rebake] [--out=<dir>] [--off=<layer,...>]
+      The approved maps (2026-12-14) need the wear: --wear=reference/game/tangerine-tide/refpack/wear-skirt
+      --wear-tee=reference/game/tangerine-tide/refpack/wear-tee (without them the painted wear is left out).
 
 Method: references/painted-textures.md §1 (image-model swatches read in world space from three sides, Mosh Pit's
 swatch() and triplanar()) and texturing.md (lines from the mesh). The user, 2026-12-14: "go with the image-model
@@ -374,6 +376,51 @@ def compose(d):
         H[bt_] += BRAID_DEPTH * (hb - 0.5)
     tone[bt_] *= (0.70 + 0.30 * hb) * (1 + 0.06 * tl.fbm(Pm[bt_], 1.5, 2, 75))
     rough[bt_] = 0.55 + 0.15 * (1 - hb)
+    # ---- the maker's badge (shared/badge/README.md): pressed into the belt's back on her right, midway between the two
+    # loops there (the user, 2026-12-14: "on the back of the belt, on the character's right side, spaced evenly between
+    # the two belt loops ... discrete and not obvious"). Her right is x < 0 here, as on Harlequin's Body Type 2 belt
+    # (approved "his right", centre -139 deg). The braid is pressed flat under a small rounded plate and the badge
+    # pressed into it in the belt's own dye, Harlequin's press and roughness, a little lighter darkening [mine: discreet].
+    # The belt has about 3.7 texels a mm (the Pop Princess label had 3.8), so it is drawn at 0.62 size [mine: fits the
+    # 22 mm band with a margin; letters about 29 x 9 mm].
+    badge_rep = None
+    if "badge" not in OFF:
+        lpa = np.degrees(np.arctan2(Pm[lp_, 0], Pm[lp_, 1]))
+        right = lpa[Pm[lp_, 0] < 0]
+        hist, edges = np.histogram(right, bins=72, range=(-180, 0))
+        peaks = []
+        for k in np.argsort(hist)[::-1]:
+            c = (edges[k] + edges[k + 1]) / 2
+            if hist[k] and all(abs(c - q) > 15 for q in peaks):
+                peaks.append(c)
+        cands = sorted(q for q in peaks if q < -60)[:4]
+        centres = [float(np.mean(right[np.abs(right - q) < 10])) for q in cands]
+        centres = sorted(centres)[:2] if len(centres) >= 2 else centres
+        bt_only = np.flatnonzero(piece == BELT)
+        ang = np.degrees(np.arctan2(Pm[bt_only, 0], Pm[bt_only, 1]))
+        rad = np.stack([Pm[bt_only, 0], Pm[bt_only, 1]], 1)
+        rad /= np.maximum(np.linalg.norm(rad, axis=1, keepdims=True), 1e-9)
+        outer_b = (N[bt_only, 0] * rad[:, 0] + N[bt_only, 1] * rad[:, 1]) > 0.5
+        if len(centres) == 2:
+            centre = (centres[0] + centres[1]) / 2
+            radius = float(np.median(np.linalg.norm(Pm[bt_only][:, :2][np.abs(ang - centre) < 3], axis=1)))
+            Xb = np.radians(ang - centre) * radius
+            Yb = Pm[bt_only, 2] - 1139.5
+            BSCALE = 0.62
+            ink, deep, _ = tl.decal(ROOT / "shared/badge/badge-natural20.png", 40.0, Xb, Yb, scale=BSCALE)
+            plate = (1 - tl.smoothstep(16.5, 18.5, np.abs(Xb))) * (1 - tl.smoothstep(7.0, 8.5, np.abs(Yb))) * outer_b
+            sel = plate > 0
+            k = bt_only[sel]
+            pl, ik, dp = plate[sel], ink[sel] * plate[sel], deep[sel] * plate[sel]
+            if "relief" not in OFF:
+                H[k] = H[k] * (1 - pl) + (-0.10) * pl - 0.17 * dp      # the braid pressed flat, the letters into it
+            hb_full = np.zeros(n, np.float32); hb_full[bt_] = hb
+            tone[k] = tone[k] * (1 - pl) + (tone[k] / (0.70 + 0.30 * hb_full[k]) * 0.56) * pl   # the braid's shading pressed out
+            tone[k] *= 1 - 0.22 * ik
+            rough[k] = rough[k] * (1 - pl) + 0.50 * pl + 0.14 * ik
+            badge_rep = dict(loops_deg=[round(c, 1) for c in centres], centre_deg=round(centre, 1), radius_mm=round(radius, 1),
+                             scale=BSCALE, plate_texels=int(sel.sum()), ink_texels=int((ik > 0.5).sum()))
+    rep["badge"] = badge_rep
     # the belt's end over the buckle reads as its own piece (fresh eyes, belt2: "nothing shows where the belt ends"; the
     # user: "fix 3 in the texture"): a little darker, its cut edges dark, and a dark line along its outline on top [mine]
     tp_ = np.flatnonzero((piece == BUCKLE) & (region == 80))

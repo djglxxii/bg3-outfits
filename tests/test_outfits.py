@@ -22,7 +22,7 @@ from bg3outfits.assets import (meshes, texture_source, content_dir, alpha_covera
 from bg3outfits.build import required_paths, verify_pak, source_hash
 from bg3outfits.deploy import enable_profile, disable_profile, renamed_paks
 from bg3outfits.bundle import (load_bundle, members, assemble, required_bundle_paths, bundle_warnings, build_bundle,
-                               SUMMARY_LIMIT, record_release, release_paks, assemble_collection)
+                               SUMMARY_LIMIT, record_release, release_paks, assemble_collection, share_textures)
 from bg3outfits.generate import (write_generated, root_template, race_entries, localization, metadata, stats,
                                  gustav_dependency)
 from bg3outfits.model import (new_manifest, validate, version64, create_project, load as load_manifest, RACES, SLOTS,
@@ -2610,6 +2610,68 @@ class LayerLibTests(unittest.TestCase):
             self.assertGreaterEqual(ll.segment_distance(segs, p)[0], 0.005 - 0.0006)
         self.assertGreater(r, 0.07)
         self.assertIsNone(ll.place_section(D, np.zeros_like(ok), GR, GZ, (0.02,), 0.006, 0.002, thetas, lambda C: C[:, 0]))
+
+
+class SharedTextureTests(unittest.TestCase):
+    """An item split from another reads its maps (material.json "textures_from"), and a bundle keeps one DDS set."""
+
+    def _project(self, root, name, textures=True, material=None):
+        d = Path(root) / name
+        (d / "art/textures").mkdir(parents=True)
+        if textures:
+            for kind in ("BM", "NM", "PM"):
+                (d / "art/textures" / f"{kind}.png").write_bytes(b"png" + kind.encode())
+        if material is not None:
+            (d / "art/material.json").write_text(json.dumps(material), encoding="utf-8")
+        return d
+
+    def test_textures_from_reads_the_sibling(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._project(root, "base")
+            split = self._project(root, "split", textures=False, material={"textures_from": "base"})
+            self.assertEqual(texture_source(split, "HUM_F", "BM"), Path(root) / "base/art/textures/BM.png")
+
+    def test_textures_from_refuses_bad_settings(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._project(root, "base")
+            for name, material, textures in (("a", {"textures_from": "missing"}, False),
+                                             ("b", {"textures_from": "b"}, False),
+                                             ("c", {"textures_from": "base"}, True),
+                                             ("d", {"textures_from": "Bad Name"}, False)):
+                d = self._project(root, name, textures=textures, material=material)
+                with self.assertRaises(ValueError, msg=name):
+                    material_settings(d)
+
+    def test_bundle_keeps_one_copy_of_identical_dds(self):
+        with tempfile.TemporaryDirectory() as root:
+            src = Path(root) / "src"
+            assets = src / "Public/Mod/Assets"
+            for member, payload in (("A", b"same"), ("B", b"same"), ("C", b"other")):
+                (assets / member).mkdir(parents=True)
+                (assets / member / "HUM_F_BM.DDS").write_bytes(payload)
+            bank = src / "Public/Mod/Content/[PAK]_Mod"
+            bank.mkdir(parents=True)
+            res = "".join(f'<node id="Resource"><attribute id="ID" type="FixedString" value="tex-{m}"/>'
+                          f'<attribute id="SourceFile" type="LSString" value="Public/Mod/Assets/{m}/HUM_F_BM.DDS"/></node>'
+                          for m in "ABC")
+            (bank / "Textures.lsx").write_text(
+                f'<save><region id="TextureBank"><node id="TextureBank"><children>{res}</children></node></region></save>',
+                encoding="utf-8")
+            (bank / "Materials.lsx").write_text(
+                '<save><node id="Texture2DParameters"><attribute id="ID" type="FixedString" value="tex-B"/></node>'
+                '<node id="Texture2DParameters"><attribute id="ID" type="FixedString" value="tex-C"/></node></save>',
+                encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(share_textures(src, "Mod"), 1)
+            self.assertTrue((assets / "A/HUM_F_BM.DDS").is_file())
+            self.assertFalse((assets / "B/HUM_F_BM.DDS").exists())
+            self.assertTrue((assets / "C/HUM_F_BM.DDS").is_file())
+            textures = (bank / "Textures.lsx").read_text(encoding="utf-8")
+            self.assertNotIn("tex-B", textures)
+            materials = (bank / "Materials.lsx").read_text(encoding="utf-8")
+            self.assertIn('"tex-A"', materials)
+            self.assertIn('"tex-C"', materials)
+            self.assertNotIn('"tex-B"', materials)
 
 
 if __name__ == "__main__":

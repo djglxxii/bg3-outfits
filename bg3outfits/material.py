@@ -40,10 +40,10 @@ def settings(project: Path) -> dict:
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
                 "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None, "two_sided_suffix": None,
-                "layer_suffix": None, "locked_colors": [], "bodies": {}}
+                "layer_suffix": None, "locked_colors": [], "bodies": {}, "textures_from": None}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix",
-                  "skin_suffix", "two_sided_suffix", "layer_suffix", "locked_colors", "bodies"}:
+                  "skin_suffix", "two_sided_suffix", "layer_suffix", "locked_colors", "bodies", "textures_from"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
@@ -69,6 +69,20 @@ def settings(project: Path) -> dict:
         raise ValueError("glass_suffix, skin_suffix, two_sided_suffix and layer_suffix must differ")
     if data["layer_suffix"] == "_Glass":
         raise ValueError("layer_suffix cannot be _Glass: Glass_ names the glass maps")
+    # "textures_from": "tangerine-tide-clothes": the item reads its maps from that sibling project's art/textures and keeps
+    # none of its own: an item split from another, on the same UV layout (the Tangerine Tide Tee and Skirt, 2026-12-14).
+    # In a bundle the two then share one DDS set (bundle.share_textures).
+    data.setdefault("textures_from", None)
+    if data["textures_from"] is not None:
+        if not isinstance(data["textures_from"], str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", data["textures_from"]):
+            raise ValueError("textures_from must name a sibling project folder, like tangerine-tide-clothes")
+        if data["textures_from"] == project.name:
+            raise ValueError("textures_from names the item itself")
+        if not (project.parent / data["textures_from"] / "art/textures").is_dir():
+            raise ValueError(f"textures_from: no projects/{data['textures_from']}/art/textures")
+        own = [q.name for q in (project / "art/textures").glob("*") if q.suffix.lower() in {".png", ".tga"}]
+        if own:
+            raise ValueError("textures_from is set but the item has its own textures too: " + ", ".join(sorted(own)))
     data.setdefault("shader", "CHAR_BASE")
     if data["shader"] not in SHADERS:
         raise ValueError("shader must be one of: " + ", ".join(SHADERS))

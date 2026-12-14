@@ -1,0 +1,46 @@
+{
+  "shader": "CHAR_BASE_AlphaTest",
+  "two_sided_suffix": "_Briefs",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Underwear_Bra",
+    "Nipple Covers",
+    "Underwear_Panties",
+    "Underwear_Panties_Tail",
+    "Private_Parts",
+    "ModestyLeaf"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.9153,
+      0.8977,
+      0.863
+    ],
+    "Cloth_Tertiary": [
+      0.0174,
+      0.058,
+      0.4234
+    ],
+    "Cloth_Secondary": [
+      0.8924,
+      0.1624,
+      0.0207
+    ],
+    "Leather_Primary": [
+      0.1838,
+      0.0723,
+      0.0282
+    ],
+    "Leather_Secondary": [
+      0.4417,
+      0.2172,
+      0.0742
+    ],
+    "Metal_Primary": [
+      0.7781,
+      0.7781,
+      0.8134
+    ]
+  },
+  "textures_from": "tangerine-tide-clothes"
+}

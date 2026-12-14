@@ -1,12 +1,14 @@
 {
   "delivery": "container",
   "name": "Tangerine Tide Sea Bag",
-  "description": "Open this bag to find the Tangerine Tide Tee and Skirt, the Boots, and the Bo Staff.",
+  "description": "Open this bag to find the Tangerine Tide Tee and Skirt, the Tee and the Skirt on their own, the Boots, and the Bo Staff.",
   "template_uuid": "a028ffa0-fc84-4f99-96f2-41b22285112b",
   "display_handle": "haa13fc61g345dg442fg9369g7ba5fd966dc5",
   "description_handle": "haad4e5ebge535g4bdega8bcg1a97a131f685",
   "items": [
     "ARM_TangerineTideClothes",
+    "ARM_TangerineTideTee",
+    "ARM_TangerineTideSkirt",
     "ARM_TangerineTideBoots",
     "WPN_TangerineTideStaff"
   ],

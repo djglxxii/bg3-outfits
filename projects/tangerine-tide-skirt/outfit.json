@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "TangerineTideSkirt",
+  "name": "Tangerine Tide Skirt",
+  "author": "djgLXXII",
+  "description": "A short pleated skirt with a braided belt and metal rings.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "2f6dd1e6-d71f-47c6-a94e-edb79dd53844",
+  "template_uuid": "9fce7b65-2822-46fc-aaf8-70b4c9d104df",
+  "display_handle": "hc8348cfcg5e03g4d3eg9e12g3054271a2b9e",
+  "description_handle": "haacb2430gcf9fg4084gaa23gbccd23c66c6a",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}
