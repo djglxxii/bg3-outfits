@@ -1,6 +1,6 @@
 # Workshop notes for the blind Marvelous Designer agent
 
-The sheet the machinist is given with every job, after the job itself. Version 7, 2026-12-13: version 1 (in
+The sheet the machinist is given with every job, after the job itself. Version 8, 2026-12-13: version 1 (in
 `tee-md-job.md`) folded with run 1's and run 2's bench notes (`md-bench-book.md`) and our own cloth test. Neutral by rule: how the bench behaves,
 nothing about what the garments are for. `<workroom>` is replaced with the run's folder; `md-bench-kit.py` is
 copied there as `bench_kit.py`. Version 2 went with the second tee job, version 3 with the plain tee (run 4). Version 4, approved by the user,
@@ -10,6 +10,8 @@ Version 6 adds the figure's friction setting, approved by the user after the ben
 notes; it went with the level-hem job (run 7).
 Version 7, approved by the user, folds run 7's bench notes and adds leather, a skirt's arrangement and a new
 section on folds and pleats (none made yet); it went with the skirt job (run 8).
+Version 8, approved by the user, rewrites the folds section after run 8 and our fold test (the pattern file sets
+a seam's fold) and folds run 8's bench notes; it went with the second skirt job (run 9).
 
 ```text
 WORKSHOP NOTES (how this bench behaves; read before you start)
@@ -32,6 +34,8 @@ what they do not cover. Lines marked UNSURE were not settled: test them before r
 - Checkpoint before any step you might need to undo. Checkpoints are saved outside the workroom and become
   the active project path; a checkpoint's reply can be too long to display.
 - Keep your own working files in <workroom> and nowhere else.
+- Replies from `list_sewings` and `create_checkpoint` can be too long to display. Read the saved reply file
+  inside `execute_python`.
 
 2. TOOLS THAT REFUSE ON THIS VERSION, AND WHAT TO USE
 - `import_avatar`: refuses. Use `import_api.ImportOBJ(path, op)` with `op = ApiTypes.ImportExportOption()`,
@@ -84,6 +88,8 @@ what they do not cover. Lines marked UNSURE were not settled: test them before r
 - For leather: V2_Leather_Full_Grain.zfab. Its texture scale is not the jersey's: measure it from a piece's
   known height.
 - With V2_Cut_Sew_Knit_Jersey_1 the scale was exactly 156.888 mm per unit on every piece.
+- V2_Leather_Full_Grain is 0.5 mm and 300 g/m2 by its own information, and exports its texture coordinates in
+  plain millimetres (scale 1.000). The scale differs by fabric file: always measure it.
 
 5. MAKING PIECES
 - `pattern_api.CreatePatternWithPoints(points)`, each point `(x_mm, y_mm, type)`: 0 a corner, 2 a curve
@@ -111,17 +117,25 @@ what they do not cover. Lines marked UNSURE were not settled: test them before r
 - After creating a piece, read it back (`get_pattern_info`, `get_pattern_topology`) and check every line's
   length against the pattern before sewing.
 - Pieces entered clockwise keep their entry order: line i still starts at point i.
+- 2D y points up. Enter a tailor's downward y as minus 10 times y, in mm.
+- Deleting a piece: `pattern_api.DeletePatternPiece(i)`.
 
 5B. FOLDS AND PLEATS
-- No pleat has been made on this bench. Everything here is UNSURE.
-- No call sets a fold's angle or presses a crease. Searched for and not found.
-- What the job allows: make each fold a seam between separate pieces.
-- Calls that exist and may help, none tried: `SetPatternLayer(piece, n)` and
-  `utility_api.SetSimulationLayerBasedCollisionDetection` (which piece lies over which), `SetPatternStrengthen`,
-  `SetPatternPieceSolidify`, `SetPatternFreeze`. Inspect each before using it.
-- Prove the method on one pleat before building seventeen: three panels, sewn, checked that the fold lies the
-  right way.
-- Narrow pieces need a finer mesh than 8 mm to fold at all.
+- A seam made by `AddSeamlinePairGroup` is set to lie flat (fold angle 180, strength 5). No call changes that.
+  A fold made as a plain seam opens out.
+- What works: the pattern file. `pattern_api.ExportPatternJSON(path)` writes every seam with
+  "FoldData": {"iAngle": 180, "iStrength": 5}. Edit those values in the file for the seams that are folds, then
+  read the file back with `pattern_api.ImportPatternJSON(path)`.
+- Read it back ONLY into an empty project: `utility_api.NewProject()` first, no figure, no pieces. On a scene
+  with pieces and the figure loaded the import never returned and the program had to be restarted.
+- Tested on two small pieces: at angle 0 or 360 with strength 100 the seam folded steadily; at 180 it stayed
+  flat. UNSURE which of 0 and 360 folds which way: test on one pleat and read the direction.
+- A fold cannot be judged on pieces lying on the floor: gravity flattens it. Judge it hanging, or with
+  `utility_api.SetSimulationGravity(0.0)`, and put gravity back afterwards (read the default before you change it).
+- UNSURE what the import keeps. Expect to load the figure, load and assign the cloth, set the mesh fineness and
+  arrange every piece again after it.
+- Seams in the file are named by piece ID, not piece name: match IDs to names through the file's PatternList.
+- Narrow pieces need a finer mesh than 8 mm to fold at all. 5 to 6 mm was used on the skirt.
 
 6. SEWING
 - `pattern_api.AddSeamlinePairGroup(pieceA, lineA, pieceB, lineB, dirA, dirB)`. For lines of an internal
@@ -161,6 +175,13 @@ what they do not cover. Lines marked UNSURE were not settled: test them before r
   it in front of the figure, mirrored. On points 43 and 60, one unit of Y is about 5.5 mm.
 - A skirt has not been arranged on this bench. List the figure's points by name and choose those at the waist
   and hip. Start the band at the height the tailor gives for it.
+- The 2D layout position of a piece is ignored when arranging. X is a whole-number percentage of the way round
+  a cylinder: 50 the front, 25 the wearer's left, 0 and 100 the back. An X outside 0 to 100 or a Y above 100 is
+  silently reset to the default.
+- A skirt: points 95 to 100 (Leg_Skirt) are one cylinder, half-widths 126 + 2 x offset mm sideways and
+  84.5 + 2 x offset front to back; a piece's centre lands at about 105 + 9.45 x Y mm above the floor. Points 45
+  and 62 (waist) share a narrower cylinder; centre height about 984 + 5.48 x Y mm. The last skirt went on point
+  98, its band on 62 (front) and 45 (back).
 
 8. SIMULATING AND MEASURING
 - Before simulating, set the figure's surface so cloth does not slide on it indefinitely: read

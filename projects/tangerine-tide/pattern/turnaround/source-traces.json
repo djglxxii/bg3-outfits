@@ -1,0 +1,209 @@
+{
+ "source": "copper-haired-adventurer-turnaround.png",
+ "units": "mm, source row keys in pixels",
+ "registration": "sample x, hip x, ankle x, shoulder y, floor y. Shoulder joint to sole scaled to HUM_F. Width includes visible accessories.",
+ "views": {
+  "front": {
+   "mm_per_pixel": 5.473,
+   "blue_top_to_bottom": [
+    [
+     1390.1,
+     1422.9
+    ],
+    [
+     1324.4,
+     1357.2
+    ],
+    [
+     1264.2,
+     1291.6
+    ],
+    [
+     1176.6,
+     1204.0
+    ]
+   ],
+   "waist_top": 1171.2,
+   "hem": 886.6,
+   "boot_peak": 405.0,
+   "silhouette_height_span": {
+    "218": [
+     1149.3,
+     290.1
+    ],
+    "230": [
+     1083.6,
+     339.3
+    ],
+    "244": [
+     1007.0,
+     388.6
+    ],
+    "259": [
+     924.9,
+     437.8
+    ]
+   },
+   "sleeve_along_arm": 80.6,
+   "v_outer_tip": 1477.7,
+   "rings_by_eye": [
+    1122.0,
+    1007.0
+   ],
+   "registration": [
+    144,
+    144,
+    126,
+    157,
+    428
+   ]
+  },
+  "right": {
+   "mm_per_pixel": 5.513,
+   "blue_top_to_bottom": [
+    [
+     1356.3,
+     1383.9
+    ],
+    [
+     1301.2,
+     1323.2
+    ],
+    [
+     1251.5,
+     1268.1
+    ],
+    [
+     1196.4,
+     1212.9
+    ]
+   ],
+   "waist_top": 1190.9,
+   "hem": 898.7,
+   "boot_peak": 391.5,
+   "silhouette_height_span": {
+    "218": [
+     1146.8,
+     209.5
+    ],
+    "230": [
+     1080.6,
+     253.6
+    ],
+    "244": [
+     1003.4,
+     281.2
+    ],
+    "259": [
+     920.7,
+     308.7
+    ]
+   },
+   "registration": [
+    564,
+    568,
+    561,
+    157,
+    426
+   ]
+  },
+  "back": {
+   "mm_per_pixel": 5.513,
+   "blue_top_to_bottom": [
+    [
+     1350.8,
+     1378.3
+    ],
+    [
+     1301.2,
+     1323.2
+    ],
+    [
+     1251.5,
+     1273.6
+    ],
+    [
+     1190.9,
+     1212.9
+    ]
+   ],
+   "waist_top": 1190.9,
+   "hem": 893.2,
+   "boot_peak": 397.0,
+   "silhouette_height_span": {
+    "218": [
+     1146.8,
+     314.3
+    ],
+    "230": [
+     1080.6,
+     352.9
+    ],
+    "244": [
+     1003.4,
+     391.5
+    ],
+    "259": [
+     920.7,
+     435.6
+    ]
+   },
+   "registration": [
+    962,
+    964,
+    944,
+    157,
+    426
+   ]
+  },
+  "left": {
+   "mm_per_pixel": 5.513,
+   "blue_top_to_bottom": [
+    [
+     1378.3,
+     1411.4
+    ],
+    [
+     1317.7,
+     1345.3
+    ],
+    [
+     1257.1,
+     1290.1
+    ],
+    [
+     1185.4,
+     1207.4
+    ]
+   ],
+   "waist_top": 1190.9,
+   "hem": 898.7,
+   "boot_peak": 391.5,
+   "silhouette_height_span": {
+    "218": [
+     1146.8,
+     215.0
+    ],
+    "230": [
+     1080.6,
+     264.6
+    ],
+    "244": [
+     1003.4,
+     286.7
+    ],
+    "259": [
+     920.7,
+     314.3
+    ]
+   },
+   "registration": [
+    1356,
+    1370,
+    1372,
+    157,
+    426
+   ]
+  }
+ }
+}\n

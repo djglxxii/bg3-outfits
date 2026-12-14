@@ -11891,3 +11891,13 @@ Status: folded into AGENTS.md ("Intake: core components, then references the use
 - Area: Tooling
 - Status: open
 - `tools/catalog/run.py --list` split the list file on whitespace, so `HUM_F_CLT_Humans_ Underwear_A` (Larian's name, with a space) was silently skipped: the batch reported 17 of 18 visuals and no failure. Fixed to read one name per line. Check a batch's "done N visuals" against the list length. The vanilla catalogue finished the same day: 638 garments, 8,784 parts.
+
+2026-12-14 — [Tangerine Tide redo](../projects/tangerine-tide/reference/intake-2026-12-14.md). CHAR Maid has broad box pleats and Duskraven has repeated knife folds with under-folds. Both are study only. Dammon's left pouch has separate hanging loops in the vanilla catalogue.
+
+2026-12-14 — [Tangerine Tide fitting](../projects/tangerine-tide/reference/pack/fitting.md). Dark shading on the legs fooled a colour-only boot trace. A change across the shaft width found the peaks. Compare lowered arms by distance along the upper arm. The user reiterated that the turnaround guides the silhouette and allows fit adjustments.
+
+2026-12-14 — [Copper study 03](../projects/tangerine-tide/review/copper-blockout/checks.json). The single rigid pouch transform hit the thigh throughout elf idle. Following the skirt by height, with one weight set per ring, cleared idle and both sneaks. Sprint still contacts hardware. Test against hand and thigh separately.
+
+2026-12-14 — [Tangerine Tide pouch test](../projects/tangerine-tide-pouch-test/review/audit.md). The user prefers to judge hand contact in game and accepts some clipping. A separate camp item preserves the study placement. Two zero tangents on the plain briefs swatch needed unit directions in the tangent plane. No directional detail there.
+
+2026-12-14 — [Copper skirt flat draft](../projects/tangerine-tide/pattern/turnaround/construction.md). Half returns put side seams in valleys. Check waist lengths after subtracting fold intake. A lining can pass at full hip and still be wider than the stitched pleat heads. Match the first 20 mm before releasing. No MD result yet.

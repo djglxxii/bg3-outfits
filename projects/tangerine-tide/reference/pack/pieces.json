@@ -1,32 +1,51 @@
 {
  "outfit": "Tangerine Tide Outfit",
- "file_version": "12: 2026-12-12, a route on every piece (made-before check); skirt and waistband thickness as built; tee hem 116.9",
- "source": "reference/source/outfit.png, reference/source/skirt-detail.png (the user's photo of the skirt's cut), and the four pack views",
+ "file_version": "18: 2026-12-14. User accepted pouch placement in Pouch Fit Test 01. Preserve Study 03 placement and ring spacing.",
+ "source": "reference/source/copper-haired-adventurer-turnaround.png only. Use full figure for placement and detail panels for construction. Stations in cm above floor, sizes in mm. Targets are provisional. See fitting.md for source traces, measurements and design choices. Thickness is total finished material away from seams. Mesh names are planned regions and may share a finished mesh. Use the silhouette as guidance. Fit and motion take precedence over matching individual pixels.",
  "stations": {
-  "top_stripe": 134,
-  "tee_hem": 116.9,
+  "tee_hem": 113,
+  "blue_hem": [
+   118,
+   120.5
+  ],
+  "stripe_low": [
+   126.5,
+   129.5
+  ],
+  "stripe_middle": [
+   132.5,
+   135.5
+  ],
+  "stripe_high": [
+   139,
+   142
+  ],
   "waistband": [
-   114.2,
-   117.9
+   115,
+   118
   ],
-  "upper_ring_centre": 108.8,
-  "lower_ring_centre": 96.9,
-  "slit_top": 97.7,
-  "skirt_hem": 85.7,
-  "boot_top": 29.5,
-  "tee_hem_band": [
-   117.4,
-   120.0
+  "skirt_hem": 89.5,
+  "lining_hem": 91.5,
+  "pouch": [
+   92.5,
+   115.5
   ],
-  "top_strap_centre": 25.2,
-  "ankle_strap_centre": 12.0,
-  "harness_ring_centre": 12.0,
-  "boot_zip": [
-   13.3,
-   29.5
+  "upper_ring": 110,
+  "lower_ring": 100,
+  "boot_rim": [
+   35,
+   40
   ],
-  "v_opening_point": 146.9,
-  "v_band_lower_point": 143.5
+  "heel_seat": 4,
+  "side_opening": [
+   100,
+   118
+  ],
+  "zip_teeth": [
+   100,
+   115
+  ],
+  "v_outer_tip": 147.5
  },
  "items": {
   "tangerine-tide-clothes": {
@@ -50,58 +69,60 @@
  },
  "pieces": {
   "tee_body": {
-   "what": "Close-fitting jersey tee body, shoulders to waist",
-   "object": "jersey tube shaped by side seams, cut level at the waist; front and back panel",
+   "what": "White stretch jersey",
+   "object": "Front and back joined at shoulders and sides. Bridge cleavage. Pull over head. Blue stripes encircle torso across aligned side seams, colour only.",
    "item": "tangerine-tide-clothes",
+   "mesh": "TT_tee_body",
    "evidence": "seen",
-   "evidence_note": "front seen; plain back agreed by the user",
+   "evidence_note": "Pop Princess Modest fit and straight hem via its released Y2K base. Extend to waist, omit crest, keep high back and shallow V.",
+   "route": {
+    "by": "ours",
+    "kind": "Close knit tops (tees, crop tops, tanks)",
+    "from": "tools/create_y2k_tee.py"
+   },
    "fit": "tight",
-   "fit_note": "close knit: shows bust and waist, taut across the cleavage and under the bust, never into them",
    "held_by": [
     {
      "by": "stretch",
      "to": "body:shoulders"
-    },
-    {
-     "by": "stretch",
-     "to": "body:bust"
-    },
-    {
-     "by": "tension",
-     "to": "skirt_waistband"
     }
    ],
    "count": {
     "panels": 2,
     "side_seams": 2,
-    "shoulder_seams": 2,
-    "stripes": 4
+    "shoulders": 2,
+    "stripes": 3
    },
    "thickness": {
-    "layers": 2,
-    "mm": 2
+    "layers": 1,
+    "mm": 1
    },
-   "edge": "V-neck and hem are the tee's own turned edges (closed fold); armholes sewn to the sleeves",
+   "edge": "15 mm turned lower edge below waistband. Keep blue 25 mm above waist. Plain hidden jersey spans the 50 mm tuck.",
    "ends": [],
    "targets": {
-    "stripe_mm": 8,
-    "stripe_gap_mm": 22
-   },
-   "targets_note": "stripe sizes read by eye from the source [mine]; the pack measures them",
-   "route": {
-    "by": "ours",
-    "kind": "Close knit tops (tees, crop tops, tanks)",
-    "from": "tools/create_y2k_tee.py",
-    "note": "re-run with new numbers as tools/create_tangerine_tide_tee_gen.py; chosen by the user 2026-12-12 over a Marvelous Designer drape; folds painted"
+    "hem": "tee_hem",
+    "blue_edge": "blue_hem",
+    "lower": "stripe_low",
+    "middle": "stripe_middle",
+    "upper": "stripe_high",
+    "stripe_width_mm": 30,
+    "tuck_mm": 50,
+    "high_middle_gap_mm": 35,
+    "middle_low_gap_mm": 30
    }
   },
-  "tee_sleeves": {
-   "what": "Short set-in sleeves",
-   "object": "jersey tube on each arm, cut by a plane at mid upper arm",
+  "sleeves": {
+   "what": "Short sleeves",
+   "object": "Set-in jersey tubes with blue turned cuffs",
    "item": "tangerine-tide-clothes",
+   "mesh": "TT_sleeves",
    "evidence": "seen",
-   "fit": "hangs",
-   "fit_note": "stands a little off the arm",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "route": {
+    "by": "with",
+    "from": "tee_body"
+   },
+   "fit": "tight",
    "held_by": [
     {
      "by": "seam",
@@ -110,297 +131,238 @@
    ],
    "count": {
     "sleeves": 2,
-    "hem_stitch_rows_per_sleeve": 1
+    "underarm_seams": 2,
+    "cuffs": 2
+   },
+   "thickness": {
+    "layers": 1,
+    "mm": 1
+   },
+   "edge": "20 mm turnback with stretch twin stitch",
+   "ends": [
+    "Each cuff starts at underarm seam",
+    "Each returns to same seam"
+   ],
+   "targets": {
+    "cuff_mm": 20,
+    "upper_arm_ease_mm": 10,
+    "cuff_end_from_shoulder_joint_mm": 80,
+    "cuff_inside_girth_mm": 293.3
+   }
+  },
+  "neck": {
+   "what": "Blue stretch binding",
+   "object": "Doubled bias knit strip around V and high back. Stretch opening must pass head.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_neck",
+   "evidence": "seen",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "route": {
+    "by": "with",
+    "from": "tee_body"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "tee_body"
+    }
+   ],
+   "count": {
+    "strips": 1,
+    "mitres": 1
    },
    "thickness": {
     "layers": 2,
     "mm": 2
    },
-   "edge": "turned, 15 mm",
-   "ends": [],
-   "targets": {},
-   "route": {
-    "by": "with",
-    "from": "tee_body"
-   }
-  },
-  "neck_band": {
-   "what": "Flat V-neck band",
-   "object": "a band 20 mm wide drawn in the tee's texture inside the tee's V-neck edge, with a faint seam line in the normal map; not a mesh piece",
-   "item": "tangerine-tide-clothes",
-   "evidence": "user",
-   "fit": "tight",
-   "held_by": [
-    {
-     "by": "seam",
-     "to": "tee_body"
-    }
-   ],
-   "count": {
-    "bands": 1,
-    "mitres": 1,
-    "joins": 2
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 0
-   },
-   "edge": "drawn in the texture",
-   "ends": [],
-   "targets": {
-    "width_mm": 20
-   },
-   "evidence_note": "seen in the source; the user: \"I feel like they can be simply painted on, much like the stripes on the shirt\"",
-   "mesh": null,
-   "route": {
-    "by": "with",
-    "from": "tee_body"
-   }
-  },
-  "hem_band": {
-   "what": "Band at the tee's bottom edge",
-   "object": "a band 26 mm wide drawn in the tee's texture from z 120.0 down to the tee's hem edge at z 117.4, with a faint seam line in the normal map; not a mesh piece",
-   "item": "tangerine-tide-clothes",
-   "evidence": "user",
-   "fit": "tight",
-   "held_by": [
-    {
-     "by": "seam",
-     "to": "tee_body"
-    }
-   ],
-   "count": {
-    "bands": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 0
-   },
-   "edge": "drawn in the texture",
-   "ends": [],
-   "targets": {
-    "width_mm": 26
-   },
-   "evidence_note": "seen in the source; the user: \"I feel like they can be simply painted on, much like the stripes on the shirt\"",
-   "mesh": null,
-   "route": {
-    "by": "with",
-    "from": "tee_body"
-   }
-  },
-  "skirt_body": {
-   "what": "Short A-line skirt, waist to upper thigh",
-   "object": "a slightly flared tube of five panels: a centre front panel, a side panel round each hip (no side seam), and two back panels joined at the centre back; a front seam down the front of each thigh joins the centre front to each side panel; an inner layer of the same cloth (a full facing) joined to the outer at the hem and the slit edges",
-   "item": "tangerine-tide-clothes",
-   "evidence": "user",
-   "evidence_note": "the user's photo and words: \"a bit looser fit, not hug the body so closely\"; plain back agreed",
-   "fit": "hangs",
-   "fit_note": "close at the sides (6 mm off the hip and outer thigh, no flare there: the hands swing past the side of the hip), loose at the front and back, where it hangs from the hips and the seat's fullest point and stands 3 to 5 cm off the body between the thighs; never follows the body under the seat; the hem corner behind each slit stays in, not flared",
-   "held_by": [
-    {
-     "by": "seam",
-     "to": "skirt_waistband"
-    }
-   ],
-   "count": {
-    "panels": 5,
-    "front_seams": 2,
-    "side_back_seams": 2,
-    "centre_back_seams": 1,
-    "back_darts": 2,
-    "slits": 2,
-    "zigzag_rows_per_front_seam": 1
-   },
-   "thickness": {
-    "layers": 2,
-    "mm": 2,
-    "note": "as built (twill and its facing); 3 mm was my first estimate [mine]"
-   },
-   "edge": "hem and slit edges bagged to the facing (sewn and turned), topstitched 20 mm up from the hem and 10 mm in from the slit edges, zigzag beside the front seams and round the slits",
+   "edge": "Fold outer edge, coverstitch seam",
    "ends": [
-    "each slit: the lowest third of a front seam, open from the hem up, closed at its top by a bar tack"
+    "Left end meets right at V",
+    "Right end mitred to left at V"
    ],
    "targets": {
-    "slit_share_of_length": 0.42,
-    "back_dart_mm": 100,
-    "side_standoff_mm": 6,
-    "side_seam_note": "block-out pass 2: 8 and 10 mm did worse against the hands",
-    "slit_mm": 60,
-    "back_dart_from_cb_mm": 70,
-    "back_dart_width_mm": 25,
-    "hem_length_mm": 1077,
-    "hip_ease_mm": 50,
-    "slit_length_mm": 120,
-    "slit_top_z_cm": 97.7,
-    "slit_source": "movement study, projects/tangerine-tide-clothes/review/skirt-movement.json: rows above the slit stretch at most 1.6 % in the sneak (8.6 % at 60 mm)"
-   },
-   "painted": "Seam lines (front seams with zigzag topstitch, side-back seams, centre back with zip and hook), the two back darts, the slit bar tacks and the hem stitch are drawn in the texture; the mesh is the drape's smooth surface with real slit openings. The user, 2026-12-12: \"paint the seams on the skirt\".",
+    "width_mm": 22,
+    "min_stretched_clearance_over_head_mm": 10,
+    "outer_point": "v_outer_tip"
+   }
+  },
+  "skirt": {
+   "what": "Orange woven mini",
+   "object": "Two panels between true side seams. Seven equal pitches across front arc and nine across back. Centre a face front and back. Fold toward wearer left across front. Hide seams in returns, leave right seam open to zipper stop. Level hem.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_skirt",
+   "evidence": "seen",
+   "evidence_note": "Start at 16 wider pleats. At each station divide front finished arc by 7 and rear by 9. Half a central pitch plus 3 or 4 full pitches reaches each side. Add 36 mm intake per repeat (252 front + 324 rear = 576 mm) before allowances. Assign each terminal return to preceding face. Sew down first 20 mm permanently except across zip teeth. No slit.",
    "route": {
     "by": "md",
     "kind": "Skirts and dresses",
-    "why_not_ours": "the table's skirts are a full flared skirt simulated as game cloth (Sock Hop) and the skirt of a doublet cut from Larian's (Dragon Officer); this is a straight A-line twill mini with slits, skinned: no recipe of ours serves, and no vanilla or mod garment was close enough to cut from (Phantom of Ruins' slit mini studied only)"
+    "why_not_ours": "Sock Hop is a full flared petticoat skirt and Dragon Officer a doublet extension. Neither gives pressed knife folds. Draft the selected Pop Princess Modest silhouette afresh with wider pleats. Pop Princess is outside the released list."
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "waist"
+    }
+   ],
+   "count": {
+    "panels": 2,
+    "pleats": 16,
+    "returns": 16,
+    "side_seams": 2,
+    "front_pleats": 7,
+    "back_pleats": 9
+   },
+   "thickness": {
+    "layers": 1,
+    "mm": 1.2
+   },
+   "edge": "12 mm double turned stitched hem, enclosed side allowances",
+   "ends": [],
+   "targets": {
+    "hem": "skirt_hem",
+    "drop_below_band_mm": 255,
+    "return_depth_mm": 18,
+    "hip_ease_mm": 60,
+    "hem_extra_over_hip_line_mm": 130
    }
   },
-  "skirt_waistband": {
-   "what": "Skirt waistband on the high hip",
-   "object": "contour band (a curved strip: the body's girth changes 75 mm across its depth), an outer and an inner layer seamed along the top edge, interfaced, sewn to the skirt's top edge; it reads straight when worn",
+  "waist": {
+   "what": "Smooth orange waistband",
+   "object": "Contoured outer and facing with stay tape. Wear above hips, shaped at waist.",
    "item": "tangerine-tide-clothes",
+   "mesh": "TT_waist",
    "evidence": "seen",
-   "fit": "tight",
+   "evidence_note": "Initial inside dimensions use body tape plus 2 pi times 1 mm jersey thickness plus 6 mm ease. Recheck over actual tuck at both edges. Turnback starts 5 mm below band.",
+   "route": {
+    "by": "with",
+    "from": "skirt"
+   },
+   "fit": "taut",
    "held_by": [
     {
      "by": "tension",
-     "to": "body:high hip"
-    },
-    {
-     "by": "fastener",
-     "to": "skirt_zip"
+     "to": "body:waist"
     }
    ],
    "count": {
-    "bands": 1
+    "outer": 1,
+    "facing": 1,
+    "hook_extensions": 1
    },
    "thickness": {
     "layers": 2,
-    "mm": 2.5,
-    "note": "as built; 4 mm was my first estimate [mine]"
+    "mm": 2.4
    },
-   "edge": "seamed at the top, 37 mm deep",
+   "edge": "Bagged upper edge, enclosed lower seam",
    "ends": [
-    "both ends meet at the centre back, closed by the top of the zip and one hook"
+    "Front end extends 15 mm over back at right side",
+    "Back end carries bar under extension"
    ],
    "targets": {
-    "width_mm": 37,
-    "lower_edge_mm": 785,
-    "top_edge_mm": 710
-   },
-   "evidence_note": "pattern draft: a straight band cut to the lower edge would stand 12 mm off the body at its top; the narrowest waist is at z 123, 5 to 9 cm above the band",
+    "height": "waistband",
+    "width_mm": 30,
+    "overlap_mm": 15,
+    "waist_ease_mm": 6,
+    "top_inside_mm": 701,
+    "bottom_inside_mm": 765
+   }
+  },
+  "closure": {
+   "what": "Right side opening",
+   "object": "Concealed zip from below band to right seam stop, hook and bar at band centre. Facing shields hardware.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_closure",
+   "evidence": "choice",
+   "evidence_note": "User approved right side opening. Hook is a proposed fastening.",
    "route": {
     "by": "with",
-    "from": "skirt_body"
-   }
-  },
-  "skirt_zip": {
-   "what": "Concealed zip, centre back",
-   "object": "invisible zip drawn in the surface as a seam line with a small pull",
-   "item": "tangerine-tide-clothes",
-   "evidence": "made",
-   "evidence_note": "needed to put on a close skirt; the user agreed a centre back zip; the hook and eye and the back darts are drawn in the texture",
-   "fit": "tight",
-   "held_by": [
-    {
-     "by": "stitch",
-     "to": "skirt_body"
-    },
-    {
-     "by": "stitch",
-     "to": "skirt_waistband"
-    }
-   ],
-   "count": {
-    "zips": 1,
-    "hooks": 1,
-    "eyes": 1
+    "from": "skirt"
    },
-   "thickness": {
-    "closed": true,
-    "mm": 0
-   },
-   "edge": "drawn in the texture",
-   "ends": [
-    "top: at the waistband's top edge, under a hook on the left end of the waistband and an eye on the right, at the centre back",
-    "bottom: 180 mm down the centre back seam"
-   ],
-   "targets": {
-    "length_mm": 180
-   },
-   "route": {
-    "by": "with",
-    "from": "skirt_body"
-   }
-  },
-  "skirt_rings": {
-   "what": "Round metal rings on the side seams, two a side",
-   "object": "flat steel ring (a washer, like a large grommet rim), made flat at its real size and bent to follow the skirt where it lies: two on each side panel, one above the other, centred on the side line of the hip; nothing stands more than 3 mm off the cloth; no slit or seam under them",
-   "item": "tangerine-tide-clothes",
-   "evidence": "user",
-   "evidence_note": "the user's photo; \"the ring size isn't super important -- just approximately the size whatever looks right\"; the user: \"They should basically be close to the side not much off the skirt\"",
-   "fit": "rigid",
-   "held_by": [
-    {
-     "by": "fold",
-     "to": "ring_loops"
-    }
-   ],
-   "count": {
-    "rings_per_side": 2,
-    "rings": 4
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 2
-   },
-   "edge": "round",
-   "ends": [
-    "closed rings: welded, no gap; each is sewn into its loops when the skirt is made"
-   ],
-   "targets": {
-    "outer_diameter_mm": 50,
-    "rim_width_mm": 11,
-    "hole_mm": 28,
-    "thick_mm": 2,
-    "forward_of_side_line_mm": 40,
-    "flat_rigid": true,
-    "source": "movement study, projects/tangerine-tide-clothes/review/skirt-movement.json: no hand or forearm enters in any loop, nearest pass 9.7 mm"
-   },
-   "targets_note": "sizes [mine]; the block-out: on the side line a hand is inside a ring by 1.0 mm for 3 frames of the walk (human and elf), and 30 mm further forward by 0.8 mm for 1 frame, so the rings stay on the side line",
-   "route": {
-    "by": "ours",
-    "kind": "Belts, straps and hardware",
-    "from": "tools/create_hello_owlie_garters.py",
-    "note": "rings as their own rigid objects held by straps, as the garters' rings; flat section here"
-   }
-  },
-  "ring_loops": {
-   "what": "Cloth loops holding each ring",
-   "object": "flat strips of the skirt's cloth passed through the rings' holes and folded over their rims, as the approved side views draw them: one from the skirt down over the top of the upper ring, one joining the bottom of the upper ring to the top of the lower ring, one over the bottom of the lower ring; each stitched flat to the side panel",
-   "item": "tangerine-tide-clothes",
-   "evidence": "user",
-   "evidence_note": "cloth loops are the user's choice (2026-12-11); their direction follows the approved side views",
    "fit": "taut",
    "held_by": [
     {
      "by": "stitch",
-     "to": "skirt_body"
+     "to": "waist"
+    },
+    {
+     "by": "stitch",
+     "to": "skirt"
     }
    ],
    "count": {
-    "loops_per_side": 3,
-    "loops": 6
+    "zips": 1,
+    "tapes": 2,
+    "sliders": 1,
+    "hooks": 1,
+    "bars": 1
    },
    "thickness": {
-    "layers": 2,
-    "mm": 1
+    "closed": true,
+    "mm": 3
    },
-   "edge": "folded, 12 mm wide",
+   "edge": "Bound lower stop, tape ends caught inside facing",
    "ends": [
-    "top and bottom loops: both ends stitched down side by side on the side panel under a bar tack",
-    "joining strip: one end folded round each ring and stitched back on itself, and stitched to the panel along its length"
+    "Both tape heads turn inside band seam",
+    "Both tails stitched below bottom stop"
    ],
    "targets": {
-    "width_mm": 12
-   },
+    "extent": "side_opening",
+    "teeth_mm": 150,
+    "band_opening_mm": 30,
+    "tape_width_each_mm": 12,
+    "teeth": "zip_teeth"
+   }
+  },
+  "lining": {
+   "what": "Lightweight orange lining",
+   "object": "Two smooth A-line panels with room over hips, split at right zip, free bottom. Split ends at bottom stop 100 cm. Tack seam allowance to zip tail below stop.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_lining",
+   "evidence": "user",
+   "evidence_note": "Approved interior, 20 mm shorter than outer.",
    "route": {
     "by": "with",
-    "from": "skirt_rings"
+    "from": "skirt"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "waist"
+    }
+   ],
+   "count": {
+    "panels": 2
+   },
+   "thickness": {
+    "layers": 1,
+    "mm": 0.6
+   },
+   "edge": "6 mm rolled hem, enclosed side seams",
+   "ends": [],
+   "targets": {
+    "hem": "lining_hem",
+    "drop_mm": 235,
+    "hip_ease_mm": 24,
+    "hem_extra_over_hip_line_mm": 100
    }
   },
   "briefs": {
-   "what": "Full briefs under the skirt",
-   "object": "Larian's HUM_F_CLT_Humans_Underwear_A, lower half, refitted to stay inside the skirt",
+   "what": "Matching stretch briefs",
+   "object": "Separate pull-on foundation included in clothes item. Full seat and lined gusset.",
    "item": "tangerine-tide-clothes",
+   "mesh": "TT_Briefs",
    "evidence": "user",
-   "evidence_note": "not shown; the user's choice, kept 2026-12-11",
+   "evidence_note": "User approved the previously fitted Tangerine Tide briefs on 14 December 2026. See projects/tangerine-tide-clothes/review/briefs-fit.json.",
+   "route": {
+    "by": "cut",
+    "kind": "Bodysuits and leotards",
+    "from": "Larian's HUM_F_CLT_Humans_Underwear_A, lower half",
+    "why_not_ours": "Full leotards and Sock Hop bloomers have different leg cuts. Refit the existing full brief donor for coverage inside the lining.",
+    "note": "Reuse TT_Briefs from the previous fit. Verify coverage and clearance against the new lining and wider pleats in motion."
+   },
    "fit": "tight",
    "held_by": [
     {
@@ -409,30 +371,268 @@
     }
    ],
    "count": {
-    "briefs": 1
+    "briefs": 1,
+    "leg_openings": 2,
+    "gusset": 1,
+    "gusset_facings": 1
    },
    "thickness": {
     "layers": 1,
     "mm": 1
    },
-   "thickness_note": "Larian's mesh as it is: a skin-tight single shell, the one exception to the two-layer rule",
-   "edge": "as Larian's",
+   "edge": "Turned elasticated waist and legs, elastic spliced at side and inseams",
    "ends": [],
-   "targets": {},
+   "targets": {
+    "edge_mm": 8,
+    "waist_below_band_mm": 10
+   },
+   "thickness_note": "1 mm jersey body, doubled to 2 mm over gusset. Inside jersey gusset facing captured in both elasticated leg edges, transverse seams enclosed front and rear."
+  },
+  "mount": {
+   "what": "Local leather carrier",
+   "object": "Bridge at left front. 100 mm projected, 15 mm flat box anchor at each end, 70 mm projected clear span. Allow two 3 mm step-outs for loop backs, 106 mm developed before bend correction. Thread loops before stitching. Reinforce with 100 by 28 mm backing inside band.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_mount",
+   "evidence": "choice",
+   "evidence_note": "Proposed local mount centred vertically on band, angle toward wearer left.",
+   "route": {
+    "by": "with",
+    "from": "pouch"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "waist"
+    }
+   ],
+   "count": {
+    "bridges": 1,
+    "box_stitches": 2,
+    "backing_patches": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "Skived, burnished ends",
+   "ends": [
+    "Medial end box stitched to waistband",
+    "Lateral end box stitched to waistband"
+   ],
+   "targets": {
+    "width_mm": 16,
+    "span_mm": 100,
+    "anchor_each_mm": 15,
+    "clear_span_mm": 70,
+    "centre_from_front_degrees": 48,
+    "developed_length_mm": 106,
+    "stand_off_mm": 3
+   }
+  },
+  "loops": {
+   "what": "Rear belt loops",
+   "object": "Two vertical leather loops behind bag. Wrap bridge with 18 by 4 mm clear passage.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_loops",
+   "evidence": "inferred",
+   "evidence_note": "Rear mounting hidden. 62 mm occupied in 70 mm span. The 18 mm clear opening starts 6 mm below reinforced edge. Allow 1.5 mm for bend and catch tops inside binding.",
+   "route": {
+    "by": "with",
+    "from": "pouch"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "fold",
+     "to": "mount"
+    }
+   ],
+   "count": {
+    "loops": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 1.5
+   },
+   "edge": "Turned ends caught to reinforced back",
+   "ends": [
+    "Upper ends caught under reinforced top binding of back extension, stitch 3 mm below edge",
+    "Lower ends box stitched onto back below bridge, 12 mm stitch land"
+   ],
+   "targets": {
+    "width_mm": 18,
+    "centres_mm": 44,
+    "passage_height_mm": 18,
+    "passage_depth_mm": 4
+   }
+  },
+  "pouch": {
+   "what": "Slim brown leather bag",
+   "object": "Rounded front, extended back and continuous side-bottom gusset. Align to left mount, hang close over pleats. Rear extends to band top behind loops.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_pouch",
+   "evidence": "seen",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
    "route": {
     "by": "cut",
-    "kind": "Bodysuits and leotards",
-    "from": "Larian's HUM_F_CLT_Humans_Underwear_A, lower half",
-    "why_not_ours": "the table's rows are whole leotards and bodysuits; a plain brief is Larian's own underwear with its UVs and weights, the user's choice at intake"
+    "kind": "Belts, straps and hardware",
+    "why_not_ours": "Released belts and garters lack the bag, rear loops and flap. Use the selected narrow refit of Dammon’s bag.",
+    "from": "Larian Dammon's Blacksmith Clothes HUM_F_CLT_Blacksmith_Pouch #01–04"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "loops"
+    }
+   ],
+   "count": {
+    "bags": 1,
+    "panels": 2,
+    "gussets": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "Bound mouth and welted side seams",
+   "ends": [],
+   "targets": {
+    "extent": "pouch",
+    "width_mm": 100,
+    "body_length_mm": 230,
+    "back_extension_mm": 25,
+    "gusset_mm": 16,
+    "corner_radius_mm": 18
+   },
+   "fit_note": "Hinge at carrier, upper back follows pelvis. Lower bag follows outer left thigh swing with limited outward rotation. Keep rings rigid with flap following bag, no free ring swing. Keep the accepted Study 03 placement and ring spacing. The test mesh is the placement reference."
+  },
+  "flap": {
+   "what": "Long leather flap",
+   "object": "Hinged across rear mouth, wraps over gusset then down face. Concealed snap 15 mm from bottom. Undo and lift flap with rings to access pocket.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_flap",
+   "evidence": "choice",
+   "evidence_note": "Long flap proposed to carry both rings while keeping mouth accessible.",
+   "route": {
+    "by": "with",
+    "from": "pouch"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "pouch"
+    },
+    {
+     "by": "fastener",
+     "to": "pouch"
+    }
+   ],
+   "count": {
+    "flaps": 1,
+    "snaps": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2
+   },
+   "edge": "Burnished, stitched 3 mm inside perimeter",
+   "ends": [],
+   "targets": {
+    "width_mm": 96,
+    "face_length_mm": 225,
+    "top_bridge_mm": 16,
+    "snap_diameter_mm": 10
+   }
+  },
+  "keepers": {
+   "what": "Ring keepers",
+   "object": "One folded leather tab per ring, stitched through flap with backing. Top bar captured with 8 mm clear bore.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_keepers",
+   "evidence": "seen",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "route": {
+    "by": "with",
+    "from": "pouch"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "flap"
+    }
+   ],
+   "count": {
+    "tabs": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 1.5
+   },
+   "edge": "Skived folded leather with burnished sides",
+   "ends": [
+    "Each front tail stitched above ring crown",
+    "Each return tail shares stitch box above crown"
+   ],
+   "targets": {
+    "width_mm": 18,
+    "bore_mm": 8,
+    "stitch_land_mm": 12
+   }
+  },
+  "rings": {
+   "what": "Two silver metal rings",
+   "object": "Round section hoops hung vertically one above the other on flap centreline, rest flat against leather.",
+   "item": "tangerine-tide-clothes",
+   "mesh": "TT_rings",
+   "evidence": "seen",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "route": {
+    "by": "cut",
+    "kind": "Belts, straps and hardware",
+    "why_not_ours": "Hello Owlie uses heart garter fittings. User selected Mizora’s circular hoop. Use hoop alone in leather keepers.",
+    "from": "Larian Mizora HUM_F_CLT_Mizora_Belt_A #20"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fold",
+     "to": "keepers"
+    }
+   ],
+   "count": {
+    "rings": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 6
+   },
+   "edge": "Continuous polished round section",
+   "ends": [],
+   "targets": {
+    "upper_centre": "upper_ring",
+    "lower_centre": "lower_ring",
+    "outside_diameter_mm": 74,
+    "inside_diameter_mm": 62,
+    "wire_mm": 6
    }
   },
   "boot_shaft": {
-   "what": "Suede boot shaft to mid calf",
-   "object": "tube round the lower calf, cut level at the top, standing a little off the leg; opens down the inner side by boot_zip",
+   "what": "Brown tooled Western shafts",
+   "object": "Each has front and back leather panels, dipped rims and high side seams. Lined, open pull-on throat, ankle flex below.",
    "item": "tangerine-tide-boots",
+   "mesh": "TT_boot_shaft",
    "evidence": "seen",
-   "fit": "rigid",
-   "fit_note": "stiff suede: keeps its own shape",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "route": {
+    "by": "ours",
+    "kind": "Shoes, boots and sandals",
+    "from": "tools/create_dragon_officer_boots.py"
+   },
+   "fit": "taut",
    "held_by": [
     {
      "by": "seam",
@@ -440,316 +640,37 @@
     }
    ],
    "count": {
-    "per_foot": 1
+    "shafts": 2,
+    "panels_per_boot": 2,
+    "linings_per_boot": 1
    },
    "thickness": {
     "layers": 2,
-    "mm": 4
-   },
-   "edge": "top folded, 5 mm",
-   "ends": [],
-   "targets": {},
-   "route": {
-    "by": "ours",
-    "kind": "Shoes, boots and sandals",
-    "from": "tools/create_mosh_pit_boots.py",
-    "note": "buckle boots with a lugged sole; the 55 mm block heel over a reshaped lower leg, the strap, buckle and inner zip follow tools/create_harlequin_boots.py (footwear.md, 'A heel under a flat game foot')"
-   }
-  },
-  "boot_foot": {
-   "what": "Boot foot with a round toe",
-   "object": "shell over the foot; curved stitched quarter seams at the ankle",
-   "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "fit": "rigid",
-   "held_by": [
-    {
-     "by": "tension",
-     "to": "body:foot"
-    },
-    {
-     "by": "glue",
-     "to": "boot_sole"
-    }
-   ],
-   "count": {
-    "per_foot": 1,
-    "quarter_seams_per_foot": 2
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 4
-   },
-   "edge": "sewn to the shaft; lasted under onto the sole",
-   "ends": [],
-   "targets": {},
-   "fit_note": "held on by the heel counter and the instep",
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
-   }
-  },
-  "boot_sole": {
-   "what": "Lugged sole",
-   "object": "rubber slab under the forefoot with cut tread, rising under the arch",
-   "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "fit": "rigid",
-   "held_by": [
-    {
-     "by": "glue",
-     "to": "boot_foot"
-    }
-   ],
-   "count": {
-    "per_foot": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 20
-   },
-   "edge": "square, lugs cut in the side",
-   "ends": [],
-   "targets": {
-    "forefoot_mm": 20
-   },
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
-   }
-  },
-  "boot_heel": {
-   "what": "Block heel",
-   "object": "rubber block under the heel, lugged underneath; the leg is posed inside the boot (a heel can't lift the character)",
-   "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "evidence_note": "height as drawn (user)",
-   "fit": "rigid",
-   "held_by": [
-    {
-     "by": "glue",
-     "to": "boot_sole"
-    }
-   ],
-   "count": {
-    "per_foot": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 35
-   },
-   "edge": "square",
-   "ends": [],
-   "targets": {
-    "block_mm": 35,
-    "ground_to_sole_top_mm": 55
-   },
-   "targets_note": "a 35 mm block under the 20 mm sole: 55 mm from the ground to the sole's top at the heel [mine, from 'as drawn']",
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
-   }
-  },
-  "top_strap": {
-   "what": "Buckled band round the top of the shaft",
-   "object": "suede strap made flat, wrapped once round the shaft 30 mm under its top; buckle on the outer side; stitched to the shaft at the back; it crosses the zip strip loose, not stitched, so the zip opens once it is unbuckled",
-   "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "fit": "taut",
-   "held_by": [
-    {
-     "by": "tension",
-     "to": "boot_shaft"
-    },
-    {
-     "by": "stitch",
-     "to": "boot_shaft"
-    },
-    {
-     "by": "fastener",
-     "to": "buckles"
-    }
-   ],
-   "count": {
-    "per_foot": 1,
-    "holes": 3,
-    "keepers": 1
-   },
-   "thickness": {
-    "closed": true,
     "mm": 3
    },
-   "edge": "cut, stitched 3 mm in",
-   "ends": [
-    "one end folded round the buckle's bar and stitched",
-    "the tail passes the buckle, through the keeper, and ends in a square tip 30 mm past it",
-    "keeper: a fixed suede loop 8 mm wide stitched to the strap 15 mm past the buckle"
-   ],
+   "edge": "Bound scalloped top, welted side seams",
+   "ends": [],
    "targets": {
-    "width_mm": 25
+    "rim": "boot_rim",
+    "binding_mm": 6,
+    "min_throat_ease_over_heel_diagonal_mm": 15,
+    "min_calf_ease_mm": 20,
+    "min_inside_heel_passage_mm": 325,
+    "peak_inside_girth_mm": 396
    },
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
-   }
+   "fit_note": "Self supporting above ankle. Ease around calf. Size every constriction on the pull-on path to admit heel and instep. Keep upper shaft with shin. Blend through a 50 mm ankle zone centred on ankle pivot into donor foot weights. Join both on same last and match weights along 12 mm lap. Flex vamp at ball."
   },
-  "ankle_strap": {
-   "what": "Buckled harness strap round the ankle",
-   "object": "suede strap made flat, round the ankle below the zip's end, centred 12 cm above the ground, through the harness ring on the inner side; buckle on the outer side; it stays buckled",
+  "boot_tabs": {
+   "what": "Side pull loops",
+   "object": "Two exterior pull loops per boot over reinforced side seams. Fold at peak level. Leave 36 mm accessible between fold and 20 mm anchor, clear of shaft binding.",
    "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "fit": "taut",
-   "held_by": [
-    {
-     "by": "tension",
-     "to": "boot_shaft"
-    },
-    {
-     "by": "fold",
-     "to": "harness_ring"
-    },
-    {
-     "by": "rivet",
-     "to": "boot_shaft"
-    },
-    {
-     "by": "fastener",
-     "to": "buckles"
-    }
-   ],
-   "count": {
-    "per_foot": 1,
-    "holes": 3,
-    "keepers": 1,
-    "studs": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 3
-   },
-   "edge": "cut, stitched 3 mm in",
-   "ends": [
-    "one end folded round the buckle's bar and stitched",
-    "the tail passes the buckle, through the keeper, and ends in a square tip 30 mm past it",
-    "the stud rivets the strap to the shaft behind the buckle",
-    "keeper: a fixed suede loop 8 mm wide stitched to the strap 15 mm past the buckle"
-   ],
-   "targets": {
-    "width_mm": 25
-   },
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
-   }
-  },
-  "buckles": {
-   "what": "Square brass buckles",
-   "object": "square frame with a centre bar and one prong",
-   "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "fit": "rigid",
-   "held_by": [
-    {
-     "by": "fold",
-     "to": "top_strap"
-    },
-    {
-     "by": "fold",
-     "to": "ankle_strap"
-    }
-   ],
-   "count": {
-    "per_foot": 2,
-    "prongs_per_buckle": 1,
-    "buckles": 4
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 3
-   },
-   "edge": "round",
-   "ends": [
-    "the prong pivots on the bar and rests on the frame, through a strap hole"
-   ],
-   "targets": {
-    "inner_width_mm": 26,
-    "outer_mm": 34
-   },
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
-   }
-  },
-  "harness_ring": {
-   "what": "Brass ring at the inner ankle",
-   "object": "torus held to the boot by a short tab; the ankle strap passes through it",
-   "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "evidence_note": "seen on her right boot, inner side",
-   "fit": "rigid",
-   "held_by": [
-    {
-     "by": "fold",
-     "to": "ring_tab"
-    }
-   ],
-   "count": {
-    "per_foot": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 4
-   },
-   "edge": "round",
-   "ends": [
-    "closed ring"
-   ],
-   "targets": {
-    "outer_diameter_mm": 36
-   },
-   "targets_note": "inside 28 mm for the 25 mm strap",
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
-   }
-  },
-  "ring_tab": {
-   "what": "Tab holding the harness ring",
-   "object": "short suede strap folded round the ring, both ends stitched to the boot at the inner ankle, 20 mm behind the zip's line",
-   "item": "tangerine-tide-boots",
+   "mesh": "TT_boot_tabs",
    "evidence": "inferred",
-   "fit": "taut",
-   "held_by": [
-    {
-     "by": "stitch",
-     "to": "boot_foot"
-    }
-   ],
-   "count": {
-    "per_foot": 1
-   },
-   "thickness": {
-    "closed": true,
-    "mm": 3
-   },
-   "edge": "cut, stitched",
-   "ends": [
-    "both ends stitched down side by side on the boot, below the ring"
-   ],
-   "targets": {
-    "width_mm": 18
-   },
+   "evidence_note": "Side tabs visible. Paired functional loops inferred.",
    "route": {
     "by": "with",
     "from": "boot_shaft"
-   }
-  },
-  "zip_strip": {
-   "what": "Zip cover strip down the inner side of the shaft",
-   "object": "narrow suede strip stitched down one side of the inner zip, covering it, from the shaft's top to the ankle strap's top edge",
-   "item": "tangerine-tide-boots",
-   "evidence": "seen",
-   "evidence_note": "seen on her right boot; a matching strip on the outer side is a guess and is left out",
+   },
    "fit": "taut",
    "held_by": [
     {
@@ -758,204 +679,414 @@
     }
    ],
    "count": {
-    "per_foot": 1
+    "loops_per_boot": 2
    },
    "thickness": {
     "closed": true,
     "mm": 2
    },
-   "edge": "cut, stitched 2 mm in",
+   "edge": "Burnished leather edges",
    "ends": [
-    "top: at the shaft's top edge",
-    "bottom: at the ankle strap's top edge"
+    "First tail box stitched to exterior side seam reinforcement",
+    "Return tail shares exterior box stitch. Neither leg enters shaft."
    ],
    "targets": {
-    "width_mm": 15
-   },
-   "route": {
-    "by": "with",
-    "from": "boot_shaft"
+    "width_mm": 16,
+    "clear_length_mm": 36,
+    "anchor_mm": 20
    }
   },
-  "boot_zip": {
-   "what": "Inner-side zip, each boot",
-   "object": "zip down the inner side of the shaft from its top to the ankle strap's top edge, under zip_strip; drawn in the texture, pull at the top",
+  "boot_foot": {
+   "what": "Western foot sections",
+   "object": "Lined vamp over two quarters around heel counter per foot. Leather gives at ankle. Low rounded toe.",
    "item": "tangerine-tide-boots",
-   "evidence": "user",
-   "evidence_note": "a close mid-calf shaft cannot pass the heel without an opening; the strip seen on the inner side is where such boots hide it; the user: \"zip is fine\"",
+   "mesh": "TT_boot_foot",
+   "evidence": "seen",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "route": {
+    "by": "cut",
+    "kind": "Shoes, boots and sandals",
+    "why_not_ours": "Selected riding boot provides the plain foot, toe and heel profile. Dragon Officer supplies the shaft, its pointed dress toe differs.",
+    "from": "Larian Leather Boots 2 HUM_F_ARM_Footwear_Leather_D #12"
+   },
    "fit": "tight",
    "held_by": [
     {
-     "by": "stitch",
-     "to": "boot_shaft"
+     "by": "tension",
+     "to": "body:feet"
     }
    ],
    "count": {
-    "per_foot": 1
+    "vamps_per_boot": 1,
+    "quarters_per_boot": 2,
+    "counters_per_boot": 1,
+    "insoles_per_boot": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "Turn under insole and stitch at lasting margin",
+   "ends": [],
+   "targets": {
+    "toe_allowance_mm": 12,
+    "shaft_lap_mm": 12,
+    "lasting_margin_mm": 15,
+    "internal_length_mm": 260.3
+   }
+  },
+  "boot_sole": {
+   "what": "Welted soles",
+   "object": "Stitched welt, shank under arch and treaded leather outsole per foot.",
+   "item": "tangerine-tide-boots",
+   "mesh": "TT_boot_sole",
+   "evidence": "seen",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
+   "route": {
+    "by": "with",
+    "from": "boot_foot"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "boot_foot"
+    }
+   ],
+   "count": {
+    "outsoles_per_boot": 1,
+    "welts_per_boot": 1,
+    "shanks_per_boot": 1
    },
    "thickness": {
     "closed": true,
-    "mm": 0
+    "mm": 8
    },
-   "edge": "drawn in the texture",
+   "edge": "Bevel and seal perimeter",
    "ends": [
-    "top: at the shaft's top edge",
-    "bottom: at the ankle strap's top edge, 13.3 cm above the ground"
+    "Each welt starts at inner heel breast",
+    "Each ends at outer heel breast, ends buried under heel seat"
    ],
    "targets": {
-    "length_mm": 160
+    "projection_mm": 4,
+    "forefoot_mm": 8,
+    "rear_mm": 8
    },
+   "fit_note": "Rigid through heel and shank, flex with vamp at ball. Heel seat station is the underside of rear outsole. 8 mm outsole above 40 mm block and lift gives 48 mm to its upper face."
+  },
+  "boot_heel": {
+   "what": "Low block heels",
+   "object": "Stacked leather blocks with rubber top lifts secured below rear outsole.",
+   "item": "tangerine-tide-boots",
+   "mesh": "TT_boot_heel",
+   "evidence": "seen",
+   "evidence_note": "Visible in the turnaround. Construction details are proposed.",
    "route": {
     "by": "with",
-    "from": "boot_shaft"
+    "from": "boot_foot"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "glue",
+     "to": "boot_sole"
+    },
+    {
+     "by": "rivet",
+     "to": "boot_sole"
+    }
+   ],
+   "count": {
+    "blocks_per_boot": 1,
+    "lifts_per_boot": 1,
+    "pins_per_boot": 4
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 40
+   },
+   "edge": "Bevel perimeter and seal stack",
+   "ends": [],
+   "targets": {
+    "seat": "heel_seat",
+    "stack_mm": 35,
+    "lift_mm": 5
    }
   }
  },
  "joins": [
   {
-   "over": "tee_sleeves",
+   "over": "sleeves",
    "under": "tee_body",
-   "where": "armhole, both sides",
+   "where": "Both armholes, eased sleeve caps sewn all around",
    "held": {
     "by": "seam",
     "to": "tee_body"
    }
   },
   {
-   "over": "skirt_waistband",
+   "over": "neck",
    "under": "tee_body",
-   "where": "the tee is tucked in: the waistband's top 5 mm lies over the tee's hem, all round; the two share the waist's weights",
+   "where": "Full neck opening, mitre centred in front",
+   "held": {
+    "by": "seam",
+    "to": "tee_body"
+   }
+  },
+  {
+   "over": "waist",
+   "under": "tee_body",
+   "where": "50 mm tuck held by waist friction. 30 mm inside band, 20 mm below it, including 15 mm turnback.",
    "held": {
     "by": "tension",
-    "to": "body:high hip"
+    "to": "body:waist"
    }
   },
   {
-   "over": "skirt_waistband",
-   "under": "skirt_body",
-   "where": "skirt's top edge, all round",
+   "over": "waist",
+   "under": "skirt",
+   "where": "Pleat heads enclosed in lower band seam",
    "held": {
     "by": "seam",
-    "to": "skirt_body"
+    "to": "skirt"
    }
   },
   {
-   "over": "ring_loops",
-   "under": "skirt_body",
-   "where": "on each side panel, above, between and below the two rings",
+   "over": "waist",
+   "under": "lining",
+   "where": "Lining sewn to lower inside facing",
+   "held": {
+    "by": "seam",
+    "to": "lining"
+   }
+  },
+  {
+   "over": "skirt",
+   "under": "lining",
+   "where": "Shared band seam, free below except at zipper",
+   "held": {
+    "by": "seam",
+    "to": "waist"
+   }
+  },
+  {
+   "over": "lining",
+   "under": "briefs",
+   "where": "Lining hangs freely over briefs from band, no stitches to briefs",
+   "held": {
+    "by": "seam",
+    "to": "waist"
+   }
+  },
+  {
+   "over": "closure",
+   "under": "waist",
+   "where": "Hook inside extension and bar on rear band",
    "held": {
     "by": "stitch",
-    "to": "skirt_body"
+    "to": "waist"
    }
   },
   {
-   "over": "skirt_rings",
-   "under": "skirt_body",
-   "where": "lying flat on each side panel at the side of the hip",
+   "over": "closure",
+   "under": "skirt",
+   "where": "Tapes sewn to right opening allowances",
+   "held": {
+    "by": "stitch",
+    "to": "skirt"
+   }
+  },
+  {
+   "over": "closure",
+   "under": "lining",
+   "where": "Turn lining onto tape edges clear of teeth",
+   "held": {
+    "by": "stitch",
+    "to": "lining"
+   }
+  },
+  {
+   "over": "mount",
+   "under": "waist",
+   "where": "Through outer and reinforcement only, both ends",
+   "held": {
+    "by": "stitch",
+    "to": "waist"
+   }
+  },
+  {
+   "over": "loops",
+   "under": "mount",
+   "where": "Both loops encircle bridge between end stops",
    "held": {
     "by": "fold",
-    "to": "ring_loops"
+    "to": "mount"
    }
   },
   {
-   "over": "skirt_body",
-   "under": "briefs",
-   "where": "hips and seat, inside the skirt; visible only through the front slits; at least 3 mm between the briefs and the skirt's facing",
+   "over": "loops",
+   "under": "pouch",
+   "where": "Two reinforced rear attachment lines",
    "held": {
-    "by": "stretch",
-    "to": "body:hips"
+    "by": "stitch",
+    "to": "pouch"
    }
   },
   {
-   "over": "boot_shaft",
-   "under": "boot_foot",
-   "where": "ankle seam",
+   "over": "pouch",
+   "under": "mount",
+   "where": "Back extension carried on bridge by paired loops",
+   "held": {
+    "by": "fold",
+    "to": "loops"
+   }
+  },
+  {
+   "over": "pouch",
+   "under": "waist",
+   "where": "Back extension against left front band, suspended via loops",
+   "held": {
+    "by": "fold",
+    "to": "loops"
+   }
+  },
+  {
+   "over": "pouch",
+   "under": "skirt",
+   "where": "Free over continuous pleats, suspended from carrier",
+   "held": {
+    "by": "fold",
+    "to": "loops"
+   }
+  },
+  {
+   "over": "flap",
+   "under": "pouch",
+   "where": "Hinge seam at back lip",
    "held": {
     "by": "seam",
-    "to": "boot_foot"
+    "to": "pouch"
+   }
+  },
+  {
+   "over": "flap",
+   "under": "pouch",
+   "where": "Snap at lower front, opens upward with rings",
+   "held": {
+    "by": "fastener",
+    "to": "pouch"
+   }
+  },
+  {
+   "over": "keepers",
+   "under": "flap",
+   "where": "Backing boxes above each ring",
+   "held": {
+    "by": "stitch",
+    "to": "flap"
+   }
+  },
+  {
+   "over": "keepers",
+   "under": "rings",
+   "where": "Tab folds around each upper arc",
+   "held": {
+    "by": "fold",
+    "to": "rings"
+   }
+  },
+  {
+   "over": "rings",
+   "under": "flap",
+   "where": "Face contact only, hung from tabs",
+   "held": {
+    "by": "fold",
+    "to": "keepers"
+   }
+  },
+  {
+   "over": "boot_tabs",
+   "under": "boot_shaft",
+   "where": "Both tails anchored outside each reinforced side seam below the free loop.",
+   "held": {
+    "by": "stitch",
+    "to": "boot_shaft"
    }
   },
   {
    "over": "boot_foot",
-   "under": "boot_sole",
-   "where": "under the foot",
+   "under": "boot_shaft",
+   "where": "Vamp and quarters lap shaft base 12 mm, double stitched",
    "held": {
-    "by": "glue",
-    "to": "boot_sole"
+    "by": "seam",
+    "to": "boot_shaft"
+   }
+  },
+  {
+   "over": "boot_sole",
+   "under": "boot_foot",
+   "where": "Welt sewn to lasted upper and sole, heel seat bonded",
+   "held": {
+    "by": "stitch",
+    "to": "boot_foot"
    }
   },
   {
    "over": "boot_sole",
    "under": "boot_heel",
-   "where": "under the heel",
+   "where": "Rear outsole above block, bonded and pinned through seat",
    "held": {
-    "by": "glue",
+    "by": "rivet",
     "to": "boot_heel"
    }
   },
   {
-   "over": "zip_strip",
-   "under": "boot_shaft",
-   "where": "inner side of the shaft, over boot_zip",
+   "over": "briefs.gusset_facing",
+   "under": "briefs.gusset",
+   "where": "Both leg bindings and enclosed front and back seams",
    "held": {
-    "by": "stitch",
-    "to": "boot_shaft"
+    "by": "seam",
+    "to": "briefs"
    }
   },
   {
-   "over": "top_strap",
-   "under": "boot_shaft",
-   "where": "back of the shaft, 30 mm under its top",
+   "over": "lining",
+   "under": "tee_body",
+   "where": "20 mm below waistband, free over turned tee edge. Lining retained at waist.",
    "held": {
-    "by": "stitch",
-    "to": "boot_shaft"
+    "by": "seam",
+    "to": "waist"
    }
   },
   {
-   "over": "ankle_strap",
-   "under": "boot_shaft",
-   "where": "all round the ankle",
+   "over": "tee_body",
+   "under": "briefs",
+   "where": "10 mm overlap under lining, tee outside briefs. Free sliding contact, tee retained at waistband.",
    "held": {
-    "by": "rivet",
-    "to": "boot_shaft"
-   }
-  },
-  {
-   "over": "ankle_strap",
-   "under": "harness_ring",
-   "where": "inner ankle: the strap passes through the ring",
-   "held": {
-    "by": "fold",
-    "to": "harness_ring"
-   }
-  },
-  {
-   "over": "ring_tab",
-   "under": "boot_foot",
-   "where": "inner ankle, below the ring",
-   "held": {
-    "by": "stitch",
-    "to": "boot_foot"
+    "by": "tension",
+    "to": "waist"
    }
   }
  ],
  "opens": {
   "tangerine-tide-clothes": [
-   "Skirt: undo the hook at the centre back of the waistband",
-   "pull the concealed zip down the centre back seam",
-   "step out of the skirt; the rings stay sewn to it",
-   "Tee: pull it off over the head; the jersey and the V-neck stretch",
-   "Briefs: pull down"
+   "Remove boots first. Leave pouch snapped and attached. Unhook right waistband and lower zipper fully.",
+   "Slide skirt, lining and pouch together down over hips and step out.",
+   "Slide separate stretch briefs down and step out. Pull jersey over head and free arms. When dressing tuck 50 mm before closing skirt."
   ],
   "tangerine-tide-boots": [
-   "unbuckle the top strap",
-   "pull the inner zip down to the ankle strap",
-   "pull the boot off by the heel; the ankle strap stays buckled, as on an engineer boot"
+   "Hold heel counter and slide heel up through throat, withdraw toes. Repeat on other foot. Use paired tabs to pull on."
   ]
  },
- "open_questions": [
-  "The maker's badge: place it at the very end, once everything is close to final (user, 2026-12-11)"
+ "open_questions": [],
+ "not_built": [
+  "Hair and facial studies describe the wearer. No head item."
  ],
- "not_built": [],
- "stations_note": "read from the approved front view at 1.3 px/mm, by script for the cloth edges and by eye (to about 1 cm) for the rings and the slit; boot strap heights are by eye from the views [mine], to be set on the boot's own clay"
+ "fit_checks": [
+  "Check head through stretched V and arms through cuffs. Verify tuck in overhead reach and crouch.",
+  "Measure dressed waist and hips. Verify opened band, zipper split and lining clear widest hip on removal. Confirm lining allows full stride.",
+  "Check the bag, both rigid rings and pleat edges against hands and thighs in human and elf idle, walk, run, sprint and sneak. Preserve both rings. Compare with Pouch Fit Test 01. The user accepts minor clipping at this placement.",
+  "Check each shaft constriction against heel diagonal through insertion and calf after entry. Inspect ankle blend at full flex and ground contact through gait.",
+  "Check 18 mm above upper ring crown accommodates the folded keeper and 12 mm stitch land after bending. Keep rings below the waistband."
+ ]
 }

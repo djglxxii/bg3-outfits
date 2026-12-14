@@ -878,6 +878,53 @@ The same message (`skirt-brief-2.md`) to two blind tailors.
 - Machinist effort: kept at high for this job on the user's word (a new problem to solve); medium to be tried
   on a routine make-up.
 
+### 2026-12-13: run 8, the skirt: every piece and seam right, the pleats opened flat
+
+- 26 minutes, 59 tool calls. 54 pieces and 88 seams built and checked against the pattern within 0.03 cm; it
+  took all four liberties. `docs/pattern-from-description/skirt-md-report-1.md`, `skirt-drape-1.png`; project
+  and drape in `reference/game/pattern-from-description/skirt-run8/`.
+- **Fault it stopped on:** all 18 fold lines opened (141 to 177 degrees at the fold). The skirt stands out as a
+  wide stiff flare, the front panels flipped up, girth 171 cm at the release against 106 drafted. Its cause:
+  every seam made by `AddSeamlinePairGroup` carries a fold setting of 180 degrees at strength 5, with no
+  setter. The pleats were folded correctly at 25 steps and opened as the seams closed.
+- What held: the upper skirt's air at the sides, back and front (within about 0.4 cm of the tailor's figures).
+  The band sat 0.4 to 0.5 low at the sides and back, 2.9 low at the front.
+- The leather file is 0.5 mm and 300 g/m2 by its own information, not the 1 mm asked for.
+- **My follow-up:** `pattern_api.ExportPatternJSON` writes each seam's `FoldData` (`iAngle`, `iStrength`), so a
+  fold might be set by editing that file and reading it back with `ImportPatternJSON`. I tried it on the open
+  scene (outer folds 360, inner folds 0, strength 60). The import never returned: the program stopped
+  answering and the call timed out after 10 minutes, with no dialog caught by the watcher. Unproven either way.
+
+### 2026-12-13: bench test: a fold can be set through the pattern file (my test, on the user's word)
+
+- On an empty project: two 100 x 200 mm pieces sewn along one edge, `ExportPatternJSON`, the seam's
+  `FoldData` edited, `NewProject`, `ImportPatternJSON`. The import returned at once and the setting read back
+  as written. The earlier hang was the same import on a scene with 54 pieces and the figure loaded.
+- Simulated with gravity off (`utility_api.SetSimulationGravity(0.0)`), 4 runs of 40 steps, angle between the
+  two pieces: seam at 180 / strength 100 stayed flat (0.5, 0.5, 0.5, 0.5 degrees); at 0 / 100 it folded (0.5,
+  49, 71, 86); at 360 / 100 the same amount (my measure has no sign, so which way each folds is not yet read).
+- With gravity on and no figure the pieces fell to the floor and the fold (strength 60) flattened from 41 to 31
+  degrees: a fold has to be judged hanging or with gravity off.
+- So pleats are possible without hands: build and sew, export the pattern file, set the fold seams, read it
+  back into an empty project, then bring in the figure, cloth and arrangement. Not yet done on a garment;
+  what the import keeps (fabric, mesh fineness, arrangement) is not yet checked.
+
+- Second skirt job sent (run 9), approved by the user: workshop notes version 8 (the fold method through the
+  pattern file, run 8's bench notes), run 8's saved pattern file offered as a starting file, high effort.
+  `docs/pattern-from-description/skirt-md-job-2.md`.
+
+### 2026-12-13: run 9, the skirt again: the program hung on the pattern-file import, on an empty project
+
+- 30 minutes, 26 tool calls, nothing on the figure. `docs/pattern-from-description/skirt-md-report-2.md`.
+- The machinist built a 5-piece test pleat, wrote its fold seams into the pattern file, called `NewProject`
+  (empty scene confirmed), then `ImportPatternJSON`: it never returned. So "only into an empty project" in
+  notes version 8 is wrong. The import has now worked once (my two rectangles) and hung twice (the 54-piece
+  skirt on a loaded scene; this 5-piece test on an empty one).
+- It also checked run 8's file against the pattern: faces, underlays and D exact; every return cut as a mirror
+  image (run 8 said so, as a decision); A1's lap and A2's underlap left off.
+- Second failed attempt at holding a pleat in the simulation (fold as a plain seam; fold set through the
+  pattern file).
+
 ## What worked
 
 - A generalised description plus a measurement table was enough for a complete, recognisable western boot

@@ -199,3 +199,33 @@ As written by the agent at the end of its report. Folded into the workshop notes
 - **Mesh and speed:** at 8 mm this tee is about 10,400 vertices, and 400 steps take about 6 s.
 - **Settling:** this close-fitting tee crept upward for the full 6,000 steps even at friction 0.6, and two different starting heights ended within 0.5 cm of each other. Track the hem heights, not just how far points move.
 - **Stand-off:** finding centre front with a 6 mm band around x = 0 gave spurious readings. Slice the garment and the figure instead.
+
+## Run 8, 2026-12-13 (the pleated leather skirt, with workshop notes version 7)
+
+As written by the agent at the end of its report. Folded into the workshop notes, version 8.
+
+---
+
+- **Arranging:** the 2D layout position (`SetPatternPiecePos`) is ignored. X is a whole-number percentage of the way round a body-wide cylinder: 50 is the front, 25 the wearer's left, 0 and 100 the back. An X outside 0–100 or a Y above 100 is silently reset to the default (X 50, Y 80).
+- **Points 95–100 (Leg_Skirt_\*):** all one cylinder. Its centre is at z = +17.5 mm, half-widths 126 + 2·offset (sideways) and 84.5 + 2·offset (front to back) in mm. The piece's box centre lands at about 105 + 9.45·Y mm, so the highest it reaches is about 1,050 mm.
+- **Points 45 and 62 (waist):** one shared cylinder, narrow at the sides (±89 mm at offset 0). Box centre height is about 984 + 5.48·Y mm.
+- **2D y points up.** Enter a tailor's downward y as −10·y mm.
+- **V2_Leather_Full_Grain** exports its texture coordinates in plain millimetres (scale 1.000), not scaled as note 5A says.
+- **Every seam from `AddSeamlinePairGroup`** gets FoldData angle 180, strength 5 (visible in `list_sewings`). There is no setter, so a fold made as a seam opens out flat. Pleats cannot be held on this bench.
+- **Deleting a piece** is `pattern_api.DeletePatternPiece(i)`.
+- **Long replies:** `list_sewings` and `create_checkpoint` replies are too long to display. Read the saved reply file with `json.load` inside `execute_python`.
+
+## Run 9, 2026-12-13 (the skirt again, with workshop notes version 8)
+
+As written by the agent at the end of its report. Not yet folded into the workshop notes.
+
+---
+
+- `execute_python` refuses `utility_api.NewProject()` unless it's run with `allow_potentially_modal=True`. Run that way, it showed no dialog.
+- **`pattern_api.ImportPatternJSON(path)` hung straight after `NewProject()` on an empty scene.** Run it alone in its own call, and have someone watching the screen.
+- There is no gravity getter: utility_api only has `SetSimulationGravity`, so the default can't be read back. Hang a test from a piece frozen with `pattern_api.SetPatternFreeze(i, True)` instead (untested).
+- `CreatePatternWithPoints` returns the new piece's index. Curve points (type 2) are saved as "Polyline" in the pattern file.
+- `ExportPatternJSON` gives the scene's pieces new short IDs.
+- Untested calls that exist: `pattern_api.FlipPatternPiece(i, bHorizontally, bEach)`, `SetPatternLayer`, `SetAddlThicknessCollision`, and a 7-argument `AddSeamlinePairGroup` (for one internal line; argument order unknown).
+- `SetArrangementPosition` takes whole numbers only.
+- Quality was already (0, 0) when this session started.

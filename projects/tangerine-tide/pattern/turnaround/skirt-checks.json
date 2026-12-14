@@ -1,0 +1,515 @@
+{
+ "seams": [
+  {
+   "seam": "F gather by knife folds",
+   "a": 627.0,
+   "b": 375.0,
+   "diff": 252.0,
+   "intake_mm": 252,
+   "after_folding_mm": 0.001
+  },
+  {
+   "seam": "F top turn",
+   "a": 350.0,
+   "b": 350.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "F inner seam",
+   "a": 375.0,
+   "b": 375.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "B gather by knife folds",
+   "a": 714.0,
+   "b": 390.0,
+   "diff": 324.0,
+   "intake_mm": 324,
+   "after_folding_mm": 0.005
+  },
+  {
+   "seam": "B top turn",
+   "a": 351.0,
+   "b": 351.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "B inner seam",
+   "a": 390.0,
+   "b": 390.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.004
+  },
+  {
+   "seam": "Front wearer left",
+   "a": 263.7,
+   "b": 263.7,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Front below zip",
+   "a": 113.7,
+   "b": 113.7,
+   "diff": -0.0,
+   "intake_mm": 0,
+   "after_folding_mm": -0.0
+  },
+  {
+   "seam": "Lining F wearer left",
+   "a": 243.2,
+   "b": 243.2,
+   "diff": -0.0,
+   "intake_mm": 0,
+   "after_folding_mm": -0.0
+  },
+  {
+   "seam": "Lining F below zip",
+   "a": 93.2,
+   "b": 93.2,
+   "diff": -0.0,
+   "intake_mm": 0,
+   "after_folding_mm": -0.0
+  },
+  {
+   "seam": "Band F wearer left",
+   "a": 31.9,
+   "b": 31.9,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Facing F wearer left",
+   "a": 31.9,
+   "b": 31.9,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Front zip tape",
+   "a": 150.0,
+   "b": 150.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Back zip tape",
+   "a": 150.0,
+   "b": 150.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Band tab root",
+   "a": 31.9,
+   "b": 31.9,
+   "diff": -0.0,
+   "intake_mm": 0,
+   "after_folding_mm": -0.0
+  },
+  {
+   "seam": "Facing tab root",
+   "a": 31.9,
+   "b": 31.9,
+   "diff": -0.0,
+   "intake_mm": 0,
+   "after_folding_mm": -0.0
+  },
+  {
+   "seam": "Tab top",
+   "a": 15.0,
+   "b": 15.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Tab bottom",
+   "a": 15.0,
+   "b": 15.0,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Tab left",
+   "a": 31.9,
+   "b": 31.9,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  },
+  {
+   "seam": "Rear right finish",
+   "a": 31.9,
+   "b": 31.9,
+   "diff": 0.0,
+   "intake_mm": 0,
+   "after_folding_mm": 0.0
+  }
+ ],
+ "sections_mm": [
+  {
+   "drop": 0,
+   "body": 752.6,
+   "lining": 765.0,
+   "pressed": 765.0,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 5,
+   "body": 761.3,
+   "lining": 773.25,
+   "pressed": 773.25,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 10,
+   "body": 769.8,
+   "lining": 781.51,
+   "pressed": 781.51,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 15,
+   "body": 777.7,
+   "lining": 789.76,
+   "pressed": 789.76,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 20,
+   "body": 785.6,
+   "lining": 798.02,
+   "pressed": 798.02,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 25,
+   "body": 793.8,
+   "lining": 806.52,
+   "pressed": 806.27,
+   "release_per_fold": 0.1
+  },
+  {
+   "drop": 30,
+   "body": 802.1,
+   "lining": 815.43,
+   "pressed": 814.53,
+   "release_per_fold": 0.22
+  },
+  {
+   "drop": 35,
+   "body": 810.9,
+   "lining": 824.63,
+   "pressed": 822.78,
+   "release_per_fold": 0.37
+  },
+  {
+   "drop": 40,
+   "body": 819.9,
+   "lining": 834.01,
+   "pressed": 831.04,
+   "release_per_fold": 0.52
+  },
+  {
+   "drop": 45,
+   "body": 828.8,
+   "lining": 843.46,
+   "pressed": 839.29,
+   "release_per_fold": 0.68
+  },
+  {
+   "drop": 50,
+   "body": 837.6,
+   "lining": 852.85,
+   "pressed": 847.55,
+   "release_per_fold": 0.83
+  },
+  {
+   "drop": 55,
+   "body": 846.4,
+   "lining": 862.07,
+   "pressed": 855.8,
+   "release_per_fold": 0.89
+  },
+  {
+   "drop": 60,
+   "body": 855.1,
+   "lining": 871.0,
+   "pressed": 864.06,
+   "release_per_fold": 0.93
+  },
+  {
+   "drop": 65,
+   "body": 863.6,
+   "lining": 879.72,
+   "pressed": 872.31,
+   "release_per_fold": 0.96
+  },
+  {
+   "drop": 70,
+   "body": 871.9,
+   "lining": 888.36,
+   "pressed": 880.57,
+   "release_per_fold": 0.99
+  },
+  {
+   "drop": 75,
+   "body": 880.2,
+   "lining": 896.92,
+   "pressed": 888.82,
+   "release_per_fold": 1.01
+  },
+  {
+   "drop": 80,
+   "body": 888.9,
+   "lining": 905.39,
+   "pressed": 897.08,
+   "release_per_fold": 1.02
+  },
+  {
+   "drop": 85,
+   "body": 897.7,
+   "lining": 913.76,
+   "pressed": 905.33,
+   "release_per_fold": 1.03
+  },
+  {
+   "drop": 90,
+   "body": 906.0,
+   "lining": 922.02,
+   "pressed": 913.59,
+   "release_per_fold": 1.03
+  },
+  {
+   "drop": 95,
+   "body": 914.2,
+   "lining": 930.18,
+   "pressed": 921.84,
+   "release_per_fold": 1.02
+  },
+  {
+   "drop": 100,
+   "body": 922.5,
+   "lining": 938.21,
+   "pressed": 930.1,
+   "release_per_fold": 1.01
+  },
+  {
+   "drop": 105,
+   "body": 930.8,
+   "lining": 946.12,
+   "pressed": 938.35,
+   "release_per_fold": 0.99
+  },
+  {
+   "drop": 110,
+   "body": 938.9,
+   "lining": 953.89,
+   "pressed": 946.61,
+   "release_per_fold": 0.96
+  },
+  {
+   "drop": 115,
+   "body": 946.7,
+   "lining": 961.52,
+   "pressed": 954.86,
+   "release_per_fold": 0.92
+  },
+  {
+   "drop": 120,
+   "body": 954.0,
+   "lining": 969.0,
+   "pressed": 963.12,
+   "release_per_fold": 0.87
+  },
+  {
+   "drop": 125,
+   "body": 960.4,
+   "lining": 976.08,
+   "pressed": 971.37,
+   "release_per_fold": 0.79
+  },
+  {
+   "drop": 130,
+   "body": 966.2,
+   "lining": 982.53,
+   "pressed": 979.63,
+   "release_per_fold": 0.68
+  },
+  {
+   "drop": 135,
+   "body": 971.5,
+   "lining": 988.35,
+   "pressed": 987.88,
+   "release_per_fold": 0.53
+  },
+  {
+   "drop": 140,
+   "body": 976.5,
+   "lining": 993.53,
+   "pressed": 996.14,
+   "release_per_fold": 0.34
+  },
+  {
+   "drop": 145,
+   "body": 980.8,
+   "lining": 998.08,
+   "pressed": 1004.39,
+   "release_per_fold": 0.11
+  },
+  {
+   "drop": 150,
+   "body": 984.6,
+   "lining": 1002.0,
+   "pressed": 1012.65,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 155,
+   "body": 988.0,
+   "lining": 1005.19,
+   "pressed": 1020.9,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 160,
+   "body": 991.0,
+   "lining": 1007.8,
+   "pressed": 1029.16,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 165,
+   "body": 993.1,
+   "lining": 1010.21,
+   "pressed": 1037.41,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 170,
+   "body": 994.4,
+   "lining": 1012.8,
+   "pressed": 1045.67,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 175,
+   "body": 995.4,
+   "lining": 1015.94,
+   "pressed": 1053.92,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 180,
+   "body": 996.0,
+   "lining": 1020.0,
+   "pressed": 1062.18,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 185,
+   "body": 995.8,
+   "lining": 1025.3,
+   "pressed": 1070.43,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 190,
+   "body": 994.5,
+   "lining": 1031.82,
+   "pressed": 1078.69,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 195,
+   "body": 992.4,
+   "lining": 1039.39,
+   "pressed": 1086.94,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 200,
+   "body": 989.8,
+   "lining": 1047.87,
+   "pressed": 1095.2,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 205,
+   "body": 986.9,
+   "lining": 1057.1,
+   "pressed": 1103.45,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 210,
+   "body": 982.6,
+   "lining": 1066.94,
+   "pressed": 1111.71,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 215,
+   "body": 978.3,
+   "lining": 1077.24,
+   "pressed": 1119.96,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 220,
+   "body": 975.7,
+   "lining": 1087.85,
+   "pressed": 1128.22,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 225,
+   "body": 973.3,
+   "lining": 1098.61,
+   "pressed": 1136.47,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 230,
+   "body": 970.9,
+   "lining": 1109.38,
+   "pressed": 1144.73,
+   "release_per_fold": 0.0
+  },
+  {
+   "drop": 235,
+   "body": 968.3,
+   "lining": 1120.0,
+   "pressed": 1152.98,
+   "release_per_fold": 0.0
+  }
+ ],
+ "mount": {
+  "test_centre_xyz_mm": [
+   104.07,
+   1157.82,
+   -107.77
+  ],
+  "left_from_front_mm": 101.4
+ },
+ "band_seam_mm": 31.94,
+ "max_mismatch_mm": 0.005,
+ "pleat_intake_mm": 576,
+ "projected_hip_mm": 1062.18,
+ "min_lining_ease_mm": 11.71
+}

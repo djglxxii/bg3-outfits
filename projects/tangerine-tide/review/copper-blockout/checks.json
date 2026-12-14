@@ -1,0 +1,106 @@
+{
+ "rest_pairs": {
+  "Tee / body": 0,
+  "Tee / Skirt": 0,
+  "Skirt / body": 0,
+  "Briefs / Skirt": 0,
+  "Bag / Skirt": 0,
+  "Mount / Skirt": 55,
+  "Mount / Bag": 52,
+  "BootUpper / BootSole": 1586,
+  "Ring0 / Keeper0": 92,
+  "Ring1 / Keeper1": 94,
+  "Tee boundary edges": 0,
+  "Skirt boundary edges": 0,
+  "BootUpper boundary edges": 548,
+  "BootSole boundary edges": 0
+ },
+ "motion": {
+  "idle": {
+   "frames": 173,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 0,
+   "leg_skirt": 0
+  },
+  "walk": {
+   "frames": 30,
+   "hand_gear": 0,
+   "hand_skirt": 5,
+   "boot_boot": 0,
+   "leg_gear": 0,
+   "leg_skirt": 0
+  },
+  "run": {
+   "frames": 21,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 0,
+   "leg_skirt": 9
+  },
+  "sprint": {
+   "frames": 19,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 4,
+   "leg_skirt": 16,
+   "Ring0": 4
+  },
+  "ELF_F:idle": {
+   "frames": 60,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 0,
+   "leg_skirt": 0
+  },
+  "ELF_F:walk": {
+   "frames": 30,
+   "hand_gear": 0,
+   "hand_skirt": 8,
+   "boot_boot": 1,
+   "leg_gear": 0,
+   "leg_skirt": 0
+  },
+  "ELF_F:run": {
+   "frames": 23,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 0,
+   "leg_skirt": 9
+  },
+  "ELF_F:sprint": {
+   "frames": 19,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 6,
+   "leg_skirt": 19,
+   "Keeper1": 6,
+   "Ring0": 4,
+   "Mount": 2,
+   "Bag": 2,
+   "Flap": 2
+  },
+  "sneak": {
+   "frames": 134,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 0,
+   "leg_skirt": 125
+  },
+  "sneak_idle": {
+   "frames": 176,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "boot_boot": 0,
+   "leg_gear": 0,
+   "leg_skirt": 176
+  }
+ }
+}

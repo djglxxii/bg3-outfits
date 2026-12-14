@@ -1,0 +1,147 @@
+{
+ "Study_Tee": {
+  "vertices": 18992,
+  "span_mm": [
+   509.0,
+   279.2,
+   393.2
+  ],
+  "height_cm": [
+   116.76,
+   156.08
+  ]
+ },
+ "Study_Skirt": {
+  "vertices": 6144,
+  "span_mm": [
+   448.6,
+   321.0,
+   285.0
+  ],
+  "height_cm": [
+   89.5,
+   118.0
+  ]
+ },
+ "Study_Briefs": {
+  "vertices": 2929,
+  "span_mm": [
+   318.0,
+   249.1,
+   186.5
+  ],
+  "height_cm": [
+   94.54,
+   113.19
+  ]
+ },
+ "Study_BootUpper": {
+  "vertices": 20816,
+  "span_mm": [
+   335.0,
+   291.7,
+   380.2
+  ],
+  "height_cm": [
+   1.38,
+   39.4
+  ]
+ },
+ "Study_BootSole": {
+  "vertices": 8192,
+  "span_mm": [
+   305.3,
+   283.6,
+   45.7
+  ],
+  "height_cm": [
+   -0.0,
+   4.57
+  ]
+ },
+ "Study_Mount": {
+  "vertices": 216,
+  "span_mm": [
+   81.1,
+   78.9,
+   24.4
+  ],
+  "height_cm": [
+   115.24,
+   117.68
+  ]
+ },
+ "Study_Bag": {
+  "vertices": 216,
+  "span_mm": [
+   106.7,
+   105.6,
+   230.6
+  ],
+  "height_cm": [
+   92.64,
+   115.7
+  ]
+ },
+ "Study_Flap": {
+  "vertices": 216,
+  "span_mm": [
+   100.2,
+   99.0,
+   225.0
+  ],
+  "height_cm": [
+   93.41,
+   115.92
+  ]
+ },
+ "Study_Ring0": {
+  "vertices": 768,
+  "span_mm": [
+   55.6,
+   54.0,
+   72.6
+  ],
+  "height_cm": [
+   106.83,
+   114.09
+  ]
+ },
+ "Study_Keeper0": {
+  "vertices": 216,
+  "span_mm": [
+   19.0,
+   18.8,
+   24.2
+  ],
+  "height_cm": [
+   113.27,
+   115.69
+  ]
+ },
+ "Study_Ring1": {
+  "vertices": 768,
+  "span_mm": [
+   55.6,
+   54.0,
+   72.6
+  ],
+  "height_cm": [
+   96.83,
+   104.09
+  ]
+ },
+ "Study_Keeper1": {
+  "vertices": 216,
+  "span_mm": [
+   19.0,
+   18.8,
+   24.2
+  ],
+  "height_cm": [
+   103.27,
+   105.69
+  ]
+ },
+ "slope": 0.19575588677040026
+}
