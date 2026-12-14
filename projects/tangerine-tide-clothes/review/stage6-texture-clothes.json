@@ -6,6 +6,20 @@
   "cuff_fold_pts": 528,
   "hem_fold_pts": 832
  },
+ "mitre_z": [
+  1.5116,
+  1.5292
+ ],
+ "v_point": [
+  -0.0024,
+  -0.085,
+  1.5288
+ ],
+ "neck_stitch": {
+  "texels": 12582,
+  "mitre": 511,
+  "mm_per_texel": 0.0
+ },
  "zip": {
   "texels": 88069,
   "side": "her right (-X)",
@@ -217,7 +231,7 @@
   }
  },
  "nm_tilt_deg": {
-  "TT_Tee": 1.43,
+  "TT_Tee": 1.46,
   "TT_Skirt": 5.74,
   "Study_Briefs": 0.59,
   "TT_Rings": 0.0,
@@ -234,8 +248,8 @@
   ],
   "Cloth_Tertiary": [
    0.0174,
-   0.0581,
-   0.4238
+   0.058,
+   0.4234
   ],
   "Cloth_Secondary": [
    0.8924,

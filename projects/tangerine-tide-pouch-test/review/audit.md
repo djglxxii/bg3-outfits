@@ -82,6 +82,10 @@ belt". To judge in game: the belt and its braid, the rings at the side against t
 
 See [the clothes review](../../tangerine-tide-clothes/review/audit.md), "The buckle made to fasten".
 
+## Test 08: V-neck stitching, 14 December
+
+See [the clothes review](../../tangerine-tide-clothes/review/audit.md), "V-neck stitching". Texture only.
+
 <!-- audited-meshes
 HUM_F.glb 1ea1a3c73205dd2ae1938f037c7a87856d882adbc4227cef303362457b61fd65
 -->

@@ -11971,3 +11971,30 @@ of 134 frames (`tools/skin_tangerine_tide_briefs.py`, measured by `tools/check_t
 lesson "layers at one place move alike" applied to an under-layer. A wider blend did nothing; more room put the briefs
 into the skin. What is left is in the sprint and crouch, where the skinned pleats themselves fold in.
 Status: open (fold into skinning.md, layered garments).
+
+### 2026-12-14 · Skin pieces · A line at the leg piece's top on Shadowheart is her own skin, not the join (Tangerine Tide boots)
+The user, on Shadowheart in the Tangerine Tide boots: "an odd straight line crease on the back of her knee". Zoomed, it
+is a tone step (darker thigh, lighter leg), not a gap. The join measured perfect: 13 places at z 0.52-0.54, moved
+0.002 mm, weights equal, normals 0.016 deg (`ml.skin_piece` join report); in the game's loops it stays within 0.02 mm.
+Cause: Shadowheart has her own body material and skin texture (`HUM_F_NKD_Body_Shadowheart`, material 07dc85eb, its
+own virtual texture and MSK in `reference/game/banks/HumanFemaleBody.lsx`), while a `_Skin` piece draws on HUM_F's
+generic body material (5e46e917, `SKIN_MATERIALS`). Of the Body Type 1 player characters only she differs (Karlach
+has her own too, on TIF_FS). Sock Hop's leg piece has the same mismatch on her, but its skirt hides the knee. A
+custom character should show no line; the builder can't pick a material per character.
+Status: open (fold into references/modelling.md "Skin pieces" and other-bodies.md).
+
+### 2026-12-14 · Texturing · A stitch row filtered out by its own distance cap (Tangerine Tide tee)
+The tee's V-band coverstitch rows were drawn at 15.5 and 18.5 mm from the neck edge, but the texels were picked
+within 14 mm, so they were never drawn (0 texels) on any build until the user asked for stitching. Check a feature's
+texel count in the texture report before trusting it is there; `rep["neck_stitch"]` now reports it.
+Status: open.
+
+2026-12-14 — Skin pieces show a tone line on origins with their own body skin (Tangerine Tide boots, Shadowheart).
+The user saw a sharp straight line behind Shadowheart's knee at the top of the boots' reshaped lower-leg skin piece
+(TT_Leg_Skin). Geometry is exact: the join moves 0.0019 mm at rest, weights 0.0 off, normals 0.016 deg off, and stays
+within 0.019 mm of the body through idle/walk/run/sprint. Cause: the `_Skin` piece is drawn on the generic HUM_F body
+material (5e46e917...), while Shadowheart wears her own (HUM_F_NKD_Body_Shadowheart, 07dc85eb..., own virtual
+texture 885d5e96..., reference/game/banks/HumanFemaleBody.lsx), so the lower leg takes a different skin tone below the
+join. Expect the same on any origin with her own body material (Karlach etc.); custom characters on the standard body
+should match (not yet tested in game). The Sock Hop legs use the same method; whether they show a line on Shadowheart is unchecked. Status: open, put to
+the user.

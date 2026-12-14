@@ -203,6 +203,8 @@ def compose(d):
     metal = np.zeros(n, np.float32)
     cast = np.ones((n, 3), np.float32)
     thread, hole = np.zeros(n, np.float32), np.zeros(n, np.float32)
+    neck_thread = np.zeros(n, np.float32)      # the V band's coverstitch, drawn a lighter thread (the user, 2026-12-14)
+    mitre = np.zeros(n, np.float32)
     dye = np.full(n, "Cloth_Primary", object)
     rep = {"off": sorted(OFF)}
 
@@ -255,9 +257,21 @@ def compose(d):
     if "stitch" not in OFF:
         outer = np.isin(region[t], (60, 61, 62))
         for dist_, rows in ((dn, (NECK_W - 1.5, NECK_W - 4.5)), (dh, (6.0, 9.0)), (dc, (6.0, 9.0))):
-            k_ = np.flatnonzero(outer & (dist_ < 14.0))
+            k_ = np.flatnonzero(outer & (dist_ < max(rows) + 3.0))     # was < 14 mm: the neck's rows (15.5, 18.5) were never drawn
             for r_ in rows:
                 stitch_row(t[k_], dist_[k_], arc[t[k_]] if dist_ is not dc else Pm[t[k_], 2] * 3.0 + Pm[t[k_], 1] * 3.0, r_)
+                if dist_ is dn:
+                    t_, _ = tl.stitch(dist_[k_], arc[t[k_]], r_, 3.2, 1.1)
+                    neck_thread[t[k_]] = np.maximum(neck_thread[t[k_]], t_)
+        # the V's mitre (measured, not drawn: two tries left it invisible in the renders; 2026-12-14)
+        front_ = neck_f[neck_f[:, 1] < np.median(neck_f[:, 1])] if len(neck_f) else neck_f
+        if len(front_):
+            vp = front_[np.argmin(front_[:, 2])]
+            near_ = (np.abs(P[t, 0]) < 0.0015) & (np.linalg.norm(P[t] - vp, axis=1) < NECK_W * 1.9 / 1000) & (P[t, 1] < vp[1] + 0.01) & (blue > 0.5) & np.isin(region[t], (60, 61, 62)) & (P[t, 2] < vp[2] + 0.002)
+            mitre[t[near_]] = np.exp(-(P[t[near_], 0] * 1000 / 0.9) ** 2)
+            rep["mitre_z"] = [round(float(P[t[near_], 2].min()), 4), round(float(P[t[near_], 2].max()), 4)] if near_.any() else None
+            rep["v_point"] = [round(float(x), 4) for x in vp]
+        rep["neck_stitch"] = dict(texels=int((neck_thread > 0.3).sum()), mitre=int((mitre > 0.3).sum()), mm_per_texel=round(float(UVREP.get('mm_per_texel', 0) or 0), 3) if isinstance(UVREP, dict) else None)
         # the band's seam: a soft groove at the neck band's inner edge
         g_ = np.exp(-((dn - NECK_W) / 0.6) ** 2) * outer
         H[t] -= (0.12 * g_).astype(np.float32)
@@ -437,6 +451,8 @@ def compose(d):
 
     # ================================================================= threads, AO, maps
     H += 0.07 * thread - 0.05 * hole
+    H += 0.06 * neck_thread
+    tone *= 1 + 0.30 * neck_thread           # a lighter thread on the band: visible but light [mine]
     tone *= 1 - 0.03 * thread - 0.14 * hole
     rough = np.where(thread > 0.3, 0.70, rough)
     tone = np.clip(tone * (0.45 + 0.55 * ao), 0.02, 1).astype(np.float32)

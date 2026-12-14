@@ -134,3 +134,11 @@ end is the belt itself); the tip reads steel in clay (the clay shades the whole 
 nothing shows where the end stops. The user: "fix 3 in the texture, leave 1". The end is now 15% darker, its cut edges
 dark and a dark line runs along its outline on top (texture only, no mesh change); the construction of the end is left
 for the in-game look.
+
+## V-neck stitching (14 December)
+
+The user: "would it be worthwhile adding some very light stitching around the V neck ... Would a real V tee have
+this?" (yes: a sewn-on neckband is held by a twin-needle coverstitch). The texture script's neck rows had never been
+drawn (its filter stopped at 14 mm from the edge; the rows sit at 15.5 and 18.5 mm). Now drawn, 3.2 mm pitch, 1.1 mm
+thread, a slightly lighter thread on the band with a little relief (12,582 texels). A mitre seam at the V's point was
+tried twice and did not show in the renders; dropped. Texture only, no mesh change (`review/neck1/compare.png`).

@@ -374,6 +374,36 @@ to end its report with "bench notes" (what worked, what failed, the exact calls)
 the game saves them to `docs/pattern-from-description/md-bench-book.md`, checks them against the run's step log,
 and folds the proven ones into the workshop notes. The book stays neutral: only how Marvelous Designer behaves.
 
+## The translation pass: from the tailor's pattern to a build sheet (the user, 2026-12-14)
+
+A standing step between the tailor and any building. The tailor's pattern is advice from a design consultant, not
+a blueprint to obey: it says how a real maker would proportion and construct a garment we have no example of.
+Sending it straight to the machinist as "make this exactly" turned every real-world requirement into work, whether
+or not the game could show it (the skirt: 54 pieces, 88 seams, two failed runs on folds). The user: "run it
+through a second pass to 'smooth' over requirements that are unnecessary to translate into the game outfit. I
+think this is where we tend to grind unnecessarily."
+
+**Who does it:** the session that knows the game, not a blind agent.
+
+**The sorting rule:** for every element of the pattern, ask whether a player would notice if it were missing or
+faked. Then put it in one bin:
+
+| Bin | Meaning | From the skirt |
+| --- | --- | --- |
+| Keep as shape | it changes the outline | band height, hem height and width, where the flare starts, pleat count |
+| Fake as shape | looks real, is not constructed | pleats as a fixed zigzag, not folded cloth |
+| Paint | small or flat detail | stitching along the folds, seam lines, the zip |
+| Drop | only matters to a real maker | underlays, hidden seams, the band facing, laps, the hook, how it opens |
+
+**What comes out:** a build sheet, a page at most: the few numbers that define the look; what is faked and what
+is painted; and the route for each part (borrowed from the catalogue or a released outfit, body shell, direct
+modelling, or simulation only for cloth that must hang loose). The machinist is used only when the build sheet
+says a part has to drape.
+
+**The user sees the build sheet before anything is built,** as with every message to the tailor or machinist.
+
+Not yet tried: no build sheet has been written. The skirt pattern (`skirt-pattern-3.md`) is the first candidate.
+
 ## What to measure and send, by body area
 
 Standing list for this workflow; add to it as each piece teaches us something.
