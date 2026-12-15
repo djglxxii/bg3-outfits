@@ -28,15 +28,17 @@ import meshlib as ml  # noqa: E402
 import skinlib as sl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+BODY_OBJ = next((x.split("=", 1)[1] for x in ARGS if x.startswith("--body-obj=")), "HUM_F_NKD_Body_A_Mesh")  # Body Type 3: HUM_FS_NKD_Body_A_Mesh
 SAVE = "--save" in ARGS
 # --only=AER_Slider[,...]: replace only those objects; the others keep their UVs and weights (the keeper widened
 # for the badge, 2026-11-29: the belt and buckle come out identical, so they are left as saved)
 ONLY = next((a.split("=", 1)[1].split(",") for a in ARGS if a.startswith("--only=")), None)
 MM = 0.001
-REVIEW = ROOT / "projects/tangerine-tide-clothes/review/stage3-belt.json"
+REVIEW = ROOT / "projects/tangerine-tide-clothes/review" / ("stage3-belt.json" if BODY_OBJ.startswith("HUM_F_") else "stage3-belt-%s.json" % BODY_OBJ.split("_")[1].lower())
 
 # --- belt -----------------------------------------------------------------------------------------
-BELT_Z = (1.1285, 1.1505)  # 22 mm, centred on the waistband (1.124-1.155) [mine]
+DZ = float(next((x.split('=', 1)[1] for x in ARGS if x.startswith('--dz=')), 0.0))   # another body's waistband: its centre minus 1.1395 (Body Type 3: +0.0720)
+BELT_Z = (1.1285 + DZ, 1.1505 + DZ)  # 22 mm, centred on the waistband (1.124-1.155) [mine]
 BELT_T = 2.5 * MM        # braided leather [mine]
 BELT_GAP = 1.0 * MM      # off the waistband [mine]; was: off the leotard, along the ring (gate: >= 1 mm along the normal; 1.1 gave 0.95 where the
                          # waist flares 30 deg toward the hips)
@@ -59,7 +61,7 @@ LOOPS = tuple(float(x) for x in next((a_.split("=", 1)[1] for a_ in ARGS if a_.s
 KEEPER = dict(width=10 * MM, thick=2.0 * MM, gap=0.25 * MM, ri=0.6 * MM, lift=0.35 * MM, steps=4, run=4 * MM,
               across=12)
 
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[BODY_OBJ]
 leo_obj = bpy.data.objects["TT_Skirt"]
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
@@ -372,7 +374,7 @@ for name, (part, sharp) in NEW.items():
     obj, tris[name] = ml.make_object(name, part, "TT_SkirtItem", "TT_Skirt", tag_attr="TT_Region",
                                      sharp_angle=sharp)
 
-OTHERS = ["TT_Skirt", "TT_Tee", "TT_Rings", "TT_RingTabs", "HUM_F_NKD_Body_A_Mesh"]
+OTHERS = ["TT_Skirt", "TT_Tee", "TT_Rings", "TT_RingTabs", BODY_OBJ]
 meshes = {n: ml.world_mesh(bpy.data.objects[n], triangles=True) for n in list(NEW) + OTHERS}
 own, pairs = ml.crossings({n: meshes[n] for n in NEW})
 _, pairs2 = ml.crossings(meshes, against=OTHERS)

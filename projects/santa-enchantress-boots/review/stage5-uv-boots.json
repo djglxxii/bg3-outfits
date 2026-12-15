@@ -1,0 +1,167 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 1.0,
+  "metal": 1.0
+ },
+ "pieces": {
+  "SE_BootUpper": {
+   "still_not_discs": 0,
+   "seam_edges": 690,
+   "islands": 14,
+   "smart_faces": 0
+  },
+  "SE_BootSole": {
+   "still_not_discs": 0,
+   "seam_edges": 2132,
+   "uneven_islands": [
+    {
+     "faces": 720,
+     "group": "metal",
+     "min": 0.73,
+     "max": 1.6,
+     "area_share_off_0_8_to_1_25": 0.048,
+     "off_faces_centre_mm": [
+      97,
+      -91,
+      51
+     ]
+    },
+    {
+     "faces": 720,
+     "group": "metal",
+     "min": 0.73,
+     "max": 1.61,
+     "area_share_off_0_8_to_1_25": 0.048,
+     "off_faces_centre_mm": [
+      -97,
+      -91,
+      51
+     ]
+    }
+   ],
+   "islands": 18,
+   "smart_faces": 0,
+   "unfold": {
+    "resolved": 80,
+    "darts": 0,
+    "dart_edges": 0,
+    "pairs_left": 0
+   }
+  },
+  "SE_BootStrap": {
+   "still_not_discs": 0,
+   "seam_edges": 2700,
+   "islands": 48,
+   "smart_faces": 0
+  },
+  "SE_BootBuckle": {
+   "still_not_discs": 0,
+   "seam_edges": 196,
+   "islands": 26,
+   "smart_faces": 0
+  },
+  "SE_BootZip": {
+   "still_not_discs": 0,
+   "seam_edges": 36,
+   "islands": 10,
+   "smart_faces": 0
+  },
+  "SE_Stocking": {
+   "still_not_discs": 0,
+   "seam_edges": 330,
+   "islands": 8,
+   "smart_faces": 0
+  },
+  "SE_BootFur": {
+   "still_not_discs": 0,
+   "seam_edges": 1368,
+   "reunwrapped_angle_based": 4800,
+   "reunwrapped_smart": 4800,
+   "islands": 108,
+   "smart_faces": 0
+  },
+  "SE_StockingBows": {
+   "still_not_discs": 2,
+   "seam_edges": 334,
+   "islands": 30,
+   "smart_faces": 800
+  },
+  "SE_StockingBells": {
+   "still_not_discs": 0,
+   "seam_edges": 340,
+   "islands": 20,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 6069.4,
+   "texels_per_m": 2946,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.04
+  },
+  "metal": {
+   "area_cm2": 1431.1,
+   "texels_per_m": 2943,
+   "face_density_p5": 0.94,
+   "face_density_p95": 1.03
+  },
+  "trim": {
+   "area_cm2": 2622.0,
+   "texels_per_m": 2946,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  }
+ },
+ "fill_percent": 52.3,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [
+  {
+   "piece": "SE_BootSole",
+   "group": "metal",
+   "faces": 720,
+   "centre_mm": [
+    98,
+    -101,
+    49
+   ],
+   "min": 0.52,
+   "max": 1.6
+  },
+  {
+   "piece": "SE_BootSole",
+   "group": "metal",
+   "faces": 720,
+   "centre_mm": [
+    -98,
+    -101,
+    49
+   ],
+   "min": 0.52,
+   "max": 1.61
+  }
+ ],
+ "sprite_block": {
+  "px": [
+   3451,
+   1252
+  ],
+  "side_px": 325,
+  "variants": 4,
+  "cards": {
+   "SE_BootFurCards": {
+    "faces": 10150,
+    "drawn_mirrored": 109
+   }
+  }
+ }
+}

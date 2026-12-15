@@ -1,0 +1,22 @@
+{
+  "module": "SantasEnchantressOutfit",
+  "name": "Santa's Enchantress Outfit",
+  "author": "djgLXXII",
+  "description": "A Christmas costume: a red velvet bustier with fur trim and gold frogs, a fur-trimmed mini skirt with a black belt, sheer stockings and stiletto knee boots with fur cuffs, opera gloves and a bell choker. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a bag in the Tutorial Chest.",
+  "uuid": "f2059f60-cda0-4ccf-9b7b-13770b6d2d05",
+  "version": [
+    1,
+    0,
+    0,
+    3
+  ],
+  "projects": [
+    "santa-enchantress-clothes",
+    "santa-enchantress-bustier",
+    "santa-enchantress-skirt",
+    "santa-enchantress-boots",
+    "santa-enchantress-gloves",
+    "santa-enchantress-choker",
+    "santa-enchantress-gloves-choker"
+  ]
+}

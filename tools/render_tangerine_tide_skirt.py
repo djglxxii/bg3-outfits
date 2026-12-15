@@ -19,7 +19,8 @@ out = out if out.is_absolute() else ROOT / out
 out.mkdir(parents=True, exist_ok=True)
 
 scene = bpy.context.scene
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+DZ, SC = float(args.get("dz", 0.0)), float(args.get("sc", 1.0))   # Body Type 3: dz=0.07 sc=1.12
+body = bpy.data.objects[args.get("body", "HUM_F") + "_NKD_Body_A_Mesh"]   # body=HUM_FS on the Body Type 3 workbench
 skirt = bpy.data.objects["TT_Skirt"]
 tee = bpy.data.objects.get("TT_Tee") if args.get("tee") == "1" else None
 rings = [bpy.data.objects[n] for n in ("TT_Rings", "TT_RingTabs", "TT_Belt", "TT_Buckle", "TT_BeltLoops") if n in bpy.data.objects]
@@ -64,6 +65,7 @@ centre = Vector((0.0, 0.01, 1.01 if not tee else 1.22))
 
 
 def shot(name, yaw, pitch=0.0, scale=0.55 if not tee else 0.85, at=centre):
+    at, scale = at + Vector((0.0, 0.0, DZ)), scale * SC   # another body: dz= raises every target, sc= widens the frame
     d = Vector((math.sin(math.radians(yaw)) * math.cos(math.radians(pitch)),
                 math.cos(math.radians(yaw)) * math.cos(math.radians(pitch)),
                 math.sin(math.radians(pitch))))
@@ -87,6 +89,13 @@ for n in ("front", "left", "back"):
 shot("alone-below", 20, pitch=-55, scale=0.6)
 if rings:
     body.hide_render = False
-    for n_, yaw_ in (("rings-left", 50), ("rings-right", -50)):
-        shot(n_, yaw_, scale=0.32, at=Vector((0.0, 0.01, 1.01)))
+    # aimed at each side's rings where they sit on this body (Body Type 3's sit further back than Body Type 1's)
+    ro = bpy.data.objects["TT_Rings"]
+    rv = [ro.matrix_world @ v.co for v in ro.data.vertices]
+    for n_, sgn in (("rings-left", 1), ("rings-right", -1)):
+        side = [v for v in rv if v.x * sgn > 0]
+        if not side:
+            continue
+        c = sum(side, Vector()) / len(side)
+        shot(n_, math.degrees(math.atan2(c.x, c.y)), scale=0.32, at=c - Vector((0.0, 0.0, DZ)))
 print("OUT rendered to", out)

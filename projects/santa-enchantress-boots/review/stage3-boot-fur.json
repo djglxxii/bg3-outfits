@@ -1,0 +1,14 @@
+{
+ "tris": 24576,
+ "rim_z": 0.4886,
+ "stocking_top": 0.7682,
+ "crossings_self": {
+  "SE_BootFur": 0,
+  "SE_BootUpper": 0,
+  "SE_Stocking": 0,
+  "SE_BootStrap": 0,
+  "SE_BootBuckle": 0
+ },
+ "crossings_pairs": {},
+ "thigh": 0
+}

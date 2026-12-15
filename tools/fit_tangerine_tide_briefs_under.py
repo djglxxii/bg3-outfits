@@ -43,7 +43,8 @@ def crossings(a, b, skip=None):
     return len(tree(a)[0].overlap(tree(b, skip)[0]))
 
 
-br, sk, body = (bpy.data.objects[n] for n in ("Study_Briefs", "TT_Skirt", "HUM_F_NKD_Body_A_Mesh"))
+BODY_OBJ = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--body-obj=")), "HUM_F_NKD_Body_A_Mesh")   # Body Type 3: HUM_FS_NKD_Body_A_Mesh
+br, sk, body = (bpy.data.objects[n] for n in ("Study_Briefs", "TT_Skirt", BODY_OBJ))
 print("OUT before: briefs x skirt leather", crossings(br, sk, 72), "briefs x body", crossings(br, body))
 bt, _, _ = tree(body)
 st, _, _ = tree(sk, 72)

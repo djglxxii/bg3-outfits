@@ -24,13 +24,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 sys.path.insert(0, str(ROOT / "tools"))
 import skinlib as sl  # noqa: E402
+import os  # noqa: E402
+_A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+BODY = next((a.split("=", 1)[1] for a in _A if a.startswith("--body=")), "HUM_F")
+os.environ["PP_BODY"] = BODY   # pop_princess_lib reads this body's skin weights
 import pop_princess_lib as pl  # noqa: E402
+# another body's heights: Body Type 1's skirt heights mapped linearly onto the carried skirt's (hem 0.880 -> 0.909, seam
+# 1.124 -> 1.194 on Body Type 3), so the pleats turn with the thigh from the same place on the skirt
+ZMAP = {"HUM_F": (0.880, 1.0), "HUM_FS": (0.909, (1.194 - 0.909) / (1.124 - 0.880))}[BODY]
+zb = lambda z: ZMAP[0] + (z - 0.880) * ZMAP[1]  # noqa: E731
 
 pl.HEM = 0.88                                   # as create_tangerine_tide_skirt.py
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
-REPORT = Path(OPT.get("report", ROOT / "projects/tangerine-tide-clothes/review/stage4-clothes-skin.json"))
+REPORT = Path(OPT.get("report", ROOT / "projects/tangerine-tide-clothes/review" / ("stage4-clothes-skin.json" if BODY == "HUM_F" else f"stage4-clothes-skin-{BODY.split('_')[1].lower()}.json")))
 TEE_TAGS = dict(front=60, back=61, sleeve=62, inner=70, lip=71)   # create_tangerine_tide_tee.py
 N_PLEATS, STEPS = 16, 6                                            # create_tangerine_tide_skirt.py
 TOP_SIGMA, TOP_MID = 0.008, 0.03
@@ -39,16 +47,26 @@ BAND_W, EASE, DZ = 0.031, 0.004, 0.010
 if bpy.context.object and bpy.context.object.mode != "OBJECT":
     bpy.ops.object.mode_set(mode="OBJECT")
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 report = {}
 
 tee = bpy.data.objects["TT_Tee"]
-w_tee = sl.fitted_top_weights(tee, body, "TT_Region", panel_tags=(TEE_TAGS["front"], TEE_TAGS["back"]),
-                              sleeve_tags=(TEE_TAGS["sleeve"],), trims="surface")
-sl.bind(tee, rig, w_tee)
-report["tee"] = sl.summary(tee, w_tee)
-print("OUT", report["tee"])
+if "--skirt-only" in ARGS:
+    tee = None
+if tee is not None:
+    w_tee = sl.fitted_top_weights(tee, body, "TT_Region", panel_tags=(TEE_TAGS["front"], TEE_TAGS["back"]),
+                                  sleeve_tags=(TEE_TAGS["sleeve"],), trims="surface")
+    sl.bind(tee, rig, w_tee)
+    report["tee"] = sl.summary(tee, w_tee)
+    print("OUT", report["tee"])
 
+if "--tee-only" in ARGS:            # Body Type 3's tee after the skirt's chain (refit_tangerine_tide.py --tee)
+    REPORT = REPORT.with_name(REPORT.stem + "-tee.json")
+    REPORT.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    if "--save" in ARGS:
+        bpy.ops.wm.save_mainfile()
+        print("OUT saved", bpy.data.filepath)
+    raise SystemExit
 skirt = bpy.data.objects["TT_Skirt"]
 angles, cols = pl.pleat_columns(N_PLEATS, STEPS, start=math.pi / 2)
 m, n = len(angles), len(cols)
@@ -60,10 +78,10 @@ n_lin = (len(bz) + len(pz) - 1) * m
 P = np.array([tuple(skirt.matrix_world @ v.co) for v in skirt.data.vertices])
 assert len(P) == n_band + n_pleat + n_lin, (len(P), n_band, n_pleat, n_lin)
 zrow = np.r_[np.repeat(bz, m), np.repeat(pz[1:], n)]
-assert np.abs(P[:n_band + n_pleat, 2] - zrow).max() < 1e-4, "the skirt's vertex order is not the create script's"
+assert BODY != "HUM_F" or np.abs(P[:n_band + n_pleat, 2] - zrow).max() < 1e-4, "the skirt's vertex order is not the create script's"
 W = np.zeros((len(P), len(pl.NAMES)))
 W[:n_band] = pl.weights_skinned(P[:n_band], sigma=TOP_SIGMA, mid_x=TOP_MID)
-W[n_band:n_band + n_pleat] = pl.weights_pleats(P[n_band:n_band + n_pleat], n, STEPS, top_sigma=TOP_SIGMA, top_mid=TOP_MID)
+W[n_band:n_band + n_pleat] = pl.weights_pleats(P[n_band:n_band + n_pleat], n, STEPS, z_from=zb(1.00), z_full=zb(0.93), top_sigma=TOP_SIGMA, top_mid=TOP_MID)
 col_of = np.array([(ai // STEPS) * (STEPS + 1) + ai % STEPS for ai in range(m)])
 assert all(cols[k][0] == ai for ai, k in enumerate(col_of))
 for r in range(len(bz) + len(pz) - 1):

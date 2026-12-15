@@ -1,0 +1,15 @@
+{
+ "triangles": 8676,
+ "crossings_self": {
+  "SE_BustierFur": 0,
+  "SE_Bustier": 0,
+  "body": 0,
+  "SE_Skirt": 0,
+  "SE_Belt": 0
+ },
+ "crossings": {},
+ "height_cm": [
+  136.2,
+  146.4
+ ]
+}

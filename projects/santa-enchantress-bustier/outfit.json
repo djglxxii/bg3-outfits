@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SantaEnchantressBustier",
+  "name": "Santa's Enchantress Bustier",
+  "author": "djgLXXII",
+  "description": "An original camp outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "515d6d2a-ae54-40a9-a19c-8bf399561023",
+  "template_uuid": "f3571a72-3849-44dc-9927-cec77a283f09",
+  "display_handle": "hf86512ccgebdfg40cfgac19g09a4b82a8e73",
+  "description_handle": "h648c29bag4a7cg4d0agb18egd46aefb7f667",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

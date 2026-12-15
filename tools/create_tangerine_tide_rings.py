@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
 import skinlib as sl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+BODY_OBJ = next((x.split("=", 1)[1] for x in ARGS if x.startswith("--body-obj=")), "HUM_F_NKD_Body_A_Mesh")  # Body Type 3: HUM_FS_NKD_Body_A_Mesh
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
 DEBUG = "--debug" in ARGS
@@ -44,7 +45,9 @@ BAND, DEPTH = float(OPT.get("band", 14.0)) * MM, float(OPT.get("depth", 2.5)) * 
 TAB_W, LEATHER = 12.0 * MM, 1.0 * MM
 TAB_UPS = (22.0 * MM, 14.0 * MM)                  # upper tab up to the waistband seam; the lower one short, under the upper ring
 GAP = 0.5 * MM                                    # clearance between layers and to the skirt
-TOPS = (1.1025, None)                             # the upper ring's top bar, m: its tab reaches the waistband seam (1.1245);
+DZ = float(OPT.get('dz', 0.0))                   # another body's waistband seam minus 1.124 (Body Type 3: +0.0700)
+SEAM_Z = float(OPT.get('seam', 1.124 + DZ))   # the waistband's seam (Body Type 3, levelled: 1.194)
+TOPS = (1.1025 + DZ, None)                             # the upper ring's top bar, m: its tab reaches the waistband seam (1.1245);
                                                   # the lower one hangs 4 mm under the upper ring, below its own short tab
 OLD = ["Study_Mount", "Study_Bag", "Study_Flap", "Study_Keeper0", "Study_Keeper1", "Study_Ring0", "Study_Ring1"]
 COLL = "TT_SkirtItem"
@@ -57,6 +60,8 @@ _reg = [0] * len(skirt.data.polygons)
 skirt.data.attributes["PP_Region"].data.foreach_get("value", _reg)
 OUTER = SK[sorted({v for p_ in skirt.data.polygons if _reg[p_.index] == 71 for v in p_.vertices})]   # the pleats' outside
 C = hem[:, :2].mean(0)                            # the skirt's axis
+if OPT.get("axis") == "mean":                   # a carried skirt's hem is not level: its lowest points were all at the back
+    C = SK[:, :2].mean(0)                         # (Body Type 3: the axis 13 cm behind her); the whole skirt's centre instead
 R_MAJ = (RING - BAND) / 2
 a_r, b_r = BAND / 2, DEPTH / 2                    # the section's half width (in the ring's plane) and half depth
 SAG = R_MAJ - math.sqrt(R_MAJ ** 2 - (TAB_W / 2 + LEATHER) ** 2)   # the ring's top bar curves down across the tab
@@ -89,7 +94,7 @@ def frame(side, zc, TAB_UP):
     pleat face) and which way it faces, the support plane over the skirt's points under the ring and tab that leaves the
     smallest mean gap to the cloth. Returns outward normal n, up u (in the plane), lateral l, the plane's point at the
     ring's top height, and the search's numbers. The waistband is left out (the upper tab is sewn under its seam)."""
-    z0, z1 = zc - RING - 0.004, min(zc + TAB_UP + 0.002, 1.122)
+    z0, z1 = zc - RING - 0.004, min(zc + TAB_UP + 0.002, SEAM_Z - 0.002)
     band = OUTER[(OUTER[:, 2] > z0) & (OUTER[:, 2] < z1)]
     rel = band[:, :2] - C
     ang = np.degrees(np.arctan2(rel[:, 0], rel[:, 1]))
@@ -333,7 +338,7 @@ def bvh(o):
     return BVHTree.FromPolygons(P, [t.vertices[:] for t in me.loop_triangles], all_triangles=True), np.array(P)
 
 
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[BODY_OBJ]
 tr, pr = bvh(rings)
 tt, pt = bvh(tabs)
 ts, _ = bvh(skirt)
@@ -363,7 +368,7 @@ rep = dict(angle_deg=ANGLE, ring_mm=RING / MM, band_mm=BAND / MM, depth_mm=DEPTH
            triangles=dict(rings=sum(len(p.vertices) - 2 for p in rings.data.polygons),
                           tabs=sum(len(p.vertices) - 2 for p in tabs.data.polygons)), assemblies=info)
 print("OUT", json.dumps(rep))
-(ROOT / "projects/tangerine-tide-clothes/review/rings.json").write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8")
+(ROOT / "projects/tangerine-tide-clothes/review" / ("rings.json" if BODY_OBJ.startswith("HUM_F_") else "rings-%s.json" % BODY_OBJ.split("_")[1].lower())).write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8")
 if SAVE:
     bpy.ops.wm.save_mainfile()
     print("OUT saved", bpy.data.filepath)

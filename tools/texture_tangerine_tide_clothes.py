@@ -48,6 +48,67 @@ T_CREASE = (2.5, 30.0, 1.5, (0.86, 1.05))   # smooth mm, broad mm, k, clip [mine
 T_TONE = (0.5, (0.93, 1.04), 30.0)          # amp, clip, broad mm
 T_VIEWS = ("tee_front", "tee_back")
 W_MARGIN = float(OPT.get("wear-margin", 6.0))   # mm kept off the rings and tabs: at 2 mm a ring's outline printed into the leather (review/wear1)
+W_FILL = float(OPT.get("wear-fill", 0.0))       # mm: the wear left off round the rings is filled from the wear round it (the user,
+# 2026-12-15, Body Type 3: the rings sit elsewhere on that body's skirt, and the bare patches showed as ring-shaped marks); 0: off
+
+
+def fill_ring_holes(band, P, ts_, ring_pts, margin_mm, reach_mm, cell_mm=3.0):
+    """band per texel ts_ (P in metres): within 3 x margin_mm of the rings and tabs (ring_pts) the reading was cut or faded
+    out; there it is replaced, by how close the texel is, with a Gaussian mean (sigma reach_mm / 2) of the reading on the
+    texels just beyond that zone, in 3D. Vectorised: distances by chunked brute force against the ring points, the mean
+    by normalised convolution on a grid of cell_mm, sampled trilinearly."""
+    Q = P[ts_].astype(np.float64)
+    R = np.asarray(ring_pts, np.float64)
+    R = R[::max(1, len(R) // 4000)]              # about 4,000 points: the rings' texels are dense, 1-2 mm apart
+    z_in, z_out = 0.9 * margin_mm, 3.0 * margin_mm
+    pad = (z_out + reach_mm) / 1000.0
+    lo, hi = R.min(0) - pad, R.max(0) + pad
+    near = np.flatnonzero(np.all((Q >= lo) & (Q <= hi), axis=1))
+    d = np.full(len(Q), 1e9)
+    if len(near):
+        R2 = (R ** 2).sum(1)
+        ch = max(256, 8_000_000 // len(R))
+        for c in range(0, len(near), ch):
+            q = Q[near[c:c + ch]]
+            d2 = (q ** 2).sum(1)[:, None] + R2[None, :] - 2 * q @ R.T
+            d[near[c:c + ch]] = np.sqrt(np.maximum(d2.min(1), 0)) * 1000.0
+    hole = np.flatnonzero(d < z_out)
+    src = np.flatnonzero((d >= z_out) & (d < z_out + reach_mm))
+    if not len(hole) or not len(src):
+        return band, dict(hole_texels=int(len(hole)), sources=int(len(src)))
+    cell = cell_mm / 1000.0
+    g0 = Q[np.concatenate([hole, src])].min(0) - 2 * cell
+    shape = tuple((np.ceil((Q[np.concatenate([hole, src])].max(0) + 2 * cell - g0) / cell)).astype(int) + 1)
+    num = np.zeros(shape); den = np.zeros(shape)
+    ij = np.round((Q[src] - g0) / cell).astype(int)
+    np.add.at(num, tuple(ij.T), band[src]); np.add.at(den, tuple(ij.T), 1.0)
+    sig = reach_mm / 2.0 / cell_mm
+    r = int(np.ceil(3 * sig)); k = np.exp(-0.5 * (np.arange(-r, r + 1) / sig) ** 2)
+    def blur(a):
+        for ax in range(3):
+            pw = [(0, 0)] * 3; pw[ax] = (r, r)
+            ap = np.pad(a, pw); o = np.zeros_like(a)
+            for t, kv in enumerate(k):
+                sl = [slice(None)] * 3; sl[ax] = slice(t, t + a.shape[ax])
+                o += kv * ap[tuple(sl)]
+            a = o
+        return a
+    num, den = blur(num), blur(den)
+    f = (Q[hole] - g0) / cell
+    i0 = np.clip(np.floor(f).astype(int), 0, np.array(shape) - 2); w = f - i0
+    nv = np.zeros(len(hole)); dv = np.zeros(len(hole))
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                ww = (w[:, 0] if dx else 1 - w[:, 0]) * (w[:, 1] if dy else 1 - w[:, 1]) * (w[:, 2] if dz else 1 - w[:, 2])
+                idx = (i0[:, 0] + dx, i0[:, 1] + dy, i0[:, 2] + dz)
+                nv += ww * num[idx]; dv += ww * den[idx]
+    ok = dv > 1e-6
+    fill = np.where(ok, nv / np.maximum(dv, 1e-9), band[hole])
+    t = np.clip((z_out - d[hole]) / (z_out - z_in), 0.0, 1.0); t = t * t * (3 - 2 * t)
+    out = band.copy()
+    out[hole] = band[hole] * (1 - t) + fill * t
+    return out, dict(hole_texels=int(len(hole)), sources=int(len(src)), unfilled=int((~ok).sum()), grid=[int(v) for v in shape])
 PROJECT = ROOT / "projects/tangerine-tide-clothes"
 OUT = Path(OPT["out"]).resolve() if "out" in OPT else None
 TEX, MATJSON = (OUT, OUT / "material.json") if OUT else (PROJECT / "art/textures", PROJECT / "art/material.json")
@@ -199,6 +260,13 @@ def compose(d):
     ao = tl.sample_ao(d["ao"].astype(np.float32), idx, SIZE)
     if "ao" in OFF:
         ao = np.ones(n, np.float32)
+    # the rings and tabs hang where they sit on each body, but the skirt's texture is shared: their shadow on the skirt
+    # (2 cm rays) printed ring-shaped marks on Body Type 3, whose rings sit elsewhere (2026-12-15). The skirt's AO round
+    # them is filled from the AO beyond, as the wear is (fill_ring_holes); the rings keep their own
+    ao_fill = None
+    if W_FILL > 0:
+        sko = np.flatnonzero(piece == SKIRT)
+        ao[sko], ao_fill = fill_ring_holes(ao[sko].astype(np.float64), P, sko, P[np.isin(piece, (RINGS, TABS))], 8.0, W_FILL)
     H = np.zeros(n, np.float32)
     tone = np.ones(n, np.float32)
     rough = np.full(n, 0.9, np.float32)
@@ -209,6 +277,8 @@ def compose(d):
     mitre = np.zeros(n, np.float32)
     dye = np.full(n, "Cloth_Primary", object)
     rep = {"off": sorted(OFF)}
+    if ao_fill:
+        rep["ao_ring_fill"] = ao_fill
 
     def material(sel, key):
         name, tile, t, r, relief, contrast = MAT[key]
@@ -449,6 +519,8 @@ def compose(d):
         if any((wdir / f"painted_{v}.png").exists() for v in W_VIEWS) and "wear-relief" not in OFF:
             band, wsum, r_ = hw.read(P, N, ts_, wdir, (1, 0, 0), W_VIEWS, "lit", sm, broad_mm, None, grazing=(0.08, 0.25),
                                      outlier=(1.0, 1.6), margin_mm=W_MARGIN)
+            if W_FILL > 0:
+                band, r_["ring_fill"] = fill_ring_holes(band, P, ts_, P[np.isin(piece, (RINGS, TABS))][::4], W_MARGIN, W_FILL)
             band = band * tl.smoothstep(*fade, edge_mm[ts_])
             painted = np.abs(band) > 1e-6
             if painted.any():
@@ -462,6 +534,8 @@ def compose(d):
         amp, ramp, clip_, tbroad, tfade = W_TONE
         if any((wdir / f"painted_flat_{v}.png").exists() for v in W_VIEWS) and "wear-tone" not in OFF:
             band, wsum, r_ = hw.read(P, N, ts_, wdir, (1, 0, 0), W_VIEWS, "flat", 0.5, tbroad, None, segments=True, margin_mm=W_MARGIN)
+            if W_FILL > 0:
+                band, r_["ring_fill"] = fill_ring_holes(band, P, ts_, P[np.isin(piece, (RINGS, TABS))][::4], W_MARGIN, W_FILL)
             band = band * tl.smoothstep(*tfade, edge_mm[ts_]) * ~stitch_mark[ts_] * ~zip_mark[ts_]
             f_ = np.clip(np.exp(amp * band), *clip_).astype(np.float32)
             tone[ts_] *= f_

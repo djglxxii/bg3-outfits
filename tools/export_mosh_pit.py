@@ -16,7 +16,7 @@ may be wound against its side. No skin piece: the GLBs hold no Larian geometry.
 Skinned by tools/skin_mosh_pit.py, maps by tools/texture_mosh_pit.py.
 
   blender.cmd --background reference/game/workbench/mosh-pit.blend --python-exit-code 1 --python tools/export_mosh_pit.py
-      -- [--item boots|top|wraps]
+      -- [--item boots|top|crop|cutoffs|wraps]
   Body Type 3 (2026-12-01): the same on reference/game/workbench/mosh-pit-fs.blend (tools/refit_mosh_pit.py, then
       skin_mosh_pit.py -- --body=HUM_FS --save) with --body HUM_FS, and make_lods.py ... body=HUM_FS. The wound strips touch at
       36 pairs on her thicker arm (31 on Body Type 1).
@@ -39,6 +39,12 @@ ITEMS = {
     "top": ("mosh-pit-top", ("MP_Top",), [("Body", ["MP_CropTop", "MP_TopThreads", "MP_Emblems", "MP_Cutoffs", "MP_PocketEdges",
                                                     "MP_CoinPocket", "MP_Fly", "MP_Yoke", "MP_BackPockets", "MP_Loops",
                                                     "MP_RipThreads", "MP_PocketBags", "MP_Fringe", "MP_Belt", "MP_Buckle"])]),
+    # The crop top and the cutoffs on their own (2026-12-15): the top item's pieces split in two, the same meshes and UVs;
+    # they read the top's maps (material.json "textures_from").
+    "crop": ("mosh-pit-crop-top", ("MP_Top",), [("Body", ["MP_CropTop", "MP_TopThreads", "MP_Emblems"])]),
+    "cutoffs": ("mosh-pit-cutoffs", ("MP_Top",), [("Body", ["MP_Cutoffs", "MP_PocketEdges", "MP_CoinPocket", "MP_Fly", "MP_Yoke",
+                                                            "MP_BackPockets", "MP_Loops", "MP_RipThreads", "MP_PocketBags",
+                                                            "MP_Fringe", "MP_Belt", "MP_Buckle"])]),
     "wraps": ("mosh-pit-wraps", ("MP_Wraps",), [("Body", ["MP_Glove", "MP_ThighTapes", "MP_CrossWrap", "MP_ArmStrap",
                                                         "MP_ArmBuckle", "MP_ArmWrapDark", "MP_ArmWrapLight", "MP_Bracelets",
                                                         "MP_Bangles"])]),
@@ -50,4 +56,4 @@ JOINTS = {"wraps": ({"Body": {"HUM_F": 31, "HUM_FS": 36}[BODY]}, {})}   # the wo
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
         xl.export_item(ROOT / "projects" / slug, collections, meshes, body=BODY, material="MP_Export",
-                       joints=JOINTS.get(key, ({}, {})))
+                       joints=JOINTS.get(key, ({}, {})), part_of=key in ("crop", "cutoffs"))

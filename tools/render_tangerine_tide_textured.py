@@ -23,7 +23,8 @@ tex = Path(args.get("tex", str(ROOT / "reference/game/workbench/build-tangerine-
 pm_path = Path(args.get("pm", str(ROOT / "projects/tangerine-tide-clothes/art/textures/PM.png")))
 
 scene = bpy.context.scene
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+DZ, SC = float(args.get("dz", 0.0)), float(args.get("sc", 1.0))   # Body Type 3: dz=0.07 sc=1.12
+body = bpy.data.objects[args.get("body", "HUM_F") + "_NKD_Body_A_Mesh"]   # body=HUM_FS on the Body Type 3 workbench
 BOOTS = args.get("item") == "boots"     # item=boots: the boots' maps (tex=.../build-tangerine-tide-tex-boots, pm=boots' PM)
 pieces = [bpy.data.objects[n] for n in (("TT_BootUpper", "TT_BootSole", "TT_BootStrap", "TT_BootBuckle", "TT_BootZip") if BOOTS
                                        else ("TT_Tee", "TT_Skirt", "Study_Briefs", "TT_Rings", "TT_RingTabs", "TT_Belt", "TT_Buckle", "TT_BeltLoops"))]
@@ -102,6 +103,7 @@ scene.camera = cam
 
 
 def shot(name, yaw, pitch=0.0, scale=0.85, at=Vector((0.0, 0.01, 1.22))):
+    at, scale = at + Vector((0.0, 0.0, DZ)), scale * SC   # another body: dz= raises every target, sc= widens the frame
     d = Vector((math.sin(math.radians(yaw)) * math.cos(math.radians(pitch)),
                 math.cos(math.radians(yaw)) * math.cos(math.radians(pitch)), math.sin(math.radians(pitch))))
     cam.location = at + d * 3.0
@@ -121,6 +123,12 @@ if BOOTS:
 if args.get("only") == "badge":            # the maker's badge on the belt, her right back (2026-12-14)
     shot("close-badge", -139.6, scale=0.16, at=Vector((-0.10, -0.115, 1.14)))
     shot("badge-back-right", -150, scale=0.55, at=Vector((0.0, 0.0, 1.10)))
+    print("OUT rendered to", out)
+    raise SystemExit
+if args.get("only") == "rings":            # the leather round the rings (the ring-hole fill, 2026-12-15)
+    shot("close-rings", 70, scale=0.34, at=Vector((0.15, 0.05, 1.04)))
+    shot("close-rings-low", 70, pitch=-25, scale=0.34, at=Vector((0.15, 0.05, 1.04)))
+    shot("rings-side", 80, scale=0.60, at=Vector((0.0, 0.0, 1.02)))
     print("OUT rendered to", out)
     raise SystemExit
 for n_, yaw in dict(front=0, three_quarter=40, left=90, back=180, right=270).items():

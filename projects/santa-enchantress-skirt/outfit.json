@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SantaEnchantressSkirt",
+  "name": "Santa's Enchantress Skirt",
+  "author": "djgLXXII",
+  "description": "An original camp outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "f24e5160-165f-4812-9302-c0106ba2c19a",
+  "template_uuid": "21979184-2e7b-4d38-aaa8-20755c632374",
+  "display_handle": "h1e8efe66g8eb2g4410gb3fcgc5f6192deb58",
+  "description_handle": "hf0428cb5g0fcbg453fg96e6ge1a6fc25b701",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SantaEnchantressClothes",
+  "name": "Santa's Enchantress Bustier and Skirt",
+  "author": "djgLXXII",
+  "description": "An original camp outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "304d58e3-136c-4c2a-bef9-1d8cea67cd57",
+  "template_uuid": "f823207c-309a-4120-a268-a9d678f4351b",
+  "display_handle": "ha448614bg4051g42e1ga038g978164ad221d",
+  "description_handle": "hf1625305gdbc9g4cb9g8719g3e376bb25cbc",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

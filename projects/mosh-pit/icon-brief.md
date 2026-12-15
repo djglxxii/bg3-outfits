@@ -128,3 +128,49 @@ as a dark boot; say if it should be repainted.
 
 Each picture is keyed, fitted and checked by `tools/fit_icons.py`: size 1024 × 1024 RGBA, every corner at alpha
 0, fill 90–95% at alpha 16 and up, metadata stripped, a 64 px copy looked at beside the others.
+
+## The Crop Top and the Cutoffs on their own (2026-12-15)
+
+Two more item icons, for the camp clothes items split from the Crop Top and Cutoffs (1.0.0.19): the **Mosh Pit Crop
+Top** and the **Mosh Pit Cutoffs**. Same delivery rules, shared prompt and checks as above.
+
+**Where they are saved:**
+- `projects/mosh-pit-crop-top/art/icon/MoshPitCropTop.png`
+- `projects/mosh-pit-cutoffs/art/icon/MoshPitCutoffs.png`
+
+**Attach two pictures to each** (`references/release.md`, "When pieces of a set get icons of their own"):
+
+| Icon | Shape and camera | Material and light |
+|---|---|---|
+| Crop Top | `projects/mosh-pit-crop-top/review/icon-reference.png` | `projects/mosh-pit-top/art/icon/MoshPitTop.png` |
+| Cutoffs | `projects/mosh-pit-cutoffs/review/icon-reference.png` | `projects/mosh-pit-top/art/icon/MoshPitTop.png` |
+
+The renders are the in-game meshes alone on transparency, as worn by an invisible figure
+(`tools/render_mosh_pit_icon_refs.py -- --item=crop|cutoffs`; a 64 px copy beside each). The shipped set icon is there
+so the two match it: the same paint, cloth, wear and light. Paint each piece as it looks in the set icon, only alone
+and larger.
+
+**Readability at 64 px**, beside the set icon (two stacked shapes): the crop top is one wide dark shape with the
+yellow badge; the cutoffs are one blue shape with the black belt across the top and the cream pocket bags below. The
+three must read as different items.
+
+**Subject lines** (each added to the shared prompt; add "Match the paint, materials and lighting of the second attached
+image, the same garment in a set"):
+
+**Mosh Pit Crop Top:**
+
+> Subject: a punk crop top alone, shown as if worn by an invisible figure (hollow inside, no body), nothing below it:
+> a sleeveless V-neck crop top in thick, worn, dark indigo-purple cloth (`#2C2738`), its armholes, neck and hem raw cut
+> edges with a few short frayed tufts. Five round pin badges: one large yellow badge (`#F2B705`) with a black circled-A
+> on one side of the chest, and on the other side three small pewter buttons and one small multicoloured one.
+> No shorts, no belt.
+
+**Mosh Pit Cutoffs:**
+
+> Subject: a pair of denim cut-off shorts alone, shown as if worn by an invisible figure (hollow at the waist and legs,
+> no body), nothing above them: very short, worn blue denim cut-offs (`#324556`) with pale fades and whisker marks, tan
+> topstitching (`#BF9455`), ragged rips on the front showing cream cloth behind, a frayed pale hem, and the cream pocket
+> bags (`#D3CABE`) hanging below the hem at each side. A wide black leather belt (`#222424`) through denim loops, with a
+> chunky, worn pewter buckle (`#C5BAB0`). No top.
+
+**After generating:** `tools/fit_icons.py` as above, then look at all three garment icons at 64 px side by side.

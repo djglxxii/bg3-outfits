@@ -11,8 +11,12 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'tools'),str(ROOT/'.claude/skills/bg3-outfit-blender/scripts')]
 import anim_poses as ap
 import skinlib as sl
+_A = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+BODY = next((a.split('=', 1)[1] for a in _A if a.startswith('--body=')), 'HUM_F')   # HUM_FS: Body Type 3's workbench and loops
+ZK = 1.0 if BODY == 'HUM_F' else 1.075   # the thigh zone scaled to the body (Body Type 3's skirt: hem 0.909 for 0.880, seam 1.194 for 1.124)
+SFX = '' if BODY == 'HUM_F' else '-' + BODY.split('_')[1].lower()
 
-body=bpy.data.objects['HUM_F_NKD_Body_A_Mesh']
+body=bpy.data.objects[BODY + '_NKD_Body_A_Mesh']
 bones=[b.name for b in body.find_armature().data.bones]
 ix={b:i for i,b in enumerate(bones)}
 def load(o):
@@ -61,10 +65,10 @@ print('REST skirt triangles within 30 mm of a ring:',len(near_rings),flush=True)
 rest['body']=tree(v,t)
 stats={}
 print('REST',stats,flush=True)
-runs=ap.loop_files('HUM_F')
+runs=ap.loop_files(BODY)
 for a,n in [('sneak','LOCO_Sneak_F_Combat_01'),('sneak_idle','STAT_Sneak_Combat_01_Loop')]:
-    runs.append((a,a,'HUM_F',ROOT/f'reference/game/anims/HUM_F_Rig_DFLT_{n}.dae'))
-skel=ap.Skeleton('HUM_F')
+    runs.append((a,a,BODY,next(q for q in (ROOT/f'reference/game/anims/{BODY}_Rig_DFLT_{n}.dae', ROOT/f'reference/game/anims/HUM_F_Rig_DFLT_{n}.dae') if q.exists())))   # Body Type 3 has no sneak of its own: the game plays Body Type 1's
+skel=ap.Skeleton(BODY)
 result={}
 for label,tag,rig,path in runs:
     an=ap.Animation(path)
@@ -74,7 +78,7 @@ for label,tag,rig,path in runs:
         x=sl.game_mats(ap.world_deltas(skel,an,float(time)),bones)
         q=sl.deform(v,w,x)
         hand=tree(q,subset(t,hands))
-        leg=tree(q,subset(t,(z>.8)&(z<1.0)&~hands))   # the thigh below the hip (the band sits on the hip by design)
+        leg=tree(q,subset(t,(z>.8*ZK)&(z<1.0*ZK)&~hands))   # the thigh below the hip (the band sits on the hip by design)
         posed={k:tree(sl.deform(p,wt,x),tr) for k,(p,tr,wt) in items.items() if k in gear+['Skirt']}
         counts['hand_gear']+=any(hand.overlap(posed[k]) for k in gear)
         contacts=[k for k in gear if leg.overlap(posed[k])]
@@ -86,5 +90,5 @@ for label,tag,rig,path in runs:
         counts['leg_skirt_at_rings']=counts.get('leg_skirt_at_rings',0)+bool(leg.overlap(tree(sl.deform(items['Skirt'][0],items['Skirt'][2],x),near_rings)))
     print(label,counts,flush=True)
     result[label]=counts
-(ROOT/'projects/tangerine-tide-clothes/review/rings-motion.json').write_text(json.dumps(dict(rest_pairs=stats,motion=result),indent=1)+'\n')
+(ROOT/'projects/tangerine-tide-clothes/review'/('rings-motion'+SFX+'.json')).write_text(json.dumps(dict(rest_pairs=stats,motion=result),indent=1)+'\n')
 

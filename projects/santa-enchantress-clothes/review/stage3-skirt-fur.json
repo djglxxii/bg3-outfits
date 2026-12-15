@@ -1,0 +1,13 @@
+{
+ "triangles": 7118,
+ "crossings_self": {
+  "SE_SkirtFur": 0,
+  "SE_Skirt": 0,
+  "body": 0
+ },
+ "crossings": {},
+ "height_cm": [
+  85.7,
+  100.7
+ ]
+}

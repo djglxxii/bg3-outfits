@@ -51,3 +51,5 @@ Per-mod tools need a `layers.json` entry first (see SKILL.md).
   re-indented (text unchanged): an edit form opened before the API writes and saved after. Tell the user to reload
   the edit page before saving there, and re-read the tags after any web edit.
 - `publish_status.py` flags a hidden page's registry id as "not in the live list"; expected until it is public.
+- **Reply to a comment (tested 2026-12-14, Harlequin 6586926):** `POST /games/6715/mods/{id}/comments` with `content`
+  and `reply_id` (form-encoded, access token) returned 201 and the new comment, posted as `djgLXXII`.

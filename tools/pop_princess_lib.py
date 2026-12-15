@@ -16,6 +16,7 @@ test (tools/create_pop_princess_test.py) and the real skirt. Runs inside Blender
 Coordinates are Blender's (x her left, y front, z up, metres) unless a name says glTF.
 """
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -45,10 +46,11 @@ def ss(e0, e1, x):
 
 
 # --- the body ----------------------------------------------------------------------------------------------------------
-_gl = ROOT / "reference/game/bodies/HUM_F/HUM_F_NKD_Body_A.gltf"
+BODY = os.environ.get("PP_BODY", "HUM_F")   # another body (HUM_FS) for a refit's weights: set before importing
+_gl = ROOT / f"reference/game/bodies/{BODY}/{BODY}_NKD_Body_A.gltf"
 _g = json.loads(_gl.read_text(encoding="utf-8"))
 _raw = (_gl.parent / _g["buffers"][0]["uri"]).read_bytes()
-_mesh = next(m for m in _g["meshes"] if m["name"] == "HUM_F_NKD_Body_A_Mesh")
+_mesh = next(m for m in _g["meshes"] if m["name"] == f"{BODY}_NKD_Body_A_Mesh")
 _prim = _mesh["primitives"][0]
 BPg = accessor(_g, _raw, _prim["attributes"]["POSITION"]).astype(float)
 _BJ = accessor(_g, _raw, _prim["attributes"]["JOINTS_0"]).astype(int)
@@ -64,7 +66,7 @@ for _k in range(4):
     np.add.at(BW, (np.arange(len(BV)), _BJ[:, _k]), _BWt[:, _k])
 arm = BW[:, [i for i, n in enumerate(NAMES) if any(k in n for k in ("Shoulder", "Elbow", "Wrist", "Finger", "Scapula"))]].sum(1) > 0.5
 hand = BW[:, [i for i, n in enumerate(NAMES) if "Wrist" in n or "Finger" in n]].sum(1) > 0.5
-skel = ap.Skeleton("HUM_F")
+skel = ap.Skeleton(BODY)
 BT = BVHTree.FromPolygons([tuple(v) for v in BV], [tuple(f) for f in BF if not arm[f].any()])
 
 

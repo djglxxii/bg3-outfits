@@ -1,0 +1,23 @@
+{
+ "across_mm": 45.0,
+ "centre_cm": [
+  -17.17,
+  13.28,
+  86.61
+ ],
+ "below_corner_mm": 0.0,
+ "out_from_corner_mm": 34.5,
+ "clear_fur_mm": 0.8,
+ "clear_skirt_mm": 10.3,
+ "clear_body_mm": 24.9,
+ "triangles": 542,
+ "crossings": {
+  "own": {
+   "SE_SkirtPom": 0,
+   "SE_SkirtFur": 0,
+   "SE_Skirt": 0,
+   "HUM_F_NKD_Body_A_Mesh": 0
+  },
+  "between": {}
+ }
+}

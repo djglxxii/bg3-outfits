@@ -1,0 +1,66 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "metal": 0.6
+ },
+ "pieces": {
+  "SE_Gloves": {
+   "still_not_discs": 0,
+   "seam_edges": 1910,
+   "islands": 78,
+   "smart_faces": 0
+  },
+  "SE_GloveFur": {
+   "still_not_discs": 0,
+   "seam_edges": 360,
+   "islands": 4,
+   "smart_faces": 0
+  },
+  "SE_Choker": {
+   "still_not_discs": 0,
+   "seam_edges": 938,
+   "islands": 52,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 3746.3,
+   "texels_per_m": 5300,
+   "face_density_p5": 0.97,
+   "face_density_p95": 1.03
+  },
+  "metal": {
+   "area_cm2": 16.5,
+   "texels_per_m": 3180,
+   "face_density_p5": 0.91,
+   "face_density_p95": 1.09
+  }
+ },
+ "fill_percent": 62.8,
+ "left_overlap_cells": 0,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [],
+ "stretched_islands": [],
+ "sprite_block": {
+  "px": [
+   1331,
+   3688
+  ],
+  "side_px": 356,
+  "variants": 4,
+  "cards": {
+   "SE_GloveFurCards": {
+    "faces": 8000,
+    "drawn_mirrored": 5
+   }
+  }
+ }
+}

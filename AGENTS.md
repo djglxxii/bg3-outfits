@@ -12,6 +12,26 @@ references and `tools/` for methods and scripts, the skill's `references/failure
 by heading or by word; don't read a guide whole. If we have, start from that
 and say which one. If we have not, say so, and say what you searched. (The user, 2026-12-12.)
 
+## What would a real tailor do? Never warp clothing around the body
+
+The user, 2026-12-15, after the Santa's Enchantress skirt was pulled up into a point at the centre back to cover what
+the body showed: "you went the direction of modifying the clothing to match the body, you cant do that ... never ever
+do this." It has happened again and again. **Never change a garment by warping, pulling, pushing or reshaping its
+mesh around the character model**: no edge raised or lowered to follow a fold of the body, no band dipped into a
+hollow, no vertices moved to cover or uncover skin, no surface bent to dodge a clip.
+
+Every change to a garment, and every fix for something the body does to it, starts with one question, asked in
+these words: **"What would a real tailor do?"** Then:
+
+- **Look at the garment off the body first.** Render the piece alone (no body), from every side and from above, and
+  describe what a tailor would see on the table. If it has a shape no one could cut, press or sew (a spike, a dent,
+  an edge that follows the spine), it is wrong, however it looks worn.
+- **Answer with what a maker can change**: the pattern (cut a piece taller or wider, re-draft the line and drape it
+  again), the construction (a facing, a dart, a stay, a closure), the choice of garment (a different rise, length or
+  cut), or another garment worn with it (a thong, a slip, a lining). Never with the mesh's shape bent to the body.
+- **Say the tailor's answer to the user before doing it**, in a line: what a tailor would do and why.
+- If the only fix left is to bend the garment to the body, stop and put the alternatives to the user.
+
 ## The reference image is a guide, not a spec to copy 1-to-1
 
 The reference image supplied for an outfit is a rough guideline. A strict 1-to-1 replication may not be compatible

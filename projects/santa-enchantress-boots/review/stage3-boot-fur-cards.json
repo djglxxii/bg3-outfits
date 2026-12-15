@@ -1,0 +1,39 @@
+{
+ "tufts": 1015,
+ "built": 3722,
+ "left_out": {
+  "SE_BootFur": 214,
+  "SE_BootUpper": 1219,
+  "SE_Stocking": 1167,
+  "SE_BootStrap": 0,
+  "SE_BootBuckle": 0,
+  "HUM_F_NKD_Body_A_Mesh": 7,
+  "SE_StockingBows": 5,
+  "SE_StockingBells": 0,
+  "folded on itself": 9,
+  "one another": 86
+ },
+ "triangles": 10150,
+ "settings": {
+  "AREA": 33.0,
+  "SKIP": 0.3,
+  "SKIP_FLAT": 0.75,
+  "DEPTH": 12.0,
+  "LENGTH": [
+   7.0,
+   15.0
+  ],
+  "WIDTH": [
+   1.2,
+   1.7
+  ],
+  "LIFT": 0.5,
+  "TILT": [
+   0.2,
+   0.32
+  ],
+  "RIDGE": 0.5,
+  "K": 3,
+  "IN_PULL": 0.0
+ }
+}

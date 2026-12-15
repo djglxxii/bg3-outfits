@@ -1,0 +1,296 @@
+{
+  "_clearance": {
+    "TT_SkirtItem": {
+      "short": 2752,
+      "worst_mm": 4.196499474346638,
+      "push_mm": 6.436385227166157,
+      "left_mm": 1.035893801599741
+    },
+    "TT_ClothesItem": {
+      "short": 17201,
+      "worst_mm": 3.8497219793498516,
+      "push_mm": 3.976269441987062,
+      "left_mm": 1.4615482650697231
+    }
+  },
+  "TT_Skirt": {
+    "vertices": 6144,
+    "moved_mm_median": 63.87754570619576,
+    "moved_mm_max": 87.58224310607162,
+    "edge_stretch_median": 1.1703927573451662,
+    "edge_stretch_5_95": [
+      0.9891826260579605,
+      1.3563899222407196
+    ],
+    "clearance_change_mm_median": 0.41467626579105854,
+    "clearance_change_mm_95": 1.5954849281115457,
+    "inside_before": 18,
+    "inside_after": 1,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0574331901590681,
+      1.0629249088240595,
+      0.9699653352989104,
+      1.4243458183238973
+    ],
+    "moved_by": "body, smoothed in space (8 mm); widths kept; lifted off the body; gap floor; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Study_Briefs": {
+    "vertices": 2929,
+    "moved_mm_median": 71.83504736482466,
+    "moved_mm_max": 83.67074626816354,
+    "edge_stretch_median": 1.1688189318394657,
+    "edge_stretch_5_95": [
+      0.962171420941843,
+      1.3815443561086933
+    ],
+    "clearance_change_mm_median": 0.2317015314474702,
+    "clearance_change_mm_95": 1.1777461506426328,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); sides kept",
+    "own_faces_crossing": [
+      131,
+      139
+    ]
+  },
+  "TT_Tee": {
+    "vertices": 40313,
+    "moved_mm_median": 140.97542466046622,
+    "moved_mm_max": 190.80005014194936,
+    "edge_stretch_median": 1.2753866545660422,
+    "edge_stretch_5_95": [
+      1.0216827732288323,
+      1.558429421812595
+    ],
+    "clearance_change_mm_median": 0.30920642893761396,
+    "clearance_change_mm_95": 1.2680076877586541,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "TT_RingTabs": {
+    "vertices": 4480,
+    "moved_mm_median": 64.51563628925544,
+    "moved_mm_max": 65.71618222948871,
+    "edge_stretch_median": 1.1255471367997898,
+    "edge_stretch_5_95": [
+      0.9851916888689409,
+      1.1896057398164617
+    ],
+    "clearance_change_mm_median": 0.5145678296685219,
+    "clearance_change_mm_95": 0.9106234647333622,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on TT_Skirt; pressed in under TT_Rings",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "TT_Belt": {
+    "vertices": 784,
+    "moved_mm_median": 78.0730461609749,
+    "moved_mm_max": 86.0720783475857,
+    "edge_stretch_median": 1.141317668451137,
+    "edge_stretch_5_95": [
+      0.9877614699212311,
+      1.3414176522204853
+    ],
+    "clearance_change_mm_median": 0.6536811124533415,
+    "clearance_change_mm_95": 1.6018118942156427,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0169791757996318,
+      0.9993610210954835,
+      0.8919363561043738,
+      1.115463600399709
+    ],
+    "moved_by": "on TT_Skirt; sides kept; pressed in under TT_Buckle",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "TT_Rings": {
+    "vertices": 3072,
+    "moved_mm_median": 64.75622421788786,
+    "moved_mm_max": 70.5694690543782,
+    "edge_stretch_median": 1.0000000000000002,
+    "edge_stretch_5_95": [
+      0.999999999999964,
+      1.0000000000000384
+    ],
+    "clearance_change_mm_median": 0.8072517812252045,
+    "clearance_change_mm_95": 2.267385832965374,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on TT_RingTabs",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "TT_Buckle": {
+    "vertices": 568,
+    "moved_mm_median": 80.22508755064663,
+    "moved_mm_max": 80.72592216489869,
+    "edge_stretch_median": 0.9999999999999997,
+    "edge_stretch_5_95": [
+      0.9999999999998952,
+      1.000000000000125
+    ],
+    "clearance_change_mm_median": 0.941252801567316,
+    "clearance_change_mm_95": 1.474084286019206,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on TT_Belt",
+    "own_faces_crossing": [
+      0,
+      52
+    ]
+  },
+  "TT_BeltLoops": {
+    "vertices": 2970,
+    "moved_mm_median": 77.05687976946446,
+    "moved_mm_max": 86.41324371969084,
+    "edge_stretch_median": 1.08952738575566,
+    "edge_stretch_5_95": [
+      0.9855384742429142,
+      1.3512671177615463
+    ],
+    "clearance_change_mm_median": 0.6462789606302977,
+    "clearance_change_mm_95": 1.4405107125639913,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on TT_Belt+TT_Skirt; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "_crossings": {
+    "TT_Skirt x Study_Briefs": [
+      470,
+      653
+    ],
+    "TT_Skirt x TT_RingTabs": [
+      0,
+      0
+    ],
+    "TT_Skirt x TT_Belt": [
+      0,
+      0
+    ],
+    "TT_Skirt x TT_Rings": [
+      0,
+      0
+    ],
+    "TT_Skirt x TT_Buckle": [
+      0,
+      0
+    ],
+    "TT_Skirt x TT_BeltLoops": [
+      0,
+      0
+    ],
+    "Study_Briefs x TT_RingTabs": [
+      0,
+      0
+    ],
+    "Study_Briefs x TT_Belt": [
+      0,
+      0
+    ],
+    "Study_Briefs x TT_Rings": [
+      0,
+      0
+    ],
+    "Study_Briefs x TT_Buckle": [
+      0,
+      0
+    ],
+    "Study_Briefs x TT_BeltLoops": [
+      0,
+      0
+    ],
+    "TT_RingTabs x TT_Belt": [
+      0,
+      0
+    ],
+    "TT_RingTabs x TT_Rings": [
+      0,
+      358
+    ],
+    "TT_RingTabs x TT_Buckle": [
+      0,
+      0
+    ],
+    "TT_RingTabs x TT_BeltLoops": [
+      0,
+      0
+    ],
+    "TT_Belt x TT_Rings": [
+      0,
+      0
+    ],
+    "TT_Belt x TT_Buckle": [
+      0,
+      0
+    ],
+    "TT_Belt x TT_BeltLoops": [
+      0,
+      0
+    ],
+    "TT_Rings x TT_Buckle": [
+      0,
+      0
+    ],
+    "TT_Rings x TT_BeltLoops": [
+      0,
+      0
+    ],
+    "TT_Buckle x TT_BeltLoops": [
+      0,
+      38
+    ]
+  }
+}

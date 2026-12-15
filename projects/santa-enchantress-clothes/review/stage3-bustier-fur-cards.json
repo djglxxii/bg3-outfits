@@ -1,0 +1,36 @@
+{
+ "tufts": 338,
+ "built": 565,
+ "left_out": {
+  "SE_BustierFur": 23,
+  "SE_Bustier": 110,
+  "HUM_F_NKD_Body_A_Mesh": 0,
+  "SE_Skirt": 0,
+  "SE_Belt": 0,
+  "folded on itself": 54,
+  "one another": 40
+ },
+ "triangles": 3380,
+ "settings": {
+  "AREA": 33.0,
+  "SKIP": 0.3,
+  "SKIP_FLAT": 0.75,
+  "DEPTH": 12.0,
+  "LENGTH": [
+   7.0,
+   15.0
+  ],
+  "WIDTH": [
+   1.2,
+   1.7
+  ],
+  "LIFT": 0.5,
+  "TILT": [
+   0.2,
+   0.32
+  ],
+  "RIDGE": 0.5,
+  "K": 3,
+  "IN_PULL": 0.0
+ }
+}

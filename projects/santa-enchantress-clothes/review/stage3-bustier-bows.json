@@ -1,0 +1,16 @@
+{
+ "triangles": 8096,
+ "knot_cm": 120.0,
+ "lowest_cm": 115.0,
+ "crossings": {
+  "own": {
+   "SE_BustierBows": 0,
+   "SE_Bustier": 0,
+   "HUM_F_NKD_Body_A_Mesh": 0,
+   "SE_Frogs": 0,
+   "SE_Skirt": 0,
+   "SE_Belt": 0
+  },
+  "between": {}
+ }
+}

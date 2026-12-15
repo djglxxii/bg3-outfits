@@ -1,0 +1,81 @@
+{
+ "loops": [
+  {
+   "name": "front_left",
+   "deg": 56.2,
+   "belt_mm": [
+    1046.7,
+    1096.7
+   ],
+   "top_cm": 110.3,
+   "bottom_cm": 104.04,
+   "over_mm": 8.241782432072796
+  },
+  {
+   "name": "front_right",
+   "deg": 123.8,
+   "belt_mm": [
+    1046.7,
+    1096.7
+   ],
+   "top_cm": 110.19,
+   "bottom_cm": 104.15,
+   "over_mm": 5.973688172765833
+  },
+  {
+   "name": "side_left",
+   "deg": 0.0,
+   "belt_mm": [
+    1055.0,
+    1105.0
+   ],
+   "top_cm": 110.99,
+   "bottom_cm": 105.01,
+   "over_mm": 5.461982583859935
+  },
+  {
+   "name": "side_right",
+   "deg": 180.0,
+   "belt_mm": [
+    1055.0,
+    1105.0
+   ],
+   "top_cm": 111.05,
+   "bottom_cm": 104.95,
+   "over_mm": 6.657916588359512
+  },
+  {
+   "name": "back_left",
+   "deg": 287.1,
+   "belt_mm": [
+    1064.6,
+    1114.6
+   ],
+   "top_cm": 111.95,
+   "bottom_cm": 105.96,
+   "over_mm": 5.450532745420787
+  },
+  {
+   "name": "back_right",
+   "deg": 252.9,
+   "belt_mm": [
+    1064.6,
+    1114.6
+   ],
+   "top_cm": 111.96,
+   "bottom_cm": 105.96,
+   "over_mm": 5.611336837070212
+  }
+ ],
+ "triangles": 2664,
+ "crossings": {
+  "own": {
+   "SE_BeltLoops": 0,
+   "SE_Skirt": 0,
+   "HUM_F_NKD_Body_A_Mesh": 0,
+   "SE_SkirtBow": 0,
+   "SE_SkirtBell": 44
+  },
+  "between": {}
+ }
+}

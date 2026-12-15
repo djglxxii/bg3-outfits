@@ -21,6 +21,12 @@ A question without a real answer is a fault. Fix it before showing anything; don
 
 Look at the garment as a garment maker would, off the body and on it.
 
+- **Off the body first, and "What would a real tailor do?"** (AGENTS.md; the user, 2026-12-15). Render the piece
+  alone, no body, from every side and from above, and say what a tailor would see on the table. A shape no one could
+  cut, press or sew (a point, a dent, an edge following the spine or a fold of the body) is a fault however it looks
+  worn. A change made by bending the mesh to the body, rather than by the pattern, the construction or another
+  garment, is a fault: the Santa's Enchantress waistband pulled up to a point at the centre back (1.0.0.3, reverted).
+
 - **Which part of the costume is it?** An outfit is one costume, split across the character sheet's camp slots so
   that it fills them, and it is designed and reviewed as one costume. Where a piece can stand alone, it also ships as
   a camp clothes item of its own for players who want single pieces (the user, 2026-12-14; not every slot can be

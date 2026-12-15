@@ -1,0 +1,200 @@
+{
+ "about": "Santa's Enchantress skirt, Body Type 1 (HUM_F), rest pose: measured on the workbench body (reference/game/workbench/santa-enchantress.blend, HUM_F_NKD_Body_A_Mesh base mesh, arms dropped) by tools/santa_enchantress_skirt_pattern.py. Girths: the tape (convex hull perimeter of the slice). Heights: cm above the sole. Sections: body-sections.json. Seam positions are design numbers (see construction.md); the arcs between them are measured on the body's tape line ('body') and on the dress form the pattern is drafted on ('form' = tape line + ease, front/back hanging).",
+ "sole_world_z_m": -0.00676,
+ "c0_m": [
+  0.0001,
+  -0.0199
+ ],
+ "heights_cm": {
+  "natural_waist (narrowest girth, 110-124)": {
+   "z": 123.0,
+   "source": "measured"
+  },
+  "waistband_top": {
+   "z": 111,
+   "source": "pack"
+  },
+  "waist_seam": {
+   "z": 108,
+   "source": "pack"
+  },
+  "seat_fullest (furthest back, 88-110)": {
+   "z": 101.0,
+   "source": "measured"
+  },
+  "hip_widest (largest girth, 88-110)": {
+   "z": 97.0,
+   "source": "measured"
+  },
+  "slit_top": {
+   "z": 99.4,
+   "source": "pack"
+  },
+  "hem": {
+   "z": 86.3,
+   "source": "pack"
+  }
+ },
+ "girths_mm (measured)": {
+  "natural_waist": 613.6,
+  "waistband_top": 819.9,
+  "waist_seam": 871.9,
+  "seat_fullest": 976.5,
+  "hip_widest": 996.0,
+  "slit_top": 988.6,
+  "hem": 937.1
+ },
+ "half_arcs_mm (measured, split at the seams)": {
+  "waist_seam (waistband_lower_edge)": {
+   "z_cm": 108,
+   "seam_deg": {
+    "front": 55.4,
+    "sideback": 110.7
+   },
+   "body": {
+    "cf_to_front_seam": 139.3,
+    "front_seam_to_side_line": 101.1,
+    "side_line_to_sideback_seam": 53.7,
+    "sideback_seam_to_cb": 141.9,
+    "half_girth": 436.0
+   },
+   "form": {
+    "cf_to_front_seam": 142.0,
+    "front_seam_to_side_line": 102.9,
+    "side_line_to_sideback_seam": 54.7,
+    "sideback_seam_to_cb": 145.3,
+    "half_girth": 444.9
+   }
+  },
+  "seat_fullest": {
+   "z_cm": 101.0,
+   "seam_deg": {
+    "front": 56.1,
+    "sideback": 111.3
+   },
+   "body": {
+    "cf_to_front_seam": 146.4,
+    "front_seam_to_side_line": 107.9,
+    "side_line_to_sideback_seam": 64.2,
+    "sideback_seam_to_cb": 169.6,
+    "half_girth": 488.0
+   },
+   "form": {
+    "cf_to_front_seam": 153.8,
+    "front_seam_to_side_line": 111.4,
+    "side_line_to_sideback_seam": 66.4,
+    "sideback_seam_to_cb": 176.3,
+    "half_girth": 507.9
+   }
+  },
+  "hip_widest": {
+   "z_cm": 97.0,
+   "seam_deg": {
+    "front": 56.5,
+    "sideback": 110.8
+   },
+   "body": {
+    "cf_to_front_seam": 148.9,
+    "front_seam_to_side_line": 109.7,
+    "side_line_to_sideback_seam": 66.2,
+    "sideback_seam_to_cb": 173.1,
+    "half_girth": 497.8
+   },
+   "form": {
+    "cf_to_front_seam": 156.2,
+    "front_seam_to_side_line": 113.1,
+    "side_line_to_sideback_seam": 68.3,
+    "sideback_seam_to_cb": 181.4,
+    "half_girth": 519.0
+   }
+  },
+  "slit_top": {
+   "z_cm": 99.4,
+   "seam_deg": {
+    "front": 56.3,
+    "sideback": 111.1
+   },
+   "body": {
+    "cf_to_front_seam": 147.6,
+    "front_seam_to_side_line": 108.8,
+    "side_line_to_sideback_seam": 65.3,
+    "sideback_seam_to_cb": 172.4,
+    "half_girth": 494.1
+   },
+   "form": {
+    "cf_to_front_seam": 155.0,
+    "front_seam_to_side_line": 112.2,
+    "side_line_to_sideback_seam": 67.5,
+    "sideback_seam_to_cb": 179.3,
+    "half_girth": 513.9
+   }
+  },
+  "hem": {
+   "z_cm": 86.3,
+   "seam_deg": {
+    "front": 56.2,
+    "sideback": 110.0
+   },
+   "body": {
+    "cf_to_front_seam": 145.5,
+    "front_seam_to_side_line": 108.0,
+    "side_line_to_sideback_seam": 63.7,
+    "sideback_seam_to_cb": 151.2,
+    "half_girth": 468.4
+   },
+   "form": {
+    "cf_to_front_seam": 153.7,
+    "front_seam_to_side_line": 111.3,
+    "side_line_to_sideback_seam": 65.6,
+    "sideback_seam_to_cb": 174.3,
+    "half_girth": 505.0
+   }
+  }
+ },
+ "lengths_mm (measured along the tape line / along the form, vertical lines)": {
+  "centre_front": {
+   "waist_seam_to_hip_body": 113.0,
+   "waist_seam_to_hem_body": 220.0,
+   "waist_seam_to_hip_form": 110.1,
+   "waist_seam_to_hem_form": 217.1,
+   "plumb": 217.0
+  },
+  "side_line": {
+   "waist_seam_to_hip_body": 115.0,
+   "waist_seam_to_hem_body": 222.5,
+   "waist_seam_to_hip_form": 116.0,
+   "waist_seam_to_hem_form": 223.5,
+   "plumb": 217.0
+  },
+  "centre_back": {
+   "waist_seam_to_hip_body": 114.6,
+   "waist_seam_to_hem_body": 229.7,
+   "waist_seam_to_hip_form": 114.8,
+   "waist_seam_to_hem_form": 221.8,
+   "plumb": 217.0
+  }
+ },
+ "standoff_form_minus_body_mm": {
+  "z108.0": {
+   "front": 3.0,
+   "side": 3.0,
+   "back": 3.0
+  },
+  "z97.0": {
+   "front": 24.3,
+   "side": 6.0,
+   "back": 12.3
+  },
+  "z99.4": {
+   "front": 24.7,
+   "side": 6.0,
+   "back": 6.6
+  },
+  "z86.3": {
+   "front": 25.7,
+   "side": 6.0,
+   "back": 45.3
+  }
+ },
+ "left_right": "the body is symmetric: the radii left and right agree within 0.4 mm (z 113-115), 0.1 mm elsewhere"
+}

@@ -1,0 +1,46 @@
+{
+ "off": [],
+ "item": "gloves",
+ "looks": {
+  "bvelvet": 495387,
+  "fur": 2926017,
+  "gold": 16628,
+  "velvet": 7102615
+ },
+ "gathers_texels": 2375960,
+ "nm_tilt_deg": {
+  "SE_Gloves": 4.19,
+  "SE_GloveFur": 10.35,
+  "SE_Choker": 2.56
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.6285,
+   0.0076,
+   0.0165
+  ],
+  "Cloth_Secondary": [
+   1.0,
+   0.9648,
+   0.8566
+  ],
+  "Leather_Primary": [
+   0.0187,
+   0.0175,
+   0.02
+  ],
+  "Metal_Primary": [
+   0.9638,
+   0.5728,
+   0.1113
+  ]
+ },
+ "fur_sprites": {
+  "block": [
+   1331,
+   3688
+  ],
+  "size": 356,
+  "covered": 0.57
+ }
+}

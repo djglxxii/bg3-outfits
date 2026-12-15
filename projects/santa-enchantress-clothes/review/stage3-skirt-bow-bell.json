@@ -1,0 +1,19 @@
+{
+ "bow_triangles": 3880,
+ "bell_triangles": 2112,
+ "knot_cm": 102.5,
+ "bell_lean_deg": 20,
+ "bell_clear_mm": 0.7,
+ "lowest_cm": 95.7,
+ "crossings": {
+  "own": {
+   "SE_SkirtBow": 0,
+   "SE_SkirtBell": 44,
+   "SE_Skirt": 0,
+   "SE_SkirtFur": 0,
+   "HUM_F_NKD_Body_A_Mesh": 0,
+   "SE_SkirtPom": 0
+  },
+  "between": {}
+ }
+}

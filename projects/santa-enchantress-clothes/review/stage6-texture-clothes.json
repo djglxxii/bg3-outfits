@@ -1,0 +1,76 @@
+{
+ "off": [],
+ "item": "clothes",
+ "looks": {
+  "belt": 776757,
+  "fur": 1771905,
+  "gold": 19600,
+  "gold_cord": 15848,
+  "lining": 1654727,
+  "satin": 93696,
+  "shell": 119967,
+  "velvet": 3517202
+ },
+ "bustier_seam_pts": 1661,
+ "gold_line_texels": 4953,
+ "zip_texels": 5663,
+ "skirt_zip": {
+  "stop_z_mm": 923.2,
+  "texels": 890,
+  "pull": 289
+ },
+ "belt_holes": {
+  "z_mm": 1064.1,
+  "texels": 335
+ },
+ "nm_tilt_deg": {
+  "SE_Bustier": 2.14,
+  "SE_Frogs": 3.06,
+  "SE_BustierBows": 0.49,
+  "SE_BustierFur": 6.31,
+  "SE_Skirt": 1.6,
+  "SE_SkirtFur": 6.57,
+  "SE_SkirtPom": 6.6,
+  "SE_SkirtBow": 0.46,
+  "SE_SkirtBell": 0.0,
+  "SE_BeltLoops": 1.72,
+  "SE_Belt": 1.08,
+  "SE_Buckle": 0.0,
+  "SE_Briefs": 1.61
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.7409,
+   0.0089,
+   0.0195
+  ],
+  "Cloth_Secondary": [
+   1.0,
+   0.9738,
+   0.8645
+  ],
+  "Cloth_Tertiary": [
+   0.8507,
+   0.0105,
+   0.0179
+  ],
+  "Leather_Primary": [
+   0.0214,
+   0.02,
+   0.0228
+  ],
+  "Metal_Primary": [
+   1.0,
+   0.6347,
+   0.1233
+  ]
+ },
+ "fur_sprites": {
+  "block": [
+   3611,
+   1889
+  ],
+  "size": 309,
+  "covered": 0.566
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "idle": {
+  "frames": 203,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "walk": {
+  "frames": 30,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "run": {
+  "frames": 24,
+  "frames_crossing": 0,
+  "most_pairs": 0,
+  "share_back": 0.0,
+  "z_p5_50_95": null
+ },
+ "sprint": {
+  "frames": 19,
+  "frames_crossing": 14,
+  "most_pairs": 305,
+  "share_back": 0.25,
+  "z_p5_50_95": [
+   1.063,
+   1.101,
+   1.153
+  ]
+ },
+ "sneak": {
+  "frames": 134,
+  "frames_crossing": 126,
+  "most_pairs": 246,
+  "share_back": 0.73,
+  "z_p5_50_95": [
+   0.75,
+   0.839,
+   0.917
+  ]
+ },
+ "sneak_idle": {
+  "frames": 176,
+  "frames_crossing": 176,
+  "most_pairs": 353,
+  "share_back": 0.05,
+  "z_p5_50_95": [
+   0.452,
+   0.477,
+   0.529
+  ]
+ }
+}

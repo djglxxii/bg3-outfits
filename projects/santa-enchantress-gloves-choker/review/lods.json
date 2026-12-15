@@ -1,0 +1,231 @@
+{
+ "body": "HUM_F",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_F_ARM_SantaEnchantressGlovesChoker_Body": 50820
+ },
+ "seen": {
+  "HUM_F_ARM_SantaEnchantressGlovesChoker_Body": 46351
+ },
+ "kept": {
+  "HUM_F_ARM_SantaEnchantressGlovesChoker_Body": 49779
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_F_ARM_SantaEnchantressGlovesChoker_Body": {
+     "triangles": 25120,
+     "vertices": 19343,
+     "surface_mm": [
+      0.03,
+      0.33,
+      0.68
+     ],
+     "texture_mm": [
+      0.02,
+      0.21,
+      0.4
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.33,
+       0.68
+      ],
+      "walk-b": [
+       0.33,
+       0.68
+      ],
+      "sprint-a": [
+       0.36,
+       0.68
+      ],
+      "sprint-b": [
+       0.36,
+       0.68
+      ]
+     },
+     "pixels_99": 0.22,
+     "bones": 51
+    }
+   },
+   "triangles": 25120,
+   "come_through": {
+    "rest": 2,
+    "walk-a": 4,
+    "walk-b": 4,
+    "sprint-a": 78,
+    "sprint-b": 80
+   },
+   "skin_crossings": {
+    "rest": 293,
+    "walk-a": 514,
+    "walk-b": 508,
+    "sprint-a": 2323,
+    "sprint-b": 2282
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 333,
+    "walk-a": 593,
+    "walk-b": 589,
+    "sprint-a": 2998,
+    "sprint-b": 2928
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_F_ARM_SantaEnchantressGlovesChoker_Body": {
+     "triangles": 17392,
+     "vertices": 14870,
+     "surface_mm": [
+      0.09,
+      0.59,
+      1.95
+     ],
+     "texture_mm": [
+      0.04,
+      0.39,
+      1.09
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.59,
+       1.94
+      ],
+      "walk-b": [
+       0.59,
+       1.94
+      ],
+      "sprint-a": [
+       0.65,
+       1.91
+      ],
+      "sprint-b": [
+       0.65,
+       1.9
+      ]
+     },
+     "pixels_99": 0.2,
+     "bones": 51
+    }
+   },
+   "triangles": 17392,
+   "come_through": {
+    "rest": 28,
+    "walk-a": 33,
+    "walk-b": 33,
+    "sprint-a": 203,
+    "sprint-b": 211
+   },
+   "skin_crossings": {
+    "rest": 302,
+    "walk-a": 473,
+    "walk-b": 468,
+    "sprint-a": 1835,
+    "sprint-b": 1799
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 333,
+    "walk-a": 593,
+    "walk-b": 589,
+    "sprint-a": 2998,
+    "sprint-b": 2928
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_F_ARM_SantaEnchantressGlovesChoker_Body": {
+     "triangles": 11452,
+     "vertices": 11112,
+     "surface_mm": [
+      0.16,
+      1.01,
+      2.72
+     ],
+     "texture_mm": [
+      0.08,
+      0.71,
+      116.83
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.01,
+       2.72
+      ],
+      "walk-b": [
+       1.01,
+       2.72
+      ],
+      "sprint-a": [
+       1.09,
+       2.72
+      ],
+      "sprint-b": [
+       1.08,
+       2.72
+      ]
+     },
+     "pixels_99": 0.16,
+     "bones": 51
+    }
+   },
+   "triangles": 11452,
+   "come_through": {
+    "rest": 96,
+    "walk-a": 116,
+    "walk-b": 124,
+    "sprint-a": 510,
+    "sprint-b": 509
+   },
+   "skin_crossings": {
+    "rest": 463,
+    "walk-a": 579,
+    "walk-b": 573,
+    "sprint-a": 1453,
+    "sprint-b": 1439
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 333,
+    "walk-a": 593,
+    "walk-b": 589,
+    "sprint-a": 2998,
+    "sprint-b": 2928
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 0,
+  "walk-a": 153,
+  "walk-b": 144,
+  "sprint-a": 2592,
+  "sprint-b": 2550
+ },
+ "patch_spots": {
+  "rest": 37721,
+  "walk-a": 37073,
+  "walk-b": 37073,
+  "sprint-a": 34547,
+  "sprint-b": 34565
+ }
+}

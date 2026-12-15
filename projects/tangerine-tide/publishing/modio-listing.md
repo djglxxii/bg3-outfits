@@ -76,6 +76,10 @@ All five come in the **Tangerine Tide Sea Bag**, an off-white canvas duffel with
 
 Every body type needs its own fitting, and doing them all up front is too much work, so this outfit starts with Body Type 1. If you'd like another one supported, please post a comment in the **Discussion** area and say which body type and race you play. If enough people are interested, I'll consider adding it.
 
+### Credits
+
+The character in the pictures has a face from [Faces of Faerun](https://mod.io/g/baldursgate3/m/faces-of-faerun) by Aloija and hair from [Tav's Hair Salon](https://mod.io/g/baldursgate3/m/tavs-hair-salon) by Toarie. Neither is needed for the outfit.
+
 ### Requirements
 
 None. The Tangerine Tide Outfit uses Larian's own mod system and nothing else: **no Script Extender and no other mods required.**
@@ -110,20 +114,21 @@ For the file's changelog on mod.io:
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| not yet | — | — | — | — |
+| not yet | 1.0.0.3 (Publish Local, audited 2026-12-15) | — | — | — |
 
 Publish adds one to the build number, as Publish Local does. The mod.io ID will be the `PublishHandle` the Toolkit
 writes into the workspace's `meta.lsx`.
 
 ## Review questions
 
-1. **Races seen in game.** Shadowheart (half-elf) and Maddala Deadeye have worn it; the user found the boots right in game
-   (2026-12-14; which race not recorded). The builder adds the tiefling copy of the boots' bare lower leg by itself
-   (`TIF_F_ARM_TangerineTideBoots_Body` in the visuals). Humans, elves and drow are claimed from the shared Body Type 1 fit.
-2. **Dyes.** Seen in game on every item?
+1. **Races seen in game.** Answered: the user saw the boots on human, elf and tiefling, "everything looks correct"
+   (2026-12-15). Shadowheart (half-elf) and Maddala Deadeye wore it for the shoot. The builder adds the tiefling copy of
+   the boots' bare lower leg (`TIF_F_ARM_TangerineTideBoots_Body`). Drow are claimed from the shared Body Type 1 fit.
+2. **Dyes.** Answered: "dyes worked correctly" (the user, 2026-12-15).
 3. **Existing saves.** Inferred from the shared treasure table, not seen.
-4. **Credits.** No section: the textures are our own (no CC0 scans) and Maddala is all vanilla, as on the Dragon
-   Officer page.
+4. **Credits.** Answered: Faces of Faerun (Aloija) and Tav's Hair Salon (Toarie) for the character in the pictures, at the
+   user's word (2026-12-15: "credits go to Faces of Faerun and" the hair salon). Same wording and links as Hello Owlie.
+   There is no texture line: no CC0 scans went in.
 5. **"Made as a full costume."** The fixed bullet stays, with the general sentence on split pieces that every listing now carries
    (the user, 2026-12-14).
 6. **Wording.** Mine: the opener, its heading (the cover's tagline) and the badge lines. Change anything you like.

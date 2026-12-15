@@ -1,14 +1,15 @@
 """Mosh Pit Outfit: item-alone reference renders for the inventory icon art. Never saves.
 
   blender.cmd --background reference/game/workbench/mosh-pit.blend --python-exit-code 1
-      --python tools/render_mosh_pit_icon_refs.py -- [--item=top|wraps|boots] [--size=1024] [--samples=128] [--out=<dir>]
+      --python tools/render_mosh_pit_icon_refs.py -- [--item=top|crop|cutoffs|wraps|boots] [--size=1024] [--samples=128] [--out=<dir>]
 
 Each item is rendered on its own (no body) with iconref.py, textured with its stage-6 previews
 (tools/texture_mosh_pit.py), which show the maps as the builder stores them. The workbench is mirror-handed, so the
 pictures are flipped, as in game. They go to projects/<slug>/review/icon-reference.png with a 64 px copy beside it;
 --out sends them elsewhere. They are references for an image model (projects/mosh-pit/icon-brief.md), not the icons.
 
-- The top: the crop top and the cutoffs as worn by an invisible figure.
+- The top: the crop top and the cutoffs as worn by an invisible figure; crop and cutoffs: each alone, the same way
+  (the items of their own, 2026-12-15).
 - The boots stand 20 cm apart on the body: each is cut from the pair and moved whole, the right one beside the left and
   a little behind it, as a pair is shown for sale.
 - The wraps sit far apart on the body (both forearms, both thighs), which would render as scattered bits. They are
@@ -47,6 +48,23 @@ def floats(key, default):
 
 def top():
     objs = [ir.still(o) for o in pieces("MP_Top")]
+    ir.paint(objs, ir.preview_material("top", CACHE / "build-mosh-pit-tex-top"))
+    return objs, floats("dir", "-.45,1.0,.20")
+
+
+CROP = {"MP_CropTop", "MP_TopThreads", "MP_Emblems"}
+
+
+def crop():
+    """The crop top alone (projects/mosh-pit-crop-top, 2026-12-15), as worn by an invisible figure."""
+    objs = [ir.still(o) for o in pieces("MP_Top", CROP)]
+    ir.paint(objs, ir.preview_material("top", CACHE / "build-mosh-pit-tex-top"))
+    return objs, floats("dir", "-.45,1.0,.20")
+
+
+def cutoffs():
+    """The cutoffs and belt alone (projects/mosh-pit-cutoffs, 2026-12-15), as worn by an invisible figure."""
+    objs = [ir.still(o) for o in pieces("MP_Top") if o.name not in CROP]
     ir.paint(objs, ir.preview_material("top", CACHE / "build-mosh-pit-tex-top"))
     return objs, floats("dir", "-.45,1.0,.20")
 
@@ -94,9 +112,9 @@ def wraps():
     return glove + wrap + thigh, floats("dir", "-.35,1.0,.45")
 
 
-EXPOSURE = dict(top=0.0, wraps=0.0, boots=0.25)                  # the boots are near black: a little more light [mine]
-SLUG = dict(top="mosh-pit-top", wraps="mosh-pit-wraps", boots="mosh-pit-boots")
-for key, make in dict(top=top, wraps=wraps, boots=boots).items():
+EXPOSURE = dict(top=0.0, crop=0.0, cutoffs=0.0, wraps=0.0, boots=0.25)                  # the boots are near black: a little more light [mine]
+SLUG = dict(top="mosh-pit-top", crop="mosh-pit-crop-top", cutoffs="mosh-pit-cutoffs", wraps="mosh-pit-wraps", boots="mosh-pit-boots")
+for key, make in dict(top=top, crop=crop, cutoffs=cutoffs, wraps=wraps, boots=boots).items():
     if OPTS.get("item") not in (None, key):
         continue
     cam = ir.setup(int(OPTS.get("size", 1024)), int(OPTS.get("samples", 128)), env=OPTS.get("env", "studio.exr"),

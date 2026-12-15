@@ -557,13 +557,15 @@ def assemble(project: Path, m: dict, dep: dict) -> Path:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("\n".join(fragments), encoding="utf-8")
     (public / "Stats/Generated/TreasureTable.txt").write_text("\n".join(treasures), encoding="utf-8")
-    share_textures(src, module)
+    share_textures(src, module, [load(p)["module"] for p in paths])
     _finish_src(project, m, src, dep, dependencies.values(), localization)
     return src
 
 
-def share_textures(src: Path, module: str) -> int:
-    """Members whose DDS files are byte for byte the same keep one: the first member's file and texture resource stay,
+def share_textures(src: Path, module: str, order: list[str] = ()) -> int:
+    """Members whose DDS files are byte for byte the same keep one: the first member's file and texture resource stay
+    (first in `order`, the members' asset folders in the bundle's order, so the item the maps belong to keeps them and
+    its released paths: Mosh Pit's Top before the Crop Top split from it, 2026-12-15; then by path),
     the others' resources are dropped and every reference to their IDs is pointed at the kept one. So items split from
     one garment on the same maps (material.json "textures_from") add no texture weight to the pak (the Tangerine Tide
     Tee and Skirt, 2026-12-14), as bodies of one item already share (assets.build_assets). Returns the files dropped."""
@@ -588,7 +590,13 @@ def share_textures(src: Path, module: str) -> int:
     renames = {}                                     # dropped ID -> kept ID
     dropped = []
     root = src / "Public" / module / "Assets"
-    for source in sorted(resources):
+    rank = {folder: i for i, folder in enumerate(order)}
+
+    def first(source):
+        folder = source.split(f"Public/{module}/Assets/", 1)[-1].split("/", 1)[0]
+        return (rank.get(folder, len(rank)), source)
+
+    for source in sorted(resources, key=first):
         rel = source.split(f"Public/{module}/Assets/", 1)
         if len(rel) != 2 or not (root / rel[1]).is_file():
             continue

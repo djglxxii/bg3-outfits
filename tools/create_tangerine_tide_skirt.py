@@ -47,9 +47,24 @@ from mathutils.bvhtree import BVHTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))
+import os  # noqa: E402
+_BODY = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--body=")), "HUM_F")
+os.environ["PP_BODY"] = _BODY        # pop_princess_lib drapes on this body's skin
 import pop_princess_lib as pl  # noqa: E402
 
 pl.HEM = 0.88                        # the user, 2026-12-02: 8 cm below the crotch (z 0.96)
+# another body (2026-12-15, Body Type 3): the pattern graded to her, as a maker would, not Body Type 1's skirt carried and
+# bent by her contours (the carry's pleat lines wandered: review/fs-skirt2/compare-bt1-bt3.png). The same 16 x 6 pleats
+# and 24 pleat rows, so the UVs and the shared texture still fit; her heights where the carried skirt sat (band top 1.225,
+# seam 1.194, hem 0.909); heights in Body Type 1's numbers below map by zb()
+GRADE = {"HUM_F": (0.0, 0.880, 1.124, 0.880, 1.124), "HUM_FS": (0.070, 0.880, 1.124, 0.909, 1.194)}[_BODY]
+def zb(z):
+    """A height on Body Type 1's skirt -> the same place on this body's: the band shifted, the pleats scaled seam to hem."""
+    dz, h1, s1, h2, s2 = GRADE
+    return z + dz if z >= s1 else h2 + (z - h1) * (s2 - h2) / (s1 - h1)
+pl.TOPZ = pl.TOPZ + GRADE[0]
+pl.HEM = zb(pl.HEM)
+pl.FIT_FLARE_FROM = zb(pl.FIT_FLARE_FROM)
 import meshlib as ml  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -57,7 +72,7 @@ OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
 HEM_BACK = float(OPT["hem-back"]) if "hem-back" in OPT else None          # the hiked test's hem at the back (m)
 NAME = OPT.get("name", "TT_Skirt")
-REPORT = Path(OPT.get("report", ROOT / ("projects/tangerine-tide-clothes/review/stage3-skirt.json" if HEM_BACK is None
+REPORT = Path(OPT.get("report", ROOT / ("projects/tangerine-tide-clothes/review/" + ("stage3-skirt.json" if _BODY == "HUM_F" else f"stage3-skirt-{_BODY.split('_')[1].lower()}.json") if HEM_BACK is None
                                         else f"projects/tangerine-tide-clothes/review/stage3-{NAME}.json")))
 COLL, MAT, ATTR = OPT.get("coll", "TT_SkirtItem"), "TT_Skirt", "PP_Region"
 TAGS = dict(band=70, pleats=71, lining=72, edge=73)
@@ -67,7 +82,7 @@ N_PLEATS, STEPS = 16, 6              # the user, 2026-12-14: wider pleats (Pop P
 PLEAT_DEPTH = 0.012                  # m at the hem [mine]
 FLARE = 0.010                        # m at the hem over the drape [mine]
 THICK = 0.003                        # the cloth's thickness: the lining this far inside the roots [mine]
-DZ = 0.010                           # row spacing below the band, as the test's
+DZ = 0.010 if _BODY == "HUM_F" else (GRADE[4] - GRADE[3]) / 24    # row spacing below the band, as the test's (24 rows)
 # the waistband
 BAND_W = float(OPT.get("band", 31)) / 1000      # [measured, pack/front.png]
 BAND_OUT = float(OPT.get("band-out", 1.0)) / 1000   # proud of the cloth under it [mine]
@@ -76,7 +91,7 @@ OPEN = 0.012                         # the pleats open from the seam to 2 mm ove
 
 angles, cols = pl.pleat_columns(N_PLEATS, STEPS, start=math.pi / 2)    # a root at the centre front, as tested
 zs, T, info = pl.fit_tables(angles, flare=FLARE)
-R = T["close"]
+R = T["close"] + float(OPT.get("ease", 0.0)) / 1000   # --ease=<mm>: room added all round for the brief under it (Body Type 3)
 m, n = len(angles), len(cols)
 SEAM = pl.TOPZ - BAND_W
 crease = [t >= 1.0 for _, t in cols]
@@ -84,11 +99,11 @@ crease = [t >= 1.0 for _, t in cols]
 
 def depth(z):
     """The pleats' depth at height z: 0 at the band's seam, 2 mm within OPEN of it, then the test's ramp."""
-    return float(0.002 * pl.ss(SEAM, SEAM - OPEN, z) + (PLEAT_DEPTH - 0.002) * pl.ss(1.10, pl.HEM, z))
+    return float(0.002 * pl.ss(SEAM, SEAM - OPEN, z) + (PLEAT_DEPTH - 0.002) * pl.ss(zb(1.10), pl.HEM, z))
 
 
 def test_depth(z):
-    return float(0.002 + (PLEAT_DEPTH - 0.002) * pl.ss(1.10, pl.HEM, z))
+    return float(0.002 + (PLEAT_DEPTH - 0.002) * pl.ss(zb(1.10), pl.HEM, z))
 
 
 def radius(z, ai):
@@ -196,7 +211,7 @@ print(f"OUT skirt: {len(V)} vertices ({N_OUT} outside), {len(F)} faces, {tris} t
 # --- checks --------------------------------------------------------------------------------------------------------------
 me = {NAME: ml.world_mesh(obj, triangles=True)}
 own, _ = ml.crossings(me, against=[NAME])
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{_BODY}_NKD_Body_A_Mesh"]
 BVw = [body.matrix_world @ v.co for v in body.data.vertices]
 SKIN = BVHTree.FromPolygons(BVw, [tuple(p.vertices) for p in body.data.polygons])
 TS = BVHTree.FromPolygons(me[NAME][0], me[NAME][1], all_triangles=True)

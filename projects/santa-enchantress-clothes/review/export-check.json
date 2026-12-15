@@ -1,0 +1,133 @@
+{
+  "garment": "HUM_F_ARM_SantaEnchantressClothes_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "armature in pose position",
+      "detail": "armature is set to Rest Position; poses were forced for this check only"
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "no UV overlaps",
+      "detail": "0.73% of used texels are shared by two faces; baked detail needs unique UVs"
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "2358 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "edge length",
+      "detail": "95% of edges are under 12.1 mm; the repo guideline is about 10 mm at shoulders, elbows, hips and knees (elsewhere longer edges are fine)"
+    },
+    {
+      "status": "ok",
+      "check": "no local dents on dense cloth",
+      "detail": "31164 dense vertices judged"
+    },
+    {
+      "status": "warn",
+      "check": "no self-intersecting faces",
+      "detail": "40 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 44 crossing pairs of the model's joints"
+    },
+    {
+      "status": "warn",
+      "check": "rest pose: outside the skin",
+      "detail": "6 vertices are more than 1.5 mm inside the body (fine only where a mask slot hides it)"
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "21425 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 54088,
+    "faces": 64558,
+    "bones": 82,
+    "uv_fill_percent": 47.8,
+    "uv_overlap_percent": 0.73,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 2358,
+    "triangles": 90183,
+    "edge_length_p95_mm": 12.1,
+    "edges_over_15mm_percent": 2.3,
+    "dense_vertices_judged_for_dents": 31164,
+    "self_intersecting_faces": 40,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 4.6,
+      "median": 13.4,
+      "p95": 53.4
+    },
+    "inward_facing_faces_near_body": 21425
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 5,
+    "ok": 14
+  }
+}

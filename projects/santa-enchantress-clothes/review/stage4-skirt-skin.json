@@ -1,0 +1,22 @@
+{
+ "source": "bandit",
+ "field": {
+  "bins": [
+   180,
+   71
+  ],
+  "z": [
+   0.84,
+   1.12
+  ]
+ },
+ "SE_Skirt": "SE_Skirt: 10266 verts, influences {1: 13, 2: 3268, 3: 6159, 4: 826}, Root_M 0.34, Hip_L_Twist_01 0.30, Hip_R_Twist_01 0.29, Spine1_M 0.06, Hip_R_Twist_02 0.00, Hip_L_Twist_02 0.00, Spine2_M 0.00",
+ "SE_SkirtFur": "SE_SkirtFur: 3559 verts, influences {1: 12, 2: 921, 3: 2411, 4: 215}, Hip_R_Twist_01 0.47, Hip_L_Twist_01 0.45, Root_M 0.06, Hip_R_Twist_02 0.01, Hip_L_Twist_02 0.00",
+ "SE_SkirtFurCards": "SE_SkirtFurCards: 9250 verts, influences {1: 54, 2: 1981, 3: 6552, 4: 663}, Hip_R_Twist_01 0.47, Hip_L_Twist_01 0.46, Root_M 0.06, Hip_R_Twist_02 0.01, Hip_L_Twist_02 0.00",
+ "SE_SkirtPom": "SE_SkirtPom: 1140 verts, influences {2: 1140}, Hip_R_Twist_01 0.90, Hip_R_Twist_02 0.10",
+ "SE_SkirtBow": "SE_SkirtBow: 1946 verts, influences {2: 452, 3: 1494}, Hip_R_Twist_01 0.64, Root_M 0.34, Spine1_M 0.02, Hip_R_Twist_02 0.00",
+ "SE_SkirtBell": "SE_SkirtBell: 1060 verts, influences {2: 703, 3: 357}, Hip_R_Twist_01 0.73, Root_M 0.27, Spine1_M 0.01, Hip_R_Twist_02 0.00",
+ "SE_BeltLoops": "SE_BeltLoops: 2736 verts, influences {2: 40, 3: 1657, 4: 1039}, Root_M 0.60, Spine1_M 0.16, Hip_L_Twist_01 0.12, Hip_R_Twist_01 0.12",
+ "SE_Belt": "SE_Belt: 6143 verts, influences {2: 153, 3: 4459, 4: 1531}, Root_M 0.62, Spine1_M 0.16, Hip_L_Twist_01 0.12, Hip_R_Twist_01 0.10, Spine2_M 0.00",
+ "SE_Buckle": "SE_Buckle: 924 verts, influences {2: 38, 3: 278, 4: 608}, Root_M 0.57, Spine1_M 0.31, Hip_R_Twist_01 0.06, Hip_L_Twist_01 0.05, Spine2_M 0.00"
+}

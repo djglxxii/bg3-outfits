@@ -1,0 +1,40 @@
+{
+ "arm_triangles": {
+  "body": 3544,
+  "glove_before_the_cuts": 14176
+ },
+ "points_thinned_between_fingers": 0,
+ "points_pushed_clear_of_the_skin": 322,
+ "cut_slivers_welded": [
+  99,
+  0
+ ],
+ "edge_on_the_line_mm": {},
+ "hem_points_thinner_than_HEM_T": 29,
+ "hem_mm": {
+  "top": {
+   "points": 80,
+   "min": 0.7,
+   "median": 0.8
+  }
+ },
+ "hem_faces": 400,
+ "off_skin_mm": {
+  "min": 0.24,
+  "median": 1.06,
+  "max": 2.89
+ },
+ "self_crossings": 0,
+ "cut_into_the_skin": 0,
+ "top_mm": {
+  "points": 86,
+  "across": [
+   46.1,
+   118.0
+  ],
+  "z": 1.408
+ },
+ "length_mm_to_the_knuckles": 483,
+ "tris": 29360,
+ "seconds": 0.6
+}

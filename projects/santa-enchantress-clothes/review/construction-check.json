@@ -1,0 +1,157 @@
+{
+  "garment": "construction: SE_Skirt, SE_SkirtFur, SE_SkirtFurCards, SE_SkirtPom, SE_SkirtBow, SE_SkirtBell, SE_BeltLoops",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "SE_Skirt: thickness",
+      "detail": "100% of the piece has a back layer, median 1.9 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "SE_Skirt: edges closed",
+      "detail": "2 open edge loop(s), 9 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 5 mm at x +1 y -109 z 1080 mm; 5 mm at x +6 y -112 z 1075 mm"
+    },
+    {
+      "status": "ok",
+      "check": "SE_Skirt: on the tape-measure line",
+      "detail": "deepest 2.8 mm inside the body's hull at x -110 y -83 z 1089 mm, p95 -2.8 mm, 0% of it past 5 mm"
+    },
+    {
+      "status": "ok",
+      "check": "SE_SkirtFur: thickness",
+      "detail": "10% of the piece has a back layer, median 5.5 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "SE_SkirtFur: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "SE_SkirtFurCards: thickness",
+      "detail": "0% of the piece has a back layer, median 0.3 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "SE_SkirtFurCards: edges closed",
+      "detail": "951 open edge loop(s), 25678 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 40 mm at x +125 y +113 z 860 mm; 40 mm at x +174 y +98 z 855 mm; 40 mm at x -27 y +115 z 857 mm; 39 mm at x -63 y +102 z 851 mm"
+    },
+    {
+      "status": "warn",
+      "check": "SE_SkirtPom: thickness",
+      "detail": "0% of the piece has a back layer; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "warn",
+      "check": "SE_SkirtPom: edges closed",
+      "detail": "2 open edge loop(s), 413 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 234 mm at x -146 y +91 z 842 mm; 180 mm at x -146 y +92 z 847 mm"
+    },
+    {
+      "status": "ok",
+      "check": "SE_SkirtBow: thickness",
+      "detail": "70% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "SE_SkirtBow: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "warn",
+      "check": "SE_SkirtBell: thickness",
+      "detail": "10% of the piece has a back layer, median 1.0 mm apart; it reads as a paper-thin sheet: give it an inner face and closed edges"
+    },
+    {
+      "status": "ok",
+      "check": "SE_SkirtBell: edges closed",
+      "detail": "no raw edges"
+    },
+    {
+      "status": "ok",
+      "check": "SE_BeltLoops: thickness",
+      "detail": "86% of the piece has a back layer, median 1.9 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "SE_BeltLoops: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "SE_Skirt": {
+      "vertices": 10266,
+      "triangles": 20524,
+      "back_layer_percent": 100.0,
+      "thickness_mm_median": 1.9,
+      "open_edge_loops": 2,
+      "open_edge_mm": 9.2,
+      "edges_meeting_mm": {},
+      "hull_depth_mm": {
+        "max": 2.8,
+        "p95": -2.8,
+        "share_over_limit_percent": 0.0
+      }
+    },
+    "SE_SkirtFur": {
+      "vertices": 3596,
+      "triangles": 7192,
+      "back_layer_percent": 10.2,
+      "thickness_mm_median": 5.52,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "SE_SkirtFurCards": {
+      "vertices": 9510,
+      "triangles": 9510,
+      "back_layer_percent": 0.1,
+      "thickness_mm_median": 0.3,
+      "open_edge_loops": 951,
+      "open_edge_mm": 25678.2,
+      "edges_meeting_mm": {}
+    },
+    "SE_SkirtPom": {
+      "vertices": 279,
+      "triangles": 500,
+      "back_layer_percent": 0.0,
+      "thickness_mm_median": null,
+      "open_edge_loops": 2,
+      "open_edge_mm": 413.4,
+      "edges_meeting_mm": {}
+    },
+    "SE_SkirtBow": {
+      "vertices": 1946,
+      "triangles": 3880,
+      "back_layer_percent": 70.2,
+      "thickness_mm_median": 1.4,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "SE_SkirtBell": {
+      "vertices": 1060,
+      "triangles": 2112,
+      "back_layer_percent": 9.8,
+      "thickness_mm_median": 0.99,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    },
+    "SE_BeltLoops": {
+      "vertices": 1344,
+      "triangles": 2664,
+      "back_layer_percent": 86.1,
+      "thickness_mm_median": 1.9,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 6,
+    "ok": 9
+  }
+}

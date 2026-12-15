@@ -1,14 +1,14 @@
 {
-  "module": "TangerineTideOutfit",
+  "module": "TangerineTideOutfit_2b6e253e-b235-7d1f-eb32-7296b2786322",
   "name": "Tangerine Tide Outfit",
   "author": "djgLXXII",
   "description": "A seafaring outfit: a striped V-neck tee, an orange pleated skirt with a braided belt and steel rings, suede boots and a bo staff. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a sea bag in the Tutorial Chest.",
-  "uuid": "49c7286b-5abe-4070-b23d-2a909b389dcb",
+  "uuid": "2b6e253e-b235-7d1f-eb32-7296b2786322",
   "version": [
     1,
     0,
     0,
-    0
+    1
   ],
   "projects": [
     "tangerine-tide-clothes",

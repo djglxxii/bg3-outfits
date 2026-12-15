@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SantaEnchantressBoots",
+  "name": "Santa's Enchantress Boots",
+  "author": "djgLXXII",
+  "description": "An original camp-boots outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "2668ac09-0159-4ab7-b2e7-563647d963df",
+  "template_uuid": "3e9870aa-e381-4dfa-9a2c-a03c615524c2",
+  "display_handle": "h571b2f79gc23bg46afg947bg74fd55e6c5b4",
+  "description_handle": "hf76a370fgd613g4b0cg8e1agbf698e5938b1",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

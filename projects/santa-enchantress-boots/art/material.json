@@ -1,0 +1,37 @@
+{
+  "shader": "CHAR_BASE_AlphaTest_2S_Dither",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "feet",
+    "shins",
+    "knees"
+  ],
+  "colors": {
+    "Cloth_Secondary": [
+      1.0,
+      0.9665,
+      0.858
+    ],
+    "Cloth_Tertiary": [
+      0.8621,
+      0.0106,
+      0.0181
+    ],
+    "Leather_Primary": [
+      0.0221,
+      0.0206,
+      0.0236
+    ],
+    "Leather_Secondary": [
+      0.0249,
+      0.0194,
+      0.022
+    ],
+    "Metal_Primary": [
+      0.9784,
+      0.5815,
+      0.113
+    ]
+  },
+  "skin_suffix": "_Skin"
+}

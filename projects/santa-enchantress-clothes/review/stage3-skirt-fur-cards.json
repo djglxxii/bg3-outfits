@@ -1,0 +1,37 @@
+{
+ "tufts": 925,
+ "built": 1387,
+ "left_out": {
+  "SE_SkirtFur": 46,
+  "SE_Skirt": 55,
+  "HUM_F_NKD_Body_A_Mesh": 0,
+  "SE_SkirtPom": 2,
+  "SE_SkirtBow": 2,
+  "SE_SkirtBell": 0,
+  "folded on itself": 225,
+  "one another": 132
+ },
+ "triangles": 9250,
+ "settings": {
+  "AREA": 33.0,
+  "SKIP": 0.3,
+  "SKIP_FLAT": 0.75,
+  "DEPTH": 12.0,
+  "LENGTH": [
+   7.0,
+   15.0
+  ],
+  "WIDTH": [
+   1.2,
+   1.7
+  ],
+  "LIFT": 0.5,
+  "TILT": [
+   0.2,
+   0.32
+  ],
+  "RIDGE": 0.5,
+  "K": 3,
+  "IN_PULL": 0.6
+ }
+}

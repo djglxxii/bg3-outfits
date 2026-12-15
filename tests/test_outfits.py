@@ -2673,6 +2673,26 @@ class SharedTextureTests(unittest.TestCase):
             self.assertIn('"tex-C"', materials)
             self.assertNotIn('"tex-B"', materials)
 
+    def test_bundle_keeps_the_first_members_copy_of_shared_dds(self):
+        with tempfile.TemporaryDirectory() as root:
+            src = Path(root) / "src"
+            assets = src / "Public/Mod/Assets"
+            for member in ("Top", "CropTop"):
+                (assets / member).mkdir(parents=True)
+                (assets / member / "HUM_F_BM.DDS").write_bytes(b"same")
+            bank = src / "Public/Mod/Content/[PAK]_Mod"
+            bank.mkdir(parents=True)
+            res = "".join(f'<node id="Resource"><attribute id="ID" type="FixedString" value="tex-{m}"/>'
+                          f'<attribute id="SourceFile" type="LSString" value="Public/Mod/Assets/{m}/HUM_F_BM.DDS"/></node>'
+                          for m in ("Top", "CropTop"))
+            (bank / "Textures.lsx").write_text(
+                f'<save><region id="TextureBank"><node id="TextureBank"><children>{res}</children></node></region></save>',
+                encoding="utf-8")
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(share_textures(src, "Mod", ["Top", "CropTop"]), 1)
+            self.assertTrue((assets / "Top/HUM_F_BM.DDS").is_file())
+            self.assertFalse((assets / "CropTop/HUM_F_BM.DDS").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

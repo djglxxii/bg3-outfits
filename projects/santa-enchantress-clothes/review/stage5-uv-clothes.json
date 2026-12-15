@@ -1,0 +1,334 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 0.8,
+  "metal": 0.6
+ },
+ "pieces": {
+  "SE_Briefs": {
+   "still_not_discs": 0,
+   "seam_edges": 8,
+   "islands": 9,
+   "smart_faces": 0
+  },
+  "SE_Bustier": {
+   "still_not_discs": 0,
+   "seam_edges": 1124,
+   "islands": 34,
+   "smart_faces": 0
+  },
+  "SE_Frogs": {
+   "still_not_discs": 0,
+   "seam_edges": 860,
+   "reunwrapped_angle_based": 1428,
+   "reunwrapped_smart": 1428,
+   "islands": 216,
+   "smart_faces": 0
+  },
+  "SE_BustierBows": {
+   "still_not_discs": 2,
+   "seam_edges": 360,
+   "uneven_islands": [
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.78,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.205,
+     "off_faces_centre_mm": [
+      91,
+      108,
+      1193
+     ]
+    },
+    {
+     "faces": 96,
+     "group": "trim",
+     "min": 0.77,
+     "max": 1.63,
+     "area_share_off_0_8_to_1_25": 0.214,
+     "off_faces_centre_mm": [
+      -91,
+      108,
+      1193
+     ]
+    }
+   ],
+   "islands": 32,
+   "smart_faces": 800
+  },
+  "SE_BustierFur": {
+   "still_not_discs": 0,
+   "seam_edges": 592,
+   "reunwrapped_angle_based": 4320,
+   "reunwrapped_smart": 4320,
+   "islands": 67,
+   "smart_faces": 0
+  },
+  "SE_SkirtBow": {
+   "still_not_discs": 1,
+   "seam_edges": 177,
+   "islands": 15,
+   "smart_faces": 400
+  },
+  "SE_SkirtBell": {
+   "still_not_discs": 0,
+   "seam_edges": 192,
+   "islands": 10,
+   "smart_faces": 0
+  },
+  "SE_Skirt": {
+   "still_not_discs": 0,
+   "seam_edges": 2399,
+   "uneven_islands": [
+    {
+     "faces": 195,
+     "group": "main",
+     "min": 0.95,
+     "max": 2.78,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      42,
+      -100,
+      1098
+     ]
+    },
+    {
+     "faces": 195,
+     "group": "main",
+     "min": 0.96,
+     "max": 2.37,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      42,
+      -97,
+      1096
+     ]
+    }
+   ],
+   "islands": 116,
+   "smart_faces": 0
+  },
+  "SE_BeltLoops": {
+   "still_not_discs": 0,
+   "seam_edges": 0,
+   "islands": 36,
+   "smart_faces": 0
+  },
+  "SE_Belt": {
+   "still_not_discs": 0,
+   "seam_edges": 296,
+   "islands": 11,
+   "smart_faces": 0
+  },
+  "SE_Buckle": {
+   "still_not_discs": 0,
+   "seam_edges": 174,
+   "islands": 9,
+   "smart_faces": 0
+  },
+  "SE_SkirtFur": {
+   "still_not_discs": 0,
+   "seam_edges": 449,
+   "reunwrapped_angle_based": 3144,
+   "reunwrapped_smart": 3144,
+   "uneven_islands": [
+    {
+     "faces": 666,
+     "group": "main",
+     "min": 0.57,
+     "max": 1.74,
+     "area_share_off_0_8_to_1_25": 0.046,
+     "off_faces_centre_mm": [
+      -139,
+      98,
+      872
+     ]
+    },
+    {
+     "faces": 2210,
+     "group": "main",
+     "min": 0.62,
+     "max": 1.79,
+     "area_share_off_0_8_to_1_25": 0.022,
+     "off_faces_centre_mm": [
+      -171,
+      46,
+      879
+     ]
+    }
+   ],
+   "islands": 70,
+   "smart_faces": 0
+  },
+  "SE_SkirtPom": {
+   "still_not_discs": 0,
+   "seam_edges": 0,
+   "islands": 299,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "trim": {
+   "area_cm2": 509.1,
+   "texels_per_m": 2132,
+   "face_density_p5": 0.95,
+   "face_density_p95": 1.04
+  },
+  "main": {
+   "area_cm2": 10848.5,
+   "texels_per_m": 2665,
+   "face_density_p5": 0.96,
+   "face_density_p95": 1.04
+  },
+  "metal": {
+   "area_cm2": 135.4,
+   "texels_per_m": 1599,
+   "face_density_p5": 0.93,
+   "face_density_p95": 1.07
+  }
+ },
+ "fill_percent": 47.5,
+ "left_overlap_cells": 6,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 0,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [
+  [
+   [
+    "SE_Skirt",
+    "main",
+    [
+     -133,
+     77,
+     1072
+    ]
+   ],
+   [
+    "SE_Skirt",
+    "main",
+    [
+     -137,
+     74,
+     1070
+    ]
+   ]
+  ],
+  [
+   [
+    "SE_SkirtFur",
+    "main",
+    [
+     -138,
+     96,
+     926
+    ]
+   ],
+   [
+    "SE_SkirtFur",
+    "main",
+    [
+     -141,
+     98,
+     921
+    ]
+   ]
+  ]
+ ],
+ "stretched_islands": [
+  {
+   "piece": "SE_BustierBows",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    91,
+    108,
+    1193
+   ],
+   "min": 0.78,
+   "max": 1.63
+  },
+  {
+   "piece": "SE_BustierBows",
+   "group": "trim",
+   "faces": 96,
+   "centre_mm": [
+    -91,
+    108,
+    1193
+   ],
+   "min": 0.77,
+   "max": 1.63
+  },
+  {
+   "piece": "SE_Skirt",
+   "group": "main",
+   "faces": 195,
+   "centre_mm": [
+    69,
+    -93,
+    1098
+   ],
+   "min": 0.95,
+   "max": 2.78
+  },
+  {
+   "piece": "SE_Skirt",
+   "group": "main",
+   "faces": 195,
+   "centre_mm": [
+    68,
+    -91,
+    1096
+   ],
+   "min": 0.96,
+   "max": 2.37
+  },
+  {
+   "piece": "SE_SkirtFur",
+   "group": "main",
+   "faces": 666,
+   "centre_mm": [
+    -90,
+    102,
+    897
+   ],
+   "min": 0.57,
+   "max": 1.74
+  },
+  {
+   "piece": "SE_SkirtFur",
+   "group": "main",
+   "faces": 2210,
+   "centre_mm": [
+    -149,
+    -56,
+    893
+   ],
+   "min": 0.62,
+   "max": 1.79
+  }
+ ],
+ "sprite_block": {
+  "px": [
+   3611,
+   1889
+  ],
+  "side_px": 309,
+  "variants": 4,
+  "cards": {
+   "SE_BustierFurCards": {
+    "faces": 3380,
+    "drawn_mirrored": 0
+   },
+   "SE_SkirtFurCards": {
+    "faces": 9250,
+    "drawn_mirrored": 112
+   }
+  }
+ }
+}

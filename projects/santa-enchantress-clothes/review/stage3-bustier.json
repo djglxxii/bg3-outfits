@@ -1,0 +1,15 @@
+{
+ "tris": 6528,
+ "crossings_self": {
+  "SE_Bustier": 0,
+  "HUM_F_NKD_Body_A_Mesh": 0,
+  "SE_Skirt": 0,
+  "SE_Belt": 0
+ },
+ "pairs": {},
+ "skin_mm": [
+  3.8335237695719115,
+  5.000015753466869
+ ],
+ "top_over_nipple_mm": 49.98618890361528
+}

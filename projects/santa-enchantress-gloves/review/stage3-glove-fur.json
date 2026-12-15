@@ -1,0 +1,11 @@
+{
+ "triangles": 6048,
+ "crossings": {
+  "own": {
+   "SE_GloveFur": 0,
+   "SE_Gloves": 0,
+   "body": 0
+  },
+  "between": {}
+ }
+}

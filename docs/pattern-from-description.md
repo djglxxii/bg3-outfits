@@ -2,6 +2,10 @@
 
 Started 2026-12-13. An experiment, run outside the usual intake and review rules in AGENTS.md.
 
+**The process flow (adopted 2026-12-15): `pattern-from-description/process-flow.md`.** Every run of this experiment
+follows its stages and gates; an explicit go-ahead passes one gate only. It applies to this experiment alone, not to
+the main outfit workflow, until the user brings it over.
+
 ## The idea
 
 Reproduce one piece of a reference image by having a tailor draft its pattern from words and measurements alone.

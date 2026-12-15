@@ -1,0 +1,53 @@
+{
+ "rest_pairs": {},
+ "motion": {
+  "idle": {
+   "frames": 203,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 203,
+   "leg_skirt_at_rings": 203
+  },
+  "walk": {
+   "frames": 30,
+   "hand_gear": 0,
+   "hand_skirt": 2,
+   "leg_gear": 0,
+   "leg_skirt": 30,
+   "leg_skirt_at_rings": 30
+  },
+  "run": {
+   "frames": 24,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 24,
+   "leg_skirt_at_rings": 24
+  },
+  "sprint": {
+   "frames": 19,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 19,
+   "leg_skirt_at_rings": 19
+  },
+  "sneak": {
+   "frames": 134,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 134,
+   "leg_skirt_at_rings": 134
+  },
+  "sneak_idle": {
+   "frames": 176,
+   "hand_gear": 0,
+   "hand_skirt": 0,
+   "leg_gear": 0,
+   "leg_skirt": 176,
+   "leg_skirt_at_rings": 176
+  }
+ }
+}

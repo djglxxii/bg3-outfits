@@ -12081,3 +12081,213 @@ brought to the user's latest word (split items, deploy, route order, tight piece
 citations, Primal Furs). Not done: splitting rules from per-outfit evidence in the guides, and trimming the memory
 index; both wait until Tangerine Tide is finished (the user).
 - Status: folded into AGENTS.md ("Garment review", "First question") and the outfit skill's SKILL.md ("Where the facts are", "How this skill is laid out") (2026-12-14)
+
+### 2026-12-14 · Modelling · Recutting a coarse Larian skirt into another shape fails at the walls
+Santa's Enchantress skirt, cut from Larian's bandit skirt (`HUM_F_ARM_Bandit_A_Body#15`: 873 vertices, two walls
+closed at the hem and top, rows uneven, hem not level). [measured] `tools/create_santa_enchantress_skirt.py` kept its
+triangles and moved every vertex onto our profile (rows remapped per column, angles turned to move its front split to
+her right, each vertex's wall depth kept). Three attempts: 736, 411, 128 faces crossing the body; 153 then 367 faces
+of the inner wall through the outer; the hem ragged in all three (`projects/santa-enchantress/review/skirt-clay-v1..3.png`).
+The coarse triangles sag into the hip between vertices that clear it, and a vertex's wall can't be told reliably on
+rolls and creases, by face direction or by position. Earlier, the Flaming Fist skirt first picked turned out to be a
+waist peplum (100-123 cm) on pulling it: pull and measure a cut source at intake, before the user picks it.
+Lesson: a game garment is a good cut source only for a change of length or hem (`meshlib.stretch_to_hem`); moving all
+of its vertices into a new shape is a new garment, made the hard way.
+- Status: open
+
+## 2026-12-14 · MD · A mini's centre-back flare folds in under the seat; the collider is not the cause
+
+Santa's Enchantress skirt (five-panel A-line, velveteen, hem 86.3 cm). With 5 mm flare at each centre-back edge
+(Tangerine Tide's number) the centre back hem hung 93 mm off the hips' centre against the plumb line's 115, a vertical
+crease the user read as "a butt-crack crease"; 30 deg either side sat on the line (131 mm). Extending the collider's
+strip between the thighs, and a sheet across the thighs' backs at the slices' hull, touched nothing: the cloth was
+already outside them. Flare 0 at the centre back: 114-115.5 mm from the seat to the hem (drape v3). Profile the back
+by angle before blaming the collider. Evidence: tools/santa_enchantress_skirt_pattern.py (FLARE_CB),
+reference/game/santa-enchantress/md/drape-v2/v3. Status: open.
+
+## 2026-12-14 · Modelling · Close an MD band's split as a butted zip, not a stitched strip
+
+Santa's Enchantress skirt: MD's frozen waistband came in with its two ends 8 mm apart at the centre back. Stitching the
+ends with a strip of faces and filling the hole under it left a pit, and smoothing round it a crumple (import v1-v2,
+back clay views). Drawn to 2 mm short of the line (the lip's half-thickness + 0.5) and left open, thick_sheet rolls each
+end into a bound edge; the two meet on the line as a closed concealed zip's edges do, with a bar tack at the band's foot
+as the zip's bottom stop: 0 crossings, a clean line in the clay (import v3). The same bar tack closes a slit's apex,
+whose two rolled edges otherwise cross at the point. Evidence: tools/import_santa_enchantress_md_skirt.py. Status: open.
+
+## 2026-12-14 · Modelling · A fur trim on a garment: the field f = min(height/W_hem, dist/W_slit), cut at f = 1
+
+The Santa's Enchantress skirt's fur band (tools/create_santa_enchantress_skirt_fur.py): the skirt's outer face cut along
+the line f = 1, offset 0.4 mm, given a thickness that rounds to nothing at the top line (a quarter round of radius T) and
+a thick_sheet lip at the hem (radius T/2, 7.6 mm past the velvet's hem). Two traps: a sheet's top line closed flat needs
+its lip faces removed by the vertex each roll vertex was made round (the middle faces of a roll touch neither corner:
+7 crossings left hanging), and a patch cut from a mesh at a height has its own boundary there, which a hem finder reads
+as hem (fur up to 100 cm). 7,194 triangles, 0 crossings. Status: open.
+
+## 2026-12-14 · Modelling · A low-poly game ornament is an outline to follow, not a mesh to cut a new mouth from
+
+Santa's Enchantress bell: the route was a cut of Larian's trumpet finial (HUM_F_CLT_Doublet_Rich_C_Body#01, loose part
+8). It is 149 vertices and its far end is a four-pointed pyramid; cut through its widest ring it gives a jagged rim 6
+to 17 mm from its axis, and its slabs hold points on the axis, so a cavity built from its outline collapsed. Turned on
+its outline instead (stem flaring to a 28 mm mouth, rolled rim, 1.2 mm wall, clapper): 0 crossings, a clean cup.
+Hanging hardware on a garment: chain links each through the next (torus centres spaced by the wires), and the bell's
+lean searched, the least at which it meets nothing (24 deg against the bow's tails). Generated rings and spheres must
+be welded (indexed), or every edge they share counts as a crossing. Evidence: tools/create_santa_enchantress_skirt_bow.py.
+Status: open.
+
+### 2026-12-14 Santa's Enchantress skirt: weights, three tries, stopped for the user
+
+- Baseline first: Larian's bandit skirt (`HUM_F_ARM_Bandit_A_Body#15`) run through the same loops with no changes
+  shows the thigh 22-30 mm through it in every loop, idle included (`projects/santa-enchantress-clothes/review/stage4-bandit-baseline.json`).
+  So the skirt-against-body depth of a skinned mini is judged against about 25 mm, not zero.
+- Tried on SE_Skirt with fur band, cards, pom-pom, bow, bell and belt loops (`tools/skin_santa_enchantress_skirt.py`):
+  1. bandit weights by ray on the skirt, every layer from the skirt at its nearest point: layers crossed in every
+     idle frame (skirt x fur 52, fur x bell 64);
+  2. one field by angle and height from the skin's weights (sigma 8 mm at the top to 30 mm at the hem, middle shared
+     3 to 5 cm), read by every layer: human idle clean, elf idle and every walk worse (skirt x fur ~1,050 a walk frame);
+  3. the same field from the bandit weights (`--source=bandit`): human idle near clean, walks ~600 skirt x fur.
+- The layer crossings sit at the hem's back corners (about -45 and -140 degrees, z .865-.875): the hem roll and the
+  fur's roll under it, where the back of the thigh lifts the hem. One field per angle and height does not keep two
+  rolls 12 mm apart in radius from shearing through each other there.
+- Sprint fix (same day): where the skirt lies within 6-20 mm of the skin it now takes the skin's own weights
+  (`NEAR_FULL`, `NEAR_FAR`): the seat no longer shows through the back in the sprint, and the human idle is clean.
+  Two tries at the fur hem folding over the back of her right thigh in the sprint did nothing visible: smoothing the
+  hem's weights round (40 passes) and giving the hem the skin's weights (half and full share; full put a red patch
+  through the fur). The close view shows the thigh itself through the fur band there, not the band folding.
+  The check's depth figure tops out at 30 mm (it searches 3 cm), so "28-30 mm" means "30 or more".
+  Renders: `reference/game/workbench/build-santa-enchantress-poses/`, sheet
+  `projects/santa-enchantress-clothes/review/stage4-skirt-sprint-fix.png`.
+- Garment review fixes (same day): MD panel seams held out of the import's smoothing and built at the band's
+  thickness (3 mm against 2) stood as a 1 mm ridge with a crease, which the fresh-eyes reviewer read as panels lapped
+  over each other at game distance. Smoothing the seams between two panels with the panels, at the panels'
+  thickness, fixed it (`seam_soft` in `tools/import_santa_enchantress_md_skirt.py`). A hanging bell's lean should be
+  measured from plumb, not from the cloth's surface; the slit's fur edge behind it still tips it 20 degrees.
+- A rigid ornament on a shared weight field must read the field once (where it is fixed), not per vertex: the 45 mm
+  pom-pom read point by point spanned several angle bins and sheared through itself in the run (763 pairs). Belt
+  loops placed by rays at a fixed angle from the hips' centre lean together toward the waist (the radius shrinks);
+  cast them level from one vertical line instead, and run them on the chord between their sewn ends.
+- Santa's Enchantress belt (2026-12-14), Sock Hop's belt recipe laid on a skirt instead of the body: three of the
+  recipe's smoothings misbehave on a garment's surface. The section's convex hull bridged the flat front 7-10 mm off
+  the velvet (read the skirt's outer face by rays instead); the Gaussian smoothing of radius by angle pushed the band
+  7 mm out where the radius climbs fast from front to hip (clip the smoothing to the surface + 0.5 mm); smoothing rows
+  "never in" held it off a waist that turns in above the seat (dropped). A metal buckle laid through the band's map
+  kinks with it: build it straight along the middle row's up-vector and lift it clear. Belt loops built before the
+  belt: refit them over the built belt's outer face, sampled across the strip's width.
+
+### 2026-12-14 Santa's Enchantress bustier: a fur roll over a sweetheart edge, rigid trims on a bending torso
+
+- A fur roll built square to its edge folds over itself where the edge turns sharply (a sweetheart V, a cup corner,
+  the back's ends): 486 self crossings. Laying each section in its own radial plane round the torso axis (both its
+  points hit at the same angle) made it 0: sections at different angles meet only on the axis
+  (tools/create_santa_enchantress_bustier_fur.py).
+- Trims stuck flat on a torso garment (frogs, bows) must follow it vertex by vertex: rigid, the bending spine brought
+  the bustier through them in the run (93 pairs), sprint (130) and sneak (504); per vertex, 0-4. Bow tails hanging
+  past a hem hand over to the body's own weights below it, as the skirt bow's do (13-14 mm into the belly, then 0).
+- Judge a strapless top's underarm against bare skin pushed out by its own offset (option base= in
+  tools/check_santa_enchantress_poses.py): the idle arm's 15-25 mm into the side matched skin at 5 and 13 mm within
+  2 mm. What did not match was the fur above the edge at the armpit in the crouch (112 pairs, the base 0): lowering
+  the side top 22 mm (139.8 -> 137.6 cm) took it to 12.
+- A forked script that keeps its source's region numbers in a check (the corset's facing test looked for tags 1-5)
+  silently skips the check: 4 crossings stayed until the tags were updated.
+
+### 2026-12-14 Santa's Enchantress: a knee boot from shoelib reads the leg only to SHAFT_Z0 + 5 mm x SHAFT_N
+
+Forking Harlequin's ankle boot (`tools/create_harlequin_boots.py`) into a 49 cm knee boot
+(`tools/create_santa_enchantress_boots.py`): shoelib's `Solid` samples the leg's section at `SHAFT_Z0 + 0.005 * i` for
+`SHAFT_N` heights (Harlequin: 24, to 26 cm) and clamps above, so the shaft past 26 cm was the 26 cm section drawn
+straight up: 15-23 mm inside the calf and knee, and the stocking stood outside the boot. Set `SHAFT_N` to reach past
+`COLLAR_BACK`. Also for a knee boot: the leg piece's regions (shins, knees) stop at the knee's crease, so the shaft's
+leg tree is the whole reshaped body's leg there; the strap's rays must start at the calf section's own middle, not the
+foot's spine (a 25 mm strap folded on itself, 208 crossings); the hose inside the boot lies 0.8 mm off the leg and the
+shaft eases 2 mm at the rim, or the rim's facing crosses it. Measured with `--where` in the script.
+
+### 2026-12-15 Santa's Enchantress choker: a pendant at the throat, a hook that opens, cast loops
+
+- A pendant hung from a choker's front lower edge meets the chest just below the neck: on HUM_F any bell longer than
+  about 19 mm (band at 156.6 cm) has to lean out to clear it, and the reviewer read the 34 degree lean as wrong. At 0.7
+  size, without the jump ring, it hangs plumb 8.4 mm clear. Size the pendant for the drop before building it
+  (`tools/create_santa_enchantress_choker.py`, BELL_S).
+- A closed band "cannot pass over a head" (fresh eyes): open it at the back with an underlap and a hook round a bar,
+  even when the closure barely shows. The back hardware rigid on the band's centre-back weights, the tab weighted
+  point by point on the band's faces under it (projects/santa-enchantress-choker/review/audit.md, Loops).
+- A loop sitting 0.05 mm above a cast piece's tip reads as loose ("no loop"): sink it 0.5 mm in, cast as one; its only
+  crossings are loop into tip.
+- Side renders mislead on the chest: the outline is the breast beside the pendant, not the sternum under it; measure
+  every vertex (the search sampled every third).
+- `tools/check_santa_enchantress_poses.py` takes `tags=<face attribute>` to report a piece's self crossings by region
+  pair.
+
+## 2026-12-15 Santa's Enchantress, stage 5 to 7: fur cards through export, image-model swatches
+
+- **Fur cards' sprite UVs**: a card face wound against its sprite cell is drawn mirrored in the cell (u -> 1-u), or the
+  export counts it a folded UV triangle (118 on the skirt's cards); the sprite places live in a 3D corner attribute
+  (`fur_sprite`), since a FLOAT2 corner attribute is a UV layer to Blender and the export reads the first one
+  (`tools/uv_santa_enchantress.py`).
+- **Divine "Invalid TangentModel" from fur cards**: a card corner whose custom normal lies in its face's plane (it points
+  along the pile) leaves MikkTSpace nothing of the tangent; and 0.02 mm sliver faces at the band. Fixed at export: weld
+  corners < 0.05 mm, lean those corners' normals 25% toward the face's (`tools/export_santa_enchantress.py`).
+- **Divine "Accessor[n] ... Value[m] is out of bounds" from fur cards**: corners a hair apart in normal or tangent are two
+  GLB vertices that LSLib packs alike and merges (64,991 -> 64,989), and its indices overrun. Fixed by merging such
+  twins in the GLB after export (`merge_twins`, normals and tangents within 0.9995). Snapping UVs alone (failure-modes
+  row 192) did not.
+- **Boots over 65,535 GLB vertices** (78,178): the cuffs' fur and cards, the stockings, bows and bells are a second mesh
+  (`_Hose`) of the item.
+- **Image-model swatches**: velvet, satin, patent, black velvet, fur, and a four-tuft sprite sheet (transparent) for the
+  cards, $0.35 in all; the tuft sheet replaces Sock Hop's code-drawn strands (`tools/texture_santa_enchantress.py`).
+- **Sheer stockings over drawn knees**: the boots item hides `feet` and `shins` only; `knees` stays drawn under the
+  stockings (CHAR_BASE_AlphaTest_2S_Dither, stocking alpha 0.55 [mine]); in-game check pending.
+- **Knee boots hide the knees too, and draw a skin mesh** (2026-12-15, 1.0.0.2; the user on 1.0.0.1: "the shin skin is
+  clipping through the front of the boots"): with only feet and shins hidden, the body's unreshaped knee (HUM_F region
+  15, z 0.364-0.542) stood inside a shaft built round the reshaped leg (565 crossing pairs at rest). The leg form above
+  the shaft ships as `_Skin` (`SE_Leg_Skin`, `tools/skin_santa_enchantress_boots.py`) on the stocking's weights, as
+  Dragon Officer's knee boots did. Any knee boot whose shaft reaches region 15 needs it; the pose check takes
+  `hide=150,36,15` so hidden regions don't count as crossings (`tools/check_santa_enchantress_poses.py`).
+- **REJECTED by the user, reverted: raising a frozen waistband after the drape.** It warped the garment to cover what the body showed (a centre-back spike no tailor would cut); the answer was another garment, a thong (AGENTS.md, "What would a real tailor do?"). The original note: (2026-12-15, 1.0.0.3; the user: the back "sits very low, revealing the
+  butt crack"): the band is MD's frozen piece, so its drape is its placement. `tools/santa_enchantress_raise_band.py`
+  moves the approved drape's band to the new pattern's (a high-back contour band, +30 mm at the CB) without re-draping.
+  Keep the band's lower half exactly as draped: stretching it all (twice) moved the rows at the waist seam and the
+  thick band's lining crossed the panels' tops 616-641 times; with the lower half kept, 0. Rebuilt hem fur came out
+  with 2 zero-area triangles (the export welds them now) and a folded UV island at the slit's top (cut there).
+- **A concealed zip still needs drawing** (fresh eyes on 1.0.0.3): with no line below the belt, the reviewer could
+  not see how the skirt goes on over the hips. Draw the closed seam, lap and pull of every concealed closure.
+
+- **A thong cut from our released leotard: DISCARDED by the user** (2026-12-15, Santa's Enchantress: "none of these look good"; the script was deleted). The technique notes stand as notes only.
+  Underwear that shows by design (a whale tail over a low skirt) is cut from a released skin-tight piece, the way a
+  maker cuts one garment from another: lift the shipped mesh and weights, cut along a waist line (split every edge the
+  height field crosses, delete above), re-cut the back with a second field, bind the cut edges. Lessons: start the back
+  re-cut where only the band runs (behind the leg line's peak it left flaps of the back panel); a binding tube centred on
+  a cut edge crosses its own cloth 1,270 times: place it past the edge along the cloth's surface (edge x skin normal,
+  not a fixed axis); an elastic band takes the outermost depth across its width, or the cut edge under it pokes
+  through; a thong under a fitted skirt needs to be underwear-thin (the leotard sat 4-6 mm off, the room under the
+  waistband is 2.5-3.8 mm): one uniform shift toward the skin, never a local one.
+
+
+### 2026-12-15 · Release · Mosh Pit: the crop top and cutoffs as their own camp clothes items
+
+The user asked for the Mosh Pit top item's two garments as separate camp clothes items, for mixing with other outfits.
+Done as the Tangerine Tide Tee and Skirt were (2026-12-14): new projects `mosh-pit-crop-top` and `mosh-pit-cutoffs`,
+their meshes exported unchanged from the workbenches (`tools/export_mosh_pit.py -- --item crop|cutoffs`, Body Types 1
+and 3; 24,939 + 22,282 = the top's 47,221 triangles), distance versions by `make_lods.py`, `textures_from:
+mosh-pit-top`, and each its own half of the underwear masks (bra for the crop top, panties for the cutoffs). Pak 90.4
+to 94.2 MB [measured].
+- `exportlib.export_item(..., part_of=True)`: an item made of some of a collection's pieces; the check that the list and
+  the collection match became "every listed piece is held".
+- `bundle.share_textures` kept the copy whose path sorted first, so the Crop Top took the top's maps and the released
+  top's texture paths moved (and a Toolkit sync left four `EXTRA` DDS files). It now keeps the first member's copy in
+  the bundle's order (a unit test). Moving a stale folder out of the Toolkit workspace takes its meshes with it: sync
+  again after.
+- Mosh Pit predates the garment review (2026-12-04): none of its items has `review/audit.md`, so deploy refused;
+  1.0.0.19 went in with `--skip-audit` on the user's word.
+
+### 2026-12-15: a "tilted" MD drape read level in game (pattern-from-description, pocket skirt)
+
+- The blind machinist's run 2 skirt measured 2.4 cm higher at the back band and 3.4 cm at the back hem than at the
+  front, against the floor in the bind pose (my own re-measure of `pocketskirt2-draped.obj` agrees). It was
+  reported as a fault, sent back to the tailor after run 1, and accepted after run 2 only on the user's word. In game
+  (Pattern Test Skirt) the user: "it's not sitting at an angle. it's fairly level."
+- Lesson: a floor-level height table is the wrong test of a fault. The eye judges a band against the body's own
+  waist and seat, not the floor, and a tilt of about 6 degrees front to back doesn't show. Before calling a
+  tilt a fault, look at it on the body (side view) or in game.
+- Outcome, the user, 2026-12-15: "overall the skirt looks good." This was the first piece customised from scratch
+  through the whole staged flow (`docs/pattern-from-description/process-flow.md`): blind tailor (3 patterns), blind
+  MD machinist (2 runs, 23 unpleated strips), pleats faked at assembly as crisp steps on the strip seams
+  (`tools/pouch_skirt_item.py`), with the pocket face and rings modelled directly. Stopped there; nothing committed.

@@ -1,0 +1,34 @@
+{
+ "tris": {
+  "belt": 11892,
+  "buckle": 1840
+ },
+ "crossings_self": {
+  "SE_Belt": 0,
+  "SE_Buckle": 0,
+  "SE_Skirt": 0,
+  "SE_BeltLoops": 0,
+  "SE_SkirtBow": 0,
+  "HUM_F_NKD_Body_A_Mesh": 0
+ },
+ "crossings_between": {},
+ "band": {
+  "half_length_mm": 467.1,
+  "face_mm": 46.6,
+  "ring_cut_mm": 0.0
+ },
+ "buckle_mm": {
+  "width": 72.0,
+  "height": 56.8,
+  "depth": 4.0
+ },
+ "tip_mm": {
+  "past_frame": 95.0,
+  "thick": 2.5
+ },
+ "clearance_mm": {
+  "band_skirt": 0.61,
+  "belt_loops": 0.33,
+  "buckle_belt": 0.3
+ }
+}

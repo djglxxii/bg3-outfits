@@ -1,0 +1,36 @@
+{
+  "shader": "CHAR_BASE_AlphaTest",
+  "normal_encoding": "bg3-ag",
+  "mask_slots": [
+    "Underwear_Bra",
+    "Nipple Covers"
+  ],
+  "colors": {
+    "Cloth_Primary": [
+      0.7409,
+      0.0089,
+      0.0195
+    ],
+    "Cloth_Secondary": [
+      1.0,
+      0.9738,
+      0.8645
+    ],
+    "Cloth_Tertiary": [
+      0.8507,
+      0.0105,
+      0.0179
+    ],
+    "Leather_Primary": [
+      0.0214,
+      0.02,
+      0.0228
+    ],
+    "Metal_Primary": [
+      1.0,
+      0.6347,
+      0.1233
+    ]
+  },
+  "textures_from": "santa-enchantress-clothes"
+}

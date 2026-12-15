@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SantaEnchantressGloves",
+  "name": "Santa's Enchantress Gloves",
+  "author": "djgLXXII",
+  "description": "An original underwear outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "026ead03-d376-4ed4-a0c4-ab6900169a5c",
+  "template_uuid": "e248ef83-9c13-4794-ac6c-0e92ccd2fb12",
+  "display_handle": "h27a1ecefg8699g4d54gb8a1g62631a028b0d",
+  "description_handle": "h3219d6fag854eg414egb33dg0fcaa75fa28f",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

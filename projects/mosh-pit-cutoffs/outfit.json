@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "MoshPitCutoffs",
+  "name": "Mosh Pit Cutoffs",
+  "author": "djgLXXII",
+  "description": "Ripped denim cutoffs with frayed hems and a leather belt.",
+  "version": [
+    1,
+    0,
+    0,
+    18
+  ],
+  "uuid": "0d32125f-6014-47d8-865a-fc2181837e3c",
+  "template_uuid": "7e228544-f7fa-432c-a196-108631836e63",
+  "display_handle": "h6812a908gf149g475cg96d6g547ad1039448",
+  "description_handle": "hcbecc7b0g4992g4c50gbe47ga890a21ebc5a",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_FS"
+  ]
+}

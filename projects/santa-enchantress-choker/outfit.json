@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "SantaEnchantressChoker",
+  "name": "Santa's Enchantress Choker",
+  "author": "djgLXXII",
+  "description": "An original underwear outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "503e4656-f871-472b-a67f-b50c08b728b2",
+  "template_uuid": "059e92ce-6d44-4123-bfc7-3ee4f875f686",
+  "display_handle": "h2cc76e81g8b32g4c46gaf0fge3b70be41d64",
+  "description_handle": "h01d8e0f2g9ba0g4095g9fc2g951a23ac88d4",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

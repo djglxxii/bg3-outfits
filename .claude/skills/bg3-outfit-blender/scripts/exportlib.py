@@ -143,7 +143,7 @@ def build(name, pieces, material, rig, skin=False, unique=(), apart=(), against=
 
 
 def export_item(project, collections, meshes, *, body="HUM_F", material="Export", unique=(), apart=(),
-                joints=({}, {}), against=None, rig="Armature", larian_uv=False):
+                joints=({}, {}), against=None, rig="Armature", larian_uv=False, part_of=False):
     """Export the item of `project` (a projects/<slug> path): `meshes` is [(suffix, [piece names in order]), ...], each
     becoming <body>_ARM_<Module>_<suffix>, in that order in the GR2. `joints` = ({suffix: n}, {(suffix, suffix): n}) are
     crossing pairs at rest that are there by design, as the model script counted them; `against` = {suffix: n} triangles
@@ -151,14 +151,16 @@ def export_item(project, collections, meshes, *, body="HUM_F", material="Export"
     review/export-check[-<suffix>][-<body>].json (the body named for every body but HUM_F, so a second body's export
     leaves the first's checks alone); returns {mesh name: (GLB vertices, triangles)}. `larian_uv`: the mesh keeps a Larian
     garment's own UV layout (the Harlequin coat, 2026-12-10: 6 of its faces collapse in Larian's layout too), so the
-    check's "every face has UV area" fail is a warning, as for a skin piece."""
+    check's "every face has UV area" fail is a warning, as for a skin piece. `part_of`: the item is some of the collections'
+    pieces, shipped also as an item of their own (Mosh Pit's Crop Top and Cutoffs, 2026-12-15): every listed piece must
+    be held, and the rest may be left out."""
     project = Path(project)
     if f"{body}_NKD_Body_A_Mesh" not in bpy.data.objects:
         raise RuntimeError(f"{body}: not this workbench's body")
     module = json.loads((project / "outfit.json").read_text(encoding="utf-8"))["module"]
     held = {o.name for c in collections for o in bpy.data.collections[c].objects if o.type == "MESH"}
     listed = [n for _, pieces in meshes for n in pieces]
-    if held != set(listed) or len(listed) != len(set(listed)):
+    if (not set(listed) <= held if part_of else held != set(listed)) or len(listed) != len(set(listed)):
         raise RuntimeError(f"{module}: the export list and {collections} differ: not exported {sorted(held - set(listed))}, "
                            f"not in the collections {sorted(set(listed) - held)}, or a piece is listed twice")
     ns = checks()

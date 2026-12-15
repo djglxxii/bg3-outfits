@@ -1,0 +1,14 @@
+{
+ "triangles": 7412,
+ "band_cm": [
+  156.6,
+  158.6
+ ],
+ "length_round_mm": 386,
+ "bell_lean_deg": 0,
+ "least_offset_off_largest_neck_mm": 0.46,
+ "self_crossings": {
+  "SE_Choker": 42
+ },
+ "crossings_with_body": 0
+}

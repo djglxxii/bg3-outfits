@@ -1,0 +1,92 @@
+{
+ "angle_deg": 70.0,
+ "ring_mm": 90.0,
+ "band_mm": 14.0,
+ "depth_mm": 2.5,
+ "tab_w_mm": 12.0,
+ "leather_mm": 1.0,
+ "fold_out_mm": 6.0,
+ "crossings": {
+  "rings_skirt": 0,
+  "tabs_skirt": 0,
+  "rings_tabs": 0,
+  "rings_body": 0,
+  "tabs_body": 0,
+  "rings_tee": 0,
+  "tabs_tee": 0
+ },
+ "ring_off_skirt_mm": {
+  "max": 20.4,
+  "p90": 11.8,
+  "median": 6.1,
+  "min": 1.69
+ },
+ "tab_off_skirt_mm": {
+  "max": 7.7,
+  "p90": 6.1,
+  "median": 2.8,
+  "min": 0.12
+ },
+ "triangles": {
+  "rings": 6144,
+  "tabs": 8944
+ },
+ "assemblies": {
+  "L0": {
+   "angle": 70.0,
+   "facing": 64.0,
+   "slope": -0.3251,
+   "curve_per_m": -3.79,
+   "mean_gap_mm": 5.61,
+   "max_gap_mm": 14.59,
+   "centre_mm": [
+    183.7,
+    57.4,
+    1137.4
+   ],
+   "tab_top_m": 1.1934
+  },
+  "L1": {
+   "angle": 71.0,
+   "facing": 73.0,
+   "slope": -0.2447,
+   "curve_per_m": -7.19,
+   "mean_gap_mm": 6.2,
+   "max_gap_mm": 21.85,
+   "centre_mm": [
+    221.6,
+    69.3,
+    1035.5
+   ],
+   "tab_top_m": 1.0851
+  },
+  "R0": {
+   "angle": 70.5,
+   "facing": 62.5,
+   "slope": -0.3206,
+   "curve_per_m": -2.75,
+   "mean_gap_mm": 4.15,
+   "max_gap_mm": 13.85,
+   "centre_mm": [
+    -184.0,
+    56.5,
+    1137.4
+   ],
+   "tab_top_m": 1.1934
+  },
+  "R1": {
+   "angle": 70.0,
+   "facing": 68.0,
+   "slope": -0.2793,
+   "curve_per_m": -2.58,
+   "mean_gap_mm": 4.46,
+   "max_gap_mm": 14.66,
+   "centre_mm": [
+    -215.7,
+    70.6,
+    1035.9
+   ],
+   "tab_top_m": 1.085
+  }
+ }
+}

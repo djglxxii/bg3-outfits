@@ -1,0 +1,55 @@
+{
+ "triangles": 3468,
+ "knots": [
+  {
+   "height_cm": 133.7,
+   "side": 1,
+   "width_mm": 28.9,
+   "height_mm": 22.0,
+   "relief_mm": 3.7
+  },
+  {
+   "height_cm": 133.7,
+   "side": -1,
+   "width_mm": 28.3,
+   "height_mm": 21.9,
+   "relief_mm": 3.7
+  },
+  {
+   "height_cm": 128.0,
+   "side": 1,
+   "width_mm": 29.3,
+   "height_mm": 20.8,
+   "relief_mm": 3.2
+  },
+  {
+   "height_cm": 128.0,
+   "side": -1,
+   "width_mm": 29.1,
+   "height_mm": 20.8,
+   "relief_mm": 3.3
+  },
+  {
+   "height_cm": 122.1,
+   "side": 1,
+   "width_mm": 29.5,
+   "height_mm": 20.5,
+   "relief_mm": 3.4
+  },
+  {
+   "height_cm": 122.1,
+   "side": -1,
+   "width_mm": 28.4,
+   "height_mm": 20.4,
+   "relief_mm": 3.5
+  }
+ ],
+ "crossings_self": {
+  "SE_Frogs": 0,
+  "SE_Bustier": 0,
+  "body": 0,
+  "SE_BustierFur": 0,
+  "SE_BustierFurCards": 0
+ },
+ "crossings": {}
+}

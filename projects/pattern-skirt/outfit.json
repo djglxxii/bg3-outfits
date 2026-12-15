@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "PatternSkirt",
+  "name": "Pattern Test Skirt",
+  "author": "djgLXXII",
+  "description": "A pleated leather mini skirt with a front pocket.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "b779234f-c0ff-4c6b-9df8-60e6acf28098",
+  "template_uuid": "23cf25f3-6c5a-412b-ad62-6fd564cb743b",
+  "display_handle": "he8160d9cgd5c1g4aeeg81a9gbdc5473e8904",
+  "description_handle": "hd03d85eage0deg4283g9226g1704f719e45a",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}
