@@ -12,13 +12,30 @@ references and `tools/` for methods and scripts, the skill's `references/failure
 by heading or by word; don't read a guide whole. If we have, start from that
 and say which one. If we have not, say so, and say what you searched. (The user, 2026-12-12.)
 
-## What would a real tailor do? Never warp clothing around the body
+## What would a real tailor do? Make the garment as a garment: never shape it to the body
 
 The user, 2026-12-15, after the Santa's Enchantress skirt was pulled up into a point at the centre back to cover what
 the body showed: "you went the direction of modifying the clothing to match the body, you cant do that ... never ever
 do this." It has happened again and again. **Never change a garment by warping, pulling, pushing or reshaping its
 mesh around the character model**: no edge raised or lowered to follow a fold of the body, no band dipped into a
 hollow, no vertices moved to cover or uncover skin, no surface bent to dodge a clip.
+
+**This applies to how a garment is made, not only to how it is fixed.** The user, 2026-12-17, on the Crosswind
+leotard, whose armholes and neckline were traced on the skin: "even the neck area looks like you're cutting around
+rather than making a smooth oval/circular opening ... I do not understand why you keep violating this mandate." A
+garment is designed and cut as a garment, then put on the body. The body only tells you its size and where it sits.
+
+- **No edge, opening or seam may take its shape from the body.** An outline made of points pressed onto the skin, an
+  armhole that follows the armpit's folds, or a neckline set at heights read off the neck all break this rule, as much
+  as moving vertices does. So does a method that does this by design, even one that passed in game. Don't inherit it.
+- **Make the garment whole first, then cut its openings as shapes a maker would cut.** For example: a neckline is a
+  smooth oval or circle (a centre, two radii and a tilt: an oval cylinder through the garment, so it is an oval seen
+  along the cut and rises over the shoulders with the cloth), an armhole is one leaning flat cut, and a window is a
+  rounded rectangle. The released tanks (Mosh Pit, Hello Owlie) do this: a closed tube, its arm gaps closed like a
+  sleeve cap, cut by planes. Place each shape by its own few numbers, chosen from the design.
+- **Check every opening against its shape before showing it.** Measure how far its edge strays from that shape, in
+  mm: a flat cut from its plane, an oval from its oval seen along the cut, a window from its rounded rectangle. An edge that wanders in and out with the body is wrong, however it looks worn.
+- **Fix a fault in an opening by changing the shape's numbers.** Never adjust the edge to suit the body near it.
 
 Every change to a garment, and every fix for something the body does to it, starts with one question, asked in
 these words: **"What would a real tailor do?"** Then:
