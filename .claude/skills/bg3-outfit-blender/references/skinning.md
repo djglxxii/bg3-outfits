@@ -329,6 +329,11 @@ every idle frame on the nearest vertex's (257 pairs), and came at most 1 mm out 
   crossings with the crop top under it in the elf's and human's idle and walk (HUM idle 1,513 to 808, ELF 2,787 to
   1,161) [measured]. The synthetic poses showed no difference (0–30 either way): only the game's loops told the two
   apart. On another body those carried weights need two corrections (`other-bodies.md` §6).
+- **Larian's garments carry the body's weights at the bust, armpit and neck.** The share of a vertex's weight that
+  differs from the skin point nearest it, for the median vertex of a part: 0.012 at the bust, 0.027 at the armpit,
+  0.031 at the neck (worst tenth of a part's vertices: 0.03, 0.09, 0.08), over 1,318 chest-covering parts, jackets
+  and coats included (0.01-0.13 at the armpit). No bones of their own except cloak bones (22 parts) [measured]
+  (`docs/developer-handbook.md`, 2026-12-18, "What Larian does at the bust, armhole and neck").
 - **A long-sleeved garment masks `Shoulders` (30)** as well as the upper and lower arm, once a ray check shows the
   region lies wholly under it. Skin behind the armpit is a mask fault, not a weight fault (`other-bodies.md` §6).
 - **Hardware that grips cloth takes that cloth's weights** at their joint centre (a garter clip and its button on a

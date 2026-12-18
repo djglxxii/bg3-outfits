@@ -66,6 +66,27 @@ straight one went into the thigh: 49 crossings).
 top bridges the spine about 13 mm; the leotard about 9.5.
 
 ## 2. The bust
+**First decide whether the torso is hidden; Larian hides it under most garments and gives the garment its own chest.**
+Measured on 291 of Larian's Body Type 1 garments at rest (`docs/developer-handbook.md`, 2026-12-18, "What Larian does at the bust, armhole and neck"; data in `reference/game/catalog/_study/bust-arm-neck/`):
+- 157 switch the `Torso` off (138 the shoulders, 118 the upper arms). On those the cloth at the fullest point of the
+  bust is 5.4 mm inside the nude skin (median; a quarter 16 mm or more inside) and 21 mm off the skin at the centre
+  front, level with its own bust points: one straight front with no cleft (the body's is 36 mm deep) [measured].
+- Garments worn over the visible body (tops, bodices, bras) sit 5.8 mm off the bust (p10 2.4) and still bridge: the
+  centre dips 14 mm behind the cloth's bust points [measured].
+- Under the bust neither kind turns in: 8-10 mm off the skin 6 cm below the fullest point, 5-7 mm at 10 cm
+  [measured].
+- Edges over the bust are 18.5 mm on the first kind and 13.4 mm on the second (medians) [measured].
+
+The same shape holds on the studied mods' garments made for this body (62 parts of 45 garments from 12 mods; fits for
+fuller busts left out): 5.6 mm off the fullest point, 21.6 mm off the skin at the centre front, 8.7 mm off 6 cm under
+the bust and 5.0 mm at 10 cm (medians), with the body's weights [measured]. So three things are constant whoever made
+the garment: about 6 mm of air at the bust on a visible body, a front that bridges the centre, and cloth that meets
+the ribs gradually under the bust. Hiding the torso under a flatter chest is Larian's alone (9 of those 62).
+So for a top that covers the bust: mask the torso when the garment covers the whole region, build the chest as the
+garment's own form (bridged across the centre, filled under the bust, as coarse as the body), and keep the dome and
+clearance work below for garments that leave the body drawn. Nothing of ours has been built this way yet; the
+numbers are Larian's, at rest.
+
 
 **Nipples under tight cloth are a dome on a fit body, not smoothing.** The body stays drawn under a camp
 body, so the cloth must clear the real tip. HUM_F's stands 3.9 mm over a 5 mm blur of the breast and is
@@ -215,6 +236,12 @@ outline row by row against the sheet (sub-pixel, the exported mesh's front view)
 options with their cover: they chose one (`projects/aerobics/review/groin-options.png`). An overlay at a
 glance misled.
 
+**Larian keeps cloth out of the armpit and drops the sleeve seam.** On its garments the nearest cloth to the armpit
+point (x 0.159, y 1.403 in the catalogue's frame) is 39 mm away (median); cloth that comes within 35 mm stands 8 mm
+off the skin and 10 mm below the point. A separate sleeve's top edge runs from the shoulder (14 cm out, y 1.53)
+down to y 1.36, about 4 cm under the armpit, and is welded to the body piece or tucked up to 10 mm under its edge
+(34 sleeves). The shoulder top carries 9.5 mm of air [measured, rest pose, one landmark] (`docs/developer-handbook.md`, 2026-12-18, "What Larian does at the bust, armhole and neck"). Set an armhole's
+lowest point and a sleeve's underarm by these before fitting anything into the armpit's folds.
 ## 5. Edges
 
 - **A turned edge's facing takes two segments.** One straight step from rim to depth (8 mm) crossed the shell
@@ -247,6 +274,9 @@ glance misled.
   thickness from its drawn height: band + 2 × (gap + thickness).
 
 ### A collar, stock or band at the neck
+- **Larian's collars stand off the neck: 13 mm (median of 50, a quarter under 7 and a quarter over 20), weighted to
+  the chest, the two scapulas and the neck as the skin beside them** [measured] (`docs/developer-handbook.md`, 2026-12-18, "What Larian does at the bust, armhole and neck"; data in `reference/game/catalog/_study/bust-arm-neck/`).
+
 
 - **Close the garment; don't cover the hole.** An opening that a covering piece has to hide is a fault of the garment
   (`docs/garment-review.md` §3). A stand collar built with its ends 24 degrees off the centre showed skin beside the

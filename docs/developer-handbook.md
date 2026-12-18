@@ -12934,3 +12934,44 @@ Tooling fixes made on the way:
   instead of the bare body.
 - Decided by the user, 2026-12-18: notes only ("just write these notes into the handbook"). No test drape.
 - Status: open; untested ideas, to try only on the user's word
+
+### 2026-12-18 · Modelling · What Larian does at the bust, armhole and neck (catalogue study, measured, nothing built)
+
+- Area: Modelling, Skinning. Asked by the user: scan the catalogue for common techniques where we struggle (tight
+  tops at the bust and arm; jackets and coats).
+- Measured on 1,318 chest-covering parts of 291 Larian Body Type 1 garments (the catalogue's vanilla set), against
+  the nude HUM_F body. Scripts, per-part table and figure: `reference/game/catalog/_study/bust-arm-neck/`
+  (`measure.py`, `parts.jsonl`, `layers.py`, `bust_sections.png`). Mods left out of the numbers: 72 of their bust
+  parts sit 32-42 mm off this body's bust (made for another bust).
+- **The torso is switched off under most garments, and the garment has its own flatter chest.** 157 of 291 hide the
+  torso (138 the shoulders, 118 the upper arms). On those (94 cloth and leather parts over the bust) the cloth at the
+  fullest point of the bust is 5.4 mm INSIDE the nude skin (median; a quarter are 16 mm or more inside), and 21 mm
+  off the skin at the centre front. The cloth's centre is level with its own bust points (median dip 0.0 mm; the
+  body's is 36 mm): one straight front, no cleft.
+- **Garments worn over the visible body (53 parts: tops, bodices, bras) sit 5.8 mm off the bust (median, p10 2.4)**
+  and still bridge: the centre dips 14 mm behind the cloth's bust points against the body's 36.
+- **Under the bust the cloth does not turn in.** Both groups: 8-10 mm off the skin 6 cm below the fullest point,
+  5-7 mm at 10 cm. It drops from the bust and meets the ribs gradually.
+- **Weights are the body's.** Share of a vertex's weight that differs from the skin point nearest it, median vertex
+  per part: bust 0.012, armpit 0.027, neck 0.031 (worst tenth of vertices: 0.03, 0.09, 0.08). No extra bones except
+  cloak bones (22 of 1,318 parts).
+- **The mesh is coarse over the bust**: median edge 18.5 mm on garments that hide the torso, 13.4 mm over the
+  visible body.
+- **Armhole:** nearest cloth to the armpit point (0.159, 1.403) is 39 mm away (median); where cloth is within 35 mm
+  it stands 8 mm off the skin and 10 mm below it. A separate sleeve's top edge runs from the shoulder (x 0.14,
+  y 1.53) down to y 1.36, about 4 cm under the armpit, and lies 0-10 mm from the body piece (welded, or tucked
+  under its edge; 34 sleeves). Shoulder top: cloth 9.5 mm off.
+- **Jackets and coats are one layer, with the under-layers only where they show.** Share of a coat's torso area
+  with another part beneath it: 0.30 (jacket 0.18, tunic 0.13). The frock coat (`HUM_F_CLT_MiddleClass_Body_A_0`):
+  waistcoat = two front pieces of 675 triangles, shirt = a collar and a plastron in the V, sleeves = a plain tube
+  welded to the coat, 714 triangles the pair, folds in the normal map. Coat bodies are single sheets, doubled only
+  at lapel, collar and cuff.
+- **Collars stand off the neck**: 13 mm (median, 50 collars), weighted to Chest, the two Scapulas and Neck as the
+  skin near them.
+- Added the same day, at the user's question: the mods' parts made for this body (62 parts, 45 garments, 12 mods;
+  Queen, Princess and Squishe fits left out) match Larian's over-the-body numbers: 5.6 mm off the fullest point,
+  21.6 at the centre front, 8.7 at 6 cm under, 5.0 at 10 cm, the body's weights. Only 9 hide the torso. They hold
+  almost no jackets or fitted sleeves (one bolero).
+- Limits: rest pose only; nothing here was built or seen in game by us. The armpit numbers use one landmark and a
+  35 mm ball. "Inside the skin" is measured to the nude body, which those garments hide.
+- Status: folded into the skill's references/close-fitting.md (§2 "The bust", §4, "A collar, stock or band at the neck"), references/skinning.md ("Sleeved tops"), references/modelling.md ("One garment over another, inside one item"), references/marvelous-designer.md (§2) and references/mod-patterns.md (2026-12-18)

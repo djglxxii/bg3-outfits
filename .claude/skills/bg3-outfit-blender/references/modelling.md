@@ -353,6 +353,12 @@ sleeves let out 15-38 mm [measured] and read "far too bulky"; it was dropped (`p
 The game cannot hide another item's under-layer. The techniques below are for layers inside one item (a waistcoat over
 a shirt, a coat built into a suit). They were learned on that coat and on the suit under it.
 
+- **Larian builds a layered look as one layer, with the under-layers only where they show.** Share of the torso area
+  that has another part beneath it: coats 0.30, jackets 0.18, tunics 0.13 (medians). Its frock coat
+  (`HUM_F_CLT_MiddleClass_Body_A_0`) has a waistcoat of two front pieces (the right one 675 triangles), a shirt that is a
+  collar and a panel in the V, and sleeves that are one plain tube welded to the coat (714 triangles the pair) with
+  their folds in the normal map. Coat bodies are single sheets, doubled only at lapel, collar and cuff [measured]
+  (`docs/developer-handbook.md`, 2026-12-18, "What Larian does at the bust, armhole and neck"). Model an under-layer as the pieces seen in the opening, not as a whole garment to be cleared.
 - **Check the under-layer's bulk against the outer piece before choosing it.** A full shirt sleeve stood 36-39 mm
   outside the coat's fitted sleeve; the torso needed 12-18 mm and the collar 26 mm. Change the under-layer (a plain
   sleeve under a coat) before letting the outer one out.

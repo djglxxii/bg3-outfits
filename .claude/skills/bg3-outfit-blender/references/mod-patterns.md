@@ -43,6 +43,9 @@ starting choice, and record the in-game result in `docs/validation.md`.
   to a strap or end in a collar (`docs/third-party-mod-study.md`, "Thickness, bust and neck"; `modelling.md`, "Cloth
   has two faces").
 
+- **What Larian does at the bust, armhole and neck, measured across 291 garments:** the torso hidden and a flatter,
+  bridged chest; cloth clear of the armpit with a dropped sleeve seam; the body's weights; coats as one layer
+  (`close-fitting.md` §2 and §4, `skinning.md`, "Sleeved tops", `modelling.md`, "One garment over another").
 - **A catalogue of the game's own garments by wearer:** FearTaylor's Camp Clothes ships templates for vanilla NPC
   outfits under the NPCs' names. Search it for an example or a garment to cut from
   (`modelling.md`, "Finding a game garment by the item's name").

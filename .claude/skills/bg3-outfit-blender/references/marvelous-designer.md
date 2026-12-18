@@ -60,6 +60,13 @@ The drape is made over the limb as it is worn: the skin piece, the sock, the sho
 draping. A later change to any of them means a new drape. `tools/md_tube_drape.py avatar` exports one side of the worn
 limb and the body above it from the workbench, and prints the room round the limb's axis at each height.
 
+- **For a jacket or coat, the target is Larian's, and the bare body is the wrong form to drape on.** Its fronts
+  run straight across the bust (21 mm off the skin at the centre, on or inside the bust points), stand 8-10 mm off
+  6 cm under the bust instead of turning in, stay 4 cm clear under the armpit, and carry sleeves that are plain
+  tubes with painted folds, on edges of about 18 mm [measured on Larian's garments, rest pose] (`docs/developer-handbook.md`, 2026-12-18, "What Larian does at the bust, armhole and neck";
+  `close-fitting.md` §2 and §4, `modelling.md`, "One garment over another"). Untested by us: drape the body of the
+  jacket over a form with the bust bridged and the under-bust filled to those numbers, with the torso masked;
+  build sleeves, collar and lapels by construction; bring the drape in at the body's density, not the solver's.
 - **A drape copies the layer under it.** At 3 mm collision distance a waistcoat took its shirt's asymmetry (armholes
   2.1 mm apart at the median, 6.8 at worst, where the game shirt was 7.2 mm off its own mirror) and the flat strips of
   its back. Before draping over a generated or game layer, check that layer's symmetry and smoothness where the new
