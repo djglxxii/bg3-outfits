@@ -378,6 +378,13 @@ to end its report with "bench notes" (what worked, what failed, the exact calls)
 the game saves them to `docs/pattern-from-description/md-bench-book.md`, checks them against the run's step log,
 and folds the proven ones into the workshop notes. The book stays neutral: only how Marvelous Designer behaves.
 
+**The session that writes the job sheets uses the faults table too** (2026-12-17). The machinist never sees it: it
+names our garments, and the workshop notes are its only sheet. But before drafting a job sheet, read the tables in
+the outfit skill's `references/failure-modes.md`, "Marvelous Designer", for the steps the job has, so the job
+doesn't ask for something marked open there (a pleat held by a seam, a dart folded inward) without saying so. When
+a report comes back with a fault, search that section before writing a follow-up. When bench notes are saved to the
+bench book, add each newly solved problem as a row there, tagged "bench" with the run.
+
 ## The translation pass: from the tailor's pattern to a build sheet (the user, 2026-12-14)
 
 A standing step between the tailor and any building. The tailor's pattern is advice from a design consultant, not

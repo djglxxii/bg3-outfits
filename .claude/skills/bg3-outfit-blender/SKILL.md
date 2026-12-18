@@ -210,7 +210,7 @@ Stage guides (open the section you need, found by its heading):
 - `references/made-before.md`: released outfits' pieces, by kind. Stage 1 looks here first.
 - `references/modelling.md`, `skinning.md`, `uv-layout.md`, `texturing.md`: stages 3 to 6.
 - `references/pattern-drafting.md`, `marvelous-designer.md`: stage 2b, drafting and draping; `docs/drape-tools.md`
-  for the tools' quirks.
+  for the tools' quirks; solved MD problems: `failure-modes.md`, "Marvelous Designer" (read a step's table before the step).
 - `references/painted-textures.md`: stage 6 when the look comes from the user's image model.
 - `references/release.md`: stage 11, icons, thumbnail, listing, Toolkit sync, Publish Local audit.
 - `references/pipeline-scripts.md`: the per-outfit scripts, the libraries and their conventions.
@@ -236,7 +236,7 @@ Technique:
   the reference pack; `docs/pieces-file.md` for the pieces file written at intake.
 - `references/mod-patterns.md`: what well-made mods do, and which of it needs builder work.
 - `references/blender-recipes.md`: tested bpy snippets (weights, posing, the export scene, LODs).
-- `references/failure-modes.md`: symptom, cause, fix. Search it for the symptom as soon as something goes wrong.
+- `references/failure-modes.md`: symptom, cause, fix. Search it for the symptom as soon as something goes wrong, before a second attempt; add a row when a new fault is solved.
 
 Read-only scripts (system Python): `scripts/inspect_build.py` (GLBs, DDS headers, the deployed pak),
 `scripts/nm_bands.py` and `scripts/nm_region.py` (a normal map's folds and weave, per panel or body region).

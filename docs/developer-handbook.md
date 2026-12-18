@@ -12291,3 +12291,131 @@ to 94.2 MB [measured].
   through the whole staged flow (`docs/pattern-from-description/process-flow.md`): blind tailor (3 patterns), blind
   MD machinist (2 runs, 23 unpleated strips), pleats faked at assembly as crisp steps on the strip seams
   (`tools/pouch_skirt_item.py`), with the pocket face and rings modelled directly. Stopped there; nothing committed.
+
+### 2026-12-17 · Marvelous Designer · What a beginner MD tutorial adds to our guide (video, nothing tested)
+
+- Source: ProductionCrate, "EVERYTHING You Need to Know about MARVELOUS DESIGNER" (2025-02-23), transcript in
+  `docs/marvelous-designer-transcript.md`. Hand-made in the MD UI by a 3D artist, not a tailor; none of it tried here.
+- Most of it we already do (real patterns first, mirrored linked pieces, matched seam lengths, coarse particles to
+  place and fine to finish, weights copied from a similar garment by name).
+- New to us [video, not tested]:
+  - Sew in stages: close a sleeve's underarm only after the open sleeve has fallen round the arm [16:00]; sew an open
+    front shut to settle the garment round the body, then delete that seam [19:10-19:55].
+  - Keep sewn lengths equal while resizing by moving the matching corner on every sewn piece together [13:40].
+  - Quilting as it is made: two layers sewn at the outline and at offset internal lines, inner layer a little smaller,
+    outer a little larger; then pressure, inner layer's normals flipped, pressure about 2 inner and 1 outer, raised
+    one unit at a time [23:15-28:50].
+  - High and low: export the fine drape, reduce the same mesh in MD (quad remesh, then the "Everywhere" reduction to
+    about 10k), don't simulate between the two, and bake the fine drape's normals onto the low mesh [33:00-38:40].
+    This is the bake our painted-textures guide names as the route to try for tight pieces.
+- Status: open; fold only if one of these is tried and works.
+
+### 2026-12-17 · Marvelous Designer · What a three-hour MD course adds to our guide (video, nothing tested)
+
+- Source: RenderRides, "The Ultimate Guide to Marvelous Designer | Complete Course" (2025-03-03), transcript in
+  `docs/ultimate-guide-marvelous-designer-transcript.md`. A 3D artist's tour of MD 2024-2025, not a tailor's. None of it
+  tried here; whether each has a Python call is not checked.
+- Searched our skill, scripts, bench book and handbook: none of the items below appears in them.
+- Worth trying, most useful first [video, not tested]:
+  - **Moving a drape to another body: fitting suit + retarget draping** [12:29-14:18, 06:12, 1:18:46]. A garment draped
+    on an avatar with a fitting suit can be redraped onto any other avatar with one. MD builds the suit itself on import
+    when the body is in a T or A pose; otherwise it is drawn by hand in minutes. Our rule today is to grade the pattern
+    and drape again (`marvelous-designer.md` §9, last bullet). Try it once on a Body Type 1 → Body Type 3 refit.
+  - **MD's own normal and occlusion bake** ("Everywhere", Material tab) [1:15:41]: bakes the drape's detail into maps for
+    the reduced mesh with no separate high mesh. A shorter route to the bake for tight pieces in `painted-textures.md`.
+  - **Quad grid remesh, then "remeshing to retopology" with a target count** [1:11:44-1:12:27]: a clean grid of quads
+    except at the pattern edges. An alternative to reducing the triangle budget with particle distance alone.
+    "Everywhere"'s mask brush deletes faces under other layers before the reduction [1:13:35].
+  - **Pleats as a maker sews them** [37:21-40:01]: the pleat fold tool folds a panel on its internal lines (knife, box,
+    accordion; fold angles 0-360 for strong pleats), and pleat sewing joins the folds to each other at the waistband, not
+    only to the band. Internal lines must be extended to the outline first.
+  - **Steam tool** [35:21]: paint shrinkage (negative) or stretch onto part of a piece. A tailor shrinks wool with an iron,
+    so it can count as construction, like a dart without a cut. Try it before a new seam line for a small shaping.
+  - **Internal-line fold strength and angle** [2:19:40, 2:54:53]: a pressed crease or a firm edge without a new piece.
+    Turning the fold off and setting a seam's strength to 0 hides a seam that a real garment wouldn't show [2:12:46].
+  - **Seam taping** on a hem or cuff keeps it from stretching or flaring [35:49, 2:27:57]. The bench book found the V
+    edges still stretched 3% with it.
+  - **Deactivate a finished piece and its sewing** rather than freezing it: no collisions, no simulation cost; hide it
+    with Shift+Q [1:57:02, 2:34:51].
+  - **Thin pieces that misbehave: cut them wider and make the extra a transparent fabric** (0% opacity); a cut-and-sewn
+    ellipse in transparent fabric holds an eyelet where a real hole lets the trim drift [46:27, 2:41:21]. Set a trim's
+    weight to 0 g so it doesn't drag the cloth [2:35:29].
+  - **Solver settings for layered garments** [1:00:12-1:04:42]: time step 1/fps; self-collision iterations 5 or more for
+    several layers; "layer based collision detection" on. Our tee study found the Fitting preset changed nothing.
+- Already ours: layers for what lies inside or over (pockets at 0 below the trousers' 1) [2:12:33]; lengthening a little
+  at a time and simulating between [2:04:31]; finishing at 5 mm particles and freezing [2:29:12]; real patterns as the
+  start; garments imported as patterns traced from their UVs [1:25:46].
+- Not for us: animation recording, wind keys, the Unreal live link, soft-body avatars (the game body doesn't give).
+- Status: open; fold only what is tried and works.
+- Hem seam taping (drapes q and r, same day; the user: "yes, try the hem taping on drape n"). MD's seam taping
+  (`pattern_api.SetPatternPieceSeamtaping`, `tape-hem=1` in `tools/crosswind_md_jacket.py`) on the whole hem band and
+  the fronts' lines sewn to it. Closed (q) it matched m; opened (r) the hem stood 91 mm off, against 86 without it.
+  Tape stops an edge stretching, but these hem corners don't stretch: the whole front tips forward from the bust, so
+  taping can't hold them.
+- Building from drape n with the collar on its own numbers (`collar-own=1` in `tools/create_crosswind_jacket.py`,
+  same day). The foot is the neck oval at a smooth height curve of the angle, the cloth trimmed to it, and its radius a
+  smooth curve at the cloth's outer envelope. Results:
+  - A plane (NH 1) left the band floating over a deep U, because the opened fronts cross the oval about 5 cm below
+    the back.
+  - NH 2 with the throat in the fit cut the sides too low: the trimmed strip ran out along the shoulder to x = 18 cm,
+    and the band's ends landed at her left side.
+  - Pushing the foot out point by point folded the band over itself.
+  - A smooth radius cleared the leather (0 crossings) but didn't fix the ends.
+  Lesson: the opened fronts' 5 cm sag at the throat is what the collar has to meet. One smooth curve can't take both
+  the sag and the back's height, so fix the sag in construction (a longer closure at the throat), not in the curve.
+
+## 2026-12-17 · Crosswind jacket · The blind tailor's redraft drapes as a jacket (run 2), paused before the gate
+
+- The jacket cut from Larian's coat would not hang over Body Type 1's bust (drapes e to r). Redrafted by a fresh
+  blind tailor (`docs/pattern-from-description/crosswind-jacket-pattern-1.md` to `-3.md`): a front strip and a
+  side-front on a curved seam over the outer bust carry the full-bust shaping, no darts.
+- Machinist run 1 failed because the tailor's back armhole sat at 13.5 from CB where the arm needs 17.5 (the back
+  stretched 25 per cent and dragged the fronts open and up); pattern 3 fixed it. Run 2 (`crosswind-jacket-md-report-2b.md`,
+  render `projects/crosswind-clothes/review/tailor-jacket/machinist-2.png`) reads as a jacket: fronts tacked at the
+  throat, back stretch 6 per cent. Faults left: the collar low, lopsided and pinched; the front yoke strained at the
+  tack corner; pleats flat; hem lying on the body.
+- Lesson [mine]: an MD .zfab has the fabric's physical values twice; run 1's machinist raised the bending in the
+  second block, which the drape never used. Check an edited fabric by its effect, not by reading the file back.
+- Lesson [mine]: "stretches 20 to 30 per cent under its own weight" was the pattern pulling, not the cloth; read
+  strain against where the pattern is short before blaming the fabric.
+- Paused at the stage 7 gate by the user ("We will drop here ... I most likely will accept this"). Saved:
+  `reference/game/crosswind/md-jacket/machinist-2/` (zprj, draped OBJ, measurements, figure).
+
+### 2026-12-17 · Marvelous Designer · The reason-machines "marvelous-designer-simulation-workflow" skill is not an MD guide (dead end)
+
+- Found: the user asked whether github.com/reason-machines/design-skills, `skills/marvelous-designer-simulation-workflow`,
+  holds anything for us. It does not. The repo is written by a bot that turns trending GitHub projects into a
+  `SKILL.md` each; this one was made from a "Marvelous Designer 13 unlock tool" (a licence crack), and says so in its
+  own warning. Its commands (`./md13 --unlock`, `--server`, `--batch-export`), its config file, its REST API and its
+  fabric presets belong to that tool or are invented: none is MD's interface. MD is driven by its own Python API,
+  which our scripts and the bench book already use. The three sibling skills (activation-analysis, unlock-analysis,
+  unlock-warning) describe the same kind of tool.
+- Rule: never download or run anything that skill links to (an unlock executable from an unknown page), and don't
+  install skills from that repo. Read only; nothing was downloaded but the skill's text.
+- Status: nothing to fold: no MD technique in it (2026-12-17)
+
+### 2026-12-17 · Marvelous Designer · Solved MD problems now have one look-up, in the faults table
+
+- Asked by the user: "should we create a md handbook for us to be able to look up for solved problems". The knowledge
+  existed in three places, none arranged by what you see: the MD guide (by method), the bench book (by run) and nine
+  rows scattered through the faults table's Blender section.
+- Done: `failure-modes.md` has a "Marvelous Designer" section, 92 rows in six tables (the bridge, solver and files;
+  making and sewing; placing; draping and settling; measuring; bringing in). Each row points to the guide's section or
+  the bench book's run. The nine old rows moved there. A new source tag, **bench**, marks what one machinist run saw.
+  Three rows are marked **open** (a dart's fold standing out, a pleat sewn as a seam opening flat, taping not
+  holding a V edge) so nobody spends a drape rediscovering them. The MD guide's opening now sends you there.
+- Rule: a new MD problem, once solved, gets a row there. The untested techniques from the two videos (entries above)
+  stay here until tried.
+- Status: folded into the skill's references/failure-modes.md ("Marvelous Designer") and references/marvelous-designer.md (opening) (2026-12-17)
+
+### 2026-12-17 · Tooling · The MD look-up is in the standing instructions
+
+- Asked by the user: make sure the working agent knows the MD faults section exists and how to use it.
+- Done: `AGENTS.md` ("Building a garment piece") names the section and three uses: read a step's table before the
+  step, search by symptom before a second attempt, never retry a row marked open; and it says to add a row the day a
+  new problem is solved. "Stop at 3" now puts our own table before the web search. The outfit skill's SKILL.md
+  (References), `references/stages.md` (2b), `docs/drape-tools.md` and `docs/pattern-from-description.md` (for the
+  session that writes job sheets) point to it.
+- Not changed: the machinist's workshop notes. They are neutral by rule and each version is approved by the user; the
+  faults section names our garments, so the machinist is not sent to it.
+- Status: folded into AGENTS.md, the skill's SKILL.md and references/stages.md, docs/drape-tools.md, docs/pattern-from-description.md (2026-12-17)

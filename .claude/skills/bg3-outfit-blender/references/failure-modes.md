@@ -16,6 +16,8 @@ Where each fact comes from:
   `C:\src\MoreHirelings`) and their publishing notes.
 - **report**: a garment-reconstruction research report the user supplied (2026-11-30); general method, not
   tested here unless another source is named beside it.
+- **bench**: the Marvelous Designer bench book (`docs/pattern-from-description/md-bench-book.md`), by run: what the
+  program did through its tools on that run. Seen once unless two runs are named.
 
 ## Reading a reference
 
@@ -326,12 +328,7 @@ Where each fact comes from:
 | Thousands of height steps along a turned edge, a seam or past a seam's end | Relief on one face of a fold only; ridges phased by the arc length of a traced seam that jogs; a one-sided feature past the line's end, where the side is noise | Raise both faces by distance from the fold; draw a straight seam straight; fade one-sided features at the line's ends (`texturing.md` §2) | tested |
 | A distance version reports a texture slide of hundreds of millimetres at 25 m | The slide is read at the level's nearest surface, which near a facing, a raised panel or a stack of strips is another layer | Read it beside the surface distance (under 3 mm there) before treating it as a fault (`blender-recipes.md` §4) | tested |
 | A fault found by the review can't be reproduced, or its fix changes nothing | The measure made it: the wrong edge measured, a diagonal strap against the hull at each height, a place where the body mesh stops | Measure it a second way before fixing (`docs/garment-review.md` §4) | measured |
-| Marvelous Designer stops answering during an import | A modal "Could not recognize UV borderline correctly": the piece has a folded-over triangle | Run `scripts/md_dialog_watch.py`; subdivide and relax without folding (`marvelous-designer.md` §9) | tested |
 | A boot's stiff shaft reads as a sock | It was built at an offset from the leg, so it follows the Achilles dip and ankle bones | Smooth it outward only on its own mesh (`modelling.md`, "Bridging hollows on a finished shell") | render |
-| Cloth in Marvelous Designer is thrown out through a garment it should lie under | Both layers are in the collision avatar | Append the outer garment as frozen cloth on an outer layer (`marvelous-designer.md` §8) | measured |
-| A placed band or gathered end springs back to flat size | It was placed shorter than its cut | Gathers come from a seam, a tack, an elastic or shrinkage (`marvelous-designer.md` §8) | measured |
-| `Simulate` raises an NVIDIA dialog after a project is reloaded, and nothing moves | The reload put the project on the GPU solver | Set the CPU solver after every load; settle before saving (`marvelous-designer.md` §8) | measured |
-| A piece drapes in the wrong fabric | `AddFabric` did not add at the end, so the old count named another fabric | Find the new fabric by name; check `GetFabricIndexForPattern` | measured |
 | The export fails on zero-area triangles in a game mesh or a thickened shank | A quad with three corners in a line, or one zero-length edge | Split from the middle corner; weld exact duplicates; test triangles (`modelling.md`, "Working on the game's mesh") | tested |
 | Divine drops weights on a tucked or blended part | Blending another garment's weights left 5-6 bones on a vertex | Cap at 4 and renormalise in the last script that blends (`skinning.md`, "Stacked layers at one place") | tested |
 | A rigid buckle crosses its belt in every frame | Each layer of the stack read slightly different weights | One weight field for the whole stack (`skinning.md`, "Stacked layers at one place") | measured |
@@ -340,10 +337,138 @@ Where each fact comes from:
 | A painted wrinkle from the front view shows on the back of the far leg | Occlusion judged by angle alone | A position pass (`painted-textures.md` §6) | measured |
 | Gathers or folds vanish where generated cloth was pushed off the skin | A per-column push lifts the valleys more than the crests | Move each fold out whole by the largest push across its width; better, make the garment in Marvelous Designer (`modelling.md`, Pitfalls) | review (Gladiatrix mini) |
 | Blender crashes (access violation) slicing a body | `bmesh.ops.bisect_plane` at some heights | Slice the triangles with numpy instead | tested |
-| A gathered skirt draped in MD webs the thighs together, or its hem catches under the seat like a bubble skirt | The collider was filled to each slice's hull below the cleft | Fill only the cleft (above the seat crease, near the midline) (`marvelous-designer.md` §8) | measured |
+
+## Marvelous Designer
+
+Problems met while building, sewing, draping and bringing in a garment made in Marvelous Designer (MD 2025.2, through
+the md-mcp bridge), each with what solved it. Method: `marvelous-designer.md`. The program's calls and quirks:
+`docs/drape-tools.md`, and for the pattern-from-description bench, `docs/pattern-from-description/md-workshop-notes.md`.
+"bench book" below is `docs/pattern-from-description/md-bench-book.md`, cited by run. A row marked **open** has no fix
+yet: don't spend a drape rediscovering it. Three drape faults sit in other sections because of where they show: dark
+patches from a piece's winding ("In game"), `Accessor ... out of bounds` and thousands of UV-folded faces on a
+thickened mesh ("Divine and the builder").
+
+### The bridge, the solver and files
+
+| Symptom | Cause | Fix | Source |
+|---|---|---|---|
+| Marvelous Designer stops answering during an import | A modal "Could not recognize UV borderline correctly": the piece has a folded-over triangle | Run `scripts/md_dialog_watch.py`; subdivide and relax without folding (`marvelous-designer.md` §9) | tested |
+| `Simulate` raises an NVIDIA dialog and nothing moves | The project is on the GPU solver: after a reload, a checkpoint restore, and sometimes on a fresh start, `GetSimulationQuality()` reads (0, 1) | `SetSimulationQuality(0, 0)` before every simulation and after every load, and read it back (`marvelous-designer.md` §8) | measured; bench |
+| More `Simulate` calls on a reloaded drape leave every vertex where it was | Not known | Settle in the session that drapes, before saving (`marvelous-designer.md` §8) | measured |
+| Marvelous Designer stops answering after `ImportPatternJSON`, with no dialog on screen | Not known. It hung on a scene with pieces and the figure, and twice on a pattern file of more than two pieces (2026-12-14) | Build pieces through the pattern calls. If the file route is needed, read it only into an empty project, alone in its own call, with a restart ready (`docs/drape-tools.md`) | repo; bench |
+| After `ImportPatternJSON` every earlier piece is gone and the project has no path | The import replaces the scene's patterns | Never use it on a working scene | bench (run 1) |
+| The `import_avatar` tool raises NotImplementedError | The bridge's tool is unfinished for OBJ avatars | `import_api.ImportOBJ(path, op)` with `ImportObjectType=0`, `scale=1000`, `bAddArrangementPoints=True` (bench book, "Tools that refused") | bench (run 1) |
+| The OBJ export rejects `bAxisInvertX` | In 2025.2 the fields are `bInvertX/Y/Z` | List the valid fields with `dir(ApiTypes.ImportExportOption())` | bench (Dojo run 1) |
+| `create_checkpoint`, `list_sewings` or `get_pattern_topology` returns nothing readable | The reply is too long to display | Read the saved reply file inside `execute_python`; the checkpoint id is at its top | bench |
+| `restore_checkpoint` reports FAILED | It loaded anyway; fabric numbers drop by one and the solver is back on GPU | Set the CPU solver and read the fabric numbers again | bench (run 7) |
+| A piece drapes in the wrong fabric | `AddFabric` did not add at the end, so the old count named another fabric | Find the new fabric by name; check `GetFabricIndexForPattern` | measured |
+| A fabric's stretch or stiffness can't be set | No setter in this version | Load a fabric file with `fabric_api.AddFabric(path)`; its values can be read from the `.fab` inside the `.zfab` zip | bench (run 2) |
+| `utility_api.NewProject()` is refused | The bridge treats it as a call that may open a dialog | Run it with `allow_potentially_modal=True`; no dialog appeared | bench (run 9) |
+
+### Making and sewing the pieces
+
+| Symptom | Cause | Fix | Source |
+|---|---|---|---|
+| `CreatePatternWithPoints` returns -1, with no error | The outline crosses itself | Check the return; test the outline for crossings first | bench (run 4) |
+| A seam can't be sewn to part of an edge, or one line to three | 2025.2 has no partial sewing, and an outline splits into lines only at corners | Put a corner, or a notch in the draft, where each seam starts and stops (`marvelous-designer.md` §8) | tested |
+| A seam's edge comes in as several lines where the draft has one | Corners nobody meant: a hull leaving the body, a zigzag outline | Smooth or re-cut the edge before building (`marvelous-designer.md` §8, §9) | measured |
+| A traced piece and its mirror split their edges differently, so seams don't pair | The tracer splits at points of its own | Build pieces from points; where a piece must be traced, make the other side its `SymmetryPatternPiece` (`marvelous-designer.md` §8) | measured |
+| Panels sew to the far end of a piece, stretch 30-40% and slump | Lines matched by trying mirrors on a near-symmetric piece | Match lines to the draft by where they lie (`marvelous-designer.md` §8) | measured |
+| `sew_by_position` sews nothing, or pairs corners 120-200 mm off | Its default box fit misplaces a curved or zigzag piece | `by="arc"`: match by distance round the outline (`marvelous-designer.md` §8, §9) | measured |
+| A small curved opening can't be sewn | It traced into 20 lines of 3-6 mm | Close it with an elastic line, or sew to an internal line (`marvelous-designer.md` §8) | measured |
+| A seam is twisted, or two seams meet at one vertex | The default sewing direction | Match the start and end of each pair on its own piece; decode `list_sewings` to check (`marvelous-designer.md` §8) | measured; bench |
+| A gathered piece comes in shrunk, its gather gone, and falls to the floor unsewn | The traced import scales a piece to the size it is placed at | Place it at its cut size, the gathered edge standing out from the seam (`marvelous-designer.md` §8) | measured |
+| A drape comes out 5-17% bigger than its draft | The importer rescaled the pieces | `mdsew.shrinkage`; check each piece's 3D area against its drafted outline (`marvelous-designer.md` §9) | measured |
+| Two ends that should meet come in welded into a ring | They were placed touching | Place them 12 mm apart (`marvelous-designer.md` §9) | measured |
+| Seams are wrong after a piece was deleted and made again | Its index and line numbers changed | Sew it again and check every pair | bench (run 1) |
+| `GetLineLength` returns 0.0, with no error | The line number is past the piece's last | Count the lines first | bench (run 6) |
+| A piece comes in upside down from a tailor's draft | MD's 2D y points up, a tailor's down | Enter y as -10 x y mm | bench (run 8) |
+| **Open:** a dart's fold stands 10-15 mm out on the right side | Made as a closed internal shape with its legs sewn; no call was found that turns the fold in or cuts it out | None yet. Say so in the report and leave the folds out of girths | bench (run 1) |
+| **Open:** a pleat sewn as a seam opens out flat | Every seam is made at fold angle 180, strength 5, and no call changes it | Only by editing `FoldData` in the pattern file, which hangs on a real scene (above). MD's own pleat tools are untried | bench (run 8) |
+| **Open:** a taped edge still stretches about 3% | `SetPatternPieceSeamtaping` can't be read back | Curve the flat edge instead (next table, V edge) | bench (run 2) |
+
+### Placing the pieces
+
+| Symptom | Cause | Fix | Source |
+|---|---|---|---|
+| `SetArrangementPosition` moves nothing | Positions take effect only once `SetArrangementShapeStyle(p, "Curved")` is called after them; `SetArrangement` again resets them | Order: arrangement, orientation, position, then style | bench (runs 1, 2) |
+| A position call is ignored, or the piece lands at the default | An offset over the point's limit (110 on point 60), an X outside 0-100, a Y over 100, or a number that isn't whole | Stay in range and read the values back | bench (runs 8, 9, Dojo 1) |
+| A back piece lands in front of the figure, mirrored | X 50 on back point 43, whose own centre is X 0 | `SetArrangementPosition(back, 0, y, 85)` | bench (run 7) |
+| Sleeve bands come in upside down | Orientation 180 on the lower arm points | Orientation 0 there | bench (run 2) |
+| Cloth starts inside the figure | Default offsets (19-79 vertices inside) | Offset 80-90; export and count the vertices inside before simulating | bench (run 1) |
+| A neckband passes through the bodice | Placed with the body pieces | Settle the body, then make, sew and arrange the band (point 77, 180, position 50/50/70) and settle again | bench (runs 1, 5) |
+| The avatar has no arrangement points | A single limb, or a body cut above the hips | Import each piece where it was drafted and sew by position; a full avatar with its head gave 109 points (`marvelous-designer.md` §8) | measured |
+| A one-piece long sleeve starts inside the forearm and sews through it | One curved arrangement for the whole sleeve | Split it on the grainline for placing, each half on its own point, and sew the grainline too (`marvelous-designer.md` §8) | measured |
+| A collar's front wraps round the back | The stock arrangement | Place its length in sections, each arranged on its own (`marvelous-designer.md` §8) | measured |
+| A piece comes out drawn into the body's hollows, or sinks into the seat cleft | Placed through the body, or clear only at its own height | Keep every point 12 mm [mine] off all the body between it and its seam (`marvelous-designer.md` §8) | measured |
+
+### Draping and settling
+
+| Symptom | Cause | Fix | Source |
+|---|---|---|---|
+| Cloth is thrown out through a garment it should lie under | Both layers are in the collision avatar | Append the outer garment as frozen cloth on an outer layer (`marvelous-designer.md` §8) | measured |
+| Cloth passes through a thin closed piece in the avatar (a collar) | Points that sank a millimetre lay behind both faces and were pushed out the far one | Collide against the outer faces only (`marvelous-designer.md` §8) | measured |
+| Cloth faces cross a belt's edge with their vertices still outside | A hard edge between vertices | Pad the edge in the collider copy; finer particles did not help (`marvelous-designer.md` §2) | measured |
+| Lower collision spacing brings the fit in but adds crossings on every layer | Spacing used to fix fit | Fix the fit in the pattern (`marvelous-designer.md` §2) | measured |
+| A symmetric pattern drapes lopsided | It copies the layer under it | Check that layer's symmetry and smoothness first (`marvelous-designer.md` §2) | measured |
+| A placed band or gathered end springs back to flat size | It was placed shorter than its cut | Gathers come from a seam, a tack, an elastic or shrinkage (`marvelous-designer.md` §8) | measured |
+| Panels slide off the bust, or a free bodice rides up 70 mm | Nothing holds the garment | Freeze what holds it, or sew its edge to frozen strips (`marvelous-designer.md` §8) | measured |
+| A strap rides off the shoulder or is pushed inside | The body mesh ends at the neck's base | Give the avatar an outward-facing neck and a closed head (`marvelous-designer.md` §8) | measured |
+| A draped garment is a mess of crossing wrinkles in game though it passed at rest | Draped with the arms out, skinned arms down | Drape in the pose it is skinned in (`marvelous-designer.md` §1) | in game (Hello Owlie 1.0.0.7) |
+| A close-fitting drape creeps upward for thousands of steps and never meets the stop rule | Tension in the cut; friction raised to 0.6-0.8 only hides it | Read its stretch against the pattern (`scripts/md_strain.py`), track the hem heights, and step in long blocks | bench (runs 7, Dojo 3, bench test) |
+| A drape still moves 0.2-0.8 mm per 300 frames after 4,500 | It is fighting its collider | Find what it rests against; don't wait (`marvelous-designer.md` §8) | measured |
+| Elastic on a sewn cuff line gathers nothing | Elastic draws in a free edge only | For a cuff: strengthen, placed at the sleeve's size, width shrunk to the wrist (`marvelous-designer.md` §9) | measured |
+| A single-layer collar slumps at the back | No body in one layer | `SetPatternStrengthen` (`marvelous-designer.md` §9) | measured |
+| A bias-cut band stretches down a cone | The bias | Straight grain with strengthen (`marvelous-designer.md` §8) | measured |
+| Cloth can't be tacked to the avatar | MD can't tack to an OBJ avatar | Sew to a small frozen pattern standing in for the place (`marvelous-designer.md` §8) | measured |
+| A gathered skirt webs the thighs together, or its hem catches under the seat like a bubble skirt | The collider was filled to each slice's hull below the cleft | Fill only the cleft (above the seat crease, near the midline) (`marvelous-designer.md` §8) | measured |
+| A half-skirt's folds dip inside the tape line just under its channel | A gather puts the folds where the seat pushes them in | Flare it instead of gathering (about 1.32 or more) (`marvelous-designer.md` §8) | measured |
 | MD's mirrored copy of a drape winds against its seam and folds back on itself | Placed as a mirror, it settled differently | Drape one side, mirror it at import (`marvelous-designer.md` §8) | measured |
-| Marvelous Designer stops answering after `ImportPatternJSON`, with no dialog on screen | Not known. It hung twice in two tries on a pattern file of more than two pieces (2026-12-14) | Don't rely on the JSON route for pleats or several pieces: build the pieces through the pattern calls, or have a restart ready (`docs/drape-tools.md`) | repo |
+| A wrap's outer band reads as two halves, or its end curls out at the side | It stops on the hem band, or hangs free at the bottom | Run it over the hem and catch it in the hem's bottom edge (`marvelous-designer.md` §8) | user (Kunoichi) |
+| A skirt stands out as a stiff bell, or hangs flat and clings | The fabric | Try a second fabric before changing the pattern (`marvelous-designer.md` §8) | measured |
+| A V hem hangs as a flat U | A soft drop profile (sin^2) | A sharp one (sin^6) (`marvelous-designer.md` §8) | measured |
+| A V neck edge bows 6-7 mm | The edge stretches along its length | Curve the flat edge toward the opening by the bow plus 1 mm (`marvelous-designer.md` §8, the tee study) | measured |
+| A bar of cloth across the bust | The draping form's filled centre | Drape over cups with no bridge between them (`marvelous-designer.md` §8, the tee study) | measured |
+| Folds under the arm of a fitted tee | A low wide sleeve cap | A high cap with a narrow sleeve; finer particles, Fitting quality and MD's ease did nothing (`marvelous-designer.md` §8, the tee study) | measured |
+| A bunched tube reads as a thin sock scrunch, or the limb shows through | Collision thickness 2.5 mm, or particles at MD's 20 mm | Thickness 10-15 mm, particles 8 mm (`marvelous-designer.md` §3) | in game (Pop Princess) |
+| A rerun gives other folds | Drapes aren't repeatable, and the lengthening path decides the folds | Step the length up, and keep the OBJ the user picked (`marvelous-designer.md` §3) | measured |
+| A knot, bow or ruffle won't form | A drape doesn't make small tied or gathered forms (nine tries on a cravat) | Take it from a game mesh; drape the plain panels round it (`marvelous-designer.md` §1) | measured |
+| The drape costs far too many triangles | One fine particle distance everywhere | Set it per piece: 18 mm body, 8 mm narrow pieces, 9 mm for a gathered mini (`marvelous-designer.md` §8, §9) | measured |
+
+### Measuring a drape
+
+| Symptom | Cause | Fix | Source |
+|---|---|---|---|
+| Drafted points land 10 mm to 50 cm off on the exported drape | The layout offset was added, or one texture scale was used where across and along differ | Scale each axis from the piece's bounding box, centre on `GetPatternPiecePos`, and print the snap distance | bench (runs 1, Dojo 3) |
+| Every girth reads about 28 mm large, and touching cloth reads as a gap | The figure's skin offset is 3 mm; about 4.5 mm from the surface is touching | Allow for it | bench (run 2) |
+| Lengths on the drape read 10-15% long | Nearest-vertex paths | Map 2D points to 3D through the triangles' barycentric coordinates | bench (run 6) |
+| A girth slice shows a gap, or extra length, at a dart | The slice counts the fold's cloth | Leave those zones out or subtract the folds | bench (run 1) |
+| A seam reads as open by 20 mm | The wrong corners were paired | Sewn points coincide exactly in an export: check the pairing | bench (run 1) |
+| A band's girth reads large from slices | Oblique slices | Measure it by area (`marvelous-designer.md` §9) | measured |
+
+### Bringing the drape in
+
+| Symptom | Cause | Fix | Source |
+|---|---|---|---|
+| Pieces cross their neighbours along every seam after thickening | Each piece thickened with its own lip | Weld into one sheet, thickness per vertex (`meshlib.thick_sheet`; `marvelous-designer.md` §8) | measured |
+| A ridge of spikes where the thickness steps | Raw normals swing where cloth crumples at a frozen band | Push out along normals averaged over 4 rounds (`marvelous-designer.md` §8) | measured |
+| A lap crosses itself, its end stands off, or a corner pokes through as a fin | A lap sewn edge to edge welds into one edge | Cut what lies beneath every covering piece and lay the cover onto it (`cut_laps`, `lay_lap`; `marvelous-designer.md` §8) | measured |
+| Skin shows between two pieces after a lap was cut | A tidy step kept only the cut piece's largest part | Keep every real part (`marvelous-designer.md` §8) | measured |
+| The UV stage finds an island that isn't a disc | Two pieces share one point without a seam | Split it (`marvelous-designer.md` §8) | measured |
+| A trim runs into the hem at an overlap | Welded and thickened together, no edge is left between them | Give the upper binding its own turned edge (`turn_lap_edge`; `marvelous-designer.md` §8) | in game (Kunoichi 1.0.0.8) |
+| A dimple shows only in the game's moving highlight | MD left a dent at a dart's foot | `mdlib.check_dents` on every import, and raking renders (`marvelous-designer.md` §5) | in game (Harlequin) |
+| A mirrored piece crosses the shoe or layer under it | Cleared on one side, then mirrored; the two sides aren't exact mirrors | Mirror first, then clear both (`marvelous-designer.md` §5, §8) | measured |
+| Small hardware pokes through the drape | Its corners reach between the drape's vertices | Lift over its footprint by its height (`lift_over`; `marvelous-designer.md` §5) | measured |
+| Stacked rolls cross at rest | Smoothing and thickness | `step_back`; over about 30 rounds, drape again (`marvelous-designer.md` §6) | measured |
 | Crossings grow when `mdlib.step_back` or `untangle` runs on a thickened drape | Not known: on the thickened part they ran away (65 to 1,788 pairs, Gladiatrix mini) | Thin round each crossing, thicken again, then smooth what is left (`marvelous-designer.md` §8) | measured |
+| Spikes, pits or slits along a gathered seam | MD crushes the gather into the seam | Smooth under it with the seam row held; paint the small gathers (`marvelous-designer.md` §8) | review |
+| A lapped placket crosses the gathers beside it | The back edge was moved out to lap | Meet edge to edge, with a hidden underlap (`marvelous-designer.md` §8) | measured |
+| A slit at a band's remeshed ends | Left with a gap | Stitch them with a strip of faces (`marvelous-designer.md` §8) | review |
+| A slit opens at a collar end after it was moved | An unsewn seam end one vertex away | Look at the seam end first; lay back the one vertex (`marvelous-designer.md` §9) | measured |
+| A band stands centimetres off the centre back | Seated on the cleft-filled collider | Seat it on the body's own slice hull (`marvelous-designer.md` §8) | measured |
+| A frozen piece comes in crumpled | Frozen pieces can still export crumpled | Use the piece that was frozen, not the drape's copy (`marvelous-designer.md` §8) | measured |
+| A stripe's edge is jagged at every fold on a coarse drape | Painted by place | Paint by pattern piece; smooth any angle read on the cloth first (`marvelous-designer.md` §9) | measured |
+| A drape on a muscled body sinks into hollows that run up and down | It follows the ridges | Outward-only smoothing (`modelling.md`, "Bridging hollows on a finished shell") | measured |
 
 ## Refit to another body
 

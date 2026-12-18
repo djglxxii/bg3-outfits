@@ -36,6 +36,9 @@ and "Pop Princess Marvelous Designer warmers 1.0.0.8".
 
 ## Marvelous Designer 2025.2 through md-mcp
 
+Looking for a problem by what you see? The skill's `references/failure-modes.md`, "Marvelous Designer", lists the
+solved ones (and the open ones) by symptom. This section is the fuller notes behind those rows.
+
 - Tools in the repo: `.claude/skills/bg3-outfit-blender/scripts/mdlib.py` (weld, shell, lift off an under-layer,
   untangle; since 2026-12-03 also a bunched tube's steps, `pattern_uv` to `step_back`; Blender only), `scripts/mdsew.py`
   (since 2026-12-04: a drafted garment built, put on, sewn, simulated and measured through the listener; plain

@@ -8,8 +8,8 @@ setting-up-a-repo.md describes Linux; its Wine/Proton advice does not apply here
 
 Ask it before starting any piece, texture, tool or page, and again whenever something goes wrong. Then look, don't
 answer from memory: `.claude/skills/bg3-outfit-blender/references/made-before.md` for garment pieces, the skill's
-references and `tools/` for methods and scripts, the skill's `references/failure-modes.md` for faults. Search these
-by heading or by word; don't read a guide whole. If we have, start from that
+references and `tools/` for methods and scripts, the skill's `references/failure-modes.md` for faults (problems in
+Marvelous Designer have their own section there, below). Search these by heading or by word; don't read a guide whole. If we have, start from that
 and say which one. If we have not, say so, and say what you searched. (The user, 2026-12-12.)
 
 ## What would a real tailor do? Make the garment as a garment: never shape it to the body
@@ -74,7 +74,8 @@ ground on a piece with no real improvement while the work was split across brief
   first.
 - **Check your own result** before it reaches the user: read the numbers, look at the renders, run the garment review.
 - **Before a second attempt at a fault**, look up how an earlier outfit of ours solved it (`references/made-before.md`
-  in the outfit skill).
+  in the outfit skill), and look the fault up in our own table, `references/failure-modes.md` there, by the words of
+  what you see.
 - **A fault from the fresh-eyes reviewer is not yours to fix unasked**: stop at once and put its findings to the user
   (garment review, question 4). The three attempts below are for faults you find yourself.
 - **Stop at 3 failed attempts** on one fault: stop, and tell the user the status, what was tried, and the options (an
@@ -127,6 +128,23 @@ fields); a recipe in `made-before.md` is not that. An outfit that is only in the
 2026-12-08, after the Harlequin Body Type 2 waistcoat). When a fault appears, check how the outfits in `made-before.md`
 solved it before changing route. Methods: `.claude/skills/bg3-outfit-blender/references/marvelous-designer.md` and
 `pattern-drafting.md`.
+
+**Marvelous Designer problems we have already solved are in one look-up**: `failure-modes.md` (same folder),
+section "Marvelous Designer". Six tables in the order of the work: the bridge, solver and files; making and sewing
+the pieces; placing them; draping and settling; measuring a drape; bringing the drape in. Each row is what you see,
+the cause, the fix, and where the detail is. Use it three ways:
+
+- **Before each step in MD, read that step's table** (a screenful: `Grep` for its `### ` heading and read to the
+  next). Most rows are traps that cost a drape to find and nothing to avoid: the solver is back on the GPU after
+  every load, a position call is ignored unless the style is set after it, a seam can't join part of an edge.
+- **When MD does something unexpected, search the section before a second attempt**, by the words of what you see
+  ("springs back", "sews nothing", "NVIDIA", the call's name). Say which row you found, or that none matched and
+  what you searched. A row tagged "bench" was seen on one run: trust it, but read the result back.
+- **A row marked open has no fix.** Don't retry it: tell the user and put the alternatives (another construction,
+  paint it, a game mesh).
+
+When a new MD problem is solved, add its row the same day (symptom, cause, fix, source, one line each), and when one
+of the open rows is solved, rewrite it. A fix that isn't in the table will be found again the slow way.
 
 ## Textures: prefer the image model, and ask first
 

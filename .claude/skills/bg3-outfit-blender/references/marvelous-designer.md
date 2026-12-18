@@ -12,6 +12,10 @@ mesh. The tool's quirks (the md-mcp bridge, API calls, what blocks) are in `docs
 Kunoichi top entries and "No drafting layer"; `docs/validation.md`, "Pop Princess Marvelous Designer warmers 1.0.0.8"
 and "Hello Owlie jacket from Marvelous Designer, 1.0.0.7".
 
+**When something goes wrong in MD, look it up before trying again:** `failure-modes.md`, "Marvelous Designer", lists
+each problem already met by what you see (the bridge and solver, sewing, placing, draping, measuring, bringing in),
+with its fix and the rows still open. Add a row there when a new one is solved.
+
 ## 1. Choose the route by what the garment is
 
 - **First, real reference clothing.** When Larian's or a well-made mod's garment has a similar shape, cut it and
