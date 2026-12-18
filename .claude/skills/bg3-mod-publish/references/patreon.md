@@ -79,6 +79,7 @@ live has one more step: once `publish_status.py` shows the mod live and public, 
   - an Outfit Pack update that carries one of those (a new outfit, a body type).
   One post covers an outfit's change and the pack update that carries it. **No post for a minor bug fix**, on an
   outfit or on the pack. The short update template below is for content updates.
+- **The new outfit's post goes up last** (the user, 2026-12-18: "I want the new outfit to be at the top of the page"). When one go-live has several posts (a refit's body type, a pack update, a new outfit), publish the refit and other posts first and the new outfit's post last, on Patreon and on Ko-fi alike, so the newest outfit sits at the top of each page.
 - **Also add the mod to the About text's running list** (the user, 2026-12-04), as a bullet in its group:
   `<linked name>: one line. Body types.`; the list is in `docs/patreon-page.md`. The About is the first thing a
   visitor sees (two lines, then a click opens all of it); posts slide down the page as new ones go up.

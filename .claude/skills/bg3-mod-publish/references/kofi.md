@@ -67,4 +67,4 @@ Nothing reads or writes the page, so every change goes through the user's Edge w
 what gets a post (`references/patreon.md`: a new mod or a content update, never a bug fix), same text and pictures,
 published in the same go-live step; the user's yes to go live covers both. On Ko-fi: a blog post, public, the cover
 at the top through "Insert Image" and the turnaround in the text, as on Patreon. Record both URLs in the release
-record. Also add the mod's line to the pinned Ko-fi post's list, as with the Patreon About (`docs/kofi-page.md`).
+record. Same order as on Patreon: the new outfit's post goes up last, after refit posts, so it sits at the top of the page (`references/patreon.md`, the user 2026-12-18). Also add the mod's line to the pinned Ko-fi post's list, as with the Patreon About (`docs/kofi-page.md`).

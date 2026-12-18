@@ -26,7 +26,7 @@ This file has two parts:
 | `{{SUMMARY_LENGTH}}` | The summary's length in characters, counted. | 244 |
 | `{{CONTAINER_SHORT}}` | What players open, in one word, for the heading. | purse |
 | `{{CONTAINER_NAME}}` | The container's in-game name. | Sock Hop Poodle Purse |
-| `{{ITEM_BULLETS}}` | One bullet per item, in the bag's order: `**<in-game name>** (<slot>): <description>.` The description names materials, colours and details concretely. The item with the maker's badge ends with one sentence on where to look for it. | `**Sock Hop Dress** (camp clothes): a pink angora off-shoulder top with ... Look for the natural 20 pressed into the back of the belt.` |
+| `{{ITEM_BULLETS}}` | One bullet per item, in the bag's order: `**<in-game name>** (<slot>): <description>.` The description names materials, colours and details concretely. Never mention the maker's badge (the natural 20): it is a hidden easter egg (the user, 2026-12-18; earlier listings keep their line). | `**Sock Hop Dress** (camp clothes): a pink angora off-shoulder top with ...` |
 | `{{CONTAINER_LINE}}` | One sentence: the items come in the container (its in-game name in bold, and what it looks like), in the **Tutorial Chest**. | Both come in the **Sock Hop Poodle Purse**, a mint-green 1950s handbag with a poodle on the front, waiting in the **Tutorial Chest**. |
 | `{{SLOT_BULLET}}` | Which slot each item takes, and the Armour Class: "Neither gives any Armour Class" for camp clothes, or what armour inherits. | **Both are camp clothes.** The dress goes in the camp clothing slot and the Mary Janes in the camp shoes slot. Neither gives any Armour Class. |
 | `{{EXTRA_BULLETS}}` | Optional. Something a player gains from knowing, said as a plus: cloth that moves, a piece that can be worn alone. Delete the line if there is none. | **The skirt is real cloth.** It swings and flares as you walk, run and turn. |
@@ -57,9 +57,11 @@ This file has two parts:
   bullet is fixed text. It says the outfit needs neither and that the Tailor needs BG3 Script Extender, because
   "Requirements" promises no Script Extender. The Tailor is on Nexus, so it can't be a mod.io dependency; the
   Sock Hop page predates the bullet.
-- **Split pieces.** The costume bullet ends with a fixed sentence: pieces are also split into their own camp clothes
-  items where it can be done, and not every slot can be split (the user, 2026-12-14: "going forward we will break pieces
-  into the camp clothes slot for those players that want individual pieces").
+- **Split pieces.** Every listing's costume bullet ends with this fixed sentence, in italics: the pieces split into
+  their own camp clothes items where it can be done, for use with a transmog mod to move them to the slot you want,
+  and not every piece can be split (the user, 2026-12-14: "going forward we will break pieces into the camp clothes
+  slot for those players that want individual pieces"; italics and transmog 2026-12-18: "every mod listing will now
+  include this line"). Nexus pages carry it too.
 - **One costume.** Every listing's "Good to know" says, right after the slot bullet, that the outfit is made as a
   full costume and Underwear slot items are optional (fixed text; the user, 2026-12-05, after a Nexus comment asked
   for modular parts; `docs/garment-review.md` §1).
@@ -141,7 +143,7 @@ What the in-game Mod Manager shows, from `meta.lsx`. `bundle.json`'s `descriptio
 ### Good to know
 
 - {{SLOT_BULLET}}
-- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras. Where it can be done, pieces are also split into their own camp clothes items for players who want them on their own; not every slot can be split.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras. *Where it can be done, pieces are also split into their own camp clothes items, meant for use with a transmog mod to move them to the slot you want. Not every piece can be split.*
 - {{EXTRA_BULLETS}}
 - **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The {{MOD_TITLE}} needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes. If none of them is quite the colour you're after, my [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293) lets you mix your own and watch it on the outfit as you go. It needs BG3 Script Extender; the {{MOD_TITLE}} doesn't.
@@ -195,4 +197,4 @@ writes into the workspace's `meta.lsx`.
 1. **Races seen in game.** Which of the races in the tags and the text were looked at in game, and on which build.
 2. **Dyes.** Seen in game on every item?
 3. **Existing saves.** Seen, or inferred from the shared treasure table?
-4. **Wording.** Mine: the opener, its heading and the badge line. Change anything you like.
+4. **Wording.** Mine: the opener and its heading. Change anything you like.

@@ -54,9 +54,9 @@ Every ship needs someone who can read a map, smell a storm coming and count the 
 
 ### What's in the sea bag
 
-- **Tangerine Tide Tee and Skirt** (camp clothes): a fitted white cotton tee with royal blue stripes and a blue band round the V-neck, the cuffs and the hem, over a short orange leather skirt with pressed knife pleats. A narrow braided tan belt with a steel buckle sits on the waistband, and two flat steel rings hang from brown leather tabs on each hip. Matching briefs are underneath. Look for the natural 20 pressed into the back of the belt.
+- **Tangerine Tide Tee and Skirt** (camp clothes): a fitted white cotton tee with royal blue stripes and a blue band round the V-neck, the cuffs and the hem, over a short orange leather skirt with pressed knife pleats. A narrow braided tan belt with a steel buckle sits on the waistband, and two flat steel rings hang from brown leather tabs on each hip. Matching briefs are underneath.
 - **Tangerine Tide Tee** (camp clothes): the tee on its own, with your own underwear below it.
-- **Tangerine Tide Skirt** (camp clothes): the skirt on its own with its belt, rings and briefs, and your own underwear above it. The belt carries the same natural 20.
+- **Tangerine Tide Skirt** (camp clothes): the skirt on its own with its belt, rings and briefs, and your own underwear above it.
 - **Tangerine Tide Boots** (camp shoes): mid-calf boots in tan suede with a rounded toe and a block heel on a low platform. A buckled strap goes round the top and another round the ankle.
 - **Tangerine Tide Bo Staff** (weapon): a straight hardwood staff, taller than she is, tapered to rounded ends, with a cord-wrapped grip in the middle.
 
@@ -65,7 +65,7 @@ All five come in the **Tangerine Tide Sea Bag**, an off-white canvas duffel with
 ### Good to know
 
 - **Camp clothes, camp shoes and a staff.** The Tee and Skirt, the Tee and the Skirt each go in the camp clothing slot, one at a time, and the boots in the camp shoes slot. None of them gives any Armour Class. The bo staff is a quarterstaff with the game's usual quarterstaff stats, so you can fight with it.
-- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras. Where it can be done, pieces are also split into their own camp clothes items for players who want them on their own; not every slot can be split.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras. *Where it can be done, pieces are also split into their own camp clothes items, meant for use with a transmog mod to move them to the slot you want. Not every piece can be split.*
 - **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Tangerine Tide Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes. If none of them is quite the colour you're after, my [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293) lets you mix your own and watch it on the outfit as you go. It needs BG3 Script Extender; the Tangerine Tide Outfit doesn't.
 - **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes and camp shoes instead. The bo staff looks the same in anyone's hands.
@@ -93,16 +93,17 @@ Each image has two copies, and changing one does not change the other:
 - **Mod Manager card:** `Mods/<Folder>/mod_publish_logo.png`, packed into the pak, and the Toolkit's
   `Projects/<Folder>/thumbnail.png`. Both are `projects/tangerine-tide/art/modio/TangerineTideOutfit-items-1920x1080.png`,
   assembled by `tools/compose_thumbnail.py --spec=projects/tangerine-tide/thumbnail.json` from a painting of the user's
-  in-game screenshot of Maddala Deadeye (`art/promo/thumbnail-hero.png`; prompt in
-  `reference/game/tangerine-tide/refpack/prompts/thumb-hero.txt`). Tagline "Charts a course. Charges a fee." (the user's
+  in-game screenshot of Maddala Deadeye with her new look, short blonde bob (2026-12-18; `art/promo/thumbnail-hero.png`;
+  prompt in `reference/game/tangerine-tide/refpack/prompts/thumb-hero2.txt`, inputs `thumb2-input.png` and
+  `thumb2-face.png` beside it; the 2026-12-14 painting and its prompt `thumb-hero.txt` are in git history). Tagline "Charts a course. Charges a fee." (the user's
   pick, 2026-12-14). Metadata stripped.
 - **mod.io page logo:** uploaded on the website and stored there. A new package does not change it. Upload the same
   image.
 - **Gallery:** the cover, then the Body Type 1 turnaround
-  `projects/tangerine-tide/publishing/ingame-20261214/tangerine-tide-bt1-turnaround.jpg` (2026-12-14, Maddala Deadeye,
-  a vanilla hireling, at the Act 1 camp spot facing the sun, the bo staff shown). The single views
-  `tangerine-tide-bt1-000.jpg` ... `-315.jpg` are beside it. The shoot predates the maker's badge and the separate Tee
-  and Skirt items; neither shows from that distance.
+  `projects/tangerine-tide/publishing/ingame-20261218/toned/tangerine-tide-bt1-turnaround.jpg` (toned: contrast curve and colour +4% over the usual lift, the user's pick) (reshot 2026-12-18, Maddala
+  Deadeye with her new look, a vanilla hireling, at the Act 1 camp spot facing the sun, the bo staff shown). The single
+  views `tangerine-tide-bt1-000.jpg` ... `-315.jpg` are beside it, a `no-lift/` copy and face close-ups in `face/`. The
+  2026-12-14 set in `ingame-20261214/` is superseded.
 
 ## First release note
 
@@ -114,7 +115,7 @@ For the file's changelog on mod.io:
 
 | mod.io ID | Version uploaded | Date | Live file | Public |
 | --- | --- | --- | --- | --- |
-| not yet | 1.0.0.3 (Publish Local, audited 2026-12-15) | — | — | — |
+| not yet | 1.0.0.5 (Publish Local with the new cover, audited 2026-12-18) | — | — | — |
 
 Publish adds one to the build number, as Publish Local does. The mod.io ID will be the `PublishHandle` the Toolkit
 writes into the workspace's `meta.lsx`.
@@ -131,4 +132,4 @@ writes into the workspace's `meta.lsx`.
    There is no texture line: no CC0 scans went in.
 5. **"Made as a full costume."** The fixed bullet stays, with the general sentence on split pieces that every listing now carries
    (the user, 2026-12-14).
-6. **Wording.** Mine: the opener, its heading (the cover's tagline) and the badge lines. Change anything you like.
+6. **Wording.** Mine: the opener and its heading (the cover's tagline). The maker's badge is not mentioned: a hidden easter egg (the user, 2026-12-18). Change anything you like.
