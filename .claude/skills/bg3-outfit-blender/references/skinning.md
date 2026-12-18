@@ -289,6 +289,10 @@ frame lets the leg through (`--upper-smooth=sigma,z0,z1` in both `skin_dorothy_b
 - Dead ends: wider averaging (12–16 mm) moves crossings into every other frame; averaging only the upper
   leaves 1,006 in one frame.
 
+- **A thong or strap on a foot takes the weights of the surface right under it.** Smoothed over the legging by a
+  10 mm Gaussian, it let the instep's bend through in the jump (922 pairs). The sole keeps the Gaussian, read over
+  the lifted foot as well, so it bends with the toes (`tools/skin_kunoichi.py`; Kunoichi passed in game).
+
 ## Weight ramps at a joint
 
 **A ramp must be wider than the bend.** Cloth turns inside out where a weight goes from 0 to 1 over fewer
@@ -360,6 +364,17 @@ every idle frame on the nearest vertex's (257 pairs), and came at most 1 mm out 
   pleat's fold under its crease with its own face (`thicken` in `tools/pop_princess_lib.py`). Cost: 12,992 triangles
   against 7,168.
 
+- **Judge a skinned mini's depth into the thigh against Larian's own, not zero.** Larian's bandit skirt, unchanged,
+  shows the thigh 22-30 mm through it in every loop, idle included
+  (`projects/santa-enchantress-clothes/review/stage4-bandit-baseline.json`). The check's depth tops out at 30 mm, so
+  "28-30" means 30 or more.
+- **Where a skinned skirt lies close to the skin, it takes the skin's own weights** (full within 6 mm, its own beyond
+  20 mm [mine]): the seat stopped showing through the back in the sprint and the human idle came clean
+  (`NEAR_FULL`, `NEAR_FAR` in `tools/skin_santa_enchantress_skirt.py`; measured, not seen in game).
+- **Two rolls one inside the other shear at a mini's back corners.** A hem roll and a fur roll 12 mm apart in radius
+  crossed where the back of the thigh lifts the hem, whichever of three weight fields they read (about 600-1,050
+  pairs a walk frame). Not solved: smoothing the hem's weights and giving it the skin's did nothing visible.
+
 ## Layered cloth from a drape
 
 A drafted garment brought in from Marvelous Designer (`marvelous-designer.md` §8) has layers that lie on each other: a
@@ -424,6 +439,12 @@ differences in their weights carry one through the other in every frame.
   A wider blend did nothing; more room put the briefs into the skin.
 - **Re-fit and re-check every under-layer when an outer piece is rebuilt.** Briefs left fitted to an earlier skirt
   showed through the new one in the textured close-up, not in clay (`tools/fit_tangerine_tide_briefs_under.py`).
+
+- **A rigid ornament reads a shared weight field once, where it is fixed.** A 45 mm pom-pom read point by point
+  spanned several of the field's bins and sheared through itself in the run (763 pairs). Trims that lie flat on a
+  bending torso are the opposite case: rigid, the garment came through frogs and bows in the run (93 pairs), sprint
+  (130) and sneak (504); weighted vertex by vertex, 0-4 [measured, `tools/skin_santa_enchantress_skirt.py`,
+  `tools/check_santa_enchantress_poses.py`].
 
 ## Cloth parts
 
@@ -703,6 +724,14 @@ finds a fault faster than a total: the `bandposes` mode of `tools/fit_harlequin_
 
 **When a number doesn't move after a fix, the fix was aimed at the wrong part.** Split a crossing count by part before
 changing anything: moving a pendant's weights changed nothing because the count was its band's (Harlequin choker).
+
+- **Measure the gap to the skin in that frame before changing weights for skin a render shows.** A jagged patch of
+  skin on a halter's upper edge in four of the game's moves survived three weight changes, because nothing was wrong:
+  the top stayed 6-10 mm off the skin there, at most 5 skin vertices came through (4.5 mm, one move), and no face
+  flipped. From above, as the torso leans, the shoulder hides that part of the top
+  (`tools/check_kunoichi_poses.py`).
+- **Count the arm apart from the torso.** A hanging arm pressed on side lacing (82 pairs in the idle) hides whether
+  any torso skin comes through when both are counted as "x body".
 
 ## Gate and what to show
 

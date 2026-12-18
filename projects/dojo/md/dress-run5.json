@@ -1,0 +1,70 @@
+{
+ "drape": "drape-run5-6000.obj",
+ "thick_mm": 1.5,
+ "offset": 1.0,
+ "vertices": 27004,
+ "faces": 53178,
+ "open_edges": 842,
+ "nonmanifold_edges": 8,
+ "relaxed": 210,
+ "relax_moved_mm": 0.0,
+ "pieces": {
+  "IF_L": {
+   "faces": 449,
+   "flipped": false
+  },
+  "IF_R": {
+   "faces": 460,
+   "flipped": false
+  },
+  "SF_L": {
+   "faces": 5036,
+   "flipped": false
+  },
+  "SF_R": {
+   "faces": 4970,
+   "flipped": false
+  },
+  "Back_L": {
+   "faces": 3146,
+   "flipped": false
+  },
+  "Back_R": {
+   "faces": 3224,
+   "flipped": false
+  },
+  "UB_L": {
+   "faces": 595,
+   "flipped": false
+  },
+  "UB_R": {
+   "faces": 611,
+   "flipped": false
+  },
+  "LB_L": {
+   "faces": 718,
+   "flipped": false
+  },
+  "LB_R": {
+   "faces": 717,
+   "flipped": false
+  },
+  "FrontPanel": {
+   "faces": 17104,
+   "flipped": false
+  },
+  "BackPanel_L": {
+   "faces": 7781,
+   "flipped": false
+  },
+  "BackPanel_R": {
+   "faces": 7823,
+   "flipped": false
+  },
+  "NeckBand": {
+   "faces": 544,
+   "flipped": false
+  }
+ },
+ "ok": null
+}

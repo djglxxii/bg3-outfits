@@ -1,0 +1,230 @@
+{
+ "weights": "pouches, jacket: nearest trunk skin, sigma 40 mm; straps: nearest skin with legs, 30 mm [mine]",
+ "rest_strap_mm": {
+  "left": 534.1,
+  "right": 533.8
+ },
+ "loops": {
+  "idle": {
+   "frames": 173,
+   "hand_pouch_min_mm": {
+    "L": 94.0,
+    "R": 86.2
+   },
+   "hand_in_pouch_mm": 0.0,
+   "hand_in_pouch_frames": 0,
+   "hand_jacket_min_mm": {
+    "L": 261.0,
+    "R": 264.7
+   },
+   "strap_stretch_pct": {
+    "left": [
+     0.0,
+     2.0
+    ],
+    "right": [
+     -3.0,
+     0.0
+    ]
+   },
+   "thigh_out_mm": 0.0,
+   "thigh_out_frames": 0,
+   "worst": {}
+  },
+  "walk": {
+   "frames": 30,
+   "hand_pouch_min_mm": {
+    "L": 64.1,
+    "R": 50.1
+   },
+   "hand_in_pouch_mm": 0.0,
+   "hand_in_pouch_frames": 0,
+   "hand_jacket_min_mm": {
+    "L": 178.4,
+    "R": 177.6
+   },
+   "strap_stretch_pct": {
+    "left": [
+     -2.5,
+     2.6
+    ],
+    "right": [
+     -1.7,
+     3.0
+    ]
+   },
+   "thigh_out_mm": 0.0,
+   "thigh_out_frames": 0,
+   "worst": {}
+  },
+  "run": {
+   "frames": 21,
+   "hand_pouch_min_mm": {
+    "L": 14.2,
+    "R": 0.0
+   },
+   "hand_in_pouch_mm": 40.0,
+   "hand_in_pouch_frames": 16,
+   "hand_jacket_min_mm": {
+    "L": 114.4,
+    "R": 45.7
+   },
+   "strap_stretch_pct": {
+    "left": [
+     -0.8,
+     3.5
+    ],
+    "right": [
+     -1.9,
+     3.2
+    ]
+   },
+   "thigh_out_mm": 5.0,
+   "thigh_out_frames": 11,
+   "worst": {
+    "hand_in_pouch": "run@0.07s R hand",
+    "thigh_through_strap": "run@0.80s"
+   }
+  },
+  "sprint": {
+   "frames": 19,
+   "hand_pouch_min_mm": {
+    "L": 27.7,
+    "R": 7.6
+   },
+   "hand_in_pouch_mm": 40.0,
+   "hand_in_pouch_frames": 9,
+   "hand_jacket_min_mm": {
+    "L": 59.4,
+    "R": 29.2
+   },
+   "strap_stretch_pct": {
+    "left": [
+     -1.3,
+     5.9
+    ],
+    "right": [
+     -1.6,
+     6.1
+    ]
+   },
+   "thigh_out_mm": 29.6,
+   "thigh_out_frames": 18,
+   "worst": {
+    "thigh_through_strap": "sprint@0.20s",
+    "hand_in_pouch": "sprint@0.13s R hand"
+   }
+  },
+  "ELF_F:idle": {
+   "frames": 60,
+   "hand_pouch_min_mm": {
+    "L": 70.8,
+    "R": 79.0
+   },
+   "hand_in_pouch_mm": 0.0,
+   "hand_in_pouch_frames": 0,
+   "hand_jacket_min_mm": {
+    "L": 231.9,
+    "R": 248.3
+   },
+   "strap_stretch_pct": {
+    "left": [
+     -3.6,
+     0.0
+    ],
+    "right": [
+     0.0,
+     1.6
+    ]
+   },
+   "thigh_out_mm": 0.0,
+   "thigh_out_frames": 0,
+   "worst": {}
+  },
+  "ELF_F:walk": {
+   "frames": 30,
+   "hand_pouch_min_mm": {
+    "L": 50.6,
+    "R": 35.5
+   },
+   "hand_in_pouch_mm": 37.9,
+   "hand_in_pouch_frames": 1,
+   "hand_jacket_min_mm": {
+    "L": 215.0,
+    "R": 226.9
+   },
+   "strap_stretch_pct": {
+    "left": [
+     -1.6,
+     3.7
+    ],
+    "right": [
+     -0.8,
+     2.9
+    ]
+   },
+   "thigh_out_mm": 0.0,
+   "thigh_out_frames": 0,
+   "worst": {
+    "hand_in_pouch": "ELF_F:walk@1.13s R hand"
+   }
+  },
+  "ELF_F:run": {
+   "frames": 23,
+   "hand_pouch_min_mm": {
+    "L": 12.0,
+    "R": 1.0
+   },
+   "hand_in_pouch_mm": 40.0,
+   "hand_in_pouch_frames": 15,
+   "hand_jacket_min_mm": {
+    "L": 28.8,
+    "R": 23.2
+   },
+   "strap_stretch_pct": {
+    "left": [
+     -1.3,
+     3.2
+    ],
+    "right": [
+     -0.8,
+     3.2
+    ]
+   },
+   "thigh_out_mm": 16.0,
+   "thigh_out_frames": 11,
+   "worst": {
+    "thigh_through_strap": "ELF_F:run@1.13s",
+    "hand_in_pouch": "ELF_F:run@0.07s R hand"
+   }
+  },
+  "ELF_F:sprint": {
+   "frames": 19,
+   "hand_pouch_min_mm": {
+    "L": 364.7,
+    "R": 186.8
+   },
+   "hand_in_pouch_mm": 0.0,
+   "hand_in_pouch_frames": 0,
+   "hand_jacket_min_mm": {
+    "L": 172.1,
+    "R": 242.8
+   },
+   "strap_stretch_pct": {
+    "left": [
+     -1.6,
+     6.8
+    ],
+    "right": [
+     -3.0,
+     5.5
+    ]
+   },
+   "thigh_out_mm": 27.6,
+   "thigh_out_frames": 19,
+   "worst": {
+    "thigh_through_strap": "ELF_F:sprint@0.60s"
+   }
+  }
+ }
+}

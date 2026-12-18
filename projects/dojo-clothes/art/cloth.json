@@ -1,0 +1,15 @@
+{
+  "comment": "Build sheet v5, drive 'close' (tools/export_dojo.py)",
+  "meshes": {
+    "Skirt": {
+      "AnimDriveSpringForce": 25,
+      "StiffnessFrequency": 200,
+      "Damping": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "AtmosphericWindEnabled": true
+    }
+  }
+}

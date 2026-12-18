@@ -645,6 +645,7 @@ FORM = BVHTree.FromPolygons([tuple(p) for p in FP], FORM_T, all_triangles=True)
 FORM_FILE = ROOT / "reference/game/workbench/build-harlequin/boots-form.npz"      # the reshaped body, for the skin script
 FORM_FILE.parent.mkdir(parents=True, exist_ok=True)
 np.savez_compressed(FORM_FILE, P=FP, calf=K)
+np.save(FORM_FILE.with_name("boots-form-body.npy"), np.array([tuple(body.matrix_world @ v.co) for v in body.data.vertices]))  # the body P reshapes (skin script, gnome)
 ST_OFF, BAND_OUT, ST_LOW, ST_COLS, ST_STEP = 2.0 * MM, 0.8 * MM, 0.190, 48, 0.0078      # [mine]
 # The welt grips (garment review, 2026-12-06: through 1.0.0.15 the band's rim stood 1.6-6.5 mm off the thigh, open, a stiff
 # flared cuff with a hairline edge). It is a doubled knit WELT_T thick: its inner face WELT_IN off the raw form (not the

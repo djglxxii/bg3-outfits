@@ -17,6 +17,12 @@ cut-out shader's check. The choker is found as the Motley's connected parts abov
 bail, rings, link, diamond and clasp plate); the script stops unless the close-up count is 3936 triangles, as measured.
 
   python -I tools/split_harlequin_choker.py [--size=1024] [--dry]
+  python -I tools/split_harlequin_choker.py --body=GNO_F
+
+--body=<body> (gnome plan stage F, 2026-12-17): another body's fit, exported with its choker (tools/export_harlequin.py
+--body), is split the same way: art/mesh/<body>.glb of the Motley, the Choker and the Choker and Glove items. Its choker
+has Body Type 1's UVs (tools/harlequin_refit/choker_uvs.py), so its atlas is Body Type 1's: the script checks its new UVs
+are the shipped choker's, writes no maps and paints no hinges (they are in the maps already).
 
 Reads the Motley's GLBs from git HEAD's working copy only once: it refuses to run on a Motley that no longer holds the
 choker. Writes projects/harlequin/review/bt1-1057/split.json.
@@ -35,6 +41,8 @@ import lodlib as ll  # noqa: E402
 
 OPT = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "1") for a in sys.argv[1:] if a.startswith("--"))
 SIZE, GUTTER, SRC = int(OPT.get("size", 1024)), 8, 4096
+BODY = OPT.get("body", "HUM_F")
+NECK_Y = {"HUM_F": 1.38, "GNO_F": 0.98}[BODY]                          # the choker's parts all lie above this (glTF y up)
 CHOKER_TRIS = 3936
 MOTLEY, CHOKER, COMBO, GLOVE = (ROOT / "projects" / s for s in ("harlequin-motley", "harlequin-choker",
                                                                 "harlequin-choker-glove", "harlequin-glove"))
@@ -47,7 +55,7 @@ def choker_tris(P, T):
     keep = []
     for c in range(comp.max() + 1):
         v = np.unique(T[comp == c])
-        if P[v, 1].min() > 1.38 and np.abs(P[v, 0]).max() < 0.085:
+        if P[v, 1].min() > NECK_Y and np.abs(P[v, 0]).max() < 0.085:
             keep.append(c)
     return np.isin(comp, keep)
 
@@ -70,7 +78,7 @@ def strip_meshes(g):
     return g, next(i for i, n in enumerate(g["nodes"]) if n.get("name") == "Armature")
 
 
-def write(path, template, binary, meshes, module):
+def write(path, template, binary, meshes, module, body=BODY):
     """A GLB with template's skeleton and skin, and meshes [(name, arrays, profile)] in that order."""
     g = json.loads(json.dumps(template))
     ibm = ll.accessor(g, binary, g["skins"][0]["inverseBindMatrices"]).copy()
@@ -110,7 +118,7 @@ def write(path, template, binary, meshes, module):
     g["skins"][0]["inverseBindMatrices"] = put(ibm.astype(np.float32), like_ibm)
     sc = g["scenes"][0]
     sc["name"] = f"Export_{module}"
-    sc["extensions"]["EXT_lslib_profile"]["ModelName"] = f"HUM_F_{module}_Rig"
+    sc["extensions"]["EXT_lslib_profile"]["ModelName"] = f"{body}_{module}_Rig"
     g["buffers"] = [{"byteLength": len(blob)}]
     ll.write_glb(path, g, bytes(blob))
 
@@ -138,8 +146,8 @@ def joints(g):
 
 
 # --- the Motley's two fits ----------------------------------------------------------------------------------------------
-mg, mb, marr = load(MOTLEY / "art/mesh/HUM_F.glb")
-tg, tb, tarr = load(MOTLEY / "art/mesh/TIF_F.glb")
+mg, mb, marr = load(MOTLEY / f"art/mesh/{BODY}.glb")
+tg, tb, tarr = load(MOTLEY / "art/mesh/TIF_F.glb") if BODY == "HUM_F" else (mg, mb, marr)
 sel = [choker_tris(a["POSITION"], a["T"]) for a in marr]
 if sel[0].sum() != CHOKER_TRIS:
     raise SystemExit(f"the Motley's close-up mesh holds {sel[0].sum()} choker triangles, not {CHOKER_TRIS}: already split?")
@@ -307,18 +315,28 @@ for a, s, r in zip(marr, sel, rest):
 dist = [m["extensions"]["EXT_lslib_profile"]["LODDistance"] for m in mg["meshes"]]
 report["lod_distances"] = dist
 
+if BODY != "HUM_F":                                                  # Body Type 1's atlas: the same UVs, no maps written
+    shipped = ll.mesh_arrays(*ll.read_glb(CHOKER / "art/mesh/HUM_F.glb")[:2], ll.read_glb(CHOKER / "art/mesh/HUM_F.glb")[0]["meshes"][0])
+    a_ = np.unique(np.round(chokers[0]["TEXCOORD_0"] * SIZE, 2), axis=0)
+    b_ = np.unique(np.round(shipped["TEXCOORD_0"] * SIZE, 2), axis=0)
+    assert a_.shape == b_.shape and np.abs(a_ - b_).max() < 0.02, "her choker's UVs are not the shipped choker's"
+    report["same_uvs_as_shipped"] = f"{len(a_)} UV points, max {np.abs(a_ - b_).max():.4f} texels apart"
+    new = None
+
 # 1.0.0.58: the side hinges painted on the band (tools/paint_harlequin_choker_hinges.py; the user, 2026-12-11), after the
 # texel check above, so the maps written are the 1.0.0.57 split's (its PRE hashes) with the hinges on; MSK unchanged
 sys.path.insert(0, str(ROOT / "tools"))
 import paint_harlequin_choker_hinges as hinges  # noqa: E402
-new, report["hinges"] = hinges.paint(new, chokers[0]["POSITION"], chokers[0]["NORMAL"], chokers[0]["TEXCOORD_0"], chokers[0]["T"])
+if new is not None:
+    new, report["hinges"] = hinges.paint(new, chokers[0]["POSITION"], chokers[0]["NORMAL"], chokers[0]["TEXCOORD_0"], chokers[0]["T"])
 
 if "dry" in OPT:
     print(json.dumps(report, indent=1))
     sys.exit(0)
 
 # --- write ------------------------------------------------------------------------------------------------------------------
-for path, g, b, arrs in ((MOTLEY / "art/mesh/HUM_F.glb", mg, mb, rest), (MOTLEY / "art/mesh/TIF_F.glb", tg, tb, rest_t)):
+for path, g, b, arrs in (((MOTLEY / "art/mesh/HUM_F.glb", mg, mb, rest), (MOTLEY / "art/mesh/TIF_F.glb", tg, tb, rest_t))
+                         if BODY == "HUM_F" else ((MOTLEY / f"art/mesh/{BODY}.glb", mg, mb, rest),)):
     write(path, g, b, [(m["name"], r, profile(m, i + 1, i, dist[i])) for i, (m, r) in enumerate(zip(g["meshes"], arrs))],
           "HarlequinMotley")
 
@@ -326,14 +344,14 @@ for p in (CHOKER, COMBO):
     (p / "art/mesh").mkdir(parents=True, exist_ok=True)
     (p / "art/textures").mkdir(parents=True, exist_ok=True)
 lvl_name = lambda base, i: base + (f"_LOD{i}" if i else "")                     # noqa: E731
-write(CHOKER / "art/mesh/HUM_F.glb", mg, mb,
-      [(lvl_name("HUM_F_ARM_HarlequinChoker_Body", i), c, profile(mg["meshes"][i], i + 1, i, dist[i]))
+write(CHOKER / f"art/mesh/{BODY}.glb", mg, mb,
+      [(lvl_name(f"{BODY}_ARM_HarlequinChoker_Body", i), c, profile(mg["meshes"][i], i + 1, i, dist[i]))
        for i, c in enumerate(chokers)], "HarlequinChoker")
-for k, a in new.items():
+for k, a in (new or {}).items():
     Image.fromarray(a, "RGBA").save(CHOKER / f"art/textures/{k}.png")
     Image.fromarray(a, "RGBA").save(COMBO / f"art/textures/Choker_{k}.png")
 
-gg, gb, garr = load(GLOVE / "art/mesh/HUM_F.glb")
+gg, gb, garr = load(GLOVE / f"art/mesh/{BODY}.glb")
 assert joints(gg) == joints(mg), "the glove's and the Motley's skins differ"
 assert np.allclose(ll.accessor(gg, gb, gg["skins"][0]["inverseBindMatrices"]),
                    ll.accessor(mg, mb, mg["skins"][0]["inverseBindMatrices"]), atol=1e-6)
@@ -341,13 +359,13 @@ gdist = [m["extensions"]["EXT_lslib_profile"]["LODDistance"] for m in gg["meshes
 assert gdist == dist, (gdist, dist)
 combo = []
 for i in range(len(garr)):
-    combo.append((lvl_name("HUM_F_ARM_HarlequinChokerGlove_Body", i), garr[i], profile(gg["meshes"][i], 2 * i + 1, i, dist[i])))
-    combo.append((lvl_name("HUM_F_ARM_HarlequinChokerGlove_Choker", i), chokers[i], profile(mg["meshes"][i], 2 * i + 2, i, dist[i])))
-write(COMBO / "art/mesh/HUM_F.glb", gg, gb, combo, "HarlequinChokerGlove")
-for k in ("BM", "NM", "PM", "MSK"):
+    combo.append((lvl_name(f"{BODY}_ARM_HarlequinChokerGlove_Body", i), garr[i], profile(gg["meshes"][i], 2 * i + 1, i, dist[i])))
+    combo.append((lvl_name(f"{BODY}_ARM_HarlequinChokerGlove_Choker", i), chokers[i], profile(mg["meshes"][i], 2 * i + 2, i, dist[i])))
+write(COMBO / f"art/mesh/{BODY}.glb", gg, gb, combo, "HarlequinChokerGlove")
+for k in ("BM", "NM", "PM", "MSK") if BODY == "HUM_F" else ():
     shutil.copyfile(GLOVE / f"art/textures/{k}.png", COMBO / f"art/textures/{k}.png")
 
-out = ROOT / "projects/harlequin/review/bt1-1057"
+out = ROOT / ("projects/harlequin/review/bt1-1057" if BODY == "HUM_F" else "projects/harlequin/review/gnome")
 out.mkdir(parents=True, exist_ok=True)
-(out / "split.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+(out / ("split.json" if BODY == "HUM_F" else "stageF-split.json")).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
 print(json.dumps(report, indent=1))

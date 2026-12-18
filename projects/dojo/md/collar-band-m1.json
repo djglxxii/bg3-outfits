@@ -1,0 +1,16 @@
+{
+ "drape": "drape-m1-600.obj",
+ "rows": 242,
+ "length_mm": 935.6,
+ "width_mm": 22.0,
+ "over_edge_mm": 1.0,
+ "tape_mm": 2.0,
+ "under_face_off_dress_mm": 0.5,
+ "z_range_cm": [
+  129.2,
+  155.9
+ ],
+ "under_band_rows_past_crossing": 8,
+ "seam_row": 132,
+ "ok": true
+}

@@ -661,6 +661,9 @@ example: Body Type 1's bodysuit hides the underwear regions, Body Type 2's suit 
 (`projects/harlequin-motley/art/material.json`, 2026-12-10). Derethee's [material.json](../projects/dorothy-outfit/art/material.json)
 is a complete example from a released outfit.
 
+`"scalars": {"<parameter>": <number>}` sets the shader's float parameters on the item's cloth material
+(`bg3outfits/material.py`). `"Dirt_AO_Sharpness": 0` keeps Karlach's built-in dirt off an item (Y2K jeans 1.0.0.27).
+
 A mesh must follow at least two bones. Divine writes a mesh whose vertices all follow one
 bone without bone weights, and unless its Rigid property is set the game draws it at the rest
 pose: glasses bound to `Head_M` alone hung in the air while the head moved (Y2K 1.0.0.6 and

@@ -80,7 +80,7 @@ Making the garment:
 - Find an existing example (Larian's or a mod's, searched by item name) before building a new kind of garment.
 - Our own released recipe first (`made-before.md`), then a real garment; drape in Marvelous Designer only a hanging piece with neither.
 - An outer garment (coat, jacket) is part of the item it is worn over, never its own item in another slot.
-- Fix the pattern, not the vertices.
+- Fix the pattern, not the vertices, and not the simulation's settings.
 - Drape in the pose you skin: the game's rest pose, arms down.
 - When the folds are the look, let a cloth tool make them.
 - A separate thing is made separately, at its real size, then put on.

@@ -1,0 +1,4539 @@
+{
+ "rest": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "rest_self": 0,
+  "stretch": {
+   "p01": 1.0,
+   "p99": 1.0,
+   "max": 1.0
+  }
+ },
+ "walk": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 4,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1",
+     "R back 1.20: 1"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 3,
+    "mm": 1.5,
+    "at": [
+     "L back 1.00: 3"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.36,
+   "max": 3.92
+  }
+ },
+ "stride": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 4,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1",
+     "R back 1.25: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 16,
+    "mm": 1.2,
+    "at": [
+     "L front 1.05: 6",
+     "L front 1.15: 5",
+     "mid front 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 8,
+    "mm": 3.0,
+    "at": [
+     "L back 0.60: 8"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.72,
+   "p99": 1.64,
+   "max": 5.96
+  }
+ },
+ "sit": {
+  "fold": {
+   "pairs": 453,
+   "mm": 0.0,
+   "at": [
+    "L back 0.65: 83",
+    "R back 0.65: 77",
+    "R front 1.15: 52"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "Fly": {
+    "pairs": 20,
+    "at": [
+     "mid front 1.15: 17",
+     "L front 1.15: 2",
+     "L front 1.05: 1"
+    ]
+   },
+   "CargoPockets": {
+    "pairs": 120,
+    "at": [
+     "R back 0.60: 88",
+     "L back 0.60: 32"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 18,
+    "at": [
+     "L back 0.80: 10",
+     "R back 0.80: 8"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 110,
+    "mm": 13.1,
+    "at": [
+     "L front 1.00: 21",
+     "L front 1.05: 19",
+     "mid front 1.15: 18"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 145,
+    "mm": 5.4,
+    "at": [
+     "R back 0.60: 73",
+     "L back 0.60: 55",
+     "L back 0.65: 14"
+    ]
+   },
+   "Jeans x Rivets": {
+    "pairs": 99,
+    "mm": 1.4,
+    "at": [
+     "R front 1.00: 46",
+     "L front 1.00: 45",
+     "R front 1.15: 8"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.66,
+   "p99": 1.5,
+   "max": 2.21
+  }
+ },
+ "arms-raised": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 1.0,
+   "p99": 1.0,
+   "max": 1.0
+  }
+ },
+ "arms-forward": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 1.0,
+   "p99": 1.0,
+   "max": 1.0
+  }
+ },
+ "pelvis-tilt": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 3,
+    "mm": 0.0,
+    "at": [
+     "mid front 1.15: 3"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.96,
+   "p99": 1.04,
+   "max": 1.3
+  }
+ },
+ "pelvis-twist": {
+  "fold": {
+   "pairs": 20,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 10",
+    "mid front 0.80: 10"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x BackPockets": {
+    "pairs": 11,
+    "mm": 1.5,
+    "at": [
+     "L back 1.10: 7",
+     "L back 1.00: 3",
+     "L back 0.95: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.96,
+   "p99": 1.06,
+   "max": 1.74
+  }
+ },
+ "contrapposto": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.95,
+   "p99": 1.05,
+   "max": 1.5
+  }
+ },
+ "ankle-up-20": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 9,
+    "at": [
+     "L front 0.10: 7",
+     "R front 0.10: 2"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {
+   "SneakerUpper x shins": {
+    "pairs": 24,
+    "mm": 0.3,
+    "at": [
+     "R front 0.20: 10",
+     "L front 0.20: 9",
+     "L front 0.15: 3"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.68,
+   "p99": 1.22,
+   "max": 1.31
+  }
+ },
+ "ankle-up-25": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 11,
+    "at": [
+     "L front 0.10: 9",
+     "R front 0.10: 2"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 1,
+    "at": [
+     "R front 0.10: 1"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {
+   "SneakerUpper x shins": {
+    "pairs": 32,
+    "mm": 1.0,
+    "at": [
+     "R front 0.20: 12",
+     "L front 0.20: 12",
+     "R front 0.15: 4"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.6,
+   "p99": 1.27,
+   "max": 1.38
+  }
+ },
+ "ankle-down-30": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 130,
+    "mm": 0.2,
+    "at": [
+     "R front 0.10: 68",
+     "L front 0.10: 62"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.65,
+   "p99": 1.47,
+   "max": 1.56
+  }
+ },
+ "ankle-roll-15": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.83,
+   "p99": 1.28,
+   "max": 1.86
+  }
+ },
+ "ankle-roll-out-12": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.14,
+   "max": 1.69
+  }
+ },
+ "toes-up-35": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerLaces": {
+    "pairs": 1,
+    "at": [
+     "R front 0.10: 1"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.82,
+   "p99": 1.08,
+   "max": 1.35
+  }
+ },
+ "toes-up-40": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerSole": {
+    "pairs": 8,
+    "at": [
+     "R front 0.05: 4",
+     "L front 0.05: 4"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 33,
+    "at": [
+     "R front 0.10: 22",
+     "L front 0.10: 11"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.1,
+   "max": 1.42
+  }
+ },
+ "toe-off": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 17,
+    "at": [
+     "R front 0.10: 9",
+     "L front 0.10: 8"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 11,
+    "at": [
+     "L front 0.10: 6",
+     "R front 0.10: 5"
+    ]
+   }
+  },
+  "pieces": {
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 76,
+    "mm": 0.1,
+    "at": [
+     "L front 0.10: 46",
+     "R front 0.10: 30"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.25,
+   "max": 1.38
+  }
+ },
+ "spine-forward-25": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 16,
+    "mm": 2.0,
+    "at": [
+     "L back 1.25: 4",
+     "L back 1.20: 4",
+     "R back 1.20: 4"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 5,
+    "mm": 0.1,
+    "at": [
+     "mid front 1.05: 5"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.99,
+   "p99": 1.02,
+   "max": 1.29
+  }
+ },
+ "spine-back-15": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.99,
+   "p99": 1.0,
+   "max": 1.15
+  }
+ },
+ "spine-side-15": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.99,
+   "p99": 1.01,
+   "max": 1.18
+  }
+ },
+ "spine-twist-20": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 4,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1",
+     "R back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.99,
+   "p99": 1.01,
+   "max": 1.11
+  }
+ },
+ "leg-side-30": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.96,
+   "p99": 1.2,
+   "max": 3.29
+  }
+ },
+ "leg-back-20": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.93,
+   "p99": 1.14,
+   "max": 2.24
+  }
+ },
+ "crouch": {
+  "fold": {
+   "pairs": 530,
+   "mm": 0.0,
+   "at": [
+    "L back 0.80: 80",
+    "R back 0.80: 80",
+    "L back 0.75: 46"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 207,
+    "at": [
+     "L back 0.60: 113",
+     "R back 0.60: 94"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 16,
+    "at": [
+     "L back 0.80: 12",
+     "R back 0.80: 4"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 11,
+    "at": [
+     "L front 0.10: 9",
+     "R front 0.10: 2"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 1,
+    "at": [
+     "R front 0.10: 1"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 182,
+    "mm": 1.4,
+    "at": [
+     "R front 1.00: 54",
+     "L front 1.00: 42",
+     "R front 0.95: 42"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 107,
+    "mm": 13.1,
+    "at": [
+     "L front 1.05: 43",
+     "mid front 1.05: 26",
+     "L front 1.10: 16"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 341,
+    "mm": 12.5,
+    "at": [
+     "L back 0.55: 68",
+     "R back 0.55: 68",
+     "R back 0.60: 63"
+    ]
+   },
+   "Jeans x Rivets": {
+    "pairs": 11,
+    "mm": 1.4,
+    "at": [
+     "R front 1.15: 11"
+    ]
+   }
+  },
+  "body": {
+   "Jeans x torso": {
+    "pairs": 94,
+    "mm": 8.9,
+    "at": [
+     "R front 0.95: 27",
+     "L front 0.95: 24",
+     "R front 1.00: 17"
+    ]
+   },
+   "SneakerUpper x shins": {
+    "pairs": 32,
+    "mm": 1.0,
+    "at": [
+     "R front 0.20: 12",
+     "L front 0.20: 12",
+     "R front 0.15: 4"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.55,
+   "p99": 1.56,
+   "max": 2.39
+  }
+ },
+ "kneel": {
+  "fold": {
+   "pairs": 431,
+   "mm": 0.0,
+   "at": [
+    "R back 0.65: 113",
+    "L back 0.75: 81",
+    "L back 0.70: 49"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "Fly": {
+    "pairs": 40,
+    "at": [
+     "L front 1.10: 26",
+     "L front 1.05: 14"
+    ]
+   },
+   "CargoPockets": {
+    "pairs": 156,
+    "at": [
+     "L back 0.60: 94",
+     "R back 0.60: 62"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 24,
+    "at": [
+     "L back 0.80: 16",
+     "R back 0.80: 8"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 42,
+    "mm": 1.9,
+    "at": [
+     "L front 1.00: 27",
+     "L front 0.95: 15"
+    ]
+   },
+   "Jeans x WaistTab": {
+    "pairs": 16,
+    "mm": 2.3,
+    "at": [
+     "L front 0.95: 16"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 207,
+    "mm": 1.0,
+    "at": [
+     "mid front 1.00: 52",
+     "L front 1.00: 47",
+     "L front 1.05: 39"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 242,
+    "mm": 11.5,
+    "at": [
+     "R back 0.60: 68",
+     "L back 0.55: 67",
+     "L back 0.60: 44"
+    ]
+   },
+   "Jeans x FrontLoops": {
+    "pairs": 40,
+    "mm": 3.4,
+    "at": [
+     "L front 0.95: 34",
+     "L front 1.00: 6"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 68,
+    "mm": 0.1,
+    "at": [
+     "R front 0.10: 68"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.58,
+   "p99": 2.05,
+   "max": 7.88
+  }
+ },
+ "idle-0.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.35
+  }
+ },
+ "idle-0.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.26,
+   "max": 2.31
+  }
+ },
+ "idle-1.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.3
+  }
+ },
+ "idle-1.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.32
+  }
+ },
+ "idle-2.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.31
+  }
+ },
+ "idle-2.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.27
+  }
+ },
+ "idle-3.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.27
+  }
+ },
+ "idle-3.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.3
+  }
+ },
+ "idle-4.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.31
+  }
+ },
+ "idle-4.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.31
+  }
+ },
+ "idle-5.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.26,
+   "max": 2.32
+  }
+ },
+ "idle-5.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.32
+  }
+ },
+ "idle-6.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.26,
+   "max": 2.32
+  }
+ },
+ "idle-6.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.3
+  }
+ },
+ "idle-7.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.29
+  }
+ },
+ "idle-7.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.33
+  }
+ },
+ "idle-8.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.3
+  }
+ },
+ "idle-8.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.27
+  }
+ },
+ "idle-9.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.27
+  }
+ },
+ "idle-9.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.32
+  }
+ },
+ "idle-10.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.26,
+   "max": 2.31
+  }
+ },
+ "idle-10.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.34
+  }
+ },
+ "idle-11.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.33
+  }
+ },
+ "idle-11.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.33
+  }
+ },
+ "idle-12.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.26,
+   "max": 2.36
+  }
+ },
+ "idle-12.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.26,
+   "max": 2.31
+  }
+ },
+ "idle-13.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.26,
+   "max": 2.31
+  }
+ },
+ "idle-13.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.8,
+   "p99": 1.27,
+   "max": 2.32
+  }
+ },
+ "walk-0.00": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 3,
+    "at": [
+     "R back 0.60: 3"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 9,
+    "at": [
+     "R back 0.80: 9"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "R front 0.10: 13"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 14,
+    "mm": 4.3,
+    "at": [
+     "R back 0.60: 14"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 14,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 14"
+    ]
+   }
+  },
+  "body": {
+   "Jeans x arms": {
+    "pairs": 71,
+    "mm": 4.5,
+    "at": [
+     "L front 0.90: 37",
+     "L front 0.95: 34"
+    ]
+   }
+  },
+  "hands": {
+   "L": {
+    "verts": 64,
+    "of": 1625,
+    "mm": 6.4,
+    "z": [
+     0.89,
+     0.93
+    ]
+   }
+  },
+  "stretch": {
+   "p01": 0.78,
+   "p99": 1.29,
+   "max": 1.98
+  }
+ },
+ "walk-0.10": {
+  "fold": {
+   "pairs": 102,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.80: 55",
+    "mid front 0.85: 33",
+    "mid back 0.85: 11"
+   ]
+  },
+  "legs": {
+   "pairs": 11,
+   "overlap_mm": 2.7
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 6,
+    "at": [
+     "R back 0.80: 6"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 10,
+    "at": [
+     "R front 0.10: 10"
+    ]
+   }
+  },
+  "pieces": {
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 4,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 4"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.77,
+   "p99": 1.29,
+   "max": 3.15
+  }
+ },
+ "walk-0.20": {
+  "fold": {
+   "pairs": 26,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 13",
+    "mid front 0.80: 13"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 10,
+    "at": [
+     "R front 0.10: 10"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.78,
+   "p99": 1.36,
+   "max": 4.5
+  }
+ },
+ "walk-0.30": {
+  "fold": {
+   "pairs": 22,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 14",
+    "mid front 0.80: 8"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 20,
+    "at": [
+     "R front 0.10: 12",
+     "L front 0.10: 8"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 1,
+    "at": [
+     "L front 0.10: 1"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 4,
+    "mm": 1.1,
+    "at": [
+     "mid front 0.95: 4"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 73,
+    "mm": 0.1,
+    "at": [
+     "L front 0.10: 61",
+     "R front 0.10: 12"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.73,
+   "p99": 1.45,
+   "max": 4.75
+  }
+ },
+ "walk-0.40": {
+  "fold": {
+   "pairs": 34,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 19",
+    "mid front 0.80: 15"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 1,
+    "at": [
+     "L back 0.80: 1"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 10,
+    "at": [
+     "R front 0.10: 10"
+    ]
+   }
+  },
+  "pieces": {
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 73,
+    "mm": 0.1,
+    "at": [
+     "L front 0.10: 73"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.62,
+   "p99": 1.62,
+   "max": 3.24
+  }
+ },
+ "walk-0.50": {
+  "fold": {
+   "pairs": 20,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.80: 12",
+    "mid front 0.85: 8"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 10,
+    "at": [
+     "R front 0.10: 10"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 13,
+    "mm": 3.6,
+    "at": [
+     "L back 0.60: 13"
+    ]
+   }
+  },
+  "body": {
+   "Jeans x arms": {
+    "pairs": 57,
+    "mm": 4.4,
+    "at": [
+     "L front 0.95: 31",
+     "L front 0.90: 26"
+    ]
+   }
+  },
+  "hands": {
+   "L": {
+    "verts": 75,
+    "of": 1625,
+    "mm": 9.1,
+    "z": [
+     0.93,
+     0.96
+    ]
+   }
+  },
+  "stretch": {
+   "p01": 0.74,
+   "p99": 1.33,
+   "max": 1.99
+  }
+ },
+ "walk-0.60": {
+  "fold": {
+   "pairs": 24,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.80: 7",
+    "mid back 0.85: 7",
+    "mid front 0.85: 5"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 3,
+    "at": [
+     "L back 0.80: 3"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 3,
+    "mm": 1.7,
+    "at": [
+     "L front 0.65: 3"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.76,
+   "p99": 1.32,
+   "max": 3.3
+  }
+ },
+ "walk-0.70": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.3,
+   "max": 3.88
+  }
+ },
+ "walk-0.80": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 9,
+    "at": [
+     "R front 0.10: 9"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 5,
+    "at": [
+     "R front 0.10: 5"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 6,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 3",
+     "mid front 1.00: 3"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 3,
+    "mm": 1.5,
+    "at": [
+     "L back 1.00: 3"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.76,
+   "p99": 1.38,
+   "max": 4.03
+  }
+ },
+ "walk-0.90": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "R back 0.80: 5",
+     "L back 0.80: 3"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "R front 0.10: 13"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 5,
+    "mm": 1.6,
+    "at": [
+     "L back 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 6,
+    "mm": 3.5,
+    "at": [
+     "R back 0.60: 6"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 18,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 18"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.68,
+   "p99": 1.45,
+   "max": 2.46
+  }
+ },
+ "walk-1.00": {
+  "fold": {
+   "pairs": 50,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.80: 37",
+    "mid front 0.85: 13"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 5,
+    "at": [
+     "R back 0.80: 5"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 12,
+    "at": [
+     "R front 0.10: 12"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 11,
+    "mm": 4.4,
+    "at": [
+     "R back 0.60: 11"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 14,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 14"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.76,
+   "p99": 1.29,
+   "max": 1.96
+  }
+ },
+ "walk-1.10": {
+  "fold": {
+   "pairs": 58,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.80: 33",
+    "mid front 0.85: 25"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 15,
+    "at": [
+     "R front 0.10: 15"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.77,
+   "p99": 1.34,
+   "max": 3.25
+  }
+ },
+ "walk-1.20": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "R front 0.10: 10",
+     "L front 0.10: 3"
+    ]
+   }
+  },
+  "pieces": {},
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.81,
+   "p99": 1.35,
+   "max": 3.97
+  }
+ },
+ "walk-1.30": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 18,
+    "at": [
+     "R front 0.10: 10",
+     "L front 0.10: 8"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 3,
+    "at": [
+     "L front 0.10: 3"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 4,
+    "mm": 1.0,
+    "at": [
+     "mid front 0.95: 4"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 65,
+    "mm": 0.2,
+    "at": [
+     "L front 0.10: 65"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.72,
+   "p99": 1.48,
+   "max": 4.82
+  }
+ },
+ "walk-1.40": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 1,
+    "at": [
+     "L back 0.80: 1"
+    ]
+   }
+  },
+  "pieces": {
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 71,
+    "mm": 0.1,
+    "at": [
+     "L front 0.10: 71"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.6,
+   "p99": 1.67,
+   "max": 3.17
+  }
+ },
+ "walk-1.50": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 8,
+    "mm": 3.1,
+    "at": [
+     "L back 0.60: 8"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.75,
+   "p99": 1.31,
+   "max": 1.95
+  }
+ },
+ "walk-1.60": {
+  "fold": {
+   "pairs": 26,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 8",
+    "mid front 0.80: 6",
+    "mid back 0.85: 6"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 5,
+    "at": [
+     "L back 0.80: 5"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 3,
+    "mm": 1.7,
+    "at": [
+     "L front 0.65: 3"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.75,
+   "p99": 1.3,
+   "max": 3.16
+  }
+ },
+ "walk-1.70": {
+  "fold": {
+   "pairs": 40,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 13",
+    "mid back 0.85: 12",
+    "mid back 0.80: 11"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 3,
+    "mm": 1.2,
+    "at": [
+     "mid front 1.00: 3"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.79,
+   "p99": 1.33,
+   "max": 4.23
+  }
+ },
+ "walk-1.80": {
+  "fold": {
+   "pairs": 61,
+   "mm": 0.0,
+   "at": [
+    "mid back 0.80: 23",
+    "mid front 0.85: 15",
+    "mid back 0.85: 15"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {},
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 8,
+    "mm": 0.9,
+    "at": [
+     "mid front 1.00: 5",
+     "L front 1.05: 3"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 3,
+    "mm": 1.5,
+    "at": [
+     "L back 1.00: 3"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.79,
+   "p99": 1.35,
+   "max": 4.01
+  }
+ },
+ "walk-1.90": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 2,
+    "at": [
+     "R back 0.80: 2"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 8,
+    "at": [
+     "R front 0.10: 8"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 5,
+    "mm": 1.6,
+    "at": [
+     "L back 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 6,
+    "mm": 3.8,
+    "at": [
+     "R back 0.60: 6"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 64,
+    "mm": 0.2,
+    "at": [
+     "R front 0.10: 64"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.66,
+   "p99": 1.49,
+   "max": 2.62
+  }
+ },
+ "run-0.00": {
+  "fold": {
+   "pairs": 214,
+   "mm": 0.0,
+   "at": [
+    "R back 0.65: 116",
+    "mid front 0.80: 29",
+    "mid back 0.80: 19"
+   ]
+  },
+  "legs": {
+   "pairs": 33,
+   "overlap_mm": 0.7
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 56,
+    "at": [
+     "R back 0.60: 56"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 9,
+    "at": [
+     "R back 0.80: 8",
+     "L back 0.80: 1"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 33,
+    "at": [
+     "R front 0.10: 19",
+     "L front 0.10: 14"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 116,
+    "mm": 5.3,
+    "at": [
+     "R back 0.60: 72",
+     "R back 0.55: 36",
+     "R back 0.65: 8"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 8,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 8"
+    ]
+   }
+  },
+  "body": {
+   "SneakerUpper x shins": {
+    "pairs": 40,
+    "mm": 0.0,
+    "at": [
+     "L front 0.20: 29",
+     "L front 0.15: 11"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.5,
+   "p99": 1.42,
+   "max": 2.26
+  }
+ },
+ "run-0.10": {
+  "fold": {
+   "pairs": 88,
+   "mm": 0.0,
+   "at": [
+    "R back 0.60: 77",
+    "R back 0.65: 11"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 36,
+    "at": [
+     "R back 0.60: 36"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 9,
+    "at": [
+     "R back 0.80: 9"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 42,
+    "at": [
+     "R front 0.10: 31",
+     "L front 0.10: 11"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x CargoPockets": {
+    "pairs": 49,
+    "mm": 5.4,
+    "at": [
+     "R back 0.60: 46",
+     "R back 0.55: 3"
+    ]
+   }
+  },
+  "body": {
+   "SneakerUpper x shins": {
+    "pairs": 18,
+    "mm": 0.7,
+    "at": [
+     "L front 0.20: 15",
+     "L front 0.15: 3"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.57,
+   "p99": 1.57,
+   "max": 4.59
+  }
+ },
+ "run-0.20": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 12,
+    "at": [
+     "R front 0.10: 12"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 2,
+    "mm": 1.1,
+    "at": [
+     "mid front 0.95: 2"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 63,
+    "mm": 0.1,
+    "at": [
+     "L front 0.10: 59",
+     "R front 0.10: 4"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.67,
+   "p99": 1.62,
+   "max": 6.1
+  }
+ },
+ "run-0.30": {
+  "fold": {
+   "pairs": 34,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 20",
+    "mid front 0.80: 14"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 4,
+    "at": [
+     "L back 0.80: 4"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 10,
+    "at": [
+     "R front 0.10: 10"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 2,
+    "mm": 1.2,
+    "at": [
+     "mid front 0.95: 2"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.76,
+   "p99": 1.47,
+   "max": 4.53
+  }
+ },
+ "run-0.40": {
+  "fold": {
+   "pairs": 111,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 57",
+    "mid front 0.80: 31",
+    "mid back 0.85: 13"
+   ]
+  },
+  "legs": {
+   "pairs": 12,
+   "overlap_mm": 0.9
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 18,
+    "at": [
+     "L back 0.60: 18"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 9,
+    "at": [
+     "L back 0.80: 8",
+     "R back 0.80: 1"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x CargoPockets": {
+    "pairs": 16,
+    "mm": 2.3,
+    "at": [
+     "L back 0.60: 10",
+     "L back 0.65: 6"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 20,
+    "mm": 0.0,
+    "at": [
+     "L front 0.10: 20"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.65,
+   "p99": 1.42,
+   "max": 3.25
+  }
+ },
+ "run-0.50": {
+  "fold": {
+   "pairs": 123,
+   "mm": 0.0,
+   "at": [
+    "L back 0.60: 67",
+    "L back 0.65: 56"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 34,
+    "at": [
+     "L back 0.60: 34"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 6,
+    "at": [
+     "R front 0.10: 6"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 11,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 50,
+    "mm": 2.1,
+    "at": [
+     "L back 0.60: 41",
+     "L back 0.65: 9"
+    ]
+   }
+  },
+  "body": {
+   "SneakerUpper x shins": {
+    "pairs": 21,
+    "mm": 0.5,
+    "at": [
+     "R front 0.20: 16",
+     "R front 0.15: 5"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.55,
+   "p99": 1.48,
+   "max": 3.83
+  }
+ },
+ "run-0.60": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 3,
+    "at": [
+     "L back 0.80: 3"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "R front 0.10: 13"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 11,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 3,
+    "mm": 1.7,
+    "at": [
+     "L front 0.65: 3"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 44,
+    "mm": 0.5,
+    "at": [
+     "R front 0.10: 44"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.69,
+   "p99": 1.52,
+   "max": 5.16
+  }
+ },
+ "run-0.70": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 1,
+    "at": [
+     "R back 0.80: 1"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 11,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.00: 5"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 3,
+    "mm": 1.6,
+    "at": [
+     "L back 1.00: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 6,
+    "mm": 3.7,
+    "at": [
+     "R back 0.60: 6"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.74,
+   "p99": 1.4,
+   "max": 3.73
+  }
+ },
+ "run-0.80": {
+  "fold": {
+   "pairs": 245,
+   "mm": 0.0,
+   "at": [
+    "R back 0.65: 104",
+    "L back 0.10: 30",
+    "R back 0.60: 26"
+   ]
+  },
+  "legs": {
+   "pairs": 11,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 71,
+    "at": [
+     "R back 0.60: 71"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "R back 0.80: 8"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 17,
+    "at": [
+     "R front 0.10: 10",
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 3,
+    "mm": 1.6,
+    "at": [
+     "L back 1.00: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 89,
+    "mm": 5.3,
+    "at": [
+     "R back 0.60: 69",
+     "R back 0.55: 20"
+    ]
+   }
+  },
+  "body": {
+   "SneakerUpper x shins": {
+    "pairs": 14,
+    "mm": 1.2,
+    "at": [
+     "L front 0.20: 11",
+     "L front 0.15: 3"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.59,
+   "p99": 1.33,
+   "max": 2.24
+  }
+ },
+ "run-0.90": {
+  "fold": {
+   "pairs": 26,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 14",
+    "mid front 0.80: 12"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 9,
+    "at": [
+     "R back 0.80: 9"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 17,
+    "at": [
+     "R front 0.10: 17"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x CargoPockets": {
+    "pairs": 16,
+    "mm": 5.0,
+    "at": [
+     "R back 0.60: 16"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.71,
+   "p99": 1.43,
+   "max": 3.8
+  }
+ },
+ "run-1.00": {
+  "fold": {
+   "pairs": 40,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 21",
+    "mid front 0.80: 19"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 2,
+    "mm": 1.2,
+    "at": [
+     "mid front 0.95: 2"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 22,
+    "mm": 0.0,
+    "at": [
+     "L front 0.10: 22"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.7,
+   "p99": 1.46,
+   "max": 4.84
+  }
+ },
+ "run-1.10": {
+  "fold": {
+   "pairs": 147,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 55",
+    "mid back 0.85: 43",
+    "mid front 0.80: 39"
+   ]
+  },
+  "legs": {
+   "pairs": 24,
+   "overlap_mm": 9.3
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 15,
+    "mm": 3.1,
+    "at": [
+     "L back 0.60: 15"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.75,
+   "p99": 1.35,
+   "max": 3.15
+  }
+ },
+ "run-1.20": {
+  "fold": {
+   "pairs": 186,
+   "mm": 0.0,
+   "at": [
+    "L back 0.65: 125",
+    "mid front 0.85: 26",
+    "mid back 0.85: 17"
+   ]
+  },
+  "legs": {
+   "pairs": 145,
+   "overlap_mm": 7.6
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 30,
+    "at": [
+     "L back 0.60: 30"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 5,
+    "at": [
+     "R front 0.10: 5"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 3,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 75,
+    "mm": 3.5,
+    "at": [
+     "L back 0.60: 32",
+     "L back 0.55: 26",
+     "L back 0.65: 17"
+    ]
+   }
+  },
+  "body": {
+   "SneakerUpper x shins": {
+    "pairs": 14,
+    "mm": 0.9,
+    "at": [
+     "R front 0.20: 9",
+     "R front 0.15: 5"
+    ]
+   }
+  },
+  "hands": {},
+  "stretch": {
+   "p01": 0.6,
+   "p99": 1.34,
+   "max": 2.27
+  }
+ },
+ "run-1.30": {
+  "fold": {},
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 13,
+    "at": [
+     "L back 0.80: 13"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 8,
+    "at": [
+     "R front 0.10: 8"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 14,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 9",
+     "mid front 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 15,
+    "mm": 3.1,
+    "at": [
+     "L back 0.60: 15"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.7,
+   "p99": 1.56,
+   "max": 5.06
+  }
+ },
+ "run-1.40": {
+  "fold": {
+   "pairs": 9,
+   "mm": 0.0,
+   "at": [
+    "R back 0.10: 9"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "R front 0.10: 13"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.1,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 11,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.00: 5"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 18,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 18"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.69,
+   "p99": 1.52,
+   "max": 4.41
+  }
+ },
+ "run-1.50": {
+  "fold": {
+   "pairs": 69,
+   "mm": 0.0,
+   "at": [
+    "mid back 0.80: 22",
+    "mid front 0.85: 19",
+    "mid back 0.85: 16"
+   ]
+  },
+  "legs": {
+   "pairs": 13,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 11,
+    "at": [
+     "R back 0.80: 8",
+     "L back 0.80: 3"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "R front 0.10: 12",
+     "L front 0.10: 1"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 6,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 3",
+     "mid front 1.00: 3"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 3,
+    "mm": 1.5,
+    "at": [
+     "L back 1.00: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 14,
+    "mm": 4.2,
+    "at": [
+     "R back 0.60: 14"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 8,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 8"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.71,
+   "p99": 1.41,
+   "max": 2.77
+  }
+ },
+ "sprint-0.00": {
+  "fold": {
+   "pairs": 259,
+   "mm": 0.0,
+   "at": [
+    "R back 0.70: 61",
+    "R back 0.75: 50",
+    "R back 0.65: 39"
+   ]
+  },
+  "legs": {
+   "pairs": 12,
+   "overlap_mm": 1.4
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 74,
+    "at": [
+     "R back 0.60: 74"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "R back 0.80: 8"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 24,
+    "at": [
+     "R front 0.10: 15",
+     "L front 0.10: 9"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 14,
+    "mm": 1.4,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.00: 5",
+     "mid front 1.05: 3"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 5,
+    "mm": 1.5,
+    "at": [
+     "L back 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 138,
+    "mm": 10.2,
+    "at": [
+     "R back 0.55: 68",
+     "R back 0.60: 63",
+     "R back 0.65: 7"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 46,
+    "mm": 0.4,
+    "at": [
+     "R front 0.10: 36",
+     "L front 0.10: 10"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.65,
+   "p99": 1.44,
+   "max": 2.64
+  }
+ },
+ "sprint-0.10": {
+  "fold": {
+   "pairs": 232,
+   "mm": 0.0,
+   "at": [
+    "R back 0.70: 64",
+    "R back 0.75: 47",
+    "R back 0.65: 41"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 62,
+    "at": [
+     "R back 0.60: 62"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 5,
+    "at": [
+     "R back 0.80: 5"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 9,
+    "at": [
+     "L front 0.10: 9"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.20: 1",
+     "L back 1.25: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 9,
+    "mm": 1.4,
+    "at": [
+     "mid front 1.05: 6",
+     "L front 1.05: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 130,
+    "mm": 9.5,
+    "at": [
+     "R back 0.60: 62",
+     "R back 0.55: 60",
+     "R back 0.65: 8"
+    ]
+   },
+   "Jeans x Rivets": {
+    "pairs": 8,
+    "mm": 1.4,
+    "at": [
+     "R front 1.15: 8"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 14,
+    "mm": 0.0,
+    "at": [
+     "R front 0.10: 14"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.63,
+   "p99": 1.58,
+   "max": 4.13
+  }
+ },
+ "sprint-0.20": {
+  "fold": {
+   "pairs": 101,
+   "mm": 0.0,
+   "at": [
+    "R front 1.10: 41",
+    "R front 1.15: 24",
+    "mid front 0.85: 18"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 2,
+    "at": [
+     "R back 0.60: 2"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 14,
+    "at": [
+     "R back 0.80: 9",
+     "L back 0.80: 5"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 9,
+    "at": [
+     "L front 0.10: 9"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 10,
+    "mm": 1.4,
+    "at": [
+     "mid front 1.05: 6",
+     "mid front 0.95: 4"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 17,
+    "mm": 5.0,
+    "at": [
+     "R back 0.60: 17"
+    ]
+   },
+   "Jeans x Rivets": {
+    "pairs": 3,
+    "mm": 0.0,
+    "at": [
+     "R front 1.15: 3"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 68,
+    "mm": 0.3,
+    "at": [
+     "L front 0.10: 68"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.57,
+   "p99": 1.75,
+   "max": 6.46
+  }
+ },
+ "sprint-0.30": {
+  "fold": {
+   "pairs": 263,
+   "mm": 0.0,
+   "at": [
+    "L back 0.65: 120",
+    "mid front 0.85: 64",
+    "mid back 0.80: 25"
+   ]
+  },
+  "legs": {
+   "pairs": 17,
+   "overlap_mm": 4.3
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 38,
+    "at": [
+     "L back 0.60: 38"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 11,
+    "at": [
+     "L back 0.80: 10",
+     "R back 0.80: 1"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 9,
+    "at": [
+     "L front 0.10: 9"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 5,
+    "mm": 1.0,
+    "at": [
+     "mid front 1.05: 3",
+     "mid front 0.95: 2"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 71,
+    "mm": 3.5,
+    "at": [
+     "L back 0.60: 32",
+     "L back 0.55: 22",
+     "L back 0.65: 17"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 18,
+    "mm": 0.1,
+    "at": [
+     "L front 0.10: 18"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.65,
+   "p99": 1.48,
+   "max": 3.47
+  }
+ },
+ "sprint-0.40": {
+  "fold": {
+   "pairs": 186,
+   "mm": 0.0,
+   "at": [
+    "L back 0.75: 61",
+    "L back 0.70: 44",
+    "L back 0.80: 38"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 97,
+    "at": [
+     "L back 0.60: 97"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 16,
+    "at": [
+     "L back 0.80: 16"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 4,
+    "at": [
+     "R front 0.10: 4"
+    ]
+   },
+   "SneakerSole": {
+    "pairs": 3,
+    "at": [
+     "R front 0.05: 3"
+    ]
+   },
+   "SneakerLaces": {
+    "pairs": 18,
+    "at": [
+     "R front 0.10: 18"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 20,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 9",
+     "mid front 1.05: 6",
+     "mid front 1.00: 5"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 139,
+    "mm": 11.0,
+    "at": [
+     "L back 0.55: 70",
+     "L back 0.60: 43",
+     "L back 0.65: 21"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.65,
+   "p99": 1.6,
+   "max": 4.81
+  }
+ },
+ "sprint-0.50": {
+  "fold": {
+   "pairs": 103,
+   "mm": 0.0,
+   "at": [
+    "mid back 0.85: 43",
+    "L front 1.10: 26",
+    "mid back 0.80: 25"
+   ]
+  },
+  "legs": {
+   "pairs": 5,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 7,
+    "at": [
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 57,
+    "mm": 0.9,
+    "at": [
+     "L front 1.00: 28",
+     "mid front 1.00: 13",
+     "L front 1.05: 11"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 106,
+    "mm": 0.9,
+    "at": [
+     "R front 0.10: 98",
+     "L front 0.10: 8"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.53,
+   "p99": 1.82,
+   "max": 7.23
+  }
+ },
+ "sprint-0.60": {
+  "fold": {
+   "pairs": 297,
+   "mm": 0.0,
+   "at": [
+    "R back 0.60: 77",
+    "mid back 0.85: 62",
+    "mid front 0.85: 56"
+   ]
+  },
+  "legs": {
+   "pairs": 58,
+   "overlap_mm": 22.7
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 40,
+    "at": [
+     "R back 0.60: 40"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 9,
+    "at": [
+     "R back 0.80: 9"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "R front 0.10: 13"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 14,
+    "mm": 1.4,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.00: 5",
+     "mid front 1.05: 3"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 6,
+    "mm": 1.5,
+    "at": [
+     "L back 1.00: 5",
+     "L back 0.95: 1"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 51,
+    "mm": 5.4,
+    "at": [
+     "R back 0.60: 48",
+     "R back 0.55: 3"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 80,
+    "mm": 0.7,
+    "at": [
+     "R front 0.10: 80"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.56,
+   "p99": 1.6,
+   "max": 3.27
+  }
+ },
+ "sprint-0.70": {
+  "fold": {
+   "pairs": 157,
+   "mm": 0.0,
+   "at": [
+    "R back 0.70: 57",
+    "R back 0.75: 54",
+    "R back 0.65: 42"
+   ]
+  },
+  "legs": {
+   "pairs": 36,
+   "overlap_mm": 2.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 70,
+    "at": [
+     "R back 0.60: 70"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 5,
+    "at": [
+     "R back 0.80: 5"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 13,
+    "at": [
+     "L front 0.10: 13"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 9,
+    "mm": 1.4,
+    "at": [
+     "mid front 1.05: 6",
+     "L front 1.05: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 129,
+    "mm": 10.4,
+    "at": [
+     "R back 0.55: 62",
+     "R back 0.60: 59",
+     "R back 0.65: 8"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 62,
+    "mm": 0.2,
+    "at": [
+     "R front 0.10: 62"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.59,
+   "p99": 1.56,
+   "max": 3.96
+  }
+ },
+ "sprint-0.80": {
+  "fold": {
+   "pairs": 789,
+   "mm": 0.0,
+   "at": [
+    "L back 0.15: 370",
+    "L back 0.10: 165",
+    "R back 0.65: 122"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 43,
+    "at": [
+     "R back 0.60: 43"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 11,
+    "at": [
+     "R back 0.80: 11"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 150,
+    "at": [
+     "L back 0.10: 98",
+     "L back 0.15: 35",
+     "L front 0.10: 17"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 40,
+    "mm": 2.6,
+    "at": [
+     "R front 1.00: 33",
+     "R front 1.05: 7"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 7,
+    "mm": 1.3,
+    "at": [
+     "mid front 1.05: 5",
+     "mid front 0.95: 2"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 95,
+    "mm": 5.3,
+    "at": [
+     "R back 0.60: 63",
+     "R back 0.55: 32"
+    ]
+   },
+   "Jeans x FrontLoops": {
+    "pairs": 44,
+    "mm": 2.9,
+    "at": [
+     "R front 1.00: 44"
+    ]
+   },
+   "Jeans x Rivets": {
+    "pairs": 11,
+    "mm": 1.4,
+    "at": [
+     "R front 1.15: 11"
+    ]
+   },
+   "Jeans x SneakerUpper": {
+    "pairs": 48,
+    "mm": 0.4,
+    "at": [
+     "L back 0.10: 48"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 131,
+    "mm": 0.3,
+    "at": [
+     "L front 0.10: 71",
+     "R front 0.10: 60"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.45,
+   "p99": 1.98,
+   "max": 7.94
+  }
+ },
+ "sprint-0.90": {
+  "fold": {
+   "pairs": 412,
+   "mm": 0.0,
+   "at": [
+    "L back 0.15: 147",
+    "L back 0.10: 133",
+    "mid front 0.85: 67"
+   ]
+  },
+  "legs": {
+   "pairs": 17,
+   "overlap_mm": 5.4
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 8,
+    "at": [
+     "L back 0.60: 8"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 8,
+    "at": [
+     "L back 0.80: 8"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 66,
+    "at": [
+     "L back 0.10: 49",
+     "L front 0.10: 17"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 5,
+    "mm": 1.1,
+    "at": [
+     "mid front 1.05: 3",
+     "mid front 0.95: 2"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 16,
+    "mm": 2.5,
+    "at": [
+     "L back 0.60: 10",
+     "L back 0.65: 6"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 71,
+    "mm": 0.2,
+    "at": [
+     "L front 0.10: 71"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.5,
+   "p99": 1.78,
+   "max": 3.89
+  }
+ },
+ "sprint-1.00": {
+  "fold": {
+   "pairs": 171,
+   "mm": 0.0,
+   "at": [
+    "L back 0.75: 90",
+    "L back 0.70: 46",
+    "L back 0.65: 27"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 95,
+    "at": [
+     "L back 0.60: 95"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 17,
+    "at": [
+     "L back 0.80: 16",
+     "R back 0.80: 1"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 21,
+    "at": [
+     "R front 0.10: 12",
+     "L front 0.10: 9"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 9,
+    "mm": 0.9,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.05: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 135,
+    "mm": 9.9,
+    "at": [
+     "L back 0.55: 70",
+     "L back 0.60: 40",
+     "L back 0.65: 19"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 30,
+    "mm": 0.1,
+    "at": [
+     "L front 0.10: 30"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.6,
+   "p99": 1.48,
+   "max": 2.38
+  }
+ },
+ "sprint-1.10": {
+  "fold": {
+   "pairs": 287,
+   "mm": 0.0,
+   "at": [
+    "L back 0.70: 62",
+    "L back 0.65: 42",
+    "L back 0.75: 42"
+   ]
+  },
+  "legs": {
+   "pairs": 0,
+   "overlap_mm": 0.0
+  },
+  "self": {
+   "Fly": {
+    "pairs": 2,
+    "at": [
+     "L front 1.05: 1",
+     "mid front 1.00: 1"
+    ]
+   },
+   "CargoPockets": {
+    "pairs": 73,
+    "at": [
+     "L back 0.60: 73"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 16,
+    "at": [
+     "L back 0.80: 16"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 22,
+    "at": [
+     "R front 0.10: 15",
+     "L front 0.10: 7"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Fly": {
+    "pairs": 89,
+    "mm": 1.3,
+    "at": [
+     "mid front 1.00: 32",
+     "L front 1.00: 27",
+     "L front 1.05: 13"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 105,
+    "mm": 8.5,
+    "at": [
+     "L back 0.55: 59",
+     "L back 0.60: 34",
+     "L back 0.65: 12"
+    ]
+   },
+   "Jeans x FrontLoops": {
+    "pairs": 38,
+    "mm": 2.3,
+    "at": [
+     "L front 1.00: 38"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 86,
+    "mm": 0.5,
+    "at": [
+     "R front 0.10: 86"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.55,
+   "p99": 1.9,
+   "max": 7.34
+  }
+ },
+ "sprint-1.20": {
+  "fold": {
+   "pairs": 281,
+   "mm": 0.0,
+   "at": [
+    "mid front 0.85: 69",
+    "L back 0.85: 54",
+    "mid back 0.85: 48"
+   ]
+  },
+  "legs": {
+   "pairs": 48,
+   "overlap_mm": 19.2
+  },
+  "self": {
+   "CargoPockets": {
+    "pairs": 3,
+    "at": [
+     "R back 0.60: 3"
+    ]
+   },
+   "CargoFlaps": {
+    "pairs": 10,
+    "at": [
+     "R back 0.80: 9",
+     "L back 0.80: 1"
+    ]
+   },
+   "SneakerUpper": {
+    "pairs": 28,
+    "at": [
+     "R front 0.10: 19",
+     "L front 0.10: 9"
+    ]
+   }
+  },
+  "pieces": {
+   "Jeans x Waistband": {
+    "pairs": 2,
+    "mm": 2.2,
+    "at": [
+     "L back 1.25: 1",
+     "L back 1.20: 1"
+    ]
+   },
+   "Jeans x Fly": {
+    "pairs": 14,
+    "mm": 1.4,
+    "at": [
+     "L front 1.05: 6",
+     "mid front 1.00: 5",
+     "mid front 1.05: 3"
+    ]
+   },
+   "Jeans x BackPockets": {
+    "pairs": 3,
+    "mm": 1.5,
+    "at": [
+     "L back 1.00: 3"
+    ]
+   },
+   "Jeans x CargoPockets": {
+    "pairs": 34,
+    "mm": 4.7,
+    "at": [
+     "R back 0.60: 34"
+    ]
+   },
+   "SneakerUpper x SneakerLaces": {
+    "pairs": 96,
+    "mm": 1.0,
+    "at": [
+     "R front 0.10: 78",
+     "L front 0.10: 18"
+    ]
+   }
+  },
+  "body": {},
+  "hands": {},
+  "stretch": {
+   "p01": 0.55,
+   "p99": 1.65,
+   "max": 3.94
+  }
+ }
+}

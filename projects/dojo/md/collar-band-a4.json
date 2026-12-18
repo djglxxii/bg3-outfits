@@ -1,0 +1,16 @@
+{
+ "drape": "drape-a4-600.obj",
+ "rows": 258,
+ "length_mm": 999.8,
+ "width_mm": 22.0,
+ "over_edge_mm": 1.0,
+ "tape_mm": 2.0,
+ "under_face_off_dress_mm": 0.5,
+ "z_range_cm": [
+  129.6,
+  155.9
+ ],
+ "under_band_rows_past_crossing": 8,
+ "seam_row": 140,
+ "ok": false
+}

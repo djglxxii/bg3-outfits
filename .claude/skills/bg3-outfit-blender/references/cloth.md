@@ -355,6 +355,14 @@ curling under, which pinched the hem onto the thighs until held at the width abo
   every face, so a posed render shows the layers fighting. `tools/render_sock_hop_poses.py` leaves the petticoat out
   unless `petticoat=1`, for views from below.
 
+- **Turn self-collision off for a thin closed part in Blender's cloth.** A ribbon built as a closed tube 1.2 mm thick,
+  with self-collision at 1 mm, threw its two faces apart into a heap (edges 0.53 to 4.5 times rest); without it, it
+  hangs (0.90-1.08).
+- **Blender could not preview hanging tails against capsules under a pitching torso.** With upper-back capsules the
+  ribbon tangled (edges 16-80 times rest) whatever the speed, distance, thickness or steps; without them it fell
+  through the shoulder in the sneak. The game also drives cloth toward its skinned shape, which Blender doesn't:
+  settle that case with an A/B in game (`tools/preview_kunoichi_tails.py`).
+
 ## 11. In game
 
 - **Test on every animation set that wears the mesh.** On Body Type 1 elves have their own locomotion; half-elves and

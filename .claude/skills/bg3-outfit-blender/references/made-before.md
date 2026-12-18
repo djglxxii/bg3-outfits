@@ -25,6 +25,12 @@ Only outfits that are live on mod.io are listed (the user, 2026-12-12: "just bec
 
 ## Bodysuits and leotards
 
+**Their openings were drawn on the skin; don't reuse that part.** The Aerobics and Harlequin leotards draw neckline,
+armholes and leg lines as points on the body pressed onto the skin, which AGENTS.md now forbids (the user,
+2026-12-17: "What would a real tailor do?"). Reuse their shell (the charts, the bust and crotch envelopes, the turned
+edges); cut a new design's openings as shapes through the whole shell instead, as the tanks below do
+(close-fitting.md §4).
+
 | Piece | Outfit | Script(s) | Method (one line) | Result | Can vary / known traps |
 | --- | --- | --- | --- | --- | --- |
 | High-cut leotard | Aerobics | `tools/create_aerobics_leotard.py` | Skin-tight shell on two charts, relaxed onto smooth fit envelopes (nipple dome, crotch, belly), turned edges (close-fitting.md) | Passed in game | Outline read off the turnaround; crotch envelope smooth, no lobes |

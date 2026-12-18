@@ -31,7 +31,8 @@ import skinlib as sl  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
-REPORT = Path(OPT.get("report", ROOT / "projects/y2k/review/stage4-tee-skin.json"))
+BODY = OPT.get("body", "HUM_F")                     # another body: its refitted workbench (tools/refit_y2k.py)
+REPORT = Path(OPT.get("report", ROOT / "projects/y2k/review" / ("stage4-tee-skin.json" if BODY == "HUM_F" else f"stage4-tee-skin-{BODY.lower()}.json")))
 PANEL_ARM, SLEEVE_ARM = float(OPT.get("panel-arm", 0.65)), float(OPT.get("sleeve-arm", 0.15))
 ARMHOLE_MIX = float(OPT.get("mix", 0.030))
 SMOOTH_N = int(OPT.get("smooth", 2))                 # passes everywhere
@@ -42,7 +43,10 @@ TAGS = dict(front=60, back=61, sleeve=62, band=63, band_in=64, sleeve_in=65, bea
 NAME = "Y2K_Tee"
 
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
+if BODY != "HUM_F" and "free-z" not in OPT:          # the same place on a taller body: scaled by its height (Body Type 1: 1.573 m)
+    FREE_Z *= max((body.matrix_world @ v.co).z for v in body.data.vertices) / 1.573
+    print(f"OUT free-z {FREE_Z:.3f} on {BODY}")
 tee = bpy.data.objects[NAME]
 NOT = ("Elbow", "Wrist", "Finger", "Thumb", "Cup", "Hip", "Knee")
 weights = sl.fitted_top_weights(tee, body, "Y2K_Region", panel_tags=(TAGS["front"], TAGS["back"], TAGS["band"]),

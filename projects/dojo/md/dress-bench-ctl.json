@@ -1,0 +1,70 @@
+{
+ "drape": "drape-bench-ctl-600.obj",
+ "thick_mm": 1.5,
+ "offset": 1.0,
+ "vertices": 20449,
+ "faces": 40149,
+ "open_edges": 761,
+ "nonmanifold_edges": 8,
+ "relaxed": 133,
+ "relax_moved_mm": 0.0,
+ "pieces": {
+  "IF_L": {
+   "faces": 431,
+   "flipped": false
+  },
+  "IF_R": {
+   "faces": 432,
+   "flipped": false
+  },
+  "SF_L": {
+   "faces": 2271,
+   "flipped": false
+  },
+  "SF_R": {
+   "faces": 2249,
+   "flipped": false
+  },
+  "Back_R": {
+   "faces": 3058,
+   "flipped": false
+  },
+  "Back_L": {
+   "faces": 3036,
+   "flipped": false
+  },
+  "UB_L": {
+   "faces": 595,
+   "flipped": false
+  },
+  "UB_R": {
+   "faces": 611,
+   "flipped": false
+  },
+  "LB_L": {
+   "faces": 712,
+   "flipped": false
+  },
+  "LB_R": {
+   "faces": 696,
+   "flipped": false
+  },
+  "FrontPanel": {
+   "faces": 12818,
+   "flipped": false
+  },
+  "BackPanel_R": {
+   "faces": 6349,
+   "flipped": false
+  },
+  "BackPanel_L": {
+   "faces": 6365,
+   "flipped": false
+  },
+  "NeckBand": {
+   "faces": 526,
+   "flipped": false
+  }
+ },
+ "ok": null
+}

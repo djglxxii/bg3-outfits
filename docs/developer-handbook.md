@@ -68,6 +68,50 @@ links to them:
 
 ## Entries
 
+### 2026-12-15 · Other bodies · Karlach's shoulder plates show through tops; an at-rest mesh test doesn't predict it
+
+Karlach's `TIF_FS_NKD_Body_Karlach_A_MetalParts` can't be masked (SupportsVertexColorMask False), so tops must clear
+them. Measured at rest in Blender against six of Larian's HUM_FS camp tops: five let them through 2-4 mm, our Y2K tee
+0 mm. In game (user, 1.0.0.28) our tee shows them slightly in idle, "a couple" of Larian's do too, and the Lionheart
+Outfit (`HUM_FS_CLT_Camp_Shar_Body`), which measured worst, covers them, with extra thickness at the shoulder. Lesson:
+judge plate clearance in game or in her idle, not at rest; a padded shoulder (not a widened one: three tries made the
+sleeve worse in pose checks) is the route to study. Left as is on Y2K (user).
+- Status: folded into the skill's references/other-bodies.md §9 and references/failure-modes.md ("In game") (2026-12-18); left as is on Y2K (user)
+
+### 2026-12-15 · Materials · Karlach's built-in dirt draws bands on our cloth: Dirt_AO_Sharpness 0
+Karlach's character visual (`S_Player_Karlach`, CharacterVisuals in Gustav) sets `Dirt` 0.05, enabled and custom, and
+it reaches every CHAR_BASE material she wears. On the Y2K Body Type 3 jeans it drew a mottled band round both legs
+above the knee; no other character showed it, and a new game did not clear it. Live tests by Script Extender
+(`Renderable.ActiveMaterial:SetScalar`, world entity only: the character sheet draws its own copy): Dirt 0 cleared it;
+DirtColor magenta turned the band magenta; Dirt 1 covered the whole jeans; `Armor_Dirt_Sharpness` 0 changed nothing;
+`Dirt_AO_Sharpness` 0 cleared it, and kept the jeans clean even at Dirt 0.5. The tee, on the same shader and
+`Dirt_AO_Sharpness` 4, showed nothing; why the jeans' AO input peaks there is not known (no map channel peaks at the
+band). Fix: `"scalars": {"Dirt_AO_Sharpness": 0}` in `art/material.json` (new builder field), 1.0.0.27. Cost: no
+battle grime on that item. Ruled out on the way: a black COLOR_0 (1.0.0.25), masking `shins` (1.0.0.26, kept: vanilla
+footwear masks it), Karlach's metal-parts mesh (chest and neck), her underwear (hips up), her cancel mask (same on the legs).
+- Evidence: `reference/game/compare-karlach/` (extracts), this session's live tests; `projects/y2k-jeans/art/material.json`
+- Status: folded into the skill's references/other-bodies.md §9, references/failure-modes.md ("In game") and docs/windows-workflow.md (`scalars`) (2026-12-18); check Karlach on every Body Type 3 item in game
+
+### 2026-12-15 · Other bodies · Hems that lie on a shoe move with the shoe; strong heads are 10.7% wider
+- Weights by a function of height (Y2K jeans) carried to Body Type 3 by the joints put the crotch zones in the wrong
+  place: the baggy jeans' crotch seam sits 3 cm over the left/right mix's start on Body Type 1 but under it on Body
+  Type 3 (crotch 0.786 against 0.845), and the seam stretched 10.7x in a sprint (Body Type 1: 5.1). Carrying those
+  zones by the garment's own crotch brought it to 7.9, edges over 3x from 316 to 178 (Body Type 1: 171) [measured,
+  `tools/skin_y2k_jeans.py --body`]. Scaling the fans round the knee and ankle with the limb changed nothing.
+- Y2K's stacked jeans hems, carried by the body's field, crossed Body Type 3's larger sneakers (Jeans x Upper 231 pairs,
+  x Laces 128). Giving the jeans the sneakers' foot transform below the ankle (`--foot=Y2K_JeansItem:Y2K_SneakerSole`)
+  cleared both: what lies on the shoe follows the shoe. From the default blend (0.10-0.17 m) the sneaker's collar turned
+  over on itself (40 pairs); 0.15-0.22 m cleared it [measured]. `tools/refit_y2k.py`.
+- The strong female heads (HUM/ELF/HEL/TIF_FS, 34) are Body Type 1's made 1.107 as wide, pupils and temples alike, at the
+  same depth and height [measured: `tools/measure_y2k_heads.py --shift-to --xscale`]. A rigid pair of glasses made 1.107
+  as wide across stands on 31 of them as the Body Type 1 pair stands on its heads. Three are their own meshes, not
+  remaps: Karlach and the creator's HUM_FS_A and TIF_FS_A, with fuller noses (bridge and pads 6-10 mm into them).
+  `tools/fit_y2k_glasses_body.py`.
+- The strong tiefling's tail root stands 40 mm inside Body Type 1's jeans on TIF_F too, and those passed in game, so
+  `clear_second_body.py --hidden-outside=0.010` (not 0.020) is enough for low-rise jeans: at 0.020 it pushed the seat
+  out 44 mm.
+- Status: folded into the skill's references/other-bodies.md §5 and §6 (2026-12-18)
+
 ### 2026-12-12 · Process · A piece we had made before was re-invented: route rule and a made-before table
 
 The user, after Tangerine Tide's tee (cut from the shipped Y2K mesh, failed 3 passes, sent to Marvelous Designer): "if
@@ -8106,7 +8150,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   identical, MD5 6c9ee012a320f98db410a560ef0fa158; profile raised (backup
   `projects/outfit-pack/dist/deployment-backups/`). Next pack build > 1.0.0.15. Not live.
 
-### 2026-12-03: the Outfit Pack carries released outfits only (Packaging)
+### 2026-12-03 · Packaging · The Outfit Pack carries released outfits only
 
 - The user: the pack had "too many outfits ... that have not yet been released"; it should follow each release on a
   regular cadence, not ad hoc. Pack updates follow each outfit's release. Mulhorandi Priestess and Harlequin left the
@@ -8129,7 +8173,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   converts each pak's LSF to LSX (`divine -a convert-resources -i lsf -o lsx`), renames `Public/<its folder>/`
   paths to the pack's and merges (`assemble_collection` in `bg3outfits/bundle.py`). The fingerprint check and the
   `bodies` map are gone: a release carries only its own bodies. Unreleased work can no longer block a pack build.
-- Status: open
+- Status: folded into docs/windows-workflow.md (the pack builds from released paks; `pack-release`) before this fold; marked (2026-12-18)
 
 ### 2026-12-03 · Plan · A tucked fan: only the back's centre clears the hands (Kunoichi, stage 1)
 
@@ -8232,7 +8276,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   showed through as pale blotches that were not in the model.
 - Status: folded into the skill's references/footwear.md ("1. Plan" table row, "3. Model": skin-tight legging, straps laid by rays) (2026-12-06)
 
-### 2026-12-04, Kunoichi stage 4: skinning all three items (`tools/skin_kunoichi.py`, `tools/check_kunoichi_poses.py`)
+### 2026-12-04 · Skinning · Kunoichi stage 4: skinning all three items (`tools/skin_kunoichi.py`, `tools/check_kunoichi_poses.py`)
 
 - **Headband tails: Head_M for only a short drop below the knot.** Blended from Head_M at the knot to what lies under
   them at the point where they first touch (27 cm down), the tails followed the head when it bowed. In landings and falls
@@ -8282,6 +8326,7 @@ Evidence: [garter construction](../tools/create_hello_owlie_garters.py#L3).
   10% less density (main 4,693 to 4,224 texels/m). A better way would reserve the block before the pack.
 - **Split the arm out of "x body".** In the idle the hanging arm presses against the side lacing (82 pairs). Counted
   together with the torso, it hides whether any torso skin comes through.
+- Status: folded into the skill's references/skinning.md ("Closed footwear", "What the counts don't tell"), references/cloth.md §10 and references/uv-layout.md ("Pitfalls") (2026-12-18); the tails' hand-over and the badge's reserved room were already there; the panels' piping floating in deep hip bends was not solved (the tails went to cloth)
 
 ### 2026-12-04 · Release · A Patreon for BG3 mods is a tip jar; the image API stops at 3:1 (Patreon page)
 
@@ -11455,6 +11500,7 @@ the two see-through shells go. Renders and numbers: `projects/hello-owlie-boots/
 - Cards crossing roots are measured only at rest; in sprint the cards reach 52 mm (HUM_F) and 29 mm (ELF_F) into the folded
   leg against the roll's own 34 / 8 mm (already accepted for the roll).
 - Status: open (trial; not seen in game)
+- Note (2026-12-18): fur cards were built later on Santa's Enchantress (references/modelling.md, "A fur trim on a garment"); this trial stays open.
 
 ### 2026-12-11 · Fitting · A roll in a stocking's top under its band was the ring rules, not the maps (Harlequin Body Type 1, 1.0.0.56)
 The user, in game on a drow at the character sheet: "odd lumps at the upper leg", a raised ring under the gold band, "like
@@ -11540,6 +11586,7 @@ Scripts: `tools/texture_hello_owlie.py --fur-swatch= --fur-fibres=<inner|none>,<
   2.5% (single hairs); "about 40 percent, solid white in its middle, roughly 60 to 80 locks, locks touching all four
   edges, no empty band" came back 58% and tiled. A dense strip left a green band top and bottom: ask for "no empty band".
 - Status: open (trial; not seen in game)
+- Note (2026-12-18): fur cards were built later on Santa's Enchantress (references/modelling.md, "A fur trim on a garment"); this trial stays open.
 
 ### 2026-12-11 · Packaging · Moving a piece out of an item into its own Underwear item, texel for texel (Harlequin Choker, 1.0.0.57)
 
@@ -12093,9 +12140,9 @@ rolls and creases, by face direction or by position. Earlier, the Flaming Fist s
 waist peplum (100-123 cm) on pulling it: pull and measure a cut source at intake, before the user picks it.
 Lesson: a game garment is a good cut source only for a change of length or hem (`meshlib.stretch_to_hem`); moving all
 of its vertices into a new shape is a new garment, made the hard way.
-- Status: open
+- Status: folded into the skill's references/modelling.md ("Start from a garment the game already wears"), references/stages.md (stage 1) and references/failure-modes.md (2026-12-18)
 
-## 2026-12-14 · MD · A mini's centre-back flare folds in under the seat; the collider is not the cause
+### 2026-12-14 · Marvelous Designer · A mini's centre-back flare folds in under the seat; the collider is not the cause
 
 Santa's Enchantress skirt (five-panel A-line, velveteen, hem 86.3 cm). With 5 mm flare at each centre-back edge
 (Tangerine Tide's number) the centre back hem hung 93 mm off the hips' centre against the plumb line's 115, a vertical
@@ -12104,8 +12151,9 @@ strip between the thighs, and a sheet across the thighs' backs at the slices' hu
 already outside them. Flare 0 at the centre back: 114-115.5 mm from the seat to the hem (drape v3). Profile the back
 by angle before blaming the collider. Evidence: tools/santa_enchantress_skirt_pattern.py (FLARE_CB),
 reference/game/santa-enchantress/md/drape-v2/v3. Status: open.
+- Status: folded into the skill's references/failure-modes.md ("Marvelous Designer"); the rule was already in references/pattern-drafting.md §4 (2026-12-18)
 
-## 2026-12-14 · Modelling · Close an MD band's split as a butted zip, not a stitched strip
+### 2026-12-14 · Marvelous Designer · Close an MD band's split as a butted zip, not a stitched strip
 
 Santa's Enchantress skirt: MD's frozen waistband came in with its two ends 8 mm apart at the centre back. Stitching the
 ends with a strip of faces and filling the hole under it left a pit, and smoothing round it a crumple (import v1-v2,
@@ -12113,17 +12161,19 @@ back clay views). Drawn to 2 mm short of the line (the lip's half-thickness + 0.
 end into a bound edge; the two meet on the line as a closed concealed zip's edges do, with a bar tack at the band's foot
 as the zip's bottom stop: 0 crossings, a clean line in the clay (import v3). The same bar tack closes a slit's apex,
 whose two rolled edges otherwise cross at the point. Evidence: tools/import_santa_enchantress_md_skirt.py. Status: open.
+- Status: folded into the skill's references/marvelous-designer.md §13 and references/failure-modes.md ("Marvelous Designer") (2026-12-18)
 
-## 2026-12-14 · Modelling · A fur trim on a garment: the field f = min(height/W_hem, dist/W_slit), cut at f = 1
+### 2026-12-14 · Modelling · A fur trim on a garment: the field f = min(height/W_hem, dist/W_slit), cut at f = 1
 
 The Santa's Enchantress skirt's fur band (tools/create_santa_enchantress_skirt_fur.py): the skirt's outer face cut along
 the line f = 1, offset 0.4 mm, given a thickness that rounds to nothing at the top line (a quarter round of radius T) and
 a thick_sheet lip at the hem (radius T/2, 7.6 mm past the velvet's hem). Two traps: a sheet's top line closed flat needs
 its lip faces removed by the vertex each roll vertex was made round (the middle faces of a roll touch neither corner:
 7 crossings left hanging), and a patch cut from a mesh at a height has its own boundary there, which a hem finder reads
-as hem (fur up to 100 cm). 7,194 triangles, 0 crossings. Status: open.
+as hem (fur up to 100 cm). 7,194 triangles, 0 crossings.
+- Status: folded into the skill's references/modelling.md ("A fur trim on a garment") (2026-12-18)
 
-## 2026-12-14 · Modelling · A low-poly game ornament is an outline to follow, not a mesh to cut a new mouth from
+### 2026-12-14 · Modelling · A low-poly game ornament is an outline to follow, not a mesh to cut a new mouth from
 
 Santa's Enchantress bell: the route was a cut of Larian's trumpet finial (HUM_F_CLT_Doublet_Rich_C_Body#01, loose part
 8). It is 149 vertices and its far end is a four-pointed pyramid; cut through its widest ring it gives a jagged rim 6
@@ -12132,9 +12182,9 @@ its outline instead (stem flaring to a 28 mm mouth, rolled rim, 1.2 mm wall, cla
 Hanging hardware on a garment: chain links each through the next (torus centres spaced by the wires), and the bell's
 lean searched, the least at which it meets nothing (24 deg against the bow's tails). Generated rings and spheres must
 be welded (indexed), or every edge they share counts as a crossing. Evidence: tools/create_santa_enchantress_skirt_bow.py.
-Status: open.
+- Status: folded into the skill's references/accessories.md §10 and references/straps-and-hardware.md §2 (2026-12-18)
 
-### 2026-12-14 Santa's Enchantress skirt: weights, three tries, stopped for the user
+### 2026-12-14 · Skinning · Santa's Enchantress skirt: weights, three tries, stopped for the user
 
 - Baseline first: Larian's bandit skirt (`HUM_F_ARM_Bandit_A_Body#15`) run through the same loops with no changes
   shows the thigh 22-30 mm through it in every loop, idle included (`projects/santa-enchantress-clothes/review/stage4-bandit-baseline.json`).
@@ -12172,8 +12222,9 @@ Status: open.
   "never in" held it off a waist that turns in above the seat (dropped). A metal buckle laid through the band's map
   kinks with it: build it straight along the middle row's up-vector and lift it clear. Belt loops built before the
   belt: refit them over the built belt's outer face, sampled across the strip's width.
+- Status: folded into the skill's references/skinning.md ("Short skinned skirts", "Stacked layers at one place"), references/accessories.md §10 (the belt on a garment) and references/straps-and-hardware.md §2 (2026-12-18); the two rolls shearing at the hem's back corners is unsolved
 
-### 2026-12-14 Santa's Enchantress bustier: a fur roll over a sweetheart edge, rigid trims on a bending torso
+### 2026-12-14 · Modelling · Santa's Enchantress bustier: a fur roll over a sweetheart edge, rigid trims on a bending torso
 
 - A fur roll built square to its edge folds over itself where the edge turns sharply (a sweetheart V, a cup corner,
   the back's ends): 486 self crossings. Laying each section in its own radial plane round the torso axis (both its
@@ -12188,8 +12239,9 @@ Status: open.
   the side top 22 mm (139.8 -> 137.6 cm) took it to 12.
 - A forked script that keeps its source's region numbers in a check (the corset's facing test looked for tags 1-5)
   silently skips the check: 4 crossings stayed until the tags were updated.
+- Status: folded into the skill's references/modelling.md ("A fur trim on a garment") and references/skinning.md ("Stacked layers at one place") (2026-12-18); a baseline at the piece's own offset was already in skinning.md ("Test in poses")
 
-### 2026-12-14 Santa's Enchantress: a knee boot from shoelib reads the leg only to SHAFT_Z0 + 5 mm x SHAFT_N
+### 2026-12-14 · Footwear · Santa's Enchantress: a knee boot from shoelib reads the leg only to SHAFT_Z0 + 5 mm x SHAFT_N
 
 Forking Harlequin's ankle boot (`tools/create_harlequin_boots.py`) into a 49 cm knee boot
 (`tools/create_santa_enchantress_boots.py`): shoelib's `Solid` samples the leg's section at `SHAFT_Z0 + 0.005 * i` for
@@ -12199,8 +12251,9 @@ straight up: 15-23 mm inside the calf and knee, and the stocking stood outside t
 leg tree is the whole reshaped body's leg there; the strap's rays must start at the calf section's own middle, not the
 foot's spine (a 25 mm strap folded on itself, 208 crossings); the hose inside the boot lies 0.8 mm off the leg and the
 shaft eases 2 mm at the rim, or the rim's facing crosses it. Measured with `--where` in the script.
+- Status: folded into the skill's references/footwear.md §3 (2026-12-18); the `SHAFT_N` rule was already there
 
-### 2026-12-15 Santa's Enchantress choker: a pendant at the throat, a hook that opens, cast loops
+### 2026-12-15 · Accessories · Santa's Enchantress choker: a pendant at the throat, a hook that opens, cast loops
 
 - A pendant hung from a choker's front lower edge meets the chest just below the neck: on HUM_F any bell longer than
   about 19 mm (band at 156.6 cm) has to lean out to clear it, and the reviewer read the 34 degree lean as wrong. At 0.7
@@ -12215,8 +12268,9 @@ shaft eases 2 mm at the rim, or the rim's facing crosses it. Measured with `--wh
   every vertex (the search sampled every third).
 - `tools/check_santa_enchantress_poses.py` takes `tags=<face attribute>` to report a piece's self crossings by region
   pair.
+- Status: folded into the skill's references/straps-and-hardware.md §2 and §4 (2026-12-18)
 
-## 2026-12-15 Santa's Enchantress, stage 5 to 7: fur cards through export, image-model swatches
+### 2026-12-15 · Export · Santa's Enchantress, stage 5 to 7: fur cards through export, image-model swatches
 
 - **Fur cards' sprite UVs**: a card face wound against its sprite cell is drawn mirrored in the cell (u -> 1-u), or the
   export counts it a folded UV triangle (118 on the skirt's cards); the sprite places live in a 3D corner attribute
@@ -12259,7 +12313,7 @@ shaft eases 2 mm at the rim, or the rim's facing crosses it. Measured with `--wh
   not a fixed axis); an elastic band takes the outermost depth across its width, or the cut edge under it pokes
   through; a thong under a fitted skirt needs to be underwear-thin (the leotard sat 4-6 mm off, the room under the
   waistband is 2.5-3.8 mm): one uniform shift toward the skin, never a local one.
-
+- Status: folded into the skill's references/modelling.md ("A fur trim on a garment"), references/failure-modes.md ("Divine and the builder"), references/footwear.md §3 (knee boots) and references/straps-and-hardware.md §4 (a concealed closure) (2026-12-18); nothing folded from the raised waistband (rejected) or the thong (discarded): AGENTS.md holds that rule
 
 ### 2026-12-15 · Release · Mosh Pit: the crop top and cutoffs as their own camp clothes items
 
@@ -12277,8 +12331,9 @@ to 94.2 MB [measured].
   again after.
 - Mosh Pit predates the garment review (2026-12-04): none of its items has `review/audit.md`, so deploy refused;
   1.0.0.19 went in with `--skip-audit` on the user's word.
+- Status: folded into the skill's references/release.md ("Pieces also shipped as items of their own"; `part_of` in scripts/exportlib.py's docstring) before this fold; marked (2026-12-18)
 
-### 2026-12-15: a "tilted" MD drape read level in game (pattern-from-description, pocket skirt)
+### 2026-12-15 · Marvelous Designer · A "tilted" MD drape read level in game (pattern-from-description, pocket skirt)
 
 - The blind machinist's run 2 skirt measured 2.4 cm higher at the back band and 3.4 cm at the back hem than at the
   front, against the floor in the bind pose (my own re-measure of `pocketskirt2-draped.obj` agrees). It was
@@ -12291,6 +12346,380 @@ to 94.2 MB [measured].
   through the whole staged flow (`docs/pattern-from-description/process-flow.md`): blind tailor (3 patterns), blind
   MD machinist (2 runs, 23 unpleated strips), pleats faked at assembly as crisp steps on the strip seams
   (`tools/pouch_skirt_item.py`), with the pocket face and rings modelled directly. Stopped there; nothing committed.
+- Status: folded into the skill's references/pattern-drafting.md §7 and references/failure-modes.md ("Marvelous Designer") (2026-12-18)
+
+### 2026-12-16 · Intake · Dojo Outfit intake (pieces file, inspector, painted source views that disagree)
+
+- Intake from one front-and-back image, no image-model views (the user: "skip the painted views"). Heights were read
+  off the source at 1.98 mm/px, scaled sole to obi centre = the body's natural waist (124 cm,
+  `projects/dojo/reference/pack/body.json` from `tools/measure_dojo_body.py`); the knee came out 585 against 570 mm.
+  The zoomed crops corrected two first reads: the red pearl cord hangs from the fan, not the hip; the boots reach
+  28 cm, not the ankle.
+- The fresh inspector of `pieces.json` caught a closure fault no render would show: one front panel sewn to both
+  crossed fronts closes the bodice into a waist-sized ring that cannot come off; and nothing but the obi held the
+  crossover (fixed: the panel on the under front only, an inner himo). It also found the back view's boots differ from
+  the front (black back panel, two bands).
+- The user, on views of a generated source that disagree: "the back view probably has imagined details that is
+  inconsistent with the front. I'm not too concerned about the boot details, just the overall size and shape" — take
+  the front view, build the overall size and shape, and put the difference in `not_built`.
+- A snug shaft over the ankle cannot pass the heel closed: HUM_F's smallest heel diagonal is 310 mm, the ankle
+  204 mm round (`body.json`); it needs an opening (here a painted inner zip).
+- Status: folded into docs/pieces-file.md ("Checks when writing the file"), the skill's references/reference-matching.md §1 and references/footwear.md §3 (2026-12-18)
+
+### 2026-12-16 · Marvelous Designer · Dojo dress drafted by moulage on the bare body (tools/dojo_pattern.py)
+
+- Weld HUM_F's split vertices (`remove_doubles`, 0.2 mm; 250 of them) before cutting a form from the body: unwelded,
+  the shoulder fell apart into separate front and back parts after the armhole cut.
+- A level neck cut at the back crosses the trapezius before the strap reaches the shoulder's top; a ring round the
+  neck's axis cuts deep into the upper back (to 141.5 cm). What held: the V in front, and at the back a curve from the
+  neck's base at CB (150.5) rising steeply (x^4) to the side-neck point.
+- Armhole: a front-view line alone leaves a tab up the armpit wall (the torso narrows under the arm). Hold the line
+  off within 6 cm of the side seam and let a side-view U, lowest on the side seam's own plane, shape the bottom; then
+  front and back side seams match (129.0 / 128.2 mm).
+- Walk a boundary in loop order to measure along it; boundary points sorted by x double back on a jagged cut.
+- A cut whose edge comes from a front/back classification switch, not a zero crossing (the over front's line run
+  past her side), is a sawtooth; keep cut lines on the surface they cut and true them (30 rounds of neighbour
+  averaging, seam lines fixed). Evidence: projects/dojo/pattern/pattern-sheet.png.
+- Status: folded into the skill's references/pattern-drafting.md §4 ("Cutting a form from the body's mesh") (2026-12-18); the neck and armhole lines stay as this dress's record
+
+### 2026-12-16 · Marvelous Designer · Dojo dress sewn in MD (tools/dojo_md_dress.py, drapes a-b)
+
+- A dart that barely opens in the flat leaves its two cut sides almost touching; MD's traced import refuses the piece
+  ("Pattern Boundary is intersected while meshing", closed by the dialog watcher) and the rest import without it.
+  Drop a dart the flat doesn't open (the Dojo fronts' under-bust dart on the bridged form).
+- A seam that changes partner on a straight edge (a collar band round four edges, a back panel's top on two halves)
+  needs a 0.8 mm notch in the OBJ's UVs there, or the tracer keeps one line and nothing sews.
+- Slice HUM_F by its faces (patternlib.slice_points), never by vertices within a few mm of a height: its leg rings
+  are sparse, so some vertex slices were empty and an obi ring came out 495 mm round instead of 662.
+- A frozen stand-in for what holds the garment (the obi: the tape line + 7 mm, 118.5-130) keeps a wrap's fronts at
+  the waist in MD; the real obi is built later.
+- A wrap's over front placed on the same surface as the under front crumples where they cross (453 self-crossings);
+  placed 4 mm out, 251, and the twist under the bust mostly gone (drapes a, b).
+- The bunching at a wrap's crossing was the collar band, not the fronts: the same drape without the band had 0
+  self-crossings (drape t1, `drop=collar`). A narrow band sewn round a V in MD laps itself at the cross and the
+  importer's rescale (shrink 85%) leaves it short, so it gathers the fronts. MD 2025.2's Python API can remove pins
+  but not add them (no tacking by script), so a tie that holds a front's corner would need a new piece and a free edge.
+- 2026-12-16, Dojo collar band as a separate binding (tools/dojo_collar_band.py, Sculta CLI): four tries, stopped.
+  The MD drape leaves the wrap's fronts 1-4 mm apart (0.8 mm under the obi stand-in), no room for a 3 mm band.
+  Additional collision thickness on the fronts (t2: 5 and 2 mm) moved them under 1 mm. The band's lapping strips as
+  a fixed avatar shape from a fresh start (t3) snagged the cloth (fronts 20 mm apart, crossed in places); continued
+  from the settled drape (t4) the over front rested on them 5-19 mm off, and the band laid on that lumpier cloth
+  folded on itself everywhere (Sculta strict: self-intersecting). On the flat t1 drape a surface-following band with
+  its ends under the obi and its fold line smoothed over +-16 mm still crossed the dress 158 times (from 592).
+  Lesson: a binding laid over a lapped edge needs the lap draped with room for it; MD with zero-thickness cloth won't
+  give that, and adding it afterwards is a fight.
+- 2026-12-16, Dojo mock wrap (the user's idea, after Skirbie's Night Gown: one layer, a belt on top): the under front
+  cut on the form where the over front doesn't cover it (`body_pieces(mock=True)`: field x - |x_v(z)|), mirrored, and
+  sewn to the over front's V below the crossing; the crossing point needs a 0.8 mm UV notch on the over front or MD
+  traces one line there. Drape m1: 0 crossings, 0 inside the body. The collar band as a folded tape laid on top
+  (tools/dojo_collar_band.py, Sculta): one watertight sheet, 936 mm; left: the under band's end at the crossing
+  (square; three tries at a slanted end failed: in one sheet it folds, as its own part it sat inside the over
+  band's rim, then folded) and 24 crossings at her right side-neck point (the tape laid on the nearest vertex's
+  plane dips where the shoulder turns).
+- 2026-12-16, Dojo collar band finished on drape m1 (tools/dojo_collar_band.py): the under band's end trimmed on the
+  slant by a Sculta `cut()` with a slab whose face is the over band's edge line (fitted by SVD to the edge points
+  near the crossing, MEET 1 mm off): built full width past the crossing, then cut, as tape is cut with scissors.
+  Building the slanted end row by row folded the sheet three times. The tape laid on the cloth's local plane from
+  its 8 nearest points, raised to the highest of them, crosses nothing; laid through the single nearest point it
+  dipped where the shoulder turns (24 crossings). Two lengths of tape share one row at the centre back, so the join
+  closes; weld them at bring-in.
+- 2026-12-16, Dojo dress brought in to Sculta (tools/dojo_bring_in.py): drape m1's six cloth pieces welded at 0.02 mm
+  (25,341 vertices, 881 open edges, 0 non-manifold), each piece wound to face out (MD's backs came reversed), then
+  `solidify(0.0015, offset=1)` (outward: the drape is the inner face) in the Sculta MCP. The Sculta CLI (WASM) can't
+  `load()` files ("filesystem import disabled in sandboxed mode"); the MCP server, rooted at the repo, can. The
+  shell first crossed itself at the V's point at any thickness (0.8 mm too): a 2 mm kink in MD's triangles there;
+  relaxing the 7 vertices within 6 mm (moved <= 1.94 mm) fixed it. Result: watertight, the band 0.3 mm clear of it,
+  0 points inside the body. Two separate GLBs for the band's lengths: loaded as one part, strict mode refuses two
+  touching shells. projects/dojo/md/dress-m1.glb; renders projects/dojo/pattern/drape-m1-thick-*.png.
+- 2026-12-16, Dojo obi (tools/create_dojo_obi.py), the Sock Hop wide belt's band rerun 115 mm tall: (1) laid over a
+  garment, not the skin, sample what it covers every 2 mm, not at the band's 13 rows (the dress's folds between rows
+  crossed it 279 times); (2) a band built as its left half and mirrored must measure both sides (each angle takes
+  the farther of left and right) when what it covers is not symmetric: the collar band's end on her right crossed it
+  80 times; (3) a stiffened band (an obi's interlining) as each column's upper hull in (z, r): it bridges the waist's
+  hollow (up to 22 mm at the small of the back) and its edges sit 2-11 mm off; read at rows, the hull's chords cut
+  in, so each column moves out by its largest chord deficit (0.5 mm). Bringing a Sculta band in: butted lengths
+  don't weld (each length's end row is offset from its own neighbours); overlapping two rows, the under length
+  0.3 mm thinner and its lap rows 1 mm narrower, unions clean in strict mode.
+- 2026-12-16, Dojo fixes after the garment review (user agreed 1, 3, 4, 5, 7):
+  - Collar band, crossing and centre back (tools/dojo_collar_band.py): the tape's height over the cloth smoothed
+    along the band only (across it the cloth's curve is real; smoothing across raised it 4-6 mm), as an upper
+    envelope (never below where it rests: letting "stray" heights down crossed the dress 34 times), all rows
+    together (smoothed apart from the run-on rows, the tape kinked where the two met: the "crumpled point"); the
+    under band straight over its last 25 mm; the path smoothed round the centre back's point. Lap step 0.15 mm
+    thinner, 0.2 mm in at each side: the least that unions in strict mode (0.1 failed as approximate). Import the
+    Sculta union with an exact weld only (1e-7): 0.02 mm collapsed its sliver faces into 4 crossings.
+  - Obi closure: a lap 45 mm past the centre back, rising out of the band over 40 mm (strap_n with the normals
+    scaled for the taper), rounded end; obi rows now sampled 6 mm past its edges (its half-round top crossed the
+    band's end).
+  - Bindings (tools/create_dojo_bindings.py), a U of tape over the sheet's edge: the four panel sides clean; the
+    armholes failed three times (693, 179, 346 crossings with the dress at z 1.40-1.50): stopped, options to the
+    user. The reviewer read the armholes as reaching the obi; they end at z 1.338, 4 cm above it.
+  - Armholes by the collar band's method (user's pick): a flat tape on top of the cloth reaching 1 mm past the edge,
+    laid per row on the K nearest cloth points, height an upper envelope round the loop (tools/dojo_armhole_bands.py):
+    0 crossings first time. A tight curve plus a thin sheet defeats a U folded under the edge; on top only, it can't
+    meet the cloth. Sculta: `sheet(closed=true)` does not make a ring (a plain 40-row annulus fails strict); make a
+    ring as two lengths lapped two rows at each join and unioned (the collar band's lap, 0.15 mm / 0.2 mm), and the
+    lapping length must cover the other's end row (lapping up to it self-intersected).
+- 2026-12-16, Dojo armholes re-drafted (user: "re-draft the armholes in MD"), tools/dojo_pattern.py options arm_x,
+  armb, arm_side: on this body the bust apex (136.9 cm) is at the underarm's height (136.9), so a front armhole edge
+  set off the apex (15 mm, or even 110 mm out: drape a2, no visible change) is still on the front of the breast and
+  the side shows from the arm-down view. A normal armhole runs its front edge up the arm crease, the back's line
+  (130 mm): a4 (arm_x .13, armb 1.345, arm_side .03) covers the bust's side. Narrowing the armpit (arm_side .02, a3)
+  changed the back's outline enough that MD traced it as 15 lines and the shoulder and side seams found no pairs
+  ("0 line pairs"): the fronts hung loose. Read the seam report after every drape.
+- 2026-12-16, Dojo obi padding (user: "obi with board and padding"): a hidden ring between the obi's inner face and
+  what it covers, built on the obi's OWN stations (sampled at 1 degree, it poked through the obi's flat faces between
+  its 2.2-degree stations: 542 crossings), outer face 0.3 mm in, inner face never nearer than 0.2 mm to the covered
+  hull, from 122 cm to the obi's top.
+- Status: folded into the skill's references/marvelous-designer.md §12 and §13, references/failure-modes.md ("Marvelous Designer") and docs/drape-tools.md (2026-12-18); the Sculta notes (strict unions, laps, loading files) are not folded: Sculta is not in the outfit skill
+
+### 2026-12-16 · Marvelous Designer · Dojo: the roll under the mock-wrap V (stopped, unsolved)
+- From a4 (fronts cut wider at the armhole) a horizontal roll formed under the V crossing; the collar band lies up to 14.65 mm off it. Four drafting fixes, each doing what it aimed at, left it unchanged: a5 under-bust dart, a6 mock-wrap seam trued (`true_mock=1`, 37 mm ease down to 1 mm), a7 fronts 15 mm shorter under the bust (`short=15`). m1 (before the armhole re-draft) had only a small pocket there. Renders: `projects/dojo/md/render-a4..a7/`. The user stopped here: "this type of garment we struggle with".
+- Untried idea: the band as a stiffened MD piece sewn to the V edges before the drape (a kimono's eri holds the edge flat), instead of a band added on top afterwards.
+- Tools kept: patternlib `flatten` snaps points near a dart's plane onto it (broken dart slits left holes; MD's "Pattern Boundary is intersected while meshing" then drops a piece and shifts the names); `flatten(hold=...)` holds an edge's flat length (Laplacian; minimum-stretch with pinned UVs did not solve). A side taper measured on the form bent the panel seam's edge round her side and MD traced no line to sew: measure tapers along the flat piece.
+- Status: folded into the skill's references/failure-modes.md ("Marvelous Designer") as an open row, and §13 (the dart and taper traps) (2026-12-18); the fault itself is unsolved
+
+### 2026-12-16 · Marvelous Designer · Dojo: why a close-fitting MD drape "rides up" (bench test; the user: "something else is causing the material to ride up")
+Evidence: `docs/pattern-from-description/dojo-dress-bench-test-1.md` (every test and number). Takeaways for any
+close-fitting garment draped in MD:
+- **A drape that rides up is under tension, not pushed.** Its weight played no part (gravity 0, 1 g and 3 g gave the
+  same drape), and lowering the figure's friction from 0.6 to 0.05 let it climb further: friction holds a tight
+  garment down and hides the pull. A stretched piece on a curved body slides onto the shortest path: the front waist
+  climbs the bust, a V opens, the back neck drops.
+- **Find the pull by stretch, not by eye.** `scripts/md_strain.py` reads an MD OBJ export and reports each piece's
+  stretch against its flat pattern, across and along, per 2 cm of height (`--by-height`). The Dojo bodice was
+  stretched 2-4 % on average and 4-8 % from the bust over the shoulder while the skirt panels were slack; the
+  figure's own lengths below the bust matched the pattern, so the shortage was over the shoulder, not in the cut's size.
+- **Test one suspect at a time on a copy, from the settled drape**: friction low, gravity off/×3, a piece removed,
+  `pattern_api.SetHeightShrinkagePercentage` / `SetWidthShrinkagePercentage` for "more cloth here". Settled-drape tests
+  are blunt (friction holds the drape where it sits): to test a seam or a piece properly, rebuild and drape from flat.
+- **A machinist's session can be replayed.** Its execute_python calls are in its `stream.jsonl`; run them again in a
+  copy workroom, leaving out one step, for an A/B from flat (Dojo: the crossover seams, `scratchpad/bench/replay`).
+  Keep a control replay with nothing left out: it checks the replay matches the delivered drape.
+- **The crossover stitching was not the cause**: without it the front rode 1 cm higher and fell open (V 13.2 against
+  8.3). Stitching a wrap's band edge to an internal line holds a mock wrap closed and down; keep it.
+- **How MD is stepped changes a tight drape.** The same build simulated in one 1,800 + 4,200-step run came out
+  better than the machinist's 400-step chunks with an export after each (front waist 123.6 against 124.0, V 8.3
+  against 10.5). One comparison only; prefer long blocks and export at the end, and say which was used.
+- MD API gaps met: no call removes a seam; `DeleteLine(piece, i)` did not remove an internal line;
+  `AssignFabricToPattern(f, i, 0 or 1)` returned False on a loaded project. The user accepted the control replay as
+  the Dojo dress (gate 7) on 2026-12-16: "what is sitting in MD right now looks fine to me".
+- Status: folded into the skill's references/marvelous-designer.md §10, references/failure-modes.md ("Marvelous Designer"), references/lessons.md, docs/drape-tools.md and docs/pattern-from-description.md (the replay) (2026-12-18)
+
+### 2026-12-16 · Marvelous Designer · Dojo: a "sawtooth" cut edge was the rim's shading, and even offset spikes a corner
+
+- The zigzag along the blind-tailor dress's collar bands and panel hems looked like MD's particle spacing at open
+  edges. It wasn't: the sheet's edges were straight to 0.1 mm median (`true_edges` in `tools/dojo_bring_in.py` reports
+  the wobble before and after). The thickened shell was smooth-shaded across the 90-degree turn from cloth face to its
+  1.5 mm rim, which draws a toothed highlight at every triangle. Marking edges turning more than 60 degrees sharp took
+  it out (`tools/create_dojo_dress_blind.py`; renders `projects/dojo-clothes/review/blind-a5-edges.png`). The exporter
+  splits vertices at sharp edges, so the game gets the same. Check any thickened MD piece's edges for this before
+  blaming the drape.
+- Solidify with even offset blew one vertex 24 mm below the hem where the two back panels' hem corners meet (a spike
+  at centre back); clamp and the constraints mode didn't stop it, plain offset did. Sculta's solidify did the same
+  there. Look for the lowest vertex after thickening.
+- The dress crossed the obi in every frame of every loop on its own weights (674 to 1,900 pairs). The obi's own field
+  on the dress under it and 4 cm round it (skinning.md, stacked layers) took that to 0, and 4 in 3 sprint frames.
+- The armhole's under-arm stand-off (arm 16 mm through in idle) didn't move with 12 passes of pit smoothing, and giving
+  the cloth there 60% of the upper arm's weights moved the fault to the side of the body (54 -> 358 pairs). It is the
+  cut's; left for the in-game look (build sheet v5, open point 17).
+- Status: folded into the skill's references/marvelous-designer.md §13 and references/failure-modes.md ("Marvelous Designer") (2026-12-18); the obi's weight field was already in skinning.md, and the armhole stand-off waits for the in-game look
+
+### 2026-12-16 · Marvelous Designer · Dojo: a shrink-wrapped bodice is the pattern's fit, not MD's fabric or friction
+
+The user: the Dojo bodice "looks just like someone wearing a plastic Halloween costume". Test on the accepted drape
+(bench-ctl, satin, avatar friction 0.6/0.8, 8 mm): re-settled 1,200 steps with MD's Crepe de Chine (bending about 5x
+softer, stretch 5-10x softer, 80 against 140 g/m²), friction back to 0.05/0.10 and 5 mm on the fronts. The bust kept
+its moulded cups and the creases under them; the lighter cloth clung to the seat and thighs more. So the shape came
+from the tailor's 0.8-1.2 cm of ease, not from the simulation settings. Also learned: MD 2025.2's Python exposes no
+fabric physics (no MaterialPropertyOptions), but a .zfab is a zip whose .fab holds named float32 values (fSuK/fSvK
+stretch, fBuK/fBvK bending, fBucklingStiffnessU/V, fDensity, fFriction, fIDS damping); the library's V2 files can be
+compared from it (scratchpad soft/rd.py), and `AddFabric` + `pattern_api.SetPatternPieceFabricIndex` swaps one in
+(`AssignFabricToPattern` takes three arguments).
+- Status: folded into the skill's references/marvelous-designer.md §10, references/failure-modes.md ("Marvelous Designer"), references/lessons.md and docs/drape-tools.md (2026-12-18)
+
+### 2026-12-17 · Intake · Crosswind: what the pieces-file inspector caught at intake
+
+First pieces file written straight from an agreed objects.md (`projects/crosswind/reference/pack/pieces.json`, v1 to
+v3). The inspector's useful catches, all arithmetic I skipped:
+- A guard or gusset sewn behind a zip on **both** edges stops the zip opening; sew it to one edge only. Then check the
+  opening against the head (a 350 mm stand collar must pass about 560 mm).
+- A slider with a centre bar carries a **doubled** strap: inside height = 2 x 2 x strap thickness + bar (3 mm strap:
+  15 mm, not 5). A strap riveted at both ends with sliders on it must be written as separate lengths.
+- Anything tucked into a boot shaft needs girth ease of 2 pi x the stacked thickness (leggings + rolled knit: 33 mm).
+- A piece held by "tension to the belt" where the belt is in another item has no hold when worn alone: hold each item
+  by its own pieces (open question to the user: suit top as a leotard).
+- Its route advice needs checking: it assumed the Harlequin motley has legs (it is a high-cut leotard), so its
+  "leggings from the motley" suggestion was dropped.
+- Status: folded into docs/pieces-file.md ("Checks when writing the file"), the skill's references/straps-and-hardware.md §2 and references/footwear.md §3 (2026-12-18)
+
+### 2026-12-17 · Accessories · Crosswind: where a belt pouch can sit clear of the running hands (HUM_F)
+
+Block-out boxes 110 x 95 x 30 mm on the belt at 105.5-115 cm, throwaway trunk weights, all eight loops (human and
+elf idle, walk, run, sprint; 375 frames; `projects/crosswind/review/blockout-pouch-variants/`). Frames with a hand
+inside a pouch: 62 degrees off the front (forward of the side seam) 36; the same 18 mm deep 32; on the side seam
+(90) 41; 110 degrees 27; 135 degrees (back of the hip) 5, human run only. Idles and walks clear everywhere (36 mm
+or more). So a hip pouch only clears the swing behind the hip; depth hardly matters. Same lesson as the Dragon
+Officer satchel. Script: `tools/check_crosswind_blockout.py` (`--pouch-th`, `--pouch-d` on the create script).
+- Status: folded into the skill's references/accessories.md §1 (2026-12-18)
+
+### 2026-12-17 · Intake · Crosswind: read stations on enlarged crops with 1 cm ticks, not off a 5 cm ruler on the whole view
+
+My first station reading (a 5 cm ruler over each half-size view, plus colour runs down a few columns) put nine edges
+1 to 5 cm off; the third pieces-file inspector caught them by row arithmetic, and enlarged crops with 1 cm ticks
+confirmed it (chest tabs 2.5 cm high, thigh strips 5 cm, front panel points 3 cm). Also: the two front views painted
+the belt as two tiers and one 3 cm higher than the other; the side view (one 50 mm band) settled it. Evidence:
+`projects/crosswind/reference/pack/pieces.json` v9, `audit-sheet.md`.
+- Status: folded into the skill's references/reference-matching.md §1 (2026-12-18)
+
+### 2026-12-17 · Modelling · Crosswind: a high-necked leotard on the leotard charts: neck seam by level rays, cleavage by hull push
+
+Forking the Harlequin Motley (V front, no shoulders) into a sleeveless high-necked leotard
+(`tools/create_crosswind_leotard.py`). Three things the V-front scripts never met:
+- **The neck seam.** HUM_F's neck has no sharp base: its radius narrows steadily from the shoulder to where the mesh
+  ends (z 1.518 front, 1.558 side, 1.572 back). A level ray at a fixed height at the side (1.534) met the shoulder's
+  slope 95 mm out, a neckline wider than any collar on the neck. Set the seam about 10 mm under the mesh's end all
+  round (radius 54-70 mm), with key type N (level ray from the neck's axis).
+- **Draw a curve that crosses a midline as one mirrored loop.** An open Catmull-Rom from the front midline to the back
+  ended at its own side's slope, and the neckline came to a point at the centre front (`mirrored_half`).
+- **The cleavage.** The membrane with a frozen high neck left the front 26 mm inside the tape line at z 1.40; the Sock
+  Hop top's hull push (`toplib.FrontHulls`) applied along each vertex's chart ray in the relaxation brought the valley
+  to 0-2 mm, no new crossings. A hull push along a steep chart ray (the fan above z 1.40, near vertical at the throat)
+  would lift the edge instead, so the jugular notch (4 mm) stays.
+Evidence: `projects/crosswind-clothes/review/stage3-leotard.json`, `leotard-v1/`, audit.md.
+
+Superseded the same day: the neck seam above (level rays at heights read off the neck) is an edge traced on the body,
+which the user ruled out; see the next entry.
+- Status: nothing to fold: superseded the same day by the next entry (openings cut as shapes) (2026-12-18)
+
+### 2026-12-17 · Modelling · Crosswind: openings cut as shapes through the whole garment, not drawn on the skin
+
+The user, on the leotard's v2: "I suspect you are performing the cardinal sin of cutting the arm holes around the arm
+rather than naturally forming them as part of the garment in isolation"; "even the neck area looks like you're
+cutting around rather than making a smooth oval/circular opening ... I do not understand why you keep violating this
+mandate." Why it kept happening: I read "never warp clothing around the body" as "don't move vertices", and the
+leotard recipe I forked (Aerobics, Harlequin) draws every outline as keys pressed onto the skin by design. Three
+attempts at the armhole's hook each patched the traced edge, so none could work: measured, that edge was 12.6 mm off
+any plane, out and in over the back armpit fold. Folded the same day into AGENTS.md (the tailor section, renamed
+"Make the garment as a garment: never shape it to the body"), garment-review.md section 1 (an opening-shape row),
+close-fitting.md section 4 and made-before.md (leotards: reuse the shell, not the outlines).
+What v3 does (`tools/create_crosswind_leotard.py`): the whole garment is the Hello Owlie tank's tube (torso without
+arms, gaps closed, plus a taut copy from each row's convex hull for the neck); the neck is an oval cylinder, each
+armhole one leaning plane, each window a rounded rectangle of two level and two leaning planes; the chart vertices on
+each edge are held at the cut points (`HELD`) through relaxation, pokes and cinch. Built edges 0.00-0.01 mm off their
+shapes; the hook is gone; 0 crossings.
+Two numbers that cost a run each:
+- HUM_F's throat runs straight up to where its mesh ends (z 1.518 front, 1.524 at 30 deg), so an oval hugging the neck
+  met the garment above that end at the front corners, and the chart rays there found no skin. The closest oval
+  staying 5.6 mm under the end (searched over centre, radii, lean): front 1.491, the collar 4-8 mm off the neck.
+- Ease the tube along the skin's normal: along slanted rays the armhole edge sat 2 mm off the skin and its turned rim
+  came within 0.3 mm (1.47 after).
+Evidence: `projects/crosswind-clothes/review/leotard-v3/`, `stage3-leotard.json` (`openings`), audit.md.
+- Status: folded into AGENTS.md, docs/garment-review.md §1, the skill's references/close-fitting.md §4 and references/made-before.md (2026-12-17); checked (2026-12-18)
+
+### 2026-12-17 · Pattern drafting · Crosswind bodysuit: laying a blind tailor's pattern lines on the figure (3 attempts, stopped)
+
+- Build sheet open point 1: the tailor's front and back pieces put on the HUM_F figure (`tools/crosswind_bodysuit_lines.py`,
+  Blender). Attempt 1: a thin-plate warp from the flat piece straight into 3D, pinned at the construction's points,
+  then the nearest skin point: the warp cut through the torso (tangled armholes, the back leg line down the side).
+  Attempt 2: the figure's left half split at the tailor's side seam and shoulder line, each part taken off flat
+  (`patternlib.flatten`), the warp flat to flat, lifted by barycentric lookup. The back worked (armhole back edge
+  12.6-13.5 round from CB against the tailor's 11.8-14.2; leg line within 1-2 cm). The front did not: its flat
+  creased over the bust (-27% to +30%, fold-overs), so lines lifted onto the wrong layer (CF neck at 157.6, not 153).
+  Attempt 3: a smoothed copy flattened instead: worse (-37%). Bug on the way: a front/back test compared metres with
+  centimetres (both regions wrong until fixed).
+- Lesson [mine]: a stretch piece's flat and the figure's flat differ most over the bust; lifting through a flattened
+  bust region needs the region cut where it creases (above and below the bust) or a different placement route.
+- Status: folded into the skill's references/pattern-drafting.md §4 as a route not solved (2026-12-18)
+
+### 2026-12-17 · Modelling · Crosswind collar: a stand collar as two shapes, and three faults on the way
+
+- A stand collar over a wide neckline is a funnel: its top an oval in a plane leaning back (fitted once to stand a
+  set distance off the neck), its foot where an oval cylinder on the neckline's own axis, made wider, cuts the
+  garment. A level or leaning *plane* can't place the foot: over the shoulders the strap is 3.5 cm wide on top and
+  slopes away, so "1 cm under the edge" ran off it (`tools/create_crosswind_collar.py`).
+- An edge band "15 deg out" means out from upright, not from the stand's line: on a funnel leaning 25 deg in, 15 deg
+  off the stand's line still points in and creased at the silhouette as two spikes. Turn the band over its height
+  (an arc), not at a corner.
+- Faces wound inward on both layers read as "0% back layer" in `check_garment --construction`; check one face's
+  normal after building any band by hand.
+- The collar's top at the tailor's 7.5 mm off the neck touched the jaw at the side (0.8 mm): the head mesh
+  (`reference/game/vanilla/monocles/heads/HUM_F_NKD_Head_B`) must be in the clearance check; 12 mm keeps 2.7.
+- Status: folded into the skill's references/close-fitting.md ("A collar, stock or band at the neck") (2026-12-18)
+
+### 2026-12-17 · Modelling · Crosswind bodysuit: a membrane tube, so the garment holds its own shape
+
+- One convex hull per level bridges only horizontal hollows. The hollow at the base of the throat dips both ways, and
+  the neck edge followed it (the user: "the neck U"). A membrane over the radial grid (each point moved along its ray
+  by its neighbours' average, weighted by 1 / spacing², never inside the skin's offset) spans it. The neck front is
+  5 mm higher and the nipple dent is gone. Code: `create_crosswind_bodysuit.py --membrane`; evidence:
+  `projects/crosswind-clothes/review/audit.md`, "Membrane bodysuit".
+- The membrane changes only what the cut shapes follow. An edge held by keys on the skin (Harlequin's leg line) keeps
+  the cloth beside it in the body's hollows.
+- A whole-membrane build (`create_crosswind_bodysuit_membrane.py`) failed at the crotch, three times. A radial grid from
+  one centre can't make a gusset: its lowest rays run between the thighs. Next time, lay the membrane on an even mesh
+  over the torso, or sew a separate gusset panel.
+- "Give" (the user: "it cannot be like a hard shell"): add a pull toward the skin's offset, against the tension. A
+  give of about λh²/L² follows curves wider than L (λ the step, h the spacing). The six-pack shows at 0.0015 and less
+  at 0.0007.
+- Status: folded into the skill's references/close-fitting.md §4 ("A membrane, so the garment holds its own shape") (2026-12-18)
+
+### 2026-12-17 · Marvelous Designer · Crosswind jacket: the Hello Owlie MD recipe on a three-quarter leather sleeve
+
+- The recipe's sleeve-facing test samples faces 30-120 mm below the elbow; a sleeve ending 21 mm below it gave None,
+  so the cuff pairing was decided blind. Fixed in `tools/crosswind_md_jacket_prep.py` (samples just above the cut). The
+  pairing came out the same, so it was not the fault below.
+- Leather cuffs (MD V2_Leather_Full_Grain, Strengthened, 45 mm) on a sleeve end gathered 17% into them crumpled into
+  the sleeve's end in three drapes (a: 270 mm cuff, b and c: 250 mm), stretched +79% at p95, the sleeves sliding 5-9 cm
+  down the lowered arm. Hello Owlie's rib cuffs gripped the wrist; a leather cuff below the elbow has nothing to hold it.
+  The collar stood once its top edge was cut at 0.88 of its neck edge (0.95 waved). Renders:
+  `projects/crosswind-clothes/review/jacket-drape-a/`, `jacket-drape-c/`.
+- Then (the user: "make the cuffs in Blender as stiff bands"): draped without cuffs (prep `cuffs=0`), the leather
+  sleeves' ends settled 51-79 mm below their planned cut, so the sleeve pattern was cut 50 mm shorter
+  (`SLEEVE_SHORT`; drape e: ends 22-55 mm below the elbow, at the cuff). The cuffs are ovals of their own numbers
+  (`tools/create_crosswind_jacket_cuffs.py`: 280 mm round, the forearm's section ratio and tilt, 45 mm, 2 mm leather,
+  rolled edges, a 30 mm tab), the sleeve's end gathered onto each band's top (moved p50 7.6, max 34 mm). The pattern's
+  250 mm cuff cut into the forearm by 4.6 mm as an oval: a stiff band needs ~40 mm ease where a knit one needs none.
+  Renders: `projects/crosswind-clothes/review/jacket-drape-e/`.
+- The jacket built (`tools/create_crosswind_jacket.py`: sheet 2.5 mm, lined but the sleeves; cuffs with snap heads;
+  chest tabs, zip slider and pull, D-rings on keepers; zero crossings with the suit, the body and each other). The
+  collar's crumple at her left back resisted three fixes: pressing (Taubin, bumps p95 2.5 -> 1.9 mm, the fold stayed),
+  smoothing its top edge as a line, and a recut (neck edge 2% short, top 0.92; drape f buckled the same place). It is
+  always her left: drape a's log has the left front-collar seam sewn 94% with an 8.4 mm end left unsewn. Stopped at
+  three and put it to the user.
+- Status: folded into the skill's references/marvelous-designer.md §11 and references/failure-modes.md ("Marvelous Designer") (2026-12-18)
+
+### 2026-12-17 · Marvelous Designer · Crosswind jacket, an oval neckline cut before the drape does not stay an oval on an open jacket
+
+The neckline was cut in the MD prep as an oval cylinder coaxial with the suit's neck (61.3 cm round, 15 mm outside the
+suit collar's own oval; `tools/crosswind_md_jacket_prep.py`, `neck=oval`). Draped in full-grain leather (drape g),
+the back and sides rose 5 to 22 mm inside the oval (the soft MD collar pulled them up). The open fronts fell 2 to 8 cm
+forward and down to 148 cm, pushed off by the bust. Trimming the drape back to the oval fixed the back and sides
+(within 1.6 mm). A collar sewn to the fallen fronts then read as lapels from the front. Lesson: on a jacket worn open,
+the front neck's place is set by how the fronts hang, not by the cut. Settle what holds the fronts at the neck before
+drafting the neckline shape.
+- Status: folded into the skill's references/marvelous-designer.md §11 and references/failure-modes.md ("Marvelous Designer") (2026-12-18)
+
+### 2026-12-17 · Marvelous Designer · Crosswind jacket collar, four routes that failed to give a smooth collar foot on a draped neckline
+
+On the oval neckline (drapes g-j, `tools/crosswind_md_jacket_prep.py`, `tools/create_crosswind_jacket.py`):
+- Oval only (g): the open fronts fell 2-8 cm forward.
+- A hook at the throat (h, then a single 6 mm tack in i): this held the fronts. But the back neck rose and fell
+  17 mm along the seam, and the reviewer saw the collar foot wave.
+- Trimming the cloth above a smooth height line (i): the edge then wandered in and out, and the band rolled out
+  with a fin.
+- Stiffened 30 mm facings as separate MD pieces (j): the back neck waved 21 mm and the facings stretched 5-20%.
+  The collar rolled flat like a shirt collar.
+
+Lesson: a band whose foot follows a draped edge inherits every wave in it. Set the collar's foot by its own numbers
+and hide the cloth's edge inside it, rather than sewing it to where the drape left the edge.
+
+Tooling fixes made on the way:
+- `mdsew.seam_runs` now takes a seam's direction from neighbouring corner numbers. It used to take the shorter
+  way round the outline, which went wrong for an edge longer than half the outline.
+- Facings cut by face centroids give a staircase edge that MD traces as dozens of 4 mm lines that can't be sewn.
+  Cut them on a level set of the distance instead, then `fair()` the outline.
+- Status: folded into the skill's references/marvelous-designer.md §11 and references/failure-modes.md ("Marvelous Designer") (2026-12-18); the tooling fixes are in scripts/mdsew.py
 
 ### 2026-12-17 · Marvelous Designer · What a beginner MD tutorial adds to our guide (video, nothing tested)
 
@@ -12308,7 +12737,36 @@ to 94.2 MB [measured].
   - High and low: export the fine drape, reduce the same mesh in MD (quad remesh, then the "Everywhere" reduction to
     about 10k), don't simulate between the two, and bake the fine drape's normals onto the low mesh [33:00-38:40].
     This is the bake our painted-textures guide names as the route to try for tight pieces.
-- Status: open; fold only if one of these is tried and works.
+- Status: open; the sewn-shut front was tried on the Crosswind jacket and folded (marvelous-designer.md §10, 2026-12-18); the rest is untested: fold only what is tried and works.
+
+### 2026-12-17 · Marvelous Designer · Draping an open jacket closed as a fit check (Crosswind drape k)
+
+- Tried the tutorial's "sew the front shut to settle it" step (entry above): the whole front edge of
+  `tools/crosswind_md_jacket_prep.py` sewn front to front (`closed=1`, no facings), drape k.
+- Closed, the front's stand-off from the body halved under the bust: 77 → 38 mm at 133 cm. The hem dropped only from
+  124 to 98 mm. Smooth, no folds or bubble: the stiff full-grain leather holds the spare cloth as a cone.
+- The girth tells what the shape hides. Ease is 13 cm at the bust and 17 cm at the under-bust, so it grows below the
+  bust where a fitted jacket's would shrink. The pattern has too much width under the bust: it needs front darts or
+  shaping seams, not a different drape.
+- Lesson: on stiff cloth, drape closed and compare the ease at each girth to see whether the pattern fits. Folds
+  only show the excess in soft cloth.
+- Darts (same day, drapes l and m): a shaped full-bust dart in each front (`dart-w`, `dart-up` in the prep), widening
+  from the apex to the under-bust and straight to the hem, legs sewn as one same-piece seam (`dart_a`/`dart_b`). The
+  hem band steps across the dart gap and comes out shorter by the darts. Closed, the stand-off at the under-bust went
+  from 38 to 19-23 mm, and at 130 cm from 40 to 8 mm. But the cloth now cups round the bust points, and the hem band
+  is squeezed 13-15% and flares 65 mm at the hem. A plain dart ending near the bust point lets MD's leather mould
+  the cup; a real leather front bridges it.
+- Opening the closed front (drape n, same day). This MD build's Python API can add a seam but not delete one
+  (`pattern_api` has no delete for a seamline pair). So the open pattern (prep without `closed=1`) is placed on the
+  closed drape's last frame instead, by `tools/crosswind_md_jacket_restart.py` (each vertex found on the old start
+  frame, then moved to the same triangle point in the last frame; the two front edges set 2 mm apart so MD doesn't
+  weld them), and draped 300 steps. The stretch fell to about 0% on every piece: the hem band went from -13% to
+  -0.3%. The stand-off against drape h (open, no darts) went from 77 to 33 mm at the under-bust, 81 to 27 mm at
+  130 cm, and 124 to 86 mm at the hem. The bust points still read through.
+- Stiffened fronts (drapes o and p, same day). MD's Strengthen on the two fronts (`strong-fronts=1`) changed nothing
+  closed (o matched m), and opened (p) it made the hem worse: 86 mm → 109 mm off the body. The bust points still read
+  through. Strengthen doesn't make a front bridge the bust; it made the hem corners stand out more.
+- Status: folded into the skill's references/marvelous-designer.md §10 and §11, references/failure-modes.md ("Marvelous Designer") and references/pattern-drafting.md §4 (2026-12-18)
 
 ### 2026-12-17 · Marvelous Designer · What a three-hour MD course adds to our guide (video, nothing tested)
 
@@ -12364,7 +12822,7 @@ to 94.2 MB [measured].
   Lesson: the opened fronts' 5 cm sag at the throat is what the collar has to meet. One smooth curve can't take both
   the sag and the back's height, so fix the sag in construction (a longer closure at the throat), not in the curve.
 
-## 2026-12-17 · Crosswind jacket · The blind tailor's redraft drapes as a jacket (run 2), paused before the gate
+### 2026-12-17 · Marvelous Designer · Crosswind jacket: the blind tailor's redraft drapes as a jacket (run 2), paused before the gate
 
 - The jacket cut from Larian's coat would not hang over Body Type 1's bust (drapes e to r). Redrafted by a fresh
   blind tailor (`docs/pattern-from-description/crosswind-jacket-pattern-1.md` to `-3.md`): a front strip and a
@@ -12380,6 +12838,7 @@ to 94.2 MB [measured].
   strain against where the pattern is short before blaming the fabric.
 - Paused at the stage 7 gate by the user ("We will drop here ... I most likely will accept this"). Saved:
   `reference/game/crosswind/md-jacket/machinist-2/` (zprj, draped OBJ, measurements, figure).
+- Status: folded into the skill's references/marvelous-designer.md §10 and §11, references/failure-modes.md ("Marvelous Designer"), references/pattern-drafting.md §4 and docs/drape-tools.md (2026-12-18); the jacket itself is still at the user's gate
 
 ### 2026-12-17 · Marvelous Designer · The reason-machines "marvelous-designer-simulation-workflow" skill is not an MD guide (dead end)
 
@@ -12419,3 +12878,59 @@ to 94.2 MB [measured].
 - Not changed: the machinist's workshop notes. They are neutral by rule and each version is approved by the user; the
   faults section names our garments, so the machinist is not sent to it.
 - Status: folded into AGENTS.md, the skill's SKILL.md and references/stages.md, docs/drape-tools.md, docs/pattern-from-description.md (2026-12-17)
+
+### 2026-12-18 · Marvelous Designer · What the agentic-MD research report adds (report read, two claims checked, nothing tried)
+
+- Source: `docs/md-deep-research-report.md`, the user's deep-research report on AI agents driving MD. Most of it
+  describes what we already do (the API through an MCP bridge, wrapped calls in `mdsew.py`, read back after every
+  step, staged work, checkpoints) or is not ours (Unreal, USD, Chaos Cloth, Alembic, CLO-only functions).
+- New, and checked here: **the API has moved past our MD.** We run MD 2025.2.143. The bridge's local copy of the
+  official docs (fetched 2026-11-30, 670 entries; `search_md_docs`) lists `pattern_api.AddSeamlinePairGroupPartial`
+  (sew part of a line to part of a line, by start and end ratio) and a `MaterialPropertyOptions` payload that reads
+  and writes a fabric's physical properties. Run 1 of the bench found the first missing in 2025.2 and run 2 found no
+  setter for the second. The report says MD 2026.1 added 139 functions, removed ones that never worked, and
+  deprecated the pattern JSON calls [report, not checked]. So a newer MD would likely close two faults-table rows
+  ("a seam can't be sewn to part of an edge", "a fabric's stretch can't be set"), and would take away the only pleat
+  route we have (`ImportPatternJSON`). No fold-angle setter for a seam shows in the docs copy: the pleat row stays
+  open either way.
+- New, not checked: a GUI API is announced but was absent from 2026.1; a "Python Editor 2.0" in 2026.2 (2026-12-16);
+  other bridges exist (Laboon2501's for MD 2026.0.315, ysk424's, DCC-MCP's typed one). Public demos mix the API with
+  computer control for what the API can't reach, and report the same wall we hit: frills, bows and ribbons take many
+  rounds.
+- Ideas for us, none done: (1) upgrade MD and re-test the rows above, with `md-mcp update-docs` first; (2) a
+  capability check at the start of an MD session that lists which of the calls our scripts use exist in the running
+  build, since documented and working differ; (3) computer control for the UI-only tools (pleat fold and pleat
+  sewing, steam, the fitting suit) from the two video entries of 2026-12-17.
+- Not for us: AI Pattern Drafter (tees, trousers and skirts on MD's own avatars only), AI Pose, AI Texture.
+- Decided by the user, 2026-12-18: stay on MD 2025.2. No upgrade; the two rows keep their 2025.2 workarounds.
+- Status: nothing to fold: the user chose to stay on 2025.2; the other two ideas were not asked for (2026-12-18)
+
+### 2026-12-18 · Marvelous Designer · A shared ChatGPT answer on bulky jackets, read against the Crosswind jacket (nothing tried)
+
+- Source: a shared ChatGPT answer the user linked (jackets, coats, puffers in MD); it says itself that its combined
+  workflow is untested. Read against the Crosswind jacket's record (the entries of 2026-12-17 and
+  `docs/pattern-from-description/crosswind-jacket-md-report-2b.md`).
+- Already tried on this jacket, so no help: raised bending (3x) and stretch (5x) stiffness, Strengthen on the fronts,
+  a throat tack, darts, facings, draping closed, frozen layers, finer particles.
+- New for this jacket, untried: **invisible support geometry**. A frozen piece or a collider shape under the garment
+  holds its silhouette during the drape and is left out of the export. For us that is a dress form: drape the
+  jacket's fronts over a torso whose bust is bridged (each level's convex hull, as the tape measure goes) instead of
+  over the bare body plus bodysuit. It aims at the fault that survived every route: MD's leather moulds round each
+  bust point where a real leather front bridges them, and the hem then lies on the ribs (0 air, 13 mm drafted). We
+  have done the same thing twice in small: the seat cleft filled for a gathered skirt, and the form's filled centre
+  that put a bar across a tight tee (there it was the fault: the form suits cloth that hangs, not cloth that clings).
+- Also new, lower: start the drape on an enlarged copy of the body and shrink it to the real one while simulating,
+  for parts that start pinched (the collar had a point inside the figure and never settled). Corrected the same day
+  (the user: "couldnt you simply create an enlarged version of what we already provide?"): yes. The enlarged
+  bodies are ours to make in Blender; only MD's smooth morph has no call (`ImportExportOption` has no morph-target
+  field, docs copy of 2026-11-30). Do it in steps instead: import each smaller body with `import_api.ImportOBJ`
+  between simulation blocks. Shrinking never puts cloth inside the new body. Untested: whether replacing the avatar
+  keeps the garment's drape (if not, `tools/crosswind_md_jacket_restart.py` already carries a drape across).
+- Not for us here: puffer pressure and quilting, shoulder-pad proxies, Auto Fitting, Auto Sewing, Re-Drape.
+- The stepped shrink, as it would run: the figure made in Blender at about five sizes [mine] from enlarged to real;
+  drape on the largest; swap in the next size down and simulate a block; repeat to the real body.
+- The two aim at different faults: the bridged form at fronts that cup the bust and a hem on the ribs, the
+  shrinking body at parts that start pinched and never settle. They combine: shrink down to the bridged form
+  instead of the bare body.
+- Decided by the user, 2026-12-18: notes only ("just write these notes into the handbook"). No test drape.
+- Status: open; untested ideas, to try only on the user's word

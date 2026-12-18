@@ -1,0 +1,23 @@
+BlenderMCP addon registered
+OUT 2 pieces, 1 pairs within 5 cm, body 16068 visible triangles
+OUT rest: {'DJ_Dress self': 37, 'DJ_Dress x body': 112, 'DJ_Dress x arm': 6}
+OUT idle         115 frames: {'DJ_Dress self': ('115fr', 14, None), 'DJ_Dress x arm': ('115fr', 221, 19.7), 'DJ_Dress x body': ('115fr', 29, 3.7)}
+OUT walk         20 frames: {'DJ_Dress self': ('20fr', 779, None), 'DJ_Dress x arm': ('20fr', 177, 18.3), 'DJ_Dress x body': ('20fr', 526, 25.7)}
+OUT run          14 frames: {'DJ_Dress self': ('14fr', 1082, None), 'DJ_Dress x arm': ('11fr', 70, 9.8), 'DJ_Dress x body': ('14fr', 1271, 28.8)}
+OUT sprint       13 frames: {'DJ_Dress self': ('13fr', 3872, None), 'DJ_Dress x DJ_Obi': ('3fr', 4, None), 'DJ_Dress x arm': ('3fr', 22, 8.6), 'DJ_Dress x body': ('13fr', 2868, 29.9)}
+OUT ELF_F:idle   40 frames: {'DJ_Dress self': ('40fr', 12, None), 'DJ_Dress x arm': ('40fr', 310, 22.5), 'DJ_Dress x body': ('40fr', 37, 4.0), 'DJ_Obi x arm': ('5fr', 26, 14.1)}
+OUT ELF_F:walk   20 frames: {'DJ_Dress self': ('20fr', 1659, None), 'DJ_Dress x arm': ('20fr', 283, 24.2), 'DJ_Dress x body': ('20fr', 768, 29.2)}
+OUT ELF_F:run    15 frames: {'DJ_Dress self': ('15fr', 1666, None), 'DJ_Dress x arm': ('15fr', 168, 17.6), 'DJ_Dress x body': ('15fr', 1300, 29.4)}
+OUT ELF_F:sprint 13 frames: {'DJ_Dress self': ('13fr', 5099, None), 'DJ_Dress x arm': ('7fr', 61, 7.5), 'DJ_Dress x body': ('13fr', 2488, 29.3)}
+OUT all: 77 s
+OUT WORST DJ_Dress self                          {'n': 5099, 'pose': 'ELF_F:sprint@0.2', 'at': [-0.024, 0.114, 0.788]}
+OUT WORST DJ_Dress x DJ_Obi                      {'n': 4, 'pose': 'sprint@0.4', 'at': [0.102, 0.083, 1.256]}
+OUT WORST DJ_Dress x arm                         {'n': 310, 'pose': 'ELF_F:idle@1.9', 'at': [0.112, -0.062, 1.362], 'mm': 19.4, 'mm_max': 24.2, 'mm_pose': 'ELF_F:walk@0.7'}
+OUT WORST DJ_Dress x body                        {'n': 2868, 'pose': 'sprint@0.8', 'at': [-0.039, 0.076, 0.894], 'mm': 29.9, 'mm_max': 29.9, 'mm_pose': 'sprint@0.8'}
+OUT WORST DJ_Obi x arm                           {'n': 26, 'pose': 'ELF_F:idle@1.0', 'at': [0.12, -0.021, 1.301], 'mm': 13.7, 'mm_max': 14.1, 'mm_pose': 'ELF_F:idle@1.1'}
+OUT wrote projects\dojo-clothes\review\stage9-dress-poses-e.json
+BlenderMCP addon unregistered
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+Read blend: "C:\src\Outfits\reference\game\workbench\dojo.blend"
+
+Blender quit

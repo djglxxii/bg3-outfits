@@ -58,7 +58,8 @@ DENIM, SKIN, METAL, LEATHER = (.23, .28, .36), (.62, .46, .38), (.5, .5, .5), (.
 SHOE = {1: (.8, .78, .74), 2: (.70, .67, .63), 3: (.74, .71, .66), 4: (.70, .67, .62), 5: (.5, .48, .45), 6: (.5, .48, .45), 40: (.86, .85, .83), 41: (.45, .36, .31),
         42: (.45, .36, .31), 43: (.86, .85, .83), 44: (.84, .83, .80), 45: (.45, .36, .31), 46: (.50, .44, .40), 47: (.72, .69, .65), 49: (.86, .86, .84)}
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = opts.get("body", "HUM_F")                   # another body: its refitted workbench (tools/refit_y2k.py)
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
 sc = bpy.context.scene
@@ -245,7 +246,7 @@ for o in sc.objects:
 POSES = {"rest": []}
 for d in (sl.standard_poses(rig), sl.foot_poses(rig), sl.body_poses(rig), sl.upper_poses(rig)):
     POSES.update(d)
-skel = anim_poses.Skeleton("HUM_F")
+skel = anim_poses.Skeleton(BODY)
 ANIMS = {}
 
 
@@ -254,7 +255,8 @@ def mats(pose):
         return sl.bone_mats(rig, POSES[pose], BONES)
     tag, t = pose.rsplit("-", 1)
     if tag not in ANIMS:
-        ANIMS[tag] = anim_poses.Animation(ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae")
+        rg, tg = tag.split(":") if ":" in tag else (BODY, tag)      # ELF_F:run: another set that wears the mesh
+        ANIMS[tag] = anim_poses.Animation(ROOT / f"reference/game/anims/{rg}_Rig_DFLT_{LOOPS[tg]}.dae")
     return sl.game_mats(anim_poses.world_deltas(skel, ANIMS[tag], float(t)), BONES)
 
 

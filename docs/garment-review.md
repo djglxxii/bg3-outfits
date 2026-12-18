@@ -26,6 +26,14 @@ Look at the garment as a garment maker would, off the body and on it.
   cut, press or sew (a point, a dent, an edge following the spine or a fold of the body) is a fault however it looks
   worn. A change made by bending the mesh to the body, rather than by the pattern, the construction or another
   garment, is a fault: the Santa's Enchantress waistband pulled up to a point at the centre back (1.0.0.3, reverted).
+- **Is every opening a shape a maker would cut?** (AGENTS.md; the user, 2026-12-17). The garment is made whole, then
+  each neckline, armhole, window and leg line is cut as a shape set by its own few numbers: a neck an oval or circle
+  (centre, radii, tilt), an armhole one leaning plane, a window a rounded rectangle. An edge made of points pressed
+  onto the skin, or set at heights read off the body, is a fault even when it looks right worn; so is a method that
+  draws edges that way by design. Measure each opening's edge from the built mesh: its largest distance from its
+  shape (a flat cut from its plane, an oval cut from its oval seen along the cut, a window from its rounded
+  rectangle in its view), in mm, and write it in the review (`tools/create_crosswind_leotard.py`, `opening_errors`). An edge that wanders with the body
+  (the first Crosswind leotard's armhole: 12.6 mm off any plane, out and in over the back armpit fold) fails.
 
 - **Which part of the costume is it?** An outfit is one costume, split across the character sheet's camp slots so
   that it fills them, and it is designed and reviewed as one costume. Where a piece can stand alone, it also ships as

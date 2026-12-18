@@ -20,6 +20,11 @@ model (that leotard passed in game). Kinds:
   PENDANT_CHEST of the way to the chest it rests on (at 0.5 it went
   3-4.5 mm into the chest through the sneak and sprint; 0.9 since 2026-12-01); the ring takes the band's, the link blends between by height.
 Each vertex keeps at most four influences, normalized (skinlib.finish). Numbers without a source are [mine].
+
+Gnome (--body=GNO_F, on reference/game/workbench/harlequin-gno.blend; gnome plan stage E, 2026-12-17): the same rules
+on her body, her head B's neck and her skeleton. The body heights (the seat zone's top 1.03, the clips' 0.88, the neck
+skin's foot 1.40) are Body Type 1's carried to her by the body map (the median height of the map's pairs within 10 mm);
+the head's top (1.63, 30 mm over Body Type 1's chin) is 30 mm over hers (1.09 m, review/gnome/stageA-neck.json).
 """
 import json
 import sys
@@ -38,12 +43,25 @@ import skinlib as sl  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
-RIG, BODY = "Armature", "HUM_F_NKD_Body_A_Mesh"
-HEAD = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads/HUM_F_NKD_Head_B.gltf"
+BODY_KEY = OPT.get("body", "HUM_F")
+RIG, BODY = "Armature", f"{BODY_KEY}_NKD_Body_A_Mesh"
+HEAD = ROOT / ("reference/game/workbench/build-aerobics-sweatbands/heads/HUM_F_NKD_Head_B.gltf" if BODY_KEY == "HUM_F"
+               else f"reference/game/workbench/build-harlequin-{BODY_KEY[:3].lower()}/heads/{BODY_KEY}_NKD_Head_B.gltf")
+SEAT_TOP, NECK_FOOT, HEAD_TOP = 1.03, 1.40, 1.63
+RING_PELVIS = float(OPT["ring-pelvis"]) if "ring-pelvis" in OPT else None   # --ring-pelvis=k: the thigh rings' Root_M share x k
 ARM_BONES = ("Shoulder", "Elbow", "Wrist", "Finger")
 LIMB = ("Shoulder", "Elbow", "Wrist", "Finger", "Thumb", "Cup")
 STRAP_SIGMA = 0.005
 CLIP_BELOW = 0.88                 # the garter's hardware below this height is on the welt (the clips at z .84-.87, the connectors at .895)
+if BODY_KEY != "HUM_F":
+    _m = np.load(ROOT / f"reference/game/bodies/map_HUM_F_{BODY_KEY}.npz")
+    _a, _b = _m["pos_a"][:, 1], _m["pos_b"][:, 1]           # glTF y is up
+
+    def carried(h, win=0.01):
+        return float(np.median(_b[np.abs(_a - h) < win]))
+    SEAT_TOP, CLIP_BELOW, NECK_FOOT = carried(SEAT_TOP), carried(CLIP_BELOW), carried(NECK_FOOT)
+    HEAD_TOP = {"GNO_F": 1.09 + 0.03}[BODY_KEY]           # her chin 1.088-1.092 (stageA-neck.json) + Body Type 1's 30 mm
+    print(f"OUT {BODY_KEY}: seat zone under {SEAT_TOP:.3f}, clips under {CLIP_BELOW:.3f}, neck skin {NECK_FOOT:.3f}-{HEAD_TOP:.3f}")
 PENDANT_CHEST = float(OPT.get("pendant-chest", 0.0))
 FACE_MAX = 0.05
 BAND_SIGMA = 0.006
@@ -123,7 +141,7 @@ def region_verts(obj, tags):
 mot = bpy.data.objects["HQ_Motley"]
 V = sl.world_verts(mot)
 w = [sl.finish(SKIN.weights_at(p)) for p in V]
-w = smooth_weights(mot, w, lambda p: p.z < 1.03 and p.y < -0.012, 10, 0.5)
+w = smooth_weights(mot, w, lambda p: p.z < SEAT_TOP and p.y < -0.012, 10, 0.5)
 shell, tag = region_verts(mot, {1, 2}), mot.data.attributes["HQ_Region"]
 trim = region_verts(mot, {3, 4}) - shell
 src = sl.SkinSource(mot, keep=lambda t, c: tag.data[t.polygon_index].value in (1, 2), weights=w, verts=V)
@@ -177,6 +195,11 @@ for c in sorted(set(vcomp.values())):
     centre = sum((HV[i] for i in ids), Vector()) / len(ids)
     radius = max((HV[i] - centre).length for i in ids)
     wc = sl.finish(strap_src.weights_at(centre))
+    if RING_PELVIS is not None and centre.z < SEAT_TOP:     # a thigh ring (the cups' rings are higher)
+        # It sits on the thigh, so it follows the thigh: the pelvis's share of its weights scaled by RING_PELVIS. On the
+        # gnome the strap weights at her ring, 45 mm under her hip joint, gave the pelvis 0.17 (Body Type 1's, 70 mm
+        # under: 0.06), and her raised thigh rose through the ring (gnome plan §12.2).
+        wc = sl.finish({b: x * (RING_PELVIS if b == "Root_M" else 1.0) for b, x in wc.items()})
     pieces.append((centre, radius, wc))
     for i in ids:
         hwW[i] = dict(wc)
@@ -240,17 +263,17 @@ print(f"OUT HQ_Hardware: {len(pieces)} rigid pieces, radii {sorted(round(r / MM)
 old = set(bpy.data.objects)
 bpy.ops.import_scene.gltf(filepath=str(HEAD))
 new = [o for o in bpy.data.objects if o not in old]
-ho = next(o for o in new if o.name.startswith("HUM_F_NKD_Head_B_Mesh") and "LOD" not in o.name)
+ho = next(o for o in new if o.name.startswith(f"{BODY_KEY}_NKD_Head_B_Mesh") and "LOD" not in o.name)
 HWraw, HVv = sl.vertex_weights(ho), sl.world_verts(ho)
 face = [sum(x for b, x in q.items() if b not in RIGB) for q in HWraw]
 HWd = [sl.finish({b: x for b, x in q.items() if b in RIGB}) if sum(x for b, x in q.items() if b in RIGB) > 0 else {"Head_M": 1.0}
        for q in HWraw]
 ho.data.calc_loop_triangles()
 head_tris = [tuple(t.vertices) for t in ho.data.loop_triangles
-             if sum((HVv[i] for i in t.vertices), Vector()).z / 3 < 1.63 and max(face[i] for i in t.vertices) < FACE_MAX]
+             if sum((HVv[i] for i in t.vertices), Vector()).z / 3 < HEAD_TOP and max(face[i] for i in t.vertices) < FACE_MAX]
 body.data.calc_loop_triangles()
 body_tris = [tuple(t.vertices) for t in body.data.loop_triangles
-             if sum((BV[i] for i in t.vertices), Vector()).z / 3 > 1.40 and max(share(BW[i], LIMB) for i in t.vertices) < 0.05]
+             if sum((BV[i] for i in t.vertices), Vector()).z / 3 > NECK_FOOT and max(share(BW[i], LIMB) for i in t.vertices) < 0.05]
 n0 = len(BV)
 NV = list(BV) + list(HVv)
 NW = list(BW) + HWd
@@ -331,7 +354,7 @@ print("OUT choker band", {b: round(x, 3) for b, x in band_w.items()}, "pendant",
 for o in new:                                               # the head was only read
     bpy.data.objects.remove(o, do_unlink=True)
 
-(ROOT / "projects/harlequin/review/stage4-motley-skin.json").write_text(json.dumps({k: str(v) for k, v in info.items()}, indent=1), encoding="utf-8")
+(ROOT / OPT.get("report", "projects/harlequin/review/stage4-motley-skin.json")).write_text(json.dumps({k: str(v) for k, v in info.items()}, indent=1), encoding="utf-8")
 if SAVE:
     bpy.ops.wm.save_mainfile()
     print("OUT saved", bpy.data.filepath)

@@ -53,6 +53,15 @@ band's curve, it bowed). The keeper is a closed loop round strap and tab, not a 
 - **Run `orient_closed` on every closed part after building.** A part placed in a mirrored frame comes out inside out
   (`modelling.md`, "Symmetry: left first").
 
+- **Size a pendant for the drop it has.** Under a choker's front edge the chest comes forward at once: on HUM_F any
+  pendant longer than about 19 mm had to lean out to clear it, and a 34 degree lean read as wrong. At 0.7 size, with no
+  jump ring, it hangs plumb 8.4 mm clear. Measure a hanging piece's lean from plumb, not from the cloth behind it.
+  Check every vertex against the chest: a side render's outline there is the breast, not the sternum.
+- **Sink a loop 0.5 mm into the cast piece it belongs to.** Sitting 0.05 mm above the tip it read as loose ("no
+  loop"). Weld generated rings and spheres (indexed), or every edge they share counts as a crossing.
+- **A slider with a centre bar carries a doubled strap:** inside height = 2 x 2 x the strap's thickness + the bar (a
+  3 mm strap: 15 mm, not 5).
+
 ## 3. A band folded round a ring
 
 - **Build it in the ring's own frame.**
@@ -71,6 +80,11 @@ band's curve, it bowed). The keeper is a closed loop round strap and tab, not a 
   its belt loop, joined to nothing, and the reviewer saw it.
 - **A clip's button clears the cloth it grips at rest.** Lift it until it does (45 pairs against a stocking welt; the
   export refused).
+
+- **A closed band needs a way on, even where it barely shows.** A choker as a closed ring "cannot pass over a head":
+  open it at the back with an underlap and a hook round a bar, the hardware rigid on the band's centre-back weights.
+- **A concealed closure is still drawn:** its closed seam, lap and pull. With no line below the belt, the reviewer
+  could not see how a fitted skirt goes on over the hips.
 
 ## 5. Which item owns it, and its weights
 

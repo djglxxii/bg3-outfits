@@ -1,0 +1,18 @@
+{
+  "module": "CrosswindOutfit",
+  "name": "Crosswind Outfit",
+  "author": "djgLXXII",
+  "description": "DRAFT, rewrite with the human-prose skill before release: a cropped leather flight jacket over a yellow and green suit, leggings, a utility belt and lace-up boots, with a headband. For Body Type 1.",
+  "uuid": "c2841150-2d86-4e69-b947-f37ba436932c",
+  "version": [
+    1,
+    0,
+    0,
+    1
+  ],
+  "projects": [
+    "crosswind-clothes",
+    "crosswind-boots",
+    "crosswind-headband"
+  ]
+}

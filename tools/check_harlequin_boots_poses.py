@@ -5,6 +5,8 @@
       -- json=<path> [loops=idle,walk,...] [step=0.1] [synthetic=1] [rig=ELF_F]
 
 rig=ELF_F runs the elf's own idle, walk, run and sprint on the same mesh (elves wear HUM_F: tools/anim_poses.py).
+body=GNO_F (on reference/game/workbench/harlequin-gno.blend, gnome plan stage B) checks her fit on her body and skeleton
+with her own loops (default idle,walk,run,sprint: the other loops are Body Type 1's).
 
 Deformed in numpy (the game's linear blend skinning) on the exporter's triangles. Per pose, against rest:
 - one_foot: new crossings within a piece or between two pieces (the shoe's, the sock and the leg piece under them) on the
@@ -38,8 +40,11 @@ DEFAULT_LOOPS = "idle,walk,run,sprint,sneak,sneak_walk,jump,landing,fall,pick_up
 PIECES = ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip", "HQ_Stocking"]
 HIDDEN = (150, 36, 15)          # the masked regions: feet, shins, knees (docs/windows-workflow.md, region codes)
 FLOOR_TOUCH = 0.010             # m: the vanilla foot counts as standing when its lowest point is this close to the floor [mine]
+BODY = opts.get("body", "HUM_F")
+if BODY != "HUM_F":
+    DEFAULT_LOOPS = "idle,walk,run,sprint"
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
 
@@ -77,11 +82,11 @@ if opts.get("synthetic", "1") == "1":
     POSES.update(sk.standard_poses(rig))
     POSES.update(sk.body_poses(rig))
     POSES.update(sk.foot_poses(rig))
-skel = anim_poses.Skeleton("HUM_F")
+skel = anim_poses.Skeleton(BODY)
 for tag in opts.get("loops", DEFAULT_LOOPS).split(","):
     if not tag:
         continue
-    an = anim_poses.Animation(ROOT / f"reference/game/anims/{opts.get('rig', 'HUM_F')}_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
+    an = anim_poses.Animation(ROOT / f"reference/game/anims/{opts.get('rig', BODY)}_Rig_DFLT_{LOOPS[tag]}.dae" if tag in LOOPS else
                               cc.BULK / f"HUM_F_Rig_DFLT_{cc.ANIMS[tag]}.dae")
     step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
     for t in np.arange(0, an.length, step):

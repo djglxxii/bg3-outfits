@@ -1,0 +1,20 @@
+{
+ "front_l": {
+  "snp_f>cross_bot": 583.5,
+  "cross_bot>notch": 42.1,
+  "notch>notch2": 221.2,
+  "notch2>sf_bot": 40.3,
+  "sf_bot>sf_top": 129.0,
+  "sf_top>sh_f": 358.8,
+  "sh_f>snp_f": 70.9
+ },
+ "back_l": {
+  "cb_top>cb_bot": 303.1,
+  "cb_bot>notch": 108.4,
+  "notch>sb_bot": 45.4,
+  "sb_bot>sb_top": 128.2,
+  "sb_top>sh_b": 342.4,
+  "sh_b>snp_b": 75.8,
+  "snp_b>cb_top": 176.5
+ }
+}

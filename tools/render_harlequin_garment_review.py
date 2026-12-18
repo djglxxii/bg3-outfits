@@ -3,7 +3,11 @@ back, both sides, three-quarter), views with a colour per piece, close-ups of ev
 the garment alone off the body; each picture labelled with the build. Never saves the workbench.
 
   tools\\bin\\blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
-      --python tools/render_harlequin_garment_review.py -- item=motley|boots|glove|choker out=<folder> [res=900]
+      --python tools/render_harlequin_garment_review.py -- item=motley|boots|glove|choker out=<folder> [res=900] [body=GNO_F]
+
+body=GNO_F (gnome plan stage F, on reference/game/workbench/harlequin-gno.blend): her body, and each close-up's target
+carried to her by the body map (the nearest pair's move plus the offset scaled by SCALE), its width scaled by SCALE; the
+garter's ring and clip and the stocking's top 21 mm lower again, as tools/harlequin_refit/lower_suspender.py set them.
 
 Then the labels (the system Python, with PIL):  python tools/render_harlequin_garment_review.py label <folder> <build>
 
@@ -125,7 +129,22 @@ def render(opts):
     for o in bpy.data.objects:
         if o.type == "ARMATURE":
             o.data.pose_position = "REST"
-    body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+    BODY = opts.get("body", "HUM_F")
+    body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
+    if BODY != "HUM_F":
+        m_ = np.load(Path(__file__).resolve().parents[1] / f"reference/game/bodies/map_HUM_F_{BODY}.npz")
+        A_ = np.c_[m_["pos_a"][:, 0], -m_["pos_a"][:, 2], m_["pos_a"][:, 1]]
+        B_ = np.c_[m_["pos_b"][:, 0], -m_["pos_b"][:, 2], m_["pos_b"][:, 1]]
+        SCALE = {"GNO_F": 0.6}[BODY]                          # her height at the hip over Body Type 1's: .576/1.015 [measured]
+        LOWER = ("garter-ring", "garter-clip", "stocking-top", "welt-fold")
+
+        def carry(name, t, w):
+            k = int(np.argmin(((A_ - np.array(t)) ** 2).sum(1)))
+            t2 = B_[k] + (np.array(t) - A_[k]) * SCALE
+            if any(x in name for x in LOWER):
+                t2[2] -= 0.021
+            return tuple(t2), w * SCALE
+        CLOSE[item] = [(n, *carry(n, t, w)[:1], d, carry(n, t, w)[1]) for n, t, d, w in CLOSE[item]]
     pieces = [bpy.data.objects[n] for n in ITEMS[item]]
     worn = [bpy.data.objects[n] for n in WITH[item]]
 

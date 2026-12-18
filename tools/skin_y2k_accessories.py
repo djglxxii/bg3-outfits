@@ -31,7 +31,8 @@ import skinlib as sl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
-REPORT = Path(OPT.get("report", ROOT / "projects/y2k-accessories/review/stage4-skin.json"))
+BODY = OPT.get("body", "HUM_F")                     # another body: its refitted workbench (tools/refit_y2k.py)
+REPORT = Path(OPT.get("report", ROOT / "projects/y2k-accessories/review" / ("stage4-skin.json" if BODY == "HUM_F" else f"stage4-skin-{BODY.lower()}.json")))
 SIGMA = float(OPT.get("sigma", 20)) / 1000
 SIDES = int(OPT.get("sides", 12))
 SECOND = ("Neck_M", 2 / 255)            # the smallest weights that survive the byte format with a step to spare
@@ -39,7 +40,8 @@ FRAME, LENSES, CHAIN = "Y2K_GlassesFrame", "Y2K_GlassesLenses", "Y2K_WaistChain"
 NOT = ("Shoulder", "Elbow", "Wrist", "Finger", "Thumb", "Cup", "Scapula", "Head", "Neck", "Knee", "Ankle")
 
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
+HS = max((body.matrix_world @ v.co).z for v in body.data.vertices) / 1.573   # torso heights below are Body Type 1's, scaled
 frame, lenses = bpy.data.objects[FRAME], bpy.data.objects[LENSES]
 sl.bind(frame, rig, [{"Head_M": 1.0}] * len(frame.data.vertices))
 print("OUT", FRAME, len(frame.data.vertices), "verts, Head_M 1.0")
@@ -66,7 +68,7 @@ C = R.mean(1)
 assert np.linalg.norm(R - C[:, None], axis=2).max() < .0025, "the chain's vertices are not ring by ring"
 
 BW, BV = sl.vertex_weights(body), sl.world_verts(body)
-torso = lambda t, c: 1.05 < c.z < 1.32 and not any(b.startswith(NOT) and w > .02 for i in t.vertices for b, w in BW[i].items())   # noqa: E731
+torso = lambda t, c: 1.05 * HS < c.z < 1.32 * HS and not any(b.startswith(NOT) and w > .02 for i in t.vertices for b, w in BW[i].items())   # noqa: E731
 SRC = sl.SkinSource(body, torso, BW, BV)
 raw = [SRC.weights_at(Vector(c)) for c in C]
 BONES = sorted({b for w in raw for b in w})

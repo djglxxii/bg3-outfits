@@ -1,0 +1,65 @@
+{
+ "tris": 25566,
+ "bindings": {
+  "panel side 0": {
+   "lifted": 95,
+   "stations": 132,
+   "length_mm": 523.7,
+   "fold_past_line_mm": 0.55,
+   "z": [
+    0.669,
+    1.192
+   ]
+  },
+  "panel side 1": {
+   "lifted": 95,
+   "stations": 132,
+   "length_mm": 524.0,
+   "fold_past_line_mm": 0.56,
+   "z": [
+    0.669,
+    1.192
+   ]
+  },
+  "panel side 2": {
+   "lifted": 127,
+   "stations": 153,
+   "length_mm": 607.9,
+   "fold_past_line_mm": 0.59,
+   "z": [
+    0.611,
+    1.19
+   ]
+  },
+  "panel side 3": {
+   "lifted": 131,
+   "stations": 153,
+   "length_mm": 608.1,
+   "fold_past_line_mm": 0.55,
+   "z": [
+    0.61,
+    1.19
+   ]
+  },
+  "armhole her left": {
+   "sculta": true,
+   "verts": 2422,
+   "open_edges": 0
+  },
+  "armhole her right": {
+   "sculta": true,
+   "verts": 2389,
+   "open_edges": 0
+  }
+ },
+ "crossings_self": {
+  "DJ_Binding": 0,
+  "DJ_Dress": 0,
+  "DJ_CollarBand": 0
+ },
+ "crossings_between": {},
+ "crossings_body": 0,
+ "tape_mm": 0.8,
+ "out_w_mm": 6.0,
+ "in_w_mm": 5.0
+}

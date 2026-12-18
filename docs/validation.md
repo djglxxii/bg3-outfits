@@ -4101,6 +4101,14 @@ Audited the Toolkit's pak in the Mods folder (ours, 1.0.0.58, is 73,074,183 byte
 - **Publish** (the user, in the Toolkit): mod.io ID (PublishHandle) 6586926, file 8598415 (67,121,038 bytes on mod.io), Version64 36028797018964028 = 1.0.0.60, MD5 9d464f39698ac1fc3a9e8b7ee6fc580c. `tools/audit_publish_local.py harlequin` passed: 95 files identical, only the `.loca`, `GUI/metadata.lsf` and `meta.lsx` differ, logo identical. Pak backed up (sha1 a7938ae5...) to `projects/harlequin/dist/deployment-backups/20261211-160649-published-1.0.0.60/`; `registry.json` has the ID.
 - **Page, by API on the user's word ("finish it up"):** description = `modio-description.html` (read back identical, whitespace ignored); ten tags (Equipment, For Fun, Other, Body Type 1, Human, Elf, Half-Elf, Drow, Tiefling, English); the file's changelog from the listing's release note and `active=true`; gallery = items picture, then the 2026-12-11 Body Type 1 turnaround (Varanna). Logo = the Toolkit's `mod_publish_logo.png`.
 - **Live:** set by the user on the site; read back through the public API: visible, accepted, Windows' live file 8598415 (1.0.0.60), virus scan done. Profile entry raised 36028797018964027 -> ...028 (MD5 already matched; 19 entries, 166 LF lines before and after, one line changed), Toolkit and game closed; backup `projects/harlequin/dist/deployment-backups/20261211-161004-raise-1.0.0.60/`.
+
+## Harlequin Outfit: female gnome fit, test 1.0.0.61 (2026-12-17)
+
+- All five items (Motley, Boots, Glove, Choker, Choker and Glove) carried to GNO_F by `python tools/refit_harlequin.py GNO_F`;
+  plan and measurements in `projects/harlequin/review/gnome-plan.md` (stages A-F); audits `audit-GNO_F.md` stamped.
+- Built and installed 1.0.0.61 (pak hash 91373cac...), Toolkit synced.
+- In game on a gnome, the user: "Everything looks good on the gnome". Passed, including the two faults left for the
+  game (the gusset seen from behind, the cup strap tabs), the garter ring in run and sprint and the scaled boot toe box.
 ## Hello Owlie Outfit 1.0.0.37 live on mod.io: Body Type 2 and the jacket's painted wear (2026-12-11)
 
 - **Content:** bundle 1.0.0.35 (commit 1936326): the Body Type 2 fit, the Marvelous Designer jacket, the jacket's

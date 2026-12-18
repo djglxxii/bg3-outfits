@@ -475,7 +475,8 @@ def true_outline(UV, P, faces, corners=(), notches=(), notch=.0008, rounds=40, m
     return U, dict(corners_kept=len(fixed), moved=float(mv.max()), worst=worst, notches=len(notches))
 
 
-def flatten(name, V, F, darts=(), grain="z", iterations=400, corners=(), notches=(), height_offset=0.0, log=print):
+def flatten(name, V, F, darts=(), grain="z", iterations=400, corners=(), notches=(), height_offset=0.0, log=print,
+            hold=()):
     """Take a piece off the dress form flat (moulage). V: its points on the form (metres), F: faces. Blender only.
 
     The piece's `Dart`s are cut first; then Blender's minimum-stretch unwrap at `iterations` (it stops at 10 by default,
@@ -504,6 +505,12 @@ def flatten(name, V, F, darts=(), grain="z", iterations=400, corners=(), notches
         g = list({v for f in geom for v in f.verts}) + list({e for f in geom for e in f.edges}) + geom
         bmesh.ops.bisect_plane(bm, geom=g, plane_co=co, plane_no=no)
         bmesh.ops.dissolve_degenerate(bm, dist=4e-4, edges=bm.edges[:])      # the cut's slivers
+        # the slivers' dissolve merges a cut point into a neighbour up to 0.4 mm off the plane, and the slit then
+        # stops there: a vertical dart on the Dojo front (2026-12-16) broke into a slit and two holes MD can't mesh.
+        # Points that near the plane, inside the dart, go back onto it
+        for v in bm.verts:
+            if abs(v.co[k_] - val) < 5e-4 and keep(v.co, 1e-6):
+                v.co[k_] = val
         on = [e for e in bm.edges if all(abs(v.co[k_] - val) < 1e-6 and keep(v.co, 1e-6) for v in e.verts)
               and len(e.link_faces) == 2]
         bmesh.ops.split_edges(bm, edges=on)
@@ -522,6 +529,8 @@ def flatten(name, V, F, darts=(), grain="z", iterations=400, corners=(), notches
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.unwrap(method="MINIMUM_STRETCH", margin=0.0, iterations=int(iterations), fill_holes=False)
     bpy.ops.object.mode_set(mode="OBJECT")
+    if hold:
+        _hold_edges(me, hold, iterations, log, name)
     P = np.array([v.co[:] for v in me.vertices])
     UV = np.zeros((len(P), 2))
     for lp in me.loops:
@@ -559,6 +568,63 @@ def flatten(name, V, F, darts=(), grain="z", iterations=400, corners=(), notches
         f"p5 {100 * np.percentile(strain, 5):+.1f}% p95 {100 * np.percentile(strain, 95):+.1f}% "
         f"worst {100 * strain[np.argmax(np.abs(strain))]:+.1f}%")
     return UV, P, F2, strain
+
+
+def _hold_edges(me, hold, iterations, log, name):
+    """A seam trued: each hold is (a, b, length): two 3D points naming a stretch of the piece's edge (the boundary path
+    between the vertices nearest them, the shorter way round) and the length it must have flat (metres; None: its
+    length on the form). A seam sewn to edges of different lengths gathers the longer (the Dojo mock wrap's under front
+    289 mm into 252-270, a roll under the V, 2026-12-16). The edge is laid out again at that length (each step keeps its
+    flat direction, from its first point), and the rest of the flat piece follows it: every point keeps its offset from
+    the mean of its neighbours (Laplacian coordinates, least squares), so the difference spreads through the piece.
+    (Re-unwrapping with the edge pinned failed: minimum stretch did not solve, 2026-12-16.)"""
+    P = np.array([v.co[:] for v in me.vertices])
+    uvl = me.uv_layers["pattern"].data
+    UV = np.zeros((len(P), 2))
+    for lp in me.loops:
+        UV[lp.vertex_index] = uvl[lp.index].uv
+    E = [tuple(e.vertices) for e in me.edges]
+    d3 = np.array([np.linalg.norm(P[a] - P[b]) for a, b in E])
+    d2 = np.array([np.linalg.norm(UV[a] - UV[b]) for a, b in E])
+    sc = float(np.median(d2 / np.maximum(d3, 1e-12)))                  # flat units per metre on the form
+    loop = boundary_loop([list(p.vertices) for p in me.polygons])
+    n = len(loop)
+    new = {}
+    for a3, b3, target in hold:
+        ia = int(np.argmin([np.linalg.norm(P[v] - np.asarray(a3)) for v in loop]))
+        ib = int(np.argmin([np.linalg.norm(P[v] - np.asarray(b3)) for v in loop]))
+        fwd = (ib - ia) % n
+        path = [loop[(ia + k) % n] for k in range(fwd + 1)] if fwd <= n - fwd else [loop[(ia - k) % n] for k in range(n - fwd + 1)]
+        seg = [UV[path[k + 1]] - UV[path[k]] for k in range(len(path) - 1)]
+        L2 = sum(np.linalg.norm(d) for d in seg) / sc
+        L3 = sum(np.linalg.norm(P[path[k + 1]] - P[path[k]]) for k in range(len(path) - 1))
+        f = (target if target else L3) / L2
+        q = UV[path[0]].copy()
+        new[path[0]] = q.copy()
+        for k, d in enumerate(seg):
+            q = q + d * f
+            new[path[k + 1]] = q.copy()
+        log(f"OUT {name}: edge held at {1000 * L2 * f:.1f} mm flat (it was {1000 * L2:.1f}; on the form {1000 * L3:.1f})")
+    nb = [[] for _ in range(len(P))]
+    for a_, b_ in E:
+        nb[a_].append(b_)
+        nb[b_].append(a_)
+    N = len(P)
+    Lm = np.eye(N)
+    for i, ns in enumerate(nb):
+        for j in ns:
+            Lm[i, j] -= 1.0 / len(ns)
+    delta = Lm @ UV
+    W = 10.0
+    fixed = list(new)
+    C = np.zeros((len(fixed), N))
+    for r, v in enumerate(fixed):
+        C[r, v] = W
+    A = np.vstack([Lm, C])
+    rhs = np.vstack([delta, W * np.array([new[v] for v in fixed])])
+    UVn = np.linalg.lstsq(A, rhs, rcond=None)[0]
+    for lp in me.loops:
+        uvl[lp.index].uv = tuple(UVn[lp.vertex_index])
 
 
 def md_outline(UV, P, faces, corners=(), notches=(), step=.004, dart_across="z"):

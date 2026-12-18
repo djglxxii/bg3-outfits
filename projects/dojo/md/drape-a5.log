@@ -1,0 +1,20 @@
+shrinkage back to the cut size, % per piece: {'front_r': 107.27, 'front_l': 102.1, 'back_l': 99.52, 'back_r': 99.44, 'panel_front': 98.77, 'panel_back': 96.57, 'obi': 100.0}
+front_r: 14 traced lines; MD's piece -6.11% across, -7.44% up; points within 3.6 mm of the draft
+front_l: 11 traced lines; MD's piece -2.06% across, -2.06% up; points within 0.8 mm of the draft
+back_l: 9 traced lines; MD's piece +0.48% across, +0.48% up; points within 1.2 mm of the draft
+back_r: 9 traced lines; MD's piece +0.57% across, +0.57% up; points within 1.2 mm of the draft
+panel_front: 5 traced lines; MD's piece +1.25% across, +1.25% up; points within 0.0 mm of the draft
+panel_back: 5 traced lines; MD's piece +3.55% across, +3.55% up; points within 0.0 mm of the draft
+obi: 4 traced lines; MD's piece +8.43% across, +8.43% up; points within 0.0 mm of the draft
+front_l snp_f>sh_f (71 mm) to back_l snp_b>sh_b (76 mm): 1 line pairs [71/76], sewn 100% / 100%; left: [] / []
+front_r snp_f>sh_f (73 mm) to back_r snp_b>sh_b (76 mm): 1 line pairs [72/76], sewn 99% / 100%; left: [] / []
+front_l sf_bot>sf_top (136 mm) to back_l sb_bot>sb_top (133 mm): 1 line pairs [136/132], sewn 100% / 99%; left: [] / [2.0]
+front_r sf_bot>sf_top (140 mm) to back_r sb_bot>sb_top (133 mm): 1 line pairs [128/132], sewn 91% / 99%; left: [2.3, 0.1, 8.7] / [2.0]
+back_l cb_bot>cb_top (304 mm) to back_r cb_bot>cb_top (304 mm): 1 line pairs [296/304], sewn 98% / 100%; left: [7.3] / []
+front_r v_x>cross_bot (289 mm) to front_l v_x>cross_bot (252 mm): 1 line pairs [277/249], sewn 96% / 99%; left: [1.4, 1.0, 2.0] / [3.5]
+panel_back tm>tl (115 mm) to back_l cb_bot>notch (108 mm): 1 line pairs [115/108], sewn 100% / 100%; left: [] / []
+panel_back tr>tm (115 mm) to back_r notch>cb_bot (108 mm): 1 line pairs [115/108], sewn 100% / 100%; left: [] / []
+panel_front tl>pn1 (185 mm) to front_l cross_bot>dart_lo (187 mm): 1 line pairs [185/187], sewn 100% / 100%; left: [] / []
+panel_front pn1>tr (40 mm) to front_l dart_hi>n_side (43 mm): 1 line pairs [40/43], sewn 100% / 100%; left: [] / []
+front_l dart_lo>dart_tip (157 mm) to front_l dart_hi>dart_tip (172 mm): 1 line pairs [157/172], sewn 100% / 100%; left: [] / []
+MD {'sewn': [True, True, True, True, True, True, True, True, True, True, True], 'fabric': 'V2_Woven_Satin_1', 'shrink': [107.27, 102.1, 99.52, 99.44, 98.77, 96.57, 100.0], 'collision_mm': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'sim_100_s': 5.9, 'sim_300_s': 10.4, 'sim_600_s': 15.7}

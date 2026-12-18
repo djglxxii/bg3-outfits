@@ -163,6 +163,41 @@ cleft [mine]. A wider one hangs over the thigh creases.
 
 ## 4. Outlines and cuts
 
+**Make the garment whole, then cut its openings as shapes** (AGENTS.md; the user, 2026-12-17). A neckline is an oval
+cylinder (a centre, two radii and a lean) through the garment, taut across the throat's hollow, so it is an oval from
+above and rises over the shoulders with the cloth; an armhole one leaning plane, a window a rounded rectangle, a leg line a
+plane or a curve drawn in one view. Each is placed by its own few numbers, chosen from the design, and cuts the
+finished shell; no point of an edge is read off the body or pressed onto the skin. Where the arm leaves the torso,
+close the shell over the gap first, as a sleeve cap would (the Hello Owlie tank, `tools/create_hello_owlie_crop_top.py`),
+so a plane cut there takes an oval out of whole cloth instead of following the armpit's folds. Measure each edge
+against its plane and oval before showing it (`docs/garment-review.md` §1). The rest of this section (curves drawn
+then projected, the Aerobics and Harlequin outlines) is how the older leotards were made: their edges follow the body
+where the body turns, as the first Crosswind armhole did (12.6 mm off its plane, a hook at the back armpit). Don't
+use it for a new opening.
+
+The Crosswind leotard (`tools/create_crosswind_leotard.py`, v3, 2026-12-17) does this on the leotard charts: the
+whole garment is the tank's tube (torso without arms, gaps closed, EDGE_OFF off the skin along the normal, and a
+taut copy, each row's convex hull, for the neck); each edge is where its shape cuts it; the chart vertices on an edge
+are held at those points through the relaxation (`HELD`), and `opening_errors` measures the built edge against its
+shape (0.00 mm). On HUM_F a neck oval hugging the throat meets it above where the body mesh ends at the front
+corners (z 1.518 front, 1.524 at 30 deg); size the oval to stay under that end (a 45 mm collar covers the rest).
+Ease the tube along the skin's normal, not the ray: along slanted rays the armhole edge sat 2 mm off the skin and its
+turned rim came within 0.3 mm.
+
+**A membrane, so the garment holds its own shape** (`tools/create_crosswind_bodysuit.py --membrane`, 2026-12-17;
+measured in Blender, not seen in game; `projects/crosswind-clothes/review/audit.md`, "Membrane bodysuit"):
+- One convex hull per level bridges only hollows that run round the body. The hollow at the base of the throat dips
+  both ways, and a neck edge on the hulls followed it (the user: "the neck U"). A membrane over the radial grid spans
+  it: each point moves along its ray to its neighbours' average, weighted by 1 / spacing², never inside the skin's
+  offset. The neck front came 5 mm higher and the nipple dent went.
+- The membrane changes only what the cut shapes follow. An edge held by keys on the skin keeps the cloth beside it in
+  the body's hollows.
+- "It cannot be like a hard shell" (the user): add a pull toward the skin's offset against the tension. A give of
+  about λh²/L² follows curves wider than L (λ the step, h the spacing): the six-pack shows at 0.0015, less at 0.0007.
+- A radial grid from one centre can't make a gusset: its lowest rays run between the thighs, and a whole-membrane
+  build failed at the crotch three times. Lay the membrane on an even mesh over the torso, or sew a separate gusset
+  panel [mine, untried].
+
 **Draw what the eye reads as one line as one smooth curve** (armholes, necklines, leg lines), in absolute
 coordinates, then project it on the skin. Take only its ends and tangents from the sheet: a Hermite arc in
 the side view, from the armhole's bottom forward to along the strap (`ARM_ARC`), in place of depth fractions
@@ -245,6 +280,18 @@ glance misled.
 - **Asymmetry inherited from a game mesh's neckline is a fault on a symmetric garment.** Mirror-check it.
 - **Moving a hanging piece down moves it into the body's hollows.** Re-check hull depth after any shift (4.5 to 6.0 mm
   over the pecs after a 4 mm drop).
+
+- **A stand collar over a wide neckline is a funnel made of two shapes** (`tools/create_crosswind_collar.py`,
+  2026-12-17; measured in Blender, not seen in game). Its top is an oval in a plane leaning back, fitted once to
+  stand a set distance off the neck. Its foot is where an oval cylinder on the neckline's own axis, made wider, cuts
+  the garment. A plane can't place the foot: over the shoulders the strap is 3.5 cm wide and slopes away, so "1 cm
+  under the edge" ran off it.
+  - An edge band "15 degrees out" means out from upright, not from the stand's line: on a funnel leaning 25 degrees
+    in it still pointed in, and creased at the silhouette as two spikes. Turn the band over its height, as an arc.
+  - Put the head mesh in the clearance check: a top 7.5 mm off the neck touched the jaw at the side (0.8 mm); 12 mm
+    keeps 2.7 (`reference/game/vanilla/monocles/heads/HUM_F_NKD_Head_B`).
+  - Faces wound inward on both layers read as "0% back layer" in `check_garment --construction`: check one face's
+    normal after building a band by hand.
 
 ## 7. Solver notes
 

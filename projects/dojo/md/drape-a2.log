@@ -1,0 +1,18 @@
+shrinkage back to the cut size, % per piece: {'front_r': 102.5, 'front_l': 101.98, 'back_l': 99.52, 'back_r': 99.44, 'panel_front': 98.76, 'panel_back': 96.57, 'obi': 100.0}
+front_r: 14 traced lines; MD's piece -1.97% across, -2.90% up; points within 2.3 mm of the draft
+front_l: 10 traced lines; MD's piece -1.94% across, -1.94% up; points within 0.8 mm of the draft
+back_l: 9 traced lines; MD's piece +0.48% across, +0.48% up; points within 1.2 mm of the draft
+back_r: 9 traced lines; MD's piece +0.57% across, +0.57% up; points within 1.2 mm of the draft
+panel_front: 4 traced lines; MD's piece +1.25% across, +1.25% up; points within 0.0 mm of the draft
+panel_back: 5 traced lines; MD's piece +3.55% across, +3.55% up; points within 0.0 mm of the draft
+obi: 4 traced lines; MD's piece +8.43% across, +8.43% up; points within 0.0 mm of the draft
+front_l snp_f>sh_f (71 mm) to back_l snp_b>sh_b (76 mm): 1 line pairs [71/76], sewn 100% / 100%; left: [] / []
+front_r snp_f>sh_f (71 mm) to back_r snp_b>sh_b (76 mm): 1 line pairs [71/76], sewn 100% / 100%; left: [] / []
+front_l sf_bot>sf_top (134 mm) to back_l sb_bot>sb_top (133 mm): 1 line pairs [132/132], sewn 98% / 99%; left: [0.1, 2.2] / [2.0]
+front_r sf_bot>sf_top (136 mm) to back_r sb_bot>sb_top (133 mm): 1 line pairs [125/132], sewn 92% / 99%; left: [2.2, 0.1, 8.6] / [2.0]
+back_l cb_bot>cb_top (304 mm) to back_r cb_bot>cb_top (304 mm): 1 line pairs [296/304], sewn 98% / 100%; left: [7.3] / []
+front_r v_x>cross_bot (263 mm) to front_l v_x>cross_bot (257 mm): 1 line pairs [252/250], sewn 96% / 97%; left: [1.4, 1.0, 1.9] / [7.2]
+panel_front tl>tr (225 mm) to front_l cross_bot>n_side (227 mm): 1 line pairs [225/227], sewn 100% / 100%; left: [] / []
+panel_back tm>tl (115 mm) to back_l cb_bot>notch (108 mm): 1 line pairs [115/108], sewn 100% / 100%; left: [] / []
+panel_back tr>tm (115 mm) to back_r notch>cb_bot (108 mm): 1 line pairs [115/108], sewn 100% / 100%; left: [] / []
+MD {'sewn': [True, True, True, True, True, True, True, True, True], 'fabric': 'V2_Woven_Satin_1', 'shrink': [102.5, 101.98, 99.52, 99.44, 98.76, 96.57, 100.0], 'collision_mm': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 'sim_100_s': 5.8, 'sim_300_s': 10.3, 'sim_600_s': 15.3}

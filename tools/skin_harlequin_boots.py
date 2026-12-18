@@ -11,6 +11,11 @@ side by the sign of x. The stocking follows the reshaped leg it lies on: the bod
 of the unshaped leg and blended back to the body's by .40 (meshlib.rigid_blend, as the Sock Hop leg piece), read at the
 nearest place on the reshaped body (boots-form.npz, written by the create script). So inside the boot the stocking and the
 boot move by one transform, and from the knee up the stocking moves as the skin under it.
+
+Gnome (--body=GNO_F, on reference/game/workbench/harlequin-gno.blend; projects/harlequin/review/gnome-plan.md, stage B):
+the same rules on her body. Her reshaped body is her own body moved by Body Type 1's reshape at the same place (each of
+her vertices finds its place on Body Type 1 through map_HUM_F_GNO_F.npz), and the heights Z0, Z1 and the source's top
+are Body Type 1's carried to her leg by the map (the median height of the map's left-leg pairs within 15 mm).
 """
 import sys
 from pathlib import Path
@@ -26,15 +31,28 @@ import skinlib as sl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SAVE = "--save" in ARGS
+BODY = next((a.split("=", 1)[1] for a in ARGS if a.startswith("--body=")), "HUM_F")
 RIGID = ["HQ_BootUpper", "HQ_BootSole", "HQ_BootStrap", "HQ_BootBuckle", "HQ_BootZip"]
 STOCKING, COLL, FORM_OBJ = "HQ_Stocking", "HQ_BootsItem", "HQ_Leg_Form"
 SHIN, FOOT = 0.8, 0.2           # the Sock Hop heels', passed in game
 Z0, Z1 = 0.25, 0.40             # rigid below Z0 of the unshaped leg, the body's own weights from Z1
+Z_TOP = 0.97                    # skin sources below this (the leg)
 
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 listed = {o.name for o in bpy.data.collections[COLL].objects if o.type == "MESH"}
-assert listed == set(RIGID) | {STOCKING, FORM_OBJ}, f"{COLL} holds {sorted(listed)}"     # the garter is the Motley's again from 1.0.0.23
+FORM_SET = {FORM_OBJ} if BODY == "HUM_F" else set()         # the gnome workbench carries no leg form
+assert listed == set(RIGID) | {STOCKING} | FORM_SET, f"{COLL} holds {sorted(listed)}"     # the garter is the Motley's again from 1.0.0.23
+if BODY != "HUM_F":
+    _m = np.load(ROOT / f"reference/game/bodies/map_HUM_F_{BODY}.npz")
+    _a = np.c_[_m["pos_a"][:, 0], -_m["pos_a"][:, 2], _m["pos_a"][:, 1]]
+    _b = np.c_[_m["pos_b"][:, 0], -_m["pos_b"][:, 2], _m["pos_b"][:, 1]]
+
+    def carried_height(h, win=0.015):
+        sel = (_a[:, 0] > 0.03) & (np.abs(_a[:, 2] - h) < win)
+        return float(np.median(_b[sel, 2]))
+    Z0, Z1, Z_TOP = (carried_height(h) for h in (Z0, Z1, Z_TOP))
+    print(f"OUT {BODY}: Z0 {Z0:.4f}, Z1 {Z1:.4f}, sources below {Z_TOP:.4f} (Body Type 1's, carried by the map)")
 
 for name in RIGID:
     o = bpy.data.objects[name]
@@ -47,6 +65,19 @@ for name in RIGID:
 # ---- the stocking on the reshaped leg
 BW, BV = sl.vertex_weights(body), sl.world_verts(body)
 FP = np.load(ROOT / "reference/game/workbench/build-harlequin/boots-form.npz")["P"]
+if BODY != "HUM_F":             # her reshaped body: Body Type 1's reshape, at each of her vertices' place on Body Type 1
+    from mathutils.kdtree import KDTree
+    HB = np.load(ROOT / "reference/game/workbench/build-harlequin/boots-form-body.npy")   # Body Type 1's body, same order as P
+    assert len(HB) == len(FP), "boots-form-body.npy is not boots-form.npz's body: rerun the create script"
+    kb, kh = KDTree(len(_b)), KDTree(len(HB))
+    for i, q in enumerate(_b):
+        kb.insert(q, i)
+    for i, q in enumerate(HB):
+        kh.insert(q, i)
+    kb.balance(); kh.balance()
+    off = FP - HB
+    FP = np.array([tuple(p) for p in BV]) + np.array([off[kh.find(_a[kb.find(p)[1]])[1]] for p in BV])
+    print(f"OUT {BODY}: reshaped body from Body Type 1's reshape, largest offset {np.abs(off).max() * 1000:.1f} mm")
 assert len(FP) == len(BV), "boots-form.npz is not this body's: rerun the create script"
 CODE = ml.body_region_codes(body)
 wb = []
@@ -58,7 +89,7 @@ for i, (p, w) in enumerate(zip(BV, BW)):
     out[f"Ankle_{side}"] = out.get(f"Ankle_{side}", 0.0) + FOOT * (1 - t)
     wb.append(out)
 FV = [Vector(p) for p in FP]
-src = sl.SkinSource(body, lambda tri, c: all(abs(BV[i].x) > 0.004 and BV[i].z < 0.97 and abs(CODE[i] - 150) > 2 for i in tri.vertices),
+src = sl.SkinSource(body, lambda tri, c: all(abs(BV[i].x) > 0.004 and BV[i].z < Z_TOP and abs(CODE[i] - 150) > 2 for i in tri.vertices),
                     wb, FV)
 st = bpy.data.objects[STOCKING]
 SV = sl.world_verts(st)

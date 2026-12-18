@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "CrosswindClothes",
+  "name": "Crosswind Jacket and Suit Top",
+  "author": "djgLXXII",
+  "description": "An original camp outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "8f99b533-617d-456d-9e74-62bcd11b2fe4",
+  "template_uuid": "2f98cd70-6083-40bc-a684-bdeebadc580a",
+  "display_handle": "h7dea350fg07d6g4afcgac4bgc047058e035b",
+  "description_handle": "h9ccac42dgca82g4beeg8b2egd3a502ff844b",
+  "kind": "camp",
+  "slot": "body",
+  "using": "ARM_Camp_Body",
+  "parent_template": "f369f4fa-2da7-4693-a147-16cfaf02bca5",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

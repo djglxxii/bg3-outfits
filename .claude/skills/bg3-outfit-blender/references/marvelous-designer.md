@@ -14,7 +14,8 @@ and "Hello Owlie jacket from Marvelous Designer, 1.0.0.7".
 
 **When something goes wrong in MD, look it up before trying again:** `failure-modes.md`, "Marvelous Designer", lists
 each problem already met by what you see (the bridge and solver, sewing, placing, draping, measuring, bringing in),
-with its fix and the rows still open. Add a row there when a new one is solved.
+with its fix and the rows still open. Add a row there when a new one is solved. A drape that doesn't fit: §10
+first, before any setting is changed.
 
 ## 1. Choose the route by what the garment is
 
@@ -452,3 +453,113 @@ example garment") and which the user chose over the hand-built one (1.0.0.29). T
 
 Evidence: `tools/hello_owlie_md_jacket_prep.py`, `tools/create_hello_owlie_jacket_mdtest.py`, the drapes under
 `reference/game/hello-owlie/md-jacket/`, `projects/hello-owlie-jacket/review/audit.md`.
+
+## 10. When the drape doesn't fit: find the pull before changing the simulation
+
+From the Dojo dress and the Crosswind jacket (2026-12-16 and 17). All measured in MD; the Dojo dress was accepted in
+MD by the user and the jacket is not finished. Evidence: `docs/pattern-from-description/dojo-dress-bench-test-1.md`,
+`docs/pattern-from-description/crosswind-jacket-md-report-2b.md`.
+- **A drape that rides up, clings or moulds the body is cut wrong; the simulation is not the fault.** Three times the
+  settings were blamed and three times it was the pattern:
+  - A close-fitting bodice rode up: gravity at 0, 1 and 3 g gave the same drape, and lower friction (0.6 to 0.05) let
+    it climb further. Friction holds a tight garment down and hides the pull. A stretched piece on a curved body
+    slides onto the shortest path: the front waist climbs the bust, a V opens, the back neck drops.
+  - A bodice read as "a plastic Halloween costume": a fabric about 5x softer in bending and 5-10x in stretch, low
+    friction and finer particles kept the moulded cups. The shape came from 8-12 mm of ease.
+  - Leather "stretched 20 to 30 per cent under its own weight": the back armhole was drafted 13.5 cm from the centre
+    back where the arm needs 17.5, and the pull dragged the fronts open and up. Recut, the back stretched 6%.
+- **Find the pull by stretch, by piece and by height.** `scripts/md_strain.py` reads an MD OBJ export and reports each
+  piece's stretch against its flat pattern, across and along, per 2 cm of height (`--by-height`). Slack pieces beside
+  a stretched one say where the cloth is short. Do this before raising stiffness or friction.
+- **On stiff cloth, drape the garment closed and compare the ease at each girth.** An open leather jacket hung smooth,
+  with no folds, and stood 77 mm off under the bust: stiff cloth holds its spare width as a cone, so only soft cloth
+  shows excess as folds. Sewn front to front, the girths showed 13 cm of ease at the bust and 17 at the under-bust,
+  where a fitted jacket's would shrink: too much width under the bust.
+- **Reopen a closed drape by placing the open pattern on its last frame.** No call deletes a seam. The open pattern
+  is placed on the closed drape (each vertex found on the old start frame and moved to the same triangle point in the
+  last frame, the two front edges set 2 mm apart so MD doesn't weld them) and draped 300 steps
+  (`tools/crosswind_md_jacket_restart.py`). Stretch fell to about 0% on every piece.
+- **Strengthen does not make a front bridge the bust.** It changed nothing closed, and opened it pushed the hem
+  corners further out (86 to 109 mm off the body).
+- **Test one suspect at a time on a copy.** From the settled drape: friction, gravity, a piece removed, or
+  `SetHeightShrinkagePercentage` / `SetWidthShrinkagePercentage` for "more cloth here". These tests are blunt,
+  because friction holds the drape where it sits: to test a seam or a piece properly, rebuild and drape from flat.
+- **How MD is stepped changes a tight drape.** One 1,800 + 4,200-step run sat lower and closed better than 400-step
+  chunks with an export after each. One comparison: prefer long blocks, export at the end, and say which was used.
+
+## 11. A jacket worn open over a bust, in leather
+
+From the Crosswind jacket (2026-12-17; drapes a to r from Larian's coat pattern, then a redraft). Measured in MD and
+Blender, not seen in game. Evidence: `tools/crosswind_md_jacket_prep.py`, `tools/create_crosswind_jacket_cuffs.py`,
+`projects/crosswind-clothes/review/jacket-drape-a/` to `jacket-drape-e/`.
+- **The front neck's place is set by how the fronts hang, not by the cut.** A neckline cut as an oval before the
+  drape did not stay one: the back and sides rose 5-22 mm, and the open fronts fell 2-8 cm forward and down, pushed
+  off by the bust. A collar sewn to the fallen fronts read as lapels. Settle what holds the fronts at the neck (a hook
+  or a 6 mm tack at the throat held them) before drafting the neckline's shape.
+- **A band whose foot follows a draped edge inherits every wave in it.** Four routes to a smooth collar foot failed:
+  the oval alone, a throat hook (the back neck rose and fell 17 mm along the seam), trimming the cloth to a smooth
+  height line (the edge wandered in and out and the band rolled out as a fin), and stiffened 30 mm facings (the back
+  waved 21 mm, the facings stretched 5-20%). Set the collar's foot by its own numbers and hide the cloth's edge
+  inside it: the collar is built in Blender as a stiff band.
+- **Put full-bust shaping in a seam, not a dart, on leather.** A dart ending near the bust point brought the
+  under-bust stand-off from 38 to about 20 mm, but MD's leather then cupped each bust point, where a real leather
+  front bridges them, and the hem band was squeezed 13-15%. The redraft carries the shaping in a curved seam over the
+  outer bust (a front strip and a side-front) with no darts (`pattern-drafting.md` §4). Still open on that redraft:
+  the hem lies on the body where 13 mm was drafted.
+- **A stiff cuff below the elbow has nothing to hold it.** Leather cuffs on a sleeve end gathered 17% crumpled into
+  the sleeve in three drapes and the sleeves slid 5-9 cm down the arm; a rib cuff grips a wrist, a leather one
+  doesn't. Drape the sleeve without cuffs, cut it shorter by what it drops (50 mm here), and build each cuff in
+  Blender as an oval band of its own numbers with the sleeve's end gathered onto its top. A stiff band needs about
+  40 mm of ease where a knit one needs none: a 250 mm oval cut 4.6 mm into the forearm.
+- **Collar top shorter than its neck edge:** the collar stood at 0.88 of its neck edge; 0.95 waved.
+- **A fault always on one side is a seam, not the cloth.** The collar crumpled at her left back through pressing, a
+  smoothed top edge and a recut; the first drape's log had that side's seam sewn 94% with an 8.4 mm end unsewn.
+
+## 12. Wraps, lapped edges and bindings
+
+From the Dojo dress (2026-12-16; `tools/dojo_md_dress.py`, `tools/dojo_collar_band.py`,
+`tools/dojo_armhole_bands.py`). Measured in MD and Blender. Adds to "A wrap's overlap" in §8.
+- **Place a wrap's over front off the under front.** On one surface they crumpled where they cross (453
+  self-crossings); 4 mm out, 251, and the twist under the bust mostly went.
+- **Bunching at a wrap's crossing can be the band, not the fronts.** The same drape without its collar band had no
+  self-crossings. A narrow band sewn round a V laps itself at the cross, and the importer's rescale leaves it short,
+  so it gathers the fronts. Leave such a band out of the drape.
+- **A binding over a lapped edge needs the lap draped with room for it, and MD won't give that.** The fronts settle
+  1-4 mm apart; extra collision thickness and avatar shapes standing in for the band each made it worse (four tries).
+- **A mock wrap drapes clean.** One layer: the under front cut only where the over front doesn't cover it, mirrored,
+  and sewn to the over front's V below the crossing (0 crossings, nothing inside the body). Stitching the band edge
+  to an internal line holds it closed and down: without it the front rode 1 cm higher and fell open.
+- **Lay a band or binding on afterwards, as tape on top of the cloth.** Each row sits on the plane of its 8 nearest
+  cloth points, raised to the highest of them; through the single nearest point it dipped where the shoulder turns
+  (24 crossings). Smooth its height along the band only, as an upper envelope, all rows together: smoothing across
+  raised it 4-6 mm, and letting stray heights down crossed the dress. Build a slanted end full width and cut it, as
+  tape is cut with scissors; built row by row it folded.
+- **Bind a tight curve on top only.** A U of tape folded under an armhole's edge crossed the dress in three tries
+  (693, 179, 346 pairs); a flat tape reaching 1 mm past the edge had none on its first.
+- **A frozen stand-in for what holds the garment** (a wide belt: the tape line + 7 mm) keeps the fronts at the waist
+  in MD; the real piece is built later. When it is laid over the drape, sample what it covers every 2 mm, not at
+  the band's own rows, and measure both sides when what it covers is not symmetric.
+
+## 13. More import and bring-in traps
+
+- **A dart that barely opens in the flat makes MD drop the piece.** Its cut sides nearly touch; the traced import
+  refuses it ("Pattern Boundary is intersected while meshing"), the rest import without it, and the names shift.
+  Drop a dart the flat doesn't open.
+- **A seam that changes partner on a straight edge needs a 0.8 mm notch** in the OBJ's UVs there, or the tracer keeps
+  one line and nothing sews (a collar band round four edges, a crossing point on a V).
+- **Read the seam report after every drape.** A small recut made the tracer split a back's outline into 15 lines; the
+  shoulder and side seams found "0 line pairs" and the fronts hung loose.
+- **Measure a taper along the flat piece,** not on the form: measured on the form it bent the seam's edge round the
+  side and MD traced no line to sew.
+- **A toothed cut edge can be shading.** A thickened shell smooth-shaded across the turn from face to rim draws a
+  highlight tooth at every triangle; the edges were straight to 0.1 mm. Mark edges turning more than 60 degrees
+  sharp (`tools/create_dojo_dress_blind.py`; `true_edges` in `tools/dojo_bring_in.py` reports the real wobble).
+- **Even-offset thickening can spike a corner** (one vertex 24 mm below a hem where two panels' corners meet); plain
+  offset did not. Look for the lowest vertex after thickening.
+- **Close a frozen band's split as a butted zip.** Stitched with a strip of faces and filled, an 8 mm split left a
+  pit, then a crumple. Drawn to 2 mm short of the line and left open, each end rolls into a bound edge and the two
+  meet as a concealed zip's edges do, with a bar tack at the band's foot; the same tack closes a slit's apex
+  (`tools/import_santa_enchantress_md_skirt.py`). A strip of faces is still right where the gap is a remesh artefact
+  with nothing to pit (§8, "Stitch remeshed band ends").
+- **A fabric file holds its physical values twice.** A stiffness raised in the block the drape doesn't use changed
+  nothing. Check an edited `.zfab` by its effect on a drape, not by reading the file back.

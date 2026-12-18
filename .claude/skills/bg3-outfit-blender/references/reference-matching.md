@@ -141,6 +141,14 @@ corner stitches as rivet-like dots, and the spec had no rivets. They were bar ta
 view can add things the design doesn't have; the inventory agreed with the user decides
 (`docs/reference-pack-workflow.md`, step 1).
 
+**Read heights on enlarged crops with 1 cm ticks.** A 5 cm ruler over each half-size view put nine edges 1 to 5 cm
+off; the pieces-file inspector caught them by arithmetic, and the crops confirmed it. Zoomed crops also corrected what
+a piece is: a cord that hangs from a fan, not the hip; boots that reach 28 cm, not the ankle.
+
+**Where a generated image's views disagree, the front view decides** (the user, 2026-12-16: the back "probably has
+imagined details"). Build the overall size and shape and write the difference in the pieces file's `not_built`. Use a
+third view to settle a detail two views draw differently (a belt as one band or two tiers).
+
 ## 2. Measure proportions, not sizes
 
 A photo has no scale and has perspective, so measure ratios between features at about the same depth:

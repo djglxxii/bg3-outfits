@@ -1,0 +1,62 @@
+{
+ "M": {
+  "bust apex (her left), x y z cm": [
+   6.5,
+   15.9,
+   136.9
+  ],
+  "girth: bust (tape over the apexes) at 136.9 cm (mm)": 912.5,
+  "girth: under-bust at 128.4 cm (mm)": 681.4,
+  "girth: natural waist at 124.0 cm (mm)": 616.4,
+  "girth: panel seam / bodice lower edge at 121.0 cm (mm)": 622.9,
+  "girth: obi top at 130.0 cm (mm)": 707.3,
+  "girth: armhole bottom at 134.0 cm (mm)": 839.6,
+  "neck axis at 155.5 cm: y (cm), mean radius (mm)": [
+   -5.6,
+   49.5
+  ],
+  "shoulder ridge (seam line) y cm": -0.61,
+  "side-neck point height cm": 155.7,
+  "front piece on the form: points, faces": [
+   2014,
+   3653
+  ],
+  "back piece on the form: points, faces": [
+   805,
+   1356
+  ],
+  "under piece on the form: points, faces": [
+   1654,
+   2980
+  ],
+  "front flat: size cm": [
+   30.0,
+   44.7
+  ],
+  "front flat: edge length off the form p5/p95 %": [
+   -10.9,
+   9.3
+  ],
+  "under flat: size cm": [
+   19.5,
+   44.7
+  ],
+  "under flat: edge length off the form p5/p95 %": [
+   -11.6,
+   9.6
+  ],
+  "back flat: size cm": [
+   23.7,
+   44.4
+  ],
+  "back flat: edge length off the form p5/p95 %": [
+   -3.8,
+   5.5
+  ]
+ },
+ "notes": {
+  "form weld": "250 split body vertices welded",
+  "form": "torso surface + 3 mm ease; cleavage and under-bust bridged (659 points moved)",
+  "seams": "side seam ripped along the front/back split (28 edges); shoulder seam on the ridge y -0.6 cm (21 edges)"
+ }
+}

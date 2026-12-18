@@ -7,6 +7,12 @@ Run after the create scripts, which rebuild their pieces and so drop the weights
 
 Then tools/check_y2k_jeans_poses.py (the pose gate) and tools/render_y2k_poses.py.
 
+Another body (2026-12-15): `--body=HUM_FS` on its refitted workbench (tools/refit_y2k.py). The weights are read from that
+body's own skin and bones, and its own walk, run and sprint; every height below is Body Type 1's, carried to the body by
+its joints (Zm: piecewise linear through the ankle, knee and hip joints and the top of the body), so each zone stays at
+the same place on the leg. Distances round a joint (the fans' cores and reaches) keep Body Type 1's numbers. Body Type 1
+runs as before, number for number.
+
 Method: references/skinning.md of the bg3-outfit-blender skill, on skinlib. Measured on the workbench's HUM_F body
 (2026-11-24): bone heads Hip_L (0.0987, 0.0096, 1.0154), Knee_L (0.0987, -0.0134, 0.5632), Ankle_L (0.0987, -0.0562,
 0.0729), Toes_L (0.0987, 0.0647, 0.0143). The thigh's skin is Hip, Hip_Twist_02 and Hip_Twist_01 by height; its
@@ -57,7 +63,8 @@ import skinlib as sl  # noqa: E402
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 SAVE = "--save" in ARGS
-REPORT = Path(OPT.get("report", ROOT / "projects/y2k/review/stage4-skin.json"))
+BODYTYPE = OPT.get("body", "HUM_F")
+REPORT = Path(OPT.get("report", ROOT / "projects/y2k/review" / ("stage4-skin.json" if BODYTYPE == "HUM_F" else f"stage4-skin-{BODYTYPE.lower()}.json")))
 
 
 def pair(key, default):
@@ -86,7 +93,7 @@ LR_LOW, LR_HIGH = float(OPT.get("lr-low", 0.004)), float(OPT.get("lr-high", 0.06
 SMOOTH_Z = pair("smooth-z", (0.78, 1.07))
 SMOOTH_N = int(OPT.get("smooth-n", 16))
 LACE_SMOOTH = float(OPT.get("lace-smooth", 0.0))
-RIG, BODY = "Armature", "HUM_F_NKD_Body_A_Mesh"
+RIG, BODY = "Armature", f"{BODYTYPE}_NKD_Body_A_Mesh"
 SHELL = "Y2K_Jeans"
 BY_FUNCTION = ("Y2K_CargoPockets", "Y2K_CargoFlaps")
 RIM = (0.0015, 0.0060)                               # from the shell: its own weights up to [0], the function from [1]
@@ -108,6 +115,29 @@ def head(bone):
     return rig.matrix_world @ rig.data.bones[bone].head_local
 
 
+# Body Type 1's heights carried to this body by its joints (identity on Body Type 1: its numbers stand as they were)
+CROTCH_SHIFT = 0.0
+if BODYTYPE == "HUM_F":
+    def Zm(z):
+        return z
+else:
+    _K1 = [0.0, 0.0729, 0.5632, 1.0154, 1.573]          # HUM_F: floor, Ankle_L, Knee_L, Hip_L heads [measured, above], top
+    _K2 = [0.0, head("Ankle_L").z, head("Knee_L").z, head("Hip_L").z,
+           max((bpy.data.objects[BODY].matrix_world @ v.co).z for v in bpy.data.objects[BODY].data.vertices)]
+
+    def Zm(z):
+        return float(np.interp(z, _K1, _K2))
+    ANKLE_Z, HIP_Z, HIP_FRONT, LR_Z, SMOOTH_Z = (tuple(Zm(z) for z in t) for t in (ANKLE_Z, HIP_Z, HIP_FRONT, LR_Z, SMOOTH_Z))
+    # the zones that start under the crotch start as far under the jeans' own crotch (the lowest point of the middle
+    # seam, Body Type 1: 0.8452): carried by the joints they start 3 cm under it on Body Type 1 but over it on Body
+    # Type 3 (crotch 0.786), and the left/right mix there was 4 mm wide (edges at the seam stretched 10x in a sprint)
+    _sh = np.array([tuple(p) for p in sl.world_verts(bpy.data.objects[SHELL])])
+    _cr = float(_sh[(np.abs(_sh[:, 0]) < 0.003) & (_sh[:, 2] > 0.5), 2].min())
+    CROTCH_SHIFT = _cr - 0.8452
+    LR_Z, SMOOTH_Z = (0.74 + CROTCH_SHIFT, LR_Z[1]), (0.78 + CROTCH_SHIFT, SMOOTH_Z[1])
+    print("OUT heights carried by the joints:", dict(ankle_z=ANKLE_Z, hip_z=HIP_Z, hip_front=HIP_FRONT, lr_z=LR_Z, smooth_z=SMOOTH_Z))
+
+
 def ss(a, b, x):
     t = np.clip((x - a) / (b - a), 0.0, 1.0)
     return t * t * (3 - 2 * t)
@@ -119,7 +149,7 @@ def pts(obj):
 
 # ------------------------------------------------------------------------------- the thigh's mix by height [measured]
 BV, BW = pts(body), sl.vertex_weights(body)
-ZS = np.arange(0.48, 1.02, 0.01)
+ZS = np.arange(Zm(0.48), Zm(1.02), 0.01)
 THIGH = {}
 for s, sg in (("L", 1), ("R", -1)):
     names = (f"Hip_{s}", f"Hip_{s}_Twist_01", f"Hip_{s}_Twist_02")
@@ -202,7 +232,7 @@ ARM = np.array([sum(q.weight for q in v.groups if q.group in arm) for v in body.
 
 
 def hips_only(tri, c):
-    return all(ARM[i] < 0.05 for i in tri.vertices) and 0.75 < c.z < 1.30
+    return all(ARM[i] < 0.05 for i in tri.vertices) and Zm(0.75) < c.z < Zm(1.30)
 
 
 source = sl.SkinSource(body, keep=hips_only, weights=BW)
@@ -229,7 +259,7 @@ W = Wleg * (1.0 - h) + Wbody * h
 # in front of the hip joint the pelvis' share follows the angle round the joint
 PEL = [ALLIX[b] for b in ("Root_M", "Spine1_M", "Spine2_M")]
 ramp = np.clip((np.degrees(np.arctan2(np.maximum(dy, 1e-6), dz)) - GROIN[0]) / (GROIN[1] - GROIN[0]), 0.0, 1.0)
-f = hf * (1.0 - ss(GROIN_X[0], GROIN_X[1], np.abs(P[:, 0]))) * ss(0.70, 0.78, P[:, 2])
+f = hf * (1.0 - ss(GROIN_X[0], GROIN_X[1], np.abs(P[:, 0]))) * ss(0.70 + CROTCH_SHIFT, 0.78 + CROTCH_SHIFT, P[:, 2])
 share = W[:, PEL].sum(1)
 s_new = share * (1.0 - f) + ramp * f
 pelvis = np.where(Wbody[:, PEL].sum(1, keepdims=True) > 0.02, Wbody[:, PEL] / np.maximum(Wbody[:, PEL].sum(1, keepdims=True), 1e-9), [1.0, 0.0, 0.0])
@@ -258,14 +288,14 @@ for _ in range(SMOOTH_N):
     np.add.at(acc, E[:, 1], Wp[E[:, 0]])
     Wp = Wp + zone * 0.5 * (acc / np.maximum(deg, 1.0) - Wp)
 if HIP_SMOOTH > 0:                                    # the mesh passes leave the body's facets; cloth folds over on the noise
-    near = np.flatnonzero(Pp[:, 2] > 0.90)
+    near = np.flatnonzero(Pp[:, 2] > Zm(0.90))
     Q, Wq = Pp[near], Wp[near]
     out = np.zeros_like(Wq)
     for a in range(0, len(Q), 1500):
         d2 = ((Q[a:a + 1500, None, :] - Q[None, :, :]) ** 2).sum(2)
         k = np.where(d2 < (3 * HIP_SMOOTH) ** 2, np.exp(-d2 / (2 * HIP_SMOOTH ** 2)), 0.0)
         out[a:a + 1500] = k @ Wq / k.sum(1, keepdims=True)
-    hz = ss(0.93, 0.97, Q[:, 2])[:, None]
+    hz = ss(Zm(0.93), Zm(0.97), Q[:, 2])[:, None]
     Wp[near] = Wq * (1.0 - hz) + out * hz
 W = Wp[place]
 results = {SHELL: as_dicts(W, ALL)}
@@ -278,11 +308,11 @@ for o in bpy.data.objects:                            # the poses below update t
         m.show_viewport = False
 _up, _forward, _lateral = sl.check_garment()["_axes"](rig)
 both = lambda bone, axis, l, r=None: [(bone + "_L", axis, l), (bone + "_R", axis, l if r is None else r)]
-SKEL = anim_poses.Skeleton("HUM_F")
+SKEL = anim_poses.Skeleton(BODYTYPE)
 
 
 def game_frames(tag, times):
-    an = anim_poses.Animation(ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{tag}.dae")
+    an = anim_poses.Animation(ROOT / f"reference/game/anims/{BODYTYPE}_Rig_DFLT_{tag}.dae")
     return [sl.game_mats(anim_poses.world_deltas(SKEL, an, t), ALLBONES) for t in times]
 
 

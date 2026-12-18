@@ -1,0 +1,24 @@
+{
+ "drape": "drape-blind4-600.obj",
+ "band": null,
+ "self_crossing_face_pairs": 0,
+ "vertices_inside_body": 65,
+ "vertices": 25411,
+ "triangles": 50023,
+ "lowest_cm": {
+  "MD_IF_L": 124.3,
+  "MD_IF_R": 124.2,
+  "MD_SF_L": 122.6,
+  "MD_SF_R": 122.5,
+  "MD_BK_L": 122.6,
+  "MD_BK_R": 122.5,
+  "MD_UB_L": 142.9,
+  "MD_UB_R": 142.8,
+  "MD_LB_L": 124.4,
+  "MD_LB_R": 124.4,
+  "MD_FP": 60.6,
+  "MD_BP_L": 60.6,
+  "MD_BP_R": 60.6,
+  "MD_NB": 155.4
+ }
+}

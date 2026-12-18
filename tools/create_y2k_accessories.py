@@ -11,6 +11,11 @@ Lengths are the sheet's at 0.206 mm a pixel in the face tile unless marked [head
 
   blender.cmd --background reference/game/workbench/y2k.blend --python-exit-code 1
       --python tools/create_y2k_accessories.py -- [--save] [--save-as=<blend>] [--name=value of a constant]
+
+On another body (tools/refit_y2k.py, 2026-12-15): --body=HUM_FS --chain-only rebuilds only the chain, on that body and its
+carried waistband, with the same strand, pitch and rise, so its links keep their size and it grows longer; the glasses
+are left as they are. --second=<glTF> also keeps the chain over a second body that wears the same mesh (strong tieflings'
+TIF_FS, whose lower spine stands outside the human back), where that body is within SECOND_NEAR of the first.
 """
 import json
 import math
@@ -30,8 +35,11 @@ OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 MM = 0.001
 num = lambda k, d: float(OPT.get(k, d))   # noqa: E731
 COLL, MAT, ATTR = "Y2K_AccessoriesItem", "Y2K_Accessories", "Y2K_Region"
-REPORT = ROOT / "projects/y2k-accessories/review/stage3-model.json"
-HEADS = ROOT / "reference/game/workbench/build-y2k-accessories/heads.npz"
+BODY = OPT.get("body", "HUM_F")
+CHAIN_ONLY = "--chain-only" in ARGS
+REPORT = ROOT / "projects/y2k-accessories/review" / ("stage3-model.json" if BODY == "HUM_F" else f"stage3-model-{BODY.lower()}.json")
+SECOND_NEAR = 0.020                  # --second: its skin counts only this near the body's own; the tail's root stands further out [mine]
+HEADS = ROOT / OPT.get("heads", "reference/game/workbench/build-y2k-accessories/heads.npz")   # --heads=<npz>: report on another set
 TAGS = dict(rim=80, bridge=81, end=82, knob=83, arm=84, tip=85, padarm=86, pad=87, lens=90, lens_back=91, chain=95)
 
 # ------------------------------------------------------------------------------------------------ glasses: numbers
@@ -271,9 +279,17 @@ lens.add([v + n * half_t * (1 - .6 * (i >= len(V) - S)) for i, (v, n) in enumera
 lens.add([v - n * half_t * (1 - .6 * (i >= len(V) - S)) for i, (v, n) in enumerate(zip(V, N))], [tuple(reversed(f)) for f in F], [TAGS["lens_back"]] * len(F))
 
 # ------------------------------------------------------------------------------------------------ the chain's line
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 BV, BF = ml.world_mesh(body)
 BT = ml.tree(BV, BF)
+BT2 = None
+if "second" in OPT:
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(Path(OPT["second"]).resolve()))
+    sec = next(o for o in bpy.data.objects if o not in before and o.type == "MESH" and "_LOD" not in o.name)
+    BT2 = ml.tree(*ml.world_mesh(sec))
+    for o in set(bpy.data.objects) - before:
+        bpy.data.objects.remove(o, do_unlink=True)
 wb = np.array([bpy.data.objects["Y2K_Waistband"].matrix_world @ v.co for v in bpy.data.objects["Y2K_Waistband"].data.vertices])
 CY = .005
 wang = np.arctan2(wb[:, 1] - CY, wb[:, 0])
@@ -298,6 +314,10 @@ def body_radius(a, z):
         hit = BT.ray_cast(o + d * .25, -d, .25)[0]
         if hit is not None:
             best = max(best, (hit - o).length)
+            if BT2 is not None:
+                hit2 = BT2.ray_cast(o + d * .25, -d, .25)[0]
+                if hit2 is not None and 0 < (hit2 - o).length - (hit - o).length < SECOND_NEAR:
+                    best = max(best, (hit2 - o).length)
     return best
 
 
@@ -363,6 +383,8 @@ chain.faces = [f[1:] + f[:1] for f in chain.faces]
 # ------------------------------------------------------------------------------------------------ objects
 made = {}
 for name, part, weld in (("Y2K_GlassesFrame", ml.pair(frame), True), ("Y2K_GlassesLenses", ml.pair(lens), False), ("Y2K_WaistChain", chain, False)):
+    if CHAIN_ONLY and name != "Y2K_WaistChain":
+        continue
     if weld:                                                        # the bridge's two halves meet at x = 0
         n = len(frame.verts)
         same = {n + i: i for i, v in enumerate(frame.verts) if abs(v.x) < 1e-9}
@@ -386,6 +408,19 @@ at = lambda d: int(np.abs(rp - d).argmin())    # noqa: E731
 print("OUT chain by angle from the front (deg: over waistband, gap to skin, bend): " + "; ".join("%d: %.0f %.1f %.2f" % (d, 1000 * np.interp(math.pi / 2 + math.radians(d), th, height - top),
       gap[at(d)], turn[at(d)]) for d in range(0, 181, 15)))
 report["chain"].update(gap_mm=[round(float(gap.min()), 2), round(float(np.median(gap)), 2), round(float(gap.max()), 2)], bend_deg_per_mm=round(float(turn.max()), 3))
+if CHAIN_ONLY:
+    chain_obj = made["Y2K_WaistChain"][0]
+    others = {o.name: ml.world_mesh(o, True) for c in ("Y2K_TeeItem", "Y2K_JeansItem") if c in bpy.data.collections
+              for o in bpy.data.collections[c].objects}
+    _, vs = ml.crossings({"Y2K_WaistChain": ml.world_mesh(chain_obj, True), **others}, against=["Y2K_WaistChain"])
+    print("OUT chain against the clothes", {f"{a}-{b}": n for (a, b), n in vs.items()})
+    report["crossings"] = {f"{a}-{b}": n for (a, b), n in vs.items()}
+    if "--save" in ARGS:
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+        bpy.ops.wm.save_mainfile()
+        print("OUT saved", bpy.data.filepath)
+    raise SystemExit(0)
 meshes = {k: ml.world_mesh(o, True) for k, (o, _) in made.items()}
 own, pairs = ml.crossings(meshes)
 print("OUT crossings own", own, "between", pairs)
@@ -437,6 +472,11 @@ for k, v in rep.items():
     print("OUT %-48s %s" % (k, q(v)))
     report.setdefault("heads", {})[k] = [round(float(x), 2) for x in np.nanpercentile(v, (0, 10, 25, 50, 75, 100))]
 worst = {k: [str(H["names"][i]) for i in np.argsort(v)[:3]] for k, v in rep.items()}
+if "--per-head" in ARGS:      # each head's least standing-off among the front parts (rim, lens, bridge, pad), and the arm's
+    front = np.nanmin(np.array([rep[k] for k in ("rim over skin", "lens over skin", "bridge middle over ridge",
+                                                 "pad's inner face over skin (along its normal)")]), 0)
+    for i in np.argsort(front):
+        print("OUT head %-16s front parts %6.1f  arm %6.1f" % (H["names"][i], front[i], rep["arm over the head's side (y < 70 mm)"][i]))
 print("OUT tightest heads", worst)
 if "--save" in ARGS:
     REPORT.parent.mkdir(parents=True, exist_ok=True)

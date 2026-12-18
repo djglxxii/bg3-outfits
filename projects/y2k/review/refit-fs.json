@@ -1,0 +1,753 @@
+{
+  "_clearance": {
+    "Y2K_TeeItem": {
+      "short": 8775,
+      "worst_mm": 4.176207847194746,
+      "push_mm": 4.098971882222354,
+      "left_mm": 0.9698951616883278
+    },
+    "Y2K_JeansItem": {
+      "short": 855,
+      "worst_mm": 1.6082702204585075,
+      "push_mm": 1.0315269706350922,
+      "left_mm": 0.9650224819779396
+    }
+  },
+  "Y2K_Tee": {
+    "vertices": 19984,
+    "moved_mm_median": 146.98596747201748,
+    "moved_mm_max": 191.04725991580187,
+    "edge_stretch_median": 1.2692858502514555,
+    "edge_stretch_5_95": [
+      0.9998012326366954,
+      1.5585718523383099
+    ],
+    "clearance_change_mm_median": 0.31910696998238564,
+    "clearance_change_mm_95": 1.3150784652680159,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "body, smoothed in space (8 mm); sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_Jeans": {
+    "vertices": 34491,
+    "moved_mm_median": 28.94551428952478,
+    "moved_mm_max": 87.39249347867721,
+    "edge_stretch_median": 1.1596968574732265,
+    "edge_stretch_5_95": [
+      0.9392990927137901,
+      1.231807021050226
+    ],
+    "clearance_change_mm_median": 0.44304924085736275,
+    "clearance_change_mm_95": 3.3031806349754307,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_SneakerUpper": {
+    "vertices": 15480,
+    "moved_mm_median": 29.84104210340737,
+    "moved_mm_max": 46.94683330922833,
+    "edge_stretch_median": 1.1723686230853207,
+    "edge_stretch_5_95": [
+      1.1095507339439772,
+      1.2052369901331814
+    ],
+    "clearance_change_mm_median": 2.214607782661915,
+    "clearance_change_mm_95": 4.713570931926368,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_SneakerSole": {
+    "vertices": 20412,
+    "moved_mm_median": 27.610495371703642,
+    "moved_mm_max": 48.13924084741067,
+    "edge_stretch_median": 1.13967157222133,
+    "edge_stretch_5_95": [
+      1.001167670478392,
+      1.1876378704975008
+    ],
+    "clearance_change_mm_median": 1.7004134133458138,
+    "clearance_change_mm_95": 5.813532865431625,
+    "inside_before": 856,
+    "inside_after": 1158,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "sole (heights kept)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_Waistband": {
+    "vertices": 1344,
+    "moved_mm_median": 77.10013286592692,
+    "moved_mm_max": 87.43914940646584,
+    "edge_stretch_median": 1.123662825466315,
+    "edge_stretch_5_95": [
+      0.982085494526189,
+      1.3567208666861905
+    ],
+    "clearance_change_mm_median": 0.3166722599416971,
+    "clearance_change_mm_95": 0.9970538783818481,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0150672298791354,
+      0.9992434103662012,
+      0.9346377821828055,
+      1.0757516142446508
+    ],
+    "moved_by": "on Y2K_Jeans; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_Fly": {
+    "vertices": 478,
+    "moved_mm_median": 63.54307976777615,
+    "moved_mm_max": 80.97799465012775,
+    "edge_stretch_median": 1.2293088311664402,
+    "edge_stretch_5_95": [
+      0.9999881251555927,
+      1.341300361443887
+    ],
+    "clearance_change_mm_median": 0.8994452655315399,
+    "clearance_change_mm_95": 1.3438351452350616,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_Jeans; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_BackPockets": {
+    "vertices": 1500,
+    "moved_mm_median": 55.65222490042515,
+    "moved_mm_max": 69.53543960187297,
+    "edge_stretch_median": 1.1433377867813144,
+    "edge_stretch_5_95": [
+      0.9999489980175524,
+      1.3037442226818923
+    ],
+    "clearance_change_mm_median": 0.1871483400464058,
+    "clearance_change_mm_95": 1.8662726506590843,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_Jeans",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_CargoPockets": {
+    "vertices": 13510,
+    "moved_mm_median": 36.94692929424132,
+    "moved_mm_max": 56.3553739665645,
+    "edge_stretch_median": 1.0100555221830936,
+    "edge_stretch_5_95": [
+      0.9719323751401266,
+      1.1988430068128542
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_Jeans; untangled",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_SneakerLaces": {
+    "vertices": 3456,
+    "moved_mm_median": 35.593847654009565,
+    "moved_mm_max": 40.78034083459653,
+    "edge_stretch_median": 1.1592370515237156,
+    "edge_stretch_5_95": [
+      1.0000748260897718,
+      1.1940596585731462
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_SneakerUpper",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_WaistTab": {
+    "vertices": 194,
+    "moved_mm_median": 79.44789482216386,
+    "moved_mm_max": 82.68741417315962,
+    "edge_stretch_median": 1.0257231438196353,
+    "edge_stretch_5_95": [
+      0.98843828662359,
+      1.232776580468833
+    ],
+    "clearance_change_mm_median": 0.3432596568018198,
+    "clearance_change_mm_95": 1.039331965148449,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_Waistband; sides kept",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_CargoFlaps": {
+    "vertices": 8710,
+    "moved_mm_median": 44.7252561794531,
+    "moved_mm_max": 57.43031640647256,
+    "edge_stretch_median": 1.0071867227840694,
+    "edge_stretch_5_95": [
+      0.9644952045670576,
+      1.2251948087345992
+    ],
+    "clearance_change_mm_median": null,
+    "clearance_change_mm_95": null,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_CargoPockets",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_FrontLoops": {
+    "vertices": 544,
+    "moved_mm_median": 73.77790520690402,
+    "moved_mm_max": 75.41716794445574,
+    "edge_stretch_median": 1.0259364409416802,
+    "edge_stretch_5_95": [
+      0.995609786563728,
+      1.2067012021700971
+    ],
+    "clearance_change_mm_median": 0.15653623268008232,
+    "clearance_change_mm_95": 0.507235247641802,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0092959842231992,
+      0.9999765179139539,
+      0.9309664387533493,
+      1.0483115822882059
+    ],
+    "moved_by": "on Y2K_Waistband+Y2K_Jeans",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_SideLoops": {
+    "vertices": 544,
+    "moved_mm_median": 77.05352678028,
+    "moved_mm_max": 78.39771726101128,
+    "edge_stretch_median": 1.0752675439840853,
+    "edge_stretch_5_95": [
+      1.0027447079824046,
+      1.3593081618239764
+    ],
+    "clearance_change_mm_median": 0.1686462201178074,
+    "clearance_change_mm_95": 0.3672880586236716,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.0314953848068538,
+      1.0010840470666946,
+      0.9793248924199867,
+      1.0381259429784242
+    ],
+    "moved_by": "on Y2K_Waistband+Y2K_Jeans",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_BackLoop": {
+    "vertices": 272,
+    "moved_mm_median": 82.73191456018003,
+    "moved_mm_max": 86.92576917638618,
+    "edge_stretch_median": 1.1241805281346728,
+    "edge_stretch_5_95": [
+      1.0035623335240473,
+      1.5225406946346653
+    ],
+    "clearance_change_mm_median": 0.3706216812133789,
+    "clearance_change_mm_95": 1.1835355777293444,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": [
+      1.271956578729663,
+      1.0082200437157172,
+      0.9998430964154194,
+      1.0174940090865603
+    ],
+    "moved_by": "on Y2K_Waistband+Y2K_Jeans",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_Patch": {
+    "vertices": 80,
+    "moved_mm_median": 82.24372764325958,
+    "moved_mm_max": 84.82919602254535,
+    "edge_stretch_median": 1.2203909244163993,
+    "edge_stretch_5_95": [
+      1.0000721321606134,
+      1.3258532318354437
+    ],
+    "clearance_change_mm_median": 0.18146634101867676,
+    "clearance_change_mm_95": 0.6941072642803192,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_Waistband",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_Rivets": {
+    "vertices": 1736,
+    "moved_mm_median": 65.16012741590606,
+    "moved_mm_max": 71.31187838747404,
+    "edge_stretch_median": 1.0000000000000004,
+    "edge_stretch_5_95": [
+      0.9999999999998145,
+      1.0000000000001845
+    ],
+    "clearance_change_mm_median": 0.3583589568734169,
+    "clearance_change_mm_95": 1.0774568654596806,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_Jeans+Y2K_BackPockets",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "Y2K_Button": {
+    "vertices": 441,
+    "moved_mm_median": 81.8628181914471,
+    "moved_mm_max": 82.20258438303138,
+    "edge_stretch_median": 0.9999999999999997,
+    "edge_stretch_5_95": [
+      0.9999999999998658,
+      1.000000000000113
+    ],
+    "clearance_change_mm_median": 0.7754117250442505,
+    "clearance_change_mm_95": 0.8748378604650497,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on Y2K_WaistTab",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "_crossings": {
+    "Y2K_Jeans x Y2K_Waistband": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_Fly": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_BackPockets": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_CargoPockets": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_WaistTab": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_CargoFlaps": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_FrontLoops": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_Jeans x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_Fly": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_BackPockets": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_CargoPockets": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_WaistTab": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_CargoFlaps": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_FrontLoops": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_Waistband x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_BackPockets": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_CargoPockets": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_WaistTab": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_CargoFlaps": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_FrontLoops": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_Fly x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_CargoPockets": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_WaistTab": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_CargoFlaps": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_FrontLoops": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_BackPockets x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_WaistTab": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_CargoFlaps": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_FrontLoops": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_CargoPockets x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_WaistTab x Y2K_CargoFlaps": [
+      0,
+      0
+    ],
+    "Y2K_WaistTab x Y2K_FrontLoops": [
+      0,
+      0
+    ],
+    "Y2K_WaistTab x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_WaistTab x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_WaistTab x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_WaistTab x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_WaistTab x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_CargoFlaps x Y2K_FrontLoops": [
+      0,
+      0
+    ],
+    "Y2K_CargoFlaps x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_CargoFlaps x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_CargoFlaps x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_CargoFlaps x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_CargoFlaps x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_FrontLoops x Y2K_SideLoops": [
+      0,
+      0
+    ],
+    "Y2K_FrontLoops x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_FrontLoops x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_FrontLoops x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_FrontLoops x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_SideLoops x Y2K_BackLoop": [
+      0,
+      0
+    ],
+    "Y2K_SideLoops x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_SideLoops x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_SideLoops x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_BackLoop x Y2K_Patch": [
+      0,
+      0
+    ],
+    "Y2K_BackLoop x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_BackLoop x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_Patch x Y2K_Rivets": [
+      0,
+      0
+    ],
+    "Y2K_Patch x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_Rivets x Y2K_Button": [
+      0,
+      0
+    ],
+    "Y2K_SneakerUpper x Y2K_SneakerSole": [
+      0,
+      0
+    ],
+    "Y2K_SneakerUpper x Y2K_SneakerLaces": [
+      0,
+      0
+    ],
+    "Y2K_SneakerSole x Y2K_SneakerLaces": [
+      0,
+      0
+    ]
+  }
+}

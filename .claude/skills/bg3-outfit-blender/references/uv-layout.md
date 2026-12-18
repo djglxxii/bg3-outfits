@@ -419,3 +419,7 @@ in front of it. Not every body needs the badge; the user decides per garment.
   `left_overlap_cells` before looking at a layout; move the selection into `uvlib` when it is next touched.
 - **Slabs come with a vertex per face corner** (`mp_objlib.slab`): unwelded, a strap was 1,728 islands, one a face. Weld
   the part before making the object (`ob.weld`).
+- **Cut a legging into front and back down each leg's own sides.** A fixed y ran across the Achilles at a slant on a
+  leg made of the body's faces and folded there (18 cells at 2048). The centre of each leg's section every 1 cm, y
+  above or below it, gave 0 (`tools/uv_kunoichi.py`). A thigh-high legging needs 4096: 5,334 cm² got 1,881 texels/m
+  at 2048 and 4,251 at 4096.

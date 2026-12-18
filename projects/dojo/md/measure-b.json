@@ -1,0 +1,16 @@
+{
+ "drape": "drape-b-600.obj",
+ "self_crossing_face_pairs": 251,
+ "vertices_inside_body": 0,
+ "vertices": 28754,
+ "triangles": 56462,
+ "lowest_cm": {
+  "MD_Front R (under)": 120.9,
+  "MD_Front L (over)": 121.0,
+  "MD_Back L": 120.6,
+  "MD_Back R": 120.6,
+  "MD_Collar band": 119.5,
+  "MD_Front panel": 66.9,
+  "MD_Back panel": 61.0
+ }
+}

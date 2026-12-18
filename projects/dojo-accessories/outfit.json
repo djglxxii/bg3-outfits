@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "DojoAccessories",
+  "name": "Dojo Bracers and Cord",
+  "author": "djgLXXII",
+  "description": "An original underwear outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    2
+  ],
+  "uuid": "d59fda76-c4d9-4e1d-b732-6ed6f2e2f195",
+  "template_uuid": "9a08101a-b9cf-4183-a974-673478a284cf",
+  "display_handle": "h910bb4c7g9d4fg4f8bga8c3gdf54082c6695",
+  "description_handle": "hb84bfee0g03a7g4910gb60fg712fef59208e",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

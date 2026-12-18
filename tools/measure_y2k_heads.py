@@ -5,7 +5,14 @@ in front of each point of the face, where the sides of the head are along the ar
 Reads the vanilla heads' glTF conversions in reference/game/workbench/build-aerobics-sweatbands/heads (ignored) and caches
 reference/game/workbench/build-y2k-accessories/heads.npz. World metres, the workbench's axes (x left, y forward, z up).
 
-  blender.cmd --background --python-exit-code 1 --python tools/measure_y2k_heads.py
+  blender.cmd --background --python-exit-code 1 --python tools/measure_y2k_heads.py [-- --heads=<dir> --out=<npz> --shift-to=<npz>]
+
+Body Type 3 (2026-12-15): --heads=reference/game/workbench/build-y2k-accessories/heads-fs (the 34 strong female heads,
+temp/y2k/extract_fs_heads.py) --out=.../heads-fs.npz --shift-to=.../heads.npz moves the whole set by one offset, the
+difference of the two sets' median pupils (y and z; x stays), so the same grids and the Body Type 1 pair's numbers
+apply. The offset is saved as `shift`: the pair moved by it is the pair on her head. --xscale=k narrows the set by 1/k
+across (x) before measuring, so the Body Type 1 pair's report reads as a pair made k times as wide on the real heads
+(the strong heads are 1.107 as wide at the eyes and at the temples); saved as `xscale`.
 
 Arrays, all over the 31 heads in `names`:
   X, Z, skin[h, iz, ix], lash[h, iz, ix], eye[h, iz, ix]: the largest y a ray from the front meets (NaN: none)
@@ -21,8 +28,11 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADS = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads"
-OUT = ROOT / "reference/game/workbench/build-y2k-accessories/heads.npz"
+import sys  # noqa: E402
+_OPT = dict(a[2:].split("=", 1) for a in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []) if a.startswith("--") and "=" in a)
+HEADS = ROOT / _OPT.get("heads", "reference/game/workbench/build-aerobics-sweatbands/heads")
+OUT = ROOT / _OPT.get("out", "reference/game/workbench/build-y2k-accessories/heads.npz")
+SHIFT_TO = ROOT / _OPT["shift-to"] if "shift-to" in _OPT else None
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 
@@ -89,8 +99,23 @@ def sides(t, sx=1, inward=True):
 
 data = {k: [] for k in ("skin", "lash", "eye", "side", "sideR", "ear", "earin", "eye_x", "eye_y", "eye_z")}
 names = []
-for f in sorted(HEADS.glob("*.gltf")):
-    M = load(f)
+loaded = {f: load(f) for f in sorted(HEADS.glob("*.gltf"))}
+shift = np.zeros(3)
+if SHIFT_TO is not None:
+    ref = np.load(SHIFT_TO)
+    pup = []
+    for M in loaded.values():
+        E = M["Eyes"][0]
+        L, R = E[E[:, 0] > 0], E[E[:, 0] < 0]
+        pup.append(((L[:, 1].max() + R[:, 1].max()) / 2, ((L.max(0) + L.min(0)) / 2 + (R.max(0) + R.min(0)) / 2)[2] / 2))
+    pup = np.array(pup)
+    shift = np.array([0, np.median(ref["eye_y"]) - np.median(pup[:, 0]), np.median(ref["eye_z"]) - np.median(pup[:, 1])])
+    print("OUT shift onto the reference set's median pupil (mm):", np.round(shift * 1000, 2))
+    loaded = {f: {k: (P + shift, I) for k, (P, I) in M.items()} for f, M in loaded.items()}
+XSCALE = float(_OPT.get("xscale", 1))
+if XSCALE != 1:
+    loaded = {f: {k: (P * np.array([1 / XSCALE, 1, 1]), I) for k, (P, I) in M.items()} for f, M in loaded.items()}
+for f, M in loaded.items():
     names.append(f.stem.replace("_NKD_Head_", "_"))
     E = M["Eyes"][0]
     L, R = E[E[:, 0] > 0], E[E[:, 0] < 0]
@@ -110,5 +135,5 @@ for f in sorted(HEADS.glob("*.gltf")):
     data["earin"].append(sides(e, 1, False))
     print("OUT", names[-1], sorted(M))
 OUT.parent.mkdir(parents=True, exist_ok=True)
-np.savez_compressed(OUT, names=np.array(names), X=X, Z=Z, SY=SY, SZ=SZ, **{k: np.array(v) for k, v in data.items()})
+np.savez_compressed(OUT, names=np.array(names), X=X, Z=Z, SY=SY, SZ=SZ, shift=-shift, xscale=XSCALE, **{k: np.array(v) for k, v in data.items()})
 print("OUT", len(names), "heads to", OUT)

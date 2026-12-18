@@ -35,6 +35,8 @@ Where each fact comes from:
 
 | Symptom | Likely cause | Fix | Source |
 |---|---|---|---|
+| A mottled band round a garment on Karlach only | Her character visual's built-in `Dirt` reaches every CHAR_BASE material she wears | `"scalars": {"Dirt_AO_Sharpness": 0}` in the item's `art/material.json` (`other-bodies.md` §9) | in game (Y2K 1.0.0.27) |
+| Karlach's shoulder plates show through a top that clears them at rest | The plates can't be masked, and the at-rest gap doesn't predict her idle | Judge in game or in her idle; study a padded shoulder, not a wider sleeve (`other-bodies.md` §9) | in game (Y2K 1.0.0.28) |
 | Item has its name and stats but nothing is drawn when worn | Banks were loose in `Content/*.lsf` rather than `Content/[PAK]_<Module>/` | The builder now writes `[PAK]_<Module>`. Check `outfit.py list` | repo |
 | Invisible after a re-export | Mesh or model node names changed, so `ObjectID`/`Template` no longer match | Rebuild: the builder reads the names back from the GR2 | UM; the builder handles it |
 | Worn item shows the parent's vanilla look | Body not covered by a custom mesh falls back to parent visuals. Or a placeholder visual GUID | Add a mesh for that body, or accept the fallback knowingly | repo, UM |
@@ -202,6 +204,9 @@ Where each fact comes from:
 | A test build of a loot container refuses for want of `art/container-icon/` | `icon_frame` in `loot.json` needs the container's icon | Drop `icon_frame` for a test build and put it back with the icons | builder |
 | The exporter's gate reports thousands of UV-folded faces on a thickened mesh | Solidify's inner wall copies the outside's UVs onto reversed faces; its rims get no UV area | Tag the inner wall with `material_offset` (slots must exist first) and mirror its u; step each rim's outer corners into the island by the thickness (`marvelous-designer.md` §6) | measured |
 | Divine refuses the GLB: `Invalid TangentModel` | Vertices with tangent (0, 0, 0): a tube turned tighter than its radius collapses to a point (a bow's loop inside its knot), and MikkTSpace gives that point no tangent. Find them by reading the GLB's `TANGENT` accessor for zero vectors and matching their positions | Drop the faces wholly inside the knot (`kunoichi_lib.inside_dropped`, `bow(open_in_knot=True)`; `modelling.md`, "Cords and bows on a garment") | measured (Kunoichi 1.0.0.3) |
+| Divine refuses the GLB: `Invalid TangentModel`, on fur cards | A card corner's custom normal lies in its face's plane (it points along the pile), or sliver faces 0.02 mm wide | At export: weld corners under 0.05 mm and lean those normals 25% toward the face's (`tools/export_santa_enchantress.py`) | measured |
+| Divine: `Accessor[n] ... Value[m] is out of bounds`, on fur cards | Corners a hair apart in normal or tangent are two GLB vertices that LSLib packs alike and merges, so its indices overrun | Merge such twins in the GLB after export (`merge_twins`, normals and tangents within 0.9995); snapping UVs alone did not | measured |
+| A recut game garment crosses the body and its own inner wall, with a ragged hem | Every vertex of a coarse two-walled mesh was moved onto a new profile: its triangles sag between vertices that clear | Cut a game garment only for length or hem; a new shape is a new garment (`modelling.md`, "Start from a garment the game already wears") | measured (3 tries) |
 | Export stops: "UV triangles are folded after triangulation" | A quad folded within its island survived `unflip` (cords turning into an eyelet); Blender's pack isn't repeatable, so a rerun gives 0 to 7 | `uvlib.detach_folds` after the pack (`uv-layout.md`, "Cords that turn tighter") | measured (Kunoichi 1.0.0.3) |
 
 ## Icons, the Toolkit and release
@@ -364,6 +369,10 @@ thickened mesh ("Divine and the builder").
 | A piece drapes in the wrong fabric | `AddFabric` did not add at the end, so the old count named another fabric | Find the new fabric by name; check `GetFabricIndexForPattern` | measured |
 | A fabric's stretch or stiffness can't be set | No setter in this version | Load a fabric file with `fabric_api.AddFabric(path)`; its values can be read from the `.fab` inside the `.zfab` zip | bench (run 2) |
 | `utility_api.NewProject()` is refused | The bridge treats it as a call that may open a dialog | Run it with `allow_potentially_modal=True`; no dialog appeared | bench (run 9) |
+| A seam can't be removed once sewn | No call deletes a seamline pair, and `DeleteLine` did not remove an internal line | Rebuild without it, or place the open pattern on the sewn drape's last frame (`tools/crosswind_md_jacket_restart.py`; `marvelous-designer.md` §10) | measured |
+| A pin or tack can't be added by script | The API removes pins but adds none | A short seam as a tack, or sew to a small frozen piece | measured |
+| A stiffness raised in an edited fabric file changes nothing | A `.zfab` holds the physical values twice, and the edit went in the block the drape doesn't use | Check an edited fabric by its effect on a drape, not by reading the file back | measured (Crosswind) |
+| `AssignFabricToPattern` returns False | It takes three arguments, and failed on a loaded project | `pattern_api.SetPatternPieceFabricIndex` | measured |
 
 ### Making and sewing the pieces
 
@@ -386,6 +395,10 @@ thickened mesh ("Divine and the builder").
 | **Open:** a dart's fold stands 10-15 mm out on the right side | Made as a closed internal shape with its legs sewn; no call was found that turns the fold in or cuts it out | None yet. Say so in the report and leave the folds out of girths | bench (run 1) |
 | **Open:** a pleat sewn as a seam opens out flat | Every seam is made at fold angle 180, strength 5, and no call changes it | Only by editing `FoldData` in the pattern file, which hangs on a real scene (above). MD's own pleat tools are untried | bench (run 8) |
 | **Open:** a taped edge still stretches about 3% | `SetPatternPieceSeamtaping` can't be read back | Curve the flat edge instead (next table, V edge) | bench (run 2) |
+| A piece is missing after a traced import, and later pieces have the wrong names | "Pattern Boundary is intersected while meshing": a dart that barely opens leaves its cut sides touching | Drop a dart the flat doesn't open (`marvelous-designer.md` §13) | measured (Dojo) |
+| Nothing sews where a seam changes partner along a straight edge | The tracer keeps one line there | A 0.8 mm notch in the OBJ's UVs at the change (`marvelous-designer.md` §13) | measured |
+| "0 line pairs" on seams that sewed in the last drape, and pieces hang loose | A small recut made the tracer split an edge into many lines | Read the seam report after every drape (`marvelous-designer.md` §13) | measured |
+| A tapered edge traces no line to sew | The taper was measured on the form, so the flat edge bends round the side | Measure tapers along the flat piece | measured |
 
 ### Placing the pieces
 
@@ -434,6 +447,16 @@ thickened mesh ("Divine and the builder").
 | A rerun gives other folds | Drapes aren't repeatable, and the lengthening path decides the folds | Step the length up, and keep the OBJ the user picked (`marvelous-designer.md` §3) | measured |
 | A knot, bow or ruffle won't form | A drape doesn't make small tied or gathered forms (nine tries on a cravat) | Take it from a game mesh; drape the plain panels round it (`marvelous-designer.md` §1) | measured |
 | The drape costs far too many triangles | One fine particle distance everywhere | Set it per piece: 18 mm body, 8 mm narrow pieces, 9 mm for a gathered mini (`marvelous-designer.md` §8, §9) | measured |
+| A drape clings like shrink wrap, or moulds each bust point | The pattern: too little ease (8-12 mm on a bodice), or a dart ending near the bust point. A softer fabric, lower friction and Strengthen changed nothing | Recut: more ease, bust shaping in a seam (`marvelous-designer.md` §10, §11) | measured |
+| A piece stretches 20-30% "under its own weight" | The pattern is short somewhere else and pulls (a back armhole 4 cm too near the centre back) | Read stretch by piece (`scripts/md_strain.py`) before stiffening the fabric (`marvelous-designer.md` §10) | measured |
+| Stiff cloth hangs smooth but stands far off the body | Spare width held as a cone; only soft cloth shows excess as folds | Drape it closed and compare the ease at each girth (`marvelous-designer.md` §10) | measured |
+| An open jacket's fronts fall forward and down off the bust; a collar sewn to them reads as lapels | Nothing holds the fronts at the neck | Settle what holds them (a throat hook or tack) before cutting the neckline (`marvelous-designer.md` §11) | measured |
+| A collar's foot waves, or the collar crumples, on a draped neckline | A band sewn to a draped edge inherits every wave in it | Set the collar's foot by its own numbers, as a stiff band with the cloth's edge hidden inside (`marvelous-designer.md` §11) | review |
+| A fault that is always on the same side, whatever is recut | A seam on that side left partly unsewn | Read the sewing log for that seam before another recut (`marvelous-designer.md` §11) | measured |
+| Stiff cuffs crumple into the sleeve, and the sleeves slide down the arm | A stiff cuff below the elbow has nothing to grip | Build the cuffs as stiff bands in Blender; drape the sleeve without them and cut it shorter by what it drops (`marvelous-designer.md` §11) | measured |
+| A wrap crumples where its fronts cross | Both fronts placed on one surface, or a narrow band round the V lapping itself and gathering them | Place the over front 4 mm out; leave the band out of the drape and lay it on afterwards (`marvelous-designer.md` §12) | measured |
+| A vertical crease down a skirt's centre back, under the seat | Flare at the centre-back edges folds in; the collider is not the cause | No flare at the centre back; profile the back by angle before blaming the collider (`pattern-drafting.md` §4) | measured (Santa's Enchantress) |
+| **Open:** a horizontal roll under a mock wrap's V | Not known: a dart, a trued seam and shorter fronts each left it | None yet. Untried: the band as a stiffened piece sewn to the V before the drape | measured (Dojo) |
 
 ### Measuring a drape
 
@@ -445,6 +468,7 @@ thickened mesh ("Divine and the builder").
 | A girth slice shows a gap, or extra length, at a dart | The slice counts the fold's cloth | Leave those zones out or subtract the folds | bench (run 1) |
 | A seam reads as open by 20 mm | The wrong corners were paired | Sewn points coincide exactly in an export: check the pairing | bench (run 1) |
 | A band's girth reads large from slices | Oblique slices | Measure it by area (`marvelous-designer.md` §9) | measured |
+| A band or hem reads as tilted by centimetres against the floor | The eye judges it against the body's waist and seat; about 6 degrees front to back did not show | Look at it on the body from the side, or in game, before calling it a fault | in game (Pattern Test Skirt) |
 
 ### Bringing the drape in
 
@@ -463,12 +487,18 @@ thickened mesh ("Divine and the builder").
 | Crossings grow when `mdlib.step_back` or `untangle` runs on a thickened drape | Not known: on the thickened part they ran away (65 to 1,788 pairs, Gladiatrix mini) | Thin round each crossing, thicken again, then smooth what is left (`marvelous-designer.md` §8) | measured |
 | Spikes, pits or slits along a gathered seam | MD crushes the gather into the seam | Smooth under it with the seam row held; paint the small gathers (`marvelous-designer.md` §8) | review |
 | A lapped placket crosses the gathers beside it | The back edge was moved out to lap | Meet edge to edge, with a hidden underlap (`marvelous-designer.md` §8) | measured |
-| A slit at a band's remeshed ends | Left with a gap | Stitch them with a strip of faces (`marvelous-designer.md` §8) | review |
+| A slit at a band's remeshed ends | Left with a gap | Stitch them with a strip of faces; a frozen band's real split closes as a butted zip instead, below (`marvelous-designer.md` §8, §13) | review |
 | A slit opens at a collar end after it was moved | An unsewn seam end one vertex away | Look at the seam end first; lay back the one vertex (`marvelous-designer.md` §9) | measured |
 | A band stands centimetres off the centre back | Seated on the cleft-filled collider | Seat it on the body's own slice hull (`marvelous-designer.md` §8) | measured |
 | A frozen piece comes in crumpled | Frozen pieces can still export crumpled | Use the piece that was frozen, not the drape's copy (`marvelous-designer.md` §8) | measured |
 | A stripe's edge is jagged at every fold on a coarse drape | Painted by place | Paint by pattern piece; smooth any angle read on the cloth first (`marvelous-designer.md` §9) | measured |
 | A drape on a muscled body sinks into hollows that run up and down | It follows the ridges | Outward-only smoothing (`modelling.md`, "Bridging hollows on a finished shell") | measured |
+| A zigzag along a thickened piece's cut edges | Not the drape: the shell is smooth-shaded across the turn from face to rim | Mark edges turning more than 60 degrees sharp (`marvelous-designer.md` §13) | measured (Dojo) |
+| One vertex spikes far below a hem corner after thickening | Solidify's even offset where two panels' corners meet | Plain offset; look for the lowest vertex after thickening | measured |
+| A pit or crumple where a frozen band's two ends were stitched together | The strip of faces and the fill under it | Leave the split open 2 mm short of the line, so the ends roll and meet as a butted zip, with a bar tack at the foot (`marvelous-designer.md` §13) | measured (Santa's Enchantress) |
+| A binding folded round a tight curved edge crosses the cloth | A U folded under the edge of a thin sheet | A flat tape on top, reaching 1 mm past the edge (`marvelous-designer.md` §12) | measured (Dojo) |
+| A tape or band laid on a drape dips and crosses it where the surface turns | Laid through the single nearest point | The plane of its 8 nearest cloth points, raised to the highest; height smoothed along the band only (`marvelous-designer.md` §12) | measured |
+| A band laid over a draped garment crosses its folds | Sampled at the band's own rows, or built as a mirrored half over something not symmetric | Sample what it covers every 2 mm, and measure both sides (`marvelous-designer.md` §12) | measured (Dojo) |
 
 ## Refit to another body
 

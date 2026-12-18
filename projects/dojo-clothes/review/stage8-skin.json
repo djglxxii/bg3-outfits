@@ -1,0 +1,27 @@
+{
+ "top_points": 20958,
+ "skirt_points": 0,
+ "skirt_sigma_mm": 35.0,
+ "mid_x_mm": 50.0,
+ "ease_mm": 60.0,
+ "obi_field_points": 8123,
+ "arm_points": 233,
+ "pit_at": [
+  0.15,
+  -0.028,
+  1.396
+ ],
+ "hem_mean": {
+  "Root_M": 0.5,
+  "Hip_L": 0.25,
+  "Hip_R": 0.25
+ },
+ "panels": true,
+ "obi_mean": {
+  "Spine2_M": 0.61,
+  "Chest_M": 0.32,
+  "Spine1_M": 0.07,
+  "Scapula_R": 0.0,
+  "Scapula_L": 0.0
+ }
+}

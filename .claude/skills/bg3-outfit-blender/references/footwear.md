@@ -204,6 +204,16 @@ The method is `modelling.md`'s "Solids sampled in rings" on `shoelib` (`sl.Solid
   `rigid_blend` must start above the rim, or the skin bends inside a rigid shaft. For a shaft that stands off the leg,
   grow the offset with height and let the bridging onto front-facing faces (`tools/create_tangerine_tide_boots.py
   --flare --flare-z --shaft-front`).
+- **A knee boot hides the knees too, and ships the leg above the shaft as a skin piece.** With only `feet` and
+  `shins` hidden, the body's unreshaped knee (HUM_F region 15, z 0.364-0.542) stood inside a shaft built round the
+  reshaped leg: 565 pairs at rest, and the user saw the shin through the boot's front. The leg form above the rim
+  ships as `_Skin` on the stocking's weights, as Dragon Officer's knee boots did; the pose check hides those regions
+  (`hide=150,36,15`) so they don't count (`tools/skin_santa_enchantress_boots.py`). Also: start a strap's rays at the
+  calf section's own middle, not the foot's spine (a 25 mm strap folded on itself, 208 crossings); hose inside the
+  shaft lies 0.8 mm off the leg and the shaft eases 2 mm at the rim, or the rim's facing crosses it [measured].
+- **A snug shaft cannot pass the heel closed.** HUM_F's ankle is 204 mm round and its smallest heel diagonal 310 mm
+  [measured, `tools/measure_dojo_body.py`]: give the shaft an opening, drawn if not built (a painted inner zip).
+  Anything tucked into a shaft adds 2 pi x its stacked thickness to the girth (leggings and a rolled knit: 33 mm).
 - **Measure a boot's length over the foot only:** over the whole boot the calf's back read as the heel.
 - **A stiff shaft bridges the Achilles dip and the ankle bones.** Built at an offset it follows them "like a sock".
   Smooth the shell outward only, on its own mesh (`modelling.md`, "Bridging hollows on a finished shell"); a straight

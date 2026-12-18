@@ -1,0 +1,12 @@
+# MTL Exporter v1.0 by Seungwoo Oh at CLO - Virtual Fashion Inc.
+newmtl V2_Woven_Satin_1_FRONT_296612
+Ka 0.257132 0.257132 0.257132
+Kd 1.000000 1.000000 1.000000
+Ks 0.210000 0.210000 0.210000
+Ns 83.552750
+illum 2
+d 1.000000
+map_Ka C:/src/Outfits/projects/dojo/md/Woven_Satin_1_BASE_rgb_medium.png
+map_Kd C:/src/Outfits/projects/dojo/md/Woven_Satin_1_BASE_rgb_medium.png
+map_bump C:/src/Outfits/projects/dojo/md/Woven_Satin_1_NRM.png
+map_bump C:/Users/djgLXXII/AppData/Local/CLO Virtual Fashion/Marvelous Designer Enterprise Offline Annual/14152/1274/Woven_Satin_1_NRM_3.png

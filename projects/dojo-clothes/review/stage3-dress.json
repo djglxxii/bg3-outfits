@@ -1,0 +1,22 @@
+{
+ "source": "projects/dojo/md/dress-m1.glb",
+ "DJ_Dress": {
+  "tris": 101372,
+  "welded": 1964,
+  "inner_faces_removed": 0,
+  "open_edges": 0,
+  "nonmanifold_edges": 0
+ },
+ "DJ_CollarBand": {
+  "tris": 5796,
+  "welded": 1058,
+  "inner_faces_removed": 0,
+  "open_edges": 0,
+  "nonmanifold_edges": 0
+ },
+ "crossings_self": {
+  "DJ_Dress": 0,
+  "DJ_CollarBand": 0
+ },
+ "crossings_between": {}
+}

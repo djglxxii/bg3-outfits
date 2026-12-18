@@ -1,0 +1,52 @@
+{
+  "garment": "construction: CW_SuitTop, CW_SuitCollar",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "CW_SuitTop: thickness",
+      "detail": "12% of the piece has a back layer, median 1.9 mm apart"
+    },
+    {
+      "status": "warn",
+      "check": "CW_SuitTop: edges closed",
+      "detail": "5 open edge loop(s), 3062 mm in all: each is a raw cut unless it is turned, bound or hidden under another piece. Longest: 791 mm at x +75 y -11 z 1038 mm; 791 mm at x -75 y -11 z 1038 mm; 495 mm at x +0 y -14 z 1536 mm; 493 mm at x +122 y -32 z 1454 mm"
+    },
+    {
+      "status": "ok",
+      "check": "CW_SuitCollar: thickness",
+      "detail": "98% of the piece has a back layer, median 1.4 mm apart"
+    },
+    {
+      "status": "ok",
+      "check": "CW_SuitCollar: edges closed",
+      "detail": "no raw edges"
+    }
+  ],
+  "metrics": {},
+  "poses": {},
+  "pieces": {
+    "CW_SuitTop": {
+      "vertices": 10403,
+      "triangles": 20156,
+      "back_layer_percent": 12.0,
+      "thickness_mm_median": 1.9,
+      "open_edge_loops": 5,
+      "open_edge_mm": 3061.8,
+      "edges_meeting_mm": {}
+    },
+    "CW_SuitCollar": {
+      "vertices": 3648,
+      "triangles": 7296,
+      "back_layer_percent": 97.6,
+      "thickness_mm_median": 1.36,
+      "open_edge_loops": 0,
+      "open_edge_mm": 0,
+      "edges_meeting_mm": {}
+    }
+  },
+  "summary": {
+    "fail": 0,
+    "warn": 1,
+    "ok": 3
+  }
+}

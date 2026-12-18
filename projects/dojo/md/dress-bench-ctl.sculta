@@ -1,0 +1,4 @@
+units("m")
+dress = load("projects/dojo/md/dress-bench-ctl-sheet.obj")
+  | solidify(0.0015, offset=1.0)
+  | smooth(angle=50) | mat("dress", color=(0.62, 0.16, 0.14), roughness=0.85)

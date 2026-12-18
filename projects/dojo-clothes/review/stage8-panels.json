@@ -1,0 +1,74 @@
+{
+ "hold": 1.05,
+ "ease": 0.07,
+ "sole": -0.0068,
+ "drawn": {
+  "vertices": 12867,
+  "tris": 25238,
+  "edge_mm": 7.5,
+  "red": 8723,
+  "hem_chains": 2
+ },
+ "proxy": {
+  "particles": 2812,
+  "edge_mm": 15.9,
+  "free": 1436,
+  "graded": 279
+ },
+ "inside_colliders": {
+  "free_graded": 930,
+  "free_graded_deepest_mm": 37.9,
+  "held_rings": 156,
+  "held_rings_deepest_mm": 41.2
+ },
+ "by_height": {
+  "95": {
+   "inside": 155,
+   "of": 176,
+   "deepest_mm": 22.4,
+   "outside_median_mm": -6.2
+  },
+  "90": {
+   "inside": 127,
+   "of": 182,
+   "deepest_mm": 25.8,
+   "outside_median_mm": -3.0
+  },
+  "85": {
+   "inside": 111,
+   "of": 184,
+   "deepest_mm": 27.6,
+   "outside_median_mm": -2.1
+  },
+  "80": {
+   "inside": 104,
+   "of": 194,
+   "deepest_mm": 30.3,
+   "outside_median_mm": -0.9
+  },
+  "75": {
+   "inside": 57,
+   "of": 188,
+   "deepest_mm": 32.0,
+   "outside_median_mm": 8.4
+  },
+  "70": {
+   "inside": 49,
+   "of": 196,
+   "deepest_mm": 34.8,
+   "outside_median_mm": 15.0
+  },
+  "65": {
+   "inside": 31,
+   "of": 190,
+   "deepest_mm": 36.9,
+   "outside_median_mm": 18.9
+  },
+  "60": {
+   "inside": 18,
+   "of": 113,
+   "deepest_mm": 37.9,
+   "outside_median_mm": 19.7
+  }
+ }
+}

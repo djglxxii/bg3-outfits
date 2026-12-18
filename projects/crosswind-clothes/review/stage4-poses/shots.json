@@ -1,0 +1,42 @@
+[
+ {
+  "name": "rest-collar-front",
+  "pose": "rest",
+  "label": "rest: collar-front"
+ },
+ {
+  "name": "inspect-10.8-collar-front",
+  "pose": "inspect@10.8",
+  "label": "inspect@10.8: collar-front"
+ },
+ {
+  "name": "inspect-10.8-collar-side",
+  "pose": "inspect@10.8",
+  "label": "inspect@10.8: collar-side"
+ },
+ {
+  "name": "praying-1.0-collar-front",
+  "pose": "praying@1.0",
+  "label": "praying@1.0: collar-front"
+ },
+ {
+  "name": "flowers-19.1-armpit-right",
+  "pose": "flowers@19.1",
+  "label": "flowers@19.1: armpit-right"
+ },
+ {
+  "name": "flowers-19.1-front",
+  "pose": "flowers@19.1",
+  "label": "flowers@19.1: front"
+ },
+ {
+  "name": "fall-0.2-crotch-front",
+  "pose": "fall@0.2",
+  "label": "fall@0.2: crotch-front"
+ },
+ {
+  "name": "idle-1.0-armpit-left",
+  "pose": "idle@1.0",
+  "label": "idle@1.0: armpit-left"
+ }
+]

@@ -1,0 +1,128 @@
+{
+  "garment": "HUM_F_ARM_DojoTestB_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "armature in pose position",
+      "detail": "armature is set to Rest Position; poses were forced for this check only"
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "82 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no UV overlaps",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "texel density",
+      "detail": "1139 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "no local dents on dense cloth",
+      "detail": "8 spots out of line with the cloth round them (they show as dimples under the game's moving highlight): dent 4.1 mm out of line, 13 mm across, 10 vertices, at (-0.117, 0.039, 1.243); dent 4.0 mm out of line, 10 mm across, 3 vertices, at (-0.112, 0.064, 1.244); dent 3.6 mm out of line, 15 mm across, 7 vertices, at (0.090, 0.102, 1.243); dent 2.9 mm out of line, 4 mm across, 3 vertices, at (0.114, 0.031, 1.241); dent 2.9 mm out of line, 5 mm across, 2 vertices, at (0.075, 0.114, 1.240); dent 2.8 mm out of line, 9 mm across, 3 vertices, at (-0.112, 0.023, 1.243); and 2 more"
+    },
+    {
+      "status": "fail",
+      "check": "no self-intersecting faces",
+      "detail": "109 faces cross other faces of the garment (dark crumples and flicker in game)"
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "24567 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 31525,
+    "faces": 51852,
+    "bones": 82,
+    "uv_fill_percent": 25.4,
+    "uv_overlap_percent": 0.0,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 0,
+    "texels_per_metre_at_2048": 1139,
+    "triangles": 62764,
+    "edge_length_p95_mm": 9.6,
+    "edges_over_15mm_percent": 0.0,
+    "dense_vertices_judged_for_dents": 30729,
+    "self_intersecting_faces": 109,
+    "body": "HUM_F_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 4.5,
+      "median": 14.2,
+      "p95": 33.1
+    },
+    "inward_facing_faces_near_body": 24567
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 4,
+    "ok": 14
+  }
+}

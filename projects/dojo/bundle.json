@@ -1,0 +1,19 @@
+{
+  "module": "DojoOutfit_47ecc859-92fb-4831-b8e9-d3e5340fe92a",
+  "name": "Dojo Outfit",
+  "author": "djgLXXII",
+  "description": "A sleeveless red kimono dress with a wide obi and a white shoulder rope, red boots with crossed straps, and bracers. Body Type 1 (humans, elves, half-elves, drow, tieflings). In a bag in the Tutorial Chest.",
+  "uuid": "47ecc859-92fb-4831-b8e9-d3e5340fe92a",
+  "version": [
+    1,
+    0,
+    0,
+    2
+  ],
+  "projects": [
+    "dojo-clothes",
+    "dojo-test-b",
+    "dojo-boots",
+    "dojo-accessories"
+  ]
+}

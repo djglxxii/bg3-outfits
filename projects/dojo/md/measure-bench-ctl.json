@@ -1,0 +1,24 @@
+{
+ "drape": "drape-bench-ctl-600.obj",
+ "band": null,
+ "self_crossing_face_pairs": 0,
+ "vertices_inside_body": 9,
+ "vertices": 20449,
+ "triangles": 40149,
+ "lowest_cm": {
+  "MD_IF_L": 123.5,
+  "MD_IF_R": 123.6,
+  "MD_SF_L": 121.9,
+  "MD_SF_R": 122.0,
+  "MD_Back_R": 122.0,
+  "MD_Back_L": 121.9,
+  "MD_UB_L": 142.6,
+  "MD_UB_R": 142.7,
+  "MD_LB_L": 123.6,
+  "MD_LB_R": 123.6,
+  "MD_FrontPanel": 61.7,
+  "MD_BackPanel_R": 60.2,
+  "MD_BackPanel_L": 60.1,
+  "MD_NeckBand": 155.1
+ }
+}

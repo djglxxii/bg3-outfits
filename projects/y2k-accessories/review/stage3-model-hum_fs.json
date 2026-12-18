@@ -1,0 +1,17 @@
+{
+  "triangles": {
+    "Y2K_WaistChain": 19968
+  },
+  "chain": {
+    "length_mm": 835.2,
+    "turns": 104,
+    "rings": 832,
+    "gap_mm": [
+      0.3,
+      1.47,
+      9.61
+    ],
+    "bend_deg_per_mm": 1.053
+  },
+  "crossings": {}
+}

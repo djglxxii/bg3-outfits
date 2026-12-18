@@ -1,0 +1,95 @@
+{
+ "md_obj": "drape-n-300.obj",
+ "circ_mm": 265.0,
+ "len_mm": 45.0,
+ "thick_mm": 2.0,
+ "tab_mm": 35.0,
+ "cuffs": {
+  "l": {
+   "top_mm_below_elbow": 21.2,
+   "circ_mm": 275.0,
+   "let_down_mm": 1.0,
+   "bottom_circ_mm": 269.5,
+   "taper": 0.02,
+   "oval_mm": [
+    90.8,
+    84.3
+   ],
+   "ratio": 1.077,
+   "tilt_deg": 83.4,
+   "inside_gap_to_skin_mm": {
+    "min": 1.5,
+    "p50": 5.6,
+    "max": 14.6
+   },
+   "sleeve_end": {
+    "loop_vertices": 18,
+    "end_mm_below_elbow": {
+     "min": 9.8,
+     "max": 42.8
+    },
+    "moved_mm": {
+     "p50": 5.7,
+     "max": 21.4
+    }
+   },
+   "snaps": [
+    [
+     0.4388,
+     -0.0713,
+     1.3224
+    ],
+    [
+     0.4336,
+     -0.0815,
+     1.3093
+    ]
+   ],
+   "sleeve_held_inside": 31,
+   "sleeve_faces_trimmed": 0
+  },
+  "r": {
+   "top_mm_below_elbow": 21.2,
+   "circ_mm": 275.0,
+   "let_down_mm": 1.0,
+   "bottom_circ_mm": 269.5,
+   "taper": 0.02,
+   "oval_mm": [
+    90.8,
+    84.3
+   ],
+   "ratio": 1.077,
+   "tilt_deg": 96.6,
+   "inside_gap_to_skin_mm": {
+    "min": 1.5,
+    "p50": 5.5,
+    "max": 14.6
+   },
+   "sleeve_end": {
+    "loop_vertices": 18,
+    "end_mm_below_elbow": {
+     "min": 2.5,
+     "max": 35.3
+    },
+    "moved_mm": {
+     "p50": 5.8,
+     "max": 19.2
+    }
+   },
+   "snaps": [
+    [
+     -0.4399,
+     -0.0488,
+     1.3356
+    ],
+    [
+     -0.436,
+     -0.0329,
+     1.3379
+    ]
+   ],
+   "sleeve_held_inside": 29,
+   "sleeve_faces_trimmed": 0
+  }
+ }
+}

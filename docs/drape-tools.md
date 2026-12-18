@@ -87,6 +87,12 @@ What the Kunoichi made top added (MD 2025.2, 2026-12-04; the method is `marvelou
 - `pattern_api.DeletePoint`, to merge two lines, redrew the merged line 11 and 57 mm short.
 - The runtime has no `AddSeamlinePairGroupPartial`, though the docs list it: sewing joins whole lines only.
 - Render styles 0-2 colour each piece its own way and ignore the fabric's colour; style 3 is see-through.
+- No call deletes a seamline pair; `DeleteLine(piece, i)` did not remove an internal line; pins can be removed but
+  not added. `AssignFabricToPattern` takes three arguments and returned False on a loaded project:
+  `pattern_api.SetPatternPieceFabricIndex` swaps a fabric in (2026-12-16).
+- Fabric physics are not exposed, but a `.zfab` is a zip whose `.fab` holds named float32 values (`fSuK`/`fSvK`
+  stretch, `fBuK`/`fBvK` bending, `fBucklingStiffnessU/V`, `fDensity`, `fFriction`). The file holds them twice:
+  an edit in the wrong block changes nothing, so check an edited fabric by its effect on a drape (2026-12-17).
 - HUM_F's mesh ends at the neck's base: give the avatar an outward-facing neck and a closed head, or a strap rides off
   or is pushed inside.
 

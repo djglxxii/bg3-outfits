@@ -1,0 +1,15 @@
+{
+ "right": {
+  "rows": 236,
+  "length_mm": 708.6,
+  "edge_past_line_mm": 0.26,
+  "raised_max_mm": 1.17
+ },
+ "left": {
+  "rows": 237,
+  "length_mm": 710.1,
+  "edge_past_line_mm": 0.27,
+  "raised_max_mm": 0.71
+ },
+ "ok": true
+}

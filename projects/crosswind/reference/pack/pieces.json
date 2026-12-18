@@ -1,0 +1,1805 @@
+{
+ "outfit": "Crosswind Outfit",
+ "file_version": "11: the suit top is the sleeveless high-necked bodysuit of the user's new design (suit-top-bodysuit-turnaround.png), drafted by the blind tailor (patterns 1-3) and built by the approved build sheet docs/pattern-from-description/crosswind-bodysuit-build-sheet.md (the user, 2026-12-17); no waist cutouts; collar to Larian's Nightsong heights; v3 leotard superseded. 10: the Crosswind Suit Top split item dropped, the jacket always worn (the user, 2026-12-17). 9: the third inspector's station check (2026-12-17), re-read on enlarged crops: chest tabs, front jacket hem, thigh strips, front panel points, shaft band, D-rings, jacket collar; belt one 50 mm band (side view); sizes made to agree with their stations",
+ "source": [
+  "../source/crosswind-turnaround.png (front, left side, back; 1792 x 1008)",
+  "objects.md (agreed 2026-12-17)"
+ ],
+ "stations": {
+  "headband": [
+   173.3,
+   176.3
+  ],
+  "neck_collar": [
+   152,
+   159.5
+  ],
+  "shoulder_bone": 148.3,
+  "bust_line": 139,
+  "jacket_hem": {
+   "front": [
+    121.5,
+    126.3
+   ],
+   "back": [
+    125.2,
+    129.6
+   ]
+  },
+  "suit_cutout": [
+   116,
+   130.5
+  ],
+  "belt": {
+   "front": [
+    109.5,
+    114.5
+   ],
+   "back": [
+    109,
+    114
+   ]
+  },
+  "pouch": [
+   105.5,
+   115
+  ],
+  "strap_low": 89,
+  "thigh_strip": [
+   86,
+   100
+  ],
+  "panel_points": {
+   "front": [
+    41.5,
+    50
+   ],
+   "back": [
+    41.5,
+    50
+   ]
+  },
+  "knee": 57,
+  "knit_cuff": [
+   29,
+   33.5
+  ],
+  "boot_top": 29,
+  "shaft_band": [
+   25,
+   29
+  ],
+  "ankle_bone": 8,
+  "jacket_collar_top": {
+   "centre_back": 162.3,
+   "front_corners": 158.8
+  },
+  "chest_tabs": [
+   146,
+   150.5
+  ],
+  "hem_rings_bottom": 119.6
+ },
+ "stations_note": "Traced 2026-12-17 from the approved views (projects/crosswind/reference/pack/front-readings.md), cm above the sole on HUM_F, read off a 5 cm ruler (about +-0.5): each edge from the view that faces it; the belt, pouches and straps from the no-jacket and side views. shoulder_bone, bust_line, knee and ankle_bone are the body's (Dojo's file). Arm stations along the forearm: sleeve end wrist + 170 to 200 mm, gauntlet top wrist + 110 mm, cuff wrist + 0 to 60 mm (the arms hang lower in the paintings). v9: the belt is one band (the side view); the front views paint it as two tiers and front-nojacket 3 cm higher, both set aside.",
+ "items": {
+  "crosswind-clothes": {
+   "name": "Crosswind Jacket and Suit Top",
+   "slot": "camp clothes",
+   "half": "top",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": [],
+   "variants_note": "no split items: the jacket is part of the look and always worn over the suit top (the user, 2026-12-17: 'let's make the jacket mandatory'); the Crosswind Suit Top item added earlier that day is dropped"
+  },
+  "crosswind-boots": {
+   "name": "Crosswind Leggings and Boots",
+   "slot": "camp shoes",
+   "half": "bottom",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": []
+  },
+  "crosswind-headband": {
+   "name": "Crosswind Headband",
+   "slot": "underwear",
+   "half": "optional extra",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": []
+  }
+ },
+ "pieces": {
+  "jacket_shell": {
+   "what": "Cropped brown leather flight jacket body, worn open: two fronts, a back with a centre-back seam, side panels, and a forward shoulder yoke",
+   "object": "a short tube of leather hanging from the shoulders, open down the centre front, hem clear of the belt; the front yoke seam at 150.5 (the chest tabs' top)",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "yoke and centre-back seam seen in back view; side panel division under the hair inferred",
+   "route": {
+    "by": "ours",
+    "kind": "Woven tops, jackets and coats",
+    "from": "tools/hello_owlie_md_jacket.py"
+   },
+   "route_note": "redraft the Hello Owlie MD pattern (prep: tools/hello_owlie_md_jacket_prep.py; import: tools/create_hello_owlie_jacket_mdtest.py): crop to jacket_hem, narrower fronts that do not meet, leather fabric preset instead of padding",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:shoulders"
+    }
+   ],
+   "count": {
+    "fronts": 2,
+    "back_panels": 2,
+    "yoke": 1,
+    "side_panels": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5,
+    "note": "leather 1.7 + lining 0.8, the lining included"
+   },
+   "edge": "turned and topstitched 6 mm at the front edges (under the zip tapes); hem finished by jacket_hem_band",
+   "ends": [],
+   "targets": {
+    "hem": "jacket_hem",
+    "front_gap_at_bust_mm": [
+     140,
+     170
+    ],
+    "hem_clear_of_belt_mm": {
+     "front": 70,
+     "back": 110
+    },
+    "hem_rise_front_to_back_mm": 25
+   }
+  },
+  "jacket_sleeves": {
+   "what": "Three-quarter leather sleeves, set in, with elbow ease and large folds, gathered into the cuffs",
+   "object": "two set-in tubes ending above the wrist, each with a 70 mm vent and underlap at the back of the cuff",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "underarm seams inferred",
+   "route": {
+    "by": "ours",
+    "kind": "Woven tops, jackets and coats",
+    "from": "tools/hello_owlie_md_jacket.py"
+   },
+   "route_note": "the Hello Owlie sleeve patterns, shortened to sleeve_end and gathered 15 to 20 per cent into the cuff",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "jacket_shell"
+    }
+   ],
+   "count": {
+    "sleeves": 2,
+    "vents": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5
+   },
+   "edge": "gathered into sleeve_cuffs",
+   "ends": [],
+   "targets": {
+    "end": "wrist + 170 to 200 mm along the forearm",
+    "end_from_wrist_mm": [
+     170,
+     200
+    ],
+    "bare_forearm_above_gauntlet_mm": [
+     60,
+     90
+    ],
+    "vent_mm": 70
+   }
+  },
+  "jacket_collar": {
+   "what": "Turned stand collar, a shaped leather band open at the front and turned outward, with an inside facing",
+   "object": "a curved band, two layers, sewn to the jacket neckline",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "separate band and facing are made (how such collars are made)",
+   "route": {
+    "by": "with",
+    "from": "jacket_shell"
+   },
+   "route_note": "a pattern piece in the same MD drape; height 60 mm at centre back, 40 mm at the front corners",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "jacket_shell"
+    }
+   ],
+   "count": {
+    "collar_bands": 1,
+    "facings": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "turned, topstitched 5 mm",
+   "ends": [
+    "both front corners are free collar points, square with a slight round, standing clear of suit_collar",
+    "the jacket collar stands 10 to 15 mm clear of suit_collar: a clearance, not a join"
+   ],
+   "targets": {
+    "cb_height_mm": 60,
+    "front_height_mm": 40,
+    "top": "jacket_collar_top"
+   }
+  },
+  "jacket_lining": {
+   "what": "Dark inner cloth behind the leather, with front facings and the cuff insides",
+   "object": "the drape's inner layer; front facings 50 mm wide in leather",
+   "item": "crosswind-clothes",
+   "evidence": "inferred",
+   "evidence_note": "a dark interior shows between the open fronts and the suit; lining extent made",
+   "route": {
+    "by": "with",
+    "from": "jacket_shell"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "jacket_shell"
+    }
+   ],
+   "count": {
+    "facings": 2
+   },
+   "thickness": {
+    "layers": 1,
+    "mm": 0.8,
+    "note": "included in jacket_shell's 2.5 mm"
+   },
+   "edge": "bagged to the shell at every edge",
+   "ends": []
+  },
+  "jacket_zip": {
+   "what": "Jacket zip, worn fully open: one tape on each front edge, slider on the wearer's left tape, pin and box at the hem",
+   "object": "two tapes with teeth along the front edges; slider and pull as a small rigid object at the left hem",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "teeth seen; slider on the wearer's left is a choice",
+   "route": {
+    "by": "with",
+    "from": "jacket_shell"
+   },
+   "route_note": "teeth and tapes painted on the facing edges; slider and pull modelled (about 15 x 30 mm)",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "jacket_shell"
+    }
+   ],
+   "count": {
+    "tapes": 2,
+    "sliders": 1,
+    "pulls": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "tape edge stitched under the leather front edge",
+   "ends": [
+    "each tape's top end turned under at the collar seam",
+    "each tape's bottom end into the hem band (pin on the right, box and slider on the left)"
+   ],
+   "targets": {
+    "tape_width_mm": 12
+   }
+  },
+  "jacket_hem_band": {
+   "what": "Shallow leather band sewn to the jacket hem, from zip edge to zip edge round the back",
+   "object": "a straight-cut band 45 mm deep",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "route": {
+    "by": "with",
+    "from": "jacket_shell"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "jacket_shell"
+    }
+   ],
+   "count": {
+    "bands": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "folded, topstitched 5 mm both edges",
+   "ends": [
+    "each end finished square at a zip edge"
+   ],
+   "targets": {
+    "depth_mm": 45,
+    "line": "jacket_hem"
+   }
+  },
+  "sleeve_cuffs": {
+   "what": "Leather sleeve cuffs with an overlapping tab fastened by two snaps",
+   "object": "a band 45 mm deep round each sleeve end, tab overlapping 35 mm",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "two snap heads per cuff seen; snap construction made",
+   "route": {
+    "by": "with",
+    "from": "jacket_sleeves"
+   },
+   "route_note": "a pattern piece in the MD drape; snap heads modelled as low domes 9 mm across, 2 mm high",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "jacket_sleeves"
+    },
+    {
+     "by": "fastener",
+     "to": "sleeve_cuffs"
+    }
+   ],
+   "count": {
+    "cuffs": 2,
+    "snaps_per_cuff": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "folded, topstitched 5 mm",
+   "ends": [
+    "each cuff's tab end overlaps its underlap on the outside of the forearm and is snapped to it"
+   ],
+   "targets": {
+    "depth_mm": 45,
+    "tab_overlap_mm": 35,
+    "ease_over_forearm_mm": 30,
+    "note": "the cuff spans wrist + 170 to 215 mm along the forearm"
+   }
+  },
+  "chest_tabs": {
+   "what": "Short leather carriers on the upper jacket fronts, each with two small metal bars and a snap at the lower end",
+   "object": "a flat strap 25 x 45 mm, top end sewn into the front yoke seam at 150.5, lower end snapped to the front at 146; each bar riveted at both ends, 2.5 mm proud",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "function unclear in the source; decorative carriers (a choice, agreed as a group 2026-12-17); the top end read at the yoke seam in an enlarged crop of the front view",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_harlequin_straps.py"
+   },
+   "route_note": "made flat at real size and worn on the jacket's front surface (taut path); bars and snap as small rigid objects",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "jacket_shell"
+    },
+    {
+     "by": "fastener",
+     "to": "jacket_shell"
+    }
+   ],
+   "count": {
+    "tabs": 2,
+    "bars_per_tab": 2,
+    "snaps_per_tab": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "folded, topstitched 3 mm",
+   "ends": [
+    "top end sewn into the front yoke seam at 150.5",
+    "lower end held by its snap to the jacket front at 146"
+   ],
+   "targets": {
+    "width_mm": 25,
+    "length_mm": 45,
+    "bar_mm": [
+     30,
+     4,
+     3
+    ],
+    "span": "chest_tabs"
+   }
+  },
+  "hem_rings": {
+   "what": "Small metal rings on short leather keepers near the jacket's lower side edges",
+   "object": "a D-ring 22 mm across (16 mm straight bar inside) on a folded keeper 12 mm wide, 25 mm long, sewn into the hem band seam so the ring hangs at the hem's edge; one on each side seam",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "rings seen in side and back; keeper attachment made",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_dragon_officer_leather.py"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fold",
+     "to": "hem_rings"
+    },
+    {
+     "by": "seam",
+     "to": "jacket_hem_band"
+    }
+   ],
+   "count": {
+    "rings": 2,
+    "keepers": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2.5
+   },
+   "edge": "round",
+   "ends": [
+    "each keeper folded through its ring, both ends sewn into the seam between shell and hem band"
+   ],
+   "targets": {
+    "ring_outer_mm": 22,
+    "ring_bar_inner_mm": 16,
+    "keeper_width_mm": 12,
+    "keeper_length_mm": 25,
+    "bottom": "hem_rings_bottom"
+   }
+  },
+  "jacket_finish": {
+   "what": "Panel stitching, edge topstitching and the leather's grain and wear",
+   "object": "lines and wear in the surface",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "route": {
+    "by": "with",
+    "from": "jacket_shell"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "jacket_shell"
+    }
+   ],
+   "count": {
+    "note_only": 0
+   },
+   "ends": []
+  },
+  "suit_top": {
+   "what": "Skin-tight sleeveless high-necked bodysuit with high-cut legs: yellow centre panels front and back narrowing to the crotch, grey hourglass sides, dark green bands down the side seams and round the armholes, all painted",
+   "object": "a closed shell over the bust, ribs and pelvis 0.45 cm off the body, spanning the cleavage, cut by the tailor's neckline, cut-in armholes and high leg lines",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "the user's bodysuit design (2026-12-17); one stretch leather-look cloth, every colour and texture painted",
+   "route": {
+    "by": "tailor",
+    "kind": "Bodysuits and leotards",
+    "from": "docs/pattern-from-description/crosswind-bodysuit-build-sheet.md",
+    "why_not_ours": "the blind tailor experiment (the user, 2026-12-17): the tailor drafts, the build is a body shell; the released leotards (Aerobics, Harlequin) drew their openings on the skin"
+   },
+   "route_note": "body shell in Blender with the openings cut to the tailor's outlines laid on the flattened shell (build sheet open point 1); no machinist, no reuse",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stretch",
+     "to": "body:ribs"
+    },
+    {
+     "by": "stretch",
+     "to": "body:crotch"
+    },
+    {
+     "by": "tension",
+     "to": "body:shoulders"
+    }
+   ],
+   "count": {
+    "front": 1,
+    "back": 1,
+    "armhole_bands": 2,
+    "leg_openings": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 1.2,
+    "note": "inner layer and rolled edges at every opening"
+   },
+   "edge": "rolled at the neckline, armholes and leg openings; armhole bands 25 mm painted on the edge",
+   "ends": [],
+   "targets": {
+    "neckline_cm": {
+     "CB": 158.0,
+     "shoulder_seam": 157.3,
+     "side": 156.8,
+     "CF": 153.0
+    },
+    "armhole_top_cm": 154.0,
+    "armhole_bottom_cm": 140.5,
+    "leg_side_cm": 116.0,
+    "crotch_width_cm": 3.0,
+    "standoff_cm": 0.45
+   }
+  },
+  "suit_collar": {
+   "what": "Tall green stand collar with a narrow flared edge band and a painted centre-front zip",
+   "object": "a closed ruled band from the neckline up to the stand top, then a 10 mm edge band leaning 15 degrees out",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "the user's bodysuit design; heights from Larian's Nightsong collar (the user, 2026-12-17)",
+   "route": {
+    "by": "tailor",
+    "kind": "Bodysuits and leotards",
+    "from": "docs/pattern-from-description/crosswind-bodysuit-build-sheet.md",
+    "why_not_ours": "the blind tailor experiment (the user, 2026-12-17): the tailor drafts, the build is a body shell; the released leotards (Aerobics, Harlequin) drew their openings on the skin"
+   },
+   "route_note": "modelled from pattern 3; its own piece joined at the neckline as Nightsong's collar is; zip and pull painted",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "suit_top"
+    }
+   ],
+   "count": {
+    "collars": 1,
+    "edge_bands": 1,
+    "zips_painted": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "rolled at the top edge",
+   "ends": [
+    "the painted zip from the collar top (157.7) to 146 on the body"
+   ],
+   "targets": {
+    "top_edge_cm": {
+     "CF": 157.7,
+     "30": 158.2,
+     "60": 159.0,
+     "side": 159.9,
+     "135": 161.15,
+     "CB": 161.5
+    },
+    "edge_band_mm": 10,
+    "flare_deg": 15,
+    "zip_cm": [
+     146.0,
+     157.7
+    ]
+   }
+  },
+  "chest_welts": {
+   "what": "Two crossing seam lines on the yellow chest panel and a small green pull hanging from the lower end of the shorter one, on the wearer's right upper chest",
+   "object": "raised closed welts in the surface; the pull a small rigid tab",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "a closed decorative welt with an applied pull (agreed as a group 2026-12-17)",
+   "route": {
+    "by": "with",
+    "from": "suit_top"
+   },
+   "route_note": "lines in the normal map; pull modelled 8 x 20 mm, sewn at its top",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "suit_top"
+    }
+   ],
+   "count": {
+    "welt_lines": 2,
+    "pulls": 1
+   },
+   "ends": [
+    "the pull's top end sewn at the end of the shorter line; its lower end hangs free 20 mm"
+   ]
+  },
+  "chest_badge": {
+   "what": "Tone-on-tone circled mark on the left chest",
+   "object": "a printed mark in the cloth texture",
+   "item": "crosswind-clothes",
+   "evidence": "user",
+   "evidence_note": "placement and size seen; the design is our own Crosswind mark (the user, 2026-12-17), not the source's emblem: two swept wind strokes crossing in a ring, drawn by code at the texture stage",
+   "route": {
+    "by": "with",
+    "from": "suit_top"
+   },
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "suit_top"
+    }
+   ],
+   "count": {
+    "badges": 1
+   },
+   "ends": [],
+   "targets": {
+    "diameter_mm": 55
+   }
+  },
+  "waist_slivers": {
+   "what": "Two pale slivers on the green sections at the waist edges",
+   "object": "surface accents in the texture",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "material uncertain; painted as a pale piping-like accent",
+   "route": {
+    "by": "with",
+    "from": "suit_top"
+   },
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "suit_top"
+    }
+   ],
+   "count": {
+    "slivers": 2
+   },
+   "ends": []
+  },
+  "gloves": {
+   "what": "Full-finger dark leather gloves with stitched finger seams and knuckle panels",
+   "object": "the hand's shape smoothed and set out a leather's thickness, with a gauntlet 110 mm past the wrist under and above the wrist cuff",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "pull-on through the gauntlet (made); the black band above the gold trim in the source is the gauntlet",
+   "route": {
+    "by": "ours",
+    "kind": "Gloves and arm pieces",
+    "from": "tools/create_mosh_pit_glove.py"
+   },
+   "route_note": "the Mosh Pit glove with full fingers; finger seams and knuckle panels painted",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stretch",
+     "to": "body:hands"
+    }
+   ],
+   "count": {
+    "gloves": 2
+   },
+   "thickness": {
+    "layers": 1,
+    "mm": 1
+   },
+   "edge": "turned 5 mm at the wrist opening",
+   "ends": [],
+   "targets": {
+    "past_wrist_mm": 110
+   }
+  },
+  "wrist_cuffs": {
+   "what": "Wide leather wrist cuffs over the gloves, each closed by a tongue through a rectangular buckle and keeper",
+   "object": "a curved leather band 60 mm wide round the wrist over the gauntlet; a 20 mm chape riveted to its outer end carries the buckle, the other end tapers over 30 mm to a 20 mm tongue",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "width, placement and buckles seen; hidden strap end inferred",
+   "route": {
+    "by": "cut",
+    "kind": "Gloves and arm pieces",
+    "from": "Larian HUM_F_ARM_Padded_A_0_Body part 11 (Wyll's padded armour cuff)",
+    "why_not_ours": "our arm rows are thin wraps, wristbands and gloves; none is a wide stiff leather cuff with a buckle"
+   },
+   "route_note": "the buckle, keeper and gold trim are made for it (agreed at intake)",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fastener",
+     "to": "wrist_cuffs"
+    },
+    {
+     "by": "tension",
+     "to": "body:wrists"
+    }
+   ],
+   "count": {
+    "cuffs": 2,
+    "buckles_per_cuff": 1,
+    "keepers_per_cuff": 1,
+    "tongues_per_cuff": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 4
+   },
+   "edge": "folded and stitched 4 mm",
+   "ends": [
+    "the chape end: a 20 mm chape folded round the buckle bar and riveted to the cuff",
+    "the tongue end: tapered to 20 mm, through the buckle, tucked under the keeper"
+   ],
+   "targets": {
+    "width_mm": 60,
+    "tongue_width_mm": 20,
+    "buckle_outer_mm": [
+     32,
+     28
+    ],
+    "buckle_inner_mm": [
+     24,
+     22
+    ],
+    "keeper_inner_mm": [
+     22,
+     9
+    ],
+    "top_below_gauntlet_top_mm": 50
+   }
+  },
+  "wrist_trim": {
+   "what": "Narrow raised gold strip along the upper edge of each wrist cuff",
+   "object": "a band 6 mm wide, 1.5 mm proud, following the cuff's top edge",
+   "item": "crosswind-clothes",
+   "evidence": "seen",
+   "evidence_note": "attachment made",
+   "route": {
+    "by": "with",
+    "from": "wrist_cuffs"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "wrist_cuffs"
+    }
+   ],
+   "count": {
+    "strips": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 1.5
+   },
+   "edge": "round",
+   "ends": [
+    "both ends butted and sewn into the fold at the cuff's buckle end"
+   ],
+   "targets": {
+    "width_mm": 6
+   }
+  },
+  "leggings": {
+   "what": "Full-length fitted leggings from under the belt to inside the boots",
+   "object": "a fitted pelvis and two leg tubes, pull-on with a covered elastic waist",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "the lower ends inside the boots and the pull-on waist are inferred",
+   "route": {
+    "by": "cut",
+    "kind": "Trousers and shorts",
+    "from": "Larian HUM_F_CLT_Circus_Pants_D",
+    "why_not_ours": "our trouser rows are shorts and baggy cargo jeans; none is a full-length skin-tight legging"
+   },
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stretch",
+     "to": "body:waist"
+    }
+   ],
+   "count": {
+    "legs": 2,
+    "waistbands": 1
+   },
+   "thickness": {
+    "layers": 1,
+    "mm": 1.2
+   },
+   "edge": "turned 30 mm waistband; lower ends raw inside the boots",
+   "ends": [
+    "each leg ends 60 mm below boot_top inside the boot"
+   ],
+   "targets": {
+    "waist": "belt",
+    "inside_boot_mm": 60,
+    "top_below_belt_top_mm": [
+     5,
+     10
+    ]
+   }
+  },
+  "leg_panels": {
+   "what": "Yellow over the pelvis and down the front and back of both legs, ending in angled points at the calves; deep green down the outer legs and round the ankles (per leg: yellow front and yellow back; green outer panel full length, green lower panel below the points)",
+   "object": "colour breaks and fine seams in the leggings' texture",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "route": {
+    "by": "with",
+    "from": "leggings"
+   },
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "leggings"
+    }
+   ],
+   "count": {
+    "yellow_panels_per_leg": 2,
+    "green_panels_per_leg": 2
+   },
+   "ends": [],
+   "targets": {
+    "points": "panel_points"
+   }
+  },
+  "thigh_strips": {
+   "what": "Narrow pale strip on the front-outside of each upper thigh, partly under the thigh strap",
+   "object": "a painted accent strip 8 mm wide",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "welt or accent unclear; painted (agreed at intake)",
+   "route": {
+    "by": "with",
+    "from": "leggings"
+   },
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "leggings"
+    }
+   ],
+   "count": {
+    "strips": 2
+   },
+   "ends": [],
+   "targets": {
+    "span": "thigh_strip",
+    "width_mm": 8
+   }
+  },
+  "belt": {
+   "what": "Broad brown leather utility belt at the waist, with front eyelets and a flat rear plate",
+   "object": "a single band 50 mm wide round the hips, set 1 mm off the leggings, closing at centre front under the round plate; the rear plate riveted on at centre back with 4 rivets, strap tabs riveted over its face",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "the concealed closure under the plate is made (agreed as a group); eyelet count read from the front view",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_dragon_officer_leather.py"
+   },
+   "route_note": "each its own object, set on the leggings' taut outer surface (Dragon Officer); rear plate and eyelets added; eyelets painted with relief; rivets modelled as low domes 6 mm",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:hips"
+    },
+    {
+     "by": "fastener",
+     "to": "belt_plate"
+    }
+   ],
+   "count": {
+    "belts": 1,
+    "eyelets_per_side": 3,
+    "rear_plates": 1,
+    "rear_plate_rivets": 4
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 4
+   },
+   "edge": "folded and stitched 4 mm",
+   "ends": [
+    "the left end (the wearer's) carries a slot 25 x 6 mm for the plate's hook",
+    "the right end is riveted to the plate's back"
+   ],
+   "targets": {
+    "line": "belt",
+    "width_mm": 50,
+    "rear_plate_mm": [
+     85,
+     40,
+     3
+    ]
+   }
+  },
+  "belt_plate": {
+   "what": "Rigid round plate over the belt's front closure: dark rim, yellow face carrying the Crosswind mark in dark relief",
+   "object": "a disk 70 mm across, 6 mm thick, riveted to the belt's right end, with a hook on its back into the slot of the left end",
+   "item": "crosswind-boots",
+   "evidence": "user",
+   "evidence_note": "plate seen; the face is our own Crosswind mark (the user, 2026-12-17), not the source's emblem: two swept wind strokes crossing in a ring, drawn by code at the texture stage; sits just to the wearer's left of centre front",
+   "route": {
+    "by": "with",
+    "from": "belt"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "belt"
+    },
+    {
+     "by": "fastener",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "plates": 1,
+    "hooks": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 6
+   },
+   "edge": "round rim 6 mm",
+   "ends": [],
+   "targets": {
+    "diameter_mm": 70,
+    "offset_left_of_cf_mm": 15
+   }
+  },
+  "pouches": {
+   "what": "Two shallow rectangular pouches on the belt at the back of the hips, a grey grid pattern painted on their faces, dark leather edges",
+   "object": "a box 110 x 95 x 30 mm with a shallow flap and side gussets, hung on two flat back keepers round the belt",
+   "item": "crosswind-boots",
+   "evidence": "user",
+   "evidence_note": "faces seen in the source; first moved forward, then to the back of the hip by the user's word after the loop check (2026-12-17, audit-sheet.md); flap, gusset and keepers made; the grid is a painted pattern (the user)",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_dragon_officer_leather.py"
+   },
+   "route_note": "each its own object on the belt; the Dragon Officer satchel was dropped because hands passed through it, so these are shallow and checked against the hands in every loop",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fold",
+     "to": "belt"
+    }
+   ],
+   "count": {
+    "pouches": 2,
+    "keepers_per_pouch": 2,
+    "flaps_per_pouch": 1,
+    "snaps_per_flap": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 30
+   },
+   "edge": "piped 3 mm in dark leather",
+   "ends": [
+    "each keeper folds over the belt and is riveted to the pouch back at both ends"
+   ],
+   "targets": {
+    "span": "pouch",
+    "keeper_inner_mm": 48,
+    "size_mm": {
+     "w": 110,
+     "h": 95,
+     "d": 30
+    },
+    "centre_angle_deg": "135 off the centre front, 45 behind the side seam [the user, from the loop check]"
+   }
+  },
+  "thigh_straps": {
+   "what": "Diagonal leather straps: each runs from the belt front down over the front hip, outside the upper thigh, and back up to the rear plate; built in three lengths joined by two sliders",
+   "object": "a flat strap 25 mm wide hanging in a U on each side: a front tab riveted to the belt, a U run, a rear tab riveted to the rear plate",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "front descents, outer runs and the rear V seen; the rear anchor on the plate is inferred",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_harlequin_straps.py"
+   },
+   "route_note": "each strap flat at real size, worn on a taut plane-section path; the U lies on the leggings, not tied round the leg; the rear run passes under the pouches, 4 to 10 cm below them (block-out), no overlap",
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "belt"
+    },
+    {
+     "by": "rivet",
+     "to": "belt.rear_plate"
+    },
+    {
+     "by": "tension",
+     "to": "body:outer_thighs"
+    }
+   ],
+   "count": {
+    "straps": 2,
+    "lengths_per_strap": 3,
+    "rivets_per_tab": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "folded and stitched 3 mm",
+   "ends": [
+    "front tab: riveted to the belt over the front hip, 90 mm off centre front; its other end through the front slider, doubled back 50 mm under a keeper",
+    "U run: each end sewn round the fixed bar of a slider (front and rear)",
+    "rear tab: riveted to the rear plate, 20 mm off centre back; its other end through the rear slider, doubled back 50 mm under a keeper"
+   ],
+   "targets": {
+    "width_mm": 25,
+    "lowest": "strap_low"
+   },
+   "fit_note": "no loop round the leg: the U hangs from the belt and lies on the leggings; when the hip bends the front run slackens. Skinned with the U to the thigh and both tabs to the pelvis"
+  },
+  "strap_adjusters": {
+   "what": "Rectangular sliders on the thigh straps, one on each front run and one on each rear run, the strap doubled back and its end under a keeper",
+   "object": "a metal slider 33 x 27 mm with a centre bar, the U run sewn round one end bar, the adjustable tab passing through both slots; a leather keeper 12 mm wide",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "two front and two rear rectangles seen; foldbacks and keepers made",
+   "route": {
+    "by": "with",
+    "from": "thigh_straps"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "thigh_straps"
+    },
+    {
+     "by": "stitch",
+     "to": "thigh_straps"
+    }
+   ],
+   "count": {
+    "sliders": 4,
+    "keepers": 4
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round",
+   "ends": [
+    "each doubled-back strap end lies 50 mm under its keeper"
+   ],
+   "targets": {
+    "slider_outer_mm": [
+     33,
+     27
+    ],
+    "slider_inner_mm": [
+     27,
+     21
+    ],
+    "strap_width_mm": 25,
+    "keeper_inner_mm": [
+     26,
+     7
+    ]
+   },
+   "route_note": "slider after the Derethee garter straps' slider (tools/create_dorothy_garters.py, passed in game)"
+  },
+  "knit_cuffs": {
+   "what": "Ribbed green knit cuffs above the boot tops, a short gathered fold",
+   "object": "a knit tube from inside the boot to 45 mm above it, over the leggings, rolled once",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "ribbing and overlap seen; pull-on tube inferred",
+   "route": {
+    "by": "ours",
+    "kind": "Hosiery, socks and leg warmers",
+    "from": "tools/create_sock_hop_shoes.py"
+   },
+   "route_note": "the Sock Hop ankle knit, taller and with a rolled fold",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stretch",
+     "to": "body:calves"
+    }
+   ],
+   "count": {
+    "cuffs": 2,
+    "rolls_per_cuff": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 4
+   },
+   "edge": "rolled 15 mm at the top",
+   "ends": [
+    "lower edge 40 mm inside the boot shaft"
+   ],
+   "targets": {
+    "span": "knit_cuff",
+    "inside_boot_mm": 40
+   }
+  },
+  "boot_uppers": {
+   "what": "Brown leather mid-calf lace-up boots: rounded toe boxes, vamps, laced front quarters, heel counters and rear stays",
+   "object": "a structured upper over the foot and lower leg, open at the front from the instep to the top and laced shut",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "inside panel joins inferred",
+   "route": {
+    "by": "ours",
+    "kind": "Shoes, boots and sandals",
+    "from": "tools/create_dorothy_boots.py"
+   },
+   "route_note": "the Derethee combat boot with a taller shaft to boot_top and no platform",
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "eyelet",
+     "to": "boot_laces"
+    },
+    {
+     "by": "tension",
+     "to": "body:feet"
+    }
+   ],
+   "count": {
+    "boots": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "turned and stitched 4 mm at the top",
+   "ends": [],
+   "targets": {
+    "top": "boot_top",
+    "shaft_girth_ease_mm": 40,
+    "note": "ease for the leggings 1.2 + the knit 4 mm inside the shaft: 2 pi x 5.2 = 33 mm, plus 7"
+   }
+  },
+  "boot_tongues": {
+   "what": "A leather tongue in each boot behind the laces, sewn at the vamp",
+   "object": "a padded strip 55 mm wide from the vamp to 5 mm below the boot top, under the shaft band",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "lower attachment inferred",
+   "route": {
+    "by": "with",
+    "from": "boot_uppers"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "boot_uppers"
+    }
+   ],
+   "count": {
+    "tongues": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 4
+   },
+   "edge": "rounded top, bound",
+   "ends": [
+    "lower end sewn at the vamp",
+    "upper end free, 5 mm below the boot top, under the shaft band"
+   ]
+  },
+  "boot_laces": {
+   "what": "One crossed lace per boot through paired eyelets over the tongue, tied ends tucked under the shaft band",
+   "object": "a round cord 3 mm thick crossing through metal eyelets",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "7 pairs counted in an enlarged crop of the side view; tie under the band is a choice",
+   "route": {
+    "by": "with",
+    "from": "boot_uppers"
+   },
+   "route_note": "laces settled as in the Derethee boot; eyelets painted with relief",
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "eyelet",
+     "to": "boot_uppers"
+    },
+    {
+     "by": "knot",
+     "to": "boot_laces"
+    }
+   ],
+   "count": {
+    "laces": 2,
+    "eyelet_pairs_per_boot": 7,
+    "knots_per_boot": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "round",
+   "ends": [
+    "both ends of each lace meet in a bow at the top pair",
+    "the bow and tails are tucked under the shaft band"
+   ],
+   "targets": {
+    "eyelet_spacing_mm": 32
+   }
+  },
+  "shaft_bands": {
+   "what": "A buckled leather band round the top of each boot shaft, below the knit, buckle on the outer side, stitched keepers",
+   "object": "a strap 40 mm wide round the top of the shaft, tacked to the boot at the back stay, through a buckle and two keepers (inner 42 x 7 mm)",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "evidence_note": "closure placement and keeper construction inferred",
+   "route": {
+    "by": "with",
+    "from": "boot_uppers"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "boot_uppers"
+    },
+    {
+     "by": "fastener",
+     "to": "shaft_bands"
+    }
+   ],
+   "count": {
+    "bands": 2,
+    "buckles_per_band": 1,
+    "keepers_per_band": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "folded and stitched 3 mm",
+   "ends": [
+    "one end sewn to the buckle bar at the outer side",
+    "the tongue end through the buckle, tucked under the keeper"
+   ],
+   "targets": {
+    "span": "shaft_band",
+    "width_mm": 40,
+    "buckle_inner_mm": [
+     42,
+     15
+    ],
+    "keeper_inner_mm": [
+     42,
+     7
+    ]
+   }
+  },
+  "boot_soles": {
+   "what": "Narrow welt, low lugged outsole and block heel on each boot",
+   "object": "a swept sole 18 mm at the forefoot, a block heel 35 mm",
+   "item": "crosswind-boots",
+   "evidence": "seen",
+   "route": {
+    "by": "with",
+    "from": "boot_uppers"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "glue",
+     "to": "boot_uppers"
+    },
+    {
+     "by": "stitch",
+     "to": "boot_uppers"
+    }
+   ],
+   "count": {
+    "soles": 2,
+    "heels": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": [
+     18,
+     35
+    ]
+   },
+   "edge": "welt 5 mm, stitched",
+   "ends": [],
+   "targets": {
+    "forefoot_mm": 18,
+    "heel_mm": 35
+   }
+  },
+  "headband": {
+   "what": "Narrow flat forest-green band across the forehead and temples, under the hair at the back",
+   "object": "a closed pull-on loop 30 mm wide with a seam at the back",
+   "item": "crosswind-headband",
+   "evidence": "seen",
+   "evidence_note": "the back is hidden by hair; closed loop agreed as a group 2026-12-17",
+   "route": {
+    "by": "ours",
+    "kind": "Headwear",
+    "from": "tools/create_aerobics_sweatbands.py"
+   },
+   "route_note": "the Aerobics headband fit to every HUM_F head, narrower and flat",
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stretch",
+     "to": "body:head"
+    }
+   ],
+   "count": {
+    "bands": 1,
+    "seams": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2.5
+   },
+   "edge": "folded both edges",
+   "ends": [],
+   "targets": {
+    "span": "headband",
+    "width_mm": 30
+   }
+  },
+  "temple_badge": {
+   "what": "Small silver badge with the Crosswind mark, flat on the band at the left temple",
+   "object": "a disk 24 mm across, 2.5 mm thick",
+   "item": "crosswind-headband",
+   "evidence": "user",
+   "evidence_note": "placement seen; backing inferred; the face is our own Crosswind mark (the user, 2026-12-17), not the source's emblem: two swept wind strokes crossing in a ring, drawn by code at the texture stage",
+   "route": {
+    "by": "with",
+    "from": "headband"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "rivet",
+     "to": "headband"
+    }
+   ],
+   "count": {
+    "badges": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 2.5
+   },
+   "edge": "round",
+   "ends": [],
+   "targets": {
+    "diameter_mm": 24
+   }
+  }
+ },
+ "joins": [
+  {
+   "over": "jacket_shell",
+   "under": "suit_top",
+   "where": "shoulders, upper back and sides of the bust",
+   "held": {
+    "by": "tension",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "jacket_shell",
+   "under": "jacket_lining",
+   "where": "every inner surface; bagged at the edges",
+   "held": {
+    "by": "seam",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "jacket_sleeves",
+   "under": "jacket_shell",
+   "where": "armhole seam",
+   "held": {
+    "by": "seam",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "jacket_collar",
+   "under": "jacket_shell",
+   "where": "neckline seam",
+   "held": {
+    "by": "seam",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "jacket_hem_band",
+   "under": "jacket_shell",
+   "where": "hem seam, zip edge to zip edge",
+   "held": {
+    "by": "seam",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "jacket_shell",
+   "under": "jacket_zip",
+   "where": "front edges; the tapes sewn under the turned leather edge",
+   "held": {
+    "by": "stitch",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "sleeve_cuffs",
+   "under": "jacket_sleeves",
+   "where": "sleeve end, the gathers sewn into the cuff",
+   "held": {
+    "by": "seam",
+    "to": "jacket_sleeves"
+   }
+  },
+  {
+   "over": "sleeve_cuffs.tab",
+   "under": "sleeve_cuffs.underlap",
+   "where": "outside of each forearm",
+   "held": {
+    "by": "fastener",
+    "to": "sleeve_cuffs"
+   }
+  },
+  {
+   "over": "chest_tabs",
+   "under": "jacket_shell",
+   "where": "upper fronts, from the yoke seam at 150.5 down to 146",
+   "held": {
+    "by": "fastener",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "hem_rings",
+   "under": "jacket_hem_band",
+   "where": "lower side edges, keepers in the shell to hem band seam",
+   "held": {
+    "by": "seam",
+    "to": "jacket_hem_band"
+   }
+  },
+  {
+   "over": "suit_collar",
+   "under": "suit_top",
+   "where": "neckline seam",
+   "held": {
+    "by": "seam",
+    "to": "suit_top"
+   }
+  },
+  {
+   "over": "chest_welts",
+   "under": "suit_top",
+   "where": "yellow chest panel; the pull's top end",
+   "held": {
+    "by": "stitch",
+    "to": "suit_top"
+   }
+  },
+  {
+   "over": "belt",
+   "under": "leggings",
+   "where": "all round the hips, over the waistband (the leotard under both)",
+   "held": {
+    "by": "tension",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "belt_plate",
+   "under": "belt",
+   "where": "centre front, over the closure",
+   "held": {
+    "by": "fastener",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "pouches",
+   "under": "belt",
+   "where": "each side at the back of the hip, 135 degrees off the front; keepers round the belt",
+   "held": {
+    "by": "fold",
+    "to": "pouches"
+   }
+  },
+  {
+   "over": "pouches",
+   "under": "leggings",
+   "where": "the pouch bodies hang over the back of the upper hips below the belt",
+   "held": {
+    "by": "fold",
+    "to": "pouches"
+   }
+  },
+  {
+   "over": "thigh_straps",
+   "under": "belt",
+   "where": "front ends over the front hips; rear ends on the rear plate",
+   "held": {
+    "by": "rivet",
+    "to": "belt"
+   }
+  },
+  {
+   "over": "thigh_straps",
+   "under": "leggings",
+   "where": "front hips, outer upper thighs and the rear V",
+   "held": {
+    "by": "tension",
+    "to": "thigh_straps"
+   }
+  },
+  {
+   "over": "thigh_straps",
+   "under": "thigh_strips",
+   "where": "front-outside of each upper thigh",
+   "held": {
+    "by": "tension",
+    "to": "thigh_straps"
+   }
+  },
+  {
+   "over": "strap_adjusters",
+   "under": "thigh_straps",
+   "where": "one on each front run and each rear run",
+   "held": {
+    "by": "tension",
+    "to": "thigh_straps"
+   }
+  },
+  {
+   "over": "knit_cuffs",
+   "under": "leggings",
+   "where": "lower calves, from inside the boot to the knit's roll",
+   "held": {
+    "by": "stretch",
+    "to": "knit_cuffs"
+   }
+  },
+  {
+   "over": "boot_uppers",
+   "under": "knit_cuffs",
+   "where": "the knit's lower 40 mm inside each shaft",
+   "held": {
+    "by": "eyelet",
+    "to": "boot_laces"
+   }
+  },
+  {
+   "over": "boot_uppers",
+   "under": "leggings",
+   "where": "the legging ends inside each boot",
+   "held": {
+    "by": "eyelet",
+    "to": "boot_laces"
+   }
+  },
+  {
+   "over": "boot_laces",
+   "under": "boot_tongues",
+   "where": "front of each shaft",
+   "held": {
+    "by": "eyelet",
+    "to": "boot_uppers"
+   }
+  },
+  {
+   "over": "shaft_bands",
+   "under": "boot_uppers",
+   "where": "round each shaft top, the knit above it",
+   "held": {
+    "by": "fastener",
+    "to": "shaft_bands"
+   }
+  },
+  {
+   "over": "shaft_bands",
+   "under": "boot_laces",
+   "where": "the bow and tails tucked under the band at the front",
+   "held": {
+    "by": "fastener",
+    "to": "shaft_bands"
+   }
+  },
+  {
+   "over": "wrist_cuffs",
+   "under": "gloves",
+   "where": "each wrist, the cuff over the glove's extension",
+   "held": {
+    "by": "fastener",
+    "to": "wrist_cuffs"
+   }
+  },
+  {
+   "over": "wrist_trim",
+   "under": "wrist_cuffs",
+   "where": "the cuff's upper edge",
+   "held": {
+    "by": "stitch",
+    "to": "wrist_cuffs"
+   }
+  },
+  {
+   "over": "temple_badge",
+   "under": "headband",
+   "where": "left temple",
+   "held": {
+    "by": "rivet",
+    "to": "headband"
+   }
+  },
+  {
+   "over": "jacket_hem_band",
+   "under": "jacket_zip",
+   "where": "the zip ends (pin, box, slider stop) inside the hem band",
+   "held": {
+    "by": "seam",
+    "to": "jacket_hem_band"
+   }
+  },
+  {
+   "over": "jacket_shell",
+   "under": "chest_tabs",
+   "where": "the tab's top end in the yoke seam at 150.5",
+   "held": {
+    "by": "seam",
+    "to": "jacket_shell"
+   }
+  },
+  {
+   "over": "wrist_trim",
+   "under": "wrist_cuffs",
+   "where": "the trim's butted ends in the fold at the buckle end",
+   "held": {
+    "by": "stitch",
+    "to": "wrist_cuffs"
+   }
+  },
+  {
+   "over": "wrist_cuffs",
+   "under": "gloves",
+   "where": "the gauntlet shows 50 mm above the cuff",
+   "held": {
+    "by": "fastener",
+    "to": "wrist_cuffs"
+   }
+  },
+  {
+   "over": "leggings",
+   "under": "suit_top",
+   "where": "from the belt down: pelvis, crotch and the leotard's leg openings",
+   "held": {
+    "by": "stretch",
+    "to": "leggings"
+   }
+  },
+  {
+   "over": "jacket_sleeves.vent_underlap",
+   "under": "sleeve_cuffs",
+   "where": "the 70 mm vent at the back of each cuff",
+   "held": {
+    "by": "seam",
+    "to": "jacket_sleeves"
+   }
+  },
+  {
+   "over": "shaft_bands",
+   "under": "boot_tongues",
+   "where": "the tongue's top 5 mm under the band at the front",
+   "held": {
+    "by": "fastener",
+    "to": "shaft_bands"
+   }
+  },
+  {
+   "over": "thigh_straps",
+   "under": "belt.rear_plate",
+   "where": "the rear tabs riveted over the plate's face, 20 mm each side of centre back",
+   "held": {
+    "by": "rivet",
+    "to": "belt.rear_plate"
+   }
+  }
+ ],
+ "opens": {
+  "crosswind-clothes": [
+   "unsnap the sleeve cuffs",
+   "slip the jacket off the shoulders and draw the sleeves off",
+   "unbuckle the wrist cuffs and slide them off over the hands",
+   "pull the gloves off",
+   "(with the camp shoes worn: take the leggings off first, by their steps)",
+   "unzip the suit collar, take the head out through it, draw the arms out of the armholes, peel the leotard down over the hips and legs"
+  ],
+  "crosswind-boots": [
+   "unhook the belt under the round plate and lift it away with the pouches and thigh straps",
+   "unbuckle the shaft bands",
+   "untie and loosen the laces",
+   "pull each boot off over the heel",
+   "roll the knit cuffs down and off",
+   "peel the leggings down"
+  ],
+  "crosswind-headband": [
+   "stretch the band and lift it off over the head"
+  ]
+ },
+ "dye_channels": {
+  "suit_yellow": [
+   "suit_top (yellow panels)",
+   "leg_panels (yellow)",
+   "belt_plate face",
+   "thigh_strips (pale)",
+   "waist_slivers (pale)"
+  ],
+  "suit_green": [
+   "suit_top (green sections, binding)",
+   "suit_collar",
+   "leg_panels (green)",
+   "knit_cuffs",
+   "headband"
+  ],
+  "brown_leather": [
+   "jacket_shell",
+   "jacket_sleeves",
+   "jacket_collar",
+   "jacket_hem_band",
+   "sleeve_cuffs",
+   "chest_tabs",
+   "belt",
+   "thigh_straps",
+   "boot_uppers",
+   "boot_tongues",
+   "shaft_bands",
+   "boot_soles (the dark sole edge)"
+  ],
+  "dark_leather": [
+   "gloves",
+   "wrist_cuffs",
+   "pouch edges"
+  ],
+  "hardware": [
+   "metal bars, snaps, rings, sliders, buckles, zip pulls, wrist_trim, temple_badge"
+  ],
+  "note": "the user's dye plan (2026-12-17): yellow, green, brown leather, dark glove leather and hardware dyeable on their own where they share an item; the illustrated colours are the starting colours",
+  "lining": [
+   "jacket_lining"
+  ],
+  "pouch_grid": [
+   "pouches (grey grid painted on the faces)"
+  ]
+ },
+ "open_questions": [
+  "Underwear in the waist cutouts and the mask boundaries at waist and forearms: checked at set-up as agreed, after the parent item is chosen"
+ ],
+ "not_built": [
+  "hair and the white forelock: character styling (agreed 2026-12-17)"
+ ]
+}

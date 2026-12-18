@@ -23,7 +23,10 @@ import exportlib as xl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
-BODY = "HUM_F"
+BODY = ARGS[ARGS.index("--body") + 1] if "--body" in ARGS else "HUM_F"
+# Another body (gnome plan stage F, on reference/game/workbench/harlequin-gno.blend): the Motley is exported with its
+# choker, as before 1.0.0.57, and tools/split_harlequin_choker.py --body=<body> splits it into the Motley, the Choker and
+# the Choker and Glove items as it did Body Type 1's.
 
 # item: (project slug, its collections, [(mesh name's ending, pieces in export order), ...])
 ITEMS = {

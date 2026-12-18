@@ -15,7 +15,10 @@ The export refuses:
 - crossings at rest within or between the meshes, beyond the counts given as by design (`joints`);
 - a check_garment FAIL in the export scene (a mesh's own crossings counted by design pass as a WARN);
 - a mesh over 65,535 vertices in the GLB (the 16-bit indices every mesh here has had in game), or COLOR_0 on a mesh
-  that isn't a skin piece.
+  that isn't a skin piece (unless `black=True`).
+
+`black=True` gives every mesh a black COLOR_0, as Larian's garments have (HUM_FS_CLT_Bard_Pants_A: 0, 0, 0, 1). Without
+it our meshes have no COLOR_0 (Y2K Body Type 3, 2026-12-15: under test for marks on Karlach's jeans, docs/validation.md).
 
 A mesh whose name ends in `_Skin` is the body's own triangles (a reshaped leg): it gets a black COLOR_0, so no mask slot
 hides it, and keeps the body's UV layout, Larian's and not gated. Its GLB is Larian geometry: don't commit it.
@@ -48,7 +51,7 @@ def checks():
     return _checks
 
 
-def prepare(name, material, skin=False, scene=None):
+def prepare(name, material, skin=False, scene=None, black=False):
     """A copy of piece `name` in `scene`, ready to join: n-gons split in UV space, one UV map named UVMap, no colour
     attributes (a black COLOR_0 on a skin piece), one material."""
     scene = scene or bpy.context.window.scene
@@ -77,7 +80,7 @@ def prepare(name, material, skin=False, scene=None):
     me.uv_layers[0].name = "UVMap"
     for a in list(me.color_attributes):
         me.color_attributes.remove(a)
-    if skin:
+    if skin or black:
         ca = me.color_attributes.new("Col", "BYTE_COLOR", "CORNER")
         ca.data.foreach_set("color", [0.0, 0.0, 0.0, 1.0] * len(me.loops))
         me.color_attributes.active_color = ca
@@ -110,11 +113,11 @@ def one_offs_at_left(copies):
     return sum(len(p.vertices) - 2 for c in copies for p in c.data.polygons if p.center.x <= 0)
 
 
-def build(name, pieces, material, rig, skin=False, unique=(), apart=(), against=0):
+def build(name, pieces, material, rig, skin=False, unique=(), apart=(), against=0, black=False):
     """One exported mesh from its pieces, with its UV winding gated. against: triangles wound against their side by design."""
     ns = checks()
     main = bpy.context.window.scene
-    copies = [prepare(n, material, skin, main) for n in pieces]
+    copies = [prepare(n, material, skin, main, black) for n in pieces]
     expected = one_offs_at_left([c for n, c in zip(pieces, copies) if n in unique]) + against
     by_piece = []
     if set(apart) & set(pieces):
@@ -143,7 +146,7 @@ def build(name, pieces, material, rig, skin=False, unique=(), apart=(), against=
 
 
 def export_item(project, collections, meshes, *, body="HUM_F", material="Export", unique=(), apart=(),
-                joints=({}, {}), against=None, rig="Armature", larian_uv=False, part_of=False):
+                joints=({}, {}), against=None, rig="Armature", larian_uv=False, part_of=False, black=False):
     """Export the item of `project` (a projects/<slug> path): `meshes` is [(suffix, [piece names in order]), ...], each
     becoming <body>_ARM_<Module>_<suffix>, in that order in the GR2. `joints` = ({suffix: n}, {(suffix, suffix): n}) are
     crossing pairs at rest that are there by design, as the model script counted them; `against` = {suffix: n} triangles
@@ -170,7 +173,7 @@ def export_item(project, collections, meshes, *, body="HUM_F", material="Export"
     named = lambda s: f"{body}_ARM_{module}_{s}"          # noqa: E731
     joined = []
     for suffix, pieces in meshes:
-        joined.append(build(named(suffix), pieces, material, rig, suffix == SKIN, unique, apart, (against or {}).get(suffix, 0)))
+        joined.append(build(named(suffix), pieces, material, rig, suffix == SKIN, unique, apart, (against or {}).get(suffix, 0), black))
         bpy.context.window.scene = main
     for order, mesh in enumerate(joined, 1):         # the GR2's mesh order: the visual's ObjectIDs end in it
         lp = mesh.data.ls_properties
@@ -224,7 +227,7 @@ def export_item(project, collections, meshes, *, body="HUM_F", material="Export"
     result = bpy.ops.export_scene.gltf(
         filepath=str(output), export_format="GLB", export_materials="NONE", use_selection=True,
         use_active_scene=True, export_tangents=True, export_animations=False,
-        export_vertex_color="ACTIVE" if skins else "NONE")
+        export_vertex_color="ACTIVE" if skins or black else "NONE")
     assert result == {"FINISHED"}, result
     blob = output.read_bytes()                       # vertices as exported: the exporter splits them at UV seams and sharp edges
     gltf = json.loads(blob[20:20 + int.from_bytes(blob[12:16], "little")])
@@ -238,7 +241,7 @@ def export_item(project, collections, meshes, *, body="HUM_F", material="Export"
         if n > LIMIT:
             output.unlink()
             raise RuntimeError(f"{m['name']}: {n} vertices in the GLB, over the 16-bit limit; move a piece to another mesh")
-        if colour != m["name"].endswith("_" + SKIN):
+        if colour != (black or m["name"].endswith("_" + SKIN)):
             output.unlink()
             raise RuntimeError(f"{m['name']}: COLOR_0 must be on the skin mesh only")
         counts[m["name"]] = (n, tris)

@@ -1,0 +1,38 @@
+{
+ "drape": "drape-m1-600.obj",
+ "thick_mm": 1.5,
+ "offset": 1.0,
+ "vertices": 25341,
+ "faces": 49805,
+ "open_edges": 881,
+ "nonmanifold_edges": 0,
+ "relaxed": 7,
+ "relax_moved_mm": 1.94,
+ "pieces": {
+  "Front R (under)": {
+   "faces": 3938,
+   "flipped": false
+  },
+  "Front L (over)": {
+   "faces": 6250,
+   "flipped": false
+  },
+  "Back L": {
+   "faces": 6036,
+   "flipped": true
+  },
+  "Back R": {
+   "faces": 6007,
+   "flipped": true
+  },
+  "Front panel": {
+   "faces": 12394,
+   "flipped": false
+  },
+  "Back panel": {
+   "faces": 15180,
+   "flipped": false
+  }
+ },
+ "ok": null
+}

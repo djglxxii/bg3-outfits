@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "module": "DojoBoots",
+  "name": "Dojo Boots",
+  "author": "djgLXXII",
+  "description": "An original camp-boots outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    2
+  ],
+  "uuid": "19474ee1-7e37-4858-9351-9af9c0912b41",
+  "template_uuid": "36c67619-7583-441e-9730-ce100561a4e1",
+  "display_handle": "hafbe8f5cg71a4g4aa8g830ag9380d1fd116a",
+  "description_handle": "h5c41d4f5g65e9g45ddg9254gb4c2b9677d50",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F"
+  ]
+}

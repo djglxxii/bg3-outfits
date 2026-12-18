@@ -40,13 +40,21 @@ def settings(project: Path) -> dict:
     if not path.is_file():
         return {"normal_encoding": "rg", "colors": {}, "mask_slots": [], "shader": "CHAR_BASE",
                 "vertex_color_mask": False, "glass_suffix": None, "skin_suffix": None, "two_sided_suffix": None,
-                "layer_suffix": None, "locked_colors": [], "bodies": {}, "textures_from": None}
+                "layer_suffix": None, "locked_colors": [], "bodies": {}, "textures_from": None, "scalars": {}}
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     if set(data) - {"normal_encoding", "colors", "mask_slots", "shader", "vertex_color_mask", "glass_suffix",
-                  "skin_suffix", "two_sided_suffix", "layer_suffix", "locked_colors", "bodies", "textures_from"}:
+                  "skin_suffix", "two_sided_suffix", "layer_suffix", "locked_colors", "bodies", "textures_from",
+                  "scalars"}:
         raise ValueError("Unknown art/material.json fields")
     # True: the mesh carries COLOR_0 hide codes that other items' mask slots act on, as vanilla
     # trousers paint G = 20 under the boot line for footwear's Pants slot.
+    # "scalars": {"Dirt_AO_Sharpness": 0}: the shader's float parameters, set on the item's cloth material. 0 there keeps
+    # dirt off the cloth: Karlach's character visual sets Dirt 0.05 on everything she wears, and at the shader's 4 it
+    # drew magenta-tested dirt bands round the Y2K jeans above the knees (2026-12-15, live test in game).
+    data.setdefault("scalars", {})
+    if not isinstance(data["scalars"], dict) or any(not isinstance(k, str) or isinstance(v, bool) or not isinstance(v, (int, float))
+                                                     for k, v in data["scalars"].items()):
+        raise ValueError('scalars must be {"<parameter>": <number>}')
     data.setdefault("vertex_color_mask", False)
     if type(data["vertex_color_mask"]) is not bool:
         raise ValueError("vertex_color_mask must be true or false")

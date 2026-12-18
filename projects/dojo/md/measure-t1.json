@@ -1,0 +1,15 @@
+{
+ "drape": "drape-t1-600.obj",
+ "self_crossing_face_pairs": 0,
+ "vertices_inside_body": 0,
+ "vertices": 26621,
+ "triangles": 52244,
+ "lowest_cm": {
+  "MD_Front R (under)": 121.0,
+  "MD_Front L (over)": 120.7,
+  "MD_Back L": 120.6,
+  "MD_Back R": 120.6,
+  "MD_Front panel": 66.9,
+  "MD_Back panel": 61.0
+ }
+}

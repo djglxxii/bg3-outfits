@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "CrosswindHeadband",
+  "name": "Crosswind Headband",
+  "author": "djgLXXII",
+  "description": "An original underwear outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "4486c0da-5578-49f0-a47c-3dc2e30ea9ae",
+  "template_uuid": "b18ab252-2a53-455c-a37b-ee9b457e3c99",
+  "display_handle": "h843d683ag4e18g46f3gb6dcge2f1ac3517aa",
+  "description_handle": "hb4d4a6c3g7113g4833g9a26ged01b22c3478",
+  "kind": "underwear",
+  "slot": "underwear",
+  "using": "ARM_Underwear",
+  "parent_template": "d40b567d-6b66-447e-8923-2bbd0d7aea00",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 0.1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

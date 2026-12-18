@@ -1,0 +1,128 @@
+{
+  "garment": "HUM_FS_ARM_Y2KAccessories_Body",
+  "checks": [
+    {
+      "status": "ok",
+      "check": "one armature modifier",
+      "detail": "Armature"
+    },
+    {
+      "status": "ok",
+      "check": "armature visible",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "bone export order",
+      "detail": "80 bones, unique order"
+    },
+    {
+      "status": "ok",
+      "check": "no other unparented meshes on this skeleton",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "BG3 mesh properties",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "one material",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "every face has UV area",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "no UV overlaps",
+      "detail": "95.25% of used texels are shared by two faces; baked detail needs unique UVs"
+    },
+    {
+      "status": "ok",
+      "check": "no folded UV triangles",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "UV winding by side",
+      "detail": "3938 triangles are wound against the majority on their side of the body: fine for islands mirrored on purpose, a bug for a stray face"
+    },
+    {
+      "status": "ok",
+      "check": "texel density",
+      "detail": "15595 texels/m at 2048; target at least 1300"
+    },
+    {
+      "status": "ok",
+      "check": "every vertex weighted",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "at most 4 influences",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "normalised weights",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no degenerate triangles",
+      "detail": ""
+    },
+    {
+      "status": "ok",
+      "check": "no local dents on dense cloth",
+      "detail": "13944 dense vertices judged"
+    },
+    {
+      "status": "warn",
+      "check": "no self-intersecting faces",
+      "detail": "326 faces cross other faces of the garment (dark crumples and flicker in game); by design: the 668 crossing pairs of the model's joints"
+    },
+    {
+      "status": "ok",
+      "check": "rest pose: outside the skin",
+      "detail": ""
+    },
+    {
+      "status": "warn",
+      "check": "faces point away from the body",
+      "detail": "4482 faces within 3 cm of the skin face into it; recalculate normals unless they are a deliberate inner rim or two-sided card"
+    }
+  ],
+  "metrics": {
+    "vertices": 13944,
+    "faces": 14048,
+    "bones": 80,
+    "uv_fill_percent": 30.9,
+    "uv_overlap_percent": 95.25,
+    "uv_folded_triangles": 0,
+    "uv_triangles_wound_against_their_side": 3938,
+    "texels_per_metre_at_2048": 15595,
+    "triangles": 27844,
+    "edge_length_p95_mm": 2.0,
+    "edges_over_15mm_percent": 0.0,
+    "dense_vertices_judged_for_dents": 13944,
+    "self_intersecting_faces": 326,
+    "body": "HUM_FS_NKD_Body_A_Mesh",
+    "rest_offset_mm": {
+      "p5": 1.6,
+      "median": 3.9,
+      "p95": 164.4
+    },
+    "inward_facing_faces_near_body": 4482
+  },
+  "poses": {},
+  "summary": {
+    "fail": 1,
+    "warn": 3,
+    "ok": 15
+  }
+}

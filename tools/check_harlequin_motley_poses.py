@@ -13,6 +13,8 @@ Adapted from tools/check_dorothy_outfit_poses.py, without its stocking measures:
 - the visible body's own self-crossings per pose (body_self), to tell the body's residue from the clothes'.
 The leotard masks only separate meshes (underwear, nipple covers, private parts: plan §5.5), so the whole naked
 body is visible. anim= adds poses sampled from a vanilla animation (tools/anim_poses.py), named <anim_tag>-<time>.
+body=GNO_F (gnome plan stage E, 2026-12-17) checks her fit on reference/game/workbench/harlequin-gno.blend: her body
+and her skeleton for the animation (pass her own loops, anim_poses.loop_files("GNO_F")).
 """
 import json
 import math
@@ -25,12 +27,14 @@ from mathutils import Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".claude/skills/bg3-outfit-blender/scripts"))   # check_garment imports dentlib
 ns = {"__name__": "bg3_check_garment"}
 exec(open(ROOT / ".claude/skills/bg3-outfit-blender/scripts/check_garment.py").read(), ns)
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a)
 PIECES = opts.get("pieces", "HQ_Motley,HQ_Piping,HQ_Straps,HQ_Hardware,HQ_Garter,HQ_Choker").split(",")   # pieces=HQ_Glove for the glove
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = opts.get("body", "HUM_F")
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 sc = bpy.context.scene.collection
 
 
@@ -98,7 +102,7 @@ if "poses" in opts:
 if "anim" in opts:
     sys.path.insert(0, str(ROOT / "tools"))
     import anim_poses
-    _skel, _anim = anim_poses.Skeleton("HUM_F"), anim_poses.Animation(Path(opts["anim"]))
+    _skel, _anim = anim_poses.Skeleton(BODY), anim_poses.Animation(Path(opts["anim"]))
     for _t in map(float, opts["times"].split(",")):
         POSES[f"{opts.get('anim_tag', 'anim')}-{_t:.2f}"] = anim_poses.world_deltas(_skel, _anim, _t)
 

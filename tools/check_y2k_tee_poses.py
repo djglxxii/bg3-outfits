@@ -37,11 +37,14 @@ import skinlib as sl  # noqa: E402
 opts = dict(a.split("=", 1) for a in sys.argv[sys.argv.index("--") + 1:] if "=" in a and not a.startswith("--"))
 LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_Run_F_Peace_01", sprint="LOCO_Sprint_F_Combat_01")
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = opts.get("body", "HUM_F")                   # another body: its refitted workbench (tools/refit_y2k.py)
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
+HS = max((body.matrix_world @ v.co).z for v in body.data.vertices) / 1.573   # heights below are Body Type 1's, scaled to the body
 tee = bpy.data.objects[opts.get("tee", "Y2K_Tee")]
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
-HEAD = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads/HUM_F_NKD_Head_B.gltf"
+HEAD = ROOT / ("reference/game/workbench/build-aerobics-sweatbands/heads/HUM_F_NKD_Head_B.gltf" if BODY == "HUM_F" else
+               f"reference/game/workbench/build-y2k-accessories/heads-fs/{BODY}_NKD_Head_B_Remap.gltf")
 
 
 def load(o):
@@ -67,13 +70,13 @@ H = None
 if opts.get("head", "1") == "1":
     old = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(HEAD))
-    ho = next(o for o in bpy.data.objects if o not in old and o.name.startswith("HUM_F_NKD_Head_B_Mesh") and "LOD" not in o.name)
+    ho = next(o for o in bpy.data.objects if o not in old and o.name.startswith(f"{BODY}_NKD_Head_B") and "LOD" not in o.name)
     H = load(ho)
-    k = H["C"][:, 2] < 1.60
+    k = H["C"][:, 2] < 1.60 * HS
     H["T"], H["C"] = H["T"][k], H["C"][k]
 FORE = [IX[b] for b in BONES if any(k in b for k in ("Elbow", "Wrist", "Finger", "Thumb", "Cup"))]
 fore = B["W"][:, FORE].sum(1)[B["T"]].mean(1) > 0.5
-near_ = (B["C"][:, 2] > 1.20) & ~fore
+near_ = (B["C"][:, 2] > 1.20 * HS) & ~fore
 BT, BC = B["T"][near_], B["C"][near_]
 UPARM = [IX[b] for b in BONES if b.startswith("Shoulder_")]
 bt_arm = B["W"][:, UPARM].sum(1)[BT].mean(1) > 0.5              # her upper arm, not her torso
@@ -84,13 +87,14 @@ if opts.get("synthetic", "1") == "1":
     POSES.update(sl.standard_poses(rig))
     POSES.update({k: v for k, v in sl.body_poses(rig).items() if k.startswith(("arms", "spine", "crouch"))})
     POSES.update(sl.upper_poses(rig))
-skel = anim_poses.Skeleton("HUM_F")
-for tag in opts.get("loops", "idle,walk,run,sprint").split(","):
-    if tag:
-        an = anim_poses.Animation(ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae")
-        step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
-        for t in np.arange(0, an.length, step):
-            POSES[f"{tag}-{t:.2f}"] = (an, float(t))
+skel = anim_poses.Skeleton(BODY)
+# every animation set that wears the body's mesh (anim_poses.loop_files: on Body Type 1 the elf's loops as well as the
+# human's, 2026-12-15); a pose is <loop>-<t> for the body's own rig and <rig>:<loop>-<t> for another
+for label, tag, _rig, path in anim_poses.loop_files(BODY, [t for t in opts.get("loops", "idle,walk,run,sprint").split(",") if t]):
+    an = anim_poses.Animation(path)
+    step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
+    for t in np.arange(0, an.length, step):
+        POSES[f"{label}-{t:.2f}"] = (an, float(t))
 if "poses" in opts:
     POSES = {k: v for k, v in POSES.items() if k in opts["poses"].split(",") or k == "rest"}
 for o in bpy.data.objects:

@@ -1,0 +1,18 @@
+{
+ "source": "projects/dojo/md/dress-run5.glb",
+ "welded": 0,
+ "open_edges": 0,
+ "nonmanifold_edges": 0,
+ "band_faces": 6592,
+ "dress_faces": 34840,
+ "tris": 41924,
+ "sharp_edges": 1296,
+ "thicken": "blender",
+ "crossings_self": {
+  "DJ_Dress": 34,
+  "DJ_Obi": 0
+ },
+ "crossings_between": {
+  "DJ_Dress/DJ_Obi": 10591
+ }
+}

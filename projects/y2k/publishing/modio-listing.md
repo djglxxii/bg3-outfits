@@ -25,7 +25,7 @@ decisions are under "Review questions" at the end.
   - Type: **Equipment**
   - Equipment: **Armor** (proposed here; the live Derethee and Aerobics pages, read 2026-11-25, have **Other**
     instead, and Aerobics **For Fun** as a second type)
-  - Character Customisation: **Body Type 1**
+  - Character Customisation: **Body Type 1**, **Body Type 3** (from 1.0.0.28)
   - Races: **Human**, **Elf**, **Half-Elf**, **Drow**, **Tiefling**
     - Read from the 1.0.0.22 pak's race maps (2026-11-25): all three items give their own fit to
       Human, Elf/Drow, Half-Elf and Tiefling Female, and the parent's look to the other races.
@@ -47,9 +47,9 @@ below, word for word, since 1.0.0.17.
 
 ## Short summary
 
-A Y2K street outfit: a fitted white cropped tee, baggy grey cargo jeans stacked over chunky sneakers, and oval sunglasses with a gold waist chain. For Body Type 1 (humans, elves, half-elves, drow and tieflings). In a handbag in the Tutorial Chest.
+A Y2K street outfit: a fitted white cropped tee, baggy grey cargo jeans stacked over chunky sneakers, oval sunglasses and a gold waist chain. For Body Types 1 and 3 (humans, elves, half-elves, drow and tieflings). In a handbag in the Tutorial Chest.
 
-(247 characters; mod.io allows 250.)
+(249 characters; mod.io allows 250. From 1.0.0.28, with Body Type 3; "and oval sunglasses with a gold waist chain" became "oval sunglasses and a gold waist chain" to fit.)
 
 ## Full description
 
@@ -72,13 +72,14 @@ All three come in the **Y2K Street Handbag**, a fuzzy pink-and-white handbag wai
 - **The sunglasses and chain take the Underwear slot,** in place of underwear, so they show with camp clothes on. Worn without camp clothes, they're all your character has on.
 - **One pair of sunglasses fits every face.** They're shaped to the middle of the game's range, so on some faces they sit a little closer or farther out.
 - **Dye them as you like.** Every piece takes the game's dyes except the lenses, which stay brown. If none of them is quite the colour you're after, my [Roll a Dye](https://www.nexusmods.com/baldursgate3/mods/27293) lets you mix your own and watch it on the outfit as you go. It needs BG3 Script Extender; the Y2K Street Outfit doesn't.
-- **Fitted for Body Type 1** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
+- **Fitted for Body Types 1 and 3** humans, elves, half-elves, drow and tieflings. Other races and body types wear the game's standard camp clothes, camp shoes and underwear instead.
+- **Karlach's shoulder plates poke through the tee a little.** A darker dye on the tee hides it best.
 - **Existing saves work.** The Y2K Street Handbag turns up in the Tutorial Chest of a game already under way, too. For easy access to that chest once you've left the Nautiloid, try my [Tutorial Chest: Camped Out](https://mod.io/g/baldursgate3/m/tutorial-chest-camped-out), which keeps a copy of it in your camp's Traveller's Chest. Take the handbag out of it, because that chest clears whatever is left inside each time you load. It's optional: the Y2K Street Outfit doesn't need it.
 - **Removing the mod from a campaign in progress** is at your own risk, as the game warns.
 
 ### Want another body type?
 
-Every body type needs its own fitting, and doing them all up front is too much work, so this outfit starts with Body Type 1. If you'd like another one supported, please post a comment in the **Discussion** area and say which body type and race you play. If enough people are interested, I'll consider adding it.
+Every body type needs its own fitting, and doing them all up front is too much work, so this outfit covers Body Types 1 and 3 for now. If you'd like another one supported, please post a comment in the **Discussion** area and say which body type and race you play. If enough people are interested, I'll consider adding it.
 
 ### Credits
 
@@ -117,6 +118,12 @@ Hirelings 2 found this):
 For the file's changelog on mod.io:
 
 > First release. A Y2K street outfit as three items fitted for Body Type 1 humans, elves, half-elves, drow and tieflings: the Cropped Lettuce-Hem Tee, the Cargo Jeans and Sneakers, and the Sunglasses and Waist Chain, in the Y2K Street Handbag in the Tutorial Chest.
+
+## Update note, Body Type 3
+
+For the file's changelog on mod.io:
+
+> Adds Body Type 3. Humans, elves, half-elves, drow and tieflings of that build now wear all three items. Nothing changes for Body Type 1.
 
 ## Release record
 

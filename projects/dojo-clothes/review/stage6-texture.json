@@ -1,0 +1,36 @@
+{
+ "texels": 7814007,
+ "fill_percent": 46.6,
+ "looks": {
+  "red": 5811026,
+  "white": 825108,
+  "obi": 1081790,
+  "gold": 96083
+ },
+ "colours_linear": {
+  "Cloth_Primary": [
+   0.7252,
+   0.0149,
+   0.024
+  ],
+  "Cloth_Secondary": [
+   1.0,
+   0.9683,
+   0.8951
+  ],
+  "Leather_Primary": [
+   0.0268,
+   0.0237,
+   0.0268
+  ],
+  "Metal_Primary": [
+   0.9489,
+   0.564,
+   0.1096
+  ]
+ },
+ "clear_block": [
+  256,
+  3904
+ ]
+}

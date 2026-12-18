@@ -694,6 +694,14 @@ def build_assets(project: Path, m: dict, src: Path, scratch: Path, found: dict) 
                 attr(param, "ExportAsPreset", str(parameter not in authored["locked_colors"]), "bool")
                 attr(param, "IsColor", "True", "bool")
                 attr(param, "GroupName", "02 Colour")
+            for parameter, value in authored.get("scalars", {}).items():
+                param = node(material, "ScalarParameters")
+                attr(param, "ParameterName", parameter)
+                attr(param, "Value", float(value), "float")
+                attr(param, "BaseValue", float(value), "float")
+                attr(param, "Enabled", "True", "bool")
+                attr(param, "ExportAsPreset", "False", "bool")
+                attr(param, "GroupName", "")
             return material
         material = cloth_material(mat_id, label + "_Material")
         def add_texture(target: ET.Element, prefix: str, kind: str, fmt: str) -> None:

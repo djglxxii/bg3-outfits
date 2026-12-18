@@ -1,0 +1,4 @@
+{
+ "CW_SuitTop": "CW_SuitTop: 10421 verts, influences {1: 15, 2: 2293, 3: 7190, 4: 923}, Chest_M 0.29, Root_M 0.19, Spine2_M 0.13, Spine1_M 0.12, Scapula_L 0.08, Scapula_R 0.08, Hip_R_Twist_01 0.05, Hip_L_Twist_01 0.05, Neck_M 0.01, Shoulder_R_Twist_01 0.01, Shoulder_L_Twist_01 0.01",
+ "CW_SuitCollar": "CW_SuitCollar: 3648 verts, influences {1: 6, 2: 204, 3: 2992, 4: 446}, Chest_M 0.45, Neck_M 0.40, Scapula_L 0.05, Scapula_R 0.05, Head_M 0.05, Shoulder_R_Twist_01 0.00, Shoulder_L_Twist_01 0.00"
+}

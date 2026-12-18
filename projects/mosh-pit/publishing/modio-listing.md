@@ -53,15 +53,16 @@ Faerûn has a bard on every corner and not one decent mosh pit. Dress for one an
 ### What's in the crate
 
 - **Mosh Pit Crop Top and Cutoffs** (camp clothes): a sleeveless indigo V-neck crop top with raw cut edges and five pin badges, over faded blue denim cutoffs with ripped fronts, ripped back pockets, frayed hems and the pocket bags hanging out below, held up by a wide black leather belt with a pewter buckle. Look for the natural 20 pressed into the back of the belt.
+- **Mosh Pit Crop Top** and **Mosh Pit Cutoffs** (camp clothes): the same top and the same cutoffs as items of their own, for wearing either one with something else.
 - **Mosh Pit Wraps and Glove** (Underwear slot): a long black leather glove and a buckled strap for the right arm, a black-and-cream striped wrap with leather bracelets and brass bangles for the left, and cream cloth tapes around both thighs, crossed on the right.
 - **Mosh Pit Buckle Boots** (camp shoes): scuffed black leather boots to mid-calf, four buckled straps on each, on thick lugged soles.
 
-All three come in the **Mosh Pit Milk Crate**, a scuffed red milk crate with a few records in it, waiting in the **Tutorial Chest**.
+All five come in the **Mosh Pit Milk Crate**, a scuffed red milk crate with a few records in it, waiting in the **Tutorial Chest**.
 
 ### Good to know
 
-- **All three are camp wear.** The crop top and cutoffs go in the camp clothing slot and the boots in the camp shoes slot. None gives any Armour Class.
-- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras.
+- **All five are camp wear.** The crop top and cutoffs, together or on their own, go in the camp clothing slot and the boots in the camp shoes slot. None gives any Armour Class.
+- **Made as a full costume.** The pieces are fitted to each other and meant to be worn together, not mixed with other mods' clothes. Underwear slot items are optional extras. Where it can be done, pieces are also split into their own camp clothes items for players who want them on their own; not every slot can be split.
 - **The wraps and glove take the Underwear slot,** in place of underwear, so they show with camp clothes on. Wear them with the crop top and cutoffs, or with anything else that leaves the arms and thighs bare. Worn without camp clothes, they're all your character has on.
 - **Want a piece in another slot?** My [Camp Clothes Tailor](https://www.nexusmods.com/baldursgate3/mods/25968) copies a piece's look onto a new item for another slot, so you can wear camp clothes in the armour slot, for example. Or use your favourite transmog mod. The Mosh Pit Outfit needs neither, but the Tailor needs BG3 Script Extender.
 - **Dye them as you like.** Every piece takes the game's dyes.
@@ -107,6 +108,12 @@ For the file's changelog on mod.io:
 For the file's changelog on mod.io:
 
 > Adds Body Type 3. Humans, elves, half-elves, drow and tieflings of that build, Karlach included, now wear all three items. Nothing changes for Body Type 1.
+
+## Update note, split pieces
+
+For the file's changelog on mod.io:
+
+> Adds the Mosh Pit Crop Top and the Mosh Pit Cutoffs as camp clothes items of their own, for Body Types 1 and 3, in the Milk Crate beside the full outfit. Nothing else changes.
 
 ## Release record
 

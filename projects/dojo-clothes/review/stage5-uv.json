@@ -1,0 +1,172 @@
+{
+ "size": 4096,
+ "margin_px": 8,
+ "density_relative": {
+  "main": 1.0,
+  "trim": 1.0,
+  "obi": 0.8
+ },
+ "pieces": {
+  "DJ_Dress": {
+   "still_not_discs": 0,
+   "seam_edges": 1411,
+   "islands": 22,
+   "smart_faces": 0
+  },
+  "DJ_Panels": {
+   "still_not_discs": 0,
+   "seam_edges": 2189,
+   "reunwrapped_angle_based": 5775,
+   "reunwrapped_smart": 5775,
+   "uneven_islands": [
+    {
+     "faces": 5643,
+     "group": "main",
+     "min": 0.85,
+     "max": 2.24,
+     "area_share_off_0_8_to_1_25": 0.0,
+     "off_faces_centre_mm": [
+      63,
+      -153,
+      593
+     ]
+    },
+    {
+     "faces": 57,
+     "group": "main",
+     "min": 0.23,
+     "max": 1.83,
+     "area_share_off_0_8_to_1_25": 0.395,
+     "off_faces_centre_mm": [
+      -160,
+      72,
+      611
+     ]
+    }
+   ],
+   "islands": 177,
+   "smart_faces": 0
+  },
+  "DJ_Obi": {
+   "still_not_discs": 0,
+   "seam_edges": 938,
+   "islands": 18,
+   "smart_faces": 0
+  }
+ },
+ "groups": {
+  "main": {
+   "area_cm2": 10731.2,
+   "texels_per_m": 2436,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  },
+  "trim": {
+   "area_cm2": 451.7,
+   "texels_per_m": 2436,
+   "face_density_p5": 0.99,
+   "face_density_p95": 1.01
+  },
+  "obi": {
+   "area_cm2": 3102.1,
+   "texels_per_m": 1949,
+   "face_density_p5": 0.98,
+   "face_density_p95": 1.02
+  }
+ },
+ "fill_percent": 46.6,
+ "left_overlap_cells": 6,
+ "zero_area_faces": 0,
+ "flipped_faces_left": 0,
+ "flipped_triangles_left": 1,
+ "flipped_right": 0,
+ "loops_outside_0_1": 0,
+ "overlap_pairs": [
+  [
+   [
+    "DJ_Panels",
+    "main",
+    [
+     -177,
+     -50,
+     605
+    ]
+   ],
+   [
+    "DJ_Panels",
+    "main",
+    [
+     -175,
+     -49,
+     605
+    ]
+   ]
+  ],
+  [
+   [
+    "DJ_Panels",
+    "main",
+    [
+     -176,
+     -50,
+     619
+    ]
+   ],
+   [
+    "DJ_Panels",
+    "main",
+    [
+     -175,
+     -50,
+     619
+    ]
+   ]
+  ],
+  [
+   [
+    "DJ_Panels",
+    "main",
+    [
+     -176,
+     -50,
+     633
+    ]
+   ],
+   [
+    "DJ_Panels",
+    "main",
+    [
+     -174,
+     -50,
+     633
+    ]
+   ]
+  ]
+ ],
+ "stretched_islands": [
+  {
+   "piece": "DJ_Panels",
+   "group": "main",
+   "faces": 5643,
+   "centre_mm": [
+    90,
+    -115,
+    898
+   ],
+   "min": 0.85,
+   "max": 2.24
+  },
+  {
+   "piece": "DJ_Panels",
+   "group": "main",
+   "faces": 57,
+   "centre_mm": [
+    -168,
+    82,
+    612
+   ],
+   "min": 0.17,
+   "max": 1.83
+  }
+ ]
+}

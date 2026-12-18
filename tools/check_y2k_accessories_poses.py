@@ -13,7 +13,7 @@ Deformed in numpy (the game's linear blend skinning). Per pose, for the chain:
 - crossings with the jeans and the tee, with the arms and hands, and with itself (rest's taken off).
 For the glasses: rigid by construction; the check is that every vertex carries Head_M 1.0 (but one of the lenses', hidden in the
 wire, 0.992: tools/skin_y2k_accessories.py); stray is how far that takes any vertex from where the head alone would (mm).
-Poses: rest, check_garment's eight, skinlib's body poses, the sit-like ones, then the game's HUM_F loops every `step` seconds.
+Poses: rest, check_garment's eight, skinlib's body poses, the sit-like ones, then the game's loops of every set that wears the body every `step` seconds.
 """
 import json
 import sys
@@ -35,7 +35,9 @@ LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_
 SIDES = int(opts.get("sides", 12))
 RADIUS = float(opts.get("radius", 1.6))
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = opts.get("body", "HUM_F")                   # another body: its refitted workbench (tools/refit_y2k.py)
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
+HS = max((body.matrix_world @ v.co).z for v in body.data.vertices) / 1.573   # heights below are Body Type 1's, scaled to the body
 chain = bpy.data.objects[opts.get("chain", "Y2K_WaistChain")]
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
@@ -60,7 +62,7 @@ def load(o):
 
 C, B = load(chain), load(body)
 NOTTORSO = [IX[b] for b in BONES if any(k in b for k in ("Shoulder", "Elbow", "Wrist", "Finger", "Thumb", "Cup", "Knee", "Ankle", "Toes", "Head", "Neck"))]
-inner = (B["W"][:, NOTTORSO].sum(1)[B["T"]].mean(1) < .3) & (B["C"][:, 2] > 1.0) & (B["C"][:, 2] < 1.45)
+inner = (B["W"][:, NOTTORSO].sum(1)[B["T"]].mean(1) < .3) & (B["C"][:, 2] > 1.0 * HS) & (B["C"][:, 2] < 1.45 * HS)
 BT = B["T"][inner]
 ARMS = [IX[b] for b in BONES if any(k in b for k in ("Elbow", "Wrist", "Finger", "Thumb", "Cup"))]
 AT = B["T"][B["W"][:, ARMS].sum(1)[B["T"]].mean(1) > .5]
@@ -76,13 +78,14 @@ POSES = {"rest": []}
 if opts.get("synthetic", "1") == "1":
     POSES.update(sl.standard_poses(rig))
     POSES.update(sl.body_poses(rig))
-skel = anim_poses.Skeleton("HUM_F")
-for tag in opts.get("loops", "idle,walk,run,sprint").split(","):
-    if tag:
-        an = anim_poses.Animation(ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae")
-        step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
-        for t in np.arange(0, an.length, step):
-            POSES[f"{tag}-{t:.2f}"] = (an, float(t))
+skel = anim_poses.Skeleton(BODY)
+# every animation set that wears the body's mesh (anim_poses.loop_files: on Body Type 1 the elf's loops as well as the
+# human's, 2026-12-15); a pose is <loop>-<t> for the body's own rig and <rig>:<loop>-<t> for another
+for label, tag, _rig, path in anim_poses.loop_files(BODY, [t for t in opts.get("loops", "idle,walk,run,sprint").split(",") if t]):
+    an = anim_poses.Animation(path)
+    step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
+    for t in np.arange(0, an.length, step):
+        POSES[f"{label}-{t:.2f}"] = (an, float(t))
 if "poses" in opts:
     POSES = {k: v for k, v in POSES.items() if k in opts["poses"].split(",") or k == "rest"}
 for o in bpy.data.objects:

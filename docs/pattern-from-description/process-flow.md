@@ -33,7 +33,7 @@ It does not change AGENTS.md, the skills or the main outfit workflow.
 | 1 | Read the item | my reading of the chosen item from the image: what it is, its parts, what to drop | Is this reading right? |
 | 2 | Brief | body measured; the brief to the tailor as a draft (customer's voice, body numbers only) | Send this brief? |
 | 3 | Tailor | the pattern, recorded word for word; a summary and the tailor's questions | Answer its questions, or go to the build sheet? |
-| 3a | Answers | the answers as a draft, written as the customer, suited to the game body without saying so | Send these answers? (then back to 3) |
+| 3a | Answers | the answers as a draft, written as the customer, suited to the game body without saying so; sent by resuming the tailor's session for that piece (`--resume`, the user 2026-12-17) | Send these answers? (then back to 3) |
 | 4 | Translation pass | the build sheet: the numbers that define the look, the four bins, a route for every part, open points | (none: goes straight to 5) |
 | 5 | Build sheet | the sheet shown with every open point listed | Approve the sheet, routes included? Every open point answered first |
 | 6 | Machinist job | the job sheet for each part the sheet routes to MD (workshop notes, avatar, fabric in words); MD restarted by the user, dialog watcher started by me | Send this job sheet? |

@@ -583,6 +583,8 @@ Where the item hides regions of the second body (Karlach wears HUM_FS over TIF_F
 the hidden regions' faces are masked rather than dropped, and the final snap skips vertices that are inside on purpose.
 Before that the pass moved pieces 69-617 mm (Dragon Officer 1.0.0.18). A dress cut from a Larian garment takes its
 weights from that garment's own version for the new body (`skin_dragon_officer_tunic.py --body=HUM_FS`).
+For low-rise trousers `--hidden-outside=0.010` is enough: the strong tiefling's tail root stands 40 mm inside the
+garment on TIF_F too, where it passed in game, and 0.020 pushed the seat out 44 mm [measured, Y2K].
 
 ## 5. Check and review
 
@@ -715,6 +717,21 @@ synthetic poses miss what a body's own gait does: the gnome's walk and run moved
 far enough to sink the bow knots 30 mm into her shoulders, which no synthetic pose showed (gnome plan
 §12).
 
+- **Carry a weight zone by the garment's own landmark, not by the body's joints.** Zones set by height on the first
+  body (a jeans' crotch mix) and carried by the joints landed wrong on a body with a different crotch height: the
+  baggy jeans' crotch seam sat 3 cm over the mix's start on Body Type 1 and under it on Body Type 3, and stretched
+  10.7x in a sprint (Body Type 1: 5.1). Placed from the garment's own crotch: 7.9, edges over 3x from 316 to 178
+  against Body Type 1's 171 [measured, `tools/skin_y2k_jeans.py --body`]. Scaling the knee and ankle fans with the
+  limb changed nothing.
+- **What lies on a shoe follows the shoe.** Stacked hems carried by the body's field crossed the larger shoes (231
+  and 128 pairs); given the shoe's foot transform below the ankle (`--foot=<garment>:<sole>` in `tools/refit_y2k.py`)
+  both cleared. Start the blend higher than the default when the shoe has a collar: from 0.10-0.17 m the collar turned
+  over on itself (40 pairs), from 0.15-0.22 m it didn't [measured; Y2K Body Type 3, passed in game as 1.0.0.28].
+- **The strong female heads are the feminine heads made 1.107 as wide**, at the same depth and height: 31 of the 34
+  (HUM/ELF/HEL/TIF_FS) take a rigid face piece scaled 1.107 across. Three are their own meshes with fuller noses
+  (Karlach, HUM_FS_A, TIF_FS_A: bridge and pads 6-10 mm in), and need their own fit [measured,
+  `tools/measure_y2k_heads.py --shift-to --xscale`, `tools/fit_y2k_glasses_body.py`].
+
 ## 7. Cloth on the new body
 
 - **Cloth is chosen per body.** A body whose mesh has no cloth part gets a visual with one object and no
@@ -838,3 +855,15 @@ Type 1 elves have their own locomotion and half-elves move with the human loops,
 and a human or half-elf (`cloth.md` §11). Then look at a character of each body already released, to show nothing
 changed for them. Ask about running as well as walking: the back of the knee is where a second body
 shows what the gait poses miss.
+
+**Karlach is her own check on every Body Type 3 item** [in game, Y2K 1.0.0.25-1.0.0.28]:
+- **Her built-in dirt can draw a band on our cloth.** Her character visual sets `Dirt` 0.05 on every CHAR_BASE
+  material she wears; on a pair of jeans it drew a mottled band round both legs that no other character showed.
+  `"scalars": {"Dirt_AO_Sharpness": 0}` in the item's `art/material.json` cleared it (cost: no battle grime on that
+  item). Found by live tests through Script Extender (`Renderable.ActiveMaterial:SetScalar`, on the world entity; the
+  character sheet draws its own copy). Vertex colour, masking and her other meshes were ruled out first
+  (`failure-modes.md`, "In game").
+- **Her shoulder plates can't be masked** (`TIF_FS_NKD_Body_Karlach_A_MetalParts`), so a top must clear them, and a
+  test at rest doesn't predict it: of six of Larian's camp tops, the one that measured worst at rest covers them in
+  game (it is thicker at the shoulder), and ours at 0 mm shows them slightly in her idle. Judge it in game or in her
+  idle. A padded shoulder is the route to study; widening the sleeve made it worse in pose checks, three times.

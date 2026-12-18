@@ -166,6 +166,14 @@ for p, w in enumerate(SHRINK):
     if abs(w - 100) > .05:
         pattern_api.SetWidthShrinkagePercentage(p, w); pattern_api.SetHeightShrinkagePercentage(p, w)
 log["shrink"] = SHRINK
+try:
+    COLL
+except NameError:
+    COLL = []
+for p, c in enumerate(COLL):                     # additional collision thickness, mm: lapped layers come out stacked
+    if c:
+        pattern_api.SetAddlThicknessCollision(p, c)
+log["collision_mm"] = COLL
 utility_api.SetSimulationQuality(0, 0)
 def export(name):
     e = ApiTypes.ImportExportOption()
@@ -182,7 +190,7 @@ export_api.ExportZPrjW(ZPRJ, False)
 result = log
 """
 """Sew PAIRS, give every piece FABRIC (a .zfab path), particle distance PD (mm) and its LAYER, freeze FROZEN, set
-SHRINK (optional, % per piece: `shrinkage`), then
+SHRINK (optional, % per piece: `shrinkage`) and COLL (optional, additional collision thickness in mm per piece), then
 simulate on the CPU solver to each frame count in STEPS, writing the thin drape as DRAPE + "start" / + str(n) + ".obj",
 and save ZPRJ."""
 
@@ -317,7 +325,19 @@ def seam_runs(lines, total, corners, c1, c2, slack=4.0):
     at c2, in the line's own direction; and the edge's length."""
     a, b = corners[c1], corners[c2]
     fwd = (b - a) % total                     # the edge's length going forward from c1
-    if fwd > total / 2:                       # c1 -> c2 runs backward round the outline
+    # which way round: by the corners' numbers when they are neighbours (an edge longer than half the outline, the
+    # Crosswind back facing's seam to the back, 2026-12-17, went the short way round the other three edges), else the
+    # shorter way
+    n_c = len(corners)
+    i1 = int(c1[1:]) if c1[1:].isdigit() else None
+    i2 = int(c2[1:]) if c2[1:].isdigit() else None
+    if i1 is not None and i2 is not None and n_c > 2 and (i1 + 1) % n_c == i2:
+        backward = False
+    elif i1 is not None and i2 is not None and n_c > 2 and (i2 + 1) % n_c == i1:
+        backward = True
+    else:
+        backward = fwd > total / 2
+    if backward:                              # c1 -> c2 runs backward round the outline
         L, sign = (a - b) % total, -1
     else:
         L, sign = fwd, 1

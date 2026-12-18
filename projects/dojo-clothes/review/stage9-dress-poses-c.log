@@ -1,0 +1,18 @@
+BlenderMCP addon registered
+OUT 2 pieces, 1 pairs within 5 cm, body 16068 visible triangles
+OUT rest: {'DJ_Dress self': 34, 'DJ_Dress x body': 139, 'DJ_Dress x arm': 41}
+OUT idle         115 frames: {'DJ_Dress x arm': ('115fr', 123, 8.3), 'DJ_Dress x body': ('115fr', 379, 11.0)}
+OUT walk         20 frames: {'DJ_Dress self': ('20fr', 772, None), 'DJ_Dress x arm': ('20fr', 86, 18.2), 'DJ_Dress x body': ('20fr', 884, 25.7)}
+OUT ELF_F:idle   40 frames: {'DJ_Dress self': ('40fr', 12, None), 'DJ_Dress x arm': ('40fr', 275, 21.3), 'DJ_Dress x body': ('40fr', 378, 13.0), 'DJ_Obi x arm': ('5fr', 26, 14.1)}
+OUT ELF_F:walk   20 frames: {'DJ_Dress self': ('20fr', 1651, None), 'DJ_Dress x arm': ('20fr', 232, 19.0), 'DJ_Dress x body': ('20fr', 1115, 29.2)}
+OUT all: 57 s
+OUT WORST DJ_Dress self                          {'n': 1651, 'pose': 'ELF_F:walk@1.7', 'at': [0.025, -0.136, 0.697]}
+OUT WORST DJ_Dress x arm                         {'n': 275, 'pose': 'ELF_F:idle@1.8', 'at': [0.116, -0.06, 1.377], 'mm': 19.2, 'mm_max': 21.3, 'mm_pose': 'ELF_F:idle@3.1'}
+OUT WORST DJ_Dress x body                        {'n': 1115, 'pose': 'ELF_F:walk@1.7', 'at': [-0.004, -0.08, 0.773], 'mm': 29.2, 'mm_max': 29.2, 'mm_pose': 'ELF_F:walk@1.7'}
+OUT WORST DJ_Obi x arm                           {'n': 26, 'pose': 'ELF_F:idle@1.0', 'at': [0.12, -0.021, 1.301], 'mm': 13.7, 'mm_max': 14.1, 'mm_pose': 'ELF_F:idle@1.1'}
+OUT wrote projects\dojo-clothes\review\stage9-dress-poses-c.json
+BlenderMCP addon unregistered
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+Read blend: "C:\src\Outfits\reference\game\workbench\dojo.blend"
+
+Blender quit

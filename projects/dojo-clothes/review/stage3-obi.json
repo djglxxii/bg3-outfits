@@ -1,0 +1,44 @@
+{
+ "tris": 20840,
+ "crossings_self": {
+  "DJ_Obi": 0,
+  "DJ_Dress": 34,
+  "DJ_Panels": 1350
+ },
+ "crossings_between": {
+  "DJ_Obi/DJ_Dress": 86,
+  "DJ_Dress/DJ_Panels": 34
+ },
+ "crossings_body": 0,
+ "padding": {
+  "thick_mm_min": 0.88,
+  "thick_mm_max": 17.73,
+  "top_z": 1.2995,
+  "bottom_z": 1.2445
+ },
+ "z": [
+  1.185,
+  1.3
+ ],
+ "thick_mm": 4.0,
+ "gap_mm": 1.0,
+ "ring_cut_mm": 0.5,
+ "bridge_mm": 18.16,
+ "chord_out_mm": 1.44,
+ "bridge_at": {
+  "deg": 87.5,
+  "z": 1.231
+ },
+ "girth_mid_mm": 800.1,
+ "front_y": 0.143,
+ "back_y": -0.086,
+ "skin_mm": {
+  "min": 9.9,
+  "median": 24.2,
+  "max": 46.08
+ },
+ "clearance_mm": {
+  "DJ_Dress": 2.21,
+  "DJ_Panels": 2.68
+ }
+}

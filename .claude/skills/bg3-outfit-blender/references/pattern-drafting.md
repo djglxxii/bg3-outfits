@@ -181,6 +181,26 @@ Laplacian solve by conjugate gradients in numpy, started from the drawn flat; ab
 15 mm of centre-back flare folded in under the seat; 5 mm did not (`projects/tangerine-tide/pattern/drape-v1.json`).
 A fitted knit tee's proportions are in `marvelous-designer.md` §8, "A fitted knit tee on the game body".
 
+**Bust shaping on a stiff front goes in a seam.** On a leather jacket a dart ending near the bust point let the
+drape cup each bust point; the redraft carries the shaping in a curved seam over the outer bust, a front strip and a
+side-front, with no darts (`marvelous-designer.md` §11; measured in MD, not seen in game). A full bust adjustment
+changes the side seams and armholes, so the back and sleeves are drafted to match, not the front alone.
+
+**Cutting a form from the body's mesh** (moulage; `tools/dojo_pattern.py`, 2026-12-16):
+- Weld HUM_F's split vertices first (`remove_doubles`, 0.2 mm; 250 of them): unwelded, the shoulder fell apart
+  into front and back parts after the armhole cut.
+- Slice the body by its faces (`patternlib.slice_points`), never by vertices near a height: its leg rings are
+  sparse, some vertex slices were empty, and a waist ring came out 495 mm round where it is 662.
+- Walk a boundary in loop order to measure along it; points sorted by x double back on a jagged cut.
+- Keep a cut line on the surface it cuts and true it (30 rounds of neighbour averaging, seam lines fixed). An edge
+  that comes from a front/back switch instead of a zero crossing is a sawtooth.
+
+**Laying a flat pattern's lines on the figure is not solved over the bust** (three attempts, stopped;
+`tools/crosswind_bodysuit_lines.py`). A warp from the flat piece straight into 3D cut through the torso. Flat to flat
+(the figure's half taken off flat by `patternlib.flatten`, lines lifted back) worked on the back, within 1-2 cm; the
+front's flat creased over the bust (-27% to +30%), so lines landed on the wrong layer. A smoothed copy was worse.
+Cut the region above and below the bust first, or place the lines another way [mine].
+
 ## 5. The pattern sheet
 
 `patternlib.sheet(pattern, path)` draws every piece at 1 px per mm, each seam's two edges in one colour with its
@@ -217,6 +237,14 @@ things no better: stop and look at what the remaining high point rests on.
 
 **Measure a seam in both directions and trim its ends.** A registered edge that runs past its partner reads as a gap
 (3.75 mm at one end; 0 mm throughout after 5 mm was trimmed from each end).
+
+**A drape that rides up, clings or moulds the body is the pattern's fit.** Read the stretch by piece and the ease
+at each girth before changing fabric, friction or stiffness (`marvelous-designer.md` §10).
+
+**A tilt against the floor is not yet a fault.** A skirt measured 2.4 cm higher at the back band and 3.4 cm at the
+back hem, went back to the tailor for it, and in game the user saw it "fairly level": the eye judges a band against
+the body's waist and seat, and about 6 degrees front to back doesn't show [in game, Pattern Test Skirt]. Look at it
+on the body from the side before calling it one.
 
 **The user's look at the drape in Marvelous Designer is a gate of its own** ("Looks natural. I see no obvious
 problems.", 2026-12-09): carry that outline into the finished garment, and narrow a neighbour before changing it.

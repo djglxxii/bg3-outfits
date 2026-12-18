@@ -75,7 +75,8 @@ A piece:
   have made before is looked up, not re-invented). `by` is one of: `ours` (a recipe from a released outfit: `from` is
   a script in the table's rows for that kind; a new design reruns it with new numbers), `cut` (from Larian's or a
   mod's garment, named in `from`), `md` (drafted and draped in Marvelous Designer), `with` (made as part of another
-  piece or only painted on it: `from` is that piece's id). `kind` is the table section looked in, by its heading. A
+  piece or only painted on it: `from` is that piece's id), `tailor` (the blind tailor experiment, only on the user's
+  word: `from` is the path of the approved build sheet, `docs/pattern-from-description/<piece>-build-sheet.md`). `kind` is the table section looked in, by its heading. A
   `cut` or `md` piece of a kind the table has recipes for says in `why_not_ours` why none of them serves.
 - `fit`: hangs, tight, taut or rigid. A piece that does two (fitted over the bust, hanging below) is two entries or
   says which part does which in `fit_note`.
@@ -109,6 +110,15 @@ From the first file the inspector read cold (Tangerine Tide, 2026-12-11):
 - Hardware is sized on the object, not from the painted views (one flat ring read 9 cm edge-on and 5 cm face-on).
 - Check the inspector's own reading of the picture against an enlarged crop: it miscounted stripes and swapped left
   and right.
+
+From the Dojo and Crosswind files (2026-12-16 and 17), arithmetic the inspector had to do for us:
+- A guard or gusset behind a zip is sewn to one edge only: sewn to both, the zip can't open. Then check the opening
+  against what passes through it (a 350 mm stand collar over a head of about 560 mm).
+- One panel sewn to both crossed fronts closes a wrap into a ring that can't come off; and something besides the sash
+  must hold the crossover.
+- A strap riveted at both ends with sliders on it is written as separate lengths.
+- A piece held "by tension to the belt" has no hold when the belt is in another item: each item holds its own pieces.
+- Check the inspector's route advice too: it assumed a leotard had legs.
 
 ## The inspector
 

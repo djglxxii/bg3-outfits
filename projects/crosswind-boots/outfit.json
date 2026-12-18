@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "module": "CrosswindBoots",
+  "name": "Crosswind Leggings and Boots",
+  "author": "djgLXXII",
+  "description": "An original camp-boots outfit.",
+  "version": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "uuid": "ee5aa6f7-6923-41f3-9dcf-45466925a969",
+  "template_uuid": "29684ed0-a9bd-45bb-b61a-91d22aa69549",
+  "display_handle": "h624fef06g47c5g44d0g9c3bga73e18cf4663",
+  "description_handle": "h154cfd91gfac0g46fegb8dcg433d24cadfd1",
+  "kind": "camp-boots",
+  "slot": "boots",
+  "using": "ARM_Camp_Shoes",
+  "parent_template": "6bb7a595-7646-48a9-9c44-d39f16c1c5cb",
+  "rarity": "Common",
+  "value": 1,
+  "weight": 1,
+  "armor_class": null,
+  "icon": "Item_ARM_Leather_3",
+  "treasure_table": "TUT_Chest_Potions",
+  "bodies": [
+    "HUM_F",
+    "HUM_M"
+  ]
+}

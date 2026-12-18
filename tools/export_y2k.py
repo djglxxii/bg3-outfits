@@ -19,7 +19,11 @@ Armature (references/blender-recipes.md section 4). The workbench is never saved
   counted (projects/y2k-accessories/review/stage3-model.json).
 
   blender.cmd --background reference/game/workbench/y2k.blend --python-exit-code 1 --python tools/export_y2k.py
-      -- [--item jeans|tee|accessories]
+      -- [--item jeans|tee|accessories] [--black: a black COLOR_0 on every mesh, as Larian's garments (exportlib)]
+  Body Type 3 (2026-12-15): the same on reference/game/workbench/y2k-fs.blend (tools/refit_y2k.py, then the three skin
+      scripts with --body=HUM_FS --save) with --body HUM_FS, then tools/make_lods.py ... body=HUM_FS. The glasses there are
+      the same pair made wider (tools/fit_y2k_glasses_body.py), so their wires and rims cross as Body Type 1's do: the
+      counts come from Body Type 1's model report (measured equal on both workbenches, 668 and 926).
 """
 import json
 import sys
@@ -33,7 +37,7 @@ import exportlib as xl  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ONLY = ARGS[ARGS.index("--item") + 1] if "--item" in ARGS else None
-BODY = "HUM_F"
+BODY = ARGS[ARGS.index("--body") + 1] if "--body" in ARGS else "HUM_F"
 
 # item: (project slug, its collections, [(mesh name's ending, pieces in export order), ...])
 ITEMS = {
@@ -58,4 +62,4 @@ UNIQUE = {"Y2K_WaistTab", "Y2K_Fly", "Y2K_BackLoop", "Y2K_Patch", "Y2K_Button"} 
 for key, (slug, collections, meshes) in ITEMS.items():
     if ONLY in (None, key):
         xl.export_item(ROOT / "projects" / slug, collections, meshes, body=BODY, material="Y2K_Export",
-                       unique=UNIQUE, apart=APART, joints=JOINTS.get(key, ({}, {})))
+                       unique=UNIQUE, apart=APART, joints=JOINTS.get(key, ({}, {})), black="--black" in ARGS)

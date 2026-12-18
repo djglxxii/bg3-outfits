@@ -12,7 +12,7 @@ triangles. Per pose:
 - body: crossings with the skin that shows (the body without the item's masked regions), split into hands and arms, torso
   and shins; hands: how many of a hand's vertices are inside the cloth and how deep;
 - stretch: the shell's edge lengths against rest, 99th percentile and largest (skinlib.edge_stretch).
-Poses: rest, check_garment's eight, skinlib's foot poses and the leg poses of body_poses, then the game's HUM_F loops
+Poses: rest, check_garment's eight, skinlib's foot poses and the leg poses of body_poses, then the game's loops of every set that wears the body
 every `step` seconds (tools/anim_poses.py), named <loop>-<t>.
 """
 import json
@@ -39,7 +39,9 @@ LOOPS = dict(idle="IDLE_Still_Peace_01", walk="LOCO_Walk_F_Peace_01", run="LOCO_
 # body hide regions by COLOR_0 green (docs/outfit-art-workflow.md): feet 150.5, shins 36, knees 15, thighs 185
 GREEN = dict(feet=150.5, shins=36.0, knees=15.0, thighs=184.5)
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = opts.get("body", "HUM_F")                   # another body: its refitted workbench (tools/refit_y2k.py)
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
+HS = max((body.matrix_world @ v.co).z for v in body.data.vertices) / 1.573   # heights below are Body Type 1's, scaled to the body
 BONES = [b.name for b in rig.data.bones]
 IX = {b: k for k, b in enumerate(BONES)}
 
@@ -76,7 +78,7 @@ ARMB = [IX[b] for b in BONES if any(k in b for k in ("Shoulder", "Elbow", "Wrist
 HANDB = {s: [IX[b] for b in BONES if b.endswith("_" + s) and any(k in b for k in ("Wrist", "Finger", "Thumb"))] for s in "LR"}
 armw = B["W"][:, ARMB].sum(1)
 hand = {s: np.flatnonzero(B["W"][:, HANDB[s]].sum(1) > 0.6) for s in "LR"}
-part_of = np.where(armw[B["T"]].mean(1) > 0.5, "arms", np.where(B["C"][:, 2] > 0.6, "torso", "shins"))
+part_of = np.where(armw[B["T"]].mean(1) > 0.5, "arms", np.where(B["C"][:, 2] > 0.6 * HS, "torso", "shins"))
 BT = B["T"][shown]
 BPART = part_of[shown]
 B["C"] = B["C"][shown]
@@ -90,13 +92,14 @@ if opts.get("synthetic", "1") == "1":
     POSES.update({k: v for k, v in sl.body_poses(rig).items() if k.startswith(("crouch", "kneel", "leg-", "spine-"))})
 else:
     POSES["rest"] = []
-skel = anim_poses.Skeleton("HUM_F")
-for tag in opts.get("loops", "idle,walk,run,sprint").split(","):
-    if tag:
-        an = anim_poses.Animation(ROOT / f"reference/game/anims/HUM_F_Rig_DFLT_{LOOPS[tag]}.dae")
-        step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
-        for t in np.arange(0, an.length, step):
-            POSES[f"{tag}-{t:.2f}"] = (an, float(t))
+skel = anim_poses.Skeleton(BODY)
+# every animation set that wears the body's mesh (anim_poses.loop_files: on Body Type 1 the elf's loops as well as the
+# human's, 2026-12-15); a pose is <loop>-<t> for the body's own rig and <rig>:<loop>-<t> for another
+for label, tag, _rig, path in anim_poses.loop_files(BODY, [t for t in opts.get("loops", "idle,walk,run,sprint").split(",") if t]):
+    an = anim_poses.Animation(path)
+    step = float(opts.get("step", 0.1)) * (5 if tag == "idle" else 1)
+    for t in np.arange(0, an.length, step):
+        POSES[f"{label}-{t:.2f}"] = (an, float(t))
 if "poses" in opts:
     POSES = {k: v for k, v in POSES.items() if k in opts["poses"].split(",") or k == "rest"}
 for o in bpy.data.objects:                              # bone_mats updates the scene once per move
@@ -146,7 +149,7 @@ for name, v in POSES.items():
     fold, legs = [], []
     for i, j in T[SHELL].overlap(T[SHELL]):
         if i < j and not (sets[i] & sets[j]):
-            if C[i][0] * C[j][0] < 0 and min(abs(C[i][0]), abs(C[j][0])) > 0.004 and max(C[i][2], C[j][2]) < 0.90:
+            if C[i][0] * C[j][0] < 0 and min(abs(C[i][0]), abs(C[j][0])) > 0.004 and max(C[i][2], C[j][2]) < 0.90 * HS:
                 legs.append((i, j))
             elif (i, j) not in rest_self:
                 fold.append((i, j))
@@ -156,7 +159,7 @@ for name, v in POSES.items():
     elif fold:
         res["fold"] = dict(pairs=len(fold), mm=deepest(V[SHELL], s0["T"], [i for i, _ in fold], T[SHELL]), at=where(C, [i for i, _ in fold]))
     # how far the legs overlap: in 1 cm cells of (y, z)
-    L, R = (V[SHELL][(s0["P"][:, 0] * sg > 0.004) & (s0["P"][:, 2] < 0.80)] for sg in (1, -1))
+    L, R = (V[SHELL][(s0["P"][:, 0] * sg > 0.004) & (s0["P"][:, 2] < 0.80 * HS)] for sg in (1, -1))
     grid = {}
     for p in L:
         k = (int(p[1] * 100), int(p[2] * 100))
@@ -180,7 +183,7 @@ for name, v in POSES.items():
                 res["legs"][n[4:]] = len(cross)
         for m in names[a + 1:]:
             pr = T[n].overlap(T[m])
-            lr = [(i, j) for i, j in pr if M[n]["C"][i][0] * M[m]["C"][j][0] < 0 and abs(M[n]["C"][i][0]) > 0.02 and M[n]["C"][i][2] < 0.9]
+            lr = [(i, j) for i, j in pr if M[n]["C"][i][0] * M[m]["C"][j][0] < 0 and abs(M[n]["C"][i][0]) > 0.02 and M[n]["C"][i][2] < 0.9 * HS]
             if lr:
                 res["legs"][f"{n[4:]} x {m[4:]}"] = len(lr)
                 lrs = set(lr)

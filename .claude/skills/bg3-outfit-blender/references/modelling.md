@@ -297,6 +297,14 @@ game has two cravats.
   and there is no mesh to review. Change the mesh only for what shows in game. The Harlequin monocle went this way
   after a full refit had been briefed (the user: "is all that necessary?"), then got small touches of its own.
 
+- **A game garment is a cut source for a change of length or hem, not for a new shape.** Moving every vertex of a
+  coarse two-walled skirt (873 vertices, rows uneven, hem not level) onto another profile failed three times: 736, 411
+  and 128 faces through the body, the inner wall through the outer, a ragged hem. Its triangles sag between vertices
+  that clear, and a vertex's wall can't be told reliably on rolls and creases [measured,
+  `tools/create_santa_enchantress_skirt.py`]. Use `meshlib.stretch_to_hem` for length; anything more is a new garment.
+- **Pull and measure a cut source before it is shown to the user as a choice.** A "skirt" picked from its picture
+  turned out to be a waist peplum, 100-123 cm from the floor.
+
 ### Working on the game's mesh
 
 A game garment is not a clean mesh. Read these before the first pass over one.
@@ -998,6 +1006,23 @@ gate refuses crossings (`tools/create_sock_hop_collar_fur.py`; Sock Hop 1.0.0.16
 - Cost: 14,400 triangles (25,400 for full fur) on a dress drawing 43,900, at every distance, since an item with a cloth
   mesh has no distance versions. Tell the user ("Which triangles show"). Anything laid over the cards must see them
   (Pitfalls: rays miss parts seen edge-on).
+
+**A fur trim on a garment** (band, roll and cards; Santa's Enchantress, measured in Blender, not released):
+- **Cut the band from the garment's own outer face**, along one line of a field: f = min(height / W_hem, distance to
+  the slit / W_slit), cut at f = 1. Offset it 0.4 mm, round its thickness to nothing at the top line and give the hem a
+  lip (`tools/create_santa_enchantress_skirt_fur.py`: 7,194 triangles, 0 crossings). A patch cut at a height has a
+  boundary there that a hem finder reads as hem; and where a top line closes flat, remove the lip faces by the vertex
+  each roll vertex was made round, not by which corner they touch.
+- **Lay a fur roll's sections in radial planes where its edge turns sharply** (a sweetheart V, a cup corner). Built
+  square to the edge it folded over itself, 486 self crossings; each section in its own plane round the torso's axis,
+  0 (`tools/create_santa_enchantress_bustier_fur.py`).
+- **A card's sprite UVs follow its winding.** A face wound against its sprite cell is mapped mirrored (u to 1 - u), or
+  the export counts a folded UV triangle. Keep the sprite's place in a 3D corner attribute: a FLOAT2 corner attribute
+  is a UV layer to Blender, and the export reads the first one (`tools/uv_santa_enchantress.py`).
+- **Fur cards raise two Divine errors of their own** (`failure-modes.md`, "Divine and the builder"), and their
+  vertices can pass 65,535: put the fur and what lies on it in a second mesh of the item.
+- A four-tuft sprite sheet from the image model, on a transparent ground, replaced the code-drawn strands [not seen
+  in game].
 
 ## Symmetry: left first
 

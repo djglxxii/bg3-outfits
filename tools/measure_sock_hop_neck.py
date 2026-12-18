@@ -12,6 +12,11 @@ workbench's axes (x left, y forward, z up); azimuth 0 = front, 90 = her left.
   blender.cmd --background reference/game/workbench/sock-hop.blend --python-exit-code 1
       --python tools/measure_sock_hop_neck.py
 
+Another body (the Harlequin choker's gnome fit, 2026-12-17): open that body's reference blend and pass
+  -- --body=GNO_F --heads=<dir of its heads' glTFs> --out=<npz> --report=<json>
+Every height (the grid, the body's top edge window, the chin test) moves by her Neck_M joint's height and depth less
+Body Type 1's (1.5612, -0.0290), so the same place on the neck is read. Defaults leave Body Type 1's run unchanged.
+
 Arrays: names; Z, AZ; r[h, iz, ia] (NaN: no hit), cy[iz] (the centre's y); prof[h, iz] (front y at x = 0);
 seam_az, seam_z (the body's top edge).
 """
@@ -27,22 +32,28 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADS = ROOT / "reference/game/workbench/build-aerobics-sweatbands/heads"
-OUT = ROOT / "reference/game/workbench/build-sock-hop-scarf/neck.npz"
-REPORT = ROOT / "projects/sock-hop-dress/review/stage3-neck.json"
+_OPT = dict(a[2:].split("=", 1) for a in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+            if a.startswith("--") and "=" in a)
+BODY = _OPT.get("body", "HUM_F")
+HEADS = ROOT / _OPT.get("heads", "reference/game/workbench/build-aerobics-sweatbands/heads")
+OUT = ROOT / _OPT.get("out", "reference/game/workbench/build-sock-hop-scarf/neck.npz")
+REPORT = ROOT / _OPT.get("report", "projects/sock-hop-dress/review/stage3-neck.json")
+_rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+_neck = _rig.matrix_world @ _rig.data.bones["Neck_M"].head_local
+DZ, DY = (0.0, 0.0) if BODY == "HUM_F" else (round(_neck.z - 1.5612, 4), round(_neck.y + 0.0290, 4))
 # measure_y2k_heads runs its measurement on import; take only its glTF loader
 src = (ROOT / "tools/measure_y2k_heads.py").read_text(encoding="utf-8")
 ns = {"__file__": str(ROOT / "tools/measure_y2k_heads.py")}
 exec(src[:src.index("def tree(")], ns)
 load = ns["load"]
 
-Z = np.round(np.arange(1.470, 1.6201, .002), 4)
+Z = np.round(np.arange(1.470, 1.6201, .002) + DZ, 4)
 AZ = np.arange(0, 360, 5)
-PROF_Z = np.round(np.arange(1.480, 1.6501, .001), 4)
+PROF_Z = np.round(np.arange(1.480, 1.6501, .001) + DZ, 4)
 
 
 def body_mesh():
-    o = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+    o = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
     bm = bmesh.new()
     bm.from_mesh(o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh())
     bm.transform(o.matrix_world)
@@ -53,8 +64,8 @@ def body_mesh():
     if Q:
         Q = np.array(Q)
         F = np.vstack([F.reshape(-1, 3)] + [Q[:, [0, 1, 2]], Q[:, [0, 2, 3]]])
-    seam = np.array([v.co for v in bm.verts if v.is_boundary and v.co.z > 1.49 and abs(v.co.x) < .07
-                     and -.09 < v.co.y < .07])
+    seam = np.array([v.co for v in bm.verts if v.is_boundary and v.co.z > 1.49 + DZ and abs(v.co.x) < .07
+                     and -.09 + DY < v.co.y < .07 + DY])
     return (P, F), seam
 
 
@@ -82,7 +93,7 @@ for i, z in enumerate(Z):
     cy[i] = last
 
 names, R, PROF = [], [], []
-for f in sorted(HEADS.glob("*_F_NKD_Head_*.gltf")):
+for f in [f for f in sorted(HEADS.glob("*_F_NKD_Head_*.gltf")) if "Damaged" not in f.stem]:   # an NPC variant (GNO_F_E_Damaged)
     M = load(f)
     head = M["Mesh"] if "Mesh" in M else M[""]
     t = tree(body, head)
@@ -115,14 +126,15 @@ chin = []
 for p in PROF:
     ok = ~np.isnan(p)
     zs, ys = PROF_Z[ok], p[ok]
-    throat = ys[zs < 1.53].max() if (zs < 1.53).any() else np.nan
-    k = np.where((zs > 1.53) & (ys > throat + .015))[0]
+    throat = ys[zs < 1.53 + DZ].max() if (zs < 1.53 + DZ).any() else np.nan
+    k = np.where((zs > 1.53 + DZ) & (ys > throat + .015))[0]
     chin.append(float(zs[k[0]]) if len(k) else None)
-rep = {"heads": len(names), "names": names, "centre_y": {f"{z:.3f}": round(float(c), 4) for z, c in zip(Z[::5], cy[::5])},
+rep = {"body": BODY, "shift_z_y": [DZ, DY], "heads": len(names), "names": names, "centre_y": {f"{z:.3f}": round(float(c), 4) for z, c in zip(Z[::5], cy[::5])},
        "chin_z": dict(zip(names, chin)),
        "seam_z_front_side_back": [round(float(seam[np.argmin(abs(seam_az - a)), 2]), 4) for a in (0, 90, 180)]}
 sp = {}
 for z in (1.49, 1.50, 1.51, 1.52, 1.53, 1.54, 1.55, 1.56, 1.57, 1.58):
+    z = round(z + DZ, 4)
     i = int(np.argmin(abs(Z - z)))
     row = {}
     for a in (0, 30, 60, 90, 120, 150, 180):

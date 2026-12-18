@@ -47,6 +47,9 @@ the one-bone trap · 6. UVs · 7. Metal and tinted glass · 8. Crossings by desi
   loop by 28 mm or more, and the front between the thighs' middles clears the hands by 9 mm, on a thigh that lifts.
   Run `tools/check_hip_gear_hands.py` on every belt-hung piece before the plan promises it. Relocate once; if it is
   still in the way, drop it (the user: "don't try and force it"). The Dragon Officer book and satchel were dropped so.
+  Measured again with a 110 x 95 x 30 mm pouch on a belt, all eight loops, 375 frames: frames with a hand inside it at
+  62 degrees off the front 36, on the side seam 41, at 110 degrees 27, at 135 degrees (behind the hip) 5, in the human
+  run only. Making it 18 mm deep changed 36 to 32: depth hardly matters (`tools/check_crosswind_blockout.py`).
 - **Flat hardware and loose cloth at the side of the hip are in the hands' path too.** Flat rings 8 mm proud were 0 to
   3.5 mm inside the hand in the walk, and an A-line skirt 20 mm off the side of the thigh 21.7 mm, human and elf
   [measured, `projects/tangerine-tide/review/blockout.json`, pass 2]. The user judges hand contact in game and accepts
@@ -280,6 +283,17 @@ Worked example: the Mulhorandi Priestess top, collar, cuffs and crown (`tools/cr
 - **A filled flask reads as glass without the glass material:** opaque, roughness 0.15, deep under the cap and
   brightest low on the bulb, on a dye channel of its own (`Custom_1`) [mine; passed in game on the Dragon Officer
   vial]. A bulb widest at its middle reads as a bauble; widest low, as a flask.
+
+- **A low-poly game ornament is an outline to follow, not a mesh to cut.** Larian's trumpet finial is 149 vertices
+  with a pyramid for its far end: cut through its widest ring it gave a jagged rim 6-17 mm from its axis, and a cavity
+  built from its outline collapsed. Turned on its outline instead (a flare to a 28 mm mouth, a rolled rim, a 1.2 mm
+  wall, a clapper): a clean cup, 0 crossings (`tools/create_santa_enchantress_skirt_bow.py`).
+- **A belt laid on a garment is not a belt laid on the body.** Three smoothings of the belt recipe misbehave on a
+  garment's surface: the section's convex hull bridged a flat front 7-10 mm off the cloth (read the garment's outer
+  face by rays instead); smoothing radius by angle pushed the band 7 mm out where the radius climbs fast (clip it to
+  the surface + 0.5 mm); "never in" row smoothing held it off a waist that turns in (drop it). Build the buckle
+  straight, not through the band's map; cast belt loops level from one vertical line, and refit them over the built
+  belt's outer face [measured, Santa's Enchantress].
 
 ## 11. Long and fingerless gloves
 

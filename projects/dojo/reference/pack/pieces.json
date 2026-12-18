@@ -1,0 +1,712 @@
+{
+ "outfit": "Dojo Outfit (Body Type 1)",
+ "file_version": "6: the user 2026-12-16 on the boots: 'go with whatever is easiest ... the back view probably has imagined details ... just the overall size and shape': one band (front view), plain red shaft, no black back panel, painted inner zip kept",
+ "source": "projects/dojo/reference/source/source.jpg (front and back views)",
+ "stations": {
+  "shoulder_bone": 148.3,
+  "bust_line": 139,
+  "v_bottom": 141,
+  "armhole_bottom": 134,
+  "natural_waist": 124,
+  "obi": [
+   118.5,
+   130
+  ],
+  "hip_line": 96.5,
+  "front_hem": 67,
+  "back_hem": 59,
+  "knee": 57,
+  "boot_top": 28,
+  "ankle_band": 17,
+  "ankle_bone": 8,
+  "wrist": "Wrist_L bone (arm is posed; measure along the forearm)",
+  "bracer_top": "wrist + 8 cm along the forearm [read]",
+  "panel_seam": 121,
+  "rope_knot": 146,
+  "rope_underarm_low": 135.5
+ },
+ "items": {
+  "dojo-clothes": {
+   "name": "Dojo Dress",
+   "slot": "camp clothes",
+   "half": "top",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": [],
+   "owns_bag": true
+  },
+  "dojo-boots": {
+   "name": "Dojo Boots",
+   "slot": "camp shoes",
+   "half": "bottom",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": []
+  },
+  "dojo-accessories": {
+   "name": "Dojo Bracers",
+   "slot": "Underwear",
+   "half": "optional extra",
+   "bodies": [
+    "HUM_F"
+   ],
+   "variants": []
+  }
+ },
+ "pieces": {
+  "bodice": {
+   "what": "Sleeveless kimono-front bodice: two fronts crossing left over right to a deep V, one back panel, deep armholes that show the bust's sides",
+   "object": "three cloth panels sewn at the shoulders and at short side seams below the armholes, draped from the shoulders",
+   "item": "dojo-clothes",
+   "evidence": "seen",
+   "evidence_note": "side seams below the armhole inferred: the back panel must join the fronts somewhere under the obi",
+   "route": {
+    "by": "md",
+    "kind": "Woven tops, jackets and coats",
+    "from": "drafted in Marvelous Designer",
+    "why_not_ours": "the table's woven tops are a denim vest, a buttoned tunic cut from a doublet and a padded jacket: none is a sleeveless crossed kimono front with open bust sides; the user chose MD (2026-12-16)"
+   },
+   "fit": "hangs",
+   "fit_note": "hangs from the shoulders, taut over the bust, held flat at the waist by the obi; the over (left) front is tied to the under (right) front by an inner himo under the obi (not modelled)",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:shoulders"
+    },
+    {
+     "by": "tension",
+     "to": "obi"
+    },
+    {
+     "by": "knot",
+     "to": "bodice.right_front"
+    }
+   ],
+   "count": {
+    "front_panels": 2,
+    "back_panels": 1,
+    "shoulder_seams": 2,
+    "side_seams": 2,
+    "inner_ties": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "the neck and front edges bound by the collar band; armholes turned, 8 mm",
+   "ends": [
+    "both front panels' lower edges end under the obi",
+    "the back panel's lower edge ends under the obi"
+   ],
+   "targets": {
+    "armhole_bottom": "armhole_bottom",
+    "v_bottom": "v_bottom",
+    "lower_edge": "obi",
+    "front_strip_at_bust_mm": 115,
+    "front_strip_note": "V edge to armhole edge at the bust line, incl. the collar band; made symmetric (source reads 125 left / 105 right)"
+   }
+  },
+  "collar_band": {
+   "what": "White collar band (eri) folded over the front edges and round the back neck",
+   "object": "one continuous strip, folded in half lengthwise over the raw edge and sewn",
+   "item": "dojo-clothes",
+   "evidence": "seen",
+   "evidence_note": "back of the neck hidden by her hair: continuous by how a kimono collar is made",
+   "route": {
+    "by": "with",
+    "from": "bodice"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "bodice"
+    }
+   ],
+   "count": {
+    "bands": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 3
+   },
+   "edge": "folded",
+   "ends": [
+    "each end finishes under the obi, at the foot of its front panel"
+   ],
+   "targets": {
+    "width_mm": 25
+   }
+  },
+  "front_panel": {
+   "what": "Front panel from under the obi to above the knee, slit to the obi both sides",
+   "object": "one flat double-faced cloth panel, straight hem, white binding down both long edges",
+   "item": "dojo-clothes",
+   "mesh": null,
+   "cloth": true,
+   "evidence": "seen",
+   "route": {
+    "by": "md",
+    "kind": "Skirts and dresses",
+    "from": "drafted with the bodice; panel shape and cloth set-up studied from Skirbie's Crimson Monarch (HUM_F_Modokawa_Dress_v6_Princess #23/#24, study only)",
+    "why_not_ours": "the table's skirts are a full flared circle skirt and a tunic dress skirt; this is two separate flat panels with open sides; the user picked Crimson Monarch to study (2026-12-16)"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "bodice.right_front"
+    },
+    {
+     "by": "tension",
+     "to": "obi"
+    }
+   ],
+   "count": {
+    "panels": 1,
+    "bound_edges": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "long sides bound white, 20 mm on both panels (the back reads 8-10 mm: made equal to the front); hem turned",
+   "ends": [
+    "top edge sewn to the under (right) front only, at panel_seam; the over front lies free on it",
+    "hem free"
+   ],
+   "targets": {
+    "top": "panel_seam",
+    "hem": "front_hem",
+    "width_mm": 225,
+    "width_note": "incl. binding, read 113 px at 1.98 mm/px"
+   },
+   "evidence_note": "the left (her left) bound edge is inferred: hidden under the side tail"
+  },
+  "back_panel": {
+   "what": "Back panel from under the obi to the knee, slit to the obi both sides",
+   "object": "one flat double-faced cloth panel, straight hem, white binding down both long edges",
+   "item": "dojo-clothes",
+   "mesh": null,
+   "cloth": true,
+   "evidence": "seen",
+   "route": {
+    "by": "md",
+    "kind": "Skirts and dresses",
+    "from": "drafted with the bodice; studied from Crimson Monarch #24 (study only)",
+    "why_not_ours": "as front_panel"
+   },
+   "fit": "hangs",
+   "held_by": [
+    {
+     "by": "seam",
+     "to": "bodice"
+    },
+    {
+     "by": "tension",
+     "to": "obi"
+    }
+   ],
+   "count": {
+    "panels": 1,
+    "bound_edges": 2
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 2
+   },
+   "edge": "long sides bound white, 20 mm on both panels (the back reads 8-10 mm: made equal to the front); hem turned",
+   "ends": [
+    "top edge sewn to the bodice back at panel_seam",
+    "hem free"
+   ],
+   "targets": {
+    "top": "panel_seam",
+    "hem": "back_hem",
+    "width_mm": 230,
+    "width_note": "right edge seen; left edge under the (not built) side tail: 205+ seen, 230 chosen"
+   },
+   "evidence_note": "the left (her left) bound edge is inferred: hidden under the side tail"
+  },
+  "obi": {
+   "what": "Wide obi round the natural waist, black with gold embroidery",
+   "object": "a level band of one width, wrapped once round, closed at the back under the cords",
+   "item": "dojo-clothes",
+   "evidence": "seen",
+   "evidence_note": "its closure is not seen: a wrapped obi's end tucked at the back by how they are worn",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_sock_hop_belt.py"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:waist"
+    },
+    {
+     "by": "fold",
+     "to": "obi"
+    },
+    {
+     "by": "tension",
+     "to": "obi_cords"
+    }
+   ],
+   "count": {
+    "wraps": 1
+   },
+   "thickness": {
+    "layers": 2,
+    "mm": 4
+   },
+   "edge": "folded",
+   "ends": [
+    "the outer end overlaps 150 mm and is tucked under itself at the centre back, held by the (drawn) cords"
+   ],
+   "targets": {
+    "band": "obi",
+    "width_mm": 115,
+    "offset_mm": {
+     "front": 11,
+     "back": 6,
+     "note": "stack under the obi: front = over front 2 + under front 2 + collar band 3 + seam allowances ~4; back = back 2 + seam ~4"
+    }
+   }
+  },
+  "obi_cords": {
+   "what": "Two gold cords round the obi at mid-height, tied in a flat knot at the front",
+   "object": "two round cords side by side, one flat knot at centre front",
+   "item": "dojo-clothes",
+   "evidence": "seen",
+   "evidence_note": "the knot is seen at the front; the back shows two parallel cords; drawn in the obi texture, not modelled (user 2026-12-16)",
+   "route": {
+    "by": "with",
+    "from": "obi"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "obi"
+    },
+    {
+     "by": "knot",
+     "to": "obi_cords"
+    }
+   ],
+   "count": {
+    "cords": 2,
+    "knots": 1,
+    "tails": 2
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 0,
+    "note": "drawn"
+   },
+   "edge": "round",
+   "ends": [
+    "drawn: the knot's two short tails end in the texture at the front"
+   ],
+   "targets": {
+    "height": "obi"
+   }
+  },
+  "rope": {
+   "what": "White twisted shoulder rope: a loop round each shoulder, crossed in an X on the back, one knot at the cross",
+   "object": "a thick twisted rope as a figure of eight: over the front of each shoulder, under the arm, up the back to the opposite shoulder; one knot binds the two runs where they cross",
+   "item": "dojo-clothes",
+   "evidence": "seen",
+   "evidence_note": "the run under the arm is inferred: the front shows the rope going down the outside of the bust towards the armpit",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_y2k_accessories.py"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "body:shoulders"
+    },
+    {
+     "by": "knot",
+     "to": "rope"
+    }
+   ],
+   "count": {
+    "loops": 2,
+    "knots": 1,
+    "strands_in_twist": 3
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 35
+   },
+   "edge": "round",
+   "ends": [
+    "both ends of the rope are inside the back knot"
+   ],
+   "targets": {
+    "diameter_mm": 35,
+    "knot": "rope_knot",
+    "knot_mm": [
+     37,
+     78
+    ],
+    "underarm_low": "rope_underarm_low",
+    "diameter_note": "35 mm on the back, ~43 mm read on the front shoulder"
+   },
+   "risk": "35 mm rope through the armpit meets the arm in arms-down idles: pose check on the elf and human loops"
+  },
+  "boots": {
+   "what": "Worn red leather low boots, shaft to the lower calf, round soft toe, leather sole, low stacked heel",
+   "object": "a shell over the foot with a straight shaft to about 28 cm and a dark turned top edge",
+   "item": "dojo-boots",
+   "evidence": "seen",
+   "route": {
+    "by": "cut",
+    "kind": "Shoes, boots and sandals",
+    "from": "Larian's Bard Shoes HUM_F_CLT_Bard_Footwear_A (#01): foot, sole and toe kept, slouched cuff cut off by a flat plane, straight shaft added",
+    "why_not_ours": "our boots are platform, lugged or heeled; the source is a flat soft ankle boot; the user chose Bard Shoes (2026-12-16)"
+   },
+   "fit": "rigid",
+   "held_by": [
+    {
+     "by": "fastener",
+     "to": "boots"
+    },
+    {
+     "by": "tension",
+     "to": "body:feet"
+    }
+   ],
+   "count": {
+    "per_foot": 1,
+    "openings_per_boot": 1,
+    "zips_per_boot": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "turned top edge, dark, 10 mm [read]",
+   "ends": [
+    "the shaft's top edge turned and lined"
+   ],
+   "targets": {
+    "top": "boot_top",
+    "heel_mm": 20
+   },
+   "evidence_note": "shaft height measured off the source (boot top 28 cm, ankle band 17 cm); first read as an ankle boot; the back view's black back panel, heel counter and second band are read as imagined (inconsistent with the front): not built (user 2026-12-16)",
+   "opens_note": "inner-side zip from the top edge to near the heel, painted only (no geometry), as on Tangerine Tide (user 2026-12-16)"
+  },
+  "ankle_band": {
+   "what": "Chunky white braided band round each ankle on the shaft",
+   "object": "a closed braided ring lying on the shaft",
+   "item": "dojo-boots",
+   "evidence": "seen",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_y2k_accessories.py"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "tension",
+     "to": "boots"
+    },
+    {
+     "by": "stitch",
+     "to": "boots"
+    }
+   ],
+   "count": {
+    "per_foot": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 12
+   },
+   "edge": "round",
+   "ends": [
+    "a closed ring: no ends"
+   ],
+   "targets": {
+    "height": "ankle_band"
+   }
+  },
+  "boot_cords": {
+   "what": "White cords: two from the ankle band crossing on the instep down to the welt each side, one across the toe",
+   "object": "round cords lying taut on the upper, their ends stitched under the welt and into the band",
+   "item": "dojo-boots",
+   "evidence": "seen",
+   "route": {
+    "by": "ours",
+    "kind": "Belts, straps and hardware",
+    "from": "tools/create_harlequin_straps.py"
+   },
+   "fit": "taut",
+   "held_by": [
+    {
+     "by": "stitch",
+     "to": "ankle_band"
+    },
+    {
+     "by": "stitch",
+     "to": "boots"
+    }
+   ],
+   "count": {
+    "instep_cords_per_foot": 2,
+    "toe_cords_per_foot": 1,
+    "crossings_per_foot": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 6
+   },
+   "edge": "round",
+   "ends": [
+    "each instep cord: top end into the ankle band, bottom end under the welt",
+    "the toe cord: both ends under the welt"
+   ],
+   "targets": {}
+  },
+  "bracers": {
+   "what": "Short fingerless gauntlets: leather cuff from the wrist up the forearm, white wrapped band at the wrist, back-of-hand piece to the knuckles",
+   "object": "a tube round the wrist and forearm continued as a shell over the back of the hand, open palm and fingers",
+   "item": "dojo-accessories",
+   "evidence": "user",
+   "evidence_note": "palm side not seen; a palm loop holds the back-of-hand piece (agreed by the user 2026-12-16)",
+   "route": {
+    "by": "ours",
+    "kind": "Gloves and arm pieces",
+    "from": "tools/create_harlequin_glove.py"
+   },
+   "fit": "tight",
+   "held_by": [
+    {
+     "by": "stretch",
+     "to": "body:wrist"
+    },
+    {
+     "by": "tension",
+     "to": "body:hand"
+    },
+    {
+     "by": "seam",
+     "to": "bracers"
+    }
+   ],
+   "count": {
+    "per_hand": 1,
+    "wrist_bands_per_hand": 1,
+    "palm_straps_per_hand": 1,
+    "palm_snaps_per_hand": 1
+   },
+   "thickness": {
+    "closed": true,
+    "mm": 3
+   },
+   "edge": "bound, 4 mm [read]",
+   "ends": [
+    "the cuff's top edge bound",
+    "the hand piece ends at the knuckles",
+    "the palm loop: one end sewn, the other closes with a painted snap at the palm side",
+    "the white wrist band: a closed bound ring"
+   ],
+   "targets": {
+    "top": "bracer_top",
+    "cuff_length_mm": 80,
+    "hand_piece_mm": 105
+   },
+   "route_note": "Harlequin's fingerless glove (a fork of the Mosh Pit glove) is the closer row (inspector); within the user's 'Mosh Pit/Harlequin glove cut short'"
+  }
+ },
+ "joins": [
+  {
+   "over": "obi",
+   "under": "bodice",
+   "where": "round the waist, over the bodice's lower edge",
+   "held": {
+    "by": "tension",
+    "to": "obi"
+   }
+  },
+  {
+   "over": "obi",
+   "under": "front_panel",
+   "where": "front, over the panel's seam to the bodice",
+   "held": {
+    "by": "tension",
+    "to": "obi"
+   }
+  },
+  {
+   "over": "obi",
+   "under": "back_panel",
+   "where": "back, over the panel's seam to the bodice",
+   "held": {
+    "by": "tension",
+    "to": "obi"
+   }
+  },
+  {
+   "over": "collar_band",
+   "under": "bodice",
+   "where": "the front edges and back neck",
+   "held": {
+    "by": "seam",
+    "to": "bodice"
+   }
+  },
+  {
+   "over": "bodice.left_front",
+   "under": "bodice.right_front",
+   "where": "the crossing below the V, down to the obi",
+   "held": {
+    "by": "tension",
+    "to": "obi"
+   }
+  },
+  {
+   "over": "rope",
+   "under": "bodice",
+   "where": "front of each shoulder, the back X and the knot",
+   "held": {
+    "by": "tension",
+    "to": "rope"
+   }
+  },
+  {
+   "over": "ankle_band",
+   "under": "boots",
+   "where": "round the shaft at the ankle",
+   "held": {
+    "by": "stitch",
+    "to": "boots"
+   }
+  },
+  {
+   "over": "boot_cords",
+   "under": "boots",
+   "where": "instep, sides and toe",
+   "held": {
+    "by": "stitch",
+    "to": "boots"
+   }
+  },
+  {
+   "over": "boot_cords",
+   "under": "ankle_band",
+   "where": "each instep cord's top end",
+   "held": {
+    "by": "stitch",
+    "to": "ankle_band"
+   }
+  },
+  {
+   "over": "bodice.right_front",
+   "under": "front_panel",
+   "where": "seam at panel_seam, under the obi",
+   "held": {
+    "by": "seam",
+    "to": "bodice.right_front"
+   }
+  },
+  {
+   "over": "bodice",
+   "under": "back_panel",
+   "where": "seam at panel_seam, under the obi",
+   "held": {
+    "by": "seam",
+    "to": "bodice"
+   }
+  },
+  {
+   "over": "obi",
+   "under": "collar_band",
+   "where": "both band ends at the front",
+   "held": {
+    "by": "tension",
+    "to": "obi"
+   }
+  },
+  {
+   "over": "bodice.left_front",
+   "under": "collar_band.right",
+   "where": "the crossing below the V",
+   "held": {
+    "by": "knot",
+    "to": "bodice.right_front"
+   }
+  },
+  {
+   "over": "rope",
+   "under": "bodice",
+   "where": "the armhole edges, front and back, and the bust side",
+   "held": {
+    "by": "tension",
+    "to": "rope"
+   }
+  },
+  {
+   "over": "bracers.wrist_band",
+   "under": "bracers",
+   "where": "the seam between cuff and hand piece",
+   "held": {
+    "by": "stitch",
+    "to": "bracers"
+   }
+  }
+ ],
+ "opens": {
+  "dojo-clothes": [
+   "(the obi cords are drawn: the obi comes off with them)",
+   "unwrap the obi",
+   "untie the rope's back knot and lift the loops off the shoulders",
+   "untie the inner himo",
+   "open the crossed fronts and slip the bodice off the shoulders"
+  ],
+  "dojo-boots": [
+   "undo the inner-side zip",
+   "pull the boot off over the heel"
+  ],
+  "dojo-accessories": [
+   "undo the palm snap and open the palm loop",
+   "slip each bracer off over the hand"
+  ]
+ },
+ "open_questions": [],
+ "not_built": [
+  {
+   "what": "side tail with ball and tassel",
+   "why": "on hold: the user will decide later (2026-12-16)"
+  },
+  {
+   "what": "hair ribbon",
+   "why": "on hold: the user will decide later"
+  },
+  {
+   "what": "war fan with its tassel and the lanyard with a pearl",
+   "why": "on hold: the user will decide later"
+  },
+  {
+   "what": "boot back panel, heel counter, second ankle band (back view only)",
+   "why": "the views disagree; the user: only the boots' overall size and shape matter"
+  }
+ ],
+ "stations_note": "cm above the sole. Body: HUM_F rest (body.json). Garment heights read off the source front view at 1.98 mm/px (back view 2.05) [read]",
+ "dye_channels": {
+  "1": "dress red (bodice, panels)",
+  "2": "white: collar band, panel bindings, rope, ankle bands, boot cords, bracer wrist band",
+  "3": "obi black",
+  "4": "gold: obi embroidery and drawn cords"
+ }
+}

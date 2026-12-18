@@ -1,0 +1,204 @@
+{
+  "_clearance": {
+    "HQ_StockingItem": {
+      "short": 2931,
+      "worst_mm": 1.3459743931889534,
+      "push_mm": 1.027121317962929,
+      "left_mm": 0.6170568449306302
+    },
+    "HQ_BootUpper": {
+      "short": 3582,
+      "worst_mm": 11.327205311506987,
+      "push_mm": 14.390291877718477,
+      "left_mm": 1.155815552920103
+    }
+  },
+  "HQ_Stocking": {
+    "vertices": 9216,
+    "moved_mm_median": 257.7055412517246,
+    "moved_mm_max": 369.28004482674015,
+    "edge_stretch_median": 0.766564619910208,
+    "edge_stretch_5_95": [
+      0.33423498954951647,
+      0.9622075305655553
+    ],
+    "clearance_change_mm_median": 0.26570784393697977,
+    "clearance_change_mm_95": 1.6723231819923967,
+    "inside_before": 1307,
+    "inside_after": 1030,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot; lifted off the body; gap floor",
+    "own_faces_crossing": [
+      0,
+      16
+    ]
+  },
+  "HQ_BootUpper": {
+    "vertices": 13070,
+    "moved_mm_median": 45.85234994070059,
+    "moved_mm_max": 122.84880814582597,
+    "edge_stretch_median": 0.8266823842118871,
+    "edge_stretch_5_95": [
+      0.23689948279325335,
+      1.021794578070877
+    ],
+    "clearance_change_mm_median": 3.5954294726252556,
+    "clearance_change_mm_95": 11.493955133482809,
+    "inside_before": 1049,
+    "inside_after": 153,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "foot; kept off the body+HQ_Stocking",
+    "own_faces_crossing": [
+      0,
+      48
+    ]
+  },
+  "HQ_BootSole": {
+    "vertices": 7984,
+    "moved_mm_median": 40.59554479519723,
+    "moved_mm_max": 57.25449688899825,
+    "edge_stretch_median": 0.8512407926534461,
+    "edge_stretch_5_95": [
+      0.7507077657825647,
+      1.018703882270396
+    ],
+    "clearance_change_mm_median": 2.007898408919573,
+    "clearance_change_mm_95": 10.068725794553757,
+    "inside_before": 1429,
+    "inside_after": 1594,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "sole (heights kept)",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HQ_BootStrap": {
+    "vertices": 3512,
+    "moved_mm_median": 97.37063827606462,
+    "moved_mm_max": 108.16688971488382,
+    "edge_stretch_median": 0.8285860357097503,
+    "edge_stretch_5_95": [
+      0.08527542092096636,
+      1.0178801063699268
+    ],
+    "clearance_change_mm_median": 1.8809029425028712,
+    "clearance_change_mm_95": 7.836479652905832,
+    "inside_before": 480,
+    "inside_after": 69,
+    "rigid": false,
+    "rigid_regions": null,
+    "rigid_scale": null,
+    "across_edge_length": null,
+    "moved_by": "on HQ_BootUpper",
+    "own_faces_crossing": [
+      0,
+      1508
+    ]
+  },
+  "HQ_BootZip": {
+    "vertices": 64,
+    "moved_mm_median": 112.39090990527451,
+    "moved_mm_max": 115.0384159046186,
+    "edge_stretch_median": 0.4633452197497522,
+    "edge_stretch_5_95": [
+      0.4633452197497434,
+      0.46334521974976106
+    ],
+    "clearance_change_mm_median": 4.306314745917916,
+    "clearance_change_mm_95": 4.9517679726704955,
+    "inside_before": 0,
+    "inside_after": 0,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": [
+      0.46334521974975196,
+      0.46144776883979294,
+      0.465242670659711
+    ],
+    "across_edge_length": null,
+    "moved_by": "on HQ_BootUpper; scaled x0.463 [0.461-0.465]; one scale x0.463 for the piece",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "HQ_BootBuckle": {
+    "vertices": 244,
+    "moved_mm_median": 97.05361739378607,
+    "moved_mm_max": 103.95316368460817,
+    "edge_stretch_median": 0.4646900239079255,
+    "edge_stretch_5_95": [
+      0.46469002390789943,
+      0.4646900239079478
+    ],
+    "clearance_change_mm_median": 2.0574891241267323,
+    "clearance_change_mm_95": 3.526709057041444,
+    "inside_before": 3,
+    "inside_after": 51,
+    "rigid": true,
+    "rigid_regions": null,
+    "rigid_scale": [
+      0.4646900239079258,
+      0.4594650386030134,
+      0.4699150092128382
+    ],
+    "across_edge_length": null,
+    "moved_by": "on HQ_BootStrap; scaled x0.465 [0.459-0.470]; one scale x0.465 for the piece",
+    "own_faces_crossing": [
+      0,
+      0
+    ]
+  },
+  "_crossings": {
+    "HQ_BootUpper x HQ_BootSole": [
+      0,
+      0
+    ],
+    "HQ_BootUpper x HQ_BootStrap": [
+      0,
+      347
+    ],
+    "HQ_BootUpper x HQ_BootZip": [
+      0,
+      0
+    ],
+    "HQ_BootUpper x HQ_BootBuckle": [
+      0,
+      152
+    ],
+    "HQ_BootSole x HQ_BootStrap": [
+      0,
+      0
+    ],
+    "HQ_BootSole x HQ_BootZip": [
+      0,
+      0
+    ],
+    "HQ_BootSole x HQ_BootBuckle": [
+      0,
+      0
+    ],
+    "HQ_BootStrap x HQ_BootZip": [
+      0,
+      53
+    ],
+    "HQ_BootStrap x HQ_BootBuckle": [
+      0,
+      58
+    ],
+    "HQ_BootZip x HQ_BootBuckle": [
+      0,
+      0
+    ]
+  }
+}

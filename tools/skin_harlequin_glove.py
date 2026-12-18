@@ -19,7 +19,8 @@ import skinlib as sl  # noqa: E402
 SAVE = "--save" in sys.argv
 ARM = ("Shoulder", "Elbow", "Wrist", "Finger")
 rig = bpy.data.objects["Armature"]
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+BODY = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--body=")), "HUM_F")   # GNO_F: gnome plan stage E
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 BW, BV = sl.vertex_weights(body), sl.world_verts(body)
 arm_bone = lambda b: (b.endswith("_R") or "_R_" in b) and any(k in b for k in ARM)      # noqa: E731
 share = lambda i: sum(x for b, x in BW[i].items() if arm_bone(b))                      # noqa: E731

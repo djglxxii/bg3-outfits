@@ -1,0 +1,79 @@
+BlenderMCP addon registered
+OUT 3 pieces, 3 pairs within 5 cm, body 16068 visible triangles
+OUT rest: {'DJ_Dress self': 35, 'DJ_Dress x body': 108, 'DJ_Dress x arm': 4, 'DJ_Dress x DJ_Panels': 15}
+OUT walk                   {'DJ_Panels x body': (17, 16.0), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT stride                 {'DJ_Panels x body': (136, 25.1), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT sit                    {'DJ_Panels self': (212, None), 'DJ_Panels x body': (823, 22.5), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT arms-raised            {'DJ_Dress x body': (6, 7.8), 'DJ_Dress x arm': (5, 13.9), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT arms-forward           {'DJ_Dress x body': (1, 5.0), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT pelvis-tilt            {'DJ_Dress x DJ_Panels': (11, None)}
+OUT pelvis-twist           {'DJ_Dress x DJ_Panels': (10, None)}
+OUT contrapposto           {'DJ_Dress x DJ_Panels': (18, None)}
+OUT arms-forward-75        {'DJ_Dress x body': (1, 5.8), 'DJ_Dress x arm': (44, 12.0), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT arms-forward-90        {'DJ_Dress x body': (4, 6.4), 'DJ_Dress x arm': (270, 15.4), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT arms-up-100            {'DJ_Dress x body': (2, 0.5), 'DJ_Dress x arm': (6, 1.5), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT arms-back-30           {'DJ_Dress x DJ_Panels': (12, None)}
+OUT arms-down-20           {'DJ_Dress x DJ_Panels': (12, None)}
+OUT spine-forward-25       {'DJ_Obi self': (11, None), 'DJ_Panels x body': (117, 0.0), 'DJ_Dress x DJ_Panels': (11, None)}
+OUT spine-back-15          {'DJ_Dress x DJ_Panels': (13, None)}
+OUT spine-side-15          {'DJ_Dress x DJ_Panels': (14, None)}
+OUT spine-twist-20         {'DJ_Dress x DJ_Panels': (13, None)}
+OUT leg-side-30            {'DJ_Panels x body': (6, 10.9), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT leg-back-20            {'DJ_Dress x DJ_Panels': (12, None)}
+OUT crouch                 {'DJ_Panels self': (291, None), 'DJ_Panels x body': (997, 18.6), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT kneel                  {'DJ_Panels self': (155, None), 'DJ_Panels x body': (622, 27.9), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT ankle-up-20            {'DJ_Dress x DJ_Panels': (12, None)}
+OUT ankle-up-25            {'DJ_Dress x DJ_Panels': (12, None)}
+OUT ankle-down-30          {'DJ_Dress x DJ_Panels': (12, None)}
+OUT ankle-roll-15          {'DJ_Dress x DJ_Panels': (12, None)}
+OUT ankle-roll-out-12      {'DJ_Dress x DJ_Panels': (12, None)}
+OUT toes-up-35             {'DJ_Dress x DJ_Panels': (12, None)}
+OUT toes-up-40             {'DJ_Dress x DJ_Panels': (12, None)}
+OUT toe-off                {'DJ_Dress x DJ_Panels': (12, None)}
+OUT raise-fwd-45           {'DJ_Dress x body': (1, 1.8), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT raise-side-33          {'DJ_Dress x arm': (5, 11.4), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT raise-side-60          {'DJ_Dress x body': (6, 7.8), 'DJ_Dress x arm': (5, 13.9), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT raise-side-80          {'DJ_Dress x body': (6, 8.9), 'DJ_Dress x arm': (6, 15.3), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT tpose-scap             {'DJ_Dress x body': (5, 2.5), 'DJ_Dress x arm': (5, 11.6), 'DJ_Dress x DJ_Panels': (12, None)}
+OUT neck-turn-40           {'DJ_Dress x DJ_Panels': (12, None)}
+OUT neck-down-25           {'DJ_Dress x DJ_Panels': (12, None)}
+OUT synthetic poses: 5 s
+OUT idle         115 frames: {'DJ_Dress x DJ_Panels': ('115fr', 19, None), 'DJ_Dress x arm': ('115fr', 221, 19.8), 'DJ_Dress x body': ('115fr', 37, 4.1)}
+OUT walk         20 frames: {'DJ_Dress x DJ_Panels': ('20fr', 16, None), 'DJ_Dress x arm': ('20fr', 175, 18.3), 'DJ_Dress x body': ('20fr', 28, 4.1), 'DJ_Panels x body': ('20fr', 23, 20.0)}
+OUT run          14 frames: {'DJ_Dress x DJ_Panels': ('14fr', 21, None), 'DJ_Dress x arm': ('11fr', 76, 9.8), 'DJ_Dress x body': ('14fr', 73, 5.2), 'DJ_Panels x body': ('14fr', 239, 28.9)}
+OUT sprint       13 frames: {'DJ_Dress x DJ_Panels': ('13fr', 18, None), 'DJ_Dress x arm': ('3fr', 20, 8.7), 'DJ_Dress x body': ('13fr', 69, 5.2), 'DJ_Panels self': ('6fr', 229, None), 'DJ_Panels x body': ('13fr', 720, 29.0)}
+OUT ELF_F:idle   40 frames: {'DJ_Dress x DJ_Panels': ('40fr', 22, None), 'DJ_Dress x arm': ('40fr', 312, 22.5), 'DJ_Dress x body': ('40fr', 34, 4.1), 'DJ_Obi x arm': ('4fr', 24, 13.8), 'DJ_Panels x body': ('40fr', 16, 17.6)}
+OUT ELF_F:walk   20 frames: {'DJ_Dress x DJ_Panels': ('20fr', 18, None), 'DJ_Dress x arm': ('20fr', 288, 24.2), 'DJ_Dress x body': ('20fr', 36, 4.3), 'DJ_Panels x arm': ('1fr', 21, 8.4), 'DJ_Panels x body': ('20fr', 25, 21.4)}
+OUT ELF_F:run    15 frames: {'DJ_Dress x DJ_Panels': ('15fr', 21, None), 'DJ_Dress x arm': ('15fr', 169, 17.6), 'DJ_Dress x body': ('15fr', 41, 4.3), 'DJ_Panels x body': ('15fr', 236, 29.7)}
+OUT ELF_F:sprint 13 frames: {'DJ_Dress x DJ_Panels': ('13fr', 16, None), 'DJ_Dress x arm': ('7fr', 63, 7.4), 'DJ_Dress x body': ('13fr', 135, 4.9), 'DJ_Obi x body': ('4fr', 46, 8.2), 'DJ_Panels self': ('8fr', 247, None), 'DJ_Panels x body': ('13fr', 795, 28.5)}
+OUT sneak        118 frames: {'DJ_Dress self': ('118fr', 89, None), 'DJ_Dress x DJ_Panels': ('118fr', 21, None), 'DJ_Dress x arm': ('118fr', 30, 8.1), 'DJ_Dress x body': ('118fr', 515, 8.2), 'DJ_Obi x DJ_Panels': ('118fr', 279, None), 'DJ_Obi x body': ('118fr', 329, 19.0), 'DJ_Panels self': ('118fr', 162, None), 'DJ_Panels x body': ('118fr', 924, 27.2)}
+OUT sneak_walk   89 frames: {'DJ_Dress x DJ_Panels': ('89fr', 18, None), 'DJ_Dress x arm': ('70fr', 90, 15.2), 'DJ_Dress x body': ('89fr', 96, 5.2), 'DJ_Obi x body': ('25fr', 66, 23.2), 'DJ_Panels self': ('38fr', 48, None), 'DJ_Panels x body': ('89fr', 606, 29.9)}
+OUT sneak_end    39 frames: {'DJ_Dress self': ('6fr', 78, None), 'DJ_Dress x DJ_Panels': ('39fr', 16, None), 'DJ_Dress x arm': ('18fr', 61, 10.0), 'DJ_Dress x body': ('39fr', 467, 8.2), 'DJ_Obi x DJ_Panels': ('5fr', 248, None), 'DJ_Obi x body': ('9fr', 309, 18.7), 'DJ_Panels self': ('33fr', 124, None), 'DJ_Panels x body': ('39fr', 903, 29.6)}
+OUT jump         6 frames: {'DJ_Dress self': ('4fr', 92, None), 'DJ_Dress x DJ_Panels': ('6fr', 17, None), 'DJ_Dress x arm': ('3fr', 272, 19.7), 'DJ_Dress x body': ('6fr', 502, 7.7), 'DJ_Obi x DJ_Panels': ('2fr', 95, None), 'DJ_Obi x body': ('4fr', 312, 21.5), 'DJ_Panels self': ('5fr', 143, None), 'DJ_Panels x body': ('6fr', 918, 26.9)}
+OUT landing      19 frames: {'DJ_Dress self': ('2fr', 26, None), 'DJ_Dress x DJ_Panels': ('19fr', 17, None), 'DJ_Dress x arm': ('10fr', 196, 19.5), 'DJ_Dress x body': ('19fr', 234, 8.4), 'DJ_Obi x body': ('3fr', 234, 22.0), 'DJ_Panels self': ('8fr', 120, None), 'DJ_Panels x body': ('17fr', 850, 29.2)}
+OUT fall         9 frames: {'DJ_Dress x DJ_Panels': ('9fr', 15, None), 'DJ_Dress x arm': ('1fr', 80, 12.8), 'DJ_Dress x body': ('9fr', 130, 4.5), 'DJ_Obi x DJ_Panels': ('4fr', 55, None), 'DJ_Obi x body': ('2fr', 82, 27.8), 'DJ_Panels self': ('6fr', 371, None), 'DJ_Panels x body': ('9fr', 1341, 29.6)}
+OUT pick_up      9 frames: {'DJ_Dress self': ('6fr', 38, None), 'DJ_Dress x DJ_Panels': ('9fr', 18, None), 'DJ_Dress x arm': ('3fr', 80, 13.7), 'DJ_Dress x body': ('9fr', 363, 10.3), 'DJ_Obi x body': ('6fr', 278, 24.4), 'DJ_Panels self': ('4fr', 224, None), 'DJ_Panels x body': ('9fr', 1075, 29.4)}
+OUT assist       31 frames: {'DJ_Dress self': ('14fr', 93, None), 'DJ_Dress x DJ_Panels': ('31fr', 22, None), 'DJ_Dress x arm': ('10fr', 211, 19.7), 'DJ_Dress x body': ('31fr', 502, 8.2), 'DJ_Obi x DJ_Panels': ('8fr', 94, None), 'DJ_Obi x body': ('14fr', 338, 24.2), 'DJ_Panels self': ('14fr', 179, None), 'DJ_Panels x arm': ('2fr', 40, 4.1), 'DJ_Panels x body': ('26fr', 894, 29.4)}
+OUT corpse       123 frames: {'DJ_Dress self': ('123fr', 113, None), 'DJ_Dress x DJ_Panels': ('123fr', 19, None), 'DJ_Dress x body': ('123fr', 515, 8.3), 'DJ_Obi x DJ_Panels': ('33fr', 142, None), 'DJ_Obi x body': ('123fr', 342, 24.6), 'DJ_Panels x body': ('123fr', 758, 27.1)}
+OUT inspect      321 frames: {'DJ_Dress self': ('269fr', 358, None), 'DJ_Dress x DJ_Panels': ('321fr', 22, None), 'DJ_Dress x arm': ('29fr', 238, 21.6), 'DJ_Dress x body': ('321fr', 842, 19.2), 'DJ_Obi x DJ_Panels': ('7fr', 43, None), 'DJ_Obi x body': ('279fr', 266, 24.2), 'DJ_Panels self': ('300fr', 190, None), 'DJ_Panels x arm': ('1fr', 69, 5.8), 'DJ_Panels x body': ('311fr', 953, 29.7)}
+OUT praying      107 frames: {'DJ_Dress x DJ_Panels': ('107fr', 24, None), 'DJ_Dress x arm': ('107fr', 302, 22.6), 'DJ_Dress x body': ('107fr', 73, 4.7), 'DJ_Panels x body': ('107fr', 462, 27.7)}
+OUT sit_ground   94 frames: {'DJ_Dress x DJ_Panels': ('94fr', 22, None), 'DJ_Dress x body': ('94fr', 197, 5.3), 'DJ_Panels self': ('94fr', 6, None), 'DJ_Panels x body': ('94fr', 786, 27.8)}
+OUT flowers      242 frames: {'DJ_Dress self': ('175fr', 102, None), 'DJ_Dress x DJ_Panels': ('242fr', 23, None), 'DJ_Dress x arm': ('81fr', 453, 24.8), 'DJ_Dress x body': ('242fr', 455, 17.6), 'DJ_Obi x DJ_Panels': ('26fr', 92, None), 'DJ_Obi x body': ('178fr', 332, 24.8), 'DJ_Panels self': ('136fr', 132, None), 'DJ_Panels x arm': ('7fr', 64, 4.6), 'DJ_Panels x body': ('213fr', 1003, 30.0)}
+OUT all: 213 s
+OUT WORST DJ_Dress self                          {'n': 358, 'pose': 'inspect@31.0', 'at': [-0.035, 0.142, 1.328]}
+OUT WORST DJ_Dress x DJ_Panels                   {'n': 24, 'pose': 'praying@4.1', 'at': [0.01, 0.047, 1.227]}
+OUT WORST DJ_Dress x arm                         {'n': 453, 'pose': 'flowers@18.5', 'at': [-0.086, 0.09, 1.404], 'mm': 19.2, 'mm_max': 24.8, 'mm_pose': 'flowers@19.1'}
+OUT WORST DJ_Dress x body                        {'n': 842, 'pose': 'inspect@31.0', 'at': [-0.002, 0.129, 1.303], 'mm': 14.4, 'mm_max': 18.8, 'mm_pose': 'inspect@31.3'}
+OUT WORST DJ_Obi self                            {'n': 11, 'pose': 'spine-forward-25', 'at': [0.037, -0.077, 1.297]}
+OUT WORST DJ_Obi x DJ_Panels                     {'n': 279, 'pose': 'sneak@3.4', 'at': [-0.003, 0.125, 1.188]}
+OUT WORST DJ_Obi x arm                           {'n': 24, 'pose': 'ELF_F:idle@1.0', 'at': [0.12, -0.022, 1.301], 'mm': 13.8, 'mm_max': 13.8, 'mm_pose': 'ELF_F:idle@1.0'}
+OUT WORST DJ_Obi x body                          {'n': 342, 'pose': 'corpse@8.1', 'at': [0.007, 0.115, 1.188], 'mm': 21.0, 'mm_max': 24.8, 'mm_pose': 'flowers@18.9'}
+OUT WORST DJ_Panels self                         {'n': 371, 'pose': 'fall@0.3', 'at': [0.015, 0.077, 1.132]}
+OUT WORST DJ_Panels x arm                        {'n': 69, 'pose': 'inspect@31.6', 'at': [0.094, 0.104, 0.891], 'mm': 5.8, 'mm_max': 5.8, 'mm_pose': 'inspect@31.6'}
+OUT WORST DJ_Panels x body                       {'n': 1341, 'pose': 'fall@0.1', 'at': [0.027, 0.094, 1.01], 'mm': 29.6, 'mm_max': 30.0, 'mm_pose': 'flowers@6.1'}
+OUT wrote projects\dojo-clothes\review\stage9-v5-poses.json
+BlenderMCP addon unregistered
+Blender 4.5.14 LTS (hash 62c1db4208e8 built 2026-09-15 01:33:49)
+Read blend: "C:\src\Outfits\reference\game\workbench\dojo.blend"
+
+Blender quit

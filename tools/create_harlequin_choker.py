@@ -12,6 +12,11 @@ Object: HQ_Choker (collection HQ_Motley, material HQ_Motley, HQ_Region 12 band, 
 
   blender.cmd --background reference/game/workbench/harlequin.blend --python-exit-code 1
       --python tools/create_harlequin_choker.py -- [--save]
+
+--oval=1 (gnome plan stage F, 2026-12-17): the band's edges are ovals by their own numbers, not the neck's traced outline.
+Another body (gnome plan, stage D, 2026-12-17): --body=GNO_F --neck=<neck.npz> --band-z=<m> --report=<json>, on that
+body's workbench. The neck field comes from tools/measure_sock_hop_neck.py --body=... over that body's heads; the band,
+ring and pendant keep their size (her neck is thicker than Body Type 1's, not thinner).
 """
 import json
 import math
@@ -32,6 +37,7 @@ SAVE = "--save" in ARGS
 OPT = dict(a[2:].split("=", 1) for a in ARGS if a.startswith("--") and "=" in a)
 MM = 0.001
 BAND_Z = float(OPT.get("band-z", 1.574))
+OVAL = OPT.get("oval") == "1"          # --oval=1: the band an oval of its own numbers (gnome plan stage F); Body Type 1's as shipped without it
 BAND_H, BAND_T, GAP = 18.0 * MM, 1.8 * MM, 1.5 * MM
 BEVEL = 0.5 * MM
 RING_R, RING_WIRE = 5.0 * MM, 1.0 * MM
@@ -48,7 +54,8 @@ GEM_OFF = 2.0 * MM              # the diamond's back off the largest neck and th
 GEM_W, GEM_H, GEM_T = 27.0 * MM, 30.0 * MM, 5.0 * MM
 CLASP_W, CLASP_H, CLASP_T = 9.0 * MM, 11.0 * MM, 1.2 * MM
 
-nk = np.load(ROOT / "reference/game/workbench/build-sock-hop-scarf/neck.npz")
+BODY = OPT.get("body", "HUM_F")
+nk = np.load(ROOT / OPT.get("neck", "reference/game/workbench/build-sock-hop-scarf/neck.npz"))
 Z, AZ, CY = nk["Z"], nk["AZ"].astype(float), nk["cy"]
 print("OUT neck field z", round(float(Z[0]), 3), round(float(Z[-1]), 3), "azimuth step", float(AZ[1] - AZ[0]), nk["r"].shape)
 assert Z[0] <= BAND_Z - BAND_H and Z[-1] >= BAND_Z + BAND_H, f"the neck field covers z {Z[0]:.3f}-{Z[-1]:.3f}"
@@ -118,8 +125,43 @@ def band_line(a):
 
 N = 144
 lines = np.array([band_line(360.0 * i / N) for i in range(N)])
-for _ in range(3):                                         # round the outline a little, never inside the neck
-    lines = np.maximum(lines, (np.roll(lines, 1, 0) + lines + np.roll(lines, -1, 0)) / 3)
+if OVAL:
+    # A jeweller's band is a smooth oval, not the neck's outline: on the gnome the traced outline put a corner in the
+    # band at each back side (the fresh-eyes review, 2026-12-17; AGENTS.md: no edge takes its shape from the body). The
+    # band's two edges are ovals of one shape (a centre DY in front of the neck's own centre, a width-to-depth ratio K),
+    # each the smallest of that shape that holds the traced line at every azimuth: a centre, two radii and the lean.
+    _a = np.radians(360.0 * np.arange(N) / N)
+    # Each edge its own oval (a centre DY in front of the neck's own centre at that height, a width-to-depth ratio K, a
+    # size), the smallest that holds the traced line at every azimuth; the band is the ruled surface between them, a
+    # smooth flared ring leaning with the neck. One oval shape for both edges, tried, stood 9-21 mm off the throat.
+    FIT = []
+    for e in (0, 1):
+        best = None
+        for dy in np.arange(-0.012, 0.0121, 0.0005):
+            for k in np.arange(0.80, 1.40, 0.005):
+                x, y = lines[:, e] * np.sin(_a), lines[:, e] * np.cos(_a) - dy
+                s_ = float(np.sqrt((x / k) ** 2 + y ** 2).max())
+                per = math.pi * (3 * (k * s_ + s_) - math.sqrt((3 * k * s_ + s_) * (k * s_ + 3 * s_)))
+                if best is None or per < best[0]:
+                    best = (per, dy, k, s_)
+        FIT.append(best[1:])
+
+    def _ray(e, a):                                        # from the neck's centre to the oval at azimuth a
+        dy, k, s_ = FIT[e]
+        sa, ca = math.sin(a), math.cos(a)
+        qa, qb, qc = (sa / k) ** 2 + ca ** 2, -2 * ca * dy, dy ** 2 - s_ ** 2
+        return (-qb + math.sqrt(qb * qb - 4 * qa * qc)) / (2 * qa)
+    traced = lines.copy()
+    lines = np.array([[_ray(0, a), _ray(1, a)] for a in _a])
+    assert (lines >= traced - 1e-9).all()
+    for e, nm in ((0, "lower"), (1, "upper")):
+        dy, k, s_ = FIT[e]
+        print(f"OUT band {nm} edge: an oval, centre {dy / MM:+.1f} mm in front of the neck's, {2 * k * s_ / MM:.1f} x "
+              f"{2 * s_ / MM:.1f} mm; off the traced line median {np.median(lines[:, e] - traced[:, e]) / MM:.1f}, "
+              f"most {(lines[:, e] - traced[:, e]).max() / MM:.1f} mm")
+else:
+    for _ in range(3):                                         # round the outline a little, never inside the neck
+        lines = np.maximum(lines, (np.roll(lines, 1, 0) + lines + np.roll(lines, -1, 0)) / 3)
 rhos = lines.mean(axis=1)
 h2, t = BAND_H / 2, BAND_T
 
@@ -250,7 +292,7 @@ import fix_harlequin_choker_normals as _fcn  # noqa: E402
 print("OUT band normals: sharp/smooth/changed", _fcn.band_sharp(obj))
 
 # checks: against the body in the scene and against the neck field
-body = bpy.data.objects["HUM_F_NKD_Body_A_Mesh"]
+body = bpy.data.objects[f"{BODY}_NKD_Body_A_Mesh"]
 BV, BF = ml.world_mesh(body, triangles=True)
 SKIN = BVHTree.FromPolygons([tuple(v) for v in BV], BF, all_triangles=True)
 V, F = ml.world_mesh(obj, triangles=True)
@@ -268,7 +310,7 @@ info = {"triangles": tris, "band_z": [round(BAND_Z - h2, 4), round(BAND_Z + h2, 
         "pendant_y_mm": round(gem_c.y / MM, 1), "pendant_z": [round(z_bot, 4), round(z_top, 4)], "pendant_tilt_deg": round(math.degrees(math.atan2(y_bot - y_top, GEM_H)), 1),
         "least_offset_off_largest_neck_mm": round(worst / MM, 2), "self_crossings": own,
         "crossings_with_body": len(tr.overlap(SKIN))}
-(ROOT / "projects/harlequin/review/stage3d-choker.json").write_text(json.dumps(info, indent=1), encoding="utf-8")
+(ROOT / OPT.get("report", "projects/harlequin/review/stage3d-choker.json")).write_text(json.dumps(info, indent=1), encoding="utf-8")
 print("OUT choker", info)
 if SAVE:
     bpy.ops.wm.save_mainfile()

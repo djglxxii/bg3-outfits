@@ -16,7 +16,8 @@ import json
 import re
 from pathlib import Path
 
-TABLE = Path(__file__).resolve().parents[1] / ".claude/skills/bg3-outfit-blender/references/made-before.md"
+ROOT = Path(__file__).resolve().parents[1]
+TABLE = ROOT / ".claude/skills/bg3-outfit-blender/references/made-before.md"
 HEADING = "## Releases covered"
 LINE = re.compile(r"^- `?([a-z0-9][a-z0-9-]*) (\d+(?:\.\d+){3})`?\s*(?::.*)?$")
 
@@ -53,7 +54,7 @@ def notice(pairs: list[tuple[str, str]]) -> str:
             f"release\"): rows for the new pieces, then the line under \"{HEADING[3:]}\".")
 
 
-ROUTES = ("ours", "cut", "md", "with")
+ROUTES = ("ours", "cut", "md", "with", "tailor")
 SCRIPT = re.compile(r"`(tools/[^`]+\.py)`")
 
 
@@ -78,7 +79,8 @@ def route_faults(pieces_file: Path, table: Path = TABLE) -> list[str]:
 
     A route is {"by", "kind", "from", "why_not_ours"}. `by` is one of: ours (a recipe from the table: `from` is one of
     the scripts in the `kind` section), cut (from Larian's or a mod's garment, named in `from`), md (drafted and draped
-    in Marvelous Designer), with (made as part of another piece: `from` is that piece's id; texture-only pieces too).
+    in Marvelous Designer), with (made as part of another piece: `from` is that piece's id; texture-only pieces too),
+    tailor (the blind tailor experiment, on the user's word: `from` is the approved build sheet's path).
     `kind` is the table section that was looked in. A cut or md piece of a kind the table has rows for says in
     `why_not_ours` why none of them serves.
     """
@@ -107,6 +109,8 @@ def route_faults(pieces_file: Path, table: Path = TABLE) -> list[str]:
         else:
             if by == "cut" and not (isinstance(source, str) and source.strip()):
                 faults.append(f"{name}: route.from must name the garment it is cut from")
+            if by == "tailor" and not (isinstance(source, str) and (ROOT / source).is_file()):
+                faults.append(f"{name}: route.from must be the path of the tailor's build sheet")
             why = route.get("why_not_ours")
             if table_kinds[kind] and not (isinstance(why, str) and why.strip()):
                 faults.append(f"{name}: the table has \"{kind}\" recipes; route.why_not_ours must say why none serves")

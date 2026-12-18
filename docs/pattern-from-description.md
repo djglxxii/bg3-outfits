@@ -31,6 +31,63 @@ item's numbers out itself.
 (a request, a job sheet, workshop notes, a fitting report, a follow-up question) is shown to the user as a
 draft and sent only on their word. No exceptions for small follow-ups.
 
+**Resume the tailor's session for the same garment piece (the user, 2026-12-17).** Every later message about a
+piece already drafted (answers, a fault from the fitting, a redraft) goes to the run that drafted it: the same
+command, flags and empty folder, plus `--resume <session id>`; every run adds `--output-format json`, which reports
+the id. A fresh tailor only for a new garment piece. Record each piece's session id where its pattern is recorded.
+Crosswind bodysuit: `f0fb16be-b039-4fd6-bc69-161c158a64a4`, folder `%TEMP%/tailor-room-cw`. (Replaces my proposed
+"fresh tailor for a fault": the user chose resume for every round on the same piece.)
+
+**Say it is for a display figure in one pose (the user, 2026-12-17; replaces the animatronic paragraph below).**
+The user: "my concern is the tailor is trying to design around motion which isn't necessary. it needs to match our
+'T' pose character model" (the rest pose: arms about 34 degrees below level). In game a garment moves by its skin
+weights, never by its cut, so ease for movement buys nothing. From the Crosswind leotard on, every fresh brief carries
+this paragraph instead of the animatronic one, as approved:
+
+"It's for a display figure, not a person. The figure is shaped and measured as above and stands still in one pose:
+upright, feet under the hips, arms held out to the sides about 34 degrees below level. It never moves, so allow
+nothing for movement: no ease for reaching, bending, sitting or walking, and no gussets, pleats or extra length for
+it. Fit it to the figure in exactly that pose. Where the cloth stretches, cut it only as close as it needs to lie
+smooth on the figure. The costume is put on once and never taken off, so it needs no opening or fastening, and
+nothing is worn under it. It needs no comfort, warmth or support. What matters is that it looks right in that pose,
+lies smoothly over the figure, and has every line where it should sit."
+
+"Display figure" no longer brings back the dresser's pins at the back: the sample-room paragraph forbids pinning,
+trimming and altering on the form. Hanging pieces too: the game's cloth simulation moves them, the cut only has to be
+right in the rest pose.
+
+**Superseded 2026-12-17: say it is for an animatronic figure (the user, 2026-12-16).** From the next fresh brief on, every request carries
+this paragraph, as approved:
+
+"It's for an animatronic figure, not a person. The figure is shaped and measured as above, and its joints bend as a
+person's do. It runs through a fixed set of motions: standing as measured, walking, running and sprinting with a long
+stride. The costume is put on once and never taken off, so it needs no opening, and nothing is worn under it. It needs
+no comfort, warmth or support. What matters is that it looks right and holds its shape smoothly over the figure
+through those motions."
+
+Not "a manikin" (a display form is static, and its dresser pins spare cloth at the back: the warping we ban), and
+not "a moving figure" (the user: ambiguous). Why: the Dojo dress pattern 1 spent its effort on a zip, lining,
+organza, bra room and a toile, none of which the game uses. The Dojo dress run under way keeps its original brief.
+
+**Say how the sample is made (the user, 2026-12-16).** From the next fresh brief on, every request also carries the
+paragraph below, after the animatronic one. It describes only the workroom and the form, never a game or a model.
+It answers the Dojo dress's fitting rounds: the tailor eased a straight band onto a curved edge to be pressed in, cut
+a hem long to trim on the form, leaned on a stay, linings and interfacing the bench drops, and cut the front close
+on a form that keeps cloth off its surface. The 0.45 is measured: the cloth that rests on the fitting figure in
+machinist runs 1 and 2 sits 4.4 to 4.6 mm off its surface (a quarter of all torso vertices, the sharp peak of their
+distances; no vertex closer than 4.0), though the machinist read MD's skin offset as 3 mm.
+
+"How the sample is made. A sample room makes the costume up exactly as you draw it and fits it on a hard copy of the
+figure. It cannot press, steam, shrink, stretch or ease-shape anything. It cannot pin, trim or alter anything on the
+form. So cut every edge to its final line, and make every seam join two edges of the same length, unless you say how
+much to ease and where. Each part is made in a single layer of its named cloth, with no linings, interfacings, stays,
+boning, tapes or fastenings. The shape has to come from the cut and the seams alone. Where a part must be firmer,
+such as a collar or a band, name a firmer cloth for it. The figure's surface is hard and doesn't give, and the cloth
+rests about 0.45 cm off it all over. Allow for that as you would for a thin layer worn underneath.
+
+Before you send a pattern, true each piece. Walk every seam against its partner, and check that the balance lines on
+each piece stay level and parallel, as they must on the figure."
+
 **The role, by item (agreed with the user, 2026-12-13).** Ordinary clothing keeps the tailor role. Anything not
 worn today gets: "You are an expert costume cutter and maker for stage and film, and a trained tailor, with
 decades of bench experience drafting patterns to a performer's measurements." A maker, not a designer: we
@@ -384,6 +441,10 @@ the outfit skill's `references/failure-modes.md`, "Marvelous Designer", for the 
 doesn't ask for something marked open there (a pleat held by a seam, a dart folded inward) without saying so. When
 a report comes back with a fault, search that section before writing a follow-up. When bench notes are saved to the
 bench book, add each newly solved problem as a row there, tagged "bench" with the run.
+
+**A machinist's session can be replayed** (2026-12-16). Its `execute_python` calls are in its `stream.jsonl`: run
+them again in a copy workroom, leaving out one step, for an A/B from flat. Keep a control replay with nothing left
+out, to check the replay matches the delivered drape.
 
 ## The translation pass: from the tailor's pattern to a build sheet (the user, 2026-12-14)
 
@@ -977,6 +1038,15 @@ The same message (`skirt-brief-2.md`) to two blind tailors.
   import) was overkill. Build the pleated look as shape and texture: folds modelled as geometry or drawn into
   the surface on a simple skirt, as our earlier pleated skirts were. The curved-edge import test is dropped.
 
+### 2026-12-16: the Dojo dress goes to a blind tailor
+
+- Why: our own route (a shell of the body flattened in Blender, draped in MD) left a roll under the mock wrap's V
+  through four drafts (a4 to a7; handbook 2026-12-16). The user asked to try the blind tailor on the whole dress.
+- Brief `pattern-from-description/dojo-dress-brief.md`, approved and sent as written ("send the brief"), with the
+  client's file unchanged. Costume cutter role, medium effort, calculator and tape. The roll was not mentioned, so
+  the test shows whether a drafted pattern avoids it unprompted.
+- The first run under `process-flow.md` with no reuse; stages 1 and 2 passed on the user's word.
+
 ## What worked
 
 - A generalised description plus a measurement table was enough for a complete, recognisable western boot
@@ -1046,3 +1116,125 @@ The same message (`skirt-brief-2.md`) to two blind tailors.
 - What form should the recorded pattern take (panel outlines as coordinates in cm, a sewing order, seam
   allowances)? To settle when the first item is chosen, so the tailor's brief can ask for it.
 - What happens to the pattern afterwards (Marvelous Designer, FashionCraft, Blender)? Not decided.
+
+### 2026-12-17: the Crosswind bodysuit brief sent to the blind tailor
+
+- Item: the suit top, after the user replaced the waist-window leotard with
+  `projects/crosswind/reference/source/suit-top-bodysuit-turnaround.png` (a sleeveless high-necked bodysuit, tall
+  stand collar, cut-in bound armholes, high-cut legs, colour blocks). One stretch leather-look cloth, every colour
+  and texture painted (the user: "go with whatever will be easiest for the tailor").
+- The question this run tests (the user): will the tailor construct the armholes, the neck and the other openings
+  properly, and does its pattern help a body-shell build in Blender (no machinist: tight garments don't drape well
+  in MD)?
+- First brief with the display-figure paragraph. Costume cutter role, medium effort, calculator and tape, the
+  client's file after the message. Brief: `pattern-from-description/crosswind-leotard-brief.md`. Sent on the user's
+  word ("okay, send it").
+- Pattern 1 back after 58 minutes (12:18 to 13:16; 124+ tool calls, mostly the tape), recorded word for word in
+  `pattern-from-description/crosswind-bodysuit-pattern-1.md`. Six pieces: front and back on the fold, front and back
+  armhole bands, collar stand, collar top edge band. One armhole dart a side (it overrode the client's file's "no
+  darts on knits", with its reason: about 40 degrees of bust shaping). Openings constructed as a cutter would: the
+  neckline leaves CF and CB square, front and back meet at 100 + 80 = 180 degrees at the neck point, the armhole edge
+  meets the shoulder seam square on both pieces, strap 4 cm. Every seam walked against its partner.
+- It found the figure has no neck above the neck base (the tape's figure is the body mesh alone, which ends at the
+  neck), so it set the collar free-standing. Measured for the answer: the neck on the HUM_F heads B to D is girth
+  29.5 to 32.2 and width 9.5 to 11 between heights 158 and 160; the jaw comes forward at about 161; the back of the
+  neck runs on past 166. The body's neck-base ring welded is 36.8 on the skin (its estimate: 39.3 at the cloth).
+- Answers 1 (`crosswind-bodysuit-answers-1.md`) sent by RESUMING the tailor's session (the user, 2026-12-17:
+  "resume the session and send the answers"): the same command and flags plus `--resume <session id>` and
+  `--output-format json` (which reports the id), from the same empty folder, so it keeps the brief, its tape and
+  calculator results and its pattern. The user then made it the rule: resume
+  for every round on the same garment piece (see "Resume the tailor's session" above).
+- Pattern 2 (the resumed reply) back in 18 minutes, 22 turns, USD 14.59 by the run's own report, recorded in
+  `crosswind-bodysuit-pattern-2.md`. Redrafted the collar against the neck (8.0 at CB, 8.7 at the sides, 7.1 at CF,
+  top 160.0 at CF), moved the neckline onto the true neck base (158.0 CB, 156.8 side, 153.0 CF, 39.6 round), found
+  its own error (the old collar foot 37.6 was 2 cm short of the base) and moved 6 degrees of the dart into the neck.
+  Neck point front 90 + back 90 degrees. The resumed session kept its earlier measurements: no re-measuring.
+- Answers 2 (`crosswind-bodysuit-answers-2.md`) sent by resuming the session, on the user's word. The user chose to
+  settle the collar, neck and jaw questions from Larian's own close high collars in the parts catalogue (Nightsong,
+  Soul Rejuvenation top, Drow Leather, Padded V3): their top line rises from about 157.7 at CF to 161.5 at CB, 0.5 to
+  1 cm off the neck. Pattern 2's collar (160.0 to 166.0) was 2.3 too tall at CF and 4.5 at CB. Lesson [mine]: the
+  tailor sizes a collar to the neck as a person's; in game the head turns and nods, and Larian's heights are the
+  limit.
+- Pattern 3 (resumed) back in 3.5 minutes, 9 turns (the run reports USD 15.81, against 14.59 last round, so the
+  figure looks cumulative for the session), recorded in `crosswind-bodysuit-pattern-3.md`. Collar only: top edge on
+  the given heights (157.7 CF to 161.5 CB), 0.71 to 0.84 off the neck; stand 2.5 tall at CB, 3.8 at CF, plus the 1.0
+  edge band flared 15 degrees; foot and neckline unchanged, so no body piece changed. Zip 13.7 (146 to 157.7).
+
+Built (2026-12-17). Laying the pattern's lines on the figure by flattening failed three times, so the user chose to
+cut the openings as shapes placed by the tailor's numbers. The tailor's numbers that survived into the build: the
+leg line (side 116, front and back widths), the collar's heights (after answers 2, Larian's), the armhole's place
+(a plane through his edge, up to 9 mm off it). What the figure refused: the neckline (HUM_F's body mesh ends 1-2 cm
+under his line) and the armhole's depth (1.9 cm lower). Lesson [mine]: a tailor's lines reach a shell build as
+numbers for shapes, not as curves to lay on the skin; ask the tailor for the shapes' numbers (centre, radii, plane)
+directly next time.
+
+
+### 2026-12-17: the Crosswind jacket brief sent to a fresh blind tailor
+
+- Why: the jacket cut from Larian's flattened coat would not hang over Body Type 1's bust in MD (drapes e to r; the
+  front pivots on the bust point). The sewing sources name the cure as a full bust adjustment. The user: "redraft the
+  front with the blind tailor"; reading approved (`crosswind-jacket-reading.md`): the whole jacket body, so front,
+  back and sleeves balance; collar, cuffs and hem band drafted for size, built by us as stiff bands.
+- Brief `crosswind-jacket-brief.md`, sent on the user's word ("yes, send it"). Tailor role (ordinary jacket), medium
+  effort, calculator and tape, the client's file after the message, a fresh session (new garment piece). Kit
+  `%TEMP%/tailor-kit-cwj` (same figure as the bodysuit), room `%TEMP%/tailor-room-cwj`. The display-figure paragraph
+  changed in one phrase (worn over the bodysuit); the arm measured with the tailor's tape and sent as a table.
+- Pattern 1 back in 16 minutes, 45 turns, USD 3.23 (session `28d26b15-b427-4e6b-9567-5c22b3c1cbfc`), recorded word for
+  word in `crosswind-jacket-pattern-1.md`. 11 shapes: front strip, side-front (curved princess through the bust
+  point: the full-bust shaping), underarm panel, back, front and back yokes, sleeve, cuff, collar, hem band. My walk
+  of its seams: every pair within 0.05 cm of its partner and of the tailor's own figures. It fits the jacket close
+  (hem 0.45 to 0.55 off; sleeve 31 to 35 round on a 22 to 28 arm), the front edges 2.5 off centre at the bust and 4.0
+  at the hem, the hem at 123.
+- Answers 1 (`crosswind-jacket-answers-1.md`) sent by resuming the session, on the user's word ("yes keep the same
+  session"): a wider opening (front edge over the bust point, 10 to 12 off centre at the hem), a leather jacket's
+  ease, fuller sleeves, a collar taller than the suit collar and 1 to 1.5 clear of it, the suit collar's heights as
+  built, armhole 39.8 kept.
+- Pattern 2 (resumed) back in 8.4 minutes, 8 turns (session total USD 5.13), recorded in `crosswind-jacket-pattern-2.md`.
+  All five changes made; the princess seam moved out to the outer bust (now "front seam", 9.5 to 14.2 off centre),
+  because the front edge now runs over the bust point. Front edge 7.0 off centre at the bust, 11.0 at the hem; ease
+  6 / 7 / 5 at bust / under-bust / waist (stand-off 1.3 to 1.6); sleeve 41 to 42 round, 4.0 long for folds, 46 per
+  cent gathered into the cuff; collar 1.25 clear of the suit collar, top 163.0 at CB, 161.3 at the sides, 156.8 at
+  the front corners. My walk: every seam pair within 0.05; the front neckline measures 13.73 through its points
+  against 13.6 stated (collar foot 0.14 short per half, to ease or true at the build).
+- Build sheet v1 approved by the user ("I approve", every open point as proposed): `crosswind-jacket-build-sheet.md`.
+  Job sheet 1 (`crosswind-jacket-md-job-1.md`) sent to a fresh blind machinist on the user's word ("okay, send it"):
+  high effort, MD tools only, workshop notes v8, workroom `%TEMP%/md-room-cwj` (fitting figure = the jacket drapes'
+  avatar with the membrane bodysuit and suit collar, raised 0.68 so the floor is at 0); kit `%TEMP%/md-kit-cwj`;
+  fresh dialog watcher logging to `reference/game/crosswind/md-dialogs-machinist`.
+- Machinist report 1 back after 32 minutes, 150 turns, USD 13.03 (session `0481db11-ac80-4cb6-b18e-1875522f0cc4`),
+  recorded word for word in `crosswind-jacket-md-report-1.md`; drape copied to
+  `reference/game/crosswind/md-jacket/drape-mach1-600.obj` (mm, workbench heights) and `machinist-1.zprj`; render
+  `projects/crosswind-clothes/review/tailor-jacket/machinist-1.png`. It kept the workroom rule and reported, did not
+  fix. Faults: the fronts never meet at the throat (front neck points 23.7 apart at 159.8, already 10 apart before
+  the collar; the collar pulls them up and open); back yokes stretched about 25 per cent (across-back drafted 27,
+  spans about 35); armpit point 4 low; collar front corners at 163.6 against 156.8; cuffs did not gather (an unequal
+  seam in one cloth stretches the short side 35 to 40 per cent instead) and slid to 31 to 43 down the arm; hem lies
+  on the body; not settled at 6,000 (cuff jitter). Bench notes: no arrangement points on a figure cut above the
+  knees (it made a helper with cylinder legs); bending raised by editing the .zfab; no API for thickness.
+- Answers 2, the fitting report (`crosswind-jacket-answers-2.md`), sent by resuming the session on the user's word ("send it"); one small hook and eye at the throat allowed if the cut cannot hold the fronts. The user, same day: will change a simple MD window setting the API lacks, if the machinist names it.
+- Pattern 3 (resumed) back in 6.5 minutes, 7 turns (session total USD 6.70), recorded in `crosswind-jacket-pattern-3.md`.
+  Cause found by the tailor: its back armhole sat at 13.5 from CB where the arm needs 17.5; width moved from the
+  underarm panel to the back (+4.5 at the yoke tapering to 0 at 132), back yokes 18.0, shoulder point 1.5 forward;
+  armhole 37.8 (it overrode "keep 39.8": the extra length let the underarm sag); hook and eye at the throat closes
+  the collar's ring; sleeve fullness in 6 pleats of 2.13 (40.0 to 27.2), cuff a cone 27.2 / 24.3 so it cannot slide.
+  Front strip, side-front and hem band unchanged. My walk: every seam pair within 0.07; cuff arcs on their radii.
+- Build sheet v2 approved ("okay") and job sheet 2 (`crosswind-jacket-md-job-2.md`) sent to a fresh machinist ("okay MD re-started"): pattern 3, figure with legs (`%TEMP%/md-room-cwj2`), stretch raised about 5x, program-settings paragraph, pleats, throat tack.
+- Machinist report 2 (session `4226f0b4-af92-4b2a-856e-5dbe31ebde3d`, 14 minutes, USD 4.41), recorded in
+  `crosswind-jacket-md-report-2.md`: pattern built and sewn (18 pieces, 73 seams, every length within 0.07 of its
+  own calculation, 1.2 at most across a seam from spline curves), then STOPPED before arranging, asking for the
+  stiffness to be set in the window (about 11 fields a fabric: too fiddly to hand on). Its readout of the .zfab shows
+  the fabric's values in an earlier block (fSuK 64,835, fBuK_v2 23,702 ...). My check: run 1's "bend3x" file changed
+  only the later blocks (900,000 and 2,827,434), not those, so run 1's firm leather was plain V2_Leather_Full_Grain;
+  its collar stood anyway. Run 1's 20 to 30 per cent "stretch under its own weight" sat where the narrow back and the
+  sliding cuffs pulled; my own drape n in the same file settled at about 0 per cent. So the stiffness edit is probably
+  not needed.
+- Answer to report 2 sent by resuming the machinist (user: "yes"): plain V2_Leather_Full_Grain for both leathers, no stiffness edit (build sheet v2 open point 9 withdrawn).
+- Machinist run 2 finished (resumed, 30 minutes, 78 turns, session total USD 12.95), recorded in
+  `crosswind-jacket-md-report-2b.md`; drape `reference/game/crosswind/md-jacket/drape-mach2-600.obj`,
+  `machinist-2.zprj`; render `projects/crosswind-clothes/review/tailor-jacket/machinist-2.png`. Pattern 3 holds as a
+  jacket: fronts tacked at 153.2, back neck 157.2 (1.7 air), back yokes stretched 6 per cent (was 25), armpit 139.5,
+  front edge 10.2 / 8.0 / 9.1 off centre at bust / under-bust / hem, hem 123 at the back and sides but lying on the
+  body (0 air), cuffs 31.4 to 37.0 down the arm. Faults: the collar is low and lopsided, pinched on the suit collar on
+  the right, front corners turned in and together; front yoke stretched up to 60 per cent at the tack corner; pleats
+  open flat (no fold method without ImportPatternJSON); not settled at 6,000 (31 per cent of the cloth still moving,
+  the collar most).

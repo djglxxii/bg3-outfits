@@ -1,0 +1,16 @@
+{
+ "drape": "drape-a3-600.obj",
+ "band": null,
+ "self_crossing_face_pairs": 0,
+ "vertices_inside_body": 0,
+ "vertices": 25723,
+ "triangles": 50448,
+ "lowest_cm": {
+  "MD_Front R (under)": 120.8,
+  "MD_Front L (over)": 120.6,
+  "MD_Back L": 120.6,
+  "MD_Back R": 120.6,
+  "MD_Front panel": 66.8,
+  "MD_Back panel": 60.9
+ }
+}

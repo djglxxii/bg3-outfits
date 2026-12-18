@@ -1,0 +1,13 @@
+{
+ "drape": "drape-m1-600.obj",
+ "band": null,
+ "self_crossing_face_pairs": 42,
+ "vertices_inside_body": 0,
+ "vertices": 53561,
+ "triangles": 107122,
+ "lowest_cm": {
+  "MD_Collar band collar_band_over": 128.0,
+  "MD_Collar band collar_band_under": 138.6,
+  "MD_Dress": 61.0
+ }
+}

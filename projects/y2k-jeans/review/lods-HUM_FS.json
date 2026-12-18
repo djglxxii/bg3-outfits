@@ -1,0 +1,336 @@
+{
+ "body": "HUM_FS",
+ "settings": {
+  "levels": [
+   {
+    "from": 6,
+    "tolerance_mm": 0.75
+   },
+   {
+    "from": 12,
+    "tolerance_mm": 1.75
+   },
+   {
+    "from": 25,
+    "tolerance_mm": 3
+   }
+  ],
+  "unseen_border_mm": 8
+ },
+ "close_up": {
+  "HUM_FS_ARM_Y2KJeans_Body": 118100,
+  "HUM_FS_ARM_Y2KJeans_Parts": 80384
+ },
+ "seen": {
+  "HUM_FS_ARM_Y2KJeans_Body": 115227,
+  "HUM_FS_ARM_Y2KJeans_Parts": 66266
+ },
+ "kept": {
+  "HUM_FS_ARM_Y2KJeans_Body": 117596,
+  "HUM_FS_ARM_Y2KJeans_Parts": 76450
+ },
+ "levels": [
+  {
+   "from": 6,
+   "tolerance_mm": 0.75,
+   "meshes": {
+    "HUM_FS_ARM_Y2KJeans_Body": {
+     "triangles": 39861,
+     "vertices": 22647,
+     "surface_mm": [
+      0.08,
+      0.54,
+      0.95
+     ],
+     "texture_mm": [
+      0.05,
+      0.35,
+      0.66
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.55,
+       0.95
+      ],
+      "walk-b": [
+       0.55,
+       0.95
+      ],
+      "sprint-a": [
+       0.59,
+       1.51
+      ],
+      "sprint-b": [
+       0.6,
+       1.47
+      ]
+     },
+     "pixels_99": 0.36,
+     "bones": 15
+    },
+    "HUM_FS_ARM_Y2KJeans_Parts": {
+     "triangles": 21259,
+     "vertices": 13994,
+     "surface_mm": [
+      0.08,
+      0.53,
+      0.92
+     ],
+     "texture_mm": [
+      0.04,
+      0.3,
+      0.57
+     ],
+     "posed_mm": {
+      "walk-a": [
+       0.53,
+       0.91
+      ],
+      "walk-b": [
+       0.53,
+       1.0
+      ],
+      "sprint-a": [
+       0.54,
+       1.15
+      ],
+      "sprint-b": [
+       0.54,
+       0.86
+      ]
+     },
+     "pixels_99": 0.35,
+     "bones": 13
+    }
+   },
+   "triangles": 61120,
+   "come_through": {
+    "rest": 19,
+    "walk-a": 23,
+    "walk-b": 24,
+    "sprint-a": 34,
+    "sprint-b": 31
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   }
+  },
+  {
+   "from": 12,
+   "tolerance_mm": 1.75,
+   "meshes": {
+    "HUM_FS_ARM_Y2KJeans_Body": {
+     "triangles": 18050,
+     "vertices": 11312,
+     "surface_mm": [
+      0.23,
+      1.29,
+      2.89
+     ],
+     "texture_mm": [
+      0.14,
+      0.83,
+      1.75
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.31,
+       2.89
+      ],
+      "walk-b": [
+       1.32,
+       2.89
+      ],
+      "sprint-a": [
+       1.42,
+       4.65
+      ],
+      "sprint-b": [
+       1.44,
+       4.52
+      ]
+     },
+     "pixels_99": 0.43,
+     "bones": 15
+    },
+    "HUM_FS_ARM_Y2KJeans_Parts": {
+     "triangles": 12276,
+     "vertices": 8667,
+     "surface_mm": [
+      0.19,
+      1.24,
+      2.34
+     ],
+     "texture_mm": [
+      0.09,
+      0.59,
+      1.13
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.24,
+       2.37
+      ],
+      "walk-b": [
+       1.25,
+       2.38
+      ],
+      "sprint-a": [
+       1.28,
+       2.54
+      ],
+      "sprint-b": [
+       1.27,
+       2.13
+      ]
+     },
+     "pixels_99": 0.42,
+     "bones": 13
+    }
+   },
+   "triangles": 30326,
+   "come_through": {
+    "rest": 39,
+    "walk-a": 43,
+    "walk-b": 45,
+    "sprint-a": 75,
+    "sprint-b": 69
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   }
+  },
+  {
+   "from": 25,
+   "tolerance_mm": 3,
+   "meshes": {
+    "HUM_FS_ARM_Y2KJeans_Body": {
+     "triangles": 10623,
+     "vertices": 7331,
+     "surface_mm": [
+      0.39,
+      2.16,
+      4.39
+     ],
+     "texture_mm": [
+      0.25,
+      1.46,
+      3.27
+     ],
+     "posed_mm": {
+      "walk-a": [
+       2.19,
+       4.37
+      ],
+      "walk-b": [
+       2.2,
+       3.98
+      ],
+      "sprint-a": [
+       2.47,
+       7.83
+      ],
+      "sprint-b": [
+       2.48,
+       7.71
+      ]
+     },
+     "pixels_99": 0.35,
+     "bones": 15
+    },
+    "HUM_FS_ARM_Y2KJeans_Parts": {
+     "triangles": 7501,
+     "vertices": 5759,
+     "surface_mm": [
+      0.33,
+      1.92,
+      3.07
+     ],
+     "texture_mm": [
+      0.15,
+      0.9,
+      580.7
+     ],
+     "posed_mm": {
+      "walk-a": [
+       1.92,
+       3.03
+      ],
+      "walk-b": [
+       1.94,
+       3.27
+      ],
+      "sprint-a": [
+       1.99,
+       3.83
+      ],
+      "sprint-b": [
+       1.99,
+       4.61
+      ]
+     },
+     "pixels_99": 0.31,
+     "bones": 13
+    }
+   },
+   "triangles": 18124,
+   "come_through": {
+    "rest": 116,
+    "walk-a": 116,
+    "walk-b": 118,
+    "sprint-a": 174,
+    "sprint-b": 162
+   },
+   "skin_crossings": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   },
+   "skin_crossings_close_up_mesh": {
+    "rest": 0,
+    "walk-a": 0,
+    "walk-b": 0,
+    "sprint-a": 0,
+    "sprint-b": 0
+   }
+  }
+ ],
+ "skin_crossings_close_up": {
+  "rest": 0,
+  "walk-a": 0,
+  "walk-b": 0,
+  "sprint-a": 0,
+  "sprint-b": 0
+ },
+ "patch_spots": {
+  "rest": 36532,
+  "walk-a": 36529,
+  "walk-b": 36526,
+  "sprint-a": 36402,
+  "sprint-b": 36400
+ }
+}
